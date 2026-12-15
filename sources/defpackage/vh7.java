@@ -1,43 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 public final class vh7 implements Runnable {
-    public final byte a = 0;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final boolean f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final byte a;
+    public final Activity b;
+    public final de c;
 
-    public vh7(ij7 ij7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, oo1 oo1Var) {
-        this.h = ij7Var;
-        this.c = j;
-        this.b = i;
-        this.e = i2;
-        this.d = j2;
-        this.n = tL_messages_affectedHistory;
-        this.f = z;
-        this.r = oo1Var;
+    public vh7(Activity activity, de deVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = deVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vh7.run():void");
-    }
-
-    public vh7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
-        this.h = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = z;
-        this.n = context;
-        this.r = str;
+        byte b = this.a;
+        de deVar = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    try {
+                        deVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        bg4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                try {
+                    if (!activity.isFinishing()) {
+                        deVar.dismiss();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    bg4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

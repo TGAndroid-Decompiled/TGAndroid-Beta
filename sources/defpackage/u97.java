@@ -1,58 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public abstract class u97 {
-    public static void a(TLRPC.Message message, TLRPC.TL_message tL_message) {
-        tL_message.voiceTranscription = message.voiceTranscription;
-        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
-        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
-        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
-        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
-        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
-        tL_message.voiceTranscriptionLocal = message.voiceTranscriptionLocal;
-        tL_message.voiceTranscriptionWords = message.voiceTranscriptionWords;
-        tL_message.voiceTranscriptionExpanded = message.voiceTranscriptionExpanded;
-        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
-        tL_message.originalLanguage = message.originalLanguage;
-        tL_message.translatedToLanguage = message.translatedToLanguage;
-        tL_message.translatedPoll = message.translatedPoll;
-        tL_message.translatedText = message.translatedText;
-        tL_message.translatedRichMessage = message.translatedRichMessage;
-        tL_message.errorAllowedPriceStars = message.errorAllowedPriceStars;
-        tL_message.errorNewPriceStars = message.errorNewPriceStars;
-        tL_message.translatedVoiceTranscription = message.translatedVoiceTranscription;
-        tL_message.summarizedOpen = message.summarizedOpen;
-        tL_message.summaryText = message.summaryText;
-        tL_message.translatedSummaryText = message.translatedSummaryText;
-        tL_message.translatedSummaryLanguage = message.translatedSummaryLanguage;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class u97 extends CharacterStyle {
+    public final byte a;
+
+    public u97(v97 v97Var) {
+        this.a = (byte) 0;
     }
 
-    public static void b(TLRPC.Message message, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
-        }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new t97(message).readParams(nativeByteBuffer, true);
-        } else {
-            im4.j(ms9.j(readInt32, "can't read params version = "));
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setTypeface(bm.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(cyb.v0(null, cyb.h6, false));
+                textPaint.setAlpha(alpha);
+                return;
+            case 1:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(cyb.N2.getColor());
+                return;
+            case 2:
+                textPaint.setColor(cyb.i2.linkColor);
+                return;
+            case 3:
+                return;
+            default:
+                textPaint.setAlpha(128);
+                return;
         }
     }
 
-    public static NativeByteBuffer c(TLRPC.Message message) {
-        TLRPC.MessageAction messageAction = message.action;
-        if ((!(messageAction instanceof TLRPC.TL_messageActionGramTransfer) || !((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) && message.voiceTranscription == null && message.translatedVoiceTranscription == null && !message.voiceTranscriptionOpen && !message.summarizedOpen && message.summaryText == null && message.translatedSummaryLanguage == null && message.translatedSummaryText == null && !message.voiceTranscriptionFinal && !message.voiceTranscriptionRated && !message.voiceTranscriptionForce && message.voiceTranscriptionId == 0 && !message.voiceTranscriptionLocal && message.voiceTranscriptionWords == null && !message.voiceTranscriptionExpanded && !message.premiumEffectWasPlayed && message.originalLanguage == null && message.translatedToLanguage == null && message.translatedPoll == null && message.translatedText == null && message.translatedRichMessage == null && message.errorAllowedPriceStars == 0 && message.errorNewPriceStars == 0) {
-            return null;
-        }
-        t97 t97Var = new t97(message);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(t97Var.getObjectSize());
-            t97Var.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public u97(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
     }
 }

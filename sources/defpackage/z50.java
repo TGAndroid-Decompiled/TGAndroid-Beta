@@ -27,7 +27,7 @@ public abstract class z50 {
                     arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
                 }
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
         return arrayList;

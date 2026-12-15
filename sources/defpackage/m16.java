@@ -1,28 +1,35 @@
 package defpackage;
+public final class m16 extends zpb implements gw4 {
+    public Object a;
+    public final ts8 b;
+    public final Long c;
 
-import java.nio.ByteBuffer;
-import org.webrtc.JavaI420Buffer;
-import org.webrtc.YuvConverter;
-public final class m16 implements Runnable {
-    public final byte a;
-    public final ByteBuffer b;
-
-    public m16(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
+    public m16(ts8 ts8Var, Long l, qz2 qz2Var) {
+        super(2, qz2Var);
+        this.b = ts8Var;
+        this.c = l;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JavaI420Buffer.a(byteBuffer);
-                return;
-            default:
-                YuvConverter.a(byteBuffer);
-                return;
-        }
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        m16 m16Var = new m16(this.b, this.c, qz2Var);
+        m16Var.a = obj;
+        return m16Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        mjc mjcVar = mjc.a;
+        ((m16) create((dq7) obj, (qz2) obj2)).invokeSuspend(mjcVar);
+        return mjcVar;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        a9f.b(obj);
+        dq7 dq7Var = (dq7) this.a;
+        dq7Var.getClass();
+        dq7Var.d(this.b, this.c);
+        return mjc.a;
     }
 }

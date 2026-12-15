@@ -63,7 +63,7 @@ public final class mx2 implements RequestDelegate {
                 by2Var.n0++;
                 if (tL_error == null) {
                     if (o21.a) {
-                        zf4.b("contacts imported");
+                        bg4.b("contacts imported");
                     }
                     TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
                     if (!tL_contacts_importedContacts.retry_contacts.isEmpty()) {
@@ -77,7 +77,7 @@ public final class mx2 implements RequestDelegate {
                         i = 0;
                         zArr[0] = z;
                         if (o21.a) {
-                            zf4.b("result has retry contacts");
+                            bg4.b("result has retry contacts");
                         }
                     } else {
                         z = true;
@@ -91,7 +91,7 @@ public final class mx2 implements RequestDelegate {
                         }
                     }
                     boolean z4 = z;
-                    by2Var.getMessagesStorage().p1(tL_contacts_importedContacts.users, null, z4, z4);
+                    by2Var.getMessagesStorage().q1(tL_contacts_importedContacts.users, null, z4, z4);
                     ArrayList arrayList2 = new ArrayList();
                     int i5 = i;
                     while (i5 < tL_contacts_importedContacts.imported.size()) {
@@ -113,15 +113,15 @@ public final class mx2 implements RequestDelegate {
                     i = i6;
                     zArr[i] = true;
                     if (o21.a) {
-                        ms9.r(tL_error.text, new StringBuilder("import contacts error "));
+                        ps9.r(tL_error.text, new StringBuilder("import contacts error "));
                     }
                 }
                 if (by2Var.n0 == i2) {
                     if (!hashMap.isEmpty()) {
                         boolean z5 = i;
-                        by2Var.getMessagesStorage().c1(hashMap, z5, z5);
+                        by2Var.getMessagesStorage().d1(hashMap, z5, z5);
                     }
-                    Utilities.d.b(new qw6(by2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
+                    Utilities.d.b(new tw6(by2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
                     return;
                 }
                 return;
@@ -129,14 +129,14 @@ public final class mx2 implements RequestDelegate {
                 int i8 = this.c;
                 Bundle bundle = (Bundle) this.m;
                 String str = LaunchActivity.D1;
-                bm.f3(new o66((LaunchActivity) this.d, (x76) this.e, tLObject, this.b, (Long) this.f, (u11) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i8, bundle));
+                bm.f3(new q66((LaunchActivity) this.d, (z76) this.e, tLObject, this.b, (Long) this.f, (u11) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i8, bundle));
                 return;
         }
     }
 
-    public mx2(LaunchActivity launchActivity, x76 x76Var, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+    public mx2(LaunchActivity launchActivity, z76 z76Var, boolean z, Long l, u11 u11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
         this.d = launchActivity;
-        this.e = x76Var;
+        this.e = z76Var;
         this.b = z;
         this.f = l;
         this.g = u11Var;

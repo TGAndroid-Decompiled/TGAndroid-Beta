@@ -1,5 +1,5 @@
 package defpackage;
-public final class df3 implements gpb {
+public final class df3 implements npb {
     public final byte a;
     public final Object b;
 
@@ -15,9 +15,9 @@ public final class df3 implements gpb {
         switch (b) {
             case 0:
                 try {
-                    return (v57) ((Class) obj).getConstructor(null).newInstance(null);
+                    return (y57) ((Class) obj).getConstructor(null).newInstance(null);
                 } catch (Exception e) {
-                    gja.l(e);
+                    jja.l(e);
                     return null;
                 }
             case 1:
@@ -27,7 +27,7 @@ public final class df3 implements gpb {
             case 3:
                 return (kf3) obj;
             default:
-                return (i0a) obj;
+                return (l0a) obj;
         }
     }
 }

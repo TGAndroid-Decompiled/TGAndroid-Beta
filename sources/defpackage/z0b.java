@@ -1,67 +1,59 @@
 package defpackage;
-public final class z0b implements Runnable {
-    public final byte a;
-    public final p4b b;
-    public final long c;
 
-    public z0b(p4b p4bVar, long j, byte b) {
+import android.view.View;
+public final class z0b implements View.OnClickListener {
+    public final byte a;
+    public final s4b b;
+    public final int c;
+
+    public z0b(s4b s4bVar, int i, byte b) {
         this.a = b;
-        this.b = p4bVar;
-        this.c = j;
+        this.b = s4bVar;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        long j = this.c;
-        p4b p4bVar = this.b;
+        int i = -1;
+        int i2 = this.c;
+        s4b s4bVar = this.b;
         switch (b) {
             case 0:
-                p4bVar.V1(j);
+                s4bVar.P2 = i2;
+                z2b z2bVar = s4bVar.Q1;
+                int currentPosition = z2bVar.getCurrentPosition();
+                if (i2 > s4bVar.s1()) {
+                    i = 1;
+                }
+                z2bVar.E(currentPosition + i);
                 return;
             case 1:
-                p4bVar.V1(j);
+                s4bVar.P2 = i2;
+                z2b z2bVar2 = s4bVar.Q1;
+                int currentPosition2 = z2bVar2.getCurrentPosition();
+                if (i2 > s4bVar.s1()) {
+                    i = 1;
+                }
+                z2bVar2.E(currentPosition2 + i);
                 return;
             case 2:
-                x0b x0bVar = p4bVar.s3;
-                p4bVar.w2(1, true, null);
-                if (j > 0) {
-                    bm.r(x0bVar);
-                    bm.f3(x0bVar);
-                    return;
+                s4bVar.P2 = i2;
+                z2b z2bVar3 = s4bVar.Q1;
+                int currentPosition3 = z2bVar3.getCurrentPosition();
+                if (i2 > s4bVar.s1()) {
+                    i = 1;
                 }
-                return;
-            case 3:
-                p4bVar.V1(j);
-                return;
-            case 4:
-                p4bVar.V1(j);
-                return;
-            case 5:
-                p4bVar.R1(j);
-                return;
-            case 6:
-                v8b v8bVar = new v8b(p4bVar.getContext(), p4bVar.H0, this.c, 10, null, new hra(p4bVar, new boolean[]{false}, (byte) 15), 0L);
-                v8bVar.setOnDismissListener(new f2b(p4bVar, (byte) 0));
-                v8bVar.show();
-                return;
-            case 7:
-                p4bVar.V1(j);
-                return;
-            case 8:
-                p4bVar.R1(j);
-                return;
-            case 9:
-                p4bVar.V1(j);
-                return;
-            case 10:
-                p4bVar.R1(j);
-                return;
-            case 11:
-                p4bVar.V1(j);
+                z2bVar3.E(currentPosition3 + i);
                 return;
             default:
-                p4bVar.R1(j);
+                s4bVar.P2 = i2;
+                z2b z2bVar4 = s4bVar.Q1;
+                int currentPosition4 = z2bVar4.getCurrentPosition();
+                if (i2 > s4bVar.s1()) {
+                    i = 1;
+                }
+                z2bVar4.E(currentPosition4 + i);
                 return;
         }
     }

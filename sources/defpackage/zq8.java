@@ -1,55 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class zq8 extends yd2 {
-    public final byte je;
-    public final int ke;
-    public final int le;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class zq8 implements View.OnClickListener {
+    public final lc7 a;
+    public final gw1 b;
+    public final dg9 c;
+    public final LinearLayout d;
+    public final s06 e;
+    public final s06 f;
+    public final dr8 h;
 
-    public zq8(Context context, int i, rxb rxbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, rxbVar);
-        this.je = b;
-        this.ke = i2;
-        this.le = i3;
+    public zq8(dr8 dr8Var, lc7 lc7Var, gw1 gw1Var, dg9 dg9Var, LinearLayout linearLayout, s06 s06Var, s06 s06Var2) {
+        this.h = dr8Var;
+        this.a = lc7Var;
+        this.b = gw1Var;
+        this.c = dg9Var;
+        this.d = linearLayout;
+        this.e = s06Var;
+        this.f = s06Var2;
     }
 
     @Override
-    public final void i1(Canvas canvas) {
-        switch (this.je) {
-            case 0:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
+    public final void onClick(View view) {
+        lc7 lc7Var = this.a;
+        ArrayList arrayList = lc7Var.b;
+        ArrayList arrayList2 = lc7Var.c;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            dr8 dr8Var = this.h;
+            gw1 gw1Var = this.b;
+            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+                TLObject tLObject = (TLObject) arrayList2.get(0);
+                if (tLObject == null) {
+                    return;
+                }
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                gw1Var.presentFragment(new ProfileActivity(bundle, null));
+                dr8Var.b(false);
                 return;
-            default:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
-                return;
+            }
+            if (goa.Y0 > 0 && gw1Var.m1.getKeyboardHeight() < bm.M(20.0f)) {
+                e41 t = new m41(x21.a(dr8Var.getContext()), dr8Var.b).t(bm.V2(hi6.M0(2131748206, null)), null);
+                gw1Var.C1 = t;
+                t.j = 4000;
+                t.j();
+                goa.O(goa.Y0 - 1);
+            }
+            dg9 dg9Var = this.c;
+            dg9Var.requestLayout();
+            this.d.requestLayout();
+            dg9Var.getAdapter().f();
+            this.e.N(this.f);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.je) {
-            case 0:
-                setMeasuredDimension(this.ke, this.le);
-                return;
-            default:
-                setMeasuredDimension(this.ke, this.le);
-                return;
-        }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        byte b = this.je;
-    }
-
-    private final void l4(boolean z) {
-    }
-
-    private final void m4(boolean z) {
     }
 }

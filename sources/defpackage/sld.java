@@ -1,37 +1,32 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class sld extends w55 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class sld extends c4 {
+    public static final Parcelable.Creator<sld> CREATOR = new mkd((byte) 14);
+    public final boolean a;
+
+    public sld(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sld) || this.a != ((sld) obj).a) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof rkd) {
-            return (rkd) queryLocalInterface;
-        }
-        return new rkd(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
         return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m9f.s(parcel, r);
     }
 }

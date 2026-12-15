@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class y8 implements opb {
+public final class y8 implements vpb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class y8 implements opb {
     public int p;
 
     @Override
-    public final opb a(m87 m87Var) {
+    public final vpb a(p87 p87Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final m87 b() {
+    public final p87 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class y8 implements opb {
     }
 
     @Override
-    public final opb setContentDescription(CharSequence charSequence) {
+    public final vpb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class y8 implements opb {
     }
 
     @Override
-    public final opb setTooltipText(CharSequence charSequence) {
+    public final vpb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

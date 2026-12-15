@@ -1,16 +1,26 @@
 package defpackage;
 
+import android.os.Build;
 import android.text.TextUtils;
-import j$.util.Objects;
-public class v47 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final class v47 {
+    public y47 a;
 
     public v47(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+        if (str != null) {
+            if (!TextUtils.isEmpty(str)) {
+                if (Build.VERSION.SDK_INT >= 28) {
+                    this.a = new y47(str, i, i2);
+                    return;
+                } else {
+                    this.a = new y47(str, i, i2);
+                    return;
+                }
+            }
+            gi6.j("packageName should be nonempty");
+            throw null;
+        }
+        xad.f("package shouldn't be null");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
@@ -20,26 +30,10 @@ public class v47 {
         if (!(obj instanceof v47)) {
             return false;
         }
-        v47 v47Var = (v47) obj;
-        int i = v47Var.c;
-        String str = v47Var.a;
-        int i2 = v47Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
-        }
+        return this.a.equals(((v47) obj).a);
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        return this.a.hashCode();
     }
 }

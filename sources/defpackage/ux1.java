@@ -1,77 +1,25 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ux1 implements bk, p56, chc {
-    public final Object a;
-    public final boolean b;
-    public final kv7 c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import org.telegram.ui.Wallet.c;
+public final class ux1 implements xmc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public ux1(gw1 gw1Var, xa7 xa7Var, nga ngaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.c = ngaVar;
-        this.b = z;
-        this.d = xa7Var;
-        this.a = keyboardButtonProto;
-        this.e = twoStepVerificationActivity;
-        this.f = gw1Var;
+    public ux1(c cVar, v85 v85Var, t3d t3dVar) {
+        this.a = (byte) 29;
+        this.b = v85Var;
+        this.c = t3dVar;
     }
 
     @Override
-    public final void H(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
-        TLRPC.Document document = (TLRPC.Document) this.d;
-        String str = (String) this.a;
-        ta7 ta7Var = (ta7) this.f;
-        int i3 = ChatActivityEnterView.U7;
-        chatActivityEnterView.e(document, str, this.e, ta7Var, this.b, z, i, i2);
+    public final void a(java.lang.Object r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ux1.a(java.lang.Object):void");
     }
 
-    @Override
-    public final void a(String str) {
-        boolean z;
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        boolean[] zArr = (boolean[]) this.e;
-        String str2 = (String) this.a;
-        pu puVar = (pu) this.f;
-        RectF rectF = ProfileActivity.s7;
-        ((String[]) this.d)[0] = str;
-        if (str != null && ((!str.equals(str2) || str.equals("und")) && ((this.b && !vm9.d0().contains(str)) || ((chat = profileActivity.F2) != null && ((chat.has_link || bf2.t0(chat)) && ("uk".equals(str) || "ru".equals(str))))))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        zArr[0] = z;
-        puVar.run();
-    }
-
-    @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((nga) this.c).m0(this.b, (xa7) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (gw1) this.f);
-    }
-
-    public ux1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z) {
-        this.c = chatActivityEnterView;
-        this.d = document;
-        this.a = str;
-        this.e = obj;
-        this.f = ta7Var;
-        this.b = z;
-    }
-
-    public ux1(ProfileActivity profileActivity, String[] strArr, boolean[] zArr, String str, boolean z, pu puVar) {
-        this.c = profileActivity;
-        this.d = strArr;
-        this.e = zArr;
-        this.a = str;
-        this.b = z;
-        this.f = puVar;
+    public ux1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

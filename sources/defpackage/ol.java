@@ -29,7 +29,7 @@ public final class ol extends ClickableSpan {
                 v11.u(a.b, (String) this.c);
                 return;
             case 1:
-                ((ep5) this.b).a((ay) this.c, (mvb) this.d);
+                ((gp5) this.b).a((ay) this.c, (tvb) this.d);
                 return;
             default:
                 de deVar = ((de[]) this.b)[0];
@@ -45,7 +45,7 @@ public final class ol extends ClickableSpan {
     public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                textPaint.setColor(vxb.u0(vxb.Rc, (rxb) this.d));
+                textPaint.setColor(cyb.u0(cyb.Rc, (yxb) this.d));
                 textPaint.setUnderlineText(false);
                 return;
             case 1:

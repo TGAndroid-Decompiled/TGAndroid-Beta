@@ -35,7 +35,7 @@ public final class le1 {
         while (it.hasNext()) {
             Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
             if (!this.a.contains(cls)) {
-                ei6.j("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                gi6.j("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
                 return;
             }
         }

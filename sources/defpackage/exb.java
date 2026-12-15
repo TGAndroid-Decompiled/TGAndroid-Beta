@@ -1,96 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
+import android.graphics.SurfaceTexture;
 import android.view.TextureView;
-import android.view.View;
-import java.util.ArrayList;
-public final class exb extends TextureView {
-    public static Boolean f;
-    public cxb a;
-    public final oo b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
+import java.util.concurrent.CountDownLatch;
+import org.webrtc.Logging;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
+public final class exb extends auc implements TextureView.SurfaceTextureListener {
+    public fxb M;
+    public final Object N;
+    public boolean O;
+    public boolean P;
+    public int Q;
+    public int R;
+    public int S;
 
-    public exb(Context context, Runnable runnable) {
-        super(context);
-        this.b = new oo(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new ey5(this, (byte) 5));
+    public exb(String str) {
+        super(str);
+        this.N = new Object();
     }
 
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
+    @Override
+    public final void g(float f) {
+        boolean z;
+        synchronized (this.N) {
+            if (f == 0.0f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.O = z;
         }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            bm.f3(runnable);
-        } else {
-            runnable.run();
-        }
+        super.g(f);
     }
 
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(ij7.e1().getBoolean("nothanos", false));
-            f = bool;
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        synchronized (this.N) {
+            if (!this.O) {
+                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
+                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
+                    fxb fxbVar = this.M;
+                    if (fxbVar != null) {
+                        fxbVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+                    }
+                    this.Q = videoFrame.getRotatedWidth();
+                    this.R = videoFrame.getRotatedHeight();
+                    this.S = videoFrame.getRotation();
+                }
+            }
         }
-        if (bool != null && bool.booleanValue()) {
-            return false;
-        }
+        super.onFrame(videoFrame);
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        a(surfaceTexture, false);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ThreadUtils.checkIsOnMainThread();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        f(new kq3(countDownLatch, (byte) 1), false);
+        ThreadUtils.awaitUninterruptibly(countDownLatch);
         return true;
     }
 
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            dxb dxbVar = (dxb) arrayList.get(i2);
-            if (dxbVar.a == view) {
-                Runnable runnable = dxbVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    dxbVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (!z) {
-            cxb cxbVar = this.a;
-            ArrayList arrayList2 = cxbVar.X;
-            if (cxbVar.b.get()) {
-                Handler handler = cxbVar.getHandler();
-                if (handler == null) {
-                    while (i < arrayList2.size()) {
-                        bxb bxbVar = (bxb) arrayList2.get(i);
-                        if (bxbVar.a.contains(view)) {
-                            Runnable runnable2 = bxbVar.f;
-                            if (runnable2 != null) {
-                                b(runnable2);
-                                bxbVar.f = null;
-                            }
-                            arrayList2.remove(i);
-                            i--;
-                        }
-                        i++;
-                    }
-                    return;
-                }
-                handler.sendMessage(handler.obtainMessage(5, view));
-            }
-        }
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

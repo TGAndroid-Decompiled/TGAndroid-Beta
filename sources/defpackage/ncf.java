@@ -1,17 +1,20 @@
 package defpackage;
-public final class ncf implements cz7 {
-    public static final ncf a = new Object();
+public interface ncf {
+    boolean a(Object obj);
 
-    static {
-        c4c.y(c4c.p(nxd.class, new ivd(1)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, mqd mqdVar);
+
+    void d(d3f d3fVar, d3f d3fVar2);
+
+    void e(Object obj, vid vidVar);
+
+    boolean f(d3f d3fVar, d3f d3fVar2);
+
+    int g(d3f d3fVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

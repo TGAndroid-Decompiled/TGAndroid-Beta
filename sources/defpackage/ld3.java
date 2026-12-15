@@ -11,13 +11,13 @@ public final class ld3 implements ca3 {
     public final Context a;
     public final ArrayList b;
     public final ca3 c;
-    public te4 d;
+    public ve4 d;
     public iy e;
     public jy2 f;
     public ca3 h;
-    public iic n;
+    public pic n;
     public v93 r;
-    public wb9 s;
+    public zb9 s;
     public ca3 w;
 
     public ld3(Context context, ca3 ca3Var) {
@@ -27,9 +27,9 @@ public final class ld3 implements ca3 {
         this.b = new ArrayList();
     }
 
-    public static void c(ca3 ca3Var, ucc uccVar) {
+    public static void c(ca3 ca3Var, bdc bdcVar) {
         if (ca3Var != null) {
-            ca3Var.addTransferListener(uccVar);
+            ca3Var.addTransferListener(bdcVar);
         }
     }
 
@@ -38,7 +38,7 @@ public final class ld3 implements ca3 {
         while (true) {
             ArrayList arrayList = this.b;
             if (i < arrayList.size()) {
-                ca3Var.addTransferListener((ucc) arrayList.get(i));
+                ca3Var.addTransferListener((bdc) arrayList.get(i));
                 i++;
             } else {
                 return;
@@ -47,17 +47,17 @@ public final class ld3 implements ca3 {
     }
 
     @Override
-    public final void addTransferListener(ucc uccVar) {
-        uccVar.getClass();
-        this.c.addTransferListener(uccVar);
-        this.b.add(uccVar);
-        c(this.d, uccVar);
-        c(this.e, uccVar);
-        c(this.f, uccVar);
-        c(this.h, uccVar);
-        c(this.n, uccVar);
-        c(this.r, uccVar);
-        c(this.s, uccVar);
+    public final void addTransferListener(bdc bdcVar) {
+        bdcVar.getClass();
+        this.c.addTransferListener(bdcVar);
+        this.b.add(bdcVar);
+        c(this.d, bdcVar);
+        c(this.e, bdcVar);
+        c(this.f, bdcVar);
+        c(this.h, bdcVar);
+        c(this.n, bdcVar);
+        c(this.r, bdcVar);
+        c(this.s, bdcVar);
     }
 
     @Override
@@ -99,10 +99,10 @@ public final class ld3 implements ca3 {
         } else {
             z = false;
         }
-        a7f.p(z);
+        k7f.p(z);
         Uri uri = ia3Var.a;
         String scheme = uri.getScheme();
-        String str = gmc.a;
+        String str = nmc.a;
         String scheme2 = uri.getScheme();
         boolean isEmpty = TextUtils.isEmpty(scheme2);
         Context context = this.a;
@@ -134,9 +134,9 @@ public final class ld3 implements ca3 {
                             this.h = ca3Var3;
                             a(ca3Var3);
                         } catch (ClassNotFoundException unused) {
-                            zpd.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                            jqd.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
                         } catch (Exception e) {
-                            gfc.h("Error instantiating RTMP extension", e);
+                            nfc.h("Error instantiating RTMP extension", e);
                             return 0L;
                         }
                         ca3 ca3Var4 = this.h;
@@ -150,9 +150,9 @@ public final class ld3 implements ca3 {
                     this.w = ca3Var;
                 } else if ("udp".equals(scheme)) {
                     if (this.n == null) {
-                        iic iicVar = new iic();
-                        this.n = iicVar;
-                        a(iicVar);
+                        pic picVar = new pic();
+                        this.n = picVar;
+                        a(picVar);
                     }
                     ca3Var = this.n;
                     this.w = ca3Var;
@@ -169,9 +169,9 @@ public final class ld3 implements ca3 {
                     ca3Var = ca3Var2;
                 } else {
                     if (this.s == null) {
-                        wb9 wb9Var = new wb9(context);
-                        this.s = wb9Var;
-                        a(wb9Var);
+                        zb9 zb9Var = new zb9(context);
+                        this.s = zb9Var;
+                        a(zb9Var);
                     }
                     ca3Var = this.s;
                     this.w = ca3Var;

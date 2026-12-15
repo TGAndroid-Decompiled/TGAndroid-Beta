@@ -45,12 +45,12 @@ public final class fm0 implements Runnable {
                     gm0Var.i[i3] = new Canvas(gm0Var.f[i3]);
                     gm0Var.i[i3].scale(i2 / gm0Var.e[i3].getWidth(), i4 / gm0Var.e[i3].getHeight());
                 } catch (Throwable th) {
-                    zf4.g(th, true);
+                    bg4.g(th, true);
                 }
             }
             Bitmap[] bitmapArr2 = gm0Var.f;
             if (i3 == 1) {
-                bitmapArr2[i3].eraseColor(vxb.u0(vxb.X5, gm0Var.y));
+                bitmapArr2[i3].eraseColor(cyb.u0(cyb.X5, gm0Var.y));
             } else {
                 bitmapArr2[i3].eraseColor(0);
             }

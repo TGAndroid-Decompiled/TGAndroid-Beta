@@ -1,21 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class crc {
-    public static edd a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        edd h = edd.h(null, rootWindowInsets);
-        bdd bddVar = h.a;
-        bddVar.r(h);
-        bddVar.d(view.getRootView());
-        return h;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
+public final class crc implements NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final VideoTrack b;
+    public final VideoSink c;
+
+    public crc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                VideoTrack.f(videoTrack, videoSink, j);
+                return;
+            default:
+                VideoTrack.g(videoTrack, videoSink, j);
+                return;
+        }
     }
 }

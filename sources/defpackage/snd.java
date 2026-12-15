@@ -1,6 +1,4 @@
 package defpackage;
-public @interface snd {
-    int zza();
-
-    mnd zzb() default mnd.a;
+public abstract class snd extends ted implements ynd {
+    public static final int b = 0;
 }

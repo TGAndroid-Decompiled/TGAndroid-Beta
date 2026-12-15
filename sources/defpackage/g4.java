@@ -1,18 +1,18 @@
 package defpackage;
-public final class g4 implements zx3 {
+public final class g4 implements by3 {
     public final byte a;
     public final nf1 b;
-    public final p68 c;
+    public final s68 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public wbc h;
+    public dcc h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public fs4 m;
+    public hs4 m;
     public int n;
     public long o;
 
@@ -22,7 +22,7 @@ public final class g4 implements zx3 {
             case 1:
                 nf1 nf1Var = new nf1(16, new byte[16]);
                 this.b = nf1Var;
-                this.c = new p68(nf1Var.b);
+                this.c = new s68(nf1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -34,7 +34,7 @@ public final class g4 implements zx3 {
             default:
                 nf1 nf1Var2 = new nf1(128, new byte[128]);
                 this.b = nf1Var2;
-                this.c = new p68(nf1Var2.b);
+                this.c = new s68(nf1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -45,8 +45,8 @@ public final class g4 implements zx3 {
     }
 
     @Override
-    public final void b(defpackage.p68 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(p68):void");
+    public final void b(defpackage.s68 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(s68):void");
     }
 
     @Override
@@ -90,21 +90,21 @@ public final class g4 implements zx3 {
     }
 
     @Override
-    public final void h(bb4 bb4Var, mgc mgcVar) {
+    public final void h(db4 db4Var, tgc tgcVar) {
         switch (this.a) {
             case 0:
-                mgcVar.a();
-                mgcVar.b();
-                this.g = mgcVar.e;
-                mgcVar.b();
-                this.h = bb4Var.m0(mgcVar.d, 1);
+                tgcVar.a();
+                tgcVar.b();
+                this.g = tgcVar.e;
+                tgcVar.b();
+                this.h = db4Var.m0(tgcVar.d, 1);
                 return;
             default:
-                mgcVar.a();
-                mgcVar.b();
-                this.g = mgcVar.e;
-                mgcVar.b();
-                this.h = bb4Var.m0(mgcVar.d, 1);
+                tgcVar.a();
+                tgcVar.b();
+                this.g = tgcVar.e;
+                tgcVar.b();
+                this.h = db4Var.m0(tgcVar.d, 1);
                 return;
         }
     }

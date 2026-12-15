@@ -1,455 +1,499 @@
 package defpackage;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
 import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
-import org.xmlpull.v1.XmlPullParserFactory;
-public final class qgc implements mob {
-    public static final Pattern b = Pattern.compile("^([0-9][0-9]+):([0-9][0-9]):([0-9][0-9])(?:(\\.[0-9]+)|:([0-9][0-9])(?:\\.([0-9]+))?)?$");
-    public static final Pattern c = Pattern.compile("^([0-9]+(?:\\.[0-9]+)?)(h|m|s|ms|f|t)$");
-    public static final Pattern d = Pattern.compile("^(([0-9]*.)?[0-9]+)(px|em|%)$");
-    public static final Pattern e = Pattern.compile("^([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern f = Pattern.compile("^([-+]?\\d+\\.?\\d*?)% ([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern h = Pattern.compile("^([-+]?\\d+\\.?\\d*?)px ([-+]?\\d+\\.?\\d*?)px$");
-    public static final Pattern n = Pattern.compile("^(\\d+) (\\d+)$");
-    public static final pgc r = new pgc(30.0f, 1, 1);
-    public final XmlPullParserFactory a;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+public final class qgc implements h7a, ar3, tob, pb4, ri9, zod, OnCompleteListener, vyd, qkd, Continuation {
+    public final byte a;
+    public Object b;
+    public Object c;
 
-    public qgc() {
-        try {
-            XmlPullParserFactory newInstance = XmlPullParserFactory.newInstance();
-            this.a = newInstance;
-            newInstance.setNamespaceAware(true);
-        } catch (XmlPullParserException e2) {
-            gfc.h("Couldn't create XmlPullParserFactory instance", e2);
-            throw null;
+    public qgc(byte b) {
+        this.a = b;
+        switch (b) {
+            case 5:
+                this.b = new s68();
+                this.c = new mad();
+                return;
+            case 6:
+            default:
+                this.b = new lva(0);
+                this.c = new to6();
+                return;
+            case 7:
+                this.b = DesugarCollections.synchronizedMap(new WeakHashMap());
+                this.c = DesugarCollections.synchronizedMap(new WeakHashMap());
+                return;
         }
     }
 
-    public static sgc a(sgc sgcVar) {
-        if (sgcVar == null) {
-            return new sgc();
-        }
-        return sgcVar;
+    private final void n(java.lang.Object r50, java.lang.Object r51) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgc.n(java.lang.Object, java.lang.Object):void");
     }
 
-    public static boolean b(String str) {
-        if (!str.equals("tt") && !str.equals("head") && !str.equals("body") && !str.equals("div") && !str.equals("p") && !str.equals("span") && !str.equals("br") && !str.equals("style") && !str.equals("styling") && !str.equals("layout") && !str.equals("region") && !str.equals("metadata") && !str.equals("image") && !str.equals("data") && !str.equals("information")) {
-            return false;
+    public final void A(Status status, boolean z) {
+        HashMap hashMap;
+        HashMap hashMap2;
+        Map map = (Map) this.b;
+        synchronized (map) {
+            hashMap = new HashMap(map);
         }
-        return true;
-    }
-
-    public static int c(XmlPullParser xmlPullParser) {
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "cellResolution");
-        if (attributeValue == null) {
-            return 15;
+        Map map2 = (Map) this.c;
+        synchronized (map2) {
+            hashMap2 = new HashMap(map2);
         }
-        Matcher matcher = n.matcher(attributeValue);
-        if (!matcher.matches()) {
-            zpd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-        boolean z = true;
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            int parseInt2 = Integer.parseInt(group2);
-            a7f.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : false);
-            return parseInt2;
-        } catch (NumberFormatException unused) {
-            zpd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-    }
-
-    public static void d(String str, sgc sgcVar) {
-        Matcher matcher;
-        String str2 = gmc.a;
-        char c2 = 65535;
-        String[] split = str.split("\\s+", -1);
-        int length = split.length;
-        Pattern pattern = d;
-        if (length == 1) {
-            matcher = pattern.matcher(str);
-        } else if (split.length == 2) {
-            matcher = pattern.matcher(split[1]);
-            zpd.f("TtmlParser", "Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.");
-        } else {
-            throw new Exception(ms9.k(new StringBuilder("Invalid number of entries for fontSize: "), split.length, "."));
-        }
-        if (matcher.matches()) {
-            String group = matcher.group(3);
-            group.getClass();
-            switch (group.hashCode()) {
-                case 37:
-                    if (group.equals("%")) {
-                        c2 = 0;
-                        break;
-                    }
-                    break;
-                case 3240:
-                    if (group.equals("em")) {
-                        c2 = 1;
-                        break;
-                    }
-                    break;
-                case 3592:
-                    if (group.equals("px")) {
-                        c2 = 2;
-                        break;
-                    }
-                    break;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            if (z || ((Boolean) entry.getValue()).booleanValue()) {
+                ((BasePendingResult) entry.getKey()).e(status);
             }
-            switch (c2) {
-                case 0:
-                    sgcVar.j = 3;
-                    break;
-                case 1:
-                    sgcVar.j = 2;
-                    break;
-                case 2:
-                    sgcVar.j = 1;
-                    break;
-                default:
-                    throw new Exception(go4.x("Invalid unit for fontSize: '", group, "'."));
+        }
+        for (Map.Entry entry2 : hashMap2.entrySet()) {
+            if (z || ((Boolean) entry2.getValue()).booleanValue()) {
+                ((TaskCompletionSource) entry2.getKey()).trySetException(new bp(status));
             }
-            String group2 = matcher.group(1);
-            group2.getClass();
-            sgcVar.k = Float.parseFloat(group2);
+        }
+    }
+
+    public final void B(vwe vweVar) {
+        try {
+            J(vweVar, (b1f) this.b);
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void C(vwe vweVar, int i, long j) {
+        try {
+            q0f q0fVar = (q0f) ((b1f) this.b).g();
+            q0fVar.b();
+            b1f.p((b1f) q0fVar.b, i);
+            b1f b1fVar = (b1f) q0fVar.a();
+            this.b = b1fVar;
+            if (j != 0) {
+                q0f q0fVar2 = (q0f) b1fVar.g();
+                q0fVar2.b();
+                b1f.r((b1f) q0fVar2.b, j);
+                b1fVar = (b1f) q0fVar2.a();
+            }
+            J(vweVar, b1fVar);
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void D(vwe vweVar, long j, boolean z) {
+        try {
+            jwe jweVar = (jwe) vweVar.g();
+            v2f v2fVar = (v2f) vweVar.o().g();
+            v2fVar.b();
+            v3f.n((v3f) v2fVar.b, z);
+            jweVar.b();
+            vwe.r((vwe) jweVar.b, (v3f) v2fVar.a());
+            vwe vweVar2 = (vwe) jweVar.a();
+            int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            b1f b1fVar = (b1f) this.b;
+            if (i != 0) {
+                q0f q0fVar = (q0f) b1fVar.g();
+                q0fVar.b();
+                b1f.r((b1f) q0fVar.b, j);
+                b1fVar = (b1f) q0fVar.a();
+            }
+            J(vweVar2, b1fVar);
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    @Override
+    public final void E(float r4, int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgc.E(float, int):void");
+    }
+
+    public final void F(vwe vweVar, int i, long j, boolean z) {
+        try {
+            q0f q0fVar = (q0f) ((b1f) this.b).g();
+            q0fVar.b();
+            b1f.p((b1f) q0fVar.b, i);
+            this.b = (b1f) q0fVar.a();
+            jwe jweVar = (jwe) vweVar.g();
+            v2f v2fVar = (v2f) vweVar.o().g();
+            v2fVar.b();
+            v3f.n((v3f) v2fVar.b, z);
+            jweVar.b();
+            vwe.r((vwe) jweVar.b, (v3f) v2fVar.a());
+            vwe vweVar2 = (vwe) jweVar.a();
+            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            b1f b1fVar = (b1f) this.b;
+            if (i2 != 0) {
+                q0f q0fVar2 = (q0f) b1fVar.g();
+                q0fVar2.b();
+                b1f.r((b1f) q0fVar2.b, j);
+                b1fVar = (b1f) q0fVar2.a();
+            }
+            J(vweVar2, b1fVar);
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void G(lze lzeVar) {
+        try {
+            b4f t = j4f.t();
+            t.c((b1f) this.b);
+            t.b();
+            j4f.p((j4f) t.b, lzeVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void H(p5f p5fVar) {
+        try {
+            b4f t = j4f.t();
+            t.c((b1f) this.b);
+            t.b();
+            j4f.r((j4f) t.b, p5fVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void I(e6f e6fVar) {
+        if (e6fVar == null) {
             return;
         }
-        throw new Exception(go4.x("Invalid expression for fontSize: '", str, "'."));
+        try {
+            b4f t = j4f.t();
+            t.c((b1f) this.b);
+            t.b();
+            j4f.s((j4f) t.b, e6fVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
     }
 
-    public static pgc e(XmlPullParser xmlPullParser) {
-        int i;
-        float f2;
-        String[] split;
-        boolean z;
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRate");
-        if (attributeValue != null) {
-            i = Integer.parseInt(attributeValue);
-        } else {
-            i = 30;
+    public final void J(vwe vweVar, b1f b1fVar) {
+        if (vweVar == null) {
+            return;
         }
-        String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
-        if (attributeValue2 != null) {
-            String str = gmc.a;
-            if (attributeValue2.split(" ", -1).length == 2) {
-                z = true;
+        try {
+            b4f t = j4f.t();
+            t.c(b1fVar);
+            t.b();
+            j4f.n((j4f) t.b, vweVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void K(vxe vxeVar, b1f b1fVar) {
+        try {
+            b4f t = j4f.t();
+            t.c(b1fVar);
+            t.b();
+            j4f.o((j4f) t.b, vxeVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    @Override
+    public final void a(String str, String str2) {
+        String str3;
+        fyc fycVar = (fyc) this.c;
+        br3 br3Var = (br3) this.b;
+        if (br3Var != null && br3Var == fycVar.H) {
+            if (!str.isEmpty()) {
+                fycVar.y(br3Var, str);
+            }
+            if (str2 != null) {
+                str3 = " error=".concat(str2);
             } else {
-                z = false;
+                str3 = "";
             }
-            a7f.e("frameRateMultiplier doesn't have 2 parts", z);
-            f2 = Integer.parseInt(split[0]) / Integer.parseInt(split[1]);
+            bg4.b("VoiceLive: field: sent voice's last words in".concat(str3));
+            fycVar.i(false);
+        } else if (!fycVar.N) {
+            if (br3Var == fycVar.f) {
+                fycVar.a(str, str2);
+            }
+        } else if (br3Var == fycVar.Y) {
+            fycVar.Y = null;
+            if (!str.isEmpty()) {
+                fycVar.y(br3Var, str);
+            }
+            fycVar.f();
+            bg4.b("VoiceLive: field: final words in (" + fycVar.P.size() + " words)");
+            fycVar.r();
+        } else if (br3Var != fycVar.f) {
         } else {
-            f2 = 1.0f;
-        }
-        pgc pgcVar = r;
-        int i2 = pgcVar.b;
-        String attributeValue3 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "subFrameRate");
-        if (attributeValue3 != null) {
-            i2 = Integer.parseInt(attributeValue3);
-        }
-        int i3 = pgcVar.c;
-        String attributeValue4 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "tickRate");
-        if (attributeValue4 != null) {
-            i3 = Integer.parseInt(attributeValue4);
-        }
-        return new pgc(i * f2, i2, i3);
-    }
-
-    public static void f(org.xmlpull.v1.XmlPullParser r21, java.util.HashMap r22, int r23, defpackage.l99 r24, java.util.HashMap r25, java.util.HashMap r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgc.f(org.xmlpull.v1.XmlPullParser, java.util.HashMap, int, l99, java.util.HashMap, java.util.HashMap):void");
-    }
-
-    public static ogc g(XmlPullParser xmlPullParser, ogc ogcVar, HashMap hashMap, pgc pgcVar) {
-        long j;
-        char c2;
-        String[] split;
-        int attributeCount = xmlPullParser.getAttributeCount();
-        String[] strArr = null;
-        sgc h2 = h(xmlPullParser, null);
-        String str = null;
-        String str2 = "";
-        long j2 = -9223372036854775807L;
-        long j3 = -9223372036854775807L;
-        long j4 = -9223372036854775807L;
-        for (int i = 0; i < attributeCount; i++) {
-            String attributeName = xmlPullParser.getAttributeName(i);
-            String attributeValue = xmlPullParser.getAttributeValue(i);
-            attributeName.getClass();
-            switch (attributeName.hashCode()) {
-                case -934795532:
-                    if (attributeName.equals("region")) {
-                        c2 = 0;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 99841:
-                    if (attributeName.equals("dur")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 100571:
-                    if (attributeName.equals("end")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 93616297:
-                    if (attributeName.equals("begin")) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 109780401:
-                    if (attributeName.equals("style")) {
-                        c2 = 4;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1292595405:
-                    if (attributeName.equals("backgroundImage")) {
-                        c2 = 5;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
+            bg4.b("VoiceLive: field: recogniser ended by itself error=" + str2);
+            if (!str.isEmpty()) {
+                fycVar.y(br3Var, str);
             }
-            switch (c2) {
-                case 0:
-                    if (hashMap.containsKey(attributeValue)) {
-                        str2 = attributeValue;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 1:
-                    j4 = j(attributeValue, pgcVar);
-                    break;
-                case 2:
-                    j3 = j(attributeValue, pgcVar);
-                    break;
-                case 3:
-                    j2 = j(attributeValue, pgcVar);
-                    break;
-                case 4:
-                    String trim = attributeValue.trim();
-                    if (trim.isEmpty()) {
-                        split = new String[0];
-                    } else {
-                        String str3 = gmc.a;
-                        split = trim.split("\\s+", -1);
-                    }
-                    if (split.length > 0) {
-                        strArr = split;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 5:
-                    if (attributeValue.startsWith("#")) {
-                        str = attributeValue.substring(1);
-                        break;
-                    } else {
-                        break;
-                    }
+            fycVar.f = null;
+            if (bef.a == fycVar) {
+                bef.a = null;
             }
-        }
-        if (ogcVar != null) {
-            long j5 = ogcVar.d;
-            if (j5 != -9223372036854775807L) {
-                if (j2 != -9223372036854775807L) {
-                    j2 += j5;
-                } else {
-                    j2 = j5;
-                }
-                if (j3 != -9223372036854775807L) {
-                    j3 += j5;
-                }
-            }
-        }
-        if (j3 == -9223372036854775807L) {
-            if (j4 != -9223372036854775807L) {
-                j3 = j2 + j4;
-            } else if (ogcVar != null) {
-                long j6 = ogcVar.e;
-                if (j6 != -9223372036854775807L) {
-                    j = j6;
-                    return new ogc(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, ogcVar);
-                }
-            }
-        }
-        j = j3;
-        return new ogc(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, ogcVar);
-    }
-
-    public static defpackage.sgc h(org.xmlpull.v1.XmlPullParser r18, defpackage.sgc r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgc.h(org.xmlpull.v1.XmlPullParser, sgc):sgc");
-    }
-
-    public static long j(java.lang.String r13, defpackage.pgc r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgc.j(java.lang.String, pgc):long");
-    }
-
-    public static l99 k(XmlPullParser xmlPullParser) {
-        String a = ief.a(xmlPullParser, "extent");
-        if (a == null) {
-            return null;
-        }
-        Matcher matcher = h.matcher(a);
-        if (!matcher.matches()) {
-            zpd.f("TtmlParser", "Ignoring non-pixel tts extent: ".concat(a));
-            return null;
-        }
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            return new l99(parseInt, Integer.parseInt(group2), (byte) 7);
-        } catch (NumberFormatException unused) {
-            zpd.f("TtmlParser", "Ignoring malformed tts extent: ".concat(a));
-            return null;
+            fycVar.d = null;
+            fycVar.e = null;
+            fycVar.f();
+            fycVar.r();
         }
     }
 
     @Override
-    public final cob i(int i, int i2, byte[] bArr) {
-        cob cobVar;
-        cob cobVar2 = null;
-        try {
-            XmlPullParser newPullParser = this.a.newPullParser();
-            HashMap hashMap = new HashMap();
-            HashMap hashMap2 = new HashMap();
-            HashMap hashMap3 = new HashMap();
-            hashMap2.put("", new rgc("", -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE));
-            newPullParser.setInput(new ByteArrayInputStream(bArr, i, i2), null);
-            ArrayDeque arrayDeque = new ArrayDeque();
-            int eventType = newPullParser.getEventType();
-            pgc pgcVar = r;
-            int i3 = 15;
-            int i4 = 0;
-            mo2 mo2Var = null;
-            l99 l99Var = null;
-            while (eventType != 1) {
-                ogc ogcVar = (ogc) arrayDeque.peek();
-                if (i4 == 0) {
-                    String name = newPullParser.getName();
-                    cobVar = cobVar2;
-                    if (eventType == 2) {
-                        try {
-                            if ("tt".equals(name)) {
-                                pgcVar = e(newPullParser);
-                                i3 = c(newPullParser);
-                                l99Var = k(newPullParser);
-                            }
-                            pgc pgcVar2 = pgcVar;
-                            int i5 = i3;
-                            l99 l99Var2 = l99Var;
-                            if (!b(name)) {
-                                zpd.e("TtmlParser", "Ignoring unsupported tag: " + newPullParser.getName());
-                            } else {
-                                if ("head".equals(name)) {
-                                    f(newPullParser, hashMap, i5, l99Var2, hashMap2, hashMap3);
-                                } else {
-                                    try {
-                                        ogc g = g(newPullParser, ogcVar, hashMap2, pgcVar2);
-                                        arrayDeque.push(g);
-                                        if (ogcVar != null) {
-                                            ArrayList arrayList = ogcVar.m;
-                                            if (arrayList == null) {
-                                                arrayList = new ArrayList();
-                                                ogcVar.m = arrayList;
-                                            }
-                                            arrayList.add(g);
-                                        }
-                                    } catch (eob e2) {
-                                        zpd.g("TtmlParser", "Suppressing parser error", e2);
-                                    }
-                                }
-                                l99Var = l99Var2;
-                                i3 = i5;
-                                pgcVar = pgcVar2;
-                            }
-                            i4++;
-                            l99Var = l99Var2;
-                            i3 = i5;
-                            pgcVar = pgcVar2;
-                        } catch (IOException e3) {
-                            e = e3;
-                            tu3.f("Unexpected error when reading input.", e);
-                            return cobVar;
-                        } catch (XmlPullParserException e4) {
-                            e = e4;
-                            tu3.f("Unable to decode source", e);
-                            return cobVar;
-                        }
-                    } else if (eventType == 4) {
-                        ogcVar.getClass();
-                        ogc a = ogc.a(newPullParser.getText());
-                        ArrayList arrayList2 = ogcVar.m;
-                        if (arrayList2 == null) {
-                            arrayList2 = new ArrayList();
-                            ogcVar.m = arrayList2;
-                        }
-                        arrayList2.add(a);
-                    } else if (eventType == 3) {
-                        if (newPullParser.getName().equals("tt")) {
-                            ogc ogcVar2 = (ogc) arrayDeque.peek();
-                            ogcVar2.getClass();
-                            mo2Var = new mo2(ogcVar2, hashMap, hashMap2, hashMap3);
-                        }
-                        arrayDeque.pop();
-                    }
-                } else {
-                    cobVar = cobVar2;
-                    if (eventType == 2) {
-                        i4++;
-                    } else if (eventType == 3) {
-                        i4--;
+    public final void accept(Object obj, Object obj2) {
+        boolean z = false;
+        switch (this.a) {
+            case 9:
+                pid pidVar = new pid((pe4) this.b, (TaskCompletionSource) obj2, (byte) 0);
+                gid gidVar = (gid) ((fjd) obj).k();
+                Parcel c = gidVar.c();
+                uhd.c(c, pidVar);
+                uhd.b(c, (fp) this.c);
+                gidVar.d(c, 1);
+                return;
+            case 12:
+                n(obj, obj2);
+                return;
+            default:
+                sud sudVar = (sud) this.b;
+                String str = (String) this.c;
+                bxf bxfVar = (bxf) obj;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+                if (sudVar.G == 2) {
+                    z = true;
+                }
+                j7f.j("Not connected to device", z);
+                qmd qmdVar = (qmd) bxfVar.k();
+                Parcel R = qmdVar.R();
+                R.writeString(str);
+                qmdVar.W(R, 5);
+                synchronized (sudVar.t) {
+                    if (sudVar.q != null) {
+                        taskCompletionSource.setException(z1e.a(new Status(2001, null, null, null)));
+                        return;
+                    } else {
+                        sudVar.q = taskCompletionSource;
+                        return;
                     }
                 }
-                newPullParser.next();
-                eventType = newPullParser.getEventType();
-                cobVar2 = cobVar;
-            }
-            cobVar = cobVar2;
-            mo2Var.getClass();
-            return mo2Var;
-        } catch (IOException e5) {
-            e = e5;
-            cobVar = cobVar2;
-        } catch (XmlPullParserException e6) {
-            e = e6;
-            cobVar = cobVar2;
         }
     }
 
     @Override
-    public final void l(byte[] bArr, int i, int i2, lob lobVar, ew2 ew2Var) {
-        e3f.b(i(i, i2, bArr), lobVar, ew2Var);
+    public final void b(s68 s68Var) {
+        rgc rgcVar = (rgc) this.c;
+        SparseArray sparseArray = rgcVar.h;
+        nf1 nf1Var = (nf1) this.b;
+        if (s68Var.A() == 0 && (s68Var.A() & 128) != 0) {
+            s68Var.O(6);
+            int a = s68Var.a() / 4;
+            for (int i = 0; i < a; i++) {
+                s68Var.k(0, 4, nf1Var.b);
+                nf1Var.l(0);
+                int f = nf1Var.f(16);
+                nf1Var.n(3);
+                if (f == 0) {
+                    nf1Var.n(13);
+                } else {
+                    int f2 = nf1Var.f(13);
+                    if (sparseArray.get(f2) == null) {
+                        sparseArray.put(f2, new i7a(new jcc(rgcVar, f2)));
+                        rgcVar.n++;
+                    }
+                }
+            }
+            if (rgcVar.a != 2) {
+                sparseArray.remove(0);
+            }
+        }
+    }
+
+    @Override
+    public final void d(String[] strArr, float[] fArr, int i) {
+        br3 br3Var = (br3) this.b;
+        fyc fycVar = (fyc) this.c;
+        if (br3Var == fycVar.f) {
+            String[] g = zp3.g(strArr, fArr, i);
+            fycVar.M = g;
+            iyc iycVar = fycVar.h;
+            if (iycVar != null) {
+                iycVar.setDetected(g);
+            }
+            vxc vxcVar = fycVar.O;
+            if (vxcVar != null) {
+                vxcVar.setDetected(fycVar.M);
+            }
+        }
+    }
+
+    @Override
+    public final void e(float f) {
+        br3 br3Var = (br3) this.b;
+        fyc fycVar = (fyc) this.c;
+        if (br3Var == fycVar.f) {
+            fycVar.e(f);
+        }
+    }
+
+    @Override
+    public final void f(Bitmap bitmap) {
+        eza ezaVar = (eza) this.b;
+        ezaVar.b = bitmap;
+        skf skfVar = (skf) this.c;
+        skfVar.l = ezaVar;
+        skfVar.b();
+    }
+
+    @Override
+    public final void g(String str, long j, int i, kod kodVar, long j2, long j3) {
+        ((sod) this.c).g = null;
+        zod zodVar = (zod) this.b;
+        if (zodVar != null) {
+            zodVar.g(str, j, i, kodVar, j2, j3);
+        }
+    }
+
+    @Override
+    public final void h(String str) {
+        ((fyc) this.c).q((br3) this.b, str, -1);
+    }
+
+    @Override
+    public final void i(String str, long j, long j2, long j3) {
+        zod zodVar = (zod) this.b;
+        if (zodVar != null) {
+            zodVar.i(str, j, j2, j3);
+        }
+    }
+
+    @Override
+    public final job j(int i, int i2, byte[] bArr) {
+        return ps9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void k(int i, String str) {
+        ((fyc) this.c).q((br3) this.b, str, i);
+    }
+
+    @Override
+    public final void l(String str) {
+        br3 br3Var = (br3) this.b;
+        fyc fycVar = (fyc) this.c;
+        if (br3Var == fycVar.f) {
+            fycVar.l(str);
+        }
+    }
+
+    @Override
+    public final void m(byte[] r19, int r20, int r21, defpackage.sob r22, defpackage.ew2 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgc.m(byte[], int, int, sob, ew2):void");
+    }
+
+    public final void o(eh9 eh9Var, o99 o99Var) {
+        pt ptVar = (pt) this.b;
+        vrc vrcVar = (vrc) ptVar.get(eh9Var);
+        if (vrcVar == null) {
+            vrcVar = vrc.a();
+            ptVar.put(eh9Var, vrcVar);
+        }
+        vrcVar.c = o99Var;
+        vrcVar.a |= 8;
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        boolean z;
+        boolean z2;
+        ze1 ze1Var;
+        boolean z3;
+        String str;
+        isd isdVar = (isd) this.b;
+        ze1 ze1Var2 = (ze1) this.c;
+        o27 o27Var = isdVar.b;
+        bl6 bl6Var = isd.i;
+        if (task.isSuccessful()) {
+            Bundle bundle = (Bundle) task.getResult();
+            if (bundle != null && bundle.containsKey("com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED")) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            if (true != z3) {
+                str = "not existed";
+            } else {
+                str = "existed";
+            }
+            bl6Var.b("The module-to-client output switcher flag %s", str);
+            if (z3) {
+                z = bundle.getBoolean("com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED");
+                Log.i(bl6Var.a, bl6Var.d("Set up output switcher flags: %b (from module), %b (from CastOptions)", Boolean.valueOf(z), Boolean.valueOf(ze1Var2.y)));
+                if (!z && ze1Var2.y) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (o27Var == null && (ze1Var = isdVar.c) != null) {
+                    boolean z4 = ze1Var.w;
+                    boolean z5 = ze1Var.s;
+                    p27 p27Var = new p27();
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        p27Var.b = z2;
+                        p27Var.d = z4;
+                        p27Var.c = z5;
+                    }
+                    o27.i(new q27(p27Var));
+                    Log.i(bl6Var.a, bl6Var.d("media transfer = %b, session transfer = %b, transfer to local = %b, in-app output switcher = %b", Boolean.valueOf(isdVar.f), Boolean.valueOf(z2), Boolean.valueOf(z4), Boolean.valueOf(z5)));
+                    if (z4) {
+                        qtd qtdVar = isdVar.e;
+                        j7f.h(qtdVar);
+                        prd prdVar = new prd(qtdVar);
+                        o27.b();
+                        o27.c().f = prdVar;
+                        ykf.a(ahf.CAST_TRANSFER_TO_LOCAL_ENABLED);
+                        return;
+                    }
+                    return;
+                }
+            }
+        }
+        z = true;
+        Log.i(bl6Var.a, bl6Var.d("Set up output switcher flags: %b (from module), %b (from CastOptions)", Boolean.valueOf(z), Boolean.valueOf(ze1Var2.y)));
+        if (!z) {
+        }
+        z2 = false;
+        if (o27Var == null) {
+        }
     }
 
     @Override
@@ -457,7 +501,262 @@ public final class qgc implements mob {
         return 1;
     }
 
+    public final void q(kc3 kc3Var) {
+        synchronized (kc3Var) {
+        }
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new eqc(this, kc3Var, (byte) 1));
+        }
+    }
+
+    public final boolean r() {
+        i1d i1dVar = (i1d) this.c;
+        if (i1dVar.R0 <= 0.0f && !i1dVar.v0()) {
+            return false;
+        }
+        return true;
+    }
+
+    public final o99 s(eh9 eh9Var, int i) {
+        vrc vrcVar;
+        o99 o99Var;
+        pt ptVar = (pt) this.b;
+        int d = ptVar.d(eh9Var);
+        if (d >= 0 && (vrcVar = (vrc) ptVar.i(d)) != null) {
+            int i2 = vrcVar.a;
+            if ((i2 & i) != 0) {
+                int i3 = i2 & (~i);
+                vrcVar.a = i3;
+                if (i == 4) {
+                    o99Var = vrcVar.b;
+                } else if (i == 8) {
+                    o99Var = vrcVar.c;
+                } else {
+                    gi6.j("Must provide flag PRE or POST");
+                }
+                if ((i3 & 12) == 0) {
+                    ptVar.g(d);
+                    vrcVar.a = 0;
+                    vrcVar.b = null;
+                    vrcVar.c = null;
+                    vrc.d.q0(vrcVar);
+                }
+                return o99Var;
+            }
+        }
+        return null;
+    }
+
+    public final void t(eh9 eh9Var) {
+        vrc vrcVar = (vrc) ((pt) this.b).get(eh9Var);
+        if (vrcVar == null) {
+            return;
+        }
+        vrcVar.a &= -2;
+    }
+
+    @Override
+    public final Object then(Task task) {
+        sy9 sy9Var = (sy9) this.b;
+        Bundle bundle = (Bundle) this.c;
+        if (!task.isSuccessful()) {
+            return task;
+        }
+        Bundle bundle2 = (Bundle) task.getResult();
+        if (bundle2 != null && bundle2.containsKey("google.messenger")) {
+            return sy9Var.d(bundle).onSuccessTask(mr3.d, xld.a);
+        }
+        return task;
+    }
+
+    @Override
+    public final void u(int i, float f, float f2, qb4 qb4Var) {
+        vdd vddVar = (vdd) this.c;
+        vddVar.c.a(f);
+        vddVar.d.a(f);
+        vddVar.b.a(f);
+        ((Runnable) this.b).run();
+    }
+
+    public final void v(eh9 eh9Var) {
+        pt ptVar = (pt) this.b;
+        to6 to6Var = (to6) this.c;
+        int m = to6Var.m() - 1;
+        while (true) {
+            if (m < 0) {
+                break;
+            } else if (eh9Var == to6Var.n(m)) {
+                Object[] objArr = to6Var.c;
+                Object obj = objArr[m];
+                Object obj2 = kqd.a;
+                if (obj != obj2) {
+                    objArr[m] = obj2;
+                    to6Var.a = true;
+                }
+            } else {
+                m--;
+            }
+        }
+        vrc vrcVar = (vrc) ptVar.get(eh9Var);
+        if (vrcVar != null) {
+            ptVar.remove(eh9Var);
+            vrcVar.a = 0;
+            vrcVar.b = null;
+            vrcVar.c = null;
+            vrc.d.q0(vrcVar);
+        }
+    }
+
+    public final void w(Object obj) {
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new ifb(this, obj, SystemClock.elapsedRealtime(), (byte) 14));
+        }
+    }
+
+    public final void x(qqc qqcVar) {
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new hlc(this, qqcVar, (byte) 15));
+        }
+    }
+
+    public final int y(Context context, y55 y55Var) {
+        j7f.h(context);
+        j7f.h(y55Var);
+        int i = 0;
+        if (!y55Var.v()) {
+            return 0;
+        }
+        int i2 = y55Var.i();
+        int z = z(i2);
+        if (z != -1) {
+            return z;
+        }
+        SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+        synchronized (sparseIntArray) {
+            int i3 = 0;
+            while (true) {
+                if (i3 < sparseIntArray.size()) {
+                    int keyAt = sparseIntArray.keyAt(i3);
+                    if (keyAt > i2 && sparseIntArray.get(keyAt) == 0) {
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i == -1) {
+                i = ((e65) this.c).c(context, i2);
+            }
+            sparseIntArray.put(i2, i);
+        }
+        return i;
+    }
+
+    public final int z(int i) {
+        int i2;
+        SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+        synchronized (sparseIntArray) {
+            i2 = sparseIntArray.get(i, -1);
+        }
+        return i2;
+    }
+
     @Override
     public final void reset() {
+    }
+
+    public qgc(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    @Override
+    public final void c(c3c c3cVar, db4 db4Var, tgc tgcVar) {
+    }
+
+    public qgc(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public qgc(Context context) {
+        this.a = (byte) 23;
+        this.c = new AtomicLong(-1L);
+        this.b = new c65(context, pe4.o, new nub("mlkit:vision"), b65.c);
+    }
+
+    public qgc(Context context, b1f b1fVar) {
+        this.a = (byte) 15;
+        w41 w41Var = new w41((byte) 12);
+        try {
+            pfc.b(context);
+            w41Var.c = pfc.a().c(c71.e).a("PLAY_BILLING_LIBRARY", new n64("proto"), new Object());
+        } catch (Throwable unused) {
+            w41Var.b = true;
+        }
+        this.c = w41Var;
+        this.b = b1fVar;
+    }
+
+    public qgc(IBinder iBinder) {
+        this.a = (byte) 22;
+        String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+        if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {
+            this.b = new Messenger(iBinder);
+            this.c = null;
+        } else if (Objects.equals(interfaceDescriptor, "com.google.android.gms.iid.IMessengerCompat")) {
+            this.c = new z2e(iBinder);
+            this.b = null;
+        } else {
+            Log.w("MessengerIpcClient", "Invalid interface descriptor: ".concat(String.valueOf(interfaceDescriptor)));
+            throw new RemoteException();
+        }
+    }
+
+    public qgc(zxd zxdVar) {
+        this.a = (byte) 20;
+        this.c = new Object();
+        this.b = zxdVar;
+        yhf.M3();
+    }
+
+    public qgc(e65 e65Var) {
+        this.a = (byte) 8;
+        this.b = new SparseIntArray();
+        j7f.h(e65Var);
+        this.c = e65Var;
+    }
+
+    public qgc(byte b, boolean z) {
+        this.a = b;
+    }
+
+    public qgc(Handler handler, fqc fqcVar) {
+        this.a = (byte) 1;
+        if (fqcVar != null) {
+            handler.getClass();
+        } else {
+            handler = null;
+        }
+        this.b = handler;
+        this.c = fqcVar;
+    }
+
+    public qgc(fyc fycVar) {
+        this.a = (byte) 3;
+        this.c = fycVar;
+    }
+
+    public qgc(rgc rgcVar) {
+        this.a = (byte) 0;
+        this.c = rgcVar;
+        this.b = new nf1(4, new byte[4]);
     }
 }

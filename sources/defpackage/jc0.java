@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
-public final class jc0 implements fp5 {
+public final class jc0 implements hp5 {
     public final byte a;
     public final Object b;
 
@@ -18,9 +18,9 @@ public final class jc0 implements fp5 {
     }
 
     @Override
-    public final void a(lob lobVar, RectF rectF) {
+    public final void a(sob sobVar, RectF rectF) {
         byte b = this.a;
-        lobVar.b = true;
+        sobVar.b = true;
     }
 
     @Override
@@ -35,12 +35,12 @@ public final class jc0 implements fp5 {
             case 0:
                 xc0 xc0Var = (xc0) obj;
                 Paint paint = xc0Var.Y;
-                paint.setColor(xc0Var.getThemedColor(vxb.U6));
+                paint.setColor(xc0Var.getThemedColor(cyb.U6));
                 canvas.drawRect(rectF, paint);
                 if (!xc0Var.T) {
                     oc0 oc0Var = xc0Var.a;
-                    h75 h75Var = oc0Var.d;
-                    h75 h75Var2 = oc0Var.e;
+                    j75 j75Var = oc0Var.d;
+                    j75 j75Var2 = oc0Var.e;
                     xc0 xc0Var2 = oc0Var.P;
                     if (oc0Var.h != null && !Float.isNaN(oc0Var.I)) {
                         canvas.save();
@@ -48,14 +48,14 @@ public final class jc0 implements fp5 {
                         canvas.clipRect(0.0f, (-i) / 2.0f, oc0Var.getMeasuredWidth(), (((xc0Var2.d - xc0Var2.c) / 2.0f) * xc0Var2.F) + oc0Var.getMeasuredHeight());
                         float M = bm.M(50.0f);
                         if (oc0Var.f != 1.0f) {
-                            h75Var2.c.setAlpha(255);
+                            j75Var2.c.setAlpha(255);
                             f = M;
-                            oc0Var.a(canvas, oc0Var.E, oc0Var.F, f, oc0Var.y, h75Var2.c);
+                            oc0Var.a(canvas, oc0Var.E, oc0Var.F, f, oc0Var.y, j75Var2.c);
                         } else {
                             f = M;
                         }
-                        h75Var.c.setAlpha((int) (oc0Var.f * 255.0f));
-                        oc0Var.a(canvas, oc0Var.E, oc0Var.F, f, oc0Var.y, h75Var.c);
+                        j75Var.c.setAlpha((int) (oc0Var.f * 255.0f));
+                        oc0Var.a(canvas, oc0Var.E, oc0Var.F, f, oc0Var.y, j75Var.c);
                         canvas.restore();
                         return;
                     }
@@ -74,11 +74,11 @@ public final class jc0 implements fp5 {
                 canvas.save();
                 canvas.clipRect(rectF2);
                 at0 at0Var2 = zs0Var.d;
-                j7a j7aVar = zs0Var.c;
+                m7a m7aVar = zs0Var.c;
                 if (zs0Var.s != null) {
                     f2 = Math.min(1.0f, zs0Var.x / 0.22f);
                 }
-                em0.b(at0Var2, canvas, rectF, at0Var2, j7aVar, (int) (f2 * 255.0f));
+                em0.b(at0Var2, canvas, rectF, at0Var2, m7aVar, (int) (f2 * 255.0f));
                 canvas.restore();
                 return;
             case 2:
@@ -132,21 +132,21 @@ public final class jc0 implements fp5 {
                 }
                 return;
             case 5:
-                m54 m54Var = (m54) obj;
-                z34 z34Var = m54Var.Q;
-                em0.a(z34Var, canvas, rectF, z34Var, m54Var);
-                p24 p24Var = m54Var.i0;
-                em0.a(p24Var, canvas, rectF, p24Var, m54Var);
-                u24 u24Var = m54Var.E0;
-                em0.a(u24Var, canvas, rectF, u24Var, m54Var);
+                o54 o54Var = (o54) obj;
+                b44 b44Var = o54Var.Q;
+                em0.a(b44Var, canvas, rectF, b44Var, o54Var);
+                r24 r24Var = o54Var.i0;
+                em0.a(r24Var, canvas, rectF, r24Var, o54Var);
+                w24 w24Var = o54Var.E0;
+                em0.a(w24Var, canvas, rectF, w24Var, o54Var);
                 return;
             case 6:
-                ((lj6) obj).f0(canvas, rectF);
+                ((nj6) obj).f0(canvas, rectF);
                 return;
             case 7:
                 PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
-                ag9 ag9Var = premiumPreviewFragment.a;
-                em0.a(ag9Var, canvas, rectF, ag9Var, premiumPreviewFragment.e0);
+                dg9 dg9Var = premiumPreviewFragment.a;
+                em0.a(dg9Var, canvas, rectF, dg9Var, premiumPreviewFragment.e0);
                 return;
             case 8:
                 RectF rectF3 = ProfileActivity.s7;
@@ -157,48 +157,48 @@ public final class jc0 implements fp5 {
                 return;
             case 9:
                 RectF rectF4 = ProfileActivity.s7;
-                j19 j19Var = ((ProfileActivity) obj).d1;
-                int i3 = j19.R;
-                j19Var.P = true;
-                j19Var.draw(canvas);
-                j19Var.P = false;
+                m19 m19Var = ((ProfileActivity) obj).d1;
+                int i3 = m19.R;
+                m19Var.P = true;
+                m19Var.draw(canvas);
+                m19Var.P = false;
                 return;
             case 10:
-                uy8 uy8Var = (uy8) obj;
-                jl0 jl0Var = uy8Var.S2;
+                yy8 yy8Var = (yy8) obj;
+                jl0 jl0Var = yy8Var.S2;
                 if (jl0Var != null) {
                     jl0Var.e(canvas, rectF);
                     return;
                 }
-                mf9 mf9Var = uy8Var.H2;
-                if (mf9Var != null) {
-                    mf9Var.e(canvas, rectF);
+                pf9 pf9Var = yy8Var.H2;
+                if (pf9Var != null) {
+                    pf9Var.e(canvas, rectF);
                     return;
                 }
                 return;
             case 11:
-                naa naaVar = (naa) obj;
-                ag9 ag9Var2 = naaVar.j1;
-                em0.b(ag9Var2, canvas, rectF, ag9Var2, naaVar.b, 255);
+                qaa qaaVar = (qaa) obj;
+                dg9 dg9Var2 = qaaVar.j1;
+                em0.b(dg9Var2, canvas, rectF, dg9Var2, qaaVar.b, 255);
                 return;
             case 12:
-                qna qnaVar = (qna) obj;
-                qma qmaVar = qnaVar.w1;
-                em0.a(qmaVar, canvas, rectF, qmaVar, qnaVar.b);
+                tna tnaVar = (tna) obj;
+                tma tmaVar = tnaVar.w1;
+                em0.a(tmaVar, canvas, rectF, tmaVar, tnaVar.b);
                 return;
             default:
-                z0d z0dVar = (z0d) obj;
-                za zaVar = z0dVar.a;
-                em0.a(zaVar, canvas, rectF, zaVar, (ViewGroup) z0dVar.fragmentView);
-                n0d n0dVar = z0dVar.e;
-                if (n0dVar != null && z0dVar.n != null && n0dVar.getVisibility() == 0 && z0dVar.e.getAlpha() > 0.0f) {
+                i1d i1dVar = (i1d) obj;
+                za zaVar = i1dVar.a;
+                em0.a(zaVar, canvas, rectF, zaVar, (ViewGroup) i1dVar.fragmentView);
+                w0d w0dVar = i1dVar.e;
+                if (w0dVar != null && i1dVar.n != null && w0dVar.getVisibility() == 0 && i1dVar.e.getAlpha() > 0.0f) {
                     int save = canvas.save();
-                    canvas.translate(z0dVar.n.getX() + z0dVar.e.getLeft(), z0dVar.n.getY() + z0dVar.e.getTop());
-                    canvas.concat(z0dVar.e.getMatrix());
-                    if (z0dVar.e.getAlpha() < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, z0dVar.e.getWidth(), z0dVar.e.getHeight(), (int) (z0dVar.e.getAlpha() * 255.0f));
+                    canvas.translate(i1dVar.n.getX() + i1dVar.e.getLeft(), i1dVar.n.getY() + i1dVar.e.getTop());
+                    canvas.concat(i1dVar.e.getMatrix());
+                    if (i1dVar.e.getAlpha() < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, i1dVar.e.getWidth(), i1dVar.e.getHeight(), (int) (i1dVar.e.getAlpha() * 255.0f));
                     }
-                    z0dVar.e.draw(canvas);
+                    i1dVar.e.draw(canvas);
                     canvas.restoreToCount(save);
                     return;
                 }

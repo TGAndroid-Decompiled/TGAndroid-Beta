@@ -1,54 +1,51 @@
 package defpackage;
-public final class sge extends t2f {
-    private static final sge zzj;
-    private static volatile jbf zzk;
+public final class sge extends d3f {
+    private static final sge zzg;
+    private static volatile tbf zzh;
     private int zzc;
     private int zzd;
     private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private float zzi;
+    private String zzf = "";
 
     static {
-        ?? t2fVar = new t2f();
-        zzj = t2fVar;
-        t2f.g(sge.class, t2fVar);
+        sge sgeVar = new sge();
+        zzg = sgeVar;
+        d3f.g(sge.class, sgeVar);
     }
 
     @Override
     public final Object d(int i) {
-        jbf jbfVar;
-        switch (she.a[i - 1]) {
+        tbf tbfVar;
+        switch (cie.a[i - 1]) {
             case 1:
-                return new t2f();
+                return new sge();
             case 2:
-                return new p2f(zzj);
+                return new z2f(zzg);
             case 3:
-                return new ybf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဌ\u0002\u0004ဇ\u0003\u0005ဇ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", iie.f, "zze", iie.e, "zzf", iie.d, "zzg", "zzh", "zzi"});
+                return new icf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", sie.h, "zze", sie.i, "zzf"});
             case 4:
-                return zzj;
+                return zzg;
             case 5:
-                jbf jbfVar2 = zzk;
-                if (jbfVar2 == null) {
+                tbf tbfVar2 = zzh;
+                if (tbfVar2 == null) {
                     synchronized (sge.class) {
-                        jbf jbfVar3 = zzk;
-                        jbfVar = jbfVar3;
-                        if (jbfVar3 == null) {
+                        tbf tbfVar3 = zzh;
+                        tbfVar = tbfVar3;
+                        if (tbfVar3 == null) {
                             ?? obj = new Object();
-                            zzk = obj;
-                            jbfVar = obj;
+                            zzh = obj;
+                            tbfVar = obj;
                         }
                     }
-                    return jbfVar;
+                    return tbfVar;
                 }
-                return jbfVar2;
+                return tbfVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                oad.b();
+                xad.b();
                 break;
         }
         return null;

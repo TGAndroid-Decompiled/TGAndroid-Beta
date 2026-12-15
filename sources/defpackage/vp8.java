@@ -1,110 +1,122 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class vp8 extends qp8 implements Drawable.Callback, nb4 {
-    public final String b;
-    public final Drawable d;
-    public final nk2 f;
-    public pp8 h;
-    public TLRPC.WebPage n;
-    public final on0 r;
-    public final on0 s;
-    public final kq c = new kq((byte) 11, false);
-    public final Paint e = new Paint(1);
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.ui.Components.RadialProgress2;
+public final class vp8 extends Drawable {
+    public final TextPaint a;
+    public final TextPaint b;
+    public RadialProgress2 c;
+    public boolean d;
+    public StaticLayout g;
+    public StaticLayout h;
+    public String e = "";
+    public CharSequence f = "";
+    public int m = -1;
+    public final int i = bm.M(64.0f);
+    public final int j = bm.M(10.66f);
+    public final int k = bm.M(12.0f);
+    public final int l = bm.M(4.0f);
 
-    public vp8(String str) {
-        nk2 nk2Var = new nk2(-1);
-        this.f = nk2Var;
-        f73 f73Var = f73.h;
-        this.r = new on0(0, this, f73Var, 320L, false);
-        this.s = new on0(0, this, f73Var, 320L, false);
-        this.b = str;
-        this.a.q0(bm.M(7.0f));
-        this.d = o40.e(a.b, 2131231753);
-        nk2Var.setCallback(this);
-        nk2Var.b(vxb.v0(null, vxb.i7, false));
-        nk2Var.a = bm.M(15.0f);
+    public vp8() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(bm.M(15.0f));
+        textPaint.setTypeface(bm.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        textPaint2.setTextSize(bm.M(13.0f));
     }
 
     @Override
-    public final void a(View view) {
-        super.a(view);
-        this.h = (pp8) view;
+    public final void draw(Canvas canvas) {
+        boolean z = this.d;
+        TextPaint textPaint = this.b;
+        TextPaint textPaint2 = this.a;
+        if (z) {
+            int alpha = textPaint2.getAlpha();
+            int alpha2 = textPaint.getAlpha();
+            textPaint2.setColor(cyb.v0(null, cyb.A6, false));
+            textPaint2.setAlpha(alpha);
+            textPaint.setColor(cyb.v0(null, cyb.s6, false));
+            textPaint.setAlpha(alpha2);
+        }
+        int width = getBounds().width();
+        int i = this.i;
+        if (width > 0 && (width != this.m || this.g == null || this.h == null)) {
+            this.m = width;
+            int i2 = (width - i) - this.k;
+            if (i2 <= 0) {
+                this.g = null;
+                this.h = null;
+            } else {
+                float f = i2;
+                CharSequence ellipsize = TextUtils.ellipsize(this.e, textPaint2, f, TextUtils.TruncateAt.MIDDLE);
+                CharSequence ellipsize2 = TextUtils.ellipsize(this.f, textPaint, f, TextUtils.TruncateAt.END);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.g = new StaticLayout(ellipsize, textPaint2, i2, alignment, 1.0f, 0.0f, false);
+                this.h = new StaticLayout(ellipsize2, textPaint, i2, alignment, 1.0f, 0.0f, false);
+            }
+        }
+        if (this.g != null && this.h != null) {
+            Rect bounds = getBounds();
+            float f2 = bounds.left + i;
+            float f3 = bounds.top + this.j;
+            this.c.o(bm.M(10.0f) + bounds.left, bm.M(9.0f) + bounds.top, bm.M(42.0f) + bm.M(10.0f) + bounds.left, bm.M(42.0f) + bm.M(9.0f) + bounds.top);
+            canvas.save();
+            canvas.translate(f2, f3);
+            this.g.draw(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(f2, this.g.getHeight() + f3 + this.l);
+            this.h.draw(canvas);
+            canvas.restore();
+            this.c.draw(canvas);
+        }
     }
 
     @Override
-    public final void b() {
-        super.b();
+    public final int getIntrinsicHeight() {
+        Paint.FontMetricsInt fontMetricsInt = this.a.getFontMetricsInt();
+        int i = fontMetricsInt.descent - fontMetricsInt.ascent;
+        int i2 = this.j;
+        int i3 = i + i2 + this.l;
+        Paint.FontMetricsInt fontMetricsInt2 = this.b.getFontMetricsInt();
+        return (fontMetricsInt2.descent - fontMetricsInt2.ascent) + i3 + i2;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.m = -1;
+        this.g = null;
         this.h = null;
     }
 
     @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        float f = i;
-        float f2 = i2;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, f, f2);
-        imageReceiver.h(canvas, null);
-        nk2 nk2Var = this.f;
-        nk2Var.setBounds(0, 0, i, i2);
-        int v0 = vxb.v0(null, vxb.U6, false);
-        on0 on0Var = this.s;
-        int f3 = hp2.f(on0Var.e, v0, 1073741824);
-        Paint paint = this.e;
-        paint.setColor(f3);
-        canvas.drawRoundRect(0.0f, 0.0f, f, f2, bm.M(7.0f), bm.M(7.0f), paint);
-        int f4 = hp2.f(on0Var.e, vxb.v0(null, vxb.i7, false), -1);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        kq kqVar = this.c;
-        kqVar.getClass();
-        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) kqVar.c;
-        if (porterDuffColorFilter == null || kqVar.b != f4 || ((PorterDuff.Mode) kqVar.d) != mode) {
-            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
-            kqVar.c = porterDuffColorFilter;
-            kqVar.b = f4;
-            kqVar.d = mode;
-        }
-        Drawable drawable = this.d;
-        drawable.setColorFilter(porterDuffColorFilter);
-        yt3.e(this.d, f / 2.0f, f2 / 2.0f, bm.M(24.0f), bm.M(24.0f), 17);
-        on0 on0Var2 = this.r;
-        yt3.b(canvas, drawable, 1.0f - on0Var2.e);
-        yt3.b(canvas, nk2Var, on0Var2.e);
+    public final void setAlpha(int i) {
+        this.c.E = i / 255.0f;
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
+        invalidateSelf();
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        pp8 pp8Var = this.h;
-        if (pp8Var != null) {
-            pp8Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
-        pp8 pp8Var = this.h;
-        if (pp8Var != null) {
-            pp8Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void F(float f, int i) {
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

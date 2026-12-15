@@ -1,21 +1,24 @@
 package defpackage;
+public final class rn7 extends q2 implements Runnable {
+    public final Runnable n;
 
-import java.util.Arrays;
-public final class rn7 {
-    public float a;
-    public float[] b;
-    public int[] c;
-    public boolean d;
-    public int[] e;
-    public float f;
+    public rn7(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
+    }
 
-    public final String toString() {
-        String str;
-        if (this.d) {
-            str = "columns ";
-        } else {
-            str = "rows ";
+    @Override
+    public final String j() {
+        return "task=[" + this.n + "]";
+    }
+
+    @Override
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Throwable th) {
+            m(th);
+            throw th;
         }
-        return str + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
     }
 }

@@ -6,8 +6,8 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class uv1 extends TextView implements oxb {
-    public final tv9 a;
+public final class uv1 extends TextView implements vxb {
+    public final wv9 a;
     public int b;
     public boolean c;
     public final gw1 d;
@@ -19,10 +19,10 @@ public final class uv1 extends TextView implements oxb {
         setLines(1);
         setMaxLines(1);
         setEllipsize(TextUtils.TruncateAt.END);
-        xyb.X(this, vxb.Bi, gw1Var.getResourceProvider());
-        int themedColor = gw1Var.getThemedColor(vxb.xi);
+        ezb.X(this, cyb.Bi, gw1Var.getResourceProvider());
+        int themedColor = gw1Var.getThemedColor(cyb.xi);
         this.b = themedColor;
-        tv9 e = nxb.e(themedColor, 16.0f);
+        wv9 e = uxb.e(themedColor, 16.0f);
         this.a = e;
         setBackground(e);
         setTextSize(1, 14.0f);
@@ -39,20 +39,20 @@ public final class uv1 extends TextView implements oxb {
     @Override
     public final void updateColors() {
         try {
-            int themedColor = this.d.getThemedColor(vxb.xi);
-            if (themedColor != this.b || this.c != vxb.I.o()) {
+            int themedColor = this.d.getThemedColor(cyb.xi);
+            if (themedColor != this.b || this.c != cyb.I.o()) {
                 Drawable background = getBackground();
-                tv9 tv9Var = this.a;
-                if (background == tv9Var) {
-                    this.c = vxb.I.o();
-                    vxb.F1(tv9Var, themedColor, false);
-                    vxb.F1(tv9Var, nxb.b(themedColor), true);
+                wv9 wv9Var = this.a;
+                if (background == wv9Var) {
+                    this.c = cyb.I.o();
+                    cyb.F1(wv9Var, themedColor, false);
+                    cyb.F1(wv9Var, uxb.b(themedColor), true);
                     this.b = themedColor;
                     invalidate();
                 }
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 

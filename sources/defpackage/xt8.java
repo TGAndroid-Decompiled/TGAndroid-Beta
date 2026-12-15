@@ -1,28 +1,33 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xt8 implements ValueAnimator.AnimatorUpdateListener {
+import android.content.Context;
+public final class xt8 implements Runnable {
     public final byte a;
-    public final bu8 b;
+    public final eu8 b;
 
-    public xt8(bu8 bu8Var, byte b) {
+    public xt8(eu8 eu8Var, byte b) {
         this.a = b;
-        this.b = bu8Var;
+        this.b = eu8Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        bu8 bu8Var = this.b;
+        eu8 eu8Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bu8Var.E2.getLayoutParams().height = bm.X1(floatValue, bu8Var.F2[0].getHeight(), bu8Var.F2[1].getHeight());
-                bu8Var.E2.requestLayout();
+                Context context = eu8Var.getContext();
+                v11.u(context, "https://" + lj7.s1(eu8Var.P1).P2 + "/nft/" + eu8Var.u2.slug);
+                return;
+            case 1:
+                try {
+                    eu8Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                eu8Var.f2.c(eu8Var.B2);
                 return;
             default:
-                bu8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bu8Var.c.invalidate();
+                eu8Var.F2[0].setVisibility(8);
                 return;
         }
     }

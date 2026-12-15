@@ -1,4 +1,12 @@
 package defpackage;
-public final class jed extends a65 {
-    public static final vi0 l = new vi0("fpnvsdk", "InternalFpnvClient");
+public final class jed {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
+
+    public jed(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
+    }
 }

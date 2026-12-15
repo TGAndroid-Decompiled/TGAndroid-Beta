@@ -17,8 +17,8 @@ public final class dq2 implements Runnable {
                 iq2Var.c0();
                 return;
             default:
-                ov7 notificationCenter = iq2Var.getNotificationCenter();
-                int i = ij7.w5;
+                rv7 notificationCenter = iq2Var.getNotificationCenter();
+                int i = lj7.w5;
                 notificationCenter.k(2, 8192);
                 return;
         }

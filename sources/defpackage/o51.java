@@ -8,8 +8,8 @@ public final class o51 extends b32 {
     public final byte N4;
     public final Object O4;
 
-    public o51(Context context, e eVar, rxb rxbVar, hp1 hp1Var) {
-        super(context, eVar, false, false, true, rxbVar);
+    public o51(Context context, e eVar, yxb yxbVar, hp1 hp1Var) {
+        super(context, eVar, false, false, true, yxbVar);
         this.N4 = (byte) 2;
         this.O4 = hp1Var;
     }
@@ -40,8 +40,8 @@ public final class o51 extends b32 {
                 gw1Var.fa(false, true);
                 uu1 uu1Var = gw1Var.m1;
                 if (uu1Var != null) {
-                    WeakHashMap weakHashMap = jrc.a;
-                    zqc.c(uu1Var);
+                    WeakHashMap weakHashMap = rrc.a;
+                    hrc.c(uu1Var);
                     return;
                 }
                 return;
@@ -70,7 +70,7 @@ public final class o51 extends b32 {
                 p51 p51Var = (p51) obj;
                 o51 o51Var = p51Var.M;
                 if (o51Var != null) {
-                    o51Var.u(false, false);
+                    o51Var.v(false, false);
                 }
                 o51 o51Var2 = p51Var.M;
                 if (o51Var2 != null && o51Var2.isShowing()) {
@@ -97,7 +97,7 @@ public final class o51 extends b32 {
                 if (!z) {
                     o51 o51Var3 = gw1Var.Y1;
                     if (o51Var3 != null) {
-                        o51Var3.u(false, false);
+                        o51Var3.v(false, false);
                     }
                     if (Z && (ws1Var = gw1Var.a0) != null && ws1Var.getEditField() != null) {
                         gw1Var.a0.getEditField().requestFocus();
@@ -111,8 +111,8 @@ public final class o51 extends b32 {
                     gw1Var.fa(false, false);
                     uu1 uu1Var = gw1Var.m1;
                     if (uu1Var != null) {
-                        WeakHashMap weakHashMap = jrc.a;
-                        zqc.c(uu1Var);
+                        WeakHashMap weakHashMap = rrc.a;
+                        hrc.c(uu1Var);
                         return;
                     }
                     return;
@@ -122,29 +122,29 @@ public final class o51 extends b32 {
             default:
                 return;
             case 3:
-                bf8 bf8Var = (bf8) obj;
-                o51 o51Var5 = bf8Var.j2;
+                ef8 ef8Var = (ef8) obj;
+                o51 o51Var5 = ef8Var.j2;
                 if (o51Var5 != null) {
-                    o51Var5.u(false, false);
+                    o51Var5.v(false, false);
                 }
-                ud8 ud8Var = bf8Var.C1;
-                if (ud8Var != null && ud8Var.getEditField() != null) {
-                    bf8Var.C1.getEditField().requestFocus();
+                xd8 xd8Var = ef8Var.C1;
+                if (xd8Var != null && xd8Var.getEditField() != null) {
+                    ef8Var.C1.getEditField().requestFocus();
                     return;
                 }
                 return;
         }
     }
 
-    public o51(e eVar, Activity activity, e eVar2, rxb rxbVar, byte b) {
-        super(activity, eVar2, false, false, true, rxbVar);
+    public o51(e eVar, Activity activity, e eVar2, yxb yxbVar, byte b) {
+        super(activity, eVar2, false, false, true, yxbVar);
         this.N4 = b;
         this.O4 = eVar;
     }
 
-    public o51(bf8 bf8Var, Context context, s83 s83Var) {
+    public o51(ef8 ef8Var, Context context, s83 s83Var) {
         super(context, null, false, false, true, s83Var);
         this.N4 = (byte) 3;
-        this.O4 = bf8Var;
+        this.O4 = ef8Var;
     }
 }

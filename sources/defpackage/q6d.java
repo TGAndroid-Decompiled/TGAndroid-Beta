@@ -1,16 +1,6 @@
 package defpackage;
 
-import java.io.File;
-public final class q6d {
-    public String a;
-    public int b;
-    public int c;
-    public File d;
-    public final File e;
-
-    public q6d(File file, File file2, String str) {
-        this.a = str;
-        this.d = file;
-        this.e = file2;
-    }
+import android.graphics.Canvas;
+public interface q6d {
+    void H(Canvas canvas, e6d e6dVar);
 }

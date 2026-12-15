@@ -19,9 +19,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class ra2 extends e implements kv7 {
+public final class ra2 extends e implements nv7 {
     public final Paint E;
-    public pjc F;
+    public wjc F;
     public final ArrayList G;
     public final ArrayList H;
     public final LinkedHashMap I;
@@ -48,12 +48,12 @@ public final class ra2 extends e implements kv7 {
     public final ja2 b0;
     public kd c;
     public se0 d;
-    public tub e;
-    public fvb f;
+    public avb e;
+    public mvb f;
     public oa2 h;
-    public owa n;
-    public tub r;
-    public kkc s;
+    public rwa n;
+    public avb r;
+    public rkc s;
     public FrameLayout w;
     public ImageView x;
     public int y;
@@ -107,9 +107,9 @@ public final class ra2 extends e implements kv7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ov7.A1 && ((Long) objArr[0]).longValue() == (-this.T)) {
-            dr5 dr5Var = this.parentLayout;
-            if (dr5Var != null && dr5Var.getLastFragment() == this) {
+        if (i == rv7.A1 && ((Long) objArr[0]).longValue() == (-this.T)) {
+            fr5 fr5Var = this.parentLayout;
+            if (fr5Var != null && fr5Var.getLastFragment() == this) {
                 finishFragment();
             } else {
                 removeSelfFromStack();
@@ -128,11 +128,11 @@ public final class ra2 extends e implements kv7 {
         }
         if (z && z2) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = fi6.M0(2131743393, "UnsavedChanges");
+            String M0 = hi6.M0(2131743393, "UnsavedChanges");
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = fi6.M0(2131746049, "ReactionApplyChangesDialog");
-            alertDialog$Builder.j(fi6.M0(2131754201, "ApplyTheme"), new vd(this) {
+            deVar.U = hi6.M0(2131746049, "ReactionApplyChangesDialog");
+            alertDialog$Builder.j(hi6.M0(2131754201, "ApplyTheme"), new vd(this) {
                 public final ra2 b;
 
                 {
@@ -153,7 +153,7 @@ public final class ra2 extends e implements kv7 {
                     }
                 }
             });
-            alertDialog$Builder.g(fi6.M0(2131751365, null), new vd(this) {
+            alertDialog$Builder.g(hi6.M0(2131751365, null), new vd(this) {
                 public final ra2 b;
 
                 {
@@ -190,7 +190,7 @@ public final class ra2 extends e implements kv7 {
         this.Y = size;
         if (this.X.level < size) {
             if (z) {
-                m41.b0(this).Q(2131623982, 36, bm.V2(fi6.G(size, "ReactionReachLvlForReactionShort", Integer.valueOf(size)))).j();
+                m41.b0(this).Q(2131623982, 36, bm.V2(hi6.G(size, "ReactionReachLvlForReactionShort", Integer.valueOf(size)))).j();
             }
             this.s.setLvlRequiredState(this.Y);
             return;
@@ -207,14 +207,14 @@ public final class ra2 extends e implements kv7 {
             } else {
                 this.h.clearFocus();
             }
-            ov7.e().k(ov7.l1, 512);
+            rv7.e().k(rv7.l1, 512);
             this.c.setLayerType(2, null);
             this.R.a(false, true);
         }
     }
 
     @Override
-    public final ag9 getListViewForSimpleGlass() {
+    public final dg9 getListViewForSimpleGlass() {
         return this.F;
     }
 
@@ -295,25 +295,25 @@ public final class ra2 extends e implements kv7 {
             }
             this.e.setChecked(z3);
             if (z3) {
-                i2 = vxb.Z5;
+                i2 = cyb.Z5;
             } else {
-                i2 = vxb.Y5;
+                i2 = cyb.Y5;
             }
-            int v0 = vxb.v0(null, i2, false);
-            tub tubVar = this.e;
+            int v0 = cyb.v0(null, i2, false);
+            avb avbVar = this.e;
             if (z2) {
                 if (z3) {
-                    tubVar.b(v0, true);
+                    avbVar.b(v0, true);
                 } else {
-                    tubVar.setBackgroundColorAnimatedReverse(v0);
+                    avbVar.setBackgroundColorAnimatedReverse(v0);
                 }
             } else {
                 if (z3) {
-                    i3 = vxb.Z5;
+                    i3 = cyb.Z5;
                 } else {
-                    i3 = vxb.Y5;
+                    i3 = cyb.Y5;
                 }
-                xyb.h(i3, null, tubVar);
+                ezb.h(i3, null, avbVar);
             }
             this.Z = i;
             if (i != 1 && i != 0 && !z) {
@@ -347,7 +347,7 @@ public final class ra2 extends e implements kv7 {
                     int i5 = 0;
                     while (i5 < size) {
                         int i6 = i5 + 1;
-                        xd9.a((TLRPC.TL_availableReaction) arrayList.get(i5), linkedHashMap, this.J, spannableStringBuilder, this.b, this.h.getFontMetricsInt());
+                        ae9.a((TLRPC.TL_availableReaction) arrayList.get(i5), linkedHashMap, this.J, spannableStringBuilder, this.b, this.h.getFontMetricsInt());
                         i4++;
                         if (i4 >= this.O) {
                             break;
@@ -356,9 +356,9 @@ public final class ra2 extends e implements kv7 {
                     }
                     this.h.append(spannableStringBuilder);
                     this.h.K();
-                    h9a h9aVar = this.b.q0;
-                    if (h9aVar != null) {
-                        h9aVar.f();
+                    k9a k9aVar = this.b.q0;
+                    if (k9aVar != null) {
+                        k9aVar.f();
                     }
                     f0(false);
                 }
@@ -367,7 +367,7 @@ public final class ra2 extends e implements kv7 {
     }
 
     public final void k0(float f) {
-        float a = c4f.a(f, 0.0f, 1.0f);
+        float a = m4f.a(f, 0.0f, 1.0f);
         kd kdVar = this.c;
         if (kdVar != null && this.w != null) {
             kdVar.setTranslationY((1.0f - a) * kdVar.getMeasuredHeight());
@@ -378,13 +378,13 @@ public final class ra2 extends e implements kv7 {
     }
 
     public final void l0() {
-        tub tubVar = this.r;
-        boolean z = tubVar.e.h;
+        avb avbVar = this.r;
+        boolean z = avbVar.e.h;
         int i = this.O;
         LinkedHashMap linkedHashMap = this.I;
         ArrayList arrayList = this.J;
         if (z) {
-            tubVar.setChecked(false);
+            avbVar.setChecked(false);
             arrayList.remove((Object) (-1L));
             bn bnVar = (bn) linkedHashMap.remove(-1L);
             if (bnVar != null) {
@@ -396,7 +396,7 @@ public final class ra2 extends e implements kv7 {
             this.h.setMaxLength(i);
             j0(this.Z, this.a, true);
         } else {
-            tubVar.setChecked(true);
+            avbVar.setChecked(true);
             try {
                 this.h.setMaxLength(i + 1);
                 SpannableString spannableString = new SpannableString("b");
@@ -411,7 +411,7 @@ public final class ra2 extends e implements kv7 {
                 f0(true);
                 d0(qa2Var);
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
             j0(this.Z, true, true);
         }
@@ -439,7 +439,7 @@ public final class ra2 extends e implements kv7 {
 
     public final void n0() {
         if (this.c != null) {
-            this.E.setColor(vxb.u0(vxb.X5, this.resourceProvider));
+            this.E.setColor(cyb.u0(cyb.X5, this.resourceProvider));
             this.c.setPadding(0, 0, 0, this.y);
             this.c.invalidate();
         }
@@ -457,9 +457,9 @@ public final class ra2 extends e implements kv7 {
             f = 0.0f;
         }
         int X1 = bm.X1(f, bm.M(72.0f), bm.M(12.0f) + Math.max(0, this.c.getMeasuredHeight() - this.mSystemInsets.d));
-        pjc pjcVar = this.F;
-        sw5 sw5Var = this.mSystemInsets;
-        oh0.i(pjcVar, sw5Var.b, sw5Var.d, a.getCurrentActionBarHeight(), X1);
+        wjc wjcVar = this.F;
+        uw5 uw5Var = this.mSystemInsets;
+        oh0.i(wjcVar, uw5Var.b, uw5Var.d, a.getCurrentActionBarHeight(), X1);
     }
 
     @Override
@@ -477,12 +477,12 @@ public final class ra2 extends e implements kv7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        ij7 messagesController = getMessagesController();
+        lj7 messagesController = getMessagesController();
         long j = this.T;
         TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
         this.W = M0;
         if (M0 == null) {
-            TLRPC.Chat Q = wl7.a0(this.currentAccount).Q(j);
+            TLRPC.Chat Q = zl7.a0(this.currentAccount).Q(j);
             this.W = Q;
             if (Q != null) {
                 getMessagesController().b4(this.W, true);
@@ -491,10 +491,10 @@ public final class ra2 extends e implements kv7 {
         }
         if (this.S != null) {
             getMessagesController().G0().a(-j, new ka2(this, (byte) 0));
-            getNotificationCenter().b(this, ov7.a5);
+            getNotificationCenter().b(this, rv7.a5);
             this.L.addAll(getMediaDataController().n);
-            ov7.e().k(ov7.l1, 512);
-            getNotificationCenter().b(this, ov7.A1);
+            rv7.e().k(rv7.l1, 512);
+            getNotificationCenter().b(this, rv7.A1);
             return super.onFragmentCreate();
         }
         return false;
@@ -507,8 +507,8 @@ public final class ra2 extends e implements kv7 {
         if (this.Z == 2 && (this.V != this.U || (this.N != 2 && !this.M && !this.a))) {
             getMessagesController().U4(this.T, this.Z, i0(false), this.V, null, null, null);
         }
-        getNotificationCenter().n(this, ov7.a5);
-        getNotificationCenter().n(this, ov7.A1);
+        getNotificationCenter().n(this, rv7.a5);
+        getNotificationCenter().n(this, rv7.A1);
     }
 
     @Override
@@ -545,18 +545,18 @@ public final class ra2 extends e implements kv7 {
         int i;
         try {
             super.onThemeColorsChanged();
-            tub tubVar = this.e;
-            if (tubVar != null && (tubVar.getBackground() instanceof ColorDrawable)) {
-                tub tubVar2 = this.e;
-                if (tubVar2.e.h) {
-                    i = vxb.Z5;
+            avb avbVar = this.e;
+            if (avbVar != null && (avbVar.getBackground() instanceof ColorDrawable)) {
+                avb avbVar2 = this.e;
+                if (avbVar2.e.h) {
+                    i = cyb.Z5;
                 } else {
-                    i = vxb.Y5;
+                    i = cyb.Y5;
                 }
-                tubVar2.setBackgroundColor(vxb.v0(null, i, false));
+                avbVar2.setBackgroundColor(cyb.v0(null, i, false));
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
@@ -572,16 +572,16 @@ public final class ra2 extends e implements kv7 {
             this.Q = true;
             if (!z2) {
                 if (this.b == null) {
-                    pa2 pa2Var = new pa2(this, this, getParentActivity(), getResourceProvider(), vxb.u0(vxb.A6, getResourceProvider()));
+                    pa2 pa2Var = new pa2(this, this, getParentActivity(), getResourceProvider(), cyb.u0(cyb.A6, getResourceProvider()));
                     this.b = pa2Var;
                     pa2Var.setAnimationsEnabled(false);
                     this.b.setClipChildren(false);
-                    xyb.h(vxb.X5, null, this.b);
-                    this.c.addView(this.b, x2f.e(-1, -2, 80));
+                    ezb.h(cyb.X5, null, this.b);
+                    this.c.addView(this.b, h3f.e(-1, -2, 80));
                     se0 se0Var = new se0(getParentActivity(), getResourceProvider());
                     this.d = se0Var;
                     se0Var.setOnBackspace(new ka2(this, (byte) 1));
-                    this.c.addView(this.d, x2f.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
+                    this.c.addView(this.d, h3f.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
                     ArrayList arrayList = this.J;
                     int size = arrayList.size();
                     int i = 0;

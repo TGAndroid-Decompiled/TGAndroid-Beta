@@ -1,3 +1,12 @@
 package defpackage;
-public final class hh9 extends Exception {
+
+import android.view.View;
+public interface hh9 {
+    void S(View view, boolean z);
+
+    boolean c0(int i);
+
+    void m(boolean z);
+
+    boolean t(int i);
 }

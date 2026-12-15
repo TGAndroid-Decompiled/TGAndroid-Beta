@@ -23,7 +23,7 @@ public abstract class wz0 extends vy0 {
     public gn D1;
     public boolean E1;
     public boolean F1;
-    public jw3 G1;
+    public lw3 G1;
     public boolean H1;
     public boolean I1;
     public float J1;
@@ -32,7 +32,7 @@ public abstract class wz0 extends vy0 {
     public int M1;
     public final Drawable h1;
     public final ys i1;
-    public final ag9 j1;
+    public final dg9 j1;
     public final sz0 k1;
     public boolean l1;
     public int m1;
@@ -82,7 +82,7 @@ public abstract class wz0 extends vy0 {
         } else {
             qz0Var = new rz0(this, context, z3, z);
         }
-        ag9 C0 = C0(context);
+        dg9 C0 = C0(context);
         this.j1 = C0;
         ys ysVar = new ys((byte) 1);
         this.i1 = ysVar;
@@ -99,22 +99,22 @@ public abstract class wz0 extends vy0 {
             C0.setHasFixedSize(true);
             C0.setAdapter(B0(C0));
             this.N = qz0Var;
-            qz0Var.addView(C0, x2f.c(-2.0f, -1));
+            qz0Var.addView(C0, h3f.c(-2.0f, -1));
         } else {
             C0.setAdapter(new uz0(this, B0(C0), context));
             this.b = qz0Var;
             sz0 sz0Var = new sz0(this, context, qz0Var);
             this.k1 = sz0Var;
-            xyb.h(vxb.b5, this.H0, sz0Var);
-            xyb.l(sz0Var, 5, vxb.A6, this.H0);
-            xyb.l(sz0Var, 3, vxb.t8, this.H0);
+            ezb.h(cyb.b5, this.H0, sz0Var);
+            ezb.l(sz0Var, 5, cyb.A6, this.H0);
+            ezb.l(sz0Var, 3, cyb.t8, this.H0);
             sz0Var.setBackButtonImage(2131231246);
-            xyb.l(sz0Var, 1, vxb.s8, this.H0);
+            ezb.l(sz0Var, 1, cyb.s8, this.H0);
             sz0Var.setCastShadows(true);
             sz0Var.setTitle(E0());
             sz0Var.setActionBarMenuOnItemClick(new u8(this, (byte) 12));
             qz0Var.addView(C0);
-            qz0Var.addView(sz0Var, x2f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
+            qz0Var.addView(sz0Var, h3f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
             C0.k(new y(qz0Var, (byte) 9));
         }
         if (i == 2) {
@@ -141,11 +141,11 @@ public abstract class wz0 extends vy0 {
         }
     }
 
-    public zf9 B0(ag9 ag9Var) {
+    public cg9 B0(dg9 dg9Var) {
         return new wy0(this, (byte) 7);
     }
 
-    public ag9 C0(Context context) {
+    public dg9 C0(Context context) {
         return new cv(this, context, this.H0, (byte) 2);
     }
 
@@ -154,11 +154,11 @@ public abstract class wz0 extends vy0 {
     }
 
     public CharSequence E0() {
-        return fi6.M0(2131743787, null);
+        return hi6.M0(2131743787, null);
     }
 
     public final boolean F0() {
-        if (hp2.h(vxb.u0(vxb.b5, this.H0)) > 0.699999988079071d) {
+        if (hp2.h(cyb.u0(cyb.b5, this.H0)) > 0.699999988079071d) {
             return true;
         }
         return false;
@@ -212,13 +212,13 @@ public abstract class wz0 extends vy0 {
         this.I1 = false;
         if (!this.o1) {
             boolean z2 = this.F1;
-            ag9 ag9Var = this.j1;
+            dg9 dg9Var = this.j1;
             if (z2) {
-                int height = ag9Var.getHeight();
-                for (int i3 = 0; i3 < ag9Var.getChildCount(); i3++) {
-                    View childAt = ag9Var.getChildAt(i3);
+                int height = dg9Var.getHeight();
+                for (int i3 = 0; i3 < dg9Var.getChildCount(); i3++) {
+                    View childAt = dg9Var.getChildAt(i3);
                     int T = RecyclerView.T(childAt);
-                    if (T != -1 && T != ag9Var.getAdapter().b() - 1) {
+                    if (T != -1 && T != dg9Var.getAdapter().b() - 1) {
                         int top = childAt.getTop();
                         if (this.E1) {
                             i2 = (int) childAt.getTranslationY();
@@ -230,7 +230,7 @@ public abstract class wz0 extends vy0 {
                 }
                 i = height - bm.M(16.0f);
             } else {
-                bh9 M = ag9Var.M(0);
+                eh9 M = dg9Var.M(0);
                 int i4 = -bm.M(16.0f);
                 if (M != null) {
                     View view2 = M.a;
@@ -288,7 +288,7 @@ public abstract class wz0 extends vy0 {
                 sz0Var.e.setScaleX(e);
                 sz0Var.e.setPivotY(imageView.getMeasuredHeight() / 2.0f);
                 sz0Var.e.setScaleY(e);
-                sva titleTextView = sz0Var.getTitleTextView();
+                vva titleTextView = sz0Var.getTitleTextView();
                 titleTextView.setTranslationX(bm.U1(bm.M(21.0f) - titleTextView.getLeft(), 0.0f, e) + 0.0f);
                 if (this.H1) {
                     titleTextView.setTranslationX(((sz0Var.getMeasuredWidth() - titleTextView.getTextWidth()) / 2.0f) - titleTextView.getLeft());
@@ -323,9 +323,9 @@ public abstract class wz0 extends vy0 {
                     int M4 = bm.M(20.0f) + i5;
                     RectF rectF = this.v1;
                     rectF.set((view.getMeasuredWidth() - M3) / 2.0f, M4, (view.getMeasuredWidth() + M3) / 2.0f, bm.M(4.0f) + M4);
-                    vxb.q0.setColor(vxb.u0(vxb.rj, this.H0));
-                    vxb.q0.setAlpha((int) (paint.getAlpha() * f4));
-                    canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), vxb.q0);
+                    cyb.q0.setColor(cyb.u0(cyb.rj, this.H0));
+                    cyb.q0.setAlpha((int) (paint.getAlpha() * f4));
+                    canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), cyb.q0);
                 }
             }
             H0(canvas, i5);
@@ -333,13 +333,13 @@ public abstract class wz0 extends vy0 {
     }
 
     public final void N0() {
-        ag9 ag9Var = this.j1;
-        if (ag9Var != null && this.i1 != null && ag9Var.getChildCount() > 0) {
+        dg9 dg9Var = this.j1;
+        if (dg9Var != null && this.i1 != null && dg9Var.getChildCount() > 0) {
             View view = null;
             int i = -1;
             int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < ag9Var.getChildCount(); i3++) {
-                View childAt = ag9Var.getChildAt(i3);
+            for (int i3 = 0; i3 < dg9Var.getChildCount(); i3++) {
+                View childAt = dg9Var.getChildAt(i3);
                 int T = RecyclerView.T(childAt);
                 if (T >= 0 && childAt.getTop() < i2) {
                     i2 = childAt.getTop();
@@ -424,11 +424,11 @@ public abstract class wz0 extends vy0 {
     }
 
     public final void y0() {
-        ag9 ag9Var = this.j1;
-        if (ag9Var != null && ag9Var.getLayoutManager() != null && this.K1 >= 0) {
-            int top = (this.L1 - this.b.getTop()) - ag9Var.getPaddingTop();
-            if (ag9Var.getLayoutManager() instanceof lb6) {
-                ((lb6) ag9Var.getLayoutManager()).g1(this.K1, top);
+        dg9 dg9Var = this.j1;
+        if (dg9Var != null && dg9Var.getLayoutManager() != null && this.K1 >= 0) {
+            int top = (this.L1 - this.b.getTop()) - dg9Var.getPaddingTop();
+            if (dg9Var.getLayoutManager() instanceof nb6) {
+                ((nb6) dg9Var.getLayoutManager()).g1(this.K1, top);
             }
             this.K1 = -1;
         }
@@ -444,7 +444,7 @@ public abstract class wz0 extends vy0 {
     public void J0(float f) {
     }
 
-    public void K0(jwa jwaVar) {
+    public void K0(mwa mwaVar) {
     }
 
     public void H0(Canvas canvas, int i) {
@@ -453,24 +453,24 @@ public abstract class wz0 extends vy0 {
     public void I0(int i, int i2) {
     }
 
-    public wz0(org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, defpackage.rxb r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(org.telegram.ui.ActionBar.e, boolean, boolean, rxb):void");
+    public wz0(org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, defpackage.yxb r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(org.telegram.ui.ActionBar.e, boolean, boolean, yxb):void");
     }
 
-    public wz0(android.content.Context r2, org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, defpackage.rxb r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(android.content.Context, org.telegram.ui.ActionBar.e, boolean, boolean, rxb):void");
+    public wz0(android.content.Context r2, org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, defpackage.yxb r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(android.content.Context, org.telegram.ui.ActionBar.e, boolean, boolean, yxb):void");
     }
 
-    public wz0(int r2, defpackage.rxb r3, android.content.Context r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(int, rxb, android.content.Context, boolean):void");
+    public wz0(int r2, defpackage.yxb r3, android.content.Context r4, boolean r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(int, yxb, android.content.Context, boolean):void");
     }
 
-    public wz0(android.content.Context r2, org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, int r6, defpackage.rxb r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(android.content.Context, org.telegram.ui.ActionBar.e, boolean, boolean, int, rxb):void");
+    public wz0(android.content.Context r2, org.telegram.ui.ActionBar.e r3, boolean r4, boolean r5, int r6, defpackage.yxb r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(android.content.Context, org.telegram.ui.ActionBar.e, boolean, boolean, int, yxb):void");
     }
 
-    public wz0(defpackage.rxb r3, android.content.Context r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(rxb, android.content.Context, boolean):void");
+    public wz0(defpackage.yxb r3, android.content.Context r4, boolean r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz0.<init>(yxb, android.content.Context, boolean):void");
     }
 
     public wz0(org.telegram.ui.ActionBar.e r4, boolean r5) {

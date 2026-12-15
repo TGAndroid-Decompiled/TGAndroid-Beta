@@ -1,129 +1,69 @@
 package defpackage;
+public final class acc {
+    public static final acc d = new acc(new zbc[0]);
+    public static final String e;
+    public final int a;
+    public final ii9 b;
+    public int c;
 
-import java.util.HashMap;
-import java.util.HashSet;
-public class acc {
-    public boolean A;
-    public fi9 B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public HashMap H;
-    public HashSet I;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public fi9 m;
-    public fi9 n;
-    public fi9 o;
-    public int p;
-    public fi9 q;
-    public fi9 r;
-    public int s;
-    public int t;
-    public int u;
-    public fi9 v;
-    public zbc w;
-    public boolean x;
-    public fi9 y;
-    public int z;
-    public int a = Integer.MAX_VALUE;
-    public int b = Integer.MAX_VALUE;
-    public int c = Integer.MAX_VALUE;
-    public int d = Integer.MAX_VALUE;
-    public int i = Integer.MAX_VALUE;
-    public int j = Integer.MAX_VALUE;
-    public boolean k = true;
-    public boolean l = true;
-
-    public acc() {
-        uu5 uu5Var = wu5.b;
-        fi9 fi9Var = fi9.e;
-        this.m = fi9Var;
-        this.n = fi9Var;
-        this.o = fi9Var;
-        this.p = 0;
-        this.q = fi9Var;
-        this.r = fi9Var;
-        this.s = 0;
-        this.t = Integer.MAX_VALUE;
-        this.u = Integer.MAX_VALUE;
-        this.v = fi9Var;
-        this.w = zbc.d;
-        this.x = false;
-        this.y = fi9Var;
-        this.z = 0;
-        this.A = true;
-        this.B = fi9Var;
-        this.C = 0;
-        this.D = false;
-        this.E = false;
-        this.F = false;
-        this.G = false;
-        this.H = new HashMap();
-        this.I = new HashSet();
+    static {
+        String str = nmc.a;
+        e = "0";
     }
 
-    public static fi9 e(String[] strArr) {
-        tu5 p = wu5.p();
-        for (String str : strArr) {
-            str.getClass();
-            p.c(gmc.U(str));
+    public acc(zbc... zbcVarArr) {
+        ii9 r = yu5.r(zbcVarArr);
+        this.b = r;
+        this.a = zbcVarArr.length;
+        int i = 0;
+        while (i < r.d) {
+            int i2 = i + 1;
+            for (int i3 = i2; i3 < r.d; i3++) {
+                if (((zbc) r.get(i)).equals(r.get(i3))) {
+                    jqd.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+                }
+            }
+            i = i2;
         }
-        return p.f();
     }
 
-    public void a(ybc ybcVar) {
-        this.H.put(ybcVar.a, ybcVar);
+    public final zbc a(int i) {
+        return (zbc) this.b.get(i);
     }
 
-    public bcc b() {
-        return new bcc(this);
+    public final int b(zbc zbcVar) {
+        int indexOf = this.b.indexOf(zbcVar);
+        if (indexOf >= 0) {
+            return indexOf;
+        }
+        return -1;
     }
 
-    public acc c() {
-        this.H.clear();
-        return this;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && acc.class == obj.getClass()) {
+                acc accVar = (acc) obj;
+                if (this.a == accVar.a && this.b.equals(accVar.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public final void d(bcc bccVar) {
-        this.a = bccVar.a;
-        this.b = bccVar.b;
-        this.c = bccVar.c;
-        this.d = bccVar.d;
-        this.e = bccVar.e;
-        this.f = bccVar.f;
-        this.g = bccVar.g;
-        this.h = bccVar.h;
-        this.i = bccVar.i;
-        this.j = bccVar.j;
-        this.k = bccVar.k;
-        this.l = bccVar.l;
-        this.n = bccVar.n;
-        this.m = bccVar.m;
-        this.o = bccVar.o;
-        this.p = bccVar.p;
-        this.q = bccVar.q;
-        this.s = bccVar.s;
-        this.r = bccVar.r;
-        this.t = bccVar.t;
-        this.u = bccVar.u;
-        this.v = bccVar.v;
-        this.w = bccVar.w;
-        this.x = bccVar.x;
-        this.y = bccVar.y;
-        this.z = bccVar.A;
-        this.A = bccVar.B;
-        this.B = bccVar.z;
-        this.C = bccVar.C;
-        this.D = bccVar.D;
-        this.E = bccVar.E;
-        this.F = bccVar.F;
-        this.G = bccVar.G;
-        this.I = new HashSet(bccVar.I);
-        this.H = new HashMap(bccVar.H);
+    public final int hashCode() {
+        int i = this.c;
+        if (i == 0) {
+            int hashCode = this.b.hashCode();
+            this.c = hashCode;
+            return hashCode;
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return this.b.toString();
     }
 }

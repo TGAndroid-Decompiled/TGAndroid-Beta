@@ -1,12 +1,11 @@
 package defpackage;
-public final class j0a extends rt6 {
+public final class j0a extends vs4 {
     @Override
-    public final boolean V0(dt6 dt6Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean W0(dt6 dt6Var) {
-        return false;
+    public final void g(hs4 hs4Var) {
+        gs4 a = hs4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = 8192;
+        super.g(new hs4(a));
     }
 }

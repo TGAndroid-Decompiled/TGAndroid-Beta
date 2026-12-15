@@ -14,7 +14,7 @@ public final class dx1 implements Runnable {
 
     @Override
     public final void run() {
-        yc7 yc7Var;
+        bd7 bd7Var;
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         boolean z = this.c;
@@ -40,17 +40,17 @@ public final class dx1 implements Runnable {
             default:
                 int i4 = ChatActivityEnterView.U7;
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
-                uw1 uw1Var = chatActivityEnterView2.o6;
+                vw1 vw1Var = chatActivityEnterView2.o6;
                 chatActivityEnterView2.N0 = System.currentTimeMillis();
                 boolean E1 = chatActivityEnterView2.E1(false, 0, 0, 0L, true);
-                if (!z && (yc7Var = chatActivityEnterView2.M0) != null) {
-                    yc7Var.f(!E1);
+                if (!z && (bd7Var = chatActivityEnterView2.M0) != null) {
+                    bd7Var.f(!E1);
                     chatActivityEnterView2.M0 = null;
                     return;
                 }
                 chatActivityEnterView2.n6 = !E1;
-                bm.r(uw1Var);
-                bm.g3(uw1Var, 500L);
+                bm.r(vw1Var);
+                bm.g3(vw1Var, 500L);
                 return;
         }
     }

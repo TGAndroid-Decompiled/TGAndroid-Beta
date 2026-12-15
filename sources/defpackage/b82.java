@@ -9,16 +9,16 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class b82 implements of9 {
+public final class b82 implements rf9 {
     public final byte a = 1;
-    public final rxb b;
+    public final yxb b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public b82(v82 v82Var, rxb rxbVar, b32 b32Var, Context context) {
+    public b82(v82 v82Var, yxb yxbVar, b32 b32Var, Context context) {
         this.c = v82Var;
-        this.b = rxbVar;
+        this.b = yxbVar;
         this.d = b32Var;
         this.e = context;
     }
@@ -40,36 +40,36 @@ public final class b82 implements of9 {
                 v82 v82Var = (v82) obj3;
                 b32 b32Var = (b32) obj2;
                 Context context = (Context) obj;
-                tm5 tm5Var = v82Var.P;
+                vm5 vm5Var = v82Var.P;
                 boolean[] zArr = v82Var.a0;
-                dnc dncVar = v82Var.Z0;
+                knc kncVar = v82Var.Z0;
                 k82 k82Var = v82Var.M;
                 t82 t82Var = v82Var.K;
-                lyb lybVar = v82Var.L;
+                syb sybVar = v82Var.L;
                 int i4 = v82Var.X0;
-                rxb rxbVar = this.b;
+                yxb yxbVar = this.b;
                 if (i == i4) {
-                    i13 i13Var = new i13(v82Var.getContext(), rxbVar);
-                    i13Var.b2 = new vv9(v82Var, (byte) 22);
+                    i13 i13Var = new i13(v82Var.getContext(), yxbVar);
+                    i13Var.b2 = new yv9(v82Var, (byte) 22);
                     ArrayList arrayList = v82Var.b1;
                     i13Var.T1 = null;
                     i13Var.f2 = new HashSet(arrayList);
                     i13Var.show();
                     return;
                 } else if (i == v82Var.U0) {
-                    q06 I = q06.I(b32Var.b, rxbVar, view);
+                    s06 I = s06.I(b32Var.b, yxbVar, view);
                     int i5 = 0;
                     while (true) {
                         int[] iArr = v82Var.f1;
                         if (i5 < iArr.length) {
                             int i6 = iArr[i5];
-                            r2c a = r2c.a(i6);
-                            int i7 = vxb.z8;
-                            xyb.x(v82Var, a, i7, rxbVar, PorterDuff.Mode.SRC_IN);
-                            I.a(0, a, fi6.G(i6 / 3600, "Hours", new Object[0]), null, i7, vxb.y8, new ml7(v82Var, i6, view, (byte) 16));
+                            z2c a = z2c.a(i6);
+                            int i7 = cyb.z8;
+                            ezb.x(v82Var, a, i7, yxbVar, PorterDuff.Mode.SRC_IN);
+                            I.a(0, a, hi6.G(i6 / 3600, "Hours", new Object[0]), null, i7, cyb.y8, new pl7(v82Var, i6, view, (byte) 16));
                             i5++;
                         } else {
-                            I.b(2131232116, fi6.M0(2131746773, null), new kp1(v82Var, context, view, rxbVar, (byte) 6), false);
+                            I.b(2131232116, hi6.M0(2131746773, null), new kp1(v82Var, context, view, yxbVar, (byte) 6), false);
                             I.t = false;
                             I.s = (short) 0;
                             I.c0();
@@ -80,44 +80,44 @@ public final class b82 implements of9 {
                     v82Var.d0();
                     return;
                 } else {
-                    boolean z4 = view instanceof tub;
-                    if (z4 || (view instanceof oq8)) {
+                    boolean z4 = view instanceof avb;
+                    if (z4 || (view instanceof rq8)) {
                         boolean z5 = v82Var.o0;
                         m82 m82Var = v82Var.O;
                         if (m82Var != null) {
                             m82Var.f();
                         }
-                        dnc[] dncVarArr = v82Var.a1;
-                        int length = dncVarArr.length;
+                        knc[] kncVarArr = v82Var.a1;
+                        int length = kncVarArr.length;
                         int i8 = 0;
                         while (true) {
                             if (i8 < length) {
-                                dnc dncVar2 = dncVarArr[i8];
+                                knc kncVar2 = kncVarArr[i8];
                                 int i9 = i2;
-                                if (i == dncVar2.b) {
-                                    boolean z6 = dncVar2.a;
+                                if (i == kncVar2.b) {
+                                    boolean z6 = kncVar2.a;
                                     z2 = !z6;
-                                    dncVar2.a = z2;
-                                    int i10 = dncVar.b;
-                                    v82 v82Var2 = (v82) dncVar.c;
+                                    kncVar2.a = z2;
+                                    int i10 = kncVar.b;
+                                    v82 v82Var2 = (v82) kncVar.c;
                                     t82 t82Var2 = v82Var2.K;
                                     if (i == i10) {
-                                        lybVar.setItemAnimator(k82Var);
-                                        int i11 = dncVar.b;
+                                        sybVar.setItemAnimator(k82Var);
+                                        int i11 = kncVar.b;
                                         if (i11 >= 0) {
-                                            bh9 M = v82Var2.L.M(i11);
+                                            eh9 M = v82Var2.L.M(i11);
                                             if (M != null) {
                                                 View view2 = M.a;
-                                                if (view2 instanceof oq8) {
-                                                    ((oq8) view2).setDivider(z2);
+                                                if (view2 instanceof rq8) {
+                                                    ((rq8) view2).setDivider(z2);
                                                 }
                                             }
-                                            t82Var2.g(dncVar.b);
+                                            t82Var2.g(kncVar.b);
                                         }
                                         if (!z6) {
-                                            t82Var2.p(dncVar.b + 1, i9);
+                                            t82Var2.p(kncVar.b + 1, i9);
                                         } else {
-                                            t82Var2.q(dncVar.b + i9, i9);
+                                            t82Var2.q(kncVar.b + i9, i9);
                                         }
                                         v82Var.C0();
                                     }
@@ -156,14 +156,14 @@ public final class b82 implements of9 {
                                         int i13 = v82Var.U0;
                                         v82Var.C0();
                                         if (i13 < 0) {
-                                            bh9 M2 = lybVar.M(v82Var.T0);
+                                            eh9 M2 = sybVar.M(v82Var.T0);
                                             if (M2 != null) {
                                                 View view3 = M2.a;
-                                                if (view3 instanceof oq8) {
-                                                    ((oq8) view3).setDivider(true);
+                                                if (view3 instanceof rq8) {
+                                                    ((rq8) view3).setDivider(true);
                                                 }
                                             }
-                                            lybVar.setItemAnimator(k82Var);
+                                            sybVar.setItemAnimator(k82Var);
                                             t82Var.p(v82Var.U0, 3);
                                         }
                                     } else {
@@ -171,13 +171,13 @@ public final class b82 implements of9 {
                                         v82Var.k0 = 0;
                                         int i14 = v82Var.U0;
                                         v82Var.C0();
-                                        lybVar.setItemAnimator(k82Var);
+                                        sybVar.setItemAnimator(k82Var);
                                         t82Var.q(i14, 3);
-                                        bh9 M3 = lybVar.M(v82Var.T0);
+                                        eh9 M3 = sybVar.M(v82Var.T0);
                                         if (M3 != null) {
                                             View view4 = M3.a;
-                                            if (view4 instanceof oq8) {
-                                                ((oq8) view4).setDivider(false);
+                                            if (view4 instanceof rq8) {
+                                                ((rq8) view4).setDivider(false);
                                             }
                                         }
                                     }
@@ -196,10 +196,10 @@ public final class b82 implements of9 {
                                     v82Var.C0();
                                     int i15 = v82Var.K0;
                                     if (i15 >= 0 && i12 < 0) {
-                                        lybVar.setItemAnimator(k82Var);
+                                        sybVar.setItemAnimator(k82Var);
                                         t82Var.i(v82Var.K0);
                                     } else if (i12 >= 0 && i15 < 0) {
-                                        lybVar.setItemAnimator(k82Var);
+                                        sybVar.setItemAnimator(k82Var);
                                         t82Var.s(i12);
                                     }
                                 } else if (i == v82Var.R0) {
@@ -216,11 +216,11 @@ public final class b82 implements of9 {
                                             }
                                         }
                                     }
-                                    int childCount = lybVar.getChildCount();
+                                    int childCount = sybVar.getChildCount();
                                     for (int i17 = 0; i17 < childCount; i17++) {
-                                        bh9 V = lybVar.V(lybVar.getChildAt(i17));
+                                        eh9 V = sybVar.V(sybVar.getChildAt(i17));
                                         if (V.f == 5) {
-                                            ((qq8) V.a).a.a(v82Var.n0, true);
+                                            ((tq8) V.a).a.a(v82Var.n0, true);
                                         }
                                     }
                                 } else if (i == v82Var.V0) {
@@ -228,7 +228,7 @@ public final class b82 implements of9 {
                                     v82Var.l0 = z2;
                                 } else if (i == v82Var.S0) {
                                     if (!v82Var.q0) {
-                                        lybVar.setItemAnimator(k82Var);
+                                        sybVar.setItemAnimator(k82Var);
                                         z2 = !v82Var.o0;
                                         v82Var.o0 = z2;
                                         int i18 = v82Var.A0;
@@ -243,16 +243,16 @@ public final class b82 implements of9 {
                                             v82Var.g0 = false;
                                             int i19 = v82Var.P0;
                                             if (i19 >= 0) {
-                                                bh9 M4 = lybVar.M(i19);
+                                                eh9 M4 = sybVar.M(i19);
                                                 if (M4 != null) {
-                                                    ((oq8) M4.a).setChecked(false);
+                                                    ((rq8) M4.a).setChecked(false);
                                                 } else {
                                                     t82Var.g(v82Var.P0);
                                                 }
                                             }
                                         } else {
                                             int i20 = v82Var.P0;
-                                            if (i20 >= 0 && lybVar.M(i20) == null) {
+                                            if (i20 >= 0 && sybVar.M(i20) == null) {
                                                 t82Var.g(v82Var.P0);
                                             }
                                         }
@@ -274,29 +274,29 @@ public final class b82 implements of9 {
                             }
                         }
                         if (v82Var.p0 && !v82Var.o0) {
-                            lybVar.getChildCount();
-                            tm5Var.a();
+                            sybVar.getChildCount();
+                            vm5Var.a();
                         }
                         for (int i22 = v82Var.F0; i22 < v82Var.F0 + v82Var.b0; i22++) {
-                            bh9 M5 = lybVar.M(i22);
+                            eh9 M5 = sybVar.M(i22);
                             if (M5 != null) {
                                 View view5 = M5.a;
-                                if (view5 instanceof qq8) {
-                                    qq8 qq8Var = (qq8) view5;
-                                    qq8Var.n(v82Var.o0, true);
-                                    qq8Var.r.a(zArr[i22 - v82Var.F0], z5);
-                                    if (qq8Var.getTop() > bm.M(40.0f) && i == v82Var.S0 && !v82Var.p0) {
-                                        tm5Var.setText(fi6.M0(2131746797, null));
-                                        tm5Var.c(qq8Var.getCheckBox());
+                                if (view5 instanceof tq8) {
+                                    tq8 tq8Var = (tq8) view5;
+                                    tq8Var.n(v82Var.o0, true);
+                                    tq8Var.r.a(zArr[i22 - v82Var.F0], z5);
+                                    if (tq8Var.getTop() > bm.M(40.0f) && i == v82Var.S0 && !v82Var.p0) {
+                                        vm5Var.setText(hi6.M0(2131746797, null));
+                                        vm5Var.c(tq8Var.getCheckBox());
                                         v82Var.p0 = true;
                                     }
                                 }
                             }
                         }
                         if (z4) {
-                            ((tub) view).setChecked(z2);
-                        } else if (view instanceof oq8) {
-                            ((oq8) view).setChecked(z2);
+                            ((avb) view).setChecked(z2);
+                        } else if (view instanceof rq8) {
+                            ((rq8) view).setChecked(z2);
                         }
                         v82Var.i0();
                         return;
@@ -305,19 +305,19 @@ public final class b82 implements of9 {
                 }
                 break;
             default:
-                j14 j14Var = (j14) obj3;
+                l14 l14Var = (l14) obj3;
                 ArrayList arrayList2 = (ArrayList) obj2;
                 e eVar = (e) obj;
-                v04 v04Var = j14Var.k1;
+                x04 x04Var = l14Var.k1;
                 if (arrayList2 != null && arrayList2.size() > 1) {
-                    if (SystemClock.elapsedRealtime() - j14Var.G1 >= 250) {
+                    if (SystemClock.elapsedRealtime() - l14Var.G1 >= 250) {
                         int i23 = 0;
                         while (true) {
-                            ArrayList[] arrayListArr = v04Var.c;
+                            ArrayList[] arrayListArr = x04Var.c;
                             if (i3 < arrayListArr.length) {
                                 int size = arrayListArr[i3].size();
-                                if (v04Var.c.length > 1) {
-                                    size = Math.min(j14Var.t1.J << 1, size);
+                                if (x04Var.c.length > 1) {
+                                    size = Math.min(l14Var.t1.J << 1, size);
                                 }
                                 i23 += size + 2;
                                 if (i >= i23) {
@@ -325,9 +325,9 @@ public final class b82 implements of9 {
                                 }
                             }
                         }
-                        ArrayList arrayList3 = v04Var.b;
+                        ArrayList arrayList3 = x04Var.b;
                         if (arrayList3 != null && i3 < arrayList3.size()) {
-                            tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) v04Var.b.get(i3);
+                            tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) x04Var.b.get(i3);
                         }
                         if (tL_messages_stickerSet != null && tL_messages_stickerSet.set != null) {
                             ArrayList arrayList4 = new ArrayList();
@@ -336,30 +336,30 @@ public final class b82 implements of9 {
                             tL_inputStickerSetID.id = stickerSet.id;
                             tL_inputStickerSetID.access_hash = stickerSet.access_hash;
                             arrayList4.add(tL_inputStickerSetID);
-                            new w04(j14Var, eVar, j14Var.getContext(), this.b, arrayList4).show();
+                            new y04(l14Var, eVar, l14Var.getContext(), this.b, arrayList4).show();
                             return;
                         }
                         return;
                     }
                     return;
                 }
-                o8 o8Var = j14Var.w1;
+                o8 o8Var = l14Var.w1;
                 if (o8Var != null) {
                     o8Var.d(true);
-                    j14Var.w1 = null;
+                    l14Var.w1 = null;
                     return;
-                } else if ((eVar instanceof gw1) && ((gw1) eVar).a0.getVisibility() == 0 && (view instanceof c14)) {
-                    bn bnVar = ((c14) view).c;
+                } else if ((eVar instanceof gw1) && ((gw1) eVar).a0.getVisibility() == 0 && (view instanceof e14)) {
+                    bn bnVar = ((e14) view).c;
                     try {
                         TLRPC.Document document = bnVar.document;
                         if (document == null) {
-                            document = qm.e(j14Var.a, bnVar.getDocumentId());
+                            document = qm.e(l14Var.a, bnVar.getDocumentId());
                         }
-                        SpannableString spannableString = new SpannableString(xa7.U(document));
+                        SpannableString spannableString = new SpannableString(ab7.U(document));
                         spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
                         ((gw1) eVar).a0.F0.getText().append((CharSequence) spannableString);
-                        j14Var.B0();
-                        j14Var.dismiss();
+                        l14Var.B0();
+                        l14Var.dismiss();
                     } catch (Exception unused) {
                     }
                     try {
@@ -374,10 +374,10 @@ public final class b82 implements of9 {
         }
     }
 
-    public b82(j14 j14Var, ArrayList arrayList, e eVar, rxb rxbVar) {
-        this.c = j14Var;
+    public b82(l14 l14Var, ArrayList arrayList, e eVar, yxb yxbVar) {
+        this.c = l14Var;
         this.d = arrayList;
         this.e = eVar;
-        this.b = rxbVar;
+        this.b = yxbVar;
     }
 }

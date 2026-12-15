@@ -1,30 +1,42 @@
 package defpackage;
-public final class axb implements Runnable {
-    public final byte a;
-    public final cxb b;
-    public final bxb c;
 
-    public axb(cxb cxbVar, bxb bxbVar, byte b) {
-        this.a = b;
-        this.b = cxbVar;
-        this.c = bxbVar;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+public class axb extends ViewSwitcher {
+    public final void a(CharSequence charSequence, boolean z, boolean z2) {
+        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
+            if (z) {
+                getNextView().setText(charSequence);
+                showNext();
+                return;
+            }
+            getCurrentView().setText(charSequence);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        bxb bxbVar = this.c;
-        cxb cxbVar = this.b;
-        switch (b) {
-            case 0:
-                cxbVar.a(bxbVar);
-                return;
-            case 1:
-                cxbVar.a(bxbVar);
-                return;
-            default:
-                cxbVar.a(bxbVar);
-                return;
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        if (view instanceof TextView) {
+            super.addView(view, i, layoutParams);
+        } else {
+            id8.h();
         }
+    }
+
+    @Override
+    public TextView getCurrentView() {
+        return (TextView) super.getCurrentView();
+    }
+
+    @Override
+    public TextView getNextView() {
+        return (TextView) super.getNextView();
+    }
+
+    public void setText(CharSequence charSequence) {
+        a(charSequence, true, false);
     }
 }

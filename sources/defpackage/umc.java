@@ -1,24 +1,4 @@
 package defpackage;
-
-import android.text.TextUtils;
-import java.util.regex.Pattern;
-public final class umc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static umc c;
-    public final kle a;
-
-    public umc(kle kleVar) {
-        this.a = kleVar;
-    }
-
-    public final boolean a(rb0 rb0Var) {
-        if (!TextUtils.isEmpty(rb0Var.c)) {
-            this.a.getClass();
-            if (rb0Var.f + rb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
+public interface umc {
+    void a(Object obj, Object obj2, Object obj3, Object obj4);
 }

@@ -1,53 +1,41 @@
 package defpackage;
-public final class f5b implements jmc {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final jmc c;
-    public final qmc d;
 
-    public f5b(qmc qmcVar, boolean[] zArr, jmc jmcVar) {
-        this.d = qmcVar;
-        this.b = zArr;
-        this.c = jmcVar;
+import java.util.ArrayList;
+public final class f5b implements Runnable {
+    public final byte a;
+    public final g5b b;
+
+    public f5b(g5b g5bVar, byte b) {
+        this.a = b;
+        this.b = g5bVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        String str = "failed";
-        qmc qmcVar = this.d;
-        jmc jmcVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
+        int i = 0;
+        g5b g5bVar = this.b;
         switch (b) {
             case 0:
-                if (qmcVar != null) {
-                    qmcVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (bool.booleanValue()) {
-                    str = "paid";
-                }
-                jmcVar.a(str, l);
+                g5bVar.r = false;
+                g5bVar.invalidate();
+                g5bVar.a();
+                g5bVar.c();
+                return;
+            case 1:
+                g5bVar.invalidate();
                 return;
             default:
-                zArr[0] = true;
-                if (bool.booleanValue()) {
-                    str = "paid";
+                g5bVar.setMessageCell(null);
+                ArrayList arrayList = g5bVar.K;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((db9) obj).y(true);
                 }
-                jmcVar.a(str, l);
-                if (qmcVar != null) {
-                    qmcVar.a(Boolean.TRUE);
-                    return;
-                }
+                arrayList.clear();
                 return;
         }
-    }
-
-    public f5b(boolean[] zArr, jmc jmcVar, qmc qmcVar) {
-        this.b = zArr;
-        this.c = jmcVar;
-        this.d = qmcVar;
     }
 }

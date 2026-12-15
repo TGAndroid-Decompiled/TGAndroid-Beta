@@ -1,24 +1,17 @@
 package defpackage;
+public final class s9e implements fz7 {
+    public static final s9e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-public final class s9e extends c4 {
-    public static final Parcelable.Creator<s9e> CREATOR = new y4e((byte) 21);
-    public final int a;
-    public final ConnectionConfiguration b;
-
-    public s9e(int i, ConnectionConfiguration connectionConfiguration) {
-        this.a = i;
-        this.b = connectionConfiguration;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        c9f.k(parcel, 3, this.b, i);
-        c9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

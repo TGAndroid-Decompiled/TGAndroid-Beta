@@ -1,43 +1,124 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.zip.CRC32;
-public abstract class btd {
-    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
+import android.os.Parcel;
+public final class btd extends ted {
+    public final hja b;
+    public final Class c;
 
-    public static long a(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    public btd(hja hjaVar) {
+        super("com.google.android.gms.cast.framework.ISessionManagerListener", (byte) 4);
+        this.b = hjaVar;
+        this.c = af1.class;
     }
 
-    public static void b(long j, byte[] bArr, int i) {
-        bArr[i] = (byte) (j >>> 24);
-        bArr[i + 1] = (byte) (j >>> 16);
-        bArr[i + 2] = (byte) (j >>> 8);
-        bArr[i + 3] = (byte) j;
-    }
-
-    public static boolean c(int i, String str, byte[] bArr) {
-        for (int i2 = 0; i2 < 4; i2++) {
-            if (bArr[i + i2] != str.charAt(i2)) {
+    @Override
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        boolean z = false;
+        Class cls = this.c;
+        hja hjaVar = this.b;
+        switch (i) {
+            case 1:
+                hz7 hz7Var = new hz7(hjaVar);
+                parcel2.writeNoException();
+                awd.d(parcel2, hz7Var);
+                return true;
+            case 2:
+                jr5 T = hz7.T(parcel.readStrongBinder());
+                awd.b(parcel);
+                aia aiaVar = (aia) hz7.U(T);
+                if (cls.isInstance(aiaVar) && hjaVar != null) {
+                    hjaVar.j((aia) cls.cast(aiaVar));
+                }
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                jr5 T2 = hz7.T(parcel.readStrongBinder());
+                String readString = parcel.readString();
+                awd.b(parcel);
+                aia aiaVar2 = (aia) hz7.U(T2);
+                if (cls.isInstance(aiaVar2) && hjaVar != null) {
+                    hjaVar.D((aia) cls.cast(aiaVar2), readString);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                jr5 T3 = hz7.T(parcel.readStrongBinder());
+                int readInt = parcel.readInt();
+                awd.b(parcel);
+                aia aiaVar3 = (aia) hz7.U(T3);
+                if (cls.isInstance(aiaVar3) && hjaVar != null) {
+                    hjaVar.y((aia) cls.cast(aiaVar3), readInt);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 5:
+                jr5 T4 = hz7.T(parcel.readStrongBinder());
+                awd.b(parcel);
+                aia aiaVar4 = (aia) hz7.U(T4);
+                if (cls.isInstance(aiaVar4) && hjaVar != null) {
+                    hjaVar.r((aia) cls.cast(aiaVar4));
+                }
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                jr5 T5 = hz7.T(parcel.readStrongBinder());
+                int readInt2 = parcel.readInt();
+                awd.b(parcel);
+                aia aiaVar5 = (aia) hz7.U(T5);
+                if (cls.isInstance(aiaVar5) && hjaVar != null) {
+                    hjaVar.f((aia) cls.cast(aiaVar5), readInt2);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 7:
+                jr5 T6 = hz7.T(parcel.readStrongBinder());
+                String readString2 = parcel.readString();
+                awd.b(parcel);
+                aia aiaVar6 = (aia) hz7.U(T6);
+                if (cls.isInstance(aiaVar6) && hjaVar != null) {
+                    hjaVar.C((aia) cls.cast(aiaVar6), readString2);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 8:
+                jr5 T7 = hz7.T(parcel.readStrongBinder());
+                int i2 = awd.a;
+                if (parcel.readInt() != 0) {
+                    z = true;
+                }
+                awd.b(parcel);
+                aia aiaVar7 = (aia) hz7.U(T7);
+                if (cls.isInstance(aiaVar7) && hjaVar != null) {
+                    hjaVar.u((aia) cls.cast(aiaVar7), z);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 9:
+                jr5 T8 = hz7.T(parcel.readStrongBinder());
+                int readInt3 = parcel.readInt();
+                awd.b(parcel);
+                aia aiaVar8 = (aia) hz7.U(T8);
+                if (cls.isInstance(aiaVar8) && hjaVar != null) {
+                    hjaVar.w((aia) cls.cast(aiaVar8), readInt3);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 10:
+                jr5 T9 = hz7.T(parcel.readStrongBinder());
+                int readInt4 = parcel.readInt();
+                awd.b(parcel);
+                aia aiaVar9 = (aia) hz7.U(T9);
+                if (cls.isInstance(aiaVar9) && hjaVar != null) {
+                    hjaVar.l((aia) cls.cast(aiaVar9), readInt4);
+                }
+                parcel2.writeNoException();
+                return true;
+            case 11:
+                parcel2.writeNoException();
+                parcel2.writeInt(12451000);
+                return true;
+            default:
                 return false;
-            }
         }
-        return true;
-    }
-
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
-        byte[] bArr2 = new byte[8];
-        b(bArr.length, bArr2, 0);
-        for (int i = 0; i < 4; i++) {
-            bArr2[i + 4] = (byte) str.charAt(i);
-        }
-        byteArrayOutputStream.write(bArr2, 0, 8);
-        byteArrayOutputStream.write(bArr, 0, bArr.length);
-        crc32.reset();
-        crc32.update(bArr2, 4, 4);
-        crc32.update(bArr, 0, bArr.length);
-        byte[] bArr3 = new byte[4];
-        b(crc32.getValue(), bArr3, 0);
-        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

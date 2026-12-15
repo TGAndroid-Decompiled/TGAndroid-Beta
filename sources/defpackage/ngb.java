@@ -1,25 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ngb {
-    public int a;
-    public View b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class ngb extends ImageReceiver {
+    public final Runnable[] K1;
+    public final ww0 L1;
 
-    public ngb() {
-        ConnectionsManager.generateClassGuid();
+    public ngb(Runnable[] runnableArr, ww0 ww0Var) {
+        super(null);
+        this.K1 = runnableArr;
+        this.L1 = ww0Var;
     }
 
-    public final void a(long j, View view, lgb lgbVar) {
-        int i = wkc.t0;
-        this.a = i;
-        this.b = view;
-        ij7 s1 = ij7.s1(i);
-        s1.O1().g0(j, true);
-        view.invalidate();
-        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
-        tL_stories_getPeerStories.peer = ij7.s1(this.a).j1(j);
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new hu2(this, j, view, lgbVar, s1, (byte) 3));
+    @Override
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        boolean h0 = super.h0(drawable, str, i, z, i2);
+        Runnable runnable = this.K1[0];
+        if (runnable != null) {
+            bm.r(runnable);
+            ((seb) this.L1.d).run();
+        }
+        bm.f3(new x8b(this, (byte) 12));
+        return h0;
     }
 }

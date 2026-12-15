@@ -1,55 +1,45 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class hd7 extends LinearLayout {
-    public static final int d = 0;
-    public final TextView[] a;
-    public final TextView[] b;
-    public final id7 c;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public final class hd7 extends aa2 {
+    public final ld7 B0;
 
-    public hd7(id7 id7Var, Context context) {
-        super(context);
-        float f;
-        this.c = id7Var;
-        this.a = new TextView[4];
-        this.b = new TextView[4];
-        setOrientation(1);
-        setPadding(bm.M(16.0f), 0, bm.M(16.0f), bm.M(16.0f));
-        for (int i = 0; i < 2; i++) {
-            LinearLayout i2 = ms9.i(context, 0);
-            for (int i3 = 0; i3 < 2; i3++) {
-                LinearLayout i4 = ms9.i(context, 1);
-                LinearLayout i5 = ms9.i(context, 0);
-                int i6 = (i << 1) + i3;
-                this.a[i6] = new TextView(context);
-                this.b[i6] = new TextView(context);
-                this.a[i6].setTypeface(bm.o());
-                this.a[i6].setTextSize(1, 17.0f);
-                this.b[i6].setTextSize(1, 13.0f);
-                this.b[i6].setGravity(3);
-                i5.addView(this.a[i6]);
-                i4.addView(i5);
-                i4.addView(this.b[i6]);
-                i2.addView(i4, x2f.l(1.0f, -1, -2));
-            }
-            if (i == 0) {
-                f = 16.0f;
-            } else {
-                f = 0.0f;
-            }
-            addView(i2, x2f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
+    public hd7(ld7 ld7Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = ld7Var;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        ld7 ld7Var = this.B0;
+        ld7Var.X.i0(ld7Var.c0.getAvatarImageView().getX(), ld7Var.c0.getAvatarImageView().getY(), ld7Var.c0.getAvatarImageView().getWidth(), ld7Var.c0.getAvatarImageView().getHeight());
+        if (ld7Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, ld7Var.X.r(), ld7Var.X.s());
+            ld7Var.X.h(canvas, null);
+            canvas.restore();
+        }
+        if (ld7Var.Y) {
+            int r = (int) (ld7Var.X.r() - (cyb.R0.getIntrinsicWidth() / 2));
+            int s = (int) (ld7Var.X.s() - (cyb.R0.getIntrinsicHeight() / 2));
+            Drawable drawable = cyb.R0;
+            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, cyb.R0.getIntrinsicHeight() + s);
+            cyb.R0.draw(canvas);
         }
     }
 
-    public final void a() {
-        for (int i = 0; i < 4; i++) {
-            TextView textView = this.a[i];
-            int i2 = vxb.A6;
-            id7 id7Var = this.c;
-            textView.setTextColor(vxb.u0(i2, id7Var.getResourceProvider()));
-            this.b[i].setTextColor(vxb.u0(vxb.t6, id7Var.getResourceProvider()));
-        }
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.K();
     }
 }

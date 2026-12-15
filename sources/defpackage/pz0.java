@@ -62,10 +62,10 @@ public final class pz0 extends View {
     public final RectF f0;
     private final Path g0;
     public final OverScroller h;
-    public mub h0;
+    public tub h0;
     public boolean i0;
-    public tv9 j0;
-    public jp3 k0;
+    public wv9 j0;
+    public lp3 k0;
     public final int n;
     public final int r;
     public int s;
@@ -91,9 +91,9 @@ public final class pz0 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         lz0 lz0Var = new lz0(this, this);
         this.w = lz0Var;
-        jrc.l(this, lz0Var);
+        rrc.l(this, lz0Var);
         setImportantForAccessibility(2);
-        brc.i(this, new mh0(this, (byte) 16));
+        jrc.i(this, new mh0(this, (byte) 16));
     }
 
     public static void g(ViewGroup viewGroup, float f, final y0 y0Var) {
@@ -274,7 +274,7 @@ public final class pz0 extends View {
         ArrayList arrayList;
         float f2;
         float scrollMin;
-        tv9 g0;
+        wv9 g0;
         int i;
         float f3;
         int i2;
@@ -303,16 +303,16 @@ public final class pz0 extends View {
             rectF2.offset(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
             canvas2.save();
             canvas2.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight() - this.s);
-            nz0 mo22d = this.b.mo22d();
+            nz0 mo23d = this.b.mo23d();
             float f10 = this.e;
             RectF rectF3 = this.f0;
-            float y = mo22d.y(canvas2, rectF2, f10, rectF3, f10);
+            float y = mo23d.y(canvas2, rectF2, f10, rectF3, f10);
             if (this.c != null) {
                 this.g0.rewind();
                 this.g0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.g0);
-                float z = a37.z(1.0f, this.e, bm.M(50.0f), rectF3.top);
+                float z = d37.z(1.0f, this.e, bm.M(50.0f), rectF3.top);
                 rectF2.set(rectF3.left, z, rectF3.right, bm.M(50.0f) + z);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
@@ -499,7 +499,7 @@ public final class pz0 extends View {
         int i12 = i6;
         canvas3.save();
         if (this.k0 == null) {
-            this.k0 = new jp3((byte) 8);
+            this.k0 = new lp3((byte) 8);
         }
         RectF rectF6 = bm.P;
         rectF6.set(0.0f, 0.0f, width, f23);
@@ -507,16 +507,16 @@ public final class pz0 extends View {
         canvas3.restore();
         canvas3.restore();
         if (this.h0 == null) {
-            this.h0 = new mub(fi6.M0(2131753086, null), 14.0f, bm.o());
+            this.h0 = new tub(hi6.M0(2131753086, null), 14.0f, bm.o());
         }
-        if (this.j0 == null || this.i0 != vxb.I.o()) {
-            boolean o = vxb.I.o();
+        if (this.j0 == null || this.i0 != cyb.I.o()) {
+            boolean o = cyb.I.o();
             this.i0 = o;
             if (o) {
-                g0 = vxb.g0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                g0 = cyb.g0(64, 64, 64, 64, 553648127, 872415231, 872415231);
                 this.j0 = g0;
             } else {
-                g0 = vxb.g0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                g0 = cyb.g0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
                 this.j0 = g0;
             }
             g0.setCallback(this);
@@ -612,7 +612,7 @@ public final class pz0 extends View {
             this.O = bitmapShader;
             paint.setShader(bitmapShader);
             ColorMatrix colorMatrix = new ColorMatrix();
-            if (vxb.I.o()) {
+            if (cyb.I.o()) {
                 f = 0.08f;
             } else {
                 f = 0.25f;

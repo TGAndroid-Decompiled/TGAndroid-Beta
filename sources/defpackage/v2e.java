@@ -1,16 +1,20 @@
 package defpackage;
-public final class v2e extends ked {
-    public rh0 b;
-    public final int c;
 
-    public v2e(rh0 rh0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = rh0Var;
-        this.c = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class v2e {
+    public static final int a = 0;
+
+    static {
+        v2e.class.getClassLoader();
     }
 
-    @Override
-    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v2e.d(int, android.os.Parcel, android.os.Parcel):boolean");
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

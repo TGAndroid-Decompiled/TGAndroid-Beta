@@ -1,19 +1,18 @@
 package defpackage;
 public final class nn4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
     public float g;
     public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final on4 l;
+    public float i;
+    public int j;
+    public final on4 k;
 
     public nn4(on4 on4Var) {
-        this.l = on4Var;
+        this.k = on4Var;
     }
 }

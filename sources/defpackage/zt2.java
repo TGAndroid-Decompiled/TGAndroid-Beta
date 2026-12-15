@@ -19,10 +19,10 @@ public abstract class zt2 {
                 num2 = (Integer) c.second;
             }
             yt2 yt2Var2 = new yt2(num2.intValue(), 1);
-            ?? ky3Var = new ky3();
-            ky3Var.c = yt2Var;
-            ky3Var.d = yt2Var2;
-            return ky3Var;
+            ?? my3Var = new my3();
+            my3Var.c = yt2Var;
+            my3Var.d = yt2Var2;
+            return my3Var;
         }
         return null;
     }

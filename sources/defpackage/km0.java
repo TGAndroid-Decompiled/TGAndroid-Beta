@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Color;
 public class km0 implements jm0 {
-    public final rxb a;
+    public final yxb a;
     public final int b;
     public final float c;
     public int d;
@@ -12,10 +12,10 @@ public class km0 implements jm0 {
     public int n;
     public int r;
 
-    public km0(rxb rxbVar, int i, float f) {
+    public km0(yxb yxbVar, int i, float f) {
         this.n = -1;
-        this.r = xyb.b;
-        this.a = rxbVar;
+        this.r = ezb.b;
+        this.a = yxbVar;
         this.b = i;
         this.c = f;
         d();
@@ -24,7 +24,7 @@ public class km0 implements jm0 {
     @Override
     public int A0() {
         a();
-        if (b() && Color.alpha(vxb.u0(this.n, this.a)) != 0) {
+        if (b() && Color.alpha(cyb.u0(this.n, this.a)) != 0) {
             return 0;
         }
         return this.h;
@@ -55,27 +55,27 @@ public class km0 implements jm0 {
     @Override
     public int M() {
         a();
-        if (b() && Color.alpha(vxb.u0(this.n, this.a)) != 0) {
+        if (b() && Color.alpha(cyb.u0(this.n, this.a)) != 0) {
             return 0;
         }
         return this.f;
     }
 
     public final void a() {
-        if (this.r != xyb.b) {
+        if (this.r != ezb.b) {
             d();
         }
     }
 
     public final boolean b() {
-        if (this.n >= 0 && vxb.g1(this.a)) {
+        if (this.n >= 0 && cyb.g1(this.a)) {
             return true;
         }
         return false;
     }
 
     public boolean c() {
-        if (bm.B(vxb.u0(this.b, this.a)) < 0.721f) {
+        if (bm.B(cyb.u0(this.b, this.a)) < 0.721f) {
             return true;
         }
         return false;
@@ -87,8 +87,8 @@ public class km0 implements jm0 {
     }
 
     public final void d() {
-        this.r = xyb.b;
-        this.d = vxb.p1(this.c, vxb.u0(this.b, this.a));
+        this.r = ezb.b;
+        this.d = cyb.p1(this.c, cyb.u0(this.b, this.a));
         if (c()) {
             this.f = 687865855;
             this.h = 352321535;
@@ -103,7 +103,7 @@ public class km0 implements jm0 {
     @Override
     public final int g1() {
         if (b()) {
-            return vxb.u0(vxb.sa, this.a);
+            return cyb.u0(cyb.sa, this.a);
         }
         return 0;
     }
@@ -112,7 +112,7 @@ public class km0 implements jm0 {
     public int h1() {
         a();
         if (b()) {
-            return vxb.u0(vxb.ra, this.a);
+            return cyb.u0(cyb.ra, this.a);
         }
         return this.e;
     }
@@ -120,12 +120,12 @@ public class km0 implements jm0 {
     @Override
     public final int j0() {
         if (b()) {
-            return vxb.u0(this.n, this.a);
+            return cyb.u0(this.n, this.a);
         }
         return 0;
     }
 
-    public km0(int i, rxb rxbVar) {
-        this(rxbVar, i, we6.e(262144) ? 0.85f : 0.76f);
+    public km0(int i, yxb yxbVar) {
+        this(yxbVar, i, ye6.e(262144) ? 0.85f : 0.76f);
     }
 }

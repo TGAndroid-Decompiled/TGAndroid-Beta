@@ -1,5 +1,4 @@
 package defpackage;
-public final class sqd {
-    public final Object a = new Object();
-    public long b = Long.MIN_VALUE;
+public abstract class sqd {
+    public static final yk9 a = new yk9("NO_OWNER", (byte) 1);
 }

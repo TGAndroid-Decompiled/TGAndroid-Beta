@@ -1,139 +1,68 @@
 package defpackage;
-
-import sun.misc.Unsafe;
-public final class lff extends bkc {
-    public final byte b;
-
-    public lff(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (pff.g) {
-                    return pff.n(j, obj);
-                }
-                return pff.o(j, obj);
-            default:
-                if (pff.g) {
-                    return pff.n(j, obj);
-                }
-                return pff.o(j, obj);
-        }
-    }
-
-    @Override
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (pff.g) {
-                    pff.h(j, obj, b);
-                    return;
-                } else {
-                    pff.j(obj, j, b);
-                    return;
-                }
-            default:
-                if (pff.g) {
-                    pff.h(j, obj, b);
-                    return;
-                } else {
-                    pff.j(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (pff.g) {
-                    pff.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    pff.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (pff.g) {
-                    pff.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    pff.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (pff.g) {
-                    if (pff.n(j, obj) == 0) {
-                        return false;
+public abstract class lff {
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = xff.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
+            while (true) {
+                i2 = b - 1;
+                int i8 = iArr[i2];
+                i3 = i8 & i;
+                if ((i8 & i5) != i6 || !lhf.a(obj, objArr[i2]) || (objArr2 != null && !lhf.a(obj2, objArr2[i2]))) {
+                    if (i3 == 0) {
+                        break;
                     }
-                } else if (pff.o(j, obj) == 0) {
-                    return false;
+                    i7 = i2;
+                    b = i3;
                 }
-                return true;
-            default:
-                if (pff.g) {
-                    if (pff.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (pff.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
+            }
+            if (i7 == -1) {
+                d(i4, i3, obj3);
+                return i2;
+            }
+            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
+            return i2;
         }
+        return -1;
     }
 
-    @Override
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
+    public static int b(int i, Object obj) {
+        if (obj instanceof byte[]) {
+            return ((byte[]) obj)[i] & 255;
         }
+        if (obj instanceof short[]) {
+            return (char) ((short[]) obj)[i];
+        }
+        return ((int[]) obj)[i];
     }
 
-    @Override
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            if (i <= 256) {
+                return new byte[i];
+            }
+            if (i <= 65536) {
+                return new short[i];
+            }
+            return new int[i];
+        }
+        gi6.j(ps9.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
         }
     }
 }

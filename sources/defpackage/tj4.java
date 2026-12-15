@@ -1,53 +1,53 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-public final class tj4 implements pf9, qf9 {
-    public final dk4 a;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+public interface tj4 {
+    boolean G();
 
-    public tj4(dk4 dk4Var) {
-        this.a = dk4Var;
-    }
+    boolean K();
 
-    @Override
-    public final boolean c(int i, View view) {
-        dk4 dk4Var = this.a;
-        if (dk4Var.K.b() && !dk4Var.n && dk4Var.K.f((bk4) view)) {
-            dk4Var.G.i1(true);
-            return true;
-        }
-        return false;
-    }
+    float getBlurAngle();
 
-    @Override
-    public final void g(float f, float f2, int i, View view) {
-        yj4 yj4Var;
-        dk4 dk4Var = this.a;
-        if (dk4Var.K.b()) {
-            bk4 bk4Var = (bk4) view;
-            if (dk4Var.n) {
-                if (i != 0) {
-                    int M = bm.M(6.0f);
-                    RectF rectF = bk4Var.f;
-                    float f3 = M;
-                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
-                        dk4Var.K.v(bk4Var.b.a);
-                    }
-                }
-            } else if (i == dk4Var.L && (yj4Var = dk4Var.K) != null) {
-                yj4Var.d();
-            } else {
-                dk4Var.i(bk4Var.b, i);
-            }
-        }
-    }
+    float getBlurExcludeBlurSize();
 
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
+    PointF getBlurExcludePoint();
 
-    @Override
-    public final void l(View view, float f, float f2) {
-    }
+    float getBlurExcludeSize();
+
+    int getBlurType();
+
+    float getContrastValue();
+
+    float getEnhanceValue();
+
+    float getExposureValue();
+
+    float getFadeValue();
+
+    float getGrainValue();
+
+    float getHighlightsValue();
+
+    float getSaturationValue();
+
+    float getShadowsValue();
+
+    float getSharpenValue();
+
+    float getSoftenSkinValue();
+
+    int getTintHighlightsColor();
+
+    float getTintHighlightsIntensityValue();
+
+    int getTintShadowsColor();
+
+    float getTintShadowsIntensityValue();
+
+    float getVignetteValue();
+
+    float getWarmthValue();
+
+    ByteBuffer j();
 }

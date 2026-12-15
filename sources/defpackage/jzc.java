@@ -1,27 +1,15 @@
 package defpackage;
+public final class jzc extends m35 {
+    public final li2 E;
 
-import android.animation.ValueAnimator;
-public final class jzc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final z0d b;
-
-    public jzc(z0d z0dVar, byte b) {
-        this.a = b;
-        this.b = z0dVar;
+    public jzc(li2 li2Var, li2 li2Var2) {
+        super(li2Var, 1.0f);
+        this.E = li2Var2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        z0d z0dVar = this.b;
-        switch (b) {
-            case 0:
-                z0dVar.T0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                z0dVar.Q0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z0dVar.c1();
-                return;
-        }
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.E.invalidate();
     }
 }

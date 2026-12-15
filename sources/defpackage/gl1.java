@@ -1,20 +1,20 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class gl1 extends es5 {
+public final class gl1 extends gs5 {
     public final String b;
     public final boolean c;
     public final boolean d;
     public final String[] e;
-    public final es5[] f;
+    public final gs5[] f;
 
-    public gl1(String str, boolean z, boolean z2, String[] strArr, es5[] es5VarArr) {
+    public gl1(String str, boolean z, boolean z2, String[] strArr, gs5[] gs5VarArr) {
         super("CTOC");
         this.b = str;
         this.c = z;
         this.d = z2;
         this.e = strArr;
-        this.f = es5VarArr;
+        this.f = gs5VarArr;
     }
 
     public final boolean equals(Object obj) {

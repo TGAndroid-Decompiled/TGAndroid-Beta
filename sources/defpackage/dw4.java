@@ -1,3 +1,3 @@
 package defpackage;
-public interface dw4 extends fw4 {
+public interface dw4 extends hw4 {
 }

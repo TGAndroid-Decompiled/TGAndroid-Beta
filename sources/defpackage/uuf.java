@@ -1,7 +1,17 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class uuf extends Binder implements vuf, IInterface {
-    public static final int a = 0;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class uuf {
+    public static final Charset a;
+    public static final byte[] b;
+
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+    }
 }

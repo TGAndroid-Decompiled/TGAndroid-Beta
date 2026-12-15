@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class qe5 implements ViewTreeObserver.OnPreDrawListener {
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class qe5 implements DialogInterface.OnShowListener {
     public final byte a;
-    public final sf5 b;
+    public final de b;
+    public final EditTextBoldCursor c;
+    public final Object d;
 
-    public qe5(sf5 sf5Var, byte b) {
+    public qe5(Object obj, de deVar, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = sf5Var;
+        this.d = obj;
+        this.b = deVar;
+        this.c = editTextBoldCursor;
     }
 
     @Override
-    public final boolean onPreDraw() {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        sf5 sf5Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        de deVar = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                sf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                sf5Var.P3.h(null);
-                bm.Y3(sf5Var.a4);
-                sf5Var.b.requestLayout();
-                return false;
+                ((we5) obj).b.f1(null, deVar, editTextBoldCursor, true);
+                return;
             default:
-                sf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                sf5Var.P3.h(null);
-                bm.Y3(sf5Var.a4);
-                sf5Var.b.requestLayout();
-                return false;
+                ((re5) obj).n1.b.f1(null, deVar, editTextBoldCursor, true);
+                return;
         }
     }
 }

@@ -3,8 +3,8 @@ package defpackage;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 public final class wj1 extends ng0 {
-    public su5 i;
-    public su5 j;
+    public uu5 i;
+    public uu5 j;
 
     @Override
     public final void d(ByteBuffer byteBuffer) {
@@ -12,14 +12,14 @@ public final class wj1 extends ng0 {
         boolean z;
         int i2;
         int i3;
-        su5 su5Var = this.j;
-        su5Var.getClass();
+        uu5 uu5Var = this.j;
+        uu5Var.getClass();
         int position = byteBuffer.position();
         int limit = byteBuffer.limit();
         ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
         while (position < limit) {
-            for (int i4 = 0; i4 < su5Var.b; i4++) {
-                int u = (gmc.u(this.b.c) * su5Var.b(i4)) + position;
+            for (int i4 = 0; i4 < uu5Var.b; i4++) {
+                int u = (nmc.u(this.b.c) * uu5Var.b(i4)) + position;
                 int i5 = this.b.c;
                 if (i5 != 2) {
                     if (i5 != 3) {
@@ -32,7 +32,7 @@ public final class wj1 extends ng0 {
                                                 if (i5 != 1879048192) {
                                                     if (i5 != 1895825408) {
                                                         if (i5 != 1912602624) {
-                                                            oad.d(this.b.c, "Unexpected encoding: ");
+                                                            xad.d(this.b.c, "Unexpected encoding: ");
                                                             return;
                                                         }
                                                     }
@@ -63,11 +63,11 @@ public final class wj1 extends ng0 {
                             } else {
                                 z = true;
                             }
-                            a7f.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
+                            k7f.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
                             if (l.remaining() < 3) {
                                 z2 = false;
                             }
-                            a7f.f(z2);
+                            k7f.f(z2);
                             if (l.order() == byteOrder) {
                                 i2 = (i6 & 16711680) >> 16;
                             } else {
@@ -100,20 +100,20 @@ public final class wj1 extends ng0 {
         boolean z;
         boolean z2;
         int i = s30Var.c;
-        su5 su5Var = this.i;
-        if (su5Var == null) {
+        uu5 uu5Var = this.i;
+        if (uu5Var == null) {
             return s30.e;
         }
         int i2 = s30Var.b;
-        if (gmc.N(i)) {
-            int i3 = su5Var.b;
+        if (nmc.N(i)) {
+            int i3 = uu5Var.b;
             if (i2 != i3) {
                 z = true;
             } else {
                 z = false;
             }
             for (int i4 = 0; i4 < i3; i4++) {
-                int b = su5Var.b(i4);
+                int b = uu5Var.b(i4);
                 if (b < i2) {
                     if (b != i4) {
                         z2 = true;
@@ -122,7 +122,7 @@ public final class wj1 extends ng0 {
                     }
                     z |= z2;
                 } else {
-                    throw new v30("Channel map (" + su5Var + ") trying to access non-existent input channel.", s30Var);
+                    throw new v30("Channel map (" + uu5Var + ") trying to access non-existent input channel.", s30Var);
                 }
             }
             if (z) {

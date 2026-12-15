@@ -1,17 +1,26 @@
 package defpackage;
-public final class kme implements cz7 {
-    public static final kme a = new Object();
+public final class kme extends lje {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    public kme(int i, int i2, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        ohf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

@@ -6,39 +6,39 @@ import android.view.ViewParent;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
-public final class zi1 extends FrameLayout implements oxb {
-    public final rxb a;
-    public final lyb b;
-    public final lb6 c;
+public final class zi1 extends FrameLayout implements vxb {
+    public final yxb a;
+    public final syb b;
+    public final nb6 c;
     public final int d;
     public int e;
 
-    public zi1(int i, rxb rxbVar, Activity activity) {
+    public zi1(int i, yxb yxbVar, Activity activity) {
         super(activity);
         this.d = i;
-        this.a = rxbVar;
-        lyb lybVar = new lyb(activity, rxbVar, (byte) 1);
-        this.b = lybVar;
-        lybVar.setPadding(bm.M(6.0f), bm.M(5.0f), bm.M(6.0f), 0);
-        lybVar.setClipToPadding(false);
-        lybVar.setAdapter(new xi1(this, activity, rxbVar, i));
-        lb6 lb6Var = new lb6();
-        this.c = lb6Var;
-        lb6Var.i1(0);
-        lybVar.setLayoutManager(lb6Var);
-        addView(lybVar, x2f.c(-1.0f, -1));
+        this.a = yxbVar;
+        syb sybVar = new syb(activity, yxbVar, (byte) 1);
+        this.b = sybVar;
+        sybVar.setPadding(bm.M(6.0f), bm.M(5.0f), bm.M(6.0f), 0);
+        sybVar.setClipToPadding(false);
+        sybVar.setAdapter(new xi1(this, activity, yxbVar, i));
+        nb6 nb6Var = new nb6();
+        this.c = nb6Var;
+        nb6Var.i1(0);
+        sybVar.setLayoutManager(nb6Var);
+        addView(sybVar, h3f.c(-1.0f, -1));
     }
 
     public final void a(int i, boolean z) {
-        yi7 yi7Var = ij7.s1(this.d).H3;
+        bj7 bj7Var = lj7.s1(this.d).H3;
         int i2 = 0;
-        if (yi7Var != null) {
-            ArrayList arrayList = yi7Var.c;
+        if (bj7Var != null) {
+            ArrayList arrayList = bj7Var.c;
             int i3 = 0;
             while (true) {
                 if (i3 >= arrayList.size()) {
                     break;
-                } else if (((xi7) arrayList.get(i3)).c == i) {
+                } else if (((aj7) arrayList.get(i3)).c == i) {
                     i2 = i3;
                     break;
                 } else {
@@ -70,7 +70,7 @@ public final class zi1 extends FrameLayout implements oxb {
 
     @Override
     public final void updateColors() {
-        bm.e0(this.b, new y0(this, ij7.s1(this.d).H3, (byte) 16));
+        bm.e0(this.b, new y0(this, lj7.s1(this.d).H3, (byte) 16));
     }
 
     @Override

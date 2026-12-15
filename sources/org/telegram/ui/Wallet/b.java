@@ -16,7 +16,7 @@ public final class b {
     public boolean j;
     public boolean l;
     public final c n;
-    public final jcc a = new jcc();
+    public final qcc a = new qcc();
     public final ArrayList b = new ArrayList();
     public final ArrayList c = new ArrayList();
     public final HashSet d = new HashSet();
@@ -44,7 +44,7 @@ public final class b {
         String optString = jSONObject.optString("lt", "");
         String optString2 = jSONObject.optString("hash", "");
         if (!TextUtils.isEmpty(optString) && !TextUtils.isEmpty(optString2)) {
-            return go4.p(optString, ":", optString2);
+            return io4.p(optString, ":", optString2);
         }
         return null;
     }
@@ -188,7 +188,7 @@ public final class b {
                                     jSONObject3 = (JSONObject) arrayList.get(0);
                                 }
                                 long parseLong = Long.parseLong(jSONObject3.getString("value"));
-                                if (!z2 || parseLong >= ij7.s1(cVar.a).n4.y0.f()) {
+                                if (!z2 || parseLong >= lj7.s1(cVar.a).n4.y0.f()) {
                                     TL_wallet.walletTransaction wallettransaction = new TL_wallet.walletTransaction();
                                     String k = k(jSONObject);
                                     wallettransaction.id = k;
@@ -318,7 +318,7 @@ public final class b {
         gettransactions.limit = 10;
         gettransactions.offset = "";
         this.j = true;
-        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new tc((byte) 0), new x85(this, gettransactions, (byte) 1));
+        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new tc((byte) 0), new z85(this, gettransactions, (byte) 1));
     }
 
     public final void i() {
@@ -331,21 +331,21 @@ public final class b {
         gettransactions.limit = 10;
         gettransactions.offset = this.h;
         this.l = true;
-        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new tc((byte) 0), new x85(this, gettransactions, (byte) 0));
+        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new tc((byte) 0), new z85(this, gettransactions, (byte) 0));
     }
 
     public final void j() {
         c cVar = this.n;
-        ov7.f(cVar.a).k(ov7.f4, this, cVar);
+        rv7.f(cVar.a).k(rv7.f4, this, cVar);
     }
 
     public final void l() {
         int i;
         TL_wallet.WalletTransactionPeer walletTransactionPeer;
         String str;
-        jcc jccVar = this.a;
-        HashMap hashMap = jccVar.b;
-        HashSet hashSet = jccVar.a;
+        qcc qccVar = this.a;
+        HashMap hashMap = qccVar.b;
+        HashSet hashSet = qccVar.a;
         c cVar = this.n;
         ArrayList arrayList = cVar.p;
         cVar.w0(arrayList);
@@ -373,9 +373,9 @@ public final class b {
                             wallettransaction2.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
                         }
                         arrayList.remove(size);
-                        a95 a95Var = (a95) cVar.u.remove(wallettransaction);
-                        if (a95Var != null) {
-                            a95Var.c();
+                        c95 c95Var = (c95) cVar.u.remove(wallettransaction);
+                        if (c95Var != null) {
+                            c95Var.c();
                         }
                     }
                 }
@@ -408,6 +408,6 @@ public final class b {
             }
         }
         hashMap.clear();
-        jccVar.b(4, new ArrayList(hashSet));
+        qccVar.b(4, new ArrayList(hashSet));
     }
 }

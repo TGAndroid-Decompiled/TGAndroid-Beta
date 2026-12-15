@@ -1,3 +1,10 @@
 package defpackage;
-public final class jq5 extends lq5 {
+public final class jq5 {
+    public final double a;
+    public final double b;
+
+    public jq5(double d, double d2) {
+        this.a = d;
+        this.b = d2;
+    }
 }

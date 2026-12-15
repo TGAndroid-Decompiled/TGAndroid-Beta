@@ -1,54 +1,40 @@
 package defpackage;
 public abstract class ehf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ei6.j(ms9.j(i2, "negative size: "));
-                return;
+    public void a(off offVar, off offVar2) {
+        offVar.b = offVar2;
+    }
+
+    public void b(off offVar, Thread thread) {
+        offVar.a = thread;
+    }
+
+    public boolean c(okf okfVar, wre wreVar, wre wreVar2) {
+        synchronized (okfVar) {
+            if (okfVar.b == wreVar) {
+                okfVar.b = wreVar2;
+                return true;
             }
-            a = hhf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = hhf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            return false;
         }
-        throw new IndexOutOfBoundsException(a);
     }
 
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        tu3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = hhf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
+    public boolean d(okf okfVar, Object obj, Object obj2) {
+        synchronized (okfVar) {
+            if (okfVar.a == obj) {
+                okfVar.a = obj2;
+                return true;
             }
-        } else {
-            d = d(i, i3, "start index");
+            return false;
         }
-        throw new IndexOutOfBoundsException(d);
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return hhf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public boolean e(okf okfVar, off offVar, off offVar2) {
+        synchronized (okfVar) {
+            if (okfVar.c == offVar) {
+                okfVar.c = offVar2;
+                return true;
+            }
+            return false;
         }
-        if (i2 >= 0) {
-            return hhf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ei6.j(ms9.j(i2, "negative size: "));
-        return null;
     }
 }

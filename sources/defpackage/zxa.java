@@ -1,128 +1,291 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
-import android.media.Spatializer;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.List;
-public final class zxa {
-    public final Spatializer a;
-    public final boolean b;
-    public final Handler c;
-    public final yxa d;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+public final class zxa extends SpannableStringBuilder {
+    public final Class a;
+    public final ArrayList b;
 
-    public zxa(Context context, Runnable runnable, Boolean bool) {
-        AudioManager e;
-        boolean z;
-        if (context == null) {
-            e = null;
-        } else {
-            e = q10.e(context);
-        }
-        if (e != null && (bool == null || !bool.booleanValue())) {
-            Spatializer spatializer = e.getSpatializer();
-            this.a = spatializer;
-            if (spatializer.getImmersiveAudioLevel() != 0) {
-                z = true;
+    public zxa(Class cls, CharSequence charSequence) {
+        super(charSequence);
+        this.b = new ArrayList();
+        x7f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
+    }
+
+    public final void a() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((yxa) arrayList.get(i)).b.incrementAndGet();
+                i++;
             } else {
-                z = false;
+                return;
             }
-            this.b = z;
-            Looper myLooper = Looper.myLooper();
-            myLooper.getClass();
-            Handler handler = new Handler(myLooper);
-            this.c = handler;
-            yxa yxaVar = new yxa(runnable);
-            this.d = yxaVar;
-            spatializer.addOnSpatializerStateChangedListener(new q50(handler, (byte) 0), yxaVar);
-            return;
         }
-        this.a = null;
-        this.b = false;
-        this.c = null;
-        this.d = null;
     }
 
-    public final boolean a(y00 y00Var, fs4 fs4Var) {
-        int i;
-        if (this.a == null || !this.b || !c() || !d()) {
+    @Override
+    public final Editable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    public final void b() {
+        e();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((yxa) arrayList.get(i)).onTextChanged(this, 0, length(), length());
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final yxa c(Object obj) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                yxa yxaVar = (yxa) arrayList.get(i);
+                if (yxaVar.a == obj) {
+                    return yxaVar;
+                }
+                i++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final boolean d(Object obj) {
+        if (obj != null) {
+            if (this.a == obj.getClass()) {
+                return true;
+            }
             return false;
-        }
-        String str = fs4Var.t;
-        int i2 = fs4Var.N;
-        if (Objects.equals(str, "audio/eac3-joc")) {
-            if (i2 == 16) {
-                i = 12;
-            }
-            i = i2;
-        } else if (Objects.equals(str, "audio/iamf")) {
-            if (i2 == -1) {
-                i = 6;
-            }
-            i = i2;
-        } else {
-            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
-                i = 24;
-            }
-            i = i2;
-        }
-        int i3 = fs4Var.O;
-        if (i3 == -1 || i2 != i) {
-            i3 = gmc.t(i);
-        }
-        if (i3 == 0) {
-            return false;
-        }
-        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
-        int i4 = fs4Var.P;
-        if (i4 != -1) {
-            channelMask.setSampleRate(i4);
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.canBeSpatialized(y00Var.b(), channelMask.build());
-    }
-
-    public final List b() {
-        if (this.a != null && this.b && c() && d()) {
-            if (Build.VERSION.SDK_INT >= 36) {
-                Spatializer spatializer = this.a;
-                spatializer.getClass();
-                return spatializer.getSpatializedChannelMasks();
-            }
-            return wu5.u(252);
-        }
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
-    }
-
-    public final boolean c() {
-        Spatializer spatializer = this.a;
-        if (spatializer != null && spatializer.isAvailable()) {
-            return true;
         }
         return false;
     }
 
-    public final boolean d() {
-        Spatializer spatializer = this.a;
-        if (spatializer != null && spatializer.isEnabled()) {
-            return true;
-        }
-        return false;
+    @Override
+    public final Editable delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
     }
 
     public final void e() {
-        yxa yxaVar;
-        Handler handler;
-        Spatializer spatializer = this.a;
-        if (spatializer != null && (yxaVar = this.d) != null && (handler = this.c) != null) {
-            spatializer.removeOnSpatializerStateChangedListener(yxaVar);
-            handler.removeCallbacksAndMessages(null);
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((yxa) arrayList.get(i)).b.decrementAndGet();
+                i++;
+            } else {
+                return;
+            }
         }
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        yxa c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        yxa c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        yxa c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        if (this.a == cls) {
+            yxa[] yxaVarArr = (yxa[]) super.getSpans(i, i2, yxa.class);
+            Object[] objArr = (Object[]) Array.newInstance(cls, yxaVarArr.length);
+            for (int i3 = 0; i3 < yxaVarArr.length; i3++) {
+                objArr[i3] = yxaVarArr[i3].a;
+            }
+            return objArr;
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? yxa.class : yxa.class);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        yxa yxaVar;
+        if (d(obj)) {
+            yxaVar = c(obj);
+            if (yxaVar != null) {
+                obj = yxaVar;
+            }
+        } else {
+            yxaVar = null;
+        }
+        super.removeSpan(obj);
+        if (yxaVar != null) {
+            this.b.remove(yxaVar);
+        }
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
+        a();
+        super.replace(i, i2, charSequence);
+        e();
+        return this;
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        if (d(obj)) {
+            yxa yxaVar = new yxa(obj);
+            this.b.add(yxaVar);
+            obj = yxaVar;
+        }
+        super.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return new zxa(this.a, this, i, i2);
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final Editable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Editable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        replace(i, i2, charSequence, i3, i4);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence) {
+        replace(i, i2, charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
+        super.append(charSequence, obj, i);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        a();
+        super.replace(i, i2, charSequence, i3, i4);
+        e();
+        return this;
+    }
+
+    public zxa(Class cls, zxa zxaVar, int i, int i2) {
+        super(zxaVar, i, i2);
+        this.b = new ArrayList();
+        x7f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
     }
 }

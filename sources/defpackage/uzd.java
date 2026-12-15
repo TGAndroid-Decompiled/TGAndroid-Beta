@@ -1,7 +1,17 @@
 package defpackage;
+public final class uzd implements fz7 {
+    public static final uzd a = new Object();
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface uzd extends List, RandomAccess {
-    uzd f(int i);
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

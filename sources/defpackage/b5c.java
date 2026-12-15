@@ -1,39 +1,22 @@
 package defpackage;
-public enum b5c extends t6c {
+public enum b5c extends a7c {
     public b5c() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        y4c y4cVar = t6c.S;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        if (d != 65535) {
-                            d4cVar.f(d);
-                            d4cVar.c = y4cVar;
-                            return;
-                        }
-                        d4cVar.l(this);
-                        d4cVar.c = t6c.a;
-                        return;
-                    }
-                    d4cVar.f(d);
-                    d4cVar.c = t6c.f;
-                    return;
-                }
-                d4cVar.f(d);
-                d4cVar.c = t6c.V;
-                return;
-            }
-            d4cVar.f(d);
-            return;
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            k4cVar.e();
+            k4cVar.h.append(ul1Var.i());
+            k4cVar.h("<" + ul1Var.i());
+            k4cVar.a(a7c.R);
+        } else if (ul1Var.m('/')) {
+            k4cVar.e();
+            k4cVar.a(a7c.P);
+        } else {
+            k4cVar.f('<');
+            k4cVar.c = a7c.L;
         }
-        d4cVar.m(this);
-        d4cVar.f((char) 65533);
-        d4cVar.c = y4cVar;
     }
 }

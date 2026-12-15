@@ -1,13 +1,17 @@
 package defpackage;
-public final class gle {
-    public final Throwable a;
+public final class gle implements fz7 {
+    public static final gle a = new Object();
 
     static {
-        new gle(new j2("Failure occurred while trying to finish a future.", (byte) 3));
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
     }
 
-    public gle(Throwable th) {
-        boolean z = ekf.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

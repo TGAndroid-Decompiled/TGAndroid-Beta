@@ -1,46 +1,34 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class lhd {
-    static {
-        lhd.class.getClassLoader();
+import java.util.Arrays;
+public final class lhd {
+    public final hp a;
+    public final xb4 b;
+
+    public lhd(hp hpVar, xb4 xb4Var) {
+        this.a = hpVar;
+        this.b = xb4Var;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof lhd) {
+            lhd lhdVar = (lhd) obj;
+            if (h6f.a(this.a, lhdVar.a) && h6f.a(this.b, lhdVar.b)) {
+                return true;
+            }
+            return false;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return false;
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
-    }
-
-    public static void d(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
-        sb.append("Parcel data not fully consumed, unread size: ");
-        sb.append(dataAvail);
-        throw new BadParcelableException(sb.toString());
+    public final String toString() {
+        xt4 xt4Var = new xt4(this);
+        xt4Var.e(this.a, "key");
+        xt4Var.e(this.b, "feature");
+        return xt4Var.toString();
     }
 }

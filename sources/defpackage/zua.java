@@ -1,22 +1,24 @@
 package defpackage;
-public final class zua {
-    public static final zua a;
-    public static final zua b;
-    public static final zua[] c;
+public final class zua implements Runnable {
+    public final byte a;
+    public final vva b;
 
-    static {
-        ?? r0 = new Enum("ICON", 0);
-        a = r0;
-        ?? r1 = new Enum("TEXT", 1);
-        b = r1;
-        c = new zua[]{r0, r1};
+    public zua(vva vvaVar, byte b) {
+        this.a = b;
+        this.b = vvaVar;
     }
 
-    public static zua valueOf(String str) {
-        return (zua) Enum.valueOf(zua.class, str);
-    }
-
-    public static zua[] values() {
-        return (zua[]) c.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        vva vvaVar = this.b;
+        switch (b) {
+            case 0:
+                vvaVar.setVisibility(8);
+                return;
+            default:
+                vvaVar.setVisibility(8);
+                return;
+        }
     }
 }

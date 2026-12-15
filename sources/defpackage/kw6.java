@@ -1,63 +1,134 @@
 package defpackage;
 
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class kw6 implements Runnable {
-    public final byte a;
-    public final my6 b;
-    public final TLRPC.messages_Messages c;
+import org.telegram.tgnet.tl.TL_stories;
+public final class kw6 implements RequestDelegate {
+    public final byte a = 1;
+    public final x2c b;
+    public final long c;
     public final boolean d;
-    public final long e;
-    public final ArrayList f;
-    public final int h;
-    public final int n;
-    public final boolean r;
-    public final int s;
-    public final int w;
+    public final y2c e;
+    public final Runnable f;
+    public final Object g;
+    public final Cloneable h;
+    public final Serializable i;
 
-    public kw6(my6 my6Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
-        this.a = b;
-        this.b = my6Var;
-        this.c = messages_messages;
-        this.d = i;
-        this.e = j;
-        this.f = arrayList;
-        this.h = i2;
-        this.n = i3;
-        this.r = z;
-        this.s = i4;
-        this.w = i5;
+    public kw6(py6 py6Var, x2c x2cVar, long j, to6 to6Var, boolean z, y2c y2cVar, AtomicInteger atomicInteger, Runnable runnable) {
+        this.g = py6Var;
+        this.b = x2cVar;
+        this.c = j;
+        this.h = to6Var;
+        this.d = z;
+        this.e = y2cVar;
+        this.i = atomicInteger;
+        this.f = runnable;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        switch (this.a) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        char c;
+        byte b = this.a;
+        Runnable runnable = this.f;
+        Serializable serializable = this.i;
+        y2c y2cVar = this.e;
+        boolean z = this.d;
+        Cloneable cloneable = this.h;
+        x2c x2cVar = this.b;
+        Object obj = this.g;
+        switch (b) {
             case 0:
-                bm.f3(new kw6(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                py6 py6Var = (py6) obj;
+                to6 to6Var = (to6) cloneable;
+                AtomicInteger atomicInteger = (AtomicInteger) serializable;
+                y2c.a(x2cVar);
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    int i = 0;
+                    while (true) {
+                        int size = messages_messages.messages.size();
+                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                        long j = this.c;
+                        if (i < size) {
+                            TLRPC.Message message = arrayList.get(i);
+                            if (message.dialog_id == 0) {
+                                message.dialog_id = j;
+                            }
+                            i++;
+                        } else {
+                            rt5.T(arrayList);
+                            py6Var.n(messages_messages.messages, to6Var, messages_messages.users, messages_messages.chats, j, false);
+                            py6Var.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
+                            py6Var.X1(to6Var, messages_messages.messages, z);
+                        }
+                    }
+                } else {
+                    y2c.c(y2cVar, "messages.getMessages error: " + tL_error.code + " " + tL_error.text);
+                }
+                if (atomicInteger.decrementAndGet() == 0 && runnable != null) {
+                    bm.f3(runnable);
+                    return;
+                }
                 return;
             default:
-                TLRPC.messages_Messages messages_messages = this.c;
-                int i = messages_messages.count;
-                my6 my6Var = this.b;
-                ij7 messagesController = my6Var.getMessagesController();
-                ArrayList<TLRPC.User> arrayList = messages_messages.users;
-                boolean z2 = this.d;
-                messagesController.k4(arrayList, z2);
-                my6Var.getMessagesController().d4(messages_messages.chats, z2);
-                ov7 notificationCenter = my6Var.getNotificationCenter();
-                Long valueOf = Long.valueOf(this.e);
-                Integer valueOf2 = Integer.valueOf(i);
-                Integer valueOf3 = Integer.valueOf(this.h);
-                Integer valueOf4 = Integer.valueOf(this.n);
-                Boolean valueOf5 = Boolean.valueOf(this.r);
-                if (this.s != 0) {
-                    z = true;
+                mgb mgbVar = (mgb) obj;
+                ArrayList arrayList2 = (ArrayList) cloneable;
+                int[] iArr = (int[]) serializable;
+                int i2 = mgbVar.a;
+                y2c.a(x2cVar);
+                if (tLObject != null) {
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        ab7 ab7Var = (ab7) arrayList2.get(i3);
+                        int i4 = 0;
+                        while (true) {
+                            int size2 = tL_stories_stories.stories.size();
+                            long j2 = this.c;
+                            if (i4 < size2) {
+                                if (tL_stories_stories.stories.get(i4).id == mgb.d(ab7Var)) {
+                                    mgb.a(i2, j2, ab7Var, tL_stories_stories.stories.get(i4));
+                                } else {
+                                    i4++;
+                                }
+                            } else {
+                                TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
+                                tL_storyItemDeleted.id = mgb.d(ab7Var);
+                                mgb.a(i2, j2, ab7Var, tL_storyItemDeleted);
+                            }
+                        }
+                        if (z) {
+                            mgbVar.b.a.b(new seb(mgbVar, arrayList2, (byte) 10));
+                        }
+                    }
+                    c = 0;
                 } else {
-                    z = false;
+                    c = 0;
+                    if (tL_error != null) {
+                        y2c.c(y2cVar, "fillMessagesWithStories: getStoriesByID error " + tL_error.code + " " + tL_error.text);
+                    }
                 }
-                notificationCenter.k(35, valueOf, valueOf2, this.f, valueOf3, valueOf4, valueOf5, Boolean.valueOf(z), Integer.valueOf(this.w));
+                int i5 = iArr[c] - 1;
+                iArr[c] = i5;
+                if (i5 == 0) {
+                    runnable.run();
+                    return;
+                }
                 return;
         }
+    }
+
+    public kw6(mgb mgbVar, x2c x2cVar, ArrayList arrayList, long j, boolean z, y2c y2cVar, int[] iArr, Runnable runnable) {
+        this.g = mgbVar;
+        this.b = x2cVar;
+        this.h = arrayList;
+        this.c = j;
+        this.d = z;
+        this.e = y2cVar;
+        this.i = iArr;
+        this.f = runnable;
     }
 }

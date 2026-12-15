@@ -1,312 +1,95 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
-public class u0c extends LinearLayout {
-    public int E;
-    public final vtb F;
-    public t0c G;
-    public Drawable H;
-    public boolean I;
-    public final gn J;
-    public gf0 a;
-    public gf0 b;
-    public Drawable c;
-    public Drawable d;
-    public ColorDrawable e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public final yd2[] r;
-    public final Drawable s;
-    public final dr5 w;
-    public final int x;
-    public e y;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class u0c extends cg9 {
+    public final Context c;
+    public final w0c d;
 
-    public u0c(android.content.Context r25, defpackage.dr5 r26, int r27, long r28, defpackage.rxb r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u0c.<init>(android.content.Context, dr5, int, long, rxb):void");
-    }
-
-    private Drawable getCompactBackground() {
-        int v0 = vxb.v0(null, vxb.oa, false);
-        ColorDrawable colorDrawable = this.e;
-        if (colorDrawable == null || colorDrawable.getColor() != v0) {
-            this.e = new ColorDrawable(v0);
-        }
-        return this.e;
-    }
-
-    public final boolean a() {
-        int i = this.x;
-        if (i != 3 && i != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void b(Canvas canvas, Drawable drawable, int i) {
-        drawable.setAlpha(i);
-        if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof un7)) {
-            if (drawable instanceof BitmapDrawable) {
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
-                bitmapDrawable.setFilterBitmap(true);
-                if (bitmapDrawable.getTileModeX() == Shader.TileMode.REPEAT) {
-                    canvas.save();
-                    float f = 2.0f / bm.p;
-                    canvas.scale(f, f);
-                    drawable.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                } else {
-                    int measuredHeight = getMeasuredHeight();
-                    float max = Math.max(getMeasuredWidth() / drawable.getIntrinsicWidth(), measuredHeight / drawable.getIntrinsicHeight());
-                    int ceil = (int) Math.ceil(drawable.getIntrinsicWidth() * max);
-                    int ceil2 = (int) Math.ceil(drawable.getIntrinsicHeight() * max);
-                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                    int i2 = (measuredHeight - ceil2) / 2;
-                    canvas.save();
-                    canvas.clipRect(0, 0, ceil, getMeasuredHeight());
-                    drawable.setBounds(measuredWidth, i2, ceil + measuredWidth, ceil2 + i2);
-                }
-                drawable.draw(canvas);
-                canvas.restore();
-                return;
-            }
-            whb.j(canvas, drawable, getWidth(), getHeight());
-            return;
-        }
-        drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        if (drawable instanceof hf0) {
-            this.a = ((hf0) drawable).b(canvas, this);
-        } else {
-            drawable.draw(canvas);
-        }
+    public u0c(w0c w0cVar, Context context) {
+        this.d = w0cVar;
+        this.c = context;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.G != null && canvas.isHardwareAccelerated()) {
-            this.G.b(canvas);
-            invalidate();
-            return;
-        }
-        super.dispatchDraw(canvas);
+    public final boolean D(eh9 eh9Var) {
+        return false;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.x != 2 && !a()) {
-            return false;
+    public final int b() {
+        ArrayList arrayList = this.d.W0;
+        if (arrayList != null) {
+            return arrayList.size();
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public yd2[] getCells() {
-        return this.r;
+        return 0;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        int i = 0;
-        while (true) {
-            yd2[] yd2VarArr = this.r;
-            if (i < yd2VarArr.length) {
-                yd2VarArr[i].invalidate();
-                i++;
-            } else {
-                return;
-            }
-        }
+    public final int d(int i) {
+        return 0;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.H;
-        if (drawable instanceof ba2) {
-            ((ba2) drawable).f(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        gf0 gf0Var = this.a;
-        if (gf0Var != null) {
-            gf0Var.dispose();
-            this.a = null;
-        }
-        gf0 gf0Var2 = this.b;
-        if (gf0Var2 != null) {
-            gf0Var2.dispose();
-            this.b = null;
-        }
-        Drawable drawable = this.H;
-        if (drawable instanceof ba2) {
-            ((ba2) drawable).g(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        boolean z2;
-        float e;
-        Drawable drawable;
-        int i;
-        boolean z3;
-        Drawable drawable2 = this.H;
-        if (drawable2 == null) {
-            drawable2 = vxb.q0();
-        }
-        if (vxb.d != null) {
-            invalidate();
-        }
-        if (this.H == null && doa.C0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            drawable2 = getCompactBackground();
-        }
-        if (this.f != z) {
-            this.f = z;
-            if (this.c != null && !this.n) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            this.h = z3;
-            this.n = false;
-        }
-        Drawable drawable3 = this.c;
-        gn gnVar = this.J;
-        if (drawable2 != drawable3 && drawable2 != null) {
-            if (!vxb.f1() && !this.I && !this.h) {
-                gf0 gf0Var = this.a;
-                if (gf0Var != null) {
-                    gf0Var.dispose();
-                    this.a = null;
-                }
-            } else {
-                this.d = this.c;
-                this.b = this.a;
-            }
-            this.c = drawable2;
-            gnVar.e(true, 0.0f);
-        }
-        if (this.G != null && this.c != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            b(canvas, this.c, 255);
-            Drawable drawable4 = this.d;
-            if (drawable4 != null) {
-                this.G.d(canvas, drawable4);
-            }
-        }
-        boolean z4 = this.I;
-        dr5 dr5Var = this.w;
-        if (!z4 && !this.h) {
-            e = dr5Var.getThemeAnimationValue();
-        } else {
-            e = gnVar.e(false, 1.0f);
-        }
-        for (int i2 = 0; i2 < 2 && !z2; i2++) {
-            if (i2 == 0) {
-                drawable = this.d;
-            } else {
-                drawable = this.c;
-            }
-            if (drawable != null) {
-                if (i2 == 1 && this.d != null && (dr5Var != null || this.I)) {
-                    i = (int) (255.0f * e);
-                } else {
-                    i = 255;
-                }
-                if (i > 0) {
-                    b(canvas, drawable, i);
-                    if (i2 == 0 && this.d != null && e >= 1.0f) {
-                        gf0 gf0Var2 = this.b;
-                        if (gf0Var2 != null) {
-                            gf0Var2.dispose();
-                            this.b = null;
-                        }
-                        this.d = null;
-                        this.h = false;
-                        invalidate();
+    public final void t(eh9 eh9Var, int i) {
+        BlendMode blendMode;
+        ha8 ha8Var = (ha8) eh9Var.a;
+        w0c w0cVar = this.d;
+        ha8Var.setPattern((TLRPC.TL_wallPaper) w0cVar.W0.get(i));
+        ha8Var.getImageReceiver().p1 = new PorterDuffColorFilter(w0cVar.l1, w0cVar.u1);
+        if (Build.VERSION.SDK_INT >= 29) {
+            int i2 = 0;
+            if (w0cVar.b == 1) {
+                int B0 = cyb.B0(cyb.Ae);
+                long j = w0cVar.w.l;
+                int i3 = (int) j;
+                if (i3 == 0) {
+                    if (j == 0) {
+                        i2 = B0;
                     }
+                } else {
+                    i2 = i3;
                 }
+            } else if (w0cVar.D1 instanceof z6d) {
+                i2 = w0cVar.e1;
             }
-        }
-        if ((getParent() instanceof ag9) && ((ag9) getParent()).g1()) {
-            return;
-        }
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        Drawable drawable5 = this.s;
-        drawable5.setBounds(0, 0, measuredWidth, measuredHeight);
-        drawable5.draw(canvas);
-    }
-
-    @Override
-    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.x != 2 && !a()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.x != 2 && !a()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setOverrideBackground(Drawable drawable) {
-        this.H = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        if ((this.H instanceof ba2) && isAttachedToWindow()) {
-            ((ba2) this.H).f(this);
-        }
-        invalidate();
-    }
-
-    public void setStyleMorphProgress(float f) {
-        t0c t0cVar = this.G;
-        if (t0cVar != null) {
-            t0cVar.b = f;
-            invalidate();
+            if (i2 != 0 && w0cVar.n1 >= 0.0f) {
+                ImageReceiver imageReceiver = w0cVar.z0.getImageReceiver();
+                blendMode = BlendMode.SOFT_LIGHT;
+                imageReceiver.P(blendMode);
+                return;
+            }
+            ha8Var.getImageReceiver().P(null);
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.H && drawable != this.d && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
-    }
-
-    public u0c(Context context, dr5 dr5Var, int i) {
-        this(context, dr5Var, i, 0L, null);
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        int i2 = this.d.J1;
+        t0c t0cVar = new t0c(this);
+        ?? mf0Var = new mf0(this.c);
+        mf0Var.H = new RectF();
+        int i3 = dlc.t0;
+        mf0Var.K = i3;
+        mf0Var.setRoundRadius(bm.M(6.0f));
+        mf0Var.V = i2;
+        mf0Var.U = t0cVar;
+        RadialProgress2 radialProgress2 = new RadialProgress2(mf0Var, null);
+        mf0Var.I = radialProgress2;
+        radialProgress2.o(bm.M(30.0f), bm.M(30.0f), bm.M(70.0f), bm.M(70.0f));
+        mf0Var.R = new Paint(3);
+        mf0Var.T = kt3.q(i3).k();
+        mf0Var.setOutlineProvider(new sj((byte) 7));
+        mf0Var.setClipToOutline(true);
+        return new eh9(mf0Var);
     }
 }

@@ -52,7 +52,7 @@ public final class ed {
         cd cdVar = new cd();
         cdVar.b = new WeakReference(eeVar);
         this.z = cdVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, va9.e, 2130968614, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, ya9.e, 2130968614, 0);
         this.u = obtainStyledAttributes.getResourceId(0, 0);
         obtainStyledAttributes.getResourceId(2, 0);
         this.v = obtainStyledAttributes.getResourceId(4, 0);

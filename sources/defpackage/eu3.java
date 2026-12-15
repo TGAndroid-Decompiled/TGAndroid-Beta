@@ -1,99 +1,212 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.UUID;
-public final class eu3 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<eu3> CREATOR = new p41((byte) 15);
-    public final du3[] a;
-    public int b;
-    public final String c;
-    public final int d;
+public abstract class eu3 implements nv7 {
+    public static qd M;
+    public final tr3 E;
+    public boolean F;
+    public boolean H;
+    public boolean J;
+    public int K;
+    public final int L;
+    public boolean a;
+    public Bitmap b;
+    public Canvas c;
+    public Bitmap d;
+    public Canvas e;
+    public boolean f;
+    public int n;
+    public boolean r;
+    public int w;
+    public int x;
+    public int y;
+    public byte h = 1;
+    public final Paint s = new Paint(1);
+    public final du3 G = new du3(this, (byte) 0);
+    public final du3 I = new du3(this, (byte) 1);
 
-    public eu3(Parcel parcel) {
-        this.c = parcel.readString();
-        du3[] du3VarArr = (du3[]) parcel.createTypedArray(du3.CREATOR);
-        String str = gmc.a;
-        this.a = du3VarArr;
-        this.d = du3VarArr.length;
-    }
-
-    public final eu3 a(String str) {
-        if (Objects.equals(this.c, str)) {
-            return this;
+    public eu3() {
+        int i = 0;
+        qd qdVar = M;
+        if (qdVar == null) {
+            qdVar = new qd((byte) 7);
+            M = qdVar;
         }
-        return new eu3(str, false, this.a);
+        int i2 = qdVar.b + 1;
+        qdVar.b = i2;
+        if (i2 > 1) {
+            qdVar.b = 0;
+        } else {
+            i = i2;
+        }
+        tr3[] tr3VarArr = (tr3[]) qdVar.c;
+        tr3 tr3Var = tr3VarArr[i];
+        if (tr3Var == null) {
+            tr3Var = new tr3("draw_background_queue_" + qdVar.b, true);
+            tr3VarArr[i] = tr3Var;
+        }
+        this.E = tr3Var;
+        this.L = M.b;
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        du3 du3Var = (du3) obj;
-        du3 du3Var2 = (du3) obj2;
-        UUID uuid = a71.b;
-        if (uuid.equals(du3Var.b)) {
-            if (uuid.equals(du3Var2.b)) {
-                return 0;
+    public void a(Canvas canvas, long j, int i, int i2, float f) {
+        if (this.F) {
+            boolean z = o21.a;
+            return;
+        }
+        this.x = i2;
+        this.y = i;
+        if (this.H) {
+            this.H = false;
+            Bitmap bitmap = this.d;
+            Canvas canvas2 = this.e;
+            this.d = this.b;
+            this.e = this.c;
+            this.b = bitmap;
+            this.c = canvas2;
+        }
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 == null || this.J) {
+            this.J = false;
+            if (bitmap2 != null) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(this.d);
+                bm.A2(arrayList);
+                this.d = null;
             }
-            return 1;
-        }
-        return du3Var.b.compareTo(du3Var2.b);
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && eu3.class == obj.getClass()) {
-            eu3 eu3Var = (eu3) obj;
-            if (Objects.equals(this.c, eu3Var.c) && Arrays.equals(this.a, eu3Var.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = this.b;
-        if (i == 0) {
-            String str = this.c;
-            if (str == null) {
-                hashCode = 0;
+            int i3 = this.x + 0;
+            Bitmap bitmap3 = this.d;
+            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
+                this.d.eraseColor(0);
             } else {
-                hashCode = str.hashCode();
+                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
+                this.e = new Canvas(this.d);
             }
-            int hashCode2 = (hashCode * 31) + Arrays.hashCode(this.a);
-            this.b = hashCode2;
-            return hashCode2;
+            this.e.save();
+            this.e.translate(0.0f, 0);
+            d(this.e, f);
+            this.e.restore();
         }
-        return i;
+        if (!this.f && !this.r) {
+            this.f = true;
+            i(j);
+            this.K = this.w;
+            this.E.postRunnable(this.G);
+        }
+        Bitmap bitmap4 = this.d;
+        if (bitmap4 != null) {
+            Paint paint = this.s;
+            paint.setAlpha((int) (f * 255.0f));
+            canvas.save();
+            canvas.translate(0.0f, -0);
+            b(canvas, bitmap4, paint);
+            canvas.restore();
+        }
     }
+
+    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+    }
+
+    public abstract void c(Canvas canvas);
+
+    public abstract void d(Canvas canvas, float f);
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.c);
-        parcel.writeTypedArray(this.a, 0);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        if (i == rv7.l1) {
+            Integer num = (Integer) objArr[0];
+            if (this.h < num.intValue()) {
+                if (num.intValue() != 512 || goa.o() < 2) {
+                    int intValue = this.n | num.intValue();
+                    this.n = intValue;
+                    if (intValue != 0 && !this.r) {
+                        this.r = true;
+                    }
+                }
+            }
+        } else if (i == rv7.m1) {
+            Integer num2 = (Integer) objArr[0];
+            if (this.h < num2.intValue() && (i3 = this.n) != 0) {
+                int i4 = i3 & (~num2.intValue());
+                this.n = i4;
+                if (i4 == 0 && this.r) {
+                    this.r = false;
+                }
+            }
+        }
     }
 
-    public eu3(String str, boolean z, du3... du3VarArr) {
-        this.c = str;
-        du3VarArr = z ? (du3[]) du3VarArr.clone() : du3VarArr;
-        this.a = du3VarArr;
-        this.d = du3VarArr.length;
-        Arrays.sort(du3VarArr, this);
+    public final void e() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        this.F = false;
+        int i = rv7.e().p & (~this.h);
+        this.n = i;
+        if (i == 0 && this.r) {
+            this.r = false;
+        }
+        rv7.e().b(this, rv7.l1);
+        rv7.e().b(this, rv7.m1);
     }
 
-    public eu3(String str, ArrayList arrayList) {
-        this(str, false, (du3[]) arrayList.toArray(new du3[0]));
+    public final void f() {
+        if (!this.a) {
+            return;
+        }
+        if (!this.f) {
+            j();
+        }
+        this.a = false;
+        rv7.e().n(this, rv7.l1);
+        rv7.e().n(this, rv7.m1);
+    }
+
+    public abstract void g();
+
+    public abstract void i(long j);
+
+    public final void j() {
+        ArrayList arrayList = new ArrayList();
+        Bitmap bitmap = this.d;
+        if (bitmap != null) {
+            arrayList.add(bitmap);
+        }
+        Bitmap bitmap2 = this.b;
+        if (bitmap2 != null) {
+            arrayList.add(bitmap2);
+        }
+        this.d = null;
+        this.b = null;
+        this.c = null;
+        this.e = null;
+        bm.A2(arrayList);
+    }
+
+    public final void k() {
+        this.J = true;
+        this.w++;
+        if (this.d != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.d);
+            this.d = null;
+            bm.A2(arrayList);
+        }
+    }
+
+    public final void l(int i) {
+        this.h = (byte) 7;
+        if (this.a) {
+            this.n = rv7.e().p & (~this.h);
+        }
+    }
+
+    public final void h() {
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class f32 implements y22, omc, pmc {
+public final class f32 implements y22, vmc, wmc {
     public final l32 a;
 
     public f32(l32 l32Var) {
@@ -13,16 +13,16 @@ public final class f32 implements y22, omc, pmc {
     public final float get() {
         l32 l32Var = this.a;
         float bottom = l32Var.L.getBottom();
-        qm3 qm3Var = l32Var.O;
-        if (qm3Var == null) {
+        rm3 rm3Var = l32Var.O;
+        if (rm3Var == null) {
             return bottom;
         }
-        return Math.max(bottom, bm.U1(bottom, ((qm3Var.getPaddingBottom() + (qm3Var.getPaddingTop() + qm3Var.getTop())) + qm3Var.getMetadata().g.a) - bm.M(14.0f), qm3Var.getMetadata().c.a));
+        return Math.max(bottom, bm.U1(bottom, ((rm3Var.getPaddingBottom() + (rm3Var.getPaddingTop() + rm3Var.getTop())) + rm3Var.getMetadata().g.a) - bm.M(14.0f), rm3Var.getMetadata().c.a));
     }
 
     @Override
-    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
-        this.a.e0(zhcVar, view);
+    public final Boolean i(gic gicVar, View view, Integer num, Float f, Float f2) {
+        this.a.e0(gicVar, view);
         return Boolean.TRUE;
     }
 
@@ -31,6 +31,6 @@ public final class f32 implements y22, omc, pmc {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.e0((zhc) obj, (View) obj2);
+        this.a.e0((gic) obj, (View) obj2);
     }
 }

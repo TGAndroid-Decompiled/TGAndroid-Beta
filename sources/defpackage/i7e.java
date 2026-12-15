@@ -1,19 +1,18 @@
 package defpackage;
+
+import java.io.Closeable;
 public abstract class i7e {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
                 return;
             }
-            throw new NullPointerException("null value in entry: " + obj + "=null");
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                uve.a(th, th2);
+            }
         }
-        throw new NullPointerException("null key in entry: null=" + obj2);
-    }
-
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

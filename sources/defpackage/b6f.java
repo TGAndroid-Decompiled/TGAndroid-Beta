@@ -1,12 +1,11 @@
 package defpackage;
-public final class b6f extends lfe {
-    public final void c(boolean z) {
-        b();
-        j6f.n((j6f) this.b, z);
-    }
-
-    public final void d(int i) {
-        b();
-        j6f.o((j6f) this.b, i);
+public abstract class b6f {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                xad.f(ps9.j(i2, "at index "));
+                return;
+            }
+        }
     }
 }

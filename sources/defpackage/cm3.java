@@ -1,45 +1,33 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-public final class cm3 implements Runnable {
-    public final byte a = 1;
-    public final em3 b;
-    public final ni7 c;
-    public final boolean d;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class cm3 extends fk4 {
+    public final om3 I0;
 
-    public cm3(em3 em3Var, ni7 ni7Var, boolean z) {
-        this.b = em3Var;
-        this.c = ni7Var;
-        this.d = z;
+    public cm3(om3 om3Var, Context context, yxb yxbVar) {
+        super(context, yxbVar);
+        this.I0 = om3Var;
     }
 
     @Override
-    public final void run() {
-        e kj4Var;
-        byte b = this.a;
-        boolean z = this.d;
-        ni7 ni7Var = this.c;
-        em3 em3Var = this.b;
-        switch (b) {
-            case 0:
-                nm3 nm3Var = em3Var.b;
-                if (z) {
-                    kj4Var = new FiltersSetupActivity();
-                } else {
-                    kj4Var = new kj4(ni7Var, null);
-                }
-                nm3Var.presentFragment(kj4Var);
-                return;
-            default:
-                em3Var.b.getMessagesController().X4(ni7Var, !z);
-                return;
+    public final void g() {
+        om3 om3Var = this.I0;
+        if (!om3Var.getMessagesController().N3()) {
+            try {
+                performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+            e41 J = m41.b0(om3Var).J(2131624018, bm.V2(hi6.a0(null, null, 2131748662, hi6.M0(2131750766, null))), hi6.M0(2131746677, null), 5000, false, new xf3(this, (byte) 9));
+            J.k(true);
+            om3Var.q3 = J;
         }
     }
 
-    public cm3(em3 em3Var, boolean z, ni7 ni7Var) {
-        this.b = em3Var;
-        this.d = z;
-        this.c = ni7Var;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.I0.p3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

@@ -17,22 +17,22 @@ public final class mt2 extends kt2 {
     }
 
     @Override
-    public final void H(Canvas canvas, u5d u5dVar) {
+    public final void H(Canvas canvas, e6d e6dVar) {
         switch (this.f) {
             case 0:
-                h(canvas, u5dVar, u5dVar.b(), -16777216);
+                h(canvas, e6dVar, e6dVar.b(), -16777216);
                 return;
             default:
-                h(canvas, u5dVar, u5dVar.e(), u5dVar.j);
+                h(canvas, e6dVar, e6dVar.e(), e6dVar.j);
                 return;
         }
     }
 
-    public final void h(Canvas canvas, u5d u5dVar, int i, int i2) {
-        f(u5dVar.k, u5dVar);
+    public final void h(Canvas canvas, e6d e6dVar, int i, int i2) {
+        f(e6dVar.k, e6dVar);
         Paint paint = (Paint) this.a;
         Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((ula) this.b).d;
+        BitmapShader bitmapShader = ((xla) this.b).d;
         if (shader != bitmapShader) {
             paint.setShader(bitmapShader);
         }
@@ -42,6 +42,6 @@ public final class mt2 extends kt2 {
             paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
         }
         paint.setColor(i);
-        c(canvas, u5dVar);
+        c(canvas, e6dVar);
     }
 }

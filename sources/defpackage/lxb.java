@@ -1,133 +1,96 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class lxb extends Drawable {
-    public final byte a = 1;
-    public final int b;
-    public final int c;
-    public Object d;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.TextureView;
+import android.view.View;
+import java.util.ArrayList;
+public final class lxb extends TextureView {
+    public static Boolean f;
+    public jxb a;
+    public final oo b;
+    public final ArrayList c;
+    public Runnable d;
+    public boolean e;
 
-    public lxb(int i, int i2, int i3) {
-        this.b = i;
-        this.c = i3;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(i);
-        paint.setColor(i2);
+    public lxb(Context context, Runnable runnable) {
+        super(context);
+        this.b = new oo(this, (byte) 1);
+        this.c = new ArrayList();
+        this.d = runnable;
+        setOpaque(false);
+        setSurfaceTextureListener(new gy5(this, (byte) 5));
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        float f;
-        byte b = this.a;
-        int i2 = this.c;
-        switch (b) {
-            case 0:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
-                return;
-            default:
-                Rect bounds2 = getBounds();
-                int i3 = this.b;
-                if (i3 == 7) {
-                    RectF rectF = (RectF) this.d;
-                    if (rectF == null) {
-                        rectF = new RectF();
-                        this.d = rectF;
+    public static void b(Runnable runnable) {
+        if (runnable == null) {
+            return;
+        }
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            bm.f3(runnable);
+        } else {
+            runnable.run();
+        }
+    }
+
+    public static boolean c() {
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(lj7.e1().getBoolean("nothanos", false));
+            f = bool;
+        }
+        if (bool != null && bool.booleanValue()) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void a(View view) {
+        int i = 0;
+        int i2 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            kxb kxbVar = (kxb) arrayList.get(i2);
+            if (kxbVar.a == view) {
+                Runnable runnable = kxbVar.d;
+                if (runnable != null) {
+                    b(runnable);
+                    kxbVar.d = null;
+                }
+                arrayList.remove(i2);
+                i2--;
+                z = true;
+            }
+            i2++;
+        }
+        if (!z) {
+            jxb jxbVar = this.a;
+            ArrayList arrayList2 = jxbVar.X;
+            if (jxbVar.b.get()) {
+                Handler handler = jxbVar.getHandler();
+                if (handler == null) {
+                    while (i < arrayList2.size()) {
+                        ixb ixbVar = (ixb) arrayList2.get(i);
+                        if (ixbVar.a.contains(view)) {
+                            Runnable runnable2 = ixbVar.f;
+                            if (runnable2 != null) {
+                                b(runnable2);
+                                ixbVar.f = null;
+                            }
+                            arrayList2.remove(i);
+                            i--;
+                        }
+                        i++;
                     }
-                    rectF.set(bounds2);
-                    if (i2 <= 0) {
-                        f = bm.M(6.0f);
-                    } else {
-                        f = i2;
-                    }
-                    canvas.drawRoundRect((RectF) this.d, f, f, vxb.z);
                     return;
                 }
-                if (i3 != 1 && i3 != 6) {
-                    if (i3 == 3) {
-                        i = Math.max(bounds2.width(), bounds2.height()) / 2;
-                    } else {
-                        i = (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
-                    }
-                } else {
-                    if (i2 <= 0) {
-                        i2 = bm.M(20.0f);
-                    }
-                    i = i2;
-                }
-                canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, vxb.z);
-                return;
+                handler.sendMessage(handler.obtainMessage(5, view));
+            }
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            default:
-                return 0;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setAlpha(i);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setColorFilter(colorFilter);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public lxb(int i, int i2) {
-        this.b = i;
-        this.c = i2;
     }
 }

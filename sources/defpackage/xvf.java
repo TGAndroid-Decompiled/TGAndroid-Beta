@@ -1,108 +1,153 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class xvf extends rsf implements RandomAccess {
-    public static final xvf d = new xvf(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+import java.util.concurrent.atomic.AtomicReference;
+public final class xvf extends emd {
+    public final AtomicReference c;
+    public final ai9 d;
 
-    public xvf(Object[] objArr, int i, boolean z) {
-        super(z);
-        this.b = objArr;
-        this.c = i;
+    public xvf(owf owfVar) {
+        super((byte) 1);
+        this.c = new AtomicReference(owfVar);
+        this.d = new ai9(owfVar.i, (byte) 3);
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i3, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[a37.y(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i3, this.c - i);
-                this.b = objArr2;
+    public final void T(vs vsVar, String str, String str2, boolean z) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar == null) {
+            return;
+        }
+        owfVar.F = vsVar;
+        owfVar.T = vsVar.a;
+        owfVar.U = str2;
+        owfVar.L = str;
+        synchronized (owf.Y) {
+        }
+    }
+
+    @Override
+    public final void V(int i) {
+        if (((owf) this.c.get()) == null) {
+            return;
+        }
+        synchronized (owf.Y) {
+        }
+    }
+
+    @Override
+    public final void W(int i) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar != null) {
+            owfVar.T = null;
+            owfVar.U = null;
+            owfVar.D(i);
+            if (owfVar.H != null) {
+                this.d.post(new pg0(owfVar, i, (byte) 6));
             }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
+        }
+    }
+
+    @Override
+    public final void X(int i) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar == null) {
             return;
         }
-        tu3.g(o40.i(i, this.c, "Index:", ", Size:"));
+        owfVar.D(i);
     }
 
     @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
+    public final void Y(tkd tkdVar) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar == null) {
             return;
         }
-        tu3.g(o40.i(i, this.c, "Index:", ", Size:"));
+        owf.X.b("onApplicationStatusChanged", new Object[0]);
+        this.d.post(new l1e(owfVar, tkdVar, (byte) 22));
     }
 
     @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+    public final void Z(int i) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar == null) {
+            return;
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
+        owfVar.D(i);
     }
 
     @Override
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final juf zzg(int i) {
-        if (i >= this.c) {
-            return new xvf(Arrays.copyOf(this.b, i), this.c, true);
+    public final void a0(String str, byte[] bArr) {
+        if (((owf) this.c.get()) == null) {
+            return;
         }
-        fd8.h();
-        return null;
+        owf.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
     }
 
     @Override
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
+    public final void c0(fld fldVar) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar == null) {
+            return;
         }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        owf.X.b("onDeviceStatusChanged", new Object[0]);
+        this.d.post(new l1e(owfVar, fldVar, (byte) 21));
+    }
+
+    @Override
+    public final void d0(int i) {
+        owf owfVar = null;
+        owf owfVar2 = (owf) this.c.getAndSet(null);
+        if (owfVar2 != null) {
+            owfVar2.R = -1;
+            owfVar2.S = -1;
+            owfVar2.F = null;
+            owfVar2.L = null;
+            owfVar2.P = 0.0d;
+            owfVar2.E();
+            owfVar2.M = false;
+            owfVar2.Q = null;
+            owfVar = owfVar2;
+        }
+        if (owfVar != null) {
+            owf.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
+            if (i != 0) {
+                int i2 = owfVar.C.get();
+                jrd jrdVar = owfVar.k;
+                jrdVar.sendMessage(jrdVar.obtainMessage(6, i2, 2));
+            }
+        }
+    }
+
+    @Override
+    public final void e0(long j) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar == null) {
+            return;
+        }
+        owfVar.C(0, j);
+    }
+
+    @Override
+    public final void f0(int i, long j) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar == null) {
+            return;
+        }
+        owfVar.C(i, j);
+    }
+
+    @Override
+    public final void g0() {
+        owf.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
+    }
+
+    @Override
+    public final void i0(String str, String str2) {
+        owf owfVar = (owf) this.c.get();
+        if (owfVar == null) {
+            return;
+        }
+        owf.X.b("Receive (type=text, ns=%s) %s", str, str2);
+        this.d.post(new b02(owfVar, str, str2, false, (byte) 10));
     }
 }

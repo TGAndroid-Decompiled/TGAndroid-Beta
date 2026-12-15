@@ -1,25 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-import android.webkit.WebView;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 public abstract class xdf {
-    public static InvocationHandler a() {
-        ClassLoader classLoader;
-        if (Build.VERSION.SDK_INT >= 28) {
-            classLoader = gp.v();
-        } else {
-            try {
-                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
-                declaredMethod.setAccessible(true);
-                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
-            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                irb.c(e);
+    public static csc a(View view, esc escVar) {
+        csc cscVar = escVar.b;
+        if (cscVar != null) {
+            return cscVar;
+        }
+        View rootView = view.getRootView();
+        if (view != rootView) {
+            if (!(rootView instanceof ViewGroup)) {
                 return null;
             }
+            ViewGroup viewGroup = (ViewGroup) rootView;
+            csc cscVar2 = (csc) viewGroup.getTag(2131296698);
+            if (cscVar2 == null) {
+                ls1 ls1Var = new ls1(viewGroup.getContext());
+                csc cscVar3 = new csc(ls1Var);
+                viewGroup.setTag(2131296698, cscVar3);
+                if (viewGroup instanceof FrameLayout) {
+                    viewGroup.addView(ls1Var, new FrameLayout.LayoutParams(1, 1, 17));
+                } else {
+                    viewGroup.addView(ls1Var, new ViewGroup.LayoutParams(1, 1));
+                }
+                cscVar2 = cscVar3;
+            }
+            escVar.b = cscVar2;
+            return cscVar2;
         }
-        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
+        gi6.j("Cannot add OnPostDrawListener to root view");
+        return null;
     }
 }

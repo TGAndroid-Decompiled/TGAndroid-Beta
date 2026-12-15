@@ -1,50 +1,48 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class and extends kmd {
-    public static final and w = new and(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import java.util.Map;
+import java.util.Set;
+public abstract class and implements jud {
+    public transient wkd a;
+    public transient e3 b;
 
-    public and(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var == null) {
+            cnd cndVar = (cnd) this;
+            e3 e3Var2 = new e3(cndVar, cndVar.c, (byte) 2);
+            this.b = e3Var2;
+            return e3Var2;
+        }
+        return e3Var;
     }
 
-    @Override
-    public final Object get(int i) {
-        xjf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final Set b() {
+        wkd wkdVar = this.a;
+        if (wkdVar == null) {
+            cnd cndVar = (cnd) this;
+            wkd wkdVar2 = new wkd(cndVar, cndVar.c);
+            this.a = wkdVar2;
+            return wkdVar2;
+        }
+        return wkdVar;
     }
 
-    @Override
-    public final Object[] r() {
-        return this.r;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof jud)) {
+            return false;
+        }
+        return a().equals(((and) ((jud) obj)).a());
     }
 
-    @Override
-    public final int s() {
-        return 0;
+    public final int hashCode() {
+        return ((wr2) ((e3) a()).d).hashCode();
     }
 
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.s;
-    }
-
-    @Override
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final String toString() {
+        return ((wr2) ((e3) a()).d).toString();
     }
 }

@@ -18,9 +18,9 @@ public final class sy2 implements Runnable {
                 return;
             case 1:
                 iz2Var.A.g0(null);
-                b68 b68Var = iz2Var.C;
-                if (b68Var != null) {
-                    b68Var.a();
+                e68 e68Var = iz2Var.C;
+                if (e68Var != null) {
+                    e68Var.a();
                     iz2Var.z.removeView(iz2Var.C);
                     iz2Var.C = null;
                     return;

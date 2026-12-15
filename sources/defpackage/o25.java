@@ -2,50 +2,26 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class o25 extends yhc {
+import org.telegram.tgnet.TLRPC;
+public final class o25 extends fic {
     public static final int b = 0;
 
     static {
-        yhc.h(new yhc());
+        fic.h(new fic());
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        int i;
-        zba zbaVar = (zba) view;
-        lp2 lp2Var = zhcVar.l;
-        CharSequence charSequence = zhcVar.m;
-        CharSequence charSequence2 = zhcVar.n;
-        zbaVar.x.setVisibility(8);
-        zbaVar.I = null;
-        zbaVar.J = null;
-        mf0 mf0Var = zbaVar.c;
-        mf0Var.setRoundRadius(bm.M(20.0f));
-        mf0Var.setImageDrawable(lp2Var);
-        og0 og0Var = zbaVar.d;
-        og0Var.k(charSequence);
-        boolean[] zArr = zbaVar.s;
-        zArr[0] = false;
-        zbaVar.setSubtitle(charSequence2);
-        sva svaVar = zbaVar.e;
-        if (zArr[0]) {
-            i = vxb.h5;
-        } else {
-            i = vxb.l5;
-        }
-        xyb.W(svaVar, i, zbaVar.a);
-        yi2 yi2Var = zbaVar.w;
-        if (yi2Var != null) {
-            yi2Var.setAlpha(1.0f);
-        }
-        og0Var.i(null);
-        zbaVar.setDivider(z);
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        cca ccaVar = (cca) view;
+        ccaVar.setUser((TLRPC.User) gicVar.H);
+        ccaVar.c(gicVar.e, false);
+        ccaVar.setDivider(z);
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        zba zbaVar = new zba(context, false, false, rxbVar, false);
-        zbaVar.setCellBackgroundVisible(false);
-        return zbaVar;
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        cca ccaVar = new cca(context, false, true, yxbVar, false);
+        ccaVar.setCellBackgroundVisible(false);
+        return ccaVar;
     }
 }

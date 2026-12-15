@@ -23,19 +23,19 @@ public final class vw2 implements Runnable {
                 contactsActivity.f0 = null;
                 return;
             default:
-                ob4 ob4Var = contactsActivity.a;
+                qb4 qb4Var = contactsActivity.a;
                 if (contactsActivity.r) {
                     f = 0.0f;
                 } else {
                     f = 1.0f;
                 }
-                ob4Var.c(f);
+                qb4Var.c(f);
                 ax2 ax2Var = contactsActivity.b;
-                float f2 = ob4Var.f;
+                float f2 = qb4Var.f;
                 ArrayList arrayList = ax2Var.O;
                 ax2Var.M = f2;
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((g96) arrayList.get(i2)).setLetterProgress(f2);
+                    ((i96) arrayList.get(i2)).setLetterProgress(f2);
                 }
                 ax2 ax2Var2 = contactsActivity.b;
                 if (contactsActivity.r) {
@@ -49,8 +49,8 @@ public final class vw2 implements Runnable {
                 contactsActivity.f0 = withEndAction;
                 withEndAction.start();
                 if (contactsActivity.r) {
-                    ob4Var.e = (byte) 80;
-                    ob4Var.a(1.0f);
+                    qb4Var.e = (byte) 80;
+                    qb4Var.a(1.0f);
                     return;
                 }
                 return;

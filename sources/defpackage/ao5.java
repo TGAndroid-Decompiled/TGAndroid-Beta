@@ -1,126 +1,191 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.io.EOFException;
-import java.util.Arrays;
-public final class ao5 implements wbc {
-    public static final fs4 f;
-    public static final fs4 g;
-    public final wbc a;
-    public final fs4 b;
-    public fs4 c;
-    public byte[] d;
-    public int e;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Iterator;
+public final class ao5 implements x1a {
+    public final int a;
+    public final eo5 b;
+    public int c = -1;
 
-    static {
-        es4 es4Var = new es4();
-        es4Var.s = qm7.n("application/id3");
-        f = new fs4(es4Var);
-        es4 es4Var2 = new es4();
-        es4Var2.s = qm7.n("application/x-emsg");
-        g = new fs4(es4Var2);
-    }
-
-    public ao5(wbc wbcVar, int i) {
-        this.a = wbcVar;
-        if (i != 1) {
-            if (i == 3) {
-                this.b = g;
-            } else {
-                ei6.j(ms9.j(i, "Unknown metadataType: "));
-                throw null;
-            }
-        } else {
-            this.b = f;
-        }
-        this.d = new byte[0];
-        this.e = 0;
+    public ao5(eo5 eo5Var, int i) {
+        this.b = eo5Var;
+        this.a = i;
     }
 
     @Override
-    public final void a(long j, int i, int i2, int i3, vbc vbcVar) {
-        this.c.getClass();
-        int i4 = this.e - i3;
-        p68 p68Var = new p68(Arrays.copyOfRange(this.d, i4 - i2, i4));
-        byte[] bArr = this.d;
-        System.arraycopy(bArr, i4, bArr, 0, i3);
-        this.e = i3;
-        String str = this.c.t;
-        fs4 fs4Var = this.b;
-        String str2 = fs4Var.t;
-        String str3 = fs4Var.t;
-        if (!Objects.equals(str, str2)) {
-            if ("application/x-emsg".equals(this.c.t)) {
-                b84 c = qs.c(p68Var);
-                fs4 a = c.a();
-                if (a != null && Objects.equals(str3, a.t)) {
-                    byte[] c2 = c.c();
-                    c2.getClass();
-                    p68Var = new p68(c2);
-                } else {
-                    fs4 a2 = c.a();
-                    zpd.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + a2);
-                    return;
-                }
+    public final int a() {
+        return 0;
+    }
+
+    @Override
+    public final void b() {
+        int i = this.c;
+        eo5 eo5Var = this.b;
+        if (i != -2) {
+            if (i == -1) {
+                eo5Var.F();
+                return;
+            } else if (i != -3) {
+                eo5Var.F();
+                eo5Var.M[i].C();
+                return;
             } else {
-                zpd.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
                 return;
             }
         }
-        int a3 = p68Var.a();
-        wbc wbcVar = this.a;
-        wbcVar.e(a3, p68Var);
-        wbcVar.a(j, i, a3, 0, vbcVar);
+        eo5Var.b();
+        throw new IOException(io4.x("Unable to bind a sample queue to TrackGroup with MIME type ", eo5Var.Z.a(this.a).d[0].t, "."));
     }
 
-    @Override
-    public final void b(p68 p68Var, int i, int i2) {
-        int i3 = this.e + i;
-        byte[] bArr = this.d;
-        if (bArr.length < i3) {
-            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
-            this.d = bArr;
+    public final void c() {
+        boolean z;
+        if (this.c == -1) {
+            z = true;
+        } else {
+            z = false;
         }
-        p68Var.k(this.e, i, bArr);
-        this.e += i;
-    }
-
-    @Override
-    public final int c(u93 u93Var, int i, boolean z) {
-        int i2 = this.e + i;
-        byte[] bArr = this.d;
-        if (bArr.length < i2) {
-            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
-            this.d = bArr;
-        }
-        int read = u93Var.read(bArr, this.e, i);
-        if (read == -1) {
-            if (z) {
-                return -1;
+        k7f.f(z);
+        eo5 eo5Var = this.b;
+        eo5Var.b();
+        eo5Var.b0.getClass();
+        int[] iArr = eo5Var.b0;
+        int i = this.a;
+        int i2 = iArr[i];
+        if (i2 == -1) {
+            if (eo5Var.a0.contains(eo5Var.Z.a(i))) {
+                i2 = -3;
             }
-            throw new EOFException();
+            i2 = -2;
+        } else {
+            boolean[] zArr = eo5Var.e0;
+            if (!zArr[i2]) {
+                zArr[i2] = true;
+            }
+            i2 = -2;
         }
-        this.e += read;
-        return read;
+        this.c = i2;
+    }
+
+    public final boolean d() {
+        int i = this.c;
+        if (i != -1 && i != -3 && i != -2) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void e(int i, p68 p68Var) {
-        c4c.b(this, p68Var, i);
+    public final boolean j() {
+        if (this.c != -3) {
+            if (d()) {
+                int i = this.c;
+                eo5 eo5Var = this.b;
+                if (eo5Var.D() || !eo5Var.M[i].A(eo5Var.k0)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final int f(u93 u93Var, int i, boolean z) {
-        return c(u93Var, i, z);
+    public final int o(long j) {
+        Object next;
+        Object obj;
+        if (d()) {
+            int i = this.c;
+            eo5 eo5Var = this.b;
+            if (!eo5Var.D()) {
+                do5 do5Var = eo5Var.M[i];
+                int x = do5Var.x(j, eo5Var.k0);
+                ArrayList arrayList = eo5Var.E;
+                if (arrayList != null) {
+                    if (!arrayList.isEmpty()) {
+                        obj = o40.h(1, arrayList);
+                    }
+                    obj = null;
+                } else {
+                    Iterator it = arrayList.iterator();
+                    if (it.hasNext()) {
+                        do {
+                            next = it.next();
+                        } while (it.hasNext());
+                        obj = next;
+                    }
+                    obj = null;
+                }
+                en5 en5Var = (en5) obj;
+                if (en5Var != null && !en5Var.h()) {
+                    x = Math.min(x, en5Var.g(i) - do5Var.v());
+                }
+                do5Var.L(x);
+                return x;
+            }
+            return 0;
+        }
+        return 0;
     }
 
     @Override
-    public final void g(fs4 fs4Var) {
-        this.c = fs4Var;
-        this.a.g(this.b);
-    }
-
-    @Override
-    public final void d(long j) {
+    public final int t(qq4 qq4Var, nc3 nc3Var, int i) {
+        hs4 hs4Var;
+        if (this.c == -3) {
+            nc3Var.addFlag(4);
+            return -4;
+        }
+        if (d()) {
+            int i2 = this.c;
+            eo5 eo5Var = this.b;
+            ArrayList arrayList = eo5Var.E;
+            if (!eo5Var.D()) {
+                int i3 = 0;
+                if (!arrayList.isEmpty()) {
+                    int i4 = 0;
+                    loop0: while (i4 < arrayList.size() - 1) {
+                        int i5 = ((en5) arrayList.get(i4)).w;
+                        int length = eo5Var.M.length;
+                        for (int i6 = 0; i6 < length; i6++) {
+                            if (eo5Var.e0[i6] && eo5Var.M[i6].E() == i5) {
+                                break loop0;
+                            }
+                        }
+                        i4++;
+                    }
+                    nmc.Y(0, i4, arrayList);
+                    en5 en5Var = (en5) arrayList.get(0);
+                    hs4 hs4Var2 = en5Var.d;
+                    if (!hs4Var2.equals(eo5Var.X)) {
+                        eo5Var.w.i(eo5Var.b, hs4Var2, en5Var.e, en5Var.f, en5Var.h);
+                    }
+                    eo5Var.X = hs4Var2;
+                }
+                if (arrayList.isEmpty() || ((en5) arrayList.get(0)).h()) {
+                    int F = eo5Var.M[i2].F(qq4Var, nc3Var, i, eo5Var.k0);
+                    if (F == -5) {
+                        hs4 hs4Var3 = (hs4) qq4Var.c;
+                        hs4Var3.getClass();
+                        if (i2 == eo5Var.S) {
+                            int b = f1f.b(eo5Var.M[i2].E());
+                            while (i3 < arrayList.size() && ((en5) arrayList.get(i3)).w != b) {
+                                i3++;
+                            }
+                            if (i3 < arrayList.size()) {
+                                hs4Var = ((en5) arrayList.get(i3)).d;
+                            } else {
+                                hs4Var = eo5Var.W;
+                                hs4Var.getClass();
+                            }
+                            hs4Var3 = hs4Var3.d(hs4Var);
+                        }
+                        qq4Var.c = hs4Var3;
+                    }
+                    return F;
+                }
+            }
+        }
+        return -3;
     }
 }

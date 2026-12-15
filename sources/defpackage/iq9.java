@@ -1,40 +1,25 @@
 package defpackage;
 public final class iq9 implements Runnable {
     public final byte a;
-    public final vo9 b;
+    public final jr9 b;
     public final int c;
+    public final int d;
 
-    public iq9(vo9 vo9Var, int i, byte b) {
+    public iq9(jr9 jr9Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = vo9Var;
+        this.b = jr9Var;
         this.c = i;
+        this.d = i2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        vo9 vo9Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                vo9Var.P();
-                vo9Var.setSelection(Math.max(0, Math.min(i, vo9Var.length())));
-                return;
-            case 1:
-                vo9Var.P();
-                vo9Var.setSelection(Math.max(0, Math.min(i, vo9Var.length())));
-                return;
-            case 2:
-                vo9Var.P();
-                vo9Var.setSelection(Math.max(0, Math.min(i, vo9Var.length())));
-                return;
-            case 3:
-                vo9Var.P();
-                vo9Var.setSelection(Math.min(i, vo9Var.length()));
+                this.b.b2(this.c, this.d);
                 return;
             default:
-                vo9Var.P();
-                vo9Var.setSelection(Math.max(0, Math.min(i, vo9Var.length())));
+                this.b.n4(this.c, this.d);
                 return;
         }
     }

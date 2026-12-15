@@ -1,35 +1,27 @@
 package defpackage;
+public final class i84 {
+    public final double a;
+    public double b;
+    public double c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class i84 extends c4 {
-    public static final Parcelable.Creator<i84> CREATOR = new tod((byte) 12);
-    public String a;
-    public String b;
+    public i84(double d) {
+        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
+    }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof i84) {
-            i84 i84Var = (i84) obj;
-            if (x5f.a(this.a, i84Var.a) && x5f.a(this.b, i84Var.b)) {
-                return true;
+    public final double a() {
+        double d = this.a;
+        if (d != 0.0d) {
+            double pow = 1.0d - Math.pow(d, this.c);
+            if (pow != 0.0d) {
+                return this.b / pow;
             }
         }
-        return false;
+        return this.b;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.l(parcel, 2, this.b);
-        c9f.s(parcel, r);
+    public final void b(double d, double d2) {
+        double pow = Math.pow(this.a, d);
+        this.b = (pow * this.b) + ((1.0d - pow) * d2);
+        this.c += d;
     }
 }

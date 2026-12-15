@@ -1,5 +1,5 @@
 package defpackage;
-public final class vb implements rmc {
+public final class vb implements ymc {
     public final byte a;
 
     public vb(byte b) {

@@ -1,39 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
-public final class esf extends c4 {
-    public static final Parcelable.Creator<esf> CREATOR = new iff((byte) 25);
-    public final ArrayList a;
+public final class esf {
+    public final Boolean a;
+    public final Boolean b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    public esf(ArrayList arrayList) {
-        z6f.h(arrayList);
-        this.a = arrayList;
+    public esf(mo2 mo2Var) {
+        this.a = (Boolean) mo2Var.b;
+        this.b = (Boolean) mo2Var.c;
+        this.c = (Boolean) mo2Var.d;
+        this.d = (Boolean) mo2Var.e;
+        this.e = (Boolean) mo2Var.f;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof esf) {
-            ArrayList arrayList = ((esf) obj).a;
-            ArrayList arrayList2 = this.a;
-            if (arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                return true;
-            }
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof esf)) {
             return false;
+        }
+        esf esfVar = (esf) obj;
+        if (h6f.a(this.a, esfVar.a) && h6f.a(this.b, esfVar.b) && h6f.a(this.c, esfVar.c) && h6f.a(this.d, esfVar.d) && h6f.a(this.e, esfVar.e)) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.p(parcel, 1, this.a);
-        c9f.s(parcel, r);
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
     }
 }

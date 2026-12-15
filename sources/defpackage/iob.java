@@ -1,8 +1,21 @@
 package defpackage;
-public class iob extends nc3 {
-    public long r;
 
-    public iob() {
-        super(1, 0);
+import android.animation.ValueAnimator;
+import android.text.StaticLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class iob {
+    public final EditTextBoldCursor a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public StaticLayout d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public float h;
+    public float i;
+    public ValueAnimator j;
+
+    public iob(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 }

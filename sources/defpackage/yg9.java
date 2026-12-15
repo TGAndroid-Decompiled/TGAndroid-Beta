@@ -1,37 +1,19 @@
 package defpackage;
-public final class yg9 {
-    public int a;
-    public int b;
-    public int c;
-    public byte d;
-    public int e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public long m;
-    public int n;
 
-    public final void a(int i) {
-        if ((this.d & i) != 0) {
-            return;
-        }
-        String binaryString = Integer.toBinaryString(i);
-        String binaryString2 = Integer.toBinaryString(this.d);
-        throw new IllegalStateException("Layout state should be one of " + binaryString + " but it is " + binaryString2);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class yg9 extends x1 {
+    public static final Parcelable.Creator<yg9> CREATOR = new w1((byte) 1);
+    public Parcelable c;
+
+    public yg9(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readParcelable(classLoader == null ? pg9.class.getClassLoader() : classLoader);
     }
 
-    public final int b() {
-        if (this.g) {
-            return this.b - this.c;
-        }
-        return this.e;
-    }
-
-    public final String toString() {
-        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeParcelable(this.c, 0);
     }
 }

@@ -1,79 +1,26 @@
 package defpackage;
+public final class lld extends zuf {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import java.util.ListIterator;
-public final class lld extends ujc implements ListIterator {
-    public final int b;
-    public int c;
-    public final bmd d;
-
-    public lld(bmd bmdVar, int i) {
-        super((byte) 6);
-        int size = bmdVar.size();
-        flf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = bmdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public lld(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object get(int i) {
+        jjf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        e95.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        e95.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

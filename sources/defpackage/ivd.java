@@ -1,48 +1,54 @@
 package defpackage;
-public final class ivd implements nxd {
-    public final short a;
 
-    public ivd(int i) {
-        this.a = i;
+import java.util.Iterator;
+import java.util.Map;
+public final class ivd extends usd {
+    public final transient ymd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public ivd(ymd ymdVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = ymdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final Class annotationType() {
-        return nxd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof nxd) {
-                nxd nxdVar = (nxd) obj;
-                if (this.a == nxdVar.zza() && hxd.a.equals(nxdVar.zzb())) {
-                    return true;
-                }
-                return false;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (hxd.a.hashCode() ^ 2041407134);
+    public final int h(Object[] objArr) {
+        hsd hsdVar = this.f;
+        if (hsdVar == null) {
+            hsdVar = new evd(this);
+            this.f = hsdVar;
+        }
+        return hsdVar.h(objArr);
     }
 
     @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + hxd.a + ')';
+    public final Iterator iterator() {
+        hsd hsdVar = this.f;
+        if (hsdVar == null) {
+            hsdVar = new evd(this);
+            this.f = hsdVar;
+        }
+        return hsdVar.listIterator(0);
     }
 
     @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final hxd zzb() {
-        return hxd.a;
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

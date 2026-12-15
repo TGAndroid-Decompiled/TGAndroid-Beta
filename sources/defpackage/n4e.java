@@ -1,17 +1,9 @@
 package defpackage;
-public final class n4e implements cz7 {
-    public static final n4e a = new Object();
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)));
-    }
+import android.graphics.Canvas;
+public abstract class n4e {
+    public abstract void b(Canvas canvas, d55 d55Var);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void a() {
     }
 }

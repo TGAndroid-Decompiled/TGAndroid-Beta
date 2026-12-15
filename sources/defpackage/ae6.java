@@ -1,124 +1,48 @@
 package defpackage;
+public final class ae6 extends y1 {
+    public final zd6 a = new rp6();
+    public final int b;
+    public boolean c;
 
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.AdapterView;
-import androidx.appcompat.view.menu.ExpandedMenuView;
-public final class ae6 implements b97, AdapterView.OnItemClickListener {
-    public Context a;
-    public LayoutInflater b;
-    public h87 c;
-    public ExpandedMenuView d;
-    public a97 e;
-    public zd6 f;
-
-    public ae6(ContextWrapper contextWrapper) {
-        this.a = contextWrapper;
-        this.b = LayoutInflater.from(contextWrapper);
+    public ae6(int i) {
+        this.b = i;
     }
 
     @Override
-    public final boolean b(unb unbVar) {
-        boolean hasVisibleItems = unbVar.hasVisibleItems();
-        Context context = unbVar.a;
-        if (!hasVisibleItems) {
-            return false;
-        }
-        ?? obj = new Object();
-        obj.a = unbVar;
-        qd qdVar = new qd(context, (byte) 0);
-        bd bdVar = (bd) qdVar.c;
-        ae6 ae6Var = new ae6(bdVar.a);
-        obj.c = ae6Var;
-        ae6Var.e = obj;
-        unbVar.b(ae6Var, context);
-        ae6 ae6Var2 = obj.c;
-        zd6 zd6Var = ae6Var2.f;
-        if (zd6Var == null) {
-            zd6Var = new zd6(ae6Var2);
-            ae6Var2.f = zd6Var;
-        }
-        bdVar.i = zd6Var;
-        bdVar.j = obj;
-        View view = unbVar.o;
-        if (view != null) {
-            bdVar.e = view;
-        } else {
-            bdVar.c = unbVar.n;
-            bdVar.d = unbVar.m;
-        }
-        bdVar.h = obj;
-        ee Z = qdVar.Z();
-        obj.b = Z;
-        Z.setOnDismissListener(obj);
-        WindowManager.LayoutParams attributes = obj.b.getWindow().getAttributes();
-        attributes.type = 1003;
-        attributes.flags |= 131072;
-        obj.b.show();
-        a97 a97Var = this.e;
-        if (a97Var != null) {
-            a97Var.I(unbVar);
+    public final boolean b(rl0 rl0Var) {
+        if (this.c) {
+            rl0 rl0Var2 = (rl0) ((rp6) this.a.b);
             return true;
         }
         return true;
     }
 
     @Override
-    public final boolean c() {
-        return false;
+    public final rl0 e() {
+        return this.a;
     }
 
     @Override
-    public final void e(h87 h87Var, boolean z) {
-        a97 a97Var = this.e;
-        if (a97Var != null) {
-            a97Var.e(h87Var, z);
-        }
+    public final boolean f() {
+        return true;
     }
 
     @Override
-    public final boolean g(l87 l87Var) {
-        return false;
-    }
-
-    @Override
-    public final void h(a97 a97Var) {
-        throw null;
-    }
-
-    @Override
-    public final boolean i(l87 l87Var) {
-        return false;
-    }
-
-    @Override
-    public final void j() {
-        zd6 zd6Var = this.f;
-        if (zd6Var != null) {
-            zd6Var.notifyDataSetChanged();
-        }
-    }
-
-    @Override
-    public final void k(Context context, h87 h87Var) {
-        if (this.a != null) {
-            this.a = context;
-            if (this.b == null) {
-                this.b = LayoutInflater.from(context);
+    public final cn2 h(ls3 ls3Var) {
+        boolean z = false;
+        if (ls3Var.h) {
+            if (((rp6) this.a.c) != null) {
+                rl0 e = ls3Var.h().e();
+                this.c = ((e instanceof o68) || (e instanceof zd6)) ? true : true;
+                return cn2.a(ls3Var.e);
             }
+            return null;
         }
-        this.c = h87Var;
-        zd6 zd6Var = this.f;
-        if (zd6Var != null) {
-            zd6Var.notifyDataSetChanged();
+        int i = ls3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new cn2(-1, ls3Var.c + i2, false);
         }
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        this.c.q(this.f.getItem(i), this, 0);
+        return null;
     }
 }

@@ -1,17 +1,17 @@
 package defpackage;
 
 import android.content.Context;
-public abstract class rk2 extends fsc {
+public abstract class rk2 extends nsc {
     public qk2 x0;
 
     public rk2(Context context) {
         super(context);
-        b(new pk2((h29) this, (byte) 0));
+        b(new pk2((k29) this, (byte) 0));
     }
 
     public void setAdapter(qk2 qk2Var) {
         this.x0 = qk2Var;
-        super.setAdapter((c38) qk2Var);
+        super.setAdapter((g38) qk2Var);
         if (qk2Var != null) {
             x(qk2Var.j(), false);
         }
@@ -19,11 +19,11 @@ public abstract class rk2 extends fsc {
 
     @Override
     @Deprecated
-    public void setAdapter(c38 c38Var) {
-        if (c38Var instanceof qk2) {
-            setAdapter((qk2) c38Var);
+    public void setAdapter(g38 g38Var) {
+        if (g38Var instanceof qk2) {
+            setAdapter((qk2) g38Var);
         } else {
-            fd8.h();
+            id8.h();
         }
     }
 }

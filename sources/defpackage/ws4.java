@@ -1,69 +1,76 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class ws4 extends FrameLayout implements oxb {
-    public final rxb a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
+public final class ws4 extends o61 implements pb4 {
+    public final on0 m0;
+    public final yxb n0;
+    public boolean o0;
 
-    public ws4(Context context, rxb rxbVar) {
-        super(context);
-        this.a = rxbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131232067);
-        addView(imageView, x2f.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(fi6.M0(2131751125, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, x2f.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public ws4(Context context, yxb yxbVar) {
+        super(yxbVar, context, true);
+        this.m0 = new on0(0, this, f73.h, 320L, true);
+        this.n0 = yxbVar;
+        f();
+        setOutlineProvider(hsc.b);
     }
 
-    public final int a(float f) {
-        return hp2.o(vxb.u0(vxb.Fl, this.a), (int) (f * 255.0f));
+    public final int m(int i) {
+        yxb yxbVar = this.n0;
+        if (yxbVar != null) {
+            return yxbVar.i(i);
+        }
+        return cyb.v0(null, i, false);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.Fl));
-    }
-
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
+    public final void u(int i, float f, float f2, qb4 qb4Var) {
+        boolean o;
+        this.o0 = true;
+        yxb yxbVar = this.n0;
+        if (yxbVar != null) {
+            o = yxbVar.a();
+        } else {
+            o = cyb.I.o();
+        }
+        float f3 = this.m0.e;
+        setElevation((1.0f - f3) * bm.M(1.0f));
+        setColor(hp2.f(f3, m(cyb.X5), m(cyb.xi)));
+        setTextColor(hp2.f(f3, m(cyb.k7), m(cyb.Bi)));
+        if (Build.VERSION.SDK_INT >= 28) {
+            if (o) {
+                setOutlineAmbientShadowColor(553648127);
+                setOutlineSpotShadowColor(553648127);
+                return;
+            }
+            setOutlineAmbientShadowColor(1610612736);
+            setOutlineSpotShadowColor(1610612736);
+        }
     }
 
     @Override
     public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
+        super.updateColors();
+        on0 on0Var = this.m0;
+        if (on0Var != null && this.o0) {
+            try {
+                float f = on0Var.e;
+                int f2 = hp2.f(f, m(cyb.X5), m(cyb.xi));
+                Drawable background = getBackground();
+                if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
+                    ((ShapeDrawable) background).getPaint().setColor(f2);
+                    background.invalidateSelf();
+                }
+                setTextColor(hp2.f(f, m(cyb.k7), m(cyb.Bi)));
+            } catch (Exception e) {
+                bg4.g(e, true);
+            }
         }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            vxb.F1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(vxb.c0(a(0.1f), 1, -1));
-        }
+    }
+
+    @Override
+    public final void E(float f, int i) {
     }
 }

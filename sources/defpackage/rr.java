@@ -1,5 +1,5 @@
 package defpackage;
-public final class rr extends ui9 {
+public final class rr extends xi9 {
     public final sr e;
 
     public rr(sr srVar) {
@@ -13,7 +13,7 @@ public final class rr extends ui9 {
     }
 
     @Override
-    public final void x(int i) {
+    public final void y(int i) {
         super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
     }
 }

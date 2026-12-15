@@ -1,11 +1,16 @@
 package defpackage;
+public final class mbd {
+    public final int a;
+    public final long b;
+    public final long c;
+    public long d;
+    public int f;
+    public int e = 30;
+    public final z2d g = new z2d(this, (byte) 13);
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-public interface mbd {
-    Bitmap canvas(int i);
-
-    Paint deviceFont(int i);
-
-    Bitmap image(int i);
+    public mbd(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+    }
 }

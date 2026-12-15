@@ -1,8 +1,10 @@
 package defpackage;
-public final class u65 extends Exception {
-    public final int a;
+public final class u65 {
+    public final mo2 a;
+    public final fw2 b;
 
-    public u65(int i) {
-        this.a = i;
+    public u65(mo2 mo2Var, fw2 fw2Var) {
+        this.a = mo2Var;
+        this.b = fw2Var;
     }
 }

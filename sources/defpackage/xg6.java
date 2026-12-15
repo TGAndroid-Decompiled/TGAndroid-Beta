@@ -1,17 +1,16 @@
 package defpackage;
 public final class xg6 {
-    public final byte a;
-    public final int b;
+    public final cp8 a;
+    public final h2c b;
+    public final z57 c;
+    public final long d;
+    public final float e;
 
-    public xg6(int i, long j) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        a7f.f(z);
-        this.a = i;
-        this.b = (int) j;
+    public xg6(cp8 cp8Var, h2c h2cVar, z57 z57Var, long j, float f, boolean z, long j2) {
+        this.a = cp8Var;
+        this.b = h2cVar;
+        this.c = z57Var;
+        this.d = j;
+        this.e = f;
     }
 }

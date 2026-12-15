@@ -1,9 +1,9 @@
 package defpackage;
-public enum wge implements h3f {
-    FORMAT_UNKNOWN(0),
-    FORMAT_LUMINANCE(1),
-    FORMAT_RGB8(2),
-    FORMAT_MONOCHROME(3);
+public enum wge implements r3f {
+    RESULT_UNKNOWN(0),
+    RESULT_SUCCESS(1),
+    RESULT_FAIL(2),
+    RESULT_SKIPPED(3);
     
     public final byte a;
 

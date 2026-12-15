@@ -1,20 +1,60 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.ViewGroup;
-public final class ce5 extends Paint {
-    public final sf5 a;
+import android.graphics.RectF;
+import android.os.Build;
+import android.widget.FrameLayout;
+import org.telegram.ui.LaunchActivity;
+public final class ce5 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final uf5 e;
 
-    public ce5(sf5 sf5Var) {
-        this.a = sf5Var;
+    public ce5(uf5 uf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.e = uf5Var;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
+    public final void dispatchDraw(Canvas canvas) {
+        uf5 uf5Var = this.e;
+        de5 de5Var = uf5Var.u1;
+        float y = de5Var.getY() + de5Var.getMeasuredHeight();
+        qb4 qb4Var = uf5Var.m5;
+        RectF rectF = this.a;
+        rectF.set(0.0f, y - qb4Var.f, getMeasuredWidth(), getMeasuredHeight());
+        RectF rectF2 = this.b;
+        rectF2.set(0.0f, de5Var.getY() + de5Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+        float y2 = de5Var.getY() + de5Var.getMeasuredHeight();
+        RectF rectF3 = this.c;
+        rectF3.set(0.0f, (de5Var.getY() + de5Var.getMeasuredHeight()) - qb4Var.f, getMeasuredWidth(), y2);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.d;
+        if (i >= 29 && uf5Var.C4 != null && canvas.isHardwareAccelerated()) {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF, paint);
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(-getX(), -getY());
+            float f = uf5Var.D4;
+            canvas.scale(f, f);
+            canvas.drawRenderNode(uf5Var.C4);
+            canvas.restore();
+            paint.setColor(234881023);
+            canvas.drawRect(rectF2, paint);
+        } else {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF3, paint);
+            paint.setColor(hp2.k(234881023, -14933463));
+            canvas.drawRect(rectF2, paint);
         }
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,6 +1,8 @@
 package defpackage;
+public abstract class eab {
+    public final int a;
 
-import java.util.concurrent.atomic.AtomicReference;
-public final class eab {
-    public final AtomicReference a = new AtomicReference(null);
+    public eab(int i) {
+        this.a = i;
+    }
 }

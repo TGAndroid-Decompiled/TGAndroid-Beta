@@ -1,62 +1,51 @@
 package defpackage;
 
-import android.util.Base64;
 import org.json.JSONObject;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.tgnet.tl.TL_wallet;
 public final class ab5 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public final TL_wallet.tonConnectSession a;
+    public final int b;
+    public final int c;
     public final String d;
-    public final long e;
-    public final boolean f;
+    public final String e;
+    public final db5 f;
+    public final byte[] g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final int l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public Runnable r;
 
-    public ab5(JSONObject jSONObject) {
-        String str;
-        String str2;
-        String string = jSONObject.getString("address");
-        this.a = string;
-        if (!string.contains(":") && WalletEngine2.isValidAddress(string)) {
-            this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
-            Object obj = jSONObject.get("amount");
-            if (obj instanceof String) {
-                String str3 = (String) obj;
-                if (str3.matches("[0-9]+")) {
-                    long parseLong = Long.parseLong(str3);
-                    this.e = parseLong;
-                    if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
-                        ei6.j("Extra currencies are not supported");
-                        throw null;
-                    } else if (parseLong >= 0) {
-                        if (jSONObject.has("payload")) {
-                            str = jSONObject.getString("payload");
-                        } else {
-                            str = null;
-                        }
-                        this.b = str;
-                        if (jSONObject.has("stateInit")) {
-                            str2 = jSONObject.getString("stateInit");
-                        } else {
-                            str2 = null;
-                        }
-                        this.c = str2;
-                        if ((str != null && !WalletEngine2.isValidCellBoc(str)) || (str2 != null && !WalletEngine2.isValidCellBoc(str2))) {
-                            ei6.j("Invalid transaction cell");
-                            throw null;
-                        } else {
-                            this.d = WalletEngine2.textCommentFromBody(str);
-                            return;
-                        }
-                    } else {
-                        ei6.j("Transfer amount must not be negative");
-                        throw null;
-                    }
-                }
-            }
-            ei6.j("Invalid transfer amount");
-            throw null;
+    public ab5(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
+        db5 db5Var;
+        this.a = tonconnectpending.session;
+        this.b = tonconnectrequest.msg_id;
+        this.c = tonconnectrequest.expires;
+        tonconnectrequest.body.clone();
+        this.i = tonconnectrequest.trace_id;
+        this.d = jSONObject.getString("id");
+        this.e = jSONObject.optString("method");
+        int optInt = jSONObject.optInt("errorCode", -1);
+        this.l = optInt;
+        String str2 = null;
+        this.j = jSONObject.optString("errorMessage", null);
+        if (optInt < 0 && jSONObject.has("transaction")) {
+            db5Var = new db5(jSONObject.getJSONObject("transaction"));
+        } else {
+            db5Var = null;
         }
-        ei6.j("Expected a friendly destination address");
-        throw null;
+        this.f = db5Var;
+        if (optInt < 0 && jSONObject.has("data")) {
+            str2 = jSONObject.getJSONObject("data").toString();
+        }
+        this.k = str2;
+        this.h = str;
+        this.g = (byte[]) bArr.clone();
     }
 }

@@ -1,337 +1,131 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public class ft8 extends FrameLayout implements ah6 {
-    public final tf1 E;
-    public boolean F;
-    public final db9 G;
-    public boolean H;
-    public boolean I;
-    public v03 J;
-    public boolean K;
-    public boolean L;
-    public final gn M;
-    public final gn N;
-    public nk2 O;
-    public float P;
-    public boolean Q;
-    public ValueAnimator R;
-    public final Paint a;
-    public final boolean b;
-    public final rxb c;
-    public float d;
-    public boolean e;
-    public final dt8 f;
-    public final dt8 h;
-    public final int n;
-    public boolean r;
-    public float s;
-    public final et8 w;
-    public ValueAnimator x;
-    Path y;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class ft8 extends FrameLayout implements h38 {
+    public final yxb a;
+    public final ArrayList b;
+    public final et8 c;
+    public final et8 d;
+    public final et8 e;
+    public final boolean f;
 
-    public ft8(int i, rxb rxbVar, Context context, boolean z) {
+    public ft8(Context context, yxb yxbVar) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.y = new Path();
-        this.K = true;
-        this.M = new gn(this);
-        this.N = new gn(this);
-        this.P = 0.0f;
-        this.n = i;
-        tf1 tf1Var = new tf1();
-        this.E = tf1Var;
-        tf1Var.n = 1.2f;
-        tf1Var.k = false;
-        tf1Var.m = 4.0f;
-        LinearLayout i2 = ms9.i(context, 0);
-        dt8 dt8Var = new dt8(this, context, (byte) 0);
-        this.f = dt8Var;
-        dt8Var.b(0.35f, 350L, f73.h);
-        dt8Var.setGravity(17);
-        dt8Var.setTextColor(-1);
-        dt8Var.setTextSize(bm.M(14.0f));
-        dt8Var.setTypeface(bm.o());
-        ?? imageView = new ImageView(context);
-        this.G = imageView;
-        imageView.setColorFilter(-1);
-        imageView.setVisibility(8);
-        et8 et8Var = new et8(this, context);
-        this.w = et8Var;
-        et8Var.addView(i2, x2f.e(-2, -2, 17));
-        int o = hp2.o(-1, 120);
-        et8Var.setBackground(vxb.g0(i, i, i, i, 0, o, o));
-        i2.addView(dt8Var, x2f.r(-2, -2, 16));
-        i2.addView((View) imageView, x2f.q(24, 24, 0.0f, 16, 4, 0, 0, 0));
-        addView(et8Var);
-        setOutlineProvider(zrc.b);
-        setClipToOutline(true);
-        h9f.b(this, 0.02f, 1.2f);
-        if (z) {
-            dt8 dt8Var2 = new dt8(this, context, (byte) 1);
-            this.h = dt8Var2;
-            dt8Var2.setPadding(bm.M(34.0f), 0, bm.M(34.0f), 0);
-            dt8Var2.setGravity(17);
-            xyb.U(dt8Var2, vxb.Bi, rxbVar);
-            dt8Var2.setTextSize(bm.M(14.0f));
-            dt8Var2.setTypeface(bm.o());
-            dt8Var2.getDrawable().K = true;
-            int M = bm.M(8.0f);
-            int o2 = hp2.o(-1, 120);
-            dt8Var2.setBackground(vxb.g0(M, M, M, M, 0, o2, o2));
-            addView(dt8Var2);
-            paint.setColor(vxb.u0(vxb.xi, rxbVar));
-            this.b = true;
-            this.c = rxbVar;
-            e();
-        }
-    }
-
-    @Override
-    public final boolean a() {
-        return this.Q;
-    }
-
-    public final void b(String str, View.OnClickListener onClickListener, boolean z) {
-        if (!this.H && z) {
-            z = true;
-        }
-        this.H = true;
-        dt8 dt8Var = this.f;
-        if (z && dt8Var.c.h()) {
-            dt8Var.a();
-        }
-        dt8Var.c(str, z, true);
-        et8 et8Var = this.w;
-        et8Var.setContentDescription(str);
-        if (!this.L) {
-            et8Var.setOnClickListener(onClickListener);
-        }
-    }
-
-    public final void c(CharSequence charSequence, boolean z, boolean z2) {
-        this.r = true;
-        this.F = z;
-        dt8 dt8Var = this.h;
-        dt8Var.c(charSequence, z2, true);
-        dt8Var.setContentDescription(charSequence);
-        d(z2);
-    }
-
-    public final void d(boolean z) {
-        ValueAnimator valueAnimator = this.x;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.x.cancel();
-        }
-        float f = 0.0f;
-        if (!z) {
-            if (this.r) {
-                f = 1.0f;
+        v86[] values;
+        this.b = new ArrayList();
+        this.a = yxbVar;
+        for (v86 v86Var : v86.values()) {
+            if (v86Var.e) {
+                this.b.add(v86Var);
             }
-            this.s = f;
-            e();
+            if (this.b.size() == 3) {
+                break;
+            }
+        }
+        if (this.b.size() < 3) {
+            bg4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
+            this.f = true;
             return;
         }
-        float f2 = this.s;
-        if (this.r) {
-            f = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.x = ofFloat;
-        ofFloat.addUpdateListener(new lf0(this, (byte) 10));
-        this.x.addListener(new x38(this, (byte) 25));
-        this.x.setDuration(250L);
-        this.x.setInterpolator(f73.f);
-        this.x.start();
+        this.c = a(context, 0);
+        this.d = a(context, 1);
+        this.e = a(context, 2);
+        setClipChildren(false);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M;
-        v03 v03Var = this.J;
-        dt8 dt8Var = this.h;
-        if (v03Var != null) {
-            u03 u03Var = v03Var.a;
-            if (u03Var.g == 0) {
-                M = 0;
-            } else {
-                M = bm.M(11.0f) + u03Var.r;
-            }
-            gn gnVar = this.M;
-            gnVar.e(false, ((M * 0.85f) + bm.M(3.0f)) / 2.0f);
-            float e = (dt8Var.getDrawable().e() / 2.0f) + (getMeasuredWidth() / 2.0f) + bm.M(3.0f);
-            gn gnVar2 = this.N;
-            gnVar2.e(false, e);
-            dt8Var.setTranslationX(-gnVar.c);
-            this.J.setTranslationX(gnVar2.c - gnVar.c);
-        } else if (dt8Var != null) {
-            dt8Var.setTranslationX(0.0f);
+    public final et8 a(Context context, int i) {
+        v86 v86Var = (v86) this.b.get(i);
+        ?? msVar = new ms(context);
+        y4b y4bVar = new y4b(20);
+        msVar.e = y4bVar;
+        Paint paint = new Paint(1);
+        msVar.f = paint;
+        y4bVar.r = (byte) 12;
+        y4bVar.s = (byte) 8;
+        y4bVar.t = (byte) 6;
+        if (i == 1) {
+            y4bVar.N = 1001;
         }
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        int i = (this.s > 1.0f ? 1 : (this.s == 1.0f ? 0 : -1));
-        rxb rxbVar = this.c;
-        boolean z = this.b;
-        int i2 = this.n;
-        Paint paint = this.a;
-        if (i != 0 || !this.F) {
-            boolean z2 = this.e;
-            float f = this.d;
-            if (z2) {
-                float f2 = f + 0.016f;
-                this.d = f2;
-                if (f2 > 3.0f) {
-                    this.e = false;
-                }
-            } else {
-                float f3 = f - 0.016f;
-                this.d = f3;
-                if (f3 < 1.0f) {
-                    this.e = true;
-                }
-            }
-            if (this.K) {
-                st8.d().f((-getMeasuredWidth()) * 0.1f * this.d, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                float f4 = i2;
-                canvas.drawRoundRect(rectF, f4, f4, st8.d().e());
-            } else {
-                if (z) {
-                    paint.setColor(vxb.u0(vxb.xi, rxbVar));
-                }
-                paint.setAlpha(255);
-                float f5 = i2;
-                canvas.drawRoundRect(rectF, f5, f5, paint);
-            }
-            invalidate();
+        if (i == 0) {
+            y4bVar.N = 1002;
         }
-        boolean z3 = o21.a;
-        if (!this.I) {
-            int measuredWidth = getMeasuredWidth();
-            tf1 tf1Var = this.E;
-            tf1Var.f = measuredWidth;
-            tf1Var.a(i2, canvas, rectF, null);
-        }
-        if (this.s != 0.0f && this.F) {
-            if (z) {
-                paint.setColor(vxb.u0(vxb.xi, rxbVar));
-            }
-            paint.setAlpha((int) (this.s * 255.0f));
-            if (this.s != 1.0f) {
-                this.y.rewind();
-                this.y.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, Math.max(getMeasuredWidth(), getMeasuredHeight()) * 1.4f * this.s, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.y);
-                float f6 = i2;
-                canvas.drawRoundRect(rectF, f6, f6, paint);
-                canvas.restore();
-            } else {
-                float f7 = i2;
-                canvas.drawRoundRect(rectF, f7, f7, paint);
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e() {
-        int i;
-        float f = this.s;
-        dt8 dt8Var = this.h;
-        dt8Var.setAlpha(f);
-        dt8Var.setTranslationY((1.0f - this.s) * bm.M(12.0f));
-        et8 et8Var = this.w;
-        et8Var.setAlpha(1.0f - this.s);
-        et8Var.setTranslationY((-bm.M(12.0f)) * this.s);
-        int i2 = 0;
-        if (this.s == 1.0f) {
-            i = 4;
-        } else {
-            i = 0;
-        }
-        et8Var.setVisibility(i);
-        if (this.s == 0.0f) {
-            i2 = 4;
-        }
-        dt8Var.setVisibility(i2);
-        invalidate();
-    }
-
-    public db9 getIconView() {
-        return this.G;
-    }
-
-    public jo getTextView() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean isEnabled() {
-        return this.w.isEnabled();
+        y4bVar.O = this.a;
+        y4bVar.P = cyb.Ik;
+        y4bVar.c();
+        paint.setColor(-1);
+        msVar.setLayoutParams(h3f.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
+        msVar.setForeground(v86Var.c);
+        msVar.setBackgroundResource(v86Var.b);
+        msVar.setPadding(bm.M(8.0f));
+        msVar.setBackgroundOuterPadding(bm.M(32.0f));
+        addView(msVar);
+        return msVar;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        this.w.setEnabled(z);
-    }
-
-    public void setFlickerDisabled(boolean z) {
-        this.I = z;
-        invalidate();
-    }
-
-    public void setIcon(int i) {
-        db9 db9Var = this.G;
-        db9Var.f(i, 24, 24, null);
-        tf1 tf1Var = this.E;
-        tf1Var.g = 2.0f;
-        tf1Var.p = new dl8(this, (byte) 13);
-        invalidate();
-        db9Var.setVisibility(0);
-    }
-
-    @Override
-    public void setLoading(boolean z) {
-        float f;
-        if (this.Q != z) {
-            ValueAnimator valueAnimator = this.R;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.R = null;
-            }
-            float f2 = this.P;
-            this.Q = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.R = ofFloat;
-            ofFloat.addUpdateListener(new qf6(this, (byte) 22));
-            this.R.addListener(new dj4((byte) 24, this, z));
-            this.R.setDuration(320L);
-            this.R.setInterpolator(f73.h);
-            this.R.start();
+        if (this.f) {
+            return;
         }
+        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int M = bm.M(76.0f);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
+        layoutParams.height = M;
+        layoutParams.width = M;
+        float f = M;
+        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
+        layoutParams2.height = M;
+        layoutParams2.width = M;
+        int i3 = (int) (f * 0.95f);
+        layoutParams2.rightMargin = i3;
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
+        layoutParams3.height = M;
+        layoutParams3.width = M;
+        layoutParams3.leftMargin = i3;
     }
 
-    public ft8(rxb rxbVar, Context context, boolean z) {
-        this(bm.M(8.0f), rxbVar, context, z);
+    @Override
+    public void setOffset(float f) {
+        if (this.f) {
+            return;
+        }
+        float abs = Math.abs(f / getMeasuredWidth());
+        float interpolation = f73.i.getInterpolation(abs);
+        int right = getRight();
+        et8 et8Var = this.e;
+        et8Var.setTranslationX(((et8Var.getWidth() * 1.5f) + (right - et8Var.getRight()) + bm.M(32.0f)) * interpolation);
+        et8Var.setTranslationY(bm.M(16.0f) * interpolation);
+        float f2 = 1.0f;
+        float i = Utilities.i(bm.U1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
+        et8Var.setScaleX(i);
+        et8Var.setScaleY(i);
+        int top = getTop();
+        et8 et8Var2 = this.c;
+        et8Var2.setTranslationY((((top - et8Var2.getTop()) - (et8Var2.getHeight() * 1.8f)) - bm.M(32.0f)) * abs);
+        et8Var2.setTranslationX(bm.M(16.0f) * abs);
+        float i2 = Utilities.i(bm.U1(1.0f, 1.8f, abs), 1.0f, 0.0f);
+        et8Var2.setScaleX(i2);
+        et8Var2.setScaleY(i2);
+        float interpolation2 = f73.g.getInterpolation(abs);
+        int left = getLeft();
+        et8 et8Var3 = this.d;
+        et8Var3.setTranslationX((((left - et8Var3.getLeft()) - (et8Var3.getWidth() * 2.5f)) + bm.M(32.0f)) * interpolation2);
+        et8Var3.setTranslationY(((et8Var3.getHeight() * 2.5f) + (getBottom() - et8Var3.getBottom()) + bm.M(32.0f)) * interpolation2);
+        float i3 = Utilities.i(bm.U1(1.0f, 2.5f, abs), 1.0f, 0.0f);
+        et8Var3.setScaleX(i3);
+        et8Var3.setScaleY(i3);
+        if (abs < 0.4f) {
+            f2 = abs / 0.4f;
+        }
+        et8Var.h = f2;
+        et8Var2.h = f2;
+        et8Var3.h = f2;
     }
 }

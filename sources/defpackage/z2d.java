@@ -1,9 +1,11 @@
 package defpackage;
 public final class z2d implements Runnable {
-    public final e3d a;
+    public final byte a;
+    public final Object b;
 
-    public z2d(e3d e3dVar) {
-        this.a = e3dVar;
+    public z2d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override

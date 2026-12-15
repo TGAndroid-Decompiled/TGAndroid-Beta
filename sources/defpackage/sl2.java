@@ -5,19 +5,19 @@ import java.util.ArrayList;
 import java.util.List;
 public final class sl2 {
     public static final int e = 0;
-    public final v1c a;
+    public final c2c a;
     public final List b;
-    public final u55 c;
+    public final w55 c;
     public final String d;
 
     static {
         DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public sl2(v1c v1cVar, List list, u55 u55Var, String str) {
-        this.a = v1cVar;
+    public sl2(c2c c2cVar, List list, w55 w55Var, String str) {
+        this.a = c2cVar;
         this.b = list;
-        this.c = u55Var;
+        this.c = w55Var;
         this.d = str;
     }
 }

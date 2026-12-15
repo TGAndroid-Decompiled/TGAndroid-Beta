@@ -1,3 +1,3 @@
 package defpackage;
-public final class ky5 extends RuntimeException {
+public final class ky5 extends ly5 {
 }

@@ -1,26 +1,32 @@
 package defpackage;
 
-import android.widget.ImageView;
-public final class tx7 extends pub {
-    public ImageView b0;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class tx7 implements ToDoubleFunction {
+    public final byte a;
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = i3 - i;
-        if (fi6.a0) {
-            M = bm.M(17.0f);
-        } else {
-            M = i5 - bm.M(41.0f);
-        }
-        int E = zs8.E(24.0f, i4 - i2, 2);
-        this.b0.layout(M, E, bm.M(24.0f) + M, bm.M(24.0f) + E);
+    public tx7(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.b0.measure(i, i2);
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return x0b.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return x0b.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return x0b.U0((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((lqc) obj).a;
+        }
     }
 }

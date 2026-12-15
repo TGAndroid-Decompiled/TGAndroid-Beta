@@ -1,37 +1,30 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class j8b implements TextWatcher {
-    public boolean a;
-    public int b = 2;
-    public final EditTextBoldCursor c;
-    public final t28 d;
-    public final long e;
-    public final boolean f;
-    public final o61 h;
-    public final TextView n;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class j8b extends ClickableSpan {
+    public final vy0[] a;
+    public final long b;
 
-    public j8b(EditTextBoldCursor editTextBoldCursor, t28 t28Var, long j, boolean z, o61 o61Var, TextView textView) {
-        this.c = editTextBoldCursor;
-        this.d = t28Var;
-        this.e = j;
-        this.f = z;
-        this.h = o61Var;
-        this.n = textView;
+    public j8b(vy0[] vy0VarArr, long j) {
+        this.a = vy0VarArr;
+        this.b = j;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j8b.afterTextChanged(android.text.Editable):void");
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(gw1.da(this.b));
+        }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

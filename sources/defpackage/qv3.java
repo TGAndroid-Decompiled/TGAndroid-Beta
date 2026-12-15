@@ -1,3 +1,4 @@
 package defpackage;
-public final class qv3 extends Exception {
+public interface qv3 {
+    void a(mza mzaVar, float f, float f2);
 }

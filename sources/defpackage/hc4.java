@@ -1,13 +1,20 @@
 package defpackage;
+public final class hc4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final byte e;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-public final class hc4 extends vh0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
+    public hc4(int i, int i2, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = str;
+        this.d = str2;
+        this.e = i2;
+    }
 
-    public hc4(int r22, defpackage.rxb r23, android.content.Context r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hc4.<init>(int, rxb, android.content.Context):void");
+    public hc4(int i) {
+        this.a = i;
     }
 }

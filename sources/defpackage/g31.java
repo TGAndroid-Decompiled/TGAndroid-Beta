@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.LinkedList;
-public final class g31 implements nv3 {
+public final class g31 implements pv3 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -13,7 +13,7 @@ public final class g31 implements nv3 {
     }
 
     @Override
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
+    public final void a(mza mzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -29,11 +29,11 @@ public final class g31 implements nv3 {
             case 1:
                 b32 b32Var = (b32) obj2;
                 es0 es0Var = (es0) obj;
-                if (b32Var.z2 == jzaVar) {
-                    b32Var.H1.E(1.0f);
-                    b32Var.I1.E(1.0f);
-                    b32Var.H1.u();
-                    b32Var.I1.u();
+                if (b32Var.z2 == mzaVar) {
+                    b32Var.H1.F(1.0f);
+                    b32Var.I1.F(1.0f);
+                    b32Var.H1.v();
+                    b32Var.I1.v();
                     b32Var.d.invalidate();
                     es0Var.run();
                     return;
@@ -42,7 +42,7 @@ public final class g31 implements nv3 {
             case 2:
                 v32 v32Var = (v32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (jzaVar == v32Var.H) {
+                if (mzaVar == v32Var.H) {
                     v32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
@@ -64,42 +64,42 @@ public final class g31 implements nv3 {
                 }
                 return;
             case 3:
-                ((m15) obj2).b(0.0f);
-                ((il4) obj).run();
+                ((o15) obj2).b(0.0f);
+                ((kl4) obj).run();
                 return;
             case 4:
-                q78 q78Var = (q78) obj2;
-                un7 un7Var = (un7) obj;
-                LinkedList linkedList = q78Var.V;
-                q78Var.U = null;
-                un7Var.A = null;
-                un7Var.A();
+                t78 t78Var = (t78) obj2;
+                xn7 xn7Var = (xn7) obj;
+                LinkedList linkedList = t78Var.V;
+                t78Var.U = null;
+                xn7Var.A = null;
+                xn7Var.A();
                 if (!z) {
-                    un7Var.f = 1.0f;
-                    un7Var.A();
+                    xn7Var.f = 1.0f;
+                    xn7Var.A();
                     if (!linkedList.isEmpty()) {
                         ((Runnable) linkedList.poll()).run();
-                        q78Var.W.poll();
+                        t78Var.W.poll();
                         return;
                     }
                     return;
                 }
                 return;
             case 5:
-                xga xgaVar = (xga) obj2;
-                jza jzaVar2 = (jza) obj;
+                aha ahaVar = (aha) obj2;
+                mza mzaVar2 = (mza) obj;
                 if (!z) {
-                    xgaVar.A.remove(jzaVar2);
-                    jzaVar.d();
+                    ahaVar.A.remove(mzaVar2);
+                    mzaVar.d();
                     return;
                 }
                 return;
             default:
                 qy1 qy1Var = (qy1) obj2;
-                jza jzaVar3 = (jza) obj;
+                mza mzaVar3 = (mza) obj;
                 if (!z) {
-                    qy1Var.A.remove(jzaVar3);
-                    jzaVar.d();
+                    qy1Var.A.remove(mzaVar3);
+                    mzaVar.d();
                     return;
                 }
                 qy1Var.getClass();

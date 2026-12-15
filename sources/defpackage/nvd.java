@@ -1,19 +1,37 @@
 package defpackage;
-public final class nvd extends pmd {
-    public final transient Object[] e;
 
-    public nvd(Object[] objArr) {
-        super((byte) 2);
-        this.e = objArr;
+import java.util.Iterator;
+public final class nvd extends usd {
+    public final transient xvd h;
+    public final transient rvd n;
+
+    public nvd(xvd xvdVar, rvd rvdVar) {
+        super((byte) 1);
+        this.h = xvdVar;
+        this.n = rvdVar;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nvd.get(java.lang.Object):java.lang.Object");
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
     public final int size() {
+        this.h.getClass();
         return 1;
     }
 }

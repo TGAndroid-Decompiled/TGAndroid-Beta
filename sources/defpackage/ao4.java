@@ -1,53 +1,95 @@
 package defpackage;
+public final class ao4 {
+    public final uj0 a;
+    public final yj0 b;
+    public vj0 c;
+    public final int d;
 
-import java.util.Arrays;
-public final class ao4 extends pmb {
-    public bo4 n;
-    public c01 o;
+    public ao4(wj0 wj0Var, yj0 yj0Var, long j, long j2, long j3, long j4, long j5, int i) {
+        this.b = yj0Var;
+        this.d = i;
+        this.a = new uj0(wj0Var, j, j2, j3, j4, j5);
+    }
 
-    @Override
-    public final boolean c(p68 p68Var, long j, oq4 oq4Var) {
-        byte[] bArr = p68Var.a;
-        bo4 bo4Var = this.n;
-        if (bo4Var == null) {
-            bo4 bo4Var2 = new bo4(17, bArr);
-            this.n = bo4Var2;
-            es4 a = bo4Var2.c(Arrays.copyOfRange(bArr, 9, p68Var.c), null).a();
-            a.r = qm7.n("audio/ogg");
-            oq4Var.b = new fs4(a);
-            return true;
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static int c(yd3 yd3Var, long j, e31 e31Var) {
+        if (j == yd3Var.d) {
+            return 0;
         }
-        byte b = bArr[0];
-        if ((b & Byte.MAX_VALUE) == 3) {
-            r37 b2 = qwe.b(p68Var);
-            bo4 bo4Var3 = new bo4(bo4Var.a, bo4Var.b, bo4Var.c, bo4Var.d, bo4Var.e, bo4Var.g, bo4Var.h, bo4Var.j, b2, bo4Var.l);
-            this.n = bo4Var3;
-            ?? obj = new Object();
-            obj.c = bo4Var3;
-            obj.d = b2;
-            obj.a = -1L;
-            obj.b = -1L;
-            this.o = obj;
-            return true;
-        } else if (b != -1) {
-            return true;
-        } else {
-            c01 c01Var = this.o;
-            if (c01Var != null) {
-                c01Var.a = j;
-                oq4Var.c = c01Var;
+        e31Var.a = j;
+        return 1;
+    }
+
+    public final int a(yd3 yd3Var, e31 e31Var) {
+        boolean z;
+        while (true) {
+            vj0 vj0Var = this.c;
+            vj0Var.getClass();
+            long j = vj0Var.f;
+            long j2 = vj0Var.g;
+            long j3 = vj0Var.h;
+            int i = ((j2 - j) > this.d ? 1 : ((j2 - j) == this.d ? 0 : -1));
+            yj0 yj0Var = this.b;
+            if (i <= 0) {
+                this.c = null;
+                yj0Var.d();
+                return c(yd3Var, j, e31Var);
             }
-            ((fs4) oq4Var.b).getClass();
-            return false;
+            long j4 = j3 - yd3Var.d;
+            if (j4 >= 0 && j4 <= 262144) {
+                yd3Var.l((int) j4, false);
+                z = true;
+            } else {
+                z = false;
+            }
+            if (!z) {
+                return c(yd3Var, j3, e31Var);
+            }
+            yd3Var.f = 0;
+            xj0 b = yj0Var.b(yd3Var, vj0Var.b);
+            int i2 = b.a;
+            long j5 = b.b;
+            long j6 = b.c;
+            if (i2 != -3) {
+                if (i2 != -2) {
+                    if (i2 != -1) {
+                        if (i2 == 0) {
+                            long j7 = j6 - yd3Var.d;
+                            if (j7 >= 0 && j7 <= 262144) {
+                                yd3Var.l((int) j7, false);
+                            }
+                            this.c = null;
+                            yj0Var.d();
+                            return c(yd3Var, j6, e31Var);
+                        }
+                        prb.b("Invalid case");
+                        return 0;
+                    }
+                    vj0Var.e = j5;
+                    vj0Var.g = j6;
+                    vj0Var.h = vj0.a(vj0Var.b, vj0Var.d, j5, vj0Var.f, j6, vj0Var.c);
+                } else {
+                    vj0Var.d = j5;
+                    vj0Var.f = j6;
+                    vj0Var.h = vj0.a(vj0Var.b, j5, vj0Var.e, j6, vj0Var.g, vj0Var.c);
+                }
+            } else {
+                this.c = null;
+                yj0Var.d();
+                return c(yd3Var, j3, e31Var);
+            }
         }
     }
 
-    @Override
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = null;
-            this.o = null;
+    public final void d(long j) {
+        vj0 vj0Var = this.c;
+        if (vj0Var != null && vj0Var.a == j) {
+            return;
         }
+        uj0 uj0Var = this.a;
+        this.c = new vj0(j, uj0Var.a.d(j), uj0Var.c, uj0Var.d, uj0Var.e, uj0Var.f);
     }
 }

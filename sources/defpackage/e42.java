@@ -36,6 +36,6 @@ public final class e42 {
     }
 
     public final int hashCode() {
-        return Objects.hash(zs8.b(this.a), Long.valueOf(this.b));
+        return Objects.hash(ct8.b(this.a), Long.valueOf(this.b));
     }
 }

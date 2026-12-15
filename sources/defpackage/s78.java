@@ -1,85 +1,66 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.ui.LaunchActivity;
-public final class s78 extends Dialog {
-    public final FrameLayout a;
-    public final r78 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class s78 extends Drawable implements Drawable.Callback {
+    public final rm0 a;
+    public final RectF b = new RectF();
+    public int c = 255;
 
-    public s78(LaunchActivity launchActivity) {
-        super(launchActivity, 2131755352);
-        bm.T(getWindow());
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        ms7 ms7Var = new ms7((byte) 26);
-        WeakHashMap weakHashMap = jrc.a;
-        brc.i(frameLayout, ms7Var);
-        r78 r78Var = new r78(this, launchActivity);
-        this.b = r78Var;
-        frameLayout.addView(r78Var, x2f.e(-1, -1, 119));
-    }
-
-    public static void a(s78 s78Var) {
-        super.dismiss();
+    public s78(rm0 rm0Var) {
+        this.a = rm0Var;
+        rm0Var.setCallback(this);
     }
 
     @Override
-    public final void dismiss() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.I1) != null) {
-            launchActivity.moveTaskToBack(true);
-        }
+    public final void draw(Canvas canvas) {
+        this.a.draw(canvas);
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+        float f = this.c / 255.0f;
+        i89.c(canvas, rectF, min, f);
+        i89.a(min, f, 0, canvas, rectF);
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        LaunchActivity launchActivity;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            if (this.b.i() && (launchActivity = LaunchActivity.I1) != null) {
-                launchActivity.moveTaskToBack(true);
-            }
-            return true;
-        }
-        return super.dispatchKeyEvent(keyEvent);
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void onBackPressed() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.I1) != null) {
-            launchActivity.moveTaskToBack(true);
-        }
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        FrameLayout frameLayout = this.a;
-        setContentView(frameLayout, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.flags = i;
-        attributes.softInputMode = 16;
-        boolean z = o21.a;
-        attributes.flags = i | 8192;
-        bm.i2();
-        attributes.flags |= -2013198976;
-        window.setAttributes(attributes);
-        frameLayout.setSystemUiVisibility(256);
-        bm.l3(this, false);
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c = i;
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

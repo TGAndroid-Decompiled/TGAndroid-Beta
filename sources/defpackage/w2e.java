@@ -1,15 +1,16 @@
 package defpackage;
 
-import dalvik.system.PathClassLoader;
-public final class w2e extends PathClassLoader {
-    @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+import android.os.Build;
+public abstract class w2e {
+    public static final int a;
+
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
         }
-        return super.loadClass(str, z);
+        a = i;
     }
 }

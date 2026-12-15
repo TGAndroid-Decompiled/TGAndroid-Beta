@@ -1,46 +1,55 @@
 package defpackage;
-public final class kif extends buf {
-    private static final kif zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private juf zzi;
-    private juf zzj;
-    private String zzk;
 
-    static {
-        kif kifVar = new kif();
-        zzb = kifVar;
-        buf.e(kif.class, kifVar);
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import org.telegram.messenger.WearAuthListenerService;
+public final class kif extends Handler {
+    public boolean a;
+    public final rff b;
+    public final WearAuthListenerService c;
+
+    public kif(WearAuthListenerService wearAuthListenerService, Looper looper) {
+        super(looper);
+        this.c = wearAuthListenerService;
+        this.b = new Object();
     }
 
-    public kif() {
-        xvf xvfVar = xvf.d;
-        this.zzi = xvfVar;
-        this.zzj = xvfVar;
-        this.zzk = "";
+    public final synchronized void a(String str) {
+        if (!this.a) {
+            return;
+        }
+        if (Log.isLoggable("WearableLS", 2)) {
+            String valueOf = String.valueOf(this.c.a);
+            Log.v("WearableLS", "unbindService: " + str + ", " + valueOf);
+        }
+        try {
+            this.c.unbindService(this.b);
+        } catch (RuntimeException e) {
+            Log.e("WearableLS", "Exception when unbinding from local service", e);
+        }
+        this.a = false;
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new auf(zzb);
+    public final void dispatchMessage(Message message) {
+        synchronized (this) {
+            if (!this.a) {
+                if (Log.isLoggable("WearableLS", 2)) {
+                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
                 }
-                return new kif();
+                WearAuthListenerService wearAuthListenerService = this.c;
+                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
+                this.a = true;
             }
-            return new yvf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", en7.h, "zzf", "zzg", bm2.r, "zzh", "zzi", dof.class, "zzj", dof.class, "zzk"});
         }
-        return (byte) 1;
+        try {
+            super.dispatchMessage(message);
+        } finally {
+            if (!hasMessages(0)) {
+                a("dispatch");
+            }
+        }
     }
 }

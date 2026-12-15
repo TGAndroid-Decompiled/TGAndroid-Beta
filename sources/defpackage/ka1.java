@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.PopupNotificationActivity;
-public final class ka1 extends jwa {
+public final class ka1 extends mwa {
     public final byte U;
     public Object V;
 
@@ -47,8 +47,8 @@ public final class ka1 extends jwa {
     public final void addView(View view) {
         switch (this.U) {
             case 2:
-                if (view instanceof m54) {
-                    ViewGroup.LayoutParams layoutParams = ((m54) view).getLayoutParams();
+                if (view instanceof o54) {
+                    ViewGroup.LayoutParams layoutParams = ((o54) view).getLayoutParams();
                     if (layoutParams == null) {
                         layoutParams = new FrameLayout.LayoutParams(-1, -2);
                     }
@@ -72,12 +72,12 @@ public final class ka1 extends jwa {
                 super.dispatchDraw(canvas);
                 return;
             case 8:
-                wka wkaVar = (wka) this.V;
-                wkaVar.q0();
+                zka zkaVar = (zka) this.V;
+                zkaVar.q0();
                 super.dispatchDraw(canvas);
-                wka.a0(wkaVar).g();
-                if (!wkaVar.O) {
-                    bm.P(canvas, this, wkaVar.getThemedColor(vxb.X5), wkaVar.e0, 1.0f);
+                zka.a0(zkaVar).g();
+                if (!zkaVar.O) {
+                    bm.P(canvas, this, zkaVar.getThemedColor(cyb.X5), zkaVar.e0, 1.0f);
                     return;
                 }
                 return;
@@ -91,7 +91,7 @@ public final class ka1 extends jwa {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.U) {
             case 6:
-                if (motionEvent.getY() < ((sb7) this.V).U) {
+                if (motionEvent.getY() < ((wb7) this.V).U) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -104,8 +104,8 @@ public final class ka1 extends jwa {
     public final Drawable getNewDrawable() {
         switch (this.U) {
             case 3:
-                if (doa.C0) {
-                    int v0 = vxb.v0(null, vxb.oa, false);
+                if (goa.C0) {
+                    int v0 = cyb.v0(null, cyb.oa, false);
                     ColorDrawable colorDrawable = (ColorDrawable) this.V;
                     if (colorDrawable == null || colorDrawable.getColor() != v0) {
                         this.V = new ColorDrawable(v0);
@@ -114,7 +114,7 @@ public final class ka1 extends jwa {
                 }
                 return super.getNewDrawable();
             case 6:
-                Drawable m = ((ew1) ((sb7) this.V).d0.G).m();
+                Drawable m = ((ew1) ((wb7) this.V).d0.G).m();
                 if (m == null) {
                     return super.getNewDrawable();
                 }
@@ -128,7 +128,7 @@ public final class ka1 extends jwa {
     public final boolean getNewDrawableMotion() {
         switch (this.U) {
             case 3:
-                if (!doa.C0 && super.getNewDrawableMotion()) {
+                if (!goa.C0 && super.getNewDrawableMotion()) {
                     return true;
                 }
                 return false;
@@ -166,29 +166,29 @@ public final class ka1 extends jwa {
                 super.onMeasure(i, i2);
                 return;
             case 4:
-                kc6 kc6Var = (kc6) this.V;
+                mc6 mc6Var = (mc6) this.V;
                 super.onMeasure(i, i2);
                 J();
                 int i6 = this.f;
                 if (i6 != 0 && i6 < bm.M(20.0f)) {
-                    kc6Var.G.clearFocus();
-                    kc6Var.L.clearFocus();
+                    mc6Var.G.clearFocus();
+                    mc6Var.L.clearFocus();
                 }
-                FrameLayout frameLayout = kc6Var.I;
+                FrameLayout frameLayout = mc6Var.I;
                 if (this.f > bm.M(20.0f)) {
                     i5 = 8;
                 }
                 frameLayout.setVisibility(i5);
                 return;
             case 5:
-                io6 io6Var = (io6) this.V;
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) io6Var.O.getLayoutParams();
-                if (io6Var.t1()) {
+                ko6 ko6Var = (ko6) this.V;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ko6Var.O.getLayoutParams();
+                if (ko6Var.t1()) {
                     i3 = bm.M(226.0f);
                 } else {
                     i3 = 0;
                 }
-                if (io6Var.t1() && J() > bm.M(20.0f)) {
+                if (ko6Var.t1() && J() > bm.M(20.0f)) {
                     i3 -= J();
                 }
                 e41 e41Var = e41.x;
@@ -201,22 +201,22 @@ public final class ka1 extends jwa {
                 if (!bm.R1()) {
                     i5 = bm.m;
                 }
-                ((ViewGroup.MarginLayoutParams) io6Var.V.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
-                ((ViewGroup.MarginLayoutParams) io6Var.X.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
-                ((ViewGroup.MarginLayoutParams) io6Var.W.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
-                TextView textView = io6Var.i0;
+                ((ViewGroup.MarginLayoutParams) ko6Var.V.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) ko6Var.X.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) ko6Var.W.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
+                TextView textView = ko6Var.i0;
                 if (textView != null) {
                     ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).topMargin = bm.M(16.0f) + i5;
                 }
-                if (io6Var.p0.getMinimumHeight() != i5) {
-                    io6Var.p0.setMinimumHeight(i5);
+                if (ko6Var.p0.getMinimumHeight() != i5) {
+                    ko6Var.p0.setMinimumHeight(i5);
                 }
-                if (J() > bm.M(20.0f) && io6Var.c.getVisibility() != 8 && !bm.D1() && !io6Var.b0) {
-                    ValueAnimator valueAnimator = io6Var.d;
+                if (J() > bm.M(20.0f) && ko6Var.c.getVisibility() != 8 && !bm.D1() && !ko6Var.b0) {
+                    ValueAnimator valueAnimator = ko6Var.d;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    io6Var.c.setVisibility(8);
+                    ko6Var.c.setVisibility(8);
                 }
                 super.onMeasure(i, i2);
                 return;
@@ -247,23 +247,23 @@ public final class ka1 extends jwa {
                 return;
             case 9:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ((mtb) this.V).c.getMeasuredHeight() + bm.M(24.0f));
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ((ttb) this.V).c.getMeasuredHeight() + bm.M(24.0f));
                 return;
             case 10:
                 int size3 = View.MeasureSpec.getSize(i);
                 int size4 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size3, size4);
-                mhc mhcVar = (mhc) this.V;
-                if (mhcVar.b0.getVisibility() != 8 && J() < bm.M(20.0f)) {
-                    i4 = size4 - (bm.M(230.0f) + mhc.d0(mhcVar).d);
+                thc thcVar = (thc) this.V;
+                if (thcVar.b0.getVisibility() != 8 && J() < bm.M(20.0f)) {
+                    i4 = size4 - (bm.M(230.0f) + thc.d0(thcVar).d);
                 } else {
                     i4 = size4;
                 }
-                mhcVar.w.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
-                mhcVar.b0.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(230.0f), 1073741824));
+                thcVar.w.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
+                thcVar.b0.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(230.0f), 1073741824));
                 while (i5 < getChildCount()) {
                     View childAt2 = getChildAt(i5);
-                    if (childAt2 != mhcVar.w && childAt2 != mhcVar.b0 && childAt2.getVisibility() != 8) {
+                    if (childAt2 != thcVar.w && childAt2 != thcVar.b0 && childAt2.getVisibility() != 8) {
                         childAt2.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 1073741824));
                     }
                     i5++;
@@ -277,10 +277,10 @@ public final class ka1 extends jwa {
         switch (this.U) {
             case 8:
                 try {
-                    ((wka) this.V).r0();
+                    ((zka) this.V).r0();
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             default:
@@ -288,8 +288,8 @@ public final class ka1 extends jwa {
         }
     }
 
-    public ka1(Context context, dr5 dr5Var) {
-        super(context, dr5Var);
+    public ka1(Context context, fr5 fr5Var) {
+        super(context, fr5Var);
         this.U = (byte) 3;
     }
 }

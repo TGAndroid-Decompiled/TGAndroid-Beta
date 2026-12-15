@@ -21,15 +21,15 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.utils.twidget.z;
-public final class zs0 extends e implements kv7 {
+public final class zs0 extends e implements nv7 {
     public static final f73 F = new f73(0.2d, 0.1d, 0.35d, 0.9d);
     public final RectF E;
     public final long a;
     public TLRPC.UserFull b;
-    public j7a c;
+    public m7a c;
     public at0 d;
     public ys0 e;
-    public fva f;
+    public iva f;
     public boolean h;
     public final us0 n;
     public float r;
@@ -49,12 +49,12 @@ public final class zs0 extends e implements kv7 {
     }
 
     public static zs0 g0(int i, long j) {
-        TLRPC.User X1 = ij7.s1(i).X1(Long.valueOf(j));
+        TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(j));
         if (X1 != null && X1.bot && !z.a()) {
-            TLRPC.UserFull Y1 = ij7.s1(i).Y1(j);
+            TLRPC.UserFull Y1 = lj7.s1(i).Y1(j);
             boolean z = o21.a;
             if (Y1 != null && Y1.bot_profile_widget != null) {
-                return new zs0(a37.k(j, "user_id"));
+                return new zs0(d37.k(j, "user_id"));
             }
             return null;
         }
@@ -75,27 +75,27 @@ public final class zs0 extends e implements kv7 {
     public final View createView(Context context) {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 10));
-        fva a = this.simpleActionBar.D().a(0, 2131231250);
+        iva a = this.simpleActionBar.D().a(0, 2131231250);
         this.f = a;
-        a.setContentDescription(fi6.M0(2131754834, null));
-        this.f.e(1, 2131232195, fi6.M0(2131752981, null));
-        this.f.e(2, 2131232123, fi6.M0(2131752987, null));
-        this.f.e(3, 2131232364, fi6.M0(2131745476, null));
-        this.f.e(4, 2131232266, fi6.M0(2131748025, null));
-        this.f.e(5, 2131232422, fi6.M0(2131743407, null));
-        this.f.e(6, 2131232373, fi6.M0(2131752957, null));
-        this.f.e(7, 2131232078, fi6.M0(2131752982, null));
-        this.f.e(8, 2131232352, fi6.M0(2131752970, null));
-        this.f.e(9, 2131231869, fi6.M0(2131752988, null));
-        this.f.e(10, 2131232343, fi6.M0(2131745871, null));
+        a.setContentDescription(hi6.M0(2131754834, null));
+        this.f.e(1, 2131232195, hi6.M0(2131752981, null));
+        this.f.e(2, 2131232123, hi6.M0(2131752987, null));
+        this.f.e(3, 2131232364, hi6.M0(2131745476, null));
+        this.f.e(4, 2131232266, hi6.M0(2131748025, null));
+        this.f.e(5, 2131232422, hi6.M0(2131743407, null));
+        this.f.e(6, 2131232373, hi6.M0(2131752957, null));
+        this.f.e(7, 2131232078, hi6.M0(2131752982, null));
+        this.f.e(8, 2131232352, hi6.M0(2131752970, null));
+        this.f.e(9, 2131231869, hi6.M0(2131752988, null));
+        this.f.e(10, 2131232343, hi6.M0(2131745871, null));
         q0();
-        this.c = new j7a(this, context);
+        this.c = new m7a(this, context);
         this.d = new at0(context, this.currentAccount, this.a, getResourceProvider(), new ws0(this));
-        j7a j7aVar = this.c;
+        m7a m7aVar = this.c;
         mh0 mh0Var = new mh0(this, (byte) 12);
-        WeakHashMap weakHashMap = jrc.a;
-        brc.i(j7aVar, mh0Var);
-        this.c.addView(this.d, x2f.c(-1.0f, -1));
+        WeakHashMap weakHashMap = rrc.a;
+        jrc.i(m7aVar, mh0Var);
+        this.c.addView(this.d, h3f.c(-1.0f, -1));
         this.fragmentView = this.c;
         oh0 baseSimpleGlass = getBaseSimpleGlass();
         baseSimpleGlass.k(this.c, this.simpleActionBar, getResourceProvider());
@@ -103,9 +103,9 @@ public final class zs0 extends e implements kv7 {
         this.simpleActionBar.setBackground(null);
         ys0 ys0Var = new ys0(this, context, baseSimpleGlass);
         this.e = ys0Var;
-        this.c.addView(ys0Var, x2f.c(-1.0f, -1));
+        this.c.addView(ys0Var, h3f.c(-1.0f, -1));
         rm0 rm0Var = this.e.a;
-        rm0Var.q(g4e.l(getResourceProvider()));
+        rm0Var.q(q4e.l(getResourceProvider()));
         rm0Var.r(bm.M(6.0f));
         this.e.c();
         r0();
@@ -115,7 +115,7 @@ public final class zs0 extends e implements kv7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         at0 at0Var;
-        if (i == ov7.G0) {
+        if (i == rv7.G0) {
             if (((Long) objArr[0]).longValue() == this.a) {
                 this.b = (TLRPC.UserFull) objArr[1];
                 r0();
@@ -127,7 +127,7 @@ public final class zs0 extends e implements kv7 {
                 ys0Var.c();
             }
             q0();
-        } else if (i == ov7.r && (at0Var = this.d) != null) {
+        } else if (i == rv7.r && (at0Var = this.d) != null) {
             at0Var.k();
         }
     }
@@ -151,7 +151,7 @@ public final class zs0 extends e implements kv7 {
     public final void h0(int i) {
         boolean z;
         String p;
-        ij7 messagesController = getMessagesController();
+        lj7 messagesController = getMessagesController();
         long j = this.a;
         TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
         if (i == -1) {
@@ -160,7 +160,7 @@ public final class zs0 extends e implements kv7 {
         }
         boolean z2 = true;
         if (i == 1) {
-            presentFragment(new ProfileActivity(a37.k(j, "user_id"), null));
+            presentFragment(new ProfileActivity(d37.k(j, "user_id"), null));
         } else if (i != 2 && i != 3) {
             if (i != 4) {
                 if (i == 5) {
@@ -169,17 +169,17 @@ public final class zs0 extends e implements kv7 {
                     if (X1 == null) {
                         p = null;
                     } else {
-                        p = klc.p(X1);
+                        p = rlc.p(X1);
                     }
                     if (!TextUtils.isEmpty(p)) {
                         try {
                             Intent intent = new Intent("android.intent.action.SEND");
                             intent.setType("text/plain");
                             intent.putExtra("android.intent.extra.TEXT", "https://" + getMessagesController().P2 + "/" + p);
-                            startActivityForResult(Intent.createChooser(intent, fi6.M0(2131752957, null)), 500);
+                            startActivityForResult(Intent.createChooser(intent, hi6.M0(2131752957, null)), 500);
                             return;
                         } catch (Exception e) {
-                            zf4.g(e, true);
+                            bg4.g(e, true);
                             return;
                         }
                     }
@@ -200,7 +200,7 @@ public final class zs0 extends e implements kv7 {
                     fv0.l(this.currentAccount, j);
                     return;
                 } else if (i == 10) {
-                    lk9.z0(this.currentAccount, getParentActivity(), m41.b0(this), j);
+                    ok9.z0(this.currentAccount, getParentActivity(), m41.b0(this), j);
                     return;
                 } else {
                     return;
@@ -237,7 +237,7 @@ public final class zs0 extends e implements kv7 {
     public final boolean isLightStatusBar() {
         float f = this.r;
         if (f < 0.0f) {
-            f = bm.B(getThemedColor(vxb.X5));
+            f = bm.B(getThemedColor(cyb.X5));
         }
         if (f > 0.721f) {
             return true;
@@ -300,16 +300,16 @@ public final class zs0 extends e implements kv7 {
                 try {
                     PixelCopy.request(getParentActivity().getWindow(), rect, createBitmap, new jl(this, createBitmap, (byte) 1), new Handler(Looper.getMainLooper()));
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                 }
             }
         }
     }
 
     public final float n0() {
-        j7a j7aVar;
+        m7a m7aVar;
         RoundedCorner roundedCorner;
-        if (Build.VERSION.SDK_INT >= 31 && (j7aVar = this.c) != null && j7aVar.getRootWindowInsets() != null && (roundedCorner = this.c.getRootWindowInsets().getRoundedCorner(0)) != null) {
+        if (Build.VERSION.SDK_INT >= 31 && (m7aVar = this.c) != null && m7aVar.getRootWindowInsets() != null && (roundedCorner = this.c.getRootWindowInsets().getRoundedCorner(0)) != null) {
             return roundedCorner.getRadius();
         }
         return 0.0f;
@@ -323,9 +323,9 @@ public final class zs0 extends e implements kv7 {
     public final void o0(float f) {
         float min;
         this.x = f;
-        j7a j7aVar = this.c;
-        if (j7aVar != null) {
-            j7aVar.invalidate();
+        m7a m7aVar = this.c;
+        if (m7aVar != null) {
+            m7aVar.invalidate();
             this.d.invalidateOutline();
             at0 at0Var = this.d;
             eq eqVar = this.s;
@@ -338,11 +338,11 @@ public final class zs0 extends e implements kv7 {
                 min = Math.min(1.0f, this.x / 0.22f);
             }
             at0Var.setAlpha(min);
-            yua yuaVar = this.simpleActionBar;
+            bva bvaVar = this.simpleActionBar;
             if (this.s != null && !this.w) {
                 f2 = 0.0f;
             }
-            yuaVar.setAlpha(f2);
+            bvaVar.setAlpha(f2);
         }
         ys0 ys0Var = this.e;
         if (ys0Var != null) {
@@ -358,7 +358,7 @@ public final class zs0 extends e implements kv7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        ij7 messagesController = getMessagesController();
+        lj7 messagesController = getMessagesController();
         long j = this.a;
         TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
         if (X1 == null) {
@@ -369,17 +369,17 @@ public final class zs0 extends e implements kv7 {
         if (Y1 == null) {
             getMessagesController().f3(X1, this.classGuid, true, null);
         }
-        getNotificationCenter().a(this, ov7.G0);
+        getNotificationCenter().a(this, rv7.G0);
         getNotificationCenter().a(this, 2);
-        getNotificationCenter().a(this, ov7.r);
+        getNotificationCenter().a(this, rv7.r);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ov7.G0);
+        getNotificationCenter().n(this, rv7.G0);
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, ov7.r);
+        getNotificationCenter().n(this, rv7.r);
         at0 at0Var = this.d;
         if (at0Var != null) {
             at0Var.c();
@@ -416,11 +416,11 @@ public final class zs0 extends e implements kv7 {
     }
 
     public final void p0(int i, boolean z) {
-        fva fvaVar = this.f;
+        iva ivaVar = this.f;
         if (z) {
-            fvaVar.S(i);
+            ivaVar.S(i);
         } else {
-            fvaVar.u(i);
+            ivaVar.u(i);
         }
     }
 

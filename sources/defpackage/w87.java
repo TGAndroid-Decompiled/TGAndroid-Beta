@@ -1,8 +1,9 @@
 package defpackage;
 
-import android.widget.PopupWindow;
+import android.graphics.Point;
+import android.view.Display;
 public abstract class w87 {
-    public static void a(PopupWindow popupWindow, boolean z) {
-        popupWindow.setTouchModal(z);
+    public static void a(Display display, Point point) {
+        display.getRealSize(point);
     }
 }

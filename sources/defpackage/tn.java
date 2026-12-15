@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.drawable.Animatable;
-public final class tn extends j1e {
+public final class tn extends t1e {
     public final byte a;
     public final Animatable b;
 

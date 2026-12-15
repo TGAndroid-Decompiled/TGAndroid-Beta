@@ -1,33 +1,24 @@
 package defpackage;
-public final class u5e extends jhe {
-    private static final u5e zzb;
-    private int zzd;
-    private String zze = "";
 
-    static {
-        u5e u5eVar = new u5e();
-        zzb = u5eVar;
-        jhe.k(u5e.class, u5eVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class u5e extends c4 {
+    public static final Parcelable.Creator<u5e> CREATOR = new i5e((byte) 1);
+    public final int a;
+    public final int b;
+
+    public u5e(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lfe(zzb);
-                }
-                return new u5e();
-            }
-            return new bqe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        m9f.s(parcel, r);
     }
 }

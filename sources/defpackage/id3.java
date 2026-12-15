@@ -3,26 +3,26 @@ package defpackage;
 import java.io.IOException;
 public final class id3 {
     public final x41 a;
-    public final sk9 b;
+    public final vk9 b;
     public final gi0 c;
     public final e93 d;
     public final long e;
     public final long f;
 
-    public id3(long j, sk9 sk9Var, gi0 gi0Var, x41 x41Var, long j2, e93 e93Var) {
+    public id3(long j, vk9 vk9Var, gi0 gi0Var, x41 x41Var, long j2, e93 e93Var) {
         this.e = j;
-        this.b = sk9Var;
+        this.b = vk9Var;
         this.c = gi0Var;
         this.f = j2;
         this.a = x41Var;
         this.d = e93Var;
     }
 
-    public final id3 a(long j, sk9 sk9Var) {
+    public final id3 a(long j, vk9 vk9Var) {
         long A0;
         long j2;
         e93 b = this.b.b();
-        e93 b2 = sk9Var.b();
+        e93 b2 = vk9Var.b();
         if (b != null && b2 != null && b.i1() && b.Z1(j) != 0 && b2.Z1(j) != 0) {
             long Z1 = b.Z1(j);
             long P1 = b.P1();
@@ -46,9 +46,9 @@ public final class id3 {
             } else {
                 throw new IOException();
             }
-            return new id3(j, sk9Var, this.c, this.a, j2, b2);
+            return new id3(j, vk9Var, this.c, this.a, j2, b2);
         }
-        return new id3(j, sk9Var, this.c, this.a, this.f, b2);
+        return new id3(j, vk9Var, this.c, this.a, this.f, b2);
     }
 
     public final long b(long j) {

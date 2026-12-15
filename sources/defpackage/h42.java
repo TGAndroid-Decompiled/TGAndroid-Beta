@@ -12,23 +12,23 @@ public final class h42 implements m42 {
 
     @Override
     public final String run() {
-        sf8 g;
+        vf8 g;
         StringBuilder sb;
         String str;
         byte b = this.a;
         TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                g = sf8.g();
+                g = vf8.g();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
             default:
-                g = sf8.g();
+                g = vf8.g();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
         }
-        return c4c.k(sb, str, g);
+        return j4c.k(sb, str, g);
     }
 }

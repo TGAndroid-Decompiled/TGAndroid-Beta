@@ -1,19 +1,10 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class hdc extends qdc {
-    public final oo1 P1;
-
-    public hdc(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, oo1 oo1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.P1 = oo1Var;
-    }
-
+import android.view.View;
+import android.widget.FrameLayout;
+public final class hdc extends FrameLayout {
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

@@ -36,17 +36,17 @@ public final class kr0 extends zg0 {
 
     public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
         this.a.get(j2, 0L);
-        getNotificationCenter().k(ov7.V5, new jr0(j, joinChatBotResult));
+        getNotificationCenter().k(rv7.V5, new jr0(j, joinChatBotResult));
         HashSet hashSet = fy0.b1;
         if (hashSet != null) {
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
                 fy0 fy0Var = (fy0) it.next();
-                z9d z9dVar = fy0Var.x0;
-                if (z9dVar != null && z9dVar.g == 5) {
-                    long j3 = z9dVar.b;
+                iad iadVar = fy0Var.x0;
+                if (iadVar != null && iadVar.g == 5) {
+                    long j3 = iadVar.b;
                     if (j3 == j || j3 == 0) {
-                        TLObject tLObject = z9dVar.q;
+                        TLObject tLObject = iadVar.q;
                         if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
                             fy0Var.m(false);
                             return;
@@ -64,7 +64,7 @@ public final class kr0 extends zg0 {
         }
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
         if (!z) {
-            if (!u9f.b(this.currentAccount, j2) && !getMessagesController().V3.contains(Long.valueOf(j2))) {
+            if (!eaf.b(this.currentAccount, j2) && !getMessagesController().V3.contains(Long.valueOf(j2))) {
                 dk.n(Q, X1, new ir0(this, j, j2, j3), new vc((byte) 10));
                 return;
             } else {
@@ -74,7 +74,7 @@ public final class kr0 extends zg0 {
         }
         this.a.put(j3, j2);
         e Q2 = LaunchActivity.Q();
-        z9d b2 = z9d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        iad b2 = iad.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
         b2.d = j3;
         fy0 fy0Var = new fy0(LaunchActivity.I1, null);
         fy0Var.B(false);

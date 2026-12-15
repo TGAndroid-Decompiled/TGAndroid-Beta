@@ -30,7 +30,7 @@ public final class za2 implements Runnable {
                 return;
             default:
                 fb2Var.e.setImageDrawable(fb2Var.r);
-                fb2Var.c0.o(2131232057, fi6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
+                fb2Var.c0.o(2131232057, hi6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
                 TLRPC.User user = fb2Var.D0;
                 if (user != null) {
                     user.photo = null;
@@ -38,7 +38,7 @@ public final class za2 implements Runnable {
                 }
                 fb2Var.P0 = true;
                 if (fb2Var.S0 == null) {
-                    fb2Var.S0 = new ab9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
+                    fb2Var.S0 = new db9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
                 }
                 fb2Var.c0.e.setTranslationX(-bm.M(8.0f));
                 fb2Var.c0.e.setAnimation(fb2Var.S0);

@@ -1,18 +1,24 @@
 package defpackage;
-public final class jad {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public float j = 1.0f;
-    public int k = Integer.MIN_VALUE;
+public final class jad extends d6 {
+    public final lad a;
 
-    public final defpackage.g73 a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jad.a():g73");
+    public jad(lad ladVar) {
+        this.a = ladVar;
+    }
+
+    @Override
+    public final void b(int i) {
+        lad ladVar = this.a;
+        ab7 ab7Var = ladVar.n;
+        if (i == -1) {
+            ladVar.finishFragment();
+        } else if (i == 1) {
+            if (ab7Var != null) {
+                ab7Var.k.with_my_score = false;
+                ladVar.showDialog(tna.B0(ladVar.getParentActivity(), ab7Var, null, false, ladVar.h));
+            }
+        } else if (i == 2) {
+            lad.b0(ladVar.d, ab7Var, ladVar.getParentActivity(), ladVar.r, ladVar.e);
+        }
     }
 }

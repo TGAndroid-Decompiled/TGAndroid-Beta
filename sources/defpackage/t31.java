@@ -18,7 +18,7 @@ public final class t31 extends GestureDetector.SimpleOnGestureListener {
         if (u21Var.s) {
             return false;
         }
-        qo4 qo4Var = i31.IN_OUT_OFFSET_Y;
+        so4 so4Var = i31.IN_OUT_OFFSET_Y;
         i31 i31Var = this.a;
         u21Var.w = i31Var.c(true);
         u21Var.x = i31Var.c(false);
@@ -40,9 +40,9 @@ public final class t31 extends GestureDetector.SimpleOnGestureListener {
         }
         float signum = Math.signum(f);
         i31 i31Var = this.a;
-        jza jzaVar = new jza(i31Var, jza.o, signum * i31Var.getWidth() * 2.0f);
+        mza mzaVar = new mza(i31Var, mza.o, signum * i31Var.getWidth() * 2.0f);
         if (!z) {
-            jzaVar.a(new nv3(this) {
+            mzaVar.a(new pv3(this) {
                 public final t31 b;
 
                 {
@@ -50,7 +50,7 @@ public final class t31 extends GestureDetector.SimpleOnGestureListener {
                 }
 
                 @Override
-                public final void a(jza jzaVar2, boolean z2, float f3, float f4) {
+                public final void a(mza mzaVar2, boolean z2, float f3, float f4) {
                     byte b = r2;
                     t31 t31Var = this.b;
                     switch (b) {
@@ -63,15 +63,15 @@ public final class t31 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
             });
-            jzaVar.b(new p20(i31Var, (byte) 2));
+            mzaVar.b(new p20(i31Var, (byte) 2));
         }
-        jzaVar.m.a(1.0f);
-        jzaVar.m.b(100.0f);
-        jzaVar.a = f;
-        jzaVar.h();
+        mzaVar.m.a(1.0f);
+        mzaVar.m.b(100.0f);
+        mzaVar.a = f;
+        mzaVar.h();
         if (z) {
-            jza jzaVar2 = new jza((Object) i31Var, (qo4) jza.v, 0.0f);
-            jzaVar2.a(new nv3(this) {
+            mza mzaVar2 = new mza((Object) i31Var, (so4) mza.v, 0.0f);
+            mzaVar2.a(new pv3(this) {
                 public final t31 b;
 
                 {
@@ -79,7 +79,7 @@ public final class t31 extends GestureDetector.SimpleOnGestureListener {
                 }
 
                 @Override
-                public final void a(jza jzaVar22, boolean z2, float f3, float f4) {
+                public final void a(mza mzaVar22, boolean z2, float f3, float f4) {
                     byte b = r2;
                     t31 t31Var = this.b;
                     switch (b) {
@@ -92,11 +92,11 @@ public final class t31 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
             });
-            jzaVar2.b(new Object());
-            jzaVar.m.a(1.0f);
-            jzaVar.m.b(10.0f);
-            jzaVar.a = f;
-            jzaVar2.h();
+            mzaVar2.b(new Object());
+            mzaVar.m.a(1.0f);
+            mzaVar.m.b(10.0f);
+            mzaVar.a = f;
+            mzaVar2.h();
         }
         u21Var.s = true;
         return true;

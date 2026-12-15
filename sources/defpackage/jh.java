@@ -1,5 +1,5 @@
 package defpackage;
-public final class jh implements hy7 {
+public final class jh implements ky7 {
     public final byte a;
     public final int[] b;
 
@@ -16,39 +16,39 @@ public final class jh implements hy7 {
             case 0:
                 int i2 = iArr[i];
                 if (i2 == 0) {
-                    return fi6.M0(2131753835, null);
+                    return hi6.M0(2131753835, null);
                 }
                 if (i2 < 10080) {
-                    return fi6.G(i2 / 1440, "Days", new Object[0]);
+                    return hi6.G(i2 / 1440, "Days", new Object[0]);
                 }
                 if (i2 < 44640) {
-                    return fi6.G(i2 / 10080, "Weeks", new Object[0]);
+                    return hi6.G(i2 / 10080, "Weeks", new Object[0]);
                 }
                 if (i2 < 525600) {
-                    return fi6.G(i2 / 44640, "Months", new Object[0]);
+                    return hi6.G(i2 / 44640, "Months", new Object[0]);
                 }
-                return fi6.G(i2 / 525600, "Years", new Object[0]);
+                return hi6.G(i2 / 525600, "Years", new Object[0]);
             default:
                 int i3 = iArr[i];
                 if (i3 == 0) {
-                    return fi6.M0(2131748018, null);
+                    return hi6.M0(2131748018, null);
                 }
                 if (i3 < 60) {
-                    return fi6.G(i3, "Minutes", new Object[0]);
+                    return hi6.G(i3, "Minutes", new Object[0]);
                 }
                 if (i3 < 1440) {
-                    return fi6.G(i3 / 60, "Hours", new Object[0]);
+                    return hi6.G(i3 / 60, "Hours", new Object[0]);
                 }
                 if (i3 < 10080) {
-                    return fi6.G(i3 / 1440, "Days", new Object[0]);
+                    return hi6.G(i3 / 1440, "Days", new Object[0]);
                 }
                 if (i3 < 44640) {
-                    return fi6.G(i3 / 10080, "Weeks", new Object[0]);
+                    return hi6.G(i3 / 10080, "Weeks", new Object[0]);
                 }
                 if (i3 < 525600) {
-                    return fi6.G(i3 / 44640, "Months", new Object[0]);
+                    return hi6.G(i3 / 44640, "Months", new Object[0]);
                 }
-                return fi6.G(i3 / 525600, "Years", new Object[0]);
+                return hi6.G(i3 / 525600, "Years", new Object[0]);
         }
     }
 }

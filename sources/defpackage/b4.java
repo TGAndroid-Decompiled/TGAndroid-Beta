@@ -9,10 +9,10 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public abstract class b4 implements le6 {
+public abstract class b4 implements ne6 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(b4.class.getName());
-    public static final v0e f;
+    public static final f1e f;
     public static final Object h;
     public volatile Object a;
     public volatile w3 b;
@@ -110,10 +110,10 @@ public abstract class b4 implements le6 {
         throw cancellationException2;
     }
 
-    public static Object h(le6 le6Var) {
+    public static Object h(ne6 ne6Var) {
         Object obj;
-        if (le6Var instanceof b4) {
-            Object obj2 = ((b4) le6Var).a;
+        if (ne6Var instanceof b4) {
+            Object obj2 = ((b4) ne6Var).a;
             if (obj2 instanceof u3) {
                 u3 u3Var = (u3) obj2;
                 if (u3Var.a) {
@@ -126,7 +126,7 @@ public abstract class b4 implements le6 {
             }
             return obj2;
         }
-        boolean isCancelled = le6Var.isCancelled();
+        boolean isCancelled = ne6Var.isCancelled();
         boolean z = true;
         if ((!d) & isCancelled) {
             return u3.d;
@@ -135,7 +135,7 @@ public abstract class b4 implements le6 {
         while (true) {
             try {
                 try {
-                    obj = le6Var.get();
+                    obj = ne6Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -147,7 +147,7 @@ public abstract class b4 implements le6 {
                 }
             } catch (CancellationException e2) {
                 if (!isCancelled) {
-                    return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + le6Var, e2));
+                    return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + ne6Var, e2));
                 }
                 return new u3(false, e2);
             } catch (ExecutionException e3) {
@@ -257,9 +257,9 @@ public abstract class b4 implements le6 {
                 if (!(obj instanceof y3)) {
                     break;
                 }
-                le6 le6Var = ((y3) obj).b;
-                if (le6Var instanceof b4) {
-                    this = (b4) le6Var;
+                ne6 ne6Var = ((y3) obj).b;
+                if (ne6Var instanceof b4) {
+                    this = (b4) ne6Var;
                     obj = this.a;
                     if (obj == null) {
                         z3 = true;
@@ -271,7 +271,7 @@ public abstract class b4 implements le6 {
                     }
                     z4 = true;
                 } else {
-                    le6Var.cancel(z);
+                    ne6Var.cancel(z);
                     break;
                 }
             } else {
@@ -294,11 +294,11 @@ public abstract class b4 implements le6 {
         Object obj = this.a;
         if (obj instanceof y3) {
             StringBuilder sb = new StringBuilder("setFuture=[");
-            le6 le6Var = ((y3) obj).b;
-            if (le6Var == this) {
+            ne6 ne6Var = ((y3) obj).b;
+            if (ne6Var == this) {
                 valueOf = "this future";
             } else {
-                valueOf = String.valueOf(le6Var);
+                valueOf = String.valueOf(ne6Var);
             }
             return o40.l(sb, valueOf, "]");
         } else if (this instanceof ScheduledFuture) {
@@ -385,7 +385,7 @@ public abstract class b4 implements le6 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                zs8.A("PENDING, info=[", str, "]", sb);
+                ct8.A("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {
@@ -412,9 +412,9 @@ public abstract class b4 implements le6 {
             if (a4Var2 != a4Var) {
                 a4 a4Var3 = new a4();
                 do {
-                    v0e v0eVar = f;
-                    v0eVar.d(a4Var3, a4Var2);
-                    if (v0eVar.c(this, a4Var2, a4Var3)) {
+                    f1e f1eVar = f;
+                    f1eVar.d(a4Var3, a4Var2);
+                    if (f1eVar.c(this, a4Var2, a4Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

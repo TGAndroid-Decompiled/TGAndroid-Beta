@@ -41,15 +41,15 @@ public final class l62 implements Runnable {
                 return;
             case 5:
                 boolean z6 = ChatAttachAlertPhotoLayout.W1;
-                yua yuaVar = chatAttachAlertPhotoLayout.d.h2;
+                bva bvaVar = chatAttachAlertPhotoLayout.d.h2;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
-                hva menuOverlay = yuaVar.getMenuOverlay();
-                if (menuOverlay != null && yuaVar.c.a[0] != null && yuaVar.getTitlesAlpha() > 0.0f) {
-                    if (menuOverlay.e(yuaVar) && menuOverlay.I) {
+                kva menuOverlay = bvaVar.getMenuOverlay();
+                if (menuOverlay != null && bvaVar.c.a[0] != null && bvaVar.getTitlesAlpha() > 0.0f) {
+                    if (menuOverlay.e(bvaVar) && menuOverlay.I) {
                         menuOverlay.a(true);
                         return;
                     } else {
-                        menuOverlay.f(yuaVar, null, popupLayout);
+                        menuOverlay.f(bvaVar, null, popupLayout);
                         return;
                     }
                 }

@@ -10,36 +10,36 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements qmc {
-    public final p2c a;
+public final class a implements xmc {
+    public final x2c a;
     public final boolean[] b;
-    public final q2c c;
-    public final l8d d;
-    public final qmc e;
+    public final y2c c;
+    public final u8d d;
+    public final xmc e;
 
-    public a(p2c p2cVar, boolean[] zArr, q2c q2cVar, l8d l8dVar, qmc qmcVar) {
-        this.a = p2cVar;
+    public a(x2c x2cVar, boolean[] zArr, y2c y2cVar, u8d u8dVar, xmc xmcVar) {
+        this.a = x2cVar;
         this.b = zArr;
-        this.c = q2cVar;
-        this.d = l8dVar;
-        this.e = qmcVar;
+        this.c = y2cVar;
+        this.d = u8dVar;
+        this.e = xmcVar;
     }
 
     @Override
     public final void a(Object obj) {
-        p2c p2cVar = this.a;
+        x2c x2cVar = this.a;
         boolean[] zArr = this.b;
-        q2c q2cVar = this.c;
-        l8d l8dVar = this.d;
-        qmc qmcVar = this.e;
+        y2c y2cVar = this.c;
+        u8d u8dVar = this.d;
+        xmc xmcVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        q2c.a(p2cVar);
+        y2c.a(x2cVar);
         if (zArr[0]) {
             return;
         }
-        p2c d = q2c.d(q2cVar, "readHTML");
-        String str = l8dVar.a;
-        final qv0 qv0Var = new qv0(d, zArr, q2cVar, l8dVar, qmcVar, (byte) 9);
+        x2c d = y2c.d(y2cVar, "readHTML");
+        String str = u8dVar.a;
+        final qv0 qv0Var = new qv0(d, zArr, y2cVar, u8dVar, xmcVar, (byte) 9);
         if (inputStream == null) {
             qv0Var.a(null);
             return;
@@ -58,8 +58,8 @@ public final class a implements qmc {
             qv0Var.a(null);
             return;
         }
-        final e09 e09Var = new e09(context, (byte) 23);
-        ((ViewGroup) rootView).addView(e09Var);
+        final j09 j09Var = new j09(context, (byte) 23);
+        ((ViewGroup) rootView).addView(j09Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements qmc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new f8d(l8dVar, inputStream));
+        webView.setWebViewClient(new o8d(u8dVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        e09Var.addView(webView, x2f.c(-1.0f, -1));
+        j09Var.addView(webView, h3f.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                bm.f3(new k6b(zArr2, webView, e09Var, str2, qv0Var, (byte) 12));
+                bm.f3(new n6b(zArr2, webView, j09Var, str2, qv0Var, (byte) 12));
             }
         }, "Instant");
         webView.loadUrl(str);

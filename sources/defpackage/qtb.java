@@ -1,18 +1,16 @@
 package defpackage;
-public final class qtb {
-    public oi9 a;
-    public boolean b;
-    public vb4[] c;
-    public char d;
+public final class qtb extends yd2 {
+    @Override
+    public final int getParentWidth() {
+        return ct8.E(128.0f, bm.q.x, 2);
+    }
 
-    public final qhd a() {
-        boolean z;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        z6f.a("execute parameter required", z);
-        return new qhd(this, this.c, this.b, this.d);
+    @Override
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override
+    public final void i4() {
     }
 }

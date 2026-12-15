@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.style.CharacterStyle;
-public final class xn1 implements jmc {
+public final class xn1 implements qmc {
     public final byte a;
     public final Object b;
     public final Object c;

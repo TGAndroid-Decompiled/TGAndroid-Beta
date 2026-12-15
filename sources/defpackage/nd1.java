@@ -12,8 +12,8 @@ public final class nd1 {
     public final gn e;
     public final RectF f;
     public String g;
-    public mub h;
-    public mub i;
+    public tub h;
+    public tub i;
     public float j;
     public boolean k;
     public final od1 l;
@@ -48,20 +48,20 @@ public final class nd1 {
     }
 
     public final void b(String str) {
-        mub mubVar;
+        tub tubVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         od1 od1Var = this.l;
         if (str == null) {
-            mubVar = null;
+            tubVar = null;
         } else {
-            mub mubVar2 = new mub(str, 14.0f, bm.o());
-            mubVar2.p = o40.d(110.0f, od1Var.getWidth(), bm.M(40.0f));
-            mubVar = mubVar2;
+            tub tubVar2 = new tub(str, 14.0f, bm.o());
+            tubVar2.p = o40.d(110.0f, od1Var.getWidth(), bm.M(40.0f));
+            tubVar = tubVar2;
         }
-        this.h = mubVar;
+        this.h = tubVar;
         od1Var.invalidate();
     }
 }

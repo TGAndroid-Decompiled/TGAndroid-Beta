@@ -1,22 +1,11 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class dmb {
-    public View a;
-    public ImageReceiver b;
-    public ImageReceiver c;
-    public fb9 d;
-    public bmb e;
-    public amb f;
-    public View g;
-    public float h;
-    public float i;
-    public Paint j;
-    public float k;
-    public ImageReceiver l;
-    public lgb m;
-    public boolean n;
-    public int o;
+import android.content.Context;
+public final class dmb extends cp5 {
+    public final nmb S0;
+
+    public dmb(nmb nmbVar, int i, Context context, nmb nmbVar2, s83 s83Var) {
+        super(i, context, nmbVar2, s83Var);
+        this.S0 = nmbVar;
+    }
 }

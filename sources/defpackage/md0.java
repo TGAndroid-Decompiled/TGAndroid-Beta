@@ -13,7 +13,7 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.RadialProgress2;
-public abstract class md0 extends FrameLayout implements kv7 {
+public abstract class md0 extends FrameLayout implements nv7 {
     public static final int G = 0;
     public jd0 E;
     public boolean F;
@@ -22,8 +22,8 @@ public abstract class md0 extends FrameLayout implements kv7 {
     public final ed0 c;
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
     public final fd0 e;
-    public final rxb f;
-    public final f55 h;
+    public final yxb f;
+    public final h55 h;
     public AnimatorSet n;
     public boolean r;
     public nd0[] s;
@@ -31,43 +31,43 @@ public abstract class md0 extends FrameLayout implements kv7 {
     public boolean x;
     public String y;
 
-    public md0(Context context, rxb rxbVar, fd0 fd0Var) {
+    public md0(Context context, yxb yxbVar, fd0 fd0Var) {
         super(context);
         this.a = new OvershootInterpolator(1.02f);
-        f55 f55Var = new f55();
-        this.h = f55Var;
-        tm0 tm0Var = new tm0(f55Var, f55Var, f55Var);
+        h55 h55Var = new h55();
+        this.h = h55Var;
+        tm0 tm0Var = new tm0(h55Var, h55Var, h55Var);
         this.e = fd0Var;
-        this.f = rxbVar;
-        tm0Var.h = new ysc(this);
+        this.f = yxbVar;
+        tm0Var.h = new gtc(this);
         tm0Var.i = this;
         View view = new View(context);
         this.w = view;
         view.setOnClickListener(new k1(this, (byte) 16));
-        addView(view, x2f.c(-1.0f, -1));
+        addView(view, h3f.c(-1.0f, -1));
         kd kdVar = new kd((byte) 2, context, this);
         this.b = kdVar;
-        addView(kdVar, x2f.c(-1.0f, -1));
-        ed0 ed0Var = new ed0(context, rxbVar);
+        addView(kdVar, h3f.c(-1.0f, -1));
+        ed0 ed0Var = new ed0(context, yxbVar);
         this.c = ed0Var;
-        sj sjVar = zrc.a;
-        ed0Var.setOutlineProvider(new xrc(0, bm.M(12.0f)));
+        sj sjVar = hsc.a;
+        ed0Var.setOutlineProvider(new fsc(0, bm.M(12.0f)));
         ed0Var.setElevation(bm.M(4.0f));
         ed0Var.setClipToOutline(true);
-        kdVar.addView(ed0Var, x2f.e(0, 0, 1));
+        kdVar.addView(ed0Var, h3f.e(0, 0, 1));
         if (Build.VERSION.SDK_INT >= 28) {
             ed0Var.setOutlineSpotShadowColor(Integer.MIN_VALUE);
             ed0Var.setOutlineAmbientShadowColor(Integer.MIN_VALUE);
         }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232590, 0, rxbVar, context);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232590, 0, yxbVar, context);
         this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
         rm0 c = tm0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
-        c.q(g4e.k(rxbVar));
+        c.q(q4e.k(yxbVar));
         c.r(bm.M(8.0f));
         c.T.e = true;
         c.s(bm.M(12.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        kdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, x2f.h(-2.0f, -2.0f, 8388611));
+        kdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, h3f.h(-2.0f, -2.0f, 8388611));
     }
 
     public final void a(hd0 hd0Var) {
@@ -103,17 +103,17 @@ public abstract class md0 extends FrameLayout implements kv7 {
                 jd0Var2.a();
             }
         }
-        int i = wkc.t0;
-        qt5 qt5Var = hd0Var.c;
+        int i = dlc.t0;
+        st5 st5Var = hd0Var.c;
         String str = hd0Var.e;
-        qt5 qt5Var2 = hd0Var.a;
-        qt5 qt5Var3 = hd0Var.b;
+        st5 st5Var2 = hd0Var.a;
+        st5 st5Var3 = hd0Var.b;
         String str2 = hd0Var.d;
         BitmapDrawable bitmapDrawable = hd0Var.g;
         Object obj = hd0Var.h;
         mf0 mf0Var = ed0Var.a;
         mf0Var.getImageReceiver().d = i;
-        mf0Var.getImageReceiver().Y(qt5Var, str, qt5Var2, null, qt5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
+        mf0Var.getImageReceiver().Y(st5Var, str, st5Var2, null, st5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
         mf0Var.f();
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
         actionBarPopupWindow$ActionBarPopupWindowLayout.d();
@@ -122,7 +122,7 @@ public abstract class md0 extends FrameLayout implements kv7 {
             nd0[] nd0VarArr = this.s;
             if (i2 < nd0VarArr.length) {
                 nd0 nd0Var = nd0VarArr[i2];
-                String M0 = fi6.M0(nd0Var.b, nd0Var.a);
+                String M0 = hi6.M0(nd0Var.b, nd0Var.a);
                 if (i2 == 0) {
                     z2 = true;
                 } else {
@@ -180,7 +180,7 @@ public abstract class md0 extends FrameLayout implements kv7 {
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = c4f.a(floatValue, 0.0f, 1.0f);
+                        float a = m4f.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
                         kdVar.setScaleX(f);
                         kdVar.setScaleY(f);
@@ -224,7 +224,7 @@ public abstract class md0 extends FrameLayout implements kv7 {
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = c4f.a(floatValue, 0.0f, 1.0f);
+                        float a = m4f.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
                         kdVar.setScaleX(f);
                         kdVar.setScaleY(f);
@@ -270,11 +270,11 @@ public abstract class md0 extends FrameLayout implements kv7 {
         boolean z = ed0Var.c;
         RadialProgress2 radialProgress2 = ed0Var.b;
         if (z && !TextUtils.isEmpty(this.y)) {
-            if (i == ov7.a2) {
+            if (i == rv7.a2) {
                 if (TextUtils.equals((String) objArr[0], this.y)) {
                     radialProgress2.n(true, 1.0f);
                 }
-            } else if (i == ov7.Z1 && TextUtils.equals((String) objArr[0], this.y)) {
+            } else if (i == rv7.Z1 && TextUtils.equals((String) objArr[0], this.y)) {
                 radialProgress2.n(true, Math.min(1.0f, ((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue())));
             }
         }
@@ -306,15 +306,15 @@ public abstract class md0 extends FrameLayout implements kv7 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ov7.f(wkc.t0).b(this, ov7.a2);
-        ov7.f(wkc.t0).b(this, ov7.Z1);
+        rv7.f(dlc.t0).b(this, rv7.a2);
+        rv7.f(dlc.t0).b(this, rv7.Z1);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ov7.f(wkc.t0).n(this, ov7.a2);
-        ov7.f(wkc.t0).n(this, ov7.Z1);
+        rv7.f(dlc.t0).n(this, rv7.a2);
+        rv7.f(dlc.t0).n(this, rv7.Z1);
     }
 
     @Override

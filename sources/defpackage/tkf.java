@@ -1,34 +1,24 @@
 package defpackage;
-public final class tkf extends buf {
-    private static final tkf zzb;
-    private int zzd;
-    private String zze = "";
-    private long zzf;
+public final class tkf implements l28 {
+    public final byte a;
+    public final xb4[] b;
 
-    static {
-        tkf tkfVar = new tkf();
-        zzb = tkfVar;
-        buf.e(tkf.class, tkfVar);
+    public tkf(xb4[] xb4VarArr, byte b) {
+        this.a = b;
+        this.b = xb4VarArr;
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new auf(zzb);
-                }
-                return new tkf();
-            }
-            return new yvf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public final xb4[] a() {
+        byte b = this.a;
+        xb4[] xb4VarArr = this.b;
+        switch (b) {
+            case 0:
+                xb4[] xb4VarArr2 = m28.a;
+                return xb4VarArr;
+            default:
+                xb4[] xb4VarArr3 = m28.a;
+                return xb4VarArr;
         }
-        return (byte) 1;
     }
 }

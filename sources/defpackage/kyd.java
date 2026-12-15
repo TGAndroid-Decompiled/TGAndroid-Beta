@@ -1,48 +1,50 @@
 package defpackage;
-public final class kyd implements szd {
+public final class kyd implements g6e {
+    public static final kyd b = new kyd((byte) 0);
     public final byte a;
 
-    public kyd(int i) {
-        this.a = i;
+    public kyd(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final Class annotationType() {
-        return szd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof szd) {
-                szd szdVar = (szd) obj;
-                if (this.a == szdVar.zza() && mzd.a.equals(szdVar.zzb())) {
-                    return true;
-                }
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return nyd.class.isAssignableFrom(cls);
+            default:
                 return false;
-            }
-            return false;
         }
-        return true;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (mzd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + mzd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final mzd zzb() {
-        return mzd.a;
+    public final w9e zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!nyd.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (w9e) nyd.d(cls.asSubclass(nyd.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

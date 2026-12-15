@@ -1,19 +1,19 @@
 package defpackage;
 
+import android.view.MotionEvent;
 import android.view.View;
-public final class ijc extends View {
-    public int a;
+import org.telegram.ui.Components.UndoView;
+public final class ijc implements View.OnTouchListener {
+    public final byte a;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
-    }
-
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                int i = UndoView.j0;
+                return true;
+            default:
+                return true;
         }
-        this.a = i;
-        requestLayout();
     }
 }

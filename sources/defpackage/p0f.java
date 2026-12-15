@@ -1,20 +1,17 @@
 package defpackage;
+public final class p0f implements fz7 {
+    public static final p0f a = new Object();
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-public abstract class p0f {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, nw5 nw5Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new lw5(inputConnection, nw5Var);
-            }
-            if (sx3.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new mw5(inputConnection, nw5Var);
+    static {
+        j4c.y(j4c.p(xxd.class, new svd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        oad.f("editorInfo must be non-null");
-        return null;
+        throw new ClassCastException();
     }
 }

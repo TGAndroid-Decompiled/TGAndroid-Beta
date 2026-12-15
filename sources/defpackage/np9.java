@@ -2,93 +2,87 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class np9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
-    public int e;
-    public Drawable f;
-    public boolean g;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+public final class np9 extends mwa {
+    public boolean U;
+    public final Paint V;
+    private final Path W;
+    public final RectF a0;
+    public final tp9 b0;
 
-    public np9(Context context, int i) {
-        Drawable e = o40.e(context, i);
-        this.d = vxb.X5;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    public np9(tp9 tp9Var, Context context) {
+        super(context, null);
+        this.b0 = tp9Var;
+        this.V = new Paint(1);
+        this.W = new Path();
+        this.a0 = new RectF();
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        tp9 tp9Var = this.b0;
+        Rect rect = tp9Var.x;
+        int p1 = cyb.p1(tp9Var.J, tp9Var.getThemedColor(cyb.X5));
+        Paint paint = this.V;
+        paint.setColor(p1);
+        if (tp9Var.F && tp9Var.y != null) {
+            RectF rectF = this.a0;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            rectF.inset(-bm.M(7.0f), -bm.M(7.0f));
+            float U1 = bm.U1(bm.O(22.0f), 0.0f, tp9Var.J);
+            bm.Y1(tp9Var.J, tp9Var.E, rectF, rectF);
+            rect.set(tp9Var.y.getBounds());
+            tp9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            tp9Var.y.s(U1);
+            tp9Var.y.setAlpha((int) ((1.0f - tp9Var.J) * 255.0f));
+            tp9Var.y.draw(canvas);
+            tp9Var.y.setBounds(rect);
+            rectF.inset(bm.M(7.0f), bm.M(7.0f));
+            canvas.drawRoundRect(rectF, U1, U1, paint);
+            if (tp9Var.w != null) {
+                canvas.save();
+                canvas.translate(bm.X1(tp9Var.J, tp9Var.H[0], tp9Var.I[0]), bm.X1(tp9Var.J, tp9Var.H[1], tp9Var.I[1]));
+                canvas.saveLayerAlpha(0.0f, 0.0f, tp9Var.w.getWidth(), tp9Var.w.getHeight(), (int) ((1.0f - tp9Var.J) * 255.0f), 31);
+                tp9Var.w.draw(canvas);
+                canvas.restore();
+                canvas.restore();
+                canvas.save();
+                canvas.translate(bm.U1(rectF.right, (tp9Var.z0.getX() + (tp9Var.b0.getX() + (tp9Var.a0.getX() + tp9Var.Z.getX()))) + tp9Var.z0.getWidth(), tp9Var.J) - tp9Var.w.p2.getWidth(), bm.U1(rectF.bottom, (tp9Var.z0.getY() + (tp9Var.b0.getY() + (tp9Var.a0.getY() + tp9Var.Z.getY()))) + tp9Var.z0.getHeight(), tp9Var.J) - tp9Var.w.p2.getHeight());
+                canvas.saveLayerAlpha(-bm.M(6.0f), -bm.M(6.0f), tp9Var.w.p2.getWidth(), tp9Var.w.p2.getHeight(), (int) ((1.0f - tp9Var.J) * 255.0f), 31);
+                tp9Var.w.p2.draw(canvas);
+                canvas.restore();
+                canvas.restore();
+            }
+            canvas.save();
+            super.dispatchDraw(canvas);
+            canvas.restore();
             return;
         }
-        this.g = z;
-        invalidateSelf();
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(ds1.A(2, centerX, drawable), ds1.z(2, centerY, drawable), ds1.x(2, centerX, drawable), ds1.m(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = bm.M(9.0f) + centerX;
-            int M2 = bm.M(9.0f) + centerY;
-            int v0 = vxb.v0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = o40.e(context, 2131232784);
-                this.c = e;
-                this.e = v0;
-                e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        tp9 tp9Var = this.b0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (tp9Var.t0()) {
+                zu2.u(null, 2131745642, new m41(tp9Var.Y, tp9Var.getResourceProvider()), 2131623990, 36);
+                return true;
             }
-            if (v0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = v0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.f == null) {
-                this.f = o40.e(context, 2131232783);
-            }
-            this.c.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - bm.M(9.0f), M2 - bm.M(9.0f), bm.M(9.0f) + M, bm.M(9.0f) + M2);
-            this.f.draw(canvas);
+        } else if (!tp9Var.Q.k3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
         }
+        return true;
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return Math.max(bm.M(38.0f), this.b.getIntrinsicHeight());
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return Math.max(bm.M(38.0f), this.b.getIntrinsicWidth());
-    }
-
-    @Override
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.np9.dispatchTouchEvent(android.view.MotionEvent):boolean");
     }
 }

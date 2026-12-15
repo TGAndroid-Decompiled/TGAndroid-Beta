@@ -1,17 +1,16 @@
 package defpackage;
-public final class f3e implements cz7 {
-    public static final f3e a = new Object();
+public final class f3e extends ted {
+    public rh0 b;
+    public final int c;
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+    public f3e(rh0 rh0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = rh0Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f3e.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }

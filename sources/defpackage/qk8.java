@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.media.MediaFormat;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class qk8 implements uoc {
-    public final PhotoViewer a;
+public final class qk8 extends mqc {
+    public final PhotoViewer i0;
 
-    public qk8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public qk8(PhotoViewer photoViewer, Context context, vi8 vi8Var) {
+        super(context, vi8Var);
+        this.i0 = photoViewer;
     }
 
     @Override
-    public final void b(long j, long j2, fs4 fs4Var, MediaFormat mediaFormat) {
-        mpc mpcVar;
-        PhotoViewer photoViewer = this.a;
-        if (!photoViewer.I4 || (mpcVar = photoViewer.G2) == null) {
-            return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.f9;
+        this.i0.R2();
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.f9;
+            this.i0.R2();
         }
-        bm.f3(new p48(this, mpcVar, (byte) 27));
     }
 }

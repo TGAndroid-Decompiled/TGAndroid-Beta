@@ -20,34 +20,34 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
-public final class i13 extends wz0 implements nb4 {
+public final class i13 extends wz0 implements pb4 {
     public static final int i2 = 0;
-    public final ob4 O1;
+    public final qb4 O1;
     public final on0 P1;
     public final HashMap Q1;
     public final ArrayList R1;
     public final ArrayList S1;
     public String T1;
-    public kjc U1;
+    public rjc U1;
     public final o61 V1;
     public final w8 W1;
     public final sp0 X1;
-    public final qu4 Y1;
-    public final sb5 Z1;
+    public final su4 Y1;
+    public final ub5 Z1;
     public final HashMap a2;
-    public vv9 b2;
+    public yv9 b2;
     public int c2;
     public final int d2;
     public final FrameLayout e2;
     public HashSet f2;
     public final Rect g2;
-    public gj5 h2;
+    public ij5 h2;
 
-    public i13(Context context, rxb rxbVar) {
-        super(rxbVar, context, true);
+    public i13(Context context, yxb yxbVar) {
+        super(yxbVar, context, true);
         String country;
         f73 f73Var = f73.h;
-        this.O1 = new ob4(3, this, f73Var, 350L);
+        this.O1 = new qb4(3, this, f73Var, 350L);
         this.P1 = new on0(4, this, f73Var, 320L, false);
         this.Q1 = new HashMap();
         this.R1 = new ArrayList();
@@ -58,72 +58,72 @@ public final class i13 extends wz0 implements nb4 {
         this.h = false;
         this.B1 = false;
         this.r1 = false;
-        this.d2 = ij7.s1(this.a).n4.U.f();
+        this.d2 = lj7.s1(this.a).n4.U.f();
         bm.T(getWindow());
-        ag9 ag9Var = this.j1;
+        dg9 dg9Var = this.j1;
         int i = this.s0;
-        ag9Var.setPadding(i, 0, i, bm.M(68.0f) + bm.n);
+        dg9Var.setPadding(i, 0, i, bm.M(68.0f) + bm.n);
         this.j1.setClipToPadding(false);
         this.j1.k(new br2(this, (byte) 4));
-        this.j1.setOnItemClickListener(new f13(this, rxbVar, context));
-        o61 o61Var = new o61(rxbVar, context, true);
+        this.j1.setOnItemClickListener(new f13(this, yxbVar, context));
+        o61 o61Var = new o61(yxbVar, context, true);
         this.V1 = o61Var;
         o61Var.f();
         o61Var.setCountFilled(true);
-        o61Var.setText(fi6.M0(2131745586, null));
+        o61Var.setText(hi6.M0(2131745586, null));
         o61Var.setOnClickListener(new c13(this, (byte) 0));
         w8 w8Var = new w8(this, context);
         this.W1 = w8Var;
-        xyb.X(w8Var, vxb.Bi, rxbVar);
-        w8Var.setText(fi6.M0(2131745586, null));
+        ezb.X(w8Var, cyb.Bi, yxbVar);
+        w8Var.setText(hi6.M0(2131745586, null));
         w8Var.setTypeface(bm.o());
         w8Var.setTextSize(1, 14.0f);
         w8Var.setGravity(17);
         w8Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
         w8Var.setVisibility(8);
-        h9f.a(w8Var);
-        this.k1.x().addView(w8Var, x2f.t(-2, 48, 16, 12, 0, 12, 0));
+        r9f.a(w8Var);
+        this.k1.x().addView(w8Var, h3f.t(-2, 48, 16, 12, 0, 12, 0));
         w8Var.setOnClickListener(new c13(this, (byte) 1));
-        mu4 mu4Var = new mu4(context, rxbVar);
-        String M0 = fi6.M0(2131746769, null);
-        n7 n7Var = mu4Var.r;
+        ou4 ou4Var = new ou4(context, yxbVar);
+        String M0 = hi6.M0(2131746769, null);
+        n7 n7Var = ou4Var.r;
         n7Var.setHint(M0);
         n7Var.addTextChangedListener(new d7(this, (byte) 15));
-        qu4 qu4Var = new qu4(context, this.a);
-        this.Y1 = qu4Var;
-        qu4Var.setDelegate(new d13(this));
-        sp0 sp0Var = new sp0(this, rxbVar, context);
+        su4 su4Var = new su4(context, this.a);
+        this.Y1 = su4Var;
+        su4Var.setDelegate(new d13(this));
+        sp0 sp0Var = new sp0(this, yxbVar, context);
         this.X1 = sp0Var;
         int i3 = this.s0;
         sp0Var.setPadding(i3, 0, i3, 0);
-        sp0Var.addView(mu4Var, x2f.d(-1, 40.0f, 48, 10.0f, 0.0f, 10.0f, 0.0f));
-        sp0Var.addView(qu4Var, x2f.d(-1, 144.0f, 48, -3.0f, 40.0f, -3.0f, 0.0f));
-        sb5 sb5Var = new sb5(18, rxbVar, context);
-        this.Z1 = sb5Var;
-        sb5Var.setTranslationY(bm.M(48.0f));
-        sb5Var.b(fi6.M0(2131745450, null), fi6.M0(2131751416, null), new c13(this, (byte) 2));
-        sp0Var.addView(sb5Var, x2f.e(-1, 32, 48));
-        this.b.addView(sp0Var, x2f.e(-1, 216, 48));
+        sp0Var.addView(ou4Var, h3f.d(-1, 40.0f, 48, 10.0f, 0.0f, 10.0f, 0.0f));
+        sp0Var.addView(su4Var, h3f.d(-1, 144.0f, 48, -3.0f, 40.0f, -3.0f, 0.0f));
+        ub5 ub5Var = new ub5(18, yxbVar, context);
+        this.Z1 = ub5Var;
+        ub5Var.setTranslationY(bm.M(48.0f));
+        ub5Var.b(hi6.M0(2131745450, null), hi6.M0(2131751416, null), new c13(this, (byte) 2));
+        sp0Var.addView(ub5Var, h3f.e(-1, 32, 48));
+        this.b.addView(sp0Var, h3f.e(-1, 216, 48));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setPadding(bm.M(10.0f) + this.s0, bm.M(10.0f), bm.M(10.0f) + this.s0, bm.M(10.0f) + bm.n);
-        frameLayout.addView(o61Var, x2f.c(48.0f, -1));
-        this.b.addView(frameLayout, x2f.e(-1, -2, 80));
+        frameLayout.addView(o61Var, h3f.c(48.0f, -1));
+        this.b.addView(frameLayout, h3f.e(-1, -2, 80));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.e2 = frameLayout2;
         frameLayout2.setTranslationY((-bm.n) - bm.M(68.0f));
-        this.b.addView(frameLayout2, x2f.e(-1, 150, 80));
+        this.b.addView(frameLayout2, h3f.e(-1, 150, 80));
         ve3 ve3Var = new ve3();
         ve3Var.n(350L);
         ve3Var.o(f73Var);
         ve3Var.C = false;
         ve3Var.m = false;
         this.j1.setItemAnimator(ve3Var);
-        this.j1.i(new g13(this, rxbVar));
-        ah2 ah2Var = new ah2(this, (byte) 28);
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(wkc.t0);
+        this.j1.i(new g13(this, yxbVar));
+        ah2 ah2Var = new ah2(this, (byte) 29);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(dlc.t0);
         TLRPC.TL_help_getCountriesList tL_help_getCountriesList = new TLRPC.TL_help_getCountriesList();
-        if (fi6.D0().B != null) {
-            country = fi6.D0().B.c();
+        if (hi6.D0().B != null) {
+            country = hi6.D0().B.c();
         } else {
             country = Locale.getDefault().getCountry();
         }
@@ -131,21 +131,21 @@ public final class i13 extends wz0 implements nb4 {
         connectionsManager.sendRequest(tL_help_getCountriesList, new tf(ah2Var, (byte) 5));
         my0 my0Var = this.c;
         d13 d13Var = new d13(this);
-        WeakHashMap weakHashMap = jrc.a;
-        brc.i(my0Var, d13Var);
+        WeakHashMap weakHashMap = rrc.a;
+        jrc.i(my0Var, d13Var);
     }
 
     @Override
-    public final zf9 B0(ag9 ag9Var) {
-        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, true, new la2(this, (byte) 13), this.H0);
-        this.U1 = kjcVar;
-        kjcVar.r = false;
-        return kjcVar;
+    public final cg9 B0(dg9 dg9Var) {
+        rjc rjcVar = new rjc(dg9Var, getContext(), this.a, 0, true, new la2(this, (byte) 13), this.H0);
+        this.U1 = rjcVar;
+        rjcVar.r = false;
+        return rjcVar;
     }
 
     @Override
     public final CharSequence E0() {
-        return fi6.M0(2131753275, null);
+        return hi6.M0(2131753275, null);
     }
 
     public final void T0() {
@@ -159,23 +159,23 @@ public final class i13 extends wz0 implements nb4 {
             z = true;
         }
         rect.set(0, M, this.b.getMeasuredWidth(), measuredHeight);
-        ag9 ag9Var = this.j1;
-        ag9Var.setClipBounds(rect);
+        dg9 dg9Var = this.j1;
+        dg9Var.setClipBounds(rect);
         if (z) {
-            ag9Var.invalidate();
+            dg9Var.invalidate();
         }
     }
 
     public final void U0() {
-        ag9 ag9Var;
+        dg9 dg9Var;
         float f = bm.q.y;
         int i = 0;
         while (true) {
-            ag9Var = this.j1;
-            if (i >= ag9Var.getChildCount()) {
+            dg9Var = this.j1;
+            if (i >= dg9Var.getChildCount()) {
                 break;
             }
-            View childAt = ag9Var.getChildAt(i);
+            View childAt = dg9Var.getChildAt(i);
             if (RecyclerView.T(childAt) >= 1 && childAt.getY() < f) {
                 f = childAt.getY();
             }
@@ -185,7 +185,7 @@ public final class i13 extends wz0 implements nb4 {
         sp0 sp0Var = this.X1;
         if (sp0Var.getTranslationY() != max) {
             sp0Var.setTranslationY(max);
-            ag9Var.invalidate();
+            dg9Var.invalidate();
         }
     }
 
@@ -218,10 +218,10 @@ public final class i13 extends wz0 implements nb4 {
                     }
                 }
                 if (tL_help_country != null) {
-                    gj5 gj5Var = new gj5(getContext(), tL_help_country);
-                    gj5Var.setOnClickListener(new c13(this, (byte) 3));
-                    this.Y1.a(gj5Var);
-                    hashMap2.put(tL_help_country.iso2, gj5Var);
+                    ij5 ij5Var = new ij5(getContext(), tL_help_country);
+                    ij5Var.setOnClickListener(new c13(this, (byte) 3));
+                    this.Y1.a(ij5Var);
+                    hashMap2.put(tL_help_country.iso2, ij5Var);
                 }
             }
         }
@@ -230,23 +230,23 @@ public final class i13 extends wz0 implements nb4 {
     }
 
     public final void W0(View view) {
-        gj5 gj5Var = (gj5) view;
-        if (gj5Var.E) {
+        ij5 ij5Var = (ij5) view;
+        if (ij5Var.E) {
             this.h2 = null;
-            this.Y1.c(gj5Var);
-            String countryIso2 = gj5Var.getCountryIso2();
+            this.Y1.c(ij5Var);
+            String countryIso2 = ij5Var.getCountryIso2();
             HashMap hashMap = this.a2;
             hashMap.remove(countryIso2);
             this.V1.c(hashMap.size(), true);
             this.U1.O(true);
             return;
         }
-        gj5 gj5Var2 = this.h2;
-        if (gj5Var2 != null) {
-            gj5Var2.a();
+        ij5 ij5Var2 = this.h2;
+        if (ij5Var2 != null) {
+            ij5Var2.a();
         }
-        this.h2 = gj5Var;
-        gj5Var.b();
+        this.h2 = ij5Var;
+        ij5Var.b();
     }
 
     @Override
@@ -256,17 +256,17 @@ public final class i13 extends wz0 implements nb4 {
     }
 
     @Override
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
+    public final void u(int i, float f, float f2, qb4 qb4Var) {
         if (i == 3) {
             T0();
             this.Z1.setTranslationY(bm.M(48.0f) + f);
             this.X1.invalidate();
         } else if (i == 4) {
-            tt4.d(this.W1, f);
+            vt4.d(this.W1, f);
         }
     }
 
     @Override
-    public final void F(float f, int i) {
+    public final void E(float f, int i) {
     }
 }

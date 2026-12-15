@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 public abstract class z1 implements zz0 {
     static final boolean $assertionsDisabled = false;
-    private static yk6 LOG = yk6.a(z1.class);
+    private static al6 LOG = al6.a(z1.class);
     private ByteBuffer content;
     long contentStartPosition;
     ba3 dataSource;
@@ -25,10 +25,10 @@ public abstract class z1 implements zz0 {
     public final void a(ByteBuffer byteBuffer) {
         if (b()) {
             byteBuffer.putInt((int) getSize());
-            byteBuffer.put(zz5.d(getType()));
+            byteBuffer.put(b06.d(getType()));
         } else {
             byteBuffer.putInt(1);
-            byteBuffer.put(zz5.d(getType()));
+            byteBuffer.put(b06.d(getType()));
             byteBuffer.putLong(getSize());
         }
         if ("uuid".equals(getType())) {
@@ -72,8 +72,8 @@ public abstract class z1 implements zz0 {
     public final synchronized void c() {
         if (!this.isRead) {
             try {
-                yk6 yk6Var = LOG;
-                yk6Var.b("mem mapping " + getType());
+                al6 al6Var = LOG;
+                al6Var.b("mem mapping " + getType());
                 throw null;
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -88,7 +88,7 @@ public abstract class z1 implements zz0 {
         int i3 = 16;
         if (this.isRead) {
             if (this.isParsed) {
-                ByteBuffer allocate = ByteBuffer.allocate(d6e.a(getSize()));
+                ByteBuffer allocate = ByteBuffer.allocate(n6e.a(getSize()));
                 a(allocate);
                 getContent(allocate);
                 ByteBuffer byteBuffer = this.deadBytes;
@@ -139,7 +139,7 @@ public abstract class z1 implements zz0 {
     }
 
     public String getPath() {
-        return x98.a(this, "");
+        return aa8.a(this, "");
     }
 
     @Override
@@ -202,15 +202,15 @@ public abstract class z1 implements zz0 {
         this.offset = position - byteBuffer.remaining();
         this.memMapSize = j;
         ba3Var.position();
-        ba3Var.m4position();
+        ba3Var.m5position();
         this.isRead = false;
         this.isParsed = false;
     }
 
     public final synchronized void parseDetails() {
         c();
-        yk6 yk6Var = LOG;
-        yk6Var.b("parsing details of " + getType());
+        al6 al6Var = LOG;
+        al6Var.b("parsing details of " + getType());
         ByteBuffer byteBuffer = this.content;
         if (byteBuffer != null) {
             this.isParsed = true;

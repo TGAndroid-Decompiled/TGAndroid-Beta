@@ -1,19 +1,17 @@
 package defpackage;
+public final class vzd implements fz7 {
+    public static final vzd a = new Object();
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class vzd extends g2f {
-    public final TaskCompletionSource b;
-
-    public vzd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void t(dle dleVar) {
-        taf.a(dleVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override
-    public final void zze() {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

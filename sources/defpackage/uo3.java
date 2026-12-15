@@ -18,7 +18,7 @@ public final class uo3 {
 
     public final String a() {
         if (this.d) {
-            return fi6.M0(2131744885, null);
+            return hi6.M0(2131744885, null);
         }
         return this.a;
     }

@@ -10,7 +10,7 @@ public final class op0 extends View {
 
     public op0(Activity activity) {
         super(activity);
-        this.b = new nk2(bm.M(30.0f), bm.M(3.0f), vxb.v0(null, vxb.g5, false));
+        this.b = new nk2(bm.M(30.0f), bm.M(3.0f), cyb.v0(null, cyb.g5, false));
     }
 
     @Override
@@ -20,7 +20,7 @@ public final class op0 extends View {
         switch (b) {
             case 0:
                 nk2Var.setBounds(0, 0, getWidth(), getHeight());
-                nk2Var.b(vxb.v0(null, vxb.g5, false));
+                nk2Var.b(cyb.v0(null, cyb.g5, false));
                 nk2Var.setAlpha(255);
                 nk2Var.draw(canvas);
                 invalidate();

@@ -1,15 +1,17 @@
 package defpackage;
-public final class syd extends Throwable {
-    public final byte a;
+public final class syd implements fz7 {
+    public static final syd a = new Object();
 
-    public syd(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,20 +1,19 @@
 package defpackage;
-public interface dcf {
-    boolean a(Object obj);
+public final class dcf {
+    public static final bl6 k = new bl6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final imd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-    void b(Object obj);
-
-    void c(Object obj, byte[] bArr, int i, int i2, cqd cqdVar);
-
-    void d(t2f t2fVar, t2f t2fVar2);
-
-    void e(Object obj, mid midVar);
-
-    boolean f(t2f t2fVar, t2f t2fVar2);
-
-    int g(t2f t2fVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    public dcf(imd imdVar) {
+        this.a = imdVar;
+    }
 }

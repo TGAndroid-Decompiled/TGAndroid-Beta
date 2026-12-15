@@ -1,59 +1,41 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stories;
 public final class uib extends FrameLayout {
-    public final Paint a;
-    public final gn b;
-    public final rxb c;
-    public final xib d;
+    public final TL_stories.MediaArea a;
+    public final ek6 b;
 
-    public uib(xib xibVar, Context context, rxb rxbVar) {
+    public uib(Context context, ek6 ek6Var, TL_stories.MediaArea mediaArea) {
         super(context);
-        this.d = xibVar;
-        this.c = rxbVar;
-        this.a = new Paint(1);
-        this.b = new gn(this, 0L, 350L, f73.h);
+        this.a = mediaArea;
+        this.b = ek6Var;
+        addView(ek6Var);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        int u0 = vxb.u0(vxb.b5, this.c);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        xib xibVar = this.d;
-        float max = Math.max(0.0f, xibVar.y0());
-        if (max < bm.m) {
-            z = true;
-        } else {
-            z = false;
-        }
-        gn gnVar = this.b;
-        float U1 = bm.U1(max, 0.0f, gnVar.d(z));
-        RectF rectF = bm.P;
-        rectF.set(xibVar.s0, U1, getWidth() - xibVar.s0, bm.M(14.0f) + getHeight());
-        float M = (1.0f - gnVar.c) * bm.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        xibVar.m1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, bm.M(14.0f) + U1));
-        canvas.save();
-        canvas.clipRect(xibVar.s0, bm.M(14.0f) + bm.m, getWidth() - xibVar.s0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        xib xibVar = this.d;
-        if (y < xibVar.y0()) {
-            xibVar.dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void onMeasure(int i, int i2) {
+        ek6 ek6Var = this.b;
+        ek6Var.measure(i, i2);
+        int measuredWidth = (ek6Var.getMeasuredWidth() - ek6Var.getPaddingLeft()) - ek6Var.getPaddingRight();
+        int measuredHeight = (ek6Var.getMeasuredHeight() - ek6Var.getPaddingTop()) - ek6Var.getPaddingBottom();
+        float f = measuredWidth;
+        float f2 = f / 2.0f;
+        ek6Var.setPivotX(ek6Var.getPaddingLeft() + f2);
+        float f3 = measuredHeight;
+        float f4 = f3 / 2.0f;
+        ek6Var.setPivotY(ek6Var.getPaddingTop() + f4);
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        float f5 = size;
+        float f6 = size2;
+        float min = Math.min(f5 / f, f6 / f3);
+        ek6Var.setTranslationX((f5 / 2.0f) - (f2 + ek6Var.getPaddingLeft()));
+        ek6Var.setTranslationY((f6 / 2.0f) - (f4 + ek6Var.getPaddingTop()));
+        ek6Var.setScaleX(min);
+        ek6Var.setScaleY(min);
     }
 }

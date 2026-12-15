@@ -2,13 +2,13 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class bc extends yhc {
+public final class bc extends fic {
     static {
-        yhc.h(new yhc());
+        fic.h(new fic());
     }
 
-    public static zhc i(int i, int i2, CharSequence charSequence, String str) {
-        zhc M = zhc.M(bc.class);
+    public static gic i(int i, int i2, CharSequence charSequence, String str) {
+        gic M = gic.M(bc.class);
         M.d = i;
         M.A = i2;
         M.k = 2131231110;
@@ -18,12 +18,12 @@ public final class bc extends yhc {
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        ((cc) view).a(zhcVar.A, zhcVar.k, zhcVar.m, zhcVar.n);
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        ((cc) view).a(gicVar.A, gicVar.k, gicVar.m, gicVar.n);
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new cc(context, rxbVar);
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new cc(context, yxbVar);
     }
 }

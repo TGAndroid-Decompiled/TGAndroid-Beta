@@ -20,7 +20,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
-public abstract class zb2 extends LinearLayout implements oxb {
+public abstract class zb2 extends LinearLayout implements vxb {
     public static final int N = 0;
     public wb2 E;
     public boolean F;
@@ -39,18 +39,18 @@ public abstract class zb2 extends LinearLayout implements oxb {
     public final FrameLayout f;
     public mf0 h;
     public mf0 n;
-    public final rxb r;
-    public final uha s;
+    public final yxb r;
+    public final xha s;
     public boolean w;
-    public db9 x;
+    public gb9 x;
     public TextView y;
 
-    public zb2(Context context, int i, TLRPC.Document document, rxb rxbVar) {
+    public zb2(Context context, int i, TLRPC.Document document, yxb yxbVar) {
         super(context);
         setOrientation(1);
         this.e = i;
-        this.r = rxbVar;
-        this.s = new uha(rxbVar);
+        this.r = yxbVar;
+        this.s = new xha(yxbVar);
         setPadding(0, bm.M(8.0f), 0, 0);
         TextView textView = new TextView(context);
         this.b = textView;
@@ -69,26 +69,26 @@ public abstract class zb2 extends LinearLayout implements oxb {
         mf0 mf0Var = new mf0(context);
         this.h = mf0Var;
         mf0Var.getImageReceiver().S0 = true;
-        frameLayout.addView(this.h, x2f.c(112.0f, 112));
-        h9f.a(this.h);
+        frameLayout.addView(this.h, h3f.c(112.0f, 112));
+        r9f.a(this.h);
         mf0 mf0Var2 = new mf0(context);
         this.n = mf0Var2;
         mf0Var2.getImageReceiver().S0 = true;
-        frameLayout.addView(this.n, x2f.c(112.0f, 112));
+        frameLayout.addView(this.n, h3f.c(112.0f, 112));
         this.n.setVisibility(8);
         this.n.setAlpha(0.0f);
-        h9f.a(this.n);
+        r9f.a(this.n);
         e();
         updateColors();
-        String M0 = fi6.M0(2131747839, null);
-        String M02 = fi6.M0(2131747837, null);
+        String M0 = hi6.M0(2131747839, null);
+        String M02 = hi6.M0(2131747837, null);
         textView.setText(M0);
         textView2.setText(M02);
-        textView2.setMaxWidth(sm5.a(textView2.getText(), textView2.getPaint()));
+        textView2.setMaxWidth(um5.a(textView2.getText(), textView2.getPaint()));
         this.h.setContentDescription(textView2.getText());
         this.a = document;
         if (document == null) {
-            my6 d0 = my6.d0(i);
+            py6 d0 = py6.d0(i);
             TLRPC.Document document2 = d0.z0;
             d0.p1();
             this.a = document2;
@@ -124,7 +124,7 @@ public abstract class zb2 extends LinearLayout implements oxb {
                 break;
             }
         }
-        if (xa7.M2(document, true) && i2 == 0 && i == 0) {
+        if (ab7.M2(document, true) && i2 == 0 && i == 0) {
             i2 = 512;
             i = 512;
         }
@@ -142,7 +142,7 @@ public abstract class zb2 extends LinearLayout implements oxb {
         float f4 = i5;
         float f5 = bm.p;
         Locale locale = Locale.US;
-        return go4.m((int) (f4 / f5), (int) (i4 / f5), "_");
+        return io4.m((int) (f4 / f5), (int) (i4 / f5), "_");
     }
 
     public final void b(boolean z, boolean z2, SpannableStringBuilder spannableStringBuilder, String str, View.OnClickListener onClickListener) {
@@ -157,12 +157,12 @@ public abstract class zb2 extends LinearLayout implements oxb {
                 this.x = imageView;
                 imageView.setScaleType(ImageView.ScaleType.CENTER);
                 this.x.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                this.x.setBackground(vxb.H(bm.M(78.0f), 469762048));
-                db9 db9Var = this.x;
+                this.x.setBackground(cyb.H(bm.M(78.0f), 469762048));
+                gb9 gb9Var = this.x;
                 if (z2) {
-                    db9Var.setImageResource(2131231102);
+                    gb9Var.setImageResource(2131231102);
                 } else {
-                    db9Var.f(2131624079, 80, 80, null);
+                    gb9Var.f(2131624079, 80, 80, null);
                     this.x.setOnClickListener(new x81(this, (byte) 14));
                 }
             }
@@ -176,11 +176,11 @@ public abstract class zb2 extends LinearLayout implements oxb {
             }
             this.y.setText(spannableStringBuilder);
             TextView textView2 = this.y;
-            textView2.setMaxWidth(sm5.a(textView2.getText(), this.y.getPaint()));
+            textView2.setMaxWidth(um5.a(textView2.getText(), this.y.getPaint()));
             TextView textView3 = this.y;
-            int i = vxb.Tc;
-            rxb rxbVar = this.r;
-            xyb.X(textView3, i, rxbVar);
+            int i = cyb.Tc;
+            yxb yxbVar = this.r;
+            ezb.X(textView3, i, yxbVar);
             this.y.setLineSpacing(bm.M(2.0f), 1.0f);
             if (this.E == null) {
                 wb2 wb2Var = new wb2(getContext());
@@ -192,11 +192,11 @@ public abstract class zb2 extends LinearLayout implements oxb {
                 this.E.setPadding(bm.M(13.0f), bm.M(5.0f), bm.M(13.0f), bm.M(8.0f));
                 wb2 wb2Var2 = this.E;
                 int M = bm.M(15.0f);
-                wb2Var2.setBackground(vxb.g0(M, M, M, M, 503316480, 855638016, 855638016));
-                h9f.a(this.E);
+                wb2Var2.setBackground(cyb.g0(M, M, M, M, 503316480, 855638016, 855638016));
+                r9f.a(this.E);
             }
             this.E.setText(str);
-            xyb.X(this.E, i, rxbVar);
+            ezb.X(this.E, i, yxbVar);
             this.E.setOnClickListener(onClickListener);
         }
         e();
@@ -213,7 +213,7 @@ public abstract class zb2 extends LinearLayout implements oxb {
             trim = charSequence.toString().trim();
         }
         if (TextUtils.isEmpty(trim)) {
-            charSequence = fi6.M0(2131747839, null);
+            charSequence = hi6.M0(2131747839, null);
         }
         this.b.setText(charSequence);
         if (charSequence2 == null) {
@@ -222,12 +222,12 @@ public abstract class zb2 extends LinearLayout implements oxb {
             trim2 = charSequence2.toString().trim();
         }
         if (TextUtils.isEmpty(trim2)) {
-            charSequence2 = fi6.M0(2131747837, null);
+            charSequence2 = hi6.M0(2131747837, null);
         }
         TextView textView = this.c;
         textView.setText(charSequence2);
         if (textView.getText().length() > 60) {
-            i = Math.min((int) (bm.q.x * 0.5f), sm5.a(textView.getText(), textView.getPaint()));
+            i = Math.min((int) (bm.q.x * 0.5f), um5.a(textView.getText(), textView.getPaint()));
         } else {
             i = (int) (bm.q.x * 0.5f);
         }
@@ -264,11 +264,11 @@ public abstract class zb2 extends LinearLayout implements oxb {
     public final void dispatchDraw(Canvas canvas) {
         if (!this.M) {
             float M = this.K + bm.M(4.0f);
-            uha uhaVar = this.s;
-            uhaVar.c(getMeasuredWidth(), this.L, 0.0f, M);
+            xha xhaVar = this.s;
+            xhaVar.c(getMeasuredWidth(), this.L, 0.0f, M);
             RectF rectF = bm.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), uhaVar.b(1.0f, 1));
+            canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), xhaVar.b(1.0f, 1));
         }
         if (!this.w) {
             this.w = true;
@@ -281,35 +281,35 @@ public abstract class zb2 extends LinearLayout implements oxb {
         int i;
         removeAllViews();
         if (this.F) {
-            addView(this.x, x2f.t(78, 78, 49, 20, 9, 20, 9));
-            boolean N3 = ij7.s1(this.e).N3();
+            addView(this.x, h3f.t(78, 78, 49, 20, 9, 20, 9));
+            boolean N3 = lj7.s1(this.e).N3();
             TextView textView = this.y;
             if (N3) {
                 i = 13;
             } else {
                 i = 9;
             }
-            addView(textView, x2f.t(-2, -2, 49, 20, 0, 20, i));
+            addView(textView, h3f.t(-2, -2, 49, 20, 0, 20, i));
             if (!N3) {
                 wb2 wb2Var = this.E;
                 if ((wb2Var != null && !TextUtils.isEmpty(wb2Var.getText())) || !this.G) {
-                    addView(this.E, x2f.t(-2, 30, 49, 20, 2, 20, 13));
+                    addView(this.E, h3f.t(-2, 30, 49, 20, 2, 20, 13));
                     return;
                 }
                 return;
             }
             return;
         }
-        addView(this.b, x2f.t(-2, -2, 1, 20, 6, 20, 6));
-        addView(this.c, x2f.t(-2, -2, 1, 20, 6, 20, 6));
-        addView(this.f, x2f.t(112, 112, 1, 16, 10, 16, 16));
+        addView(this.b, h3f.t(-2, -2, 1, 20, 6, 20, 6));
+        addView(this.c, h3f.t(-2, -2, 1, 20, 6, 20, 6));
+        addView(this.f, h3f.t(112, 112, 1, 16, 10, 16, 16));
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.a == null) {
-            my6 d0 = my6.d0(this.e);
+            py6 d0 = py6.d0(this.e);
             TLRPC.Document document = d0.z0;
             d0.p1();
             this.a = document;
@@ -372,27 +372,27 @@ public abstract class zb2 extends LinearLayout implements oxb {
         }
         this.w = true;
         this.n.c();
-        aqb f = is3.f(document, vxb.Wc, 1.0f, null);
+        hqb f = ks3.f(document, cyb.Wc, 1.0f, null);
         if (f != null) {
-            this.h.q(qt5.b(document), a(document), f, document);
+            this.h.q(st5.b(document), a(document), f, document);
             document2 = document;
         } else {
             document2 = document;
-            this.h.j(qt5.b(document), a(document), qt5.c(uf4.x(document.thumbs, 90, false, null, false), document), null, 0, document2);
+            this.h.j(st5.b(document), a(document), st5.c(wf4.x(document.thumbs, 90, false, null, false), document), null, 0, document2);
         }
         this.h.setOnClickListener(new fd1(this, document2, (byte) 17));
     }
 
     @Override
     public final void updateColors() {
-        rxb rxbVar = this.r;
+        yxb yxbVar = this.r;
         TextView textView = this.b;
         if (textView != null) {
-            textView.setTextColor(vxb.u0(vxb.Tc, rxbVar));
+            textView.setTextColor(cyb.u0(cyb.Tc, yxbVar));
         }
         TextView textView2 = this.c;
         if (textView2 != null) {
-            textView2.setTextColor(vxb.u0(vxb.Tc, rxbVar));
+            textView2.setTextColor(cyb.u0(cyb.Tc, yxbVar));
         }
     }
 
@@ -406,6 +406,6 @@ public abstract class zb2 extends LinearLayout implements oxb {
         }
         this.w = true;
         this.n.c();
-        this.h.j(qt5.g(str), "256_256", null, null, 0, null);
+        this.h.j(st5.g(str), "256_256", null, null, 0, null);
     }
 }

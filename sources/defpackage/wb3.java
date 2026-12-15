@@ -13,18 +13,18 @@ public abstract class wb3 {
         try {
             sQLiteDatabase.executeFast(str).stepThis().dispose();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
     public static void b(SQLiteDatabase sQLiteDatabase, String str) {
         long currentTimeMillis = System.currentTimeMillis();
         sQLiteDatabase.executeFast(str).stepThis().dispose();
-        zf4.b("db migration: " + (System.currentTimeMillis() - currentTimeMillis) + "ms " + str);
+        bg4.b("db migration: " + (System.currentTimeMillis() - currentTimeMillis) + "ms " + str);
     }
 
     public static boolean c(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(go4.x("PRAGMA table_info(", str, ")"), new Object[0]);
+        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(io4.x("PRAGMA table_info(", str, ")"), new Object[0]);
         do {
             try {
                 if (!queryFinalized.next()) {
@@ -37,7 +37,7 @@ public abstract class wb3 {
         return true;
     }
 
-    public static int d(wl7 wl7Var, SQLiteDatabase sQLiteDatabase, int i) {
+    public static int d(zl7 zl7Var, SQLiteDatabase sQLiteDatabase, int i) {
         char c;
         SQLiteCursor sQLiteCursor;
         SQLiteCursor sQLiteCursor2;
@@ -52,7 +52,7 @@ public abstract class wb3 {
         SQLiteCursor sQLiteCursor7;
         SQLiteCursor sQLiteCursor8;
         SQLiteDatabase sQLiteDatabase2 = sQLiteDatabase;
-        qr3 qr3Var = wl7Var.a;
+        sr3 sr3Var = zl7Var.a;
         int i5 = 2;
         int i6 = 4;
         int i7 = i;
@@ -62,7 +62,7 @@ public abstract class wb3 {
             zu2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS user_phones_v6(uid INTEGER, phone TEXT, sphone TEXT, deleted INTEGER, PRIMARY KEY (uid, phone))", "CREATE INDEX IF NOT EXISTS sphone_deleted_idx_user_phones ON user_phones_v6(sphone, deleted);", "CREATE INDEX IF NOT EXISTS mid_idx_randoms ON randoms(mid);", "CREATE TABLE IF NOT EXISTS sent_files_v2(uid TEXT, type INTEGER, data BLOB, PRIMARY KEY (uid, type))");
             zu2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS download_queue(uid INTEGER, type INTEGER, date INTEGER, data BLOB, PRIMARY KEY (uid, type));", "CREATE INDEX IF NOT EXISTS type_date_idx_download_queue ON download_queue(type, date);", "CREATE TABLE IF NOT EXISTS dialog_settings(did INTEGER PRIMARY KEY, flags INTEGER);", "CREATE INDEX IF NOT EXISTS unread_count_idx_dialogs ON dialogs(unread_count);");
             sQLiteDatabase2.executeFast("UPDATE messages SET send_state = 2 WHERE mid < 0 AND send_state = 1").stepThis().dispose();
-            qr3Var.b(new uj7(wl7Var, (byte) 2));
+            sr3Var.b(new xj7(zl7Var, (byte) 2));
             sQLiteDatabase2.executeFast("PRAGMA user_version = 4").stepThis().dispose();
             i7 = 4;
         }
@@ -246,7 +246,7 @@ public abstract class wb3 {
             i7 = 40;
         }
         if (i7 == 40) {
-            qr3Var.b(new uj7(wl7Var, (byte) 2));
+            sr3Var.b(new xj7(zl7Var, (byte) 2));
             sQLiteDatabase2.executeFast("PRAGMA user_version = 41").stepThis().dispose();
             i7 = 41;
         }
@@ -439,7 +439,7 @@ public abstract class wb3 {
             try {
                 sQLiteCursor8 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, send_state, date, data, ttl, replydata FROM scheduled_messages_v2 WHERE 1", new Object[0]);
             } catch (Exception e) {
-                zf4.f(e);
+                bg4.f(e);
                 sQLiteCursor8 = null;
             }
             if (sQLiteCursor8 != null) {
@@ -500,7 +500,7 @@ public abstract class wb3 {
             try {
                 sQLiteCursor7 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, date, type, data FROM media_v2 WHERE 1", new Object[0]);
             } catch (Exception e2) {
-                zf4.f(e2);
+                bg4.f(e2);
                 sQLiteCursor7 = null;
             }
             if (sQLiteCursor7 != null) {
@@ -511,7 +511,7 @@ public abstract class wb3 {
                         int intValue9 = sQLiteCursor7.intValue(0);
                         long longValue3 = sQLiteCursor7.longValue(1);
                         if (((int) longValue3) == 0) {
-                            longValue3 = ri3.E((int) (longValue3 >> c));
+                            longValue3 = si3.E((int) (longValue3 >> c));
                         }
                         int intValue10 = sQLiteCursor7.intValue(2);
                         int intValue11 = sQLiteCursor7.intValue(3);
@@ -543,7 +543,7 @@ public abstract class wb3 {
             try {
                 sQLiteCursor3 = sQLiteDatabase2.queryFinalized("SELECT r.random_id, r.mid, m.uid FROM randoms as r INNER JOIN messages as m ON r.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e3) {
-                zf4.f(e3);
+                bg4.f(e3);
                 sQLiteCursor3 = null;
             }
             if (sQLiteCursor3 != null) {
@@ -553,7 +553,7 @@ public abstract class wb3 {
                     int intValue12 = sQLiteCursor3.intValue(1);
                     long longValue5 = sQLiteCursor3.longValue(2);
                     if (((int) longValue5) == 0) {
-                        longValue5 = ri3.E((int) (longValue5 >> c));
+                        longValue5 = si3.E((int) (longValue5 >> c));
                     }
                     executeFast6.requery();
                     executeFast6.bindLong(1, longValue4);
@@ -567,7 +567,7 @@ public abstract class wb3 {
             try {
                 sQLiteCursor4 = sQLiteDatabase2.queryFinalized("SELECT p.mid, m.uid, p.id FROM polls as p INNER JOIN messages as m ON p.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e4) {
-                zf4.f(e4);
+                bg4.f(e4);
                 sQLiteCursor4 = null;
             }
             if (sQLiteCursor4 != null) {
@@ -577,7 +577,7 @@ public abstract class wb3 {
                     long longValue6 = sQLiteCursor4.longValue(1);
                     long longValue7 = sQLiteCursor4.longValue(2);
                     if (((int) longValue6) == 0) {
-                        longValue6 = ri3.E((int) (longValue6 >> c));
+                        longValue6 = si3.E((int) (longValue6 >> c));
                     }
                     executeFast7.requery();
                     executeFast7.bindInteger(1, intValue13);
@@ -591,7 +591,7 @@ public abstract class wb3 {
             try {
                 sQLiteCursor5 = sQLiteDatabase2.queryFinalized("SELECT wp.id, wp.mid, m.uid FROM webpage_pending as wp INNER JOIN messages as m ON wp.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e5) {
-                zf4.f(e5);
+                bg4.f(e5);
                 sQLiteCursor5 = null;
             }
             if (sQLiteCursor5 != null) {
@@ -601,7 +601,7 @@ public abstract class wb3 {
                     int intValue14 = sQLiteCursor5.intValue(1);
                     long longValue9 = sQLiteCursor5.longValue(2);
                     if (((int) longValue9) == 0) {
-                        longValue9 = ri3.E((int) (longValue9 >> c));
+                        longValue9 = si3.E((int) (longValue9 >> c));
                     }
                     executeFast8.requery();
                     executeFast8.bindLong(1, longValue8);
@@ -615,7 +615,7 @@ public abstract class wb3 {
             try {
                 sQLiteCursor6 = sQLiteDatabase2.queryFinalized("SELECT et.mid, m.uid, et.date, et.media FROM enc_tasks_v3 as et INNER JOIN messages as m ON et.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e6) {
-                zf4.f(e6);
+                bg4.f(e6);
                 sQLiteCursor6 = null;
             }
             if (sQLiteCursor6 != null) {
@@ -626,7 +626,7 @@ public abstract class wb3 {
                     int intValue16 = sQLiteCursor6.intValue(2);
                     int intValue17 = sQLiteCursor6.intValue(3);
                     if (((int) longValue10) == 0) {
-                        longValue10 = ri3.E((int) (longValue10 >> c));
+                        longValue10 = si3.E((int) (longValue10 >> c));
                     }
                     executeFast9.requery();
                     executeFast9.bindInteger(1, intValue15);
@@ -656,7 +656,7 @@ public abstract class wb3 {
             try {
                 sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, read_state, send_state, date, data, out, ttl, media, replydata, imp, mention, forwards, replies_data, thread_reply_id FROM messages WHERE 1", new Object[0]);
             } catch (Exception e7) {
-                zf4.f(e7);
+                bg4.f(e7);
                 sQLiteCursor2 = null;
             }
             if (sQLiteCursor2 != null) {
@@ -667,7 +667,7 @@ public abstract class wb3 {
                         long intValue18 = sQLiteCursor2.intValue(0);
                         long longValue11 = sQLiteCursor2.longValue(i8);
                         if (((int) longValue11) == 0) {
-                            longValue11 = ri3.E((int) (longValue11 >> c));
+                            longValue11 = si3.E((int) (longValue11 >> c));
                         }
                         int intValue19 = sQLiteCursor2.intValue(i5);
                         int intValue20 = sQLiteCursor2.intValue(3);
@@ -687,7 +687,7 @@ public abstract class wb3 {
                             TLRPC.Message TLdeserialize2 = TLRPC.Message.TLdeserialize(byteBufferValue6, byteBufferValue6.readInt32(false), false);
                             if (TLdeserialize2 != null) {
                                 i2 = intValue28;
-                                TLdeserialize2.readAttachPath(byteBufferValue6, wl7Var.getUserConfig().n);
+                                TLdeserialize2.readAttachPath(byteBufferValue6, zl7Var.getUserConfig().n);
                                 if (TLdeserialize2.params == null) {
                                     HashMap<String, String> hashMap = new HashMap<>();
                                     TLdeserialize2.params = hashMap;
@@ -805,7 +805,7 @@ public abstract class wb3 {
                 int size = arrayList.size();
                 for (int i18 = 0; i18 < size; i18++) {
                     long intValue30 = ((Integer) arrayList.get(i18)).intValue();
-                    long E = ri3.E(intValue30);
+                    long E = si3.E(intValue30);
                     long j = intValue30 << c;
                     executeFast13.requery();
                     executeFast13.bindLong(1, E);
@@ -829,7 +829,7 @@ public abstract class wb3 {
                 int size2 = arrayList2.size();
                 for (int i19 = 0; i19 < size2; i19++) {
                     int intValue31 = ((Integer) arrayList2.get(i19)).intValue();
-                    long F = ri3.F(intValue31);
+                    long F = si3.F(intValue31);
                     executeFast16.requery();
                     executeFast16.bindLong(1, F);
                     executeFast16.bindLong(2, intValue31 | 8589934592L);
@@ -851,7 +851,7 @@ public abstract class wb3 {
             try {
                 sQLiteCursor = sQLiteDatabase2.queryFinalized("SELECT mid, uid, date, type, data FROM media_v3 WHERE 1", new Object[0]);
             } catch (Exception e8) {
-                zf4.f(e8);
+                bg4.f(e8);
                 sQLiteCursor = null;
             }
             if (sQLiteCursor != null) {
@@ -862,7 +862,7 @@ public abstract class wb3 {
                         int intValue32 = sQLiteCursor.intValue(0);
                         long longValue14 = sQLiteCursor.longValue(1);
                         if (((int) longValue14) == 0) {
-                            longValue14 = ri3.E((int) (longValue14 >> c));
+                            longValue14 = si3.E((int) (longValue14 >> c));
                         }
                         int intValue33 = sQLiteCursor.intValue(2);
                         int intValue34 = sQLiteCursor.intValue(3);
@@ -997,7 +997,7 @@ public abstract class wb3 {
             i7 = 113;
         }
         if (i7 == 113) {
-            wl7Var.v1();
+            zl7Var.w1();
             sQLiteDatabase2.executeFast("PRAGMA user_version = 114").stepThis().dispose();
             i7 = 114;
         }
@@ -1012,7 +1012,7 @@ public abstract class wb3 {
         if (i7 == 116 || i7 == 117 || i7 == 118) {
             zu2.z(sQLiteDatabase2, "DROP TABLE IF EXISTS stories", "DROP TABLE IF EXISTS stories_counter", "CREATE TABLE stories (dialog_id INTEGER, story_id INTEGER, data BLOB, local_path TEXT, local_thumb_path TEXT, PRIMARY KEY (dialog_id, story_id));", "CREATE TABLE stories_counter (dialog_id INTEGER PRIMARY KEY, count INTEGER, max_read INTEGER);");
             sQLiteDatabase2.executeFast("PRAGMA user_version = 119").stepThis().dispose();
-            wl7Var.getMessagesController().O1().p();
+            zl7Var.getMessagesController().O1().p();
             i7 = 119;
         }
         if (i7 == 119) {
@@ -1290,7 +1290,12 @@ public abstract class wb3 {
             b(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS dialog_filter_cache_idx ON dialog_filter_cache(filter_id, date DESC);");
             b(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS folder_users_date_idx_dialogs ON dialogs(folder_id, date DESC) WHERE did > 0;");
             sQLiteDatabase2.executeFast("PRAGMA user_version = 186").stepThis().dispose();
-            return 186;
+            i7 = 186;
+        }
+        if (i7 == 186) {
+            zl7[] zl7VarArr = zl7.p0;
+            zu2.y(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS video_captions(uid INTEGER, mid INTEGER, chunk INTEGER, doc INTEGER, route TEXT, cut_from INTEGER, cut_to INTEGER, audio_end INTEGER, text TEXT, words BLOB, PRIMARY KEY(uid, mid, chunk));", "CREATE TRIGGER IF NOT EXISTS video_captions_with_message AFTER DELETE ON messages_v2 BEGIN DELETE FROM video_captions WHERE uid = old.uid AND mid = old.mid; END;", "PRAGMA user_version = 187");
+            return 187;
         }
         return i7;
     }

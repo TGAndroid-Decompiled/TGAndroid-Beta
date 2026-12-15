@@ -1,34 +1,24 @@
 package defpackage;
+public final class jbd implements rb5 {
+    public final kbd a;
+    public final tbd b;
+    public final long c;
+    public final byte[] d;
 
-import org.telegram.utils.twidget.z;
-public final class jbd implements Runnable {
-    public final byte a;
-    public final kbd b;
-
-    public jbd(kbd kbdVar, byte b) {
-        this.a = b;
-        this.b = kbdVar;
+    public jbd(kbd kbdVar, tbd tbdVar, long j, byte[] bArr) {
+        this.a = kbdVar;
+        this.b = tbdVar;
+        this.c = j;
+        this.d = bArr;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        kbd kbdVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = kbdVar.e;
-                if (zVar != null) {
-                    zVar.f(kbdVar.w);
-                    return;
-                }
-                return;
-            default:
-                z zVar2 = kbdVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(kbdVar.w);
-                    return;
-                }
-                return;
-        }
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class r7f {
+public final class r7f extends ued implements ixe {
 }

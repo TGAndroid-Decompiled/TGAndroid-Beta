@@ -1,21 +1,53 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-public final class kl9 extends yhc {
+import org.telegram.tgnet.tl.TL_stars;
+public final class kl9 extends fic {
     public static final int b = 0;
 
     static {
-        yhc.h(new yhc());
+        fic.h(new fic());
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        ((ll9) view).set(zhcVar.m);
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        ll9 ll9Var = (ll9) view;
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) gicVar.H;
+        int i = gicVar.A;
+        String str = (String) gicVar.m;
+        boolean z2 = gicVar.e;
+        ll9Var.getClass();
+        ShapeDrawable H = cyb.H(bm.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
+        SpannableStringBuilder spannableStringBuilder = stargiftattributebackdrop.name;
+        if (!TextUtils.isEmpty(str)) {
+            spannableStringBuilder = bm.x1(spannableStringBuilder, str, ll9Var.P);
+        }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+            spannableStringBuilder2.append((CharSequence) "  ");
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder2.setSpan(new dic(bm.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        ll9Var.k(spannableStringBuilder, 0, H);
+        ll9Var.setChecked(z2);
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new ll9(context, rxbVar);
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        c8 c8Var = new c8(0, yxbVar, context, false, false);
+        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+        c8Var.c(cyb.y8, cyb.z8);
+        c8Var.h(-1, PorterDuff.Mode.MULTIPLY);
+        c8Var.c.setTranslationX(bm.M(2.0f));
+        c8Var.a(2);
+        c8Var.setBackground(null);
+        return c8Var;
     }
 }

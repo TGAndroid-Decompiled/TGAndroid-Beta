@@ -1,5 +1,5 @@
 package defpackage;
-public final class sa3 extends spb implements gw4 {
+public final class sa3 extends zpb implements iw4 {
     public final byte a = 1;
     public boolean b;
     public Object c;
@@ -12,17 +12,17 @@ public final class sa3 extends spb implements gw4 {
     @Override
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         switch (b) {
             case 0:
-                iq4 iq4Var = (iq4) obj;
+                kq4 kq4Var = (kq4) obj;
                 Throwable th = (Throwable) obj2;
-                return new sa3((jb3) this.c, (qz2) obj3).invokeSuspend(fjcVar);
+                return new sa3((jb3) this.c, (qz2) obj3).invokeSuspend(mjcVar);
             default:
                 ((Boolean) obj2).getClass();
                 sa3 sa3Var = new sa3(3, (qz2) obj3);
-                sa3Var.c = (jg4) obj;
-                return sa3Var.invokeSuspend(fjcVar);
+                sa3Var.c = (lg4) obj;
+                return sa3Var.invokeSuspend(mjcVar);
         }
     }
 
@@ -35,34 +35,34 @@ public final class sa3 extends spb implements gw4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        q8f.b(obj);
+                        a9f.b(obj);
                     } else {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        prb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    q8f.b(obj);
+                    a9f.b(obj);
                     this.b = true;
                     if (((jb3) this.c).b(this) == m03Var) {
                         return m03Var;
                     }
                 }
-                return fjc.a;
+                return mjc.a;
             default:
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        q8f.b(obj);
+                        a9f.b(obj);
                         return obj;
                     }
-                    irb.b("call to 'resume' before 'invoke' with coroutine");
+                    prb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                q8f.b(obj);
-                jg4 jg4Var = (jg4) this.c;
+                a9f.b(obj);
+                lg4 lg4Var = (lg4) this.c;
                 this.b = true;
-                jg4Var.getClass();
-                Object a = jg4.a(jg4Var, this);
+                lg4Var.getClass();
+                Object a = lg4.a(lg4Var, this);
                 if (a == m03Var) {
                     return m03Var;
                 }

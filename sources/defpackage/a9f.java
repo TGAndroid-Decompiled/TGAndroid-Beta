@@ -1,15 +1,14 @@
 package defpackage;
 public abstract class a9f {
-    public static final o8f a;
-    public static final o8f b;
+    public static final an9 a(Throwable th) {
+        th.getClass();
+        return new an9(th);
+    }
 
-    static {
-        o8f o8fVar = null;
-        try {
-            o8fVar = (o8f) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public static final void b(Object obj) {
+        if (!(obj instanceof an9)) {
+            return;
         }
-        a = o8fVar;
-        b = new Object();
+        throw ((an9) obj).a;
     }
 }

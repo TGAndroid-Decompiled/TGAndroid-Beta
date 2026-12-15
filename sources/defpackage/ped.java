@@ -1,3 +1,4 @@
 package defpackage;
-public final class ped extends RuntimeException {
+public interface ped {
+    void b(float f);
 }

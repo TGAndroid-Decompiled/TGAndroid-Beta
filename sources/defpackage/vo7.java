@@ -1,44 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-public final class vo7 extends o61 {
-    public final byte m0;
-    public final wz0 n0;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class vo7 implements View.OnClickListener {
+    public final byte a;
+    public final bp7 b;
 
-    public vo7(wz0 wz0Var, Context context, rxb rxbVar, byte b) {
-        super(rxbVar, context, true);
-        this.m0 = b;
-        this.n0 = wz0Var;
+    public vo7(bp7 bp7Var, byte b) {
+        this.a = b;
+        this.b = bp7Var;
     }
 
     @Override
-    public final float b(float f, float f2) {
-        byte b = this.m0;
-        boolean z = true;
-        wz0 wz0Var = this.n0;
+    public final void onClick(View view) {
+        byte b = this.a;
+        bp7 bp7Var = this.b;
         switch (b) {
             case 0:
-                yo7 yo7Var = (yo7) wz0Var;
-                if (yo7Var.e2 != 0.0f) {
-                    z = false;
+                ap7 ap7Var = bp7Var.h2;
+                HashSet hashSet = bp7Var.U1;
+                if (hashSet.size() != 0 && ap7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (TLRPC.User user : bp7Var.Z1.values()) {
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(Long.valueOf(user.id));
+                        }
+                    }
+                    ap7Var.a(arrayList);
+                    bp7Var.dismiss();
+                    return;
                 }
-                yo7Var.e2 = f;
-                if (z) {
-                    yo7Var.f2 = new ej2(yo7Var, (byte) 2);
-                    yo7Var.U0(false);
-                }
-                return f;
+                return;
             default:
-                rlc rlcVar = (rlc) wz0Var;
-                if (rlcVar.j2 != 0.0f) {
-                    z = false;
-                }
-                rlcVar.j2 = f;
-                if (z) {
-                    rlcVar.k2 = new ej2(rlcVar, (byte) 4);
-                    rlcVar.Z0(false);
-                }
-                return f;
+                bp7Var.U1.clear();
+                bp7Var.P1.d.b(true);
+                bp7Var.W0(true, false);
+                return;
         }
     }
 }

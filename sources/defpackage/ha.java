@@ -9,7 +9,7 @@ public final class ha {
     public final fa[] b;
 
     static {
-        fa faVar = new fa(-1, new int[0], new hz6[0], new long[0], new String[0], new ga[0]);
+        fa faVar = new fa(-1, new int[0], new kz6[0], new long[0], new String[0], new ga[0]);
         int[] iArr = faVar.d;
         int length = iArr.length;
         int max = Math.max(0, length);
@@ -20,11 +20,11 @@ public final class ha {
         int max2 = Math.max(0, length2);
         long[] copyOf2 = Arrays.copyOf(jArr, max2);
         Arrays.fill(copyOf2, length2, max2, -9223372036854775807L);
-        hz6[] hz6VarArr = (hz6[]) Arrays.copyOf(faVar.c, 0);
+        kz6[] kz6VarArr = (kz6[]) Arrays.copyOf(faVar.c, 0);
         String[] strArr = (String[]) Arrays.copyOf(faVar.f, 0);
         ga[] gaVarArr = faVar.g;
-        d = new fa(0, copyOf, hz6VarArr, copyOf2, strArr, (ga[]) Arrays.copyOf(gaVarArr, Math.max(0, gaVarArr.length)));
-        String str = gmc.a;
+        d = new fa(0, copyOf, kz6VarArr, copyOf2, strArr, (ga[]) Arrays.copyOf(gaVarArr, Math.max(0, gaVarArr.length)));
+        String str = nmc.a;
         e = "1";
     }
 

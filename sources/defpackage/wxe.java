@@ -1,17 +1,6 @@
 package defpackage;
-public final class wxe implements cz7 {
-    public static final wxe a = new Object();
-
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
-    }
-
+public final class wxe extends pkd {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void U() {
     }
 }

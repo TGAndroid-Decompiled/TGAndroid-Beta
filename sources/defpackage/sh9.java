@@ -1,13 +1,10 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sh9 extends c4 {
-    public static final Parcelable.Creator<sh9> CREATOR = new n37((byte) 15);
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        c9f.s(parcel, c9f.r(parcel, 20293));
+public final class sh9 {
+    public static String a(qw4 qw4Var) {
+        String obj = qw4Var.getClass().getGenericInterfaces()[0].toString();
+        if (obj.startsWith("kotlin.jvm.functions.")) {
+            return obj.substring(21);
+        }
+        return obj;
     }
 }

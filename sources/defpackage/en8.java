@@ -1,91 +1,49 @@
 package defpackage;
 
-import android.app.Activity;
 import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class en8 extends TextureView implements TextureView.SurfaceTextureListener {
-    public SurfaceTexture a;
-    public TextureView.SurfaceTextureListener b;
-    public Runnable c;
-    public long d;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.EglRenderer;
+import org.webrtc.GlRectDrawer;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class en8 implements VideoSink {
+    public final EglRenderer a;
+    public SurfaceTexture b;
+    public boolean c;
 
-    public en8(Activity activity) {
-        super(activity);
-        setOpaque(false);
-        super.setSurfaceTextureListener(this);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        if (this.a != null) {
-            SurfaceTexture surfaceTexture = getSurfaceTexture();
-            SurfaceTexture surfaceTexture2 = this.a;
-            if (surfaceTexture != surfaceTexture2) {
-                setSurfaceTexture(surfaceTexture2);
-            }
-        }
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = surfaceTexture;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (surfaceTexture == this.a) {
-            post(new bl8(this, surfaceTexture, (byte) 2));
-            return false;
-        }
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        if (this.c != null) {
-            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
-                Runnable runnable = this.c;
-                this.c = null;
-                runnable.run();
+    public en8(hn8 hn8Var) {
+        EglRenderer eglRenderer = new EglRenderer("pip-egl");
+        this.a = eglRenderer;
+        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
+        hn8Var.setSurfaceTextureListener(new gy5(this, (byte) 1));
+        SurfaceTexture surfaceTexture = hn8Var.getSurfaceTexture();
+        if (surfaceTexture != null && hn8Var.a != null) {
+            int width = hn8Var.getWidth();
+            int height = hn8Var.getHeight();
+            if (!this.c && this.b != surfaceTexture) {
+                this.b = surfaceTexture;
+                if (width > 0 && height > 0) {
+                    eglRenderer.setLayoutAspectRatio(width / height);
+                }
+                eglRenderer.createEglSurface(surfaceTexture);
             }
         }
     }
 
-    public void setFirstFrameCallback(Runnable runnable) {
-        long j;
-        this.c = runnable;
-        SurfaceTexture surfaceTexture = this.a;
-        if (surfaceTexture != null) {
-            j = surfaceTexture.getTimestamp();
-        } else {
-            j = 0;
+    public final void a() {
+        if (this.c) {
+            return;
         }
-        this.d = j;
+        this.c = true;
+        this.a.release();
+        this.b = null;
     }
 
     @Override
-    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = surfaceTextureListener;
+    public final void onFrame(VideoFrame videoFrame) {
+        if (!this.c) {
+            this.a.onFrame(videoFrame);
+        }
     }
 }

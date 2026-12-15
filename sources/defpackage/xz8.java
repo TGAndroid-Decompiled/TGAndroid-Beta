@@ -1,13 +1,21 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class xz8 extends ij4 {
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class xz8 extends tna {
+    public final ProfileActivity Q2;
+
+    public xz8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = profileActivity;
+    }
+
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(bm.M(2.0f), 0.0f);
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        bm.g3(new wz8(this, to6Var, i), 250L);
     }
 }

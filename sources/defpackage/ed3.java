@@ -44,22 +44,22 @@ public final class ed3 implements g50 {
     public long Z;
     public final Context a;
     public boolean a0;
-    public final s37 b;
+    public final v37 b;
     public boolean b0;
     public final wj1 c;
     public long c0;
-    public final egc d;
+    public final lgc d;
     public long d0;
-    public final c3c e;
+    public final k3c e;
     public Handler e0;
-    public final c3c f;
-    public final fi9 g;
+    public final k3c f;
+    public final ii9 g;
     public final ArrayDeque h;
     public byte i;
     public cd3 j;
     public final c01 k;
     public final c01 l;
-    public zo8 m;
+    public cp8 m;
     public d50 n;
     public yj2 o;
     public yj2 p;
@@ -70,7 +70,7 @@ public final class ed3 implements g50 {
     public y00 u;
     public dd3 v;
     public dd3 w;
-    public fo8 x;
+    public io8 x;
     public boolean y;
     public long z;
 
@@ -85,23 +85,23 @@ public final class ed3 implements g50 {
         }
         this.a = applicationContext;
         this.u = y00.i;
-        this.b = (s37) k40Var.d;
+        this.b = (v37) k40Var.d;
         this.i = (byte) 0;
         this.r = (v50) k40Var.f;
         ?? ng0Var = new ng0();
         this.c = ng0Var;
         ?? ng0Var2 = new ng0();
-        ng0Var2.m = gmc.b;
+        ng0Var2.m = nmc.b;
         this.d = ng0Var2;
-        this.e = new c3c((byte) 1);
-        this.f = new c3c((byte) 0);
-        this.g = wu5.v(ng0Var2, ng0Var);
+        this.e = new k3c((byte) 1);
+        this.f = new k3c((byte) 0);
+        this.g = yu5.v(ng0Var2, ng0Var);
         this.K = 1.0f;
         this.T = 0;
         this.V = new Object();
-        fo8 fo8Var = fo8.d;
-        this.w = new dd3(fo8Var, 0L, 0L);
-        this.x = fo8Var;
+        io8 io8Var = io8.d;
+        this.w = new dd3(io8Var, 0L, 0L);
+        this.x = io8Var;
         this.y = false;
         this.h = new ArrayDeque();
         this.k = new c01(this);
@@ -132,15 +132,15 @@ public final class ed3 implements g50 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ed3.B(java.nio.ByteBuffer):void");
     }
 
-    public final void C(fo8 fo8Var) {
+    public final void C(io8 io8Var) {
         if (E()) {
-            this.x = fo8Var;
+            this.x = io8Var;
             x();
             return;
         }
-        fo8 fo8Var2 = new fo8(gmc.h(fo8Var.a, 0.1f, 8.0f), gmc.h(fo8Var.b, 0.1f, 8.0f));
-        this.x = fo8Var2;
-        dd3 dd3Var = new dd3(fo8Var2, -9223372036854775807L, -9223372036854775807L);
+        io8 io8Var2 = new io8(nmc.h(io8Var.a, 0.1f, 8.0f), nmc.h(io8Var.b, 0.1f, 8.0f));
+        this.x = io8Var2;
+        dd3 dd3Var = new dd3(io8Var2, -9223372036854775807L, -9223372036854775807L);
         if (p()) {
             this.v = dd3Var;
         } else {
@@ -156,26 +156,26 @@ public final class ed3 implements g50 {
             j2 = 0;
         } else {
             j2 = j - this.J;
-            if (((a2c) yj2Var.g) != a2c.a && yj2Var.h != null) {
-                x1c x1cVar = new x1c();
+            if (((h2c) yj2Var.g) != h2c.a && yj2Var.h != null) {
+                e2c e2cVar = new e2c();
                 yj2 yj2Var2 = this.p;
-                ((a2c) yj2Var2.g).g(yj2Var2.h, x1cVar);
-                j2 += x1cVar.e;
+                ((h2c) yj2Var2.g).g(yj2Var2.h, e2cVar);
+                j2 += e2cVar.e;
             }
         }
         r30 r30Var = this.q;
         t30 t30Var = new t30();
         yj2 yj2Var3 = this.p;
-        t30Var.b = (a2c) yj2Var3.g;
+        t30Var.b = (h2c) yj2Var3.g;
         t30Var.c = yj2Var3.h;
         t30Var.a = j2;
         u30 a = t30Var.a();
-        fi9 fi9Var = r30Var.a;
+        ii9 ii9Var = r30Var.a;
         ArrayList arrayList = r30Var.b;
         arrayList.clear();
         r30Var.d = false;
-        for (int i = 0; i < fi9Var.d; i++) {
-            w30 w30Var = (w30) fi9Var.get(i);
+        for (int i = 0; i < ii9Var.d; i++) {
+            w30 w30Var = (w30) ii9Var.get(i);
             w30Var.c(a);
             if (w30Var.isActive()) {
                 ?? obj = new Object();
@@ -203,54 +203,54 @@ public final class ed3 implements g50 {
     }
 
     public final void a(long j) {
-        fo8 fo8Var;
+        io8 io8Var;
         boolean z;
         boolean z2;
         boolean E = E();
         boolean z3 = false;
-        s37 s37Var = this.b;
+        v37 v37Var = this.b;
         if (!E) {
             if (!this.Y && this.p.d()) {
-                int i = ((fs4) this.p.c).Q;
-                fo8Var = this.x;
-                txa txaVar = (txa) s37Var.d;
-                float f = fo8Var.a;
+                int i = ((hs4) this.p.c).Q;
+                io8Var = this.x;
+                wxa wxaVar = (wxa) v37Var.d;
+                float f = io8Var.a;
                 if (f > 0.0f) {
                     z = true;
                 } else {
                     z = false;
                 }
-                a7f.f(z);
-                if (txaVar.b != f) {
-                    txaVar.b = f;
-                    txaVar.h = true;
+                k7f.f(z);
+                if (wxaVar.b != f) {
+                    wxaVar.b = f;
+                    wxaVar.h = true;
                 }
-                float f2 = fo8Var.b;
+                float f2 = io8Var.b;
                 if (f2 > 0.0f) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                a7f.f(z2);
-                if (txaVar.c != f2) {
-                    txaVar.c = f2;
-                    txaVar.h = true;
+                k7f.f(z2);
+                if (wxaVar.c != f2) {
+                    wxaVar.c = f2;
+                    wxaVar.h = true;
                 }
             } else {
-                fo8Var = fo8.d;
+                io8Var = io8.d;
             }
-            this.x = fo8Var;
+            this.x = io8Var;
         } else {
-            fo8Var = fo8.d;
+            io8Var = io8.d;
         }
-        fo8 fo8Var2 = fo8Var;
+        io8 io8Var2 = io8Var;
         if (!this.Y && this.p.d()) {
-            int i2 = ((fs4) this.p.c).Q;
+            int i2 = ((hs4) this.p.c).Q;
             z3 = this.y;
-            ((mua) s37Var.c).j = z3;
+            ((pua) v37Var.c).j = z3;
         }
         this.y = z3;
-        this.h.add(new dd3(fo8Var2, Math.max(0L, j), gmc.Z(((z10) this.p.e).b, l())));
+        this.h.add(new dd3(io8Var2, Math.max(0L, j), nmc.Z(((z10) this.p.e).b, l())));
         D(j);
         d50 d50Var = this.n;
         if (d50Var != null) {
@@ -262,7 +262,7 @@ public final class ed3 implements g50 {
         try {
             return ((v50) this.r).a(z10Var);
         } catch (x10 e) {
-            c50 c50Var = new c50(z10Var.b, z10Var.c, z10Var.a, z10Var.f, (fs4) this.p.c, z10Var.e, e);
+            c50 c50Var = new c50(z10Var.b, z10Var.c, z10Var.a, z10Var.f, (hs4) this.p.c, z10Var.e, e);
             d50 d50Var = this.n;
             if (d50Var != null) {
                 d50Var.x1(c50Var);
@@ -274,7 +274,7 @@ public final class ed3 implements g50 {
     public final void c(a50 a50Var) {
         int i;
         r30 r30Var;
-        fs4 fs4Var;
+        hs4 hs4Var;
         int i2;
         Object obj;
         if (this.s == null && this.a != null) {
@@ -282,96 +282,96 @@ public final class ed3 implements g50 {
             this.s = bd3Var;
             v50 v50Var = (v50) this.r;
             v50Var.f();
-            se6 se6Var = v50Var.e;
-            if (se6Var == null) {
-                se6Var = new se6(Thread.currentThread());
-                v50Var.e = se6Var;
+            ue6 ue6Var = v50Var.e;
+            if (ue6Var == null) {
+                ue6Var = new ue6(Thread.currentThread());
+                v50Var.e = ue6Var;
             }
-            se6Var.a(bd3Var);
+            ue6Var.a(bd3Var);
         }
-        fs4 fs4Var2 = a50Var.a;
-        String str = fs4Var2.t;
-        int i3 = fs4Var2.N;
-        int i4 = fs4Var2.Q;
+        hs4 hs4Var2 = a50Var.a;
+        String str = hs4Var2.t;
+        int i3 = hs4Var2.N;
+        int i4 = hs4Var2.Q;
         int i5 = -1;
         if ("audio/raw".equals(str)) {
-            a7f.f(gmc.N(i4));
-            int u = gmc.u(i4) * i3;
-            ?? ou5Var = new ou5(4);
-            ou5Var.d(this.g);
-            ou5Var.c(this.e);
+            k7f.f(nmc.N(i4));
+            int u = nmc.u(i4) * i3;
+            ?? qu5Var = new qu5(4);
+            qu5Var.d(this.g);
+            qu5Var.c(this.e);
             w30[] w30VarArr = (w30[]) this.b.b;
             int length = w30VarArr.length;
-            r5f.a(length, w30VarArr);
-            ou5Var.e(length);
-            System.arraycopy(w30VarArr, 0, ou5Var.a, ou5Var.b, length);
-            ou5Var.b += length;
-            r30 r30Var2 = new r30(ou5Var.f());
+            b6f.a(length, w30VarArr);
+            qu5Var.e(length);
+            System.arraycopy(w30VarArr, 0, qu5Var.a, qu5Var.b, length);
+            qu5Var.b += length;
+            r30 r30Var2 = new r30(qu5Var.f());
             if (r30Var2.equals(this.q)) {
                 r30Var2 = this.q;
             }
-            int i6 = fs4Var2.R;
-            int i7 = fs4Var2.S;
-            egc egcVar = this.d;
-            egcVar.i = i6;
-            egcVar.j = i7;
+            int i6 = hs4Var2.R;
+            int i7 = hs4Var2.S;
+            lgc lgcVar = this.d;
+            lgcVar.i = i6;
+            lgcVar.j = i7;
             this.c.i = a50Var.b;
-            s30 s30Var = new s30(fs4Var2.P, i3, i4);
+            s30 s30Var = new s30(hs4Var2.P, i3, i4);
             try {
-                fi9 fi9Var = r30Var2.a;
+                ii9 ii9Var = r30Var2.a;
                 if (!s30Var.equals(s30.e)) {
-                    for (int i8 = 0; i8 < fi9Var.d; i8++) {
-                        w30 w30Var = (w30) fi9Var.get(i8);
+                    for (int i8 = 0; i8 < ii9Var.d; i8++) {
+                        w30 w30Var = (w30) ii9Var.get(i8);
                         s30 e = w30Var.e(s30Var);
                         if (w30Var.isActive()) {
-                            a7f.p(!e.equals(s30.e));
+                            k7f.p(!e.equals(s30.e));
                             s30Var = e;
                         }
                     }
                     int i9 = s30Var.b;
                     int i10 = s30Var.c;
-                    es4 a = fs4Var2.a();
+                    gs4 a = hs4Var2.a();
                     a.P = i10;
                     a.O = s30Var.a;
                     a.M = i9;
                     if (i9 == i3) {
-                        i5 = fs4Var2.O;
+                        i5 = hs4Var2.O;
                     }
                     a.N = i5;
-                    fs4 fs4Var3 = new fs4(a);
+                    hs4 hs4Var3 = new hs4(a);
                     i = u;
                     r30Var = r30Var2;
-                    i2 = gmc.u(i10) * i9;
-                    fs4Var = fs4Var3;
+                    i2 = nmc.u(i10) * i9;
+                    hs4Var = hs4Var3;
                 } else {
                     throw new v30(s30Var);
                 }
             } catch (v30 e2) {
-                throw new b50(e2, fs4Var2);
+                throw new b50(e2, hs4Var2);
             }
         } else {
-            uu5 uu5Var = wu5.b;
+            wu5 wu5Var = yu5.b;
             i = -1;
-            r30Var = new r30(fi9.e);
-            fs4Var = fs4Var2;
+            r30Var = new r30(ii9.e);
+            hs4Var = hs4Var2;
             i2 = -1;
         }
-        v10 i11 = i(fs4Var);
-        fs4 fs4Var4 = (fs4) i11.a;
+        v10 i11 = i(hs4Var);
+        hs4 hs4Var4 = (hs4) i11.a;
         try {
             z10 c = ((v50) this.r).c(i11);
             boolean z = c.e;
             if (c.a != 0) {
                 if (c.c != 0) {
                     this.a0 = false;
-                    a2c a2cVar = a50Var.c;
-                    w57 w57Var = a50Var.d;
-                    if (w57Var != null) {
-                        obj = w57Var.a;
+                    h2c h2cVar = a50Var.c;
+                    z57 z57Var = a50Var.d;
+                    if (z57Var != null) {
+                        obj = z57Var.a;
                     } else {
                         obj = null;
                     }
-                    yj2 yj2Var = new yj2(fs4Var2, fs4Var, i, i2, c, r30Var, a2cVar, obj);
+                    yj2 yj2Var = new yj2(hs4Var2, hs4Var, i, i2, c, r30Var, h2cVar, obj);
                     if (p()) {
                         this.o = yj2Var;
                         return;
@@ -380,11 +380,11 @@ public final class ed3 implements g50 {
                         return;
                     }
                 }
-                throw new b50("Invalid output channel config (isOffload=" + z + ")", fs4Var4);
+                throw new b50("Invalid output channel config (isOffload=" + z + ")", hs4Var4);
             }
-            throw new b50("Invalid output encoding (isOffload=" + z + ")", fs4Var4);
+            throw new b50("Invalid output encoding (isOffload=" + z + ")", hs4Var4);
         } catch (u10 e3) {
-            throw new b50(e3, fs4Var2);
+            throw new b50(e3, hs4Var2);
         }
     }
 
@@ -440,8 +440,8 @@ public final class ed3 implements g50 {
                 t50Var.d = null;
             }
             AudioTrack audioTrack = t50Var.a;
-            se6 se6Var = t50Var.i;
-            Handler q = gmc.q(null);
+            ue6 ue6Var = t50Var.i;
+            Handler q = nmc.q(null);
             synchronized (t50.s) {
                 ScheduledExecutorService scheduledExecutorService = t50.t;
                 if (scheduledExecutorService == null) {
@@ -449,7 +449,7 @@ public final class ed3 implements g50 {
                     t50.t = scheduledExecutorService;
                 }
                 t50.u++;
-                scheduledExecutorService.schedule(new fy6(audioTrack, q, se6Var, (byte) 13), 20L, TimeUnit.MILLISECONDS);
+                scheduledExecutorService.schedule(new iy6(audioTrack, q, ue6Var, (byte) 13), 20L, TimeUnit.MILLISECONDS);
             }
             this.t = null;
         }
@@ -475,25 +475,25 @@ public final class ed3 implements g50 {
             return -9223372036854775807L;
         }
         if (this.p.d()) {
-            return gmc.Z(((z10) this.p.e).b, this.t.a.getBufferSizeInFrames());
+            return nmc.Z(((z10) this.p.e).b, this.t.a.getBufferSizeInFrames());
         }
         long bufferSizeInFrames = this.t.a.getBufferSizeInFrames();
-        int b = tve.b(((z10) this.p.e).a);
+        int b = dwe.b(((z10) this.p.e).a);
         if (b != -2147483647) {
             z = true;
         } else {
             z = false;
         }
-        a7f.p(z);
-        return gmc.b0(bufferSizeInFrames, 1000000L, b, RoundingMode.DOWN);
+        k7f.p(z);
+        return nmc.b0(bufferSizeInFrames, 1000000L, b, RoundingMode.DOWN);
     }
 
     public final long h() {
         ArrayDeque arrayDeque;
         long j;
-        sxa sxaVar;
+        vxa vxaVar;
         if (p() && !this.H) {
-            long min = Math.min(this.t.a(), gmc.Z(((z10) this.p.e).b, l()));
+            long min = Math.min(this.t.a(), nmc.Z(((z10) this.p.e).b, l()));
             while (true) {
                 arrayDeque = this.h;
                 if (arrayDeque.isEmpty() || min < ((dd3) arrayDeque.getFirst()).c) {
@@ -503,26 +503,26 @@ public final class ed3 implements g50 {
             }
             dd3 dd3Var = this.w;
             long j2 = min - dd3Var.c;
-            long D = gmc.D(j2, dd3Var.a.a);
+            long D = nmc.D(j2, dd3Var.a.a);
             boolean isEmpty = arrayDeque.isEmpty();
-            s37 s37Var = this.b;
+            v37 v37Var = this.b;
             if (isEmpty) {
-                txa txaVar = (txa) s37Var.d;
-                if (txaVar.isActive()) {
-                    if (txaVar.m >= 1024) {
-                        long j3 = txaVar.l;
-                        txaVar.i.getClass();
-                        long o = j3 - (sxaVar.i.o() * (sxaVar.j * sxaVar.b));
-                        int i = txaVar.g.a;
-                        int i2 = txaVar.f.a;
-                        long j4 = txaVar.m;
+                wxa wxaVar = (wxa) v37Var.d;
+                if (wxaVar.isActive()) {
+                    if (wxaVar.m >= 1024) {
+                        long j3 = wxaVar.l;
+                        wxaVar.i.getClass();
+                        long o = j3 - (vxaVar.i.o() * (vxaVar.j * vxaVar.b));
+                        int i = wxaVar.g.a;
+                        int i2 = wxaVar.f.a;
+                        long j4 = wxaVar.m;
                         if (i == i2) {
-                            j2 = gmc.b0(j2, o, j4, RoundingMode.DOWN);
+                            j2 = nmc.b0(j2, o, j4, RoundingMode.DOWN);
                         } else {
-                            j2 = gmc.b0(j2, o * i, j4 * i2, RoundingMode.DOWN);
+                            j2 = nmc.b0(j2, o * i, j4 * i2, RoundingMode.DOWN);
                         }
                     } else {
-                        j2 = (long) (txaVar.b * j2);
+                        j2 = (long) (wxaVar.b * j2);
                     }
                 }
                 dd3 dd3Var2 = this.w;
@@ -532,11 +532,11 @@ public final class ed3 implements g50 {
                 dd3 dd3Var3 = this.w;
                 j = dd3Var3.b + D + dd3Var3.d;
             }
-            long j5 = ((mua) s37Var.c).l;
-            long Z = gmc.Z(((z10) this.p.e).b, j5) + j;
+            long j5 = ((pua) v37Var.c).l;
+            long Z = nmc.Z(((z10) this.p.e).b, j5) + j;
             long j6 = this.c0;
             if (j5 > j6) {
-                long Z2 = gmc.Z(((z10) this.p.e).b, j5 - j6);
+                long Z2 = nmc.Z(((z10) this.p.e).b, j5 - j6);
                 this.c0 = j5;
                 this.d0 += Z2;
                 Handler handler = this.e0;
@@ -552,9 +552,9 @@ public final class ed3 implements g50 {
         return Long.MIN_VALUE;
     }
 
-    public final v10 i(fs4 fs4Var) {
+    public final v10 i(hs4 hs4Var) {
         ?? obj = new Object();
-        obj.a = fs4Var;
+        obj.a = hs4Var;
         obj.b = y00.i;
         boolean z = false;
         obj.e = 0;
@@ -569,7 +569,7 @@ public final class ed3 implements g50 {
         obj.g = this.Y;
         obj.f = this.X;
         ?? obj2 = new Object();
-        obj2.a = (fs4) obj.a;
+        obj2.a = (hs4) obj.a;
         obj2.b = (y00) obj.b;
         obj2.c = (AudioDeviceInfo) obj.c;
         obj2.d = obj.d;
@@ -579,17 +579,17 @@ public final class ed3 implements g50 {
         return obj2;
     }
 
-    public final int j(fs4 fs4Var) {
+    public final int j(hs4 hs4Var) {
         boolean z;
-        if (gmc.N(fs4Var.Q) && fs4Var.Q != 2) {
-            es4 a = fs4Var.a();
+        if (nmc.N(hs4Var.Q) && hs4Var.Q != 2) {
+            gs4 a = hs4Var.a();
             a.P = 2;
-            fs4Var = new fs4(a);
+            hs4Var = new hs4(a);
             z = true;
         } else {
             z = false;
         }
-        byte b = ((v50) this.r).b(i(fs4Var)).d;
+        byte b = ((v50) this.r).b(i(hs4Var)).d;
         if (b != 1) {
             if (b != 2) {
                 return 0;
@@ -621,7 +621,7 @@ public final class ed3 implements g50 {
                 long a = this.t.a();
                 t50 t50Var = this.t;
                 t50Var.getClass();
-                if (l > gmc.b0(a, t50Var.a.getSampleRate(), 1000000L, RoundingMode.UP)) {
+                if (l > nmc.b0(a, t50Var.a.getSampleRate(), 1000000L, RoundingMode.UP)) {
                     return true;
                 }
                 return false;
@@ -655,16 +655,16 @@ public final class ed3 implements g50 {
         } catch (c50 e) {
             z10 z10Var = (z10) this.p.e;
             int i = z10Var.f;
-            boolean N = gmc.N(z10Var.a);
+            boolean N = nmc.N(z10Var.a);
             yj2 yj2Var = this.p;
             if (N) {
                 b = ((z10) yj2Var.e).b * yj2Var.b;
             } else {
-                int i2 = ((fs4) yj2Var.c).k;
+                int i2 = ((hs4) yj2Var.c).k;
                 if (i2 != -1) {
                     b = i2 / 8;
                 } else {
-                    b = tve.b(((z10) yj2Var.e).a);
+                    b = dwe.b(((z10) yj2Var.e).a);
                     if (b == -2147483647) {
                         b = 1000000;
                     }
@@ -706,13 +706,13 @@ public final class ed3 implements g50 {
             yj2 yj2Var2 = this.p;
             if (((z10) yj2Var2.e).k) {
                 t50 t50Var2 = this.t;
-                fs4 fs4Var = (fs4) yj2Var2.c;
-                t50Var2.d(fs4Var.R, fs4Var.S);
+                hs4 hs4Var = (hs4) yj2Var2.c;
+                t50Var2.d(hs4Var.R, hs4Var.S);
             }
         }
-        zo8 zo8Var = this.m;
-        if (zo8Var != null) {
-            this.t.f(zo8Var);
+        cp8 cp8Var = this.m;
+        if (cp8Var != null) {
+            this.t.f(cp8Var);
         }
         if (p()) {
             this.t.a.setVolume(this.K);
@@ -731,7 +731,7 @@ public final class ed3 implements g50 {
         d50 d50Var = this.n;
         if (d50Var != null) {
             Object obj = this.p.e;
-            d50Var.v0(new xl5((byte) 14));
+            d50Var.v0(new zl5((byte) 14));
             if (z2) {
                 this.U = true;
                 yj2 yj2Var3 = this.p;
@@ -780,9 +780,9 @@ public final class ed3 implements g50 {
             w50 w50Var = t50Var.e;
             if (w50Var.u != -9223372036854775807L) {
                 w50Var.b.getClass();
-                w50Var.u = gmc.T(SystemClock.elapsedRealtime());
+                w50Var.u = nmc.T(SystemClock.elapsedRealtime());
             }
-            w50Var.j = gmc.Z(w50Var.e, w50Var.a());
+            w50Var.j = nmc.Z(w50Var.e, w50Var.a());
             w50Var.h.a(0);
             if (!t50Var.j || t50Var.c()) {
                 t50Var.a.play();
@@ -803,7 +803,7 @@ public final class ed3 implements g50 {
                 long b = t50Var.b();
                 w50Var.w = w50Var.a();
                 w50Var.b.getClass();
-                w50Var.u = gmc.T(SystemClock.elapsedRealtime());
+                w50Var.u = nmc.T(SystemClock.elapsedRealtime());
                 w50Var.x = b;
                 t50Var.a.stop();
                 t50Var.o = 0;
@@ -832,9 +832,9 @@ public final class ed3 implements g50 {
                 yj2Var = yj2Var2;
             }
             try {
-                this.p = this.p.c(((v50) this.r).c(i((fs4) yj2Var.d)));
+                this.p = this.p.c(((v50) this.r).c(i((hs4) yj2Var.d)));
             } catch (u10 e) {
-                gja.l(new b50(e, (fs4) this.p.c));
+                jja.l(new b50(e, (hs4) this.p.c));
                 return;
             }
         }
@@ -843,7 +843,7 @@ public final class ed3 implements g50 {
 
     public final void w() {
         f();
-        uu5 listIterator = this.g.listIterator(0);
+        wu5 listIterator = this.g.listIterator(0);
         while (listIterator.hasNext()) {
             ((w30) listIterator.next()).reset();
         }
@@ -851,9 +851,9 @@ public final class ed3 implements g50 {
         this.f.reset();
         r30 r30Var = this.q;
         if (r30Var != null) {
-            fi9 fi9Var = r30Var.a;
-            for (int i = 0; i < fi9Var.d; i++) {
-                w30 w30Var = (w30) fi9Var.get(i);
+            ii9 ii9Var = r30Var.a;
+            for (int i = 0; i < ii9Var.d; i++) {
+                w30 w30Var = (w30) ii9Var.get(i);
                 w30Var.c(u30.d);
                 w30Var.reset();
             }
@@ -869,19 +869,19 @@ public final class ed3 implements g50 {
     public final void x() {
         if (p()) {
             t50 t50Var = this.t;
-            fo8 fo8Var = this.x;
+            io8 io8Var = this.x;
             AudioTrack audioTrack = t50Var.a;
             try {
-                audioTrack.setPlaybackParams(new PlaybackParams().allowDefaults().setSpeed(gmc.h(fo8Var.a, 0.1f, 8.0f)).setPitch(gmc.h(fo8Var.b, 0.1f, 8.0f)).setAudioFallbackMode(2));
+                audioTrack.setPlaybackParams(new PlaybackParams().allowDefaults().setSpeed(nmc.h(io8Var.a, 0.1f, 8.0f)).setPitch(nmc.h(io8Var.b, 0.1f, 8.0f)).setAudioFallbackMode(2));
             } catch (IllegalArgumentException e) {
-                zpd.g("AudioTrackAudioOutput", "Failed to set playback params", e);
+                jqd.g("AudioTrackAudioOutput", "Failed to set playback params", e);
             }
             w50 w50Var = t50Var.e;
             w50Var.i = audioTrack.getPlaybackParams().getSpeed();
             w50Var.h.a(0);
             w50Var.e();
             PlaybackParams playbackParams = this.t.a.getPlaybackParams();
-            this.x = new fo8(playbackParams.getSpeed(), playbackParams.getPitch());
+            this.x = new io8(playbackParams.getSpeed(), playbackParams.getPitch());
         }
     }
 
@@ -895,12 +895,12 @@ public final class ed3 implements g50 {
         if (bd3Var != null) {
             v50 v50Var = (v50) a20Var;
             v50Var.f();
-            se6 se6Var = v50Var.e;
-            if (se6Var == null) {
-                se6Var = new se6(Thread.currentThread());
-                v50Var.e = se6Var;
+            ue6 ue6Var = v50Var.e;
+            if (ue6Var == null) {
+                ue6Var = new ue6(Thread.currentThread());
+                v50Var.e = ue6Var;
             }
-            se6Var.a(bd3Var);
+            ue6Var.a(bd3Var);
         }
         v();
     }

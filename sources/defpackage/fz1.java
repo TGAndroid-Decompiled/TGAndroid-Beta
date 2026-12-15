@@ -2,22 +2,22 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class fz1 extends yc7 {
-    public final nxc E0;
+public final class fz1 extends bd7 {
+    public final vxc E0;
     public final ChatActivityEnterView F0;
 
-    public fz1(ChatActivityEnterView chatActivityEnterView, Context context, rxb rxbVar, nxc nxcVar) {
-        super(context, rxbVar);
+    public fz1(ChatActivityEnterView chatActivityEnterView, Context context, yxb yxbVar, vxc vxcVar) {
+        super(context, yxbVar);
         this.F0 = chatActivityEnterView;
-        this.E0 = nxcVar;
+        this.E0 = vxcVar;
     }
 
     @Override
     public final void m(long j) {
         this.F0.setEffectId(j);
-        nxc nxcVar = this.E0;
-        if (nxcVar != null) {
-            nxcVar.invalidate();
+        vxc vxcVar = this.E0;
+        if (vxcVar != null) {
+            vxcVar.invalidate();
         }
     }
 }

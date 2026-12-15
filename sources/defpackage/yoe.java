@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class yoe {
-    public static final void a(d03 d03Var, Throwable th) {
-        Throwable runtimeException;
-        for (yk ykVar : h03.a) {
-            try {
-                ykVar.c(th);
-            } catch (Throwable th2) {
-                if (th == th2) {
-                    runtimeException = th;
-                } else {
-                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                    kve.a(runtimeException, th);
-                }
-                Thread currentThread = Thread.currentThread();
-                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
-            }
+public final class yoe implements fz7 {
+    public static final yoe a = new Object();
+
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        try {
-            kve.a(th, new uh3(d03Var));
-        } catch (Throwable unused) {
-        }
-        Thread currentThread2 = Thread.currentThread();
-        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
+        throw new ClassCastException();
     }
 }

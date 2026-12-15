@@ -1,41 +1,17 @@
 package defpackage;
-public abstract class wte {
-    public static final void a(jc1 jc1Var, qz2 qz2Var, boolean z) {
-        Object g;
-        wic wicVar;
-        Object r = jc1Var.r();
-        Throwable f = jc1Var.f(r);
-        if (f != null) {
-            g = new xm9(f);
-        } else {
-            g = jc1Var.g(r);
+public final class wte implements fz7 {
+    public static final wte a = new Object();
+
+    static {
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        if (z) {
-            qz2Var.getClass();
-            vr3 vr3Var = (vr3) qz2Var;
-            rz2 rz2Var = vr3Var.e;
-            Object obj = vr3Var.h;
-            d03 context = rz2Var.getContext();
-            Object c = usd.c(context, obj);
-            if (c != usd.a) {
-                wicVar = toe.c(rz2Var, context, c);
-            } else {
-                wicVar = null;
-            }
-            try {
-                rz2Var.resumeWith(g);
-                if (wicVar != null && !wicVar.S()) {
-                    return;
-                }
-                usd.a(context, c);
-                return;
-            } catch (Throwable th) {
-                if (wicVar == null || wicVar.S()) {
-                    usd.a(context, c);
-                }
-                throw th;
-            }
-        }
-        qz2Var.resumeWith(g);
+        throw new ClassCastException();
     }
 }

@@ -15,7 +15,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import java.util.HashSet;
-public final class pd extends LinearLayout implements oxb {
+public final class pd extends LinearLayout implements vxb {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -47,8 +47,8 @@ public final class pd extends LinearLayout implements oxb {
         ((View) getParent()).getLocationOnScreen(iArr);
         float scaleX = getScaleX();
         float scaleY = getScaleY();
-        float z = go4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + iArr[0]);
-        float z2 = go4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + iArr[1]);
+        float z = io4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + iArr[0]);
+        float z2 = io4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + iArr[1]);
         if (z == this.f && z2 == this.h && scaleX == this.n && scaleY == this.r) {
             return false;
         }
@@ -215,7 +215,7 @@ public final class pd extends LinearLayout implements oxb {
                 }
                 FrameLayout frameLayout = deVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    vxb.A1(deVar.S0, deVar.r.getBackground());
+                    cyb.A1(deVar.S0, deVar.r.getBackground());
                 }
                 rm0 rm0Var = deVar.E0;
                 if (rm0Var != null) {
@@ -226,39 +226,39 @@ public final class pd extends LinearLayout implements oxb {
                     pdVar.invalidate();
                 }
             }
-            bb6 bb6Var = deVar.v0;
-            if (bb6Var != null) {
-                bb6Var.setProgressColor(deVar.f(vxb.z5));
-                deVar.v0.setBackColor(deVar.f(vxb.A5));
+            db6 db6Var = deVar.v0;
+            if (db6Var != null) {
+                db6Var.setProgressColor(deVar.f(cyb.z5));
+                deVar.v0.setBackColor(deVar.f(cyb.A5));
                 deVar.v0.invalidate();
             }
-            if (deVar.w != null && (f = deVar.f(vxb.u5)) != deVar.b1) {
+            if (deVar.w != null && (f = deVar.f(cyb.u5)) != deVar.b1) {
                 deVar.b1 = f;
                 bm.x3(deVar.w, f);
             }
             if (!deVar.e1) {
-                hza hzaVar = deVar.f;
-                if (hzaVar != null && hzaVar.getCurrentTextColor() == deVar.c1) {
-                    hza hzaVar2 = deVar.f;
-                    int f3 = deVar.f(vxb.d5);
+                kza kzaVar = deVar.f;
+                if (kzaVar != null && kzaVar.getCurrentTextColor() == deVar.c1) {
+                    kza kzaVar2 = deVar.f;
+                    int f3 = deVar.f(cyb.d5);
                     deVar.c1 = f3;
-                    hzaVar2.setTextColor(f3);
+                    kzaVar2.setTextColor(f3);
                 }
-                tx3 tx3Var = deVar.n;
-                if (tx3Var != null && tx3Var.getCurrentTextColor() == deVar.d1) {
-                    tx3 tx3Var2 = deVar.n;
+                vx3 vx3Var = deVar.n;
+                if (vx3Var != null && vx3Var.getCurrentTextColor() == deVar.d1) {
+                    vx3 vx3Var2 = deVar.n;
                     if (deVar.X) {
-                        i = vxb.s6;
+                        i = cyb.s6;
                     } else {
-                        i = vxb.d5;
+                        i = cyb.d5;
                     }
                     int f4 = deVar.f(i);
                     deVar.d1 = f4;
-                    tx3Var2.setTextColor(f4);
+                    vx3Var2.setTextColor(f4);
                 }
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 

@@ -15,9 +15,9 @@ public interface gz2 {
 
     boolean F();
 
-    q06 G(ViewGroup viewGroup);
+    s06 G(ViewGroup viewGroup);
 
-    void J(gga ggaVar);
+    void J(jga jgaVar);
 
     void K(Object obj, Object obj2);
 
@@ -53,37 +53,37 @@ public interface gz2 {
 
     boolean h();
 
-    boolean i();
+    void i(CharSequence charSequence, String str, ux1 ux1Var);
 
-    boolean j(int i);
+    boolean j();
 
-    void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
+    boolean k(int i);
 
-    void l(String str);
+    void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
 
-    void m(TLRPC.Document document);
+    void m(String str);
 
-    boolean n();
+    void n(TLRPC.Document document);
 
-    void o(TLRPC.Document document);
+    boolean o();
 
-    void p();
+    void p(TLRPC.Document document);
 
     void q();
 
-    void r(TLRPC.Document document);
+    void r();
 
-    void s(TLRPC.StickerSet stickerSet, String str);
+    void s(TLRPC.Document document);
 
-    boolean t();
+    void t(TLRPC.StickerSet stickerSet, String str);
 
-    void u(Object obj, Object obj2, boolean z, int i, int i2);
+    boolean u();
 
-    void v(String str);
+    void v(Object obj, Object obj2, boolean z, int i, int i2);
 
-    void w(CharSequence charSequence, String str, tx1 tx1Var);
+    void w(String str);
 
-    xa7 x();
+    ab7 x();
 
     boolean y();
 

@@ -1,13 +1,11 @@
 package defpackage;
-public final class omb implements yd0 {
-    public final String a;
 
-    public omb(String str) {
-        this.a = str;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public abstract class omb {
+    public abstract void a(Canvas canvas, float f);
 
-    @Override
-    public final int getType() {
-        return 1852994675;
-    }
+    public abstract void b(boolean z);
+
+    public abstract void c(View view);
 }

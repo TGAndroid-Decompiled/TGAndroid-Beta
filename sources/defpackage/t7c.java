@@ -1,27 +1,41 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class t7c implements Runnable {
-    public final byte a;
-    public final y7c b;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+public final class t7c extends TextView {
+    public View a;
+    public ViewPropertyAnimator b;
+    public boolean c;
+    public cub d;
 
-    public t7c(y7c y7cVar, byte b) {
-        this.a = b;
-        this.b = y7cVar;
+    public final void a() {
+        if (this.a == null) {
+            return;
+        }
+        View view = (View) getParent();
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
+            i3 += view2.getTop();
+            i2 += view2.getLeft();
+        }
+        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
+        if (width >= 0) {
+            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
+                i = (view.getMeasuredWidth() - getMeasuredWidth()) - bm.M(16.0f);
+            } else {
+                i = width;
+            }
+        }
+        setTranslationX(i);
+        setTranslationY(i3 - getMeasuredHeight());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        y7c y7cVar = this.b;
-        switch (b) {
-            case 0:
-                new ot8((e) y7cVar, 11, false).show();
-                return;
-            default:
-                y7cVar.e.requestFocus();
-                bm.H3(y7cVar.e);
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

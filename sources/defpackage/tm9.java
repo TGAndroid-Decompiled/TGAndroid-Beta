@@ -1,3 +1,8 @@
 package defpackage;
-public final class tm9 implements e79 {
+
+import android.util.LongSparseArray;
+public abstract class tm9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
+    }
 }

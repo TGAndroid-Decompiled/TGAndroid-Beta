@@ -1,92 +1,60 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.ImageView;
-public final class of5 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public ImageView g;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
+public final class of5 extends bg5 {
+    public final byte h = 1;
+    public final cg9 n;
 
-    public of5() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.d = 1.0f;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(1.5f));
+    public of5(ci5 ci5Var, Context context) {
+        super(context, true);
+        this.n = ci5Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, bm.M(10.0f), this.a);
-        if (this.f) {
-            i = -1147527;
-        } else {
-            i = -1;
-        }
-        Paint paint = this.b;
-        paint.setColor(i);
-        paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, bm.M(5.0f), paint);
-        if (this.f) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.c;
-            if (j > 17) {
-                j = 17;
-            }
-            this.c = elapsedRealtime;
-            boolean z = this.e;
-            if (!z) {
-                float f = (((float) j) / 2000.0f) + this.d;
-                this.d = f;
-                if (f >= 1.0f) {
-                    this.d = 1.0f;
-                    this.e = true;
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        cg9 cg9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onAttachedToWindow();
+                uf5 uf5Var = ((pf5) cg9Var).N;
+                if (uf5Var.F1.getVisibility() == 0 && uf5Var.B4) {
+                    uf5Var.z0(this, true);
+                    return;
                 }
-            } else if (z) {
-                float f2 = this.d - (((float) j) / 2000.0f);
-                this.d = f2;
-                if (f2 < 0.5f) {
-                    this.d = 0.5f;
-                    this.e = false;
+                return;
+            default:
+                super.onAttachedToWindow();
+                ci5 ci5Var = (ci5) cg9Var;
+                if (ci5Var.r && getParticipant() != null) {
+                    ci5Var.E(this, true);
+                    return;
                 }
-            }
-            this.g.invalidate();
+                return;
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        cg9 cg9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                uf5 uf5Var = ((pf5) cg9Var).N;
+                uf5 uf5Var2 = uf5.o5;
+                uf5Var.z0(this, false);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                ((ci5) cg9Var).E(this, false);
+                return;
+        }
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public of5(pf5 pf5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = pf5Var;
     }
 }

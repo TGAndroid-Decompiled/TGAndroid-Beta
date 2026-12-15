@@ -1,20 +1,25 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class okb extends AnimatorListenerAdapter {
+public final class okb implements Runnable {
     public final byte a;
-    public final byte b;
-    public final nlb c;
+    public final ulb b;
 
-    public okb(nlb nlbVar, int i, int i2) {
-        this.c = nlbVar;
-        this.a = i;
-        this.b = i2;
+    public okb(ulb ulbVar, byte b) {
+        this.a = b;
+        this.b = ulbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.M(this.a, this.b);
+    public final void run() {
+        byte b = this.a;
+        ulb ulbVar = this.b;
+        switch (b) {
+            case 0:
+                ulbVar.j0(false);
+                ulbVar.f2 = null;
+                return;
+            default:
+                ulbVar.T();
+                return;
+        }
     }
 }

@@ -1,16 +1,16 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class xsc {
-    public final ViewGroup a;
-    public final wsc b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+import android.content.Context;
+public final class xsc extends ob6 {
+    public final wh2 r;
 
-    public xsc(ViewGroup viewGroup, wsc wscVar) {
-        this.a = viewGroup;
-        this.b = wscVar;
+    public xsc(wh2 wh2Var, Context context) {
+        super(context);
+        this.r = wh2Var;
+    }
+
+    @Override
+    public final void g(android.view.View r6, defpackage.zg9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xsc.g(android.view.View, zg9):void");
     }
 }

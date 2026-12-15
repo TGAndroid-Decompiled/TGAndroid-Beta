@@ -1,130 +1,194 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class uc7 extends ag9 {
-    public final ArrayList g3;
-    public final gn h3;
-    public final gn i3;
-    public final jp3 j3;
-    public final yc7 k3;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class uc7 implements id9 {
+    public final e a;
+    public final bd7 b;
 
-    public uc7(yc7 yc7Var, Context context, rxb rxbVar) {
-        super(context, rxbVar);
-        this.k3 = yc7Var;
-        this.g3 = new ArrayList(10);
-        f73 f73Var = f73.h;
-        this.h3 = new gn(this, 0L, 360L, f73Var);
-        this.i3 = new gn(this, 0L, 360L, f73Var);
-        this.j3 = new jp3((byte) 8);
+    public uc7(bd7 bd7Var, e eVar) {
+        this.b = bd7Var;
+        this.a = eVar;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uc7.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        yd2 yd2Var;
-        yc7 yc7Var = this.k3;
-        if (yc7Var.w && ((view == (yd2Var = yc7Var.Q) && yd2Var != null && yd2Var.getCurrentPosition() == null) || view == yc7Var.X)) {
-            return false;
-        }
-        if (!(view instanceof yd2)) {
-            return true;
-        }
-        yd2 yd2Var2 = (yd2) view;
-        yd2Var2.setInvalidatesParent(true);
-        yd2Var2.R0(canvas);
-        canvas.save();
-        canvas.translate(yd2Var2.getX(), yd2Var2.getY());
-        canvas.scale(yd2Var2.getScaleX(), yd2Var2.getScaleY(), yd2Var2.getPivotX(), yd2Var2.getPivotY());
-        if (yd2Var2.K0() && yd2Var2.getCurrentPosition() == null) {
-            canvas.save();
-            canvas.translate(0.0f, yd2Var2.getPaddingTop());
-            yd2Var2.L0(canvas, true, false);
-            canvas.restore();
-        }
-        canvas.restore();
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.save();
-        canvas.translate(yd2Var2.getX(), yd2Var2.getY() + yd2Var2.getPaddingTop());
-        canvas.scale(yd2Var2.getScaleX(), yd2Var2.getScaleY(), yd2Var2.getPivotX(), yd2Var2.getPivotY());
-        if (yd2Var2.getCurrentPosition() != null && (((yd2Var2.getCurrentPosition().l & yd2Var2.B()) != 0 && (yd2Var2.getCurrentPosition().l & 1) != 0) || (yd2Var2.getCurrentMessagesGroup() != null && yd2Var2.getCurrentMessagesGroup().i))) {
-            yd2Var2.P0(yd2Var2.getAlpha(), canvas, false);
-        }
-        if (yd2Var2.getCurrentPosition() != null && (((yd2Var2.getCurrentPosition().l & 8) != 0 && (yd2Var2.getCurrentPosition().l & 1) != 0) || (yd2Var2.getCurrentMessagesGroup() != null && yd2Var2.getCurrentMessagesGroup().i))) {
-            yd2Var2.p1(canvas, yd2Var2.getAlpha(), null);
-            yd2Var2.U0(canvas, yd2Var2.getAlpha());
-        }
-        if (yd2Var2.getCurrentPosition() != null) {
-            yd2Var2.g1(canvas, yd2Var2.getAlpha());
-        }
-        if (yd2Var2.getCurrentPosition() == null || yd2Var2.getCurrentPosition().h) {
-            yd2Var2.y1(yd2Var2.getAlpha(), canvas, true);
-        }
-        yd2Var2.h1(canvas);
-        yd2Var2.getTransitionParams().d();
-        canvas.restore();
-        yd2Var2.setInvalidatesParent(false);
-        return drawChild;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getTop() != 0 && (childAt instanceof xc7)) {
-                xc7 xc7Var = (xc7) childAt;
-                xc7Var.je = childAt.getTop();
-                xc7Var.ke = childAt.getBottom();
-                xc7Var.le = xc7Var.getMessageObject().f1();
+    public final void m(View view, xd9 xd9Var, boolean z, boolean z2) {
+        boolean z3;
+        byte b;
+        long j;
+        boolean z4;
+        TLRPC.TL_availableEffect Z0;
+        xd9 xd9Var2;
+        e eVar;
+        boolean z5;
+        boolean z6;
+        xd9 xd9Var3;
+        xd9 xd9Var4 = xd9Var;
+        if (xd9Var4 != null) {
+            bd7 bd7Var = this.b;
+            tc7 tc7Var = bd7Var.e0;
+            rc7 rc7Var = bd7Var.a0;
+            int i = bd7Var.c;
+            if (tc7Var != null) {
+                if (!dlc.h(i).p() && xd9Var4.d) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                yd2 yd2Var = bd7Var.Q;
+                if (yd2Var != null) {
+                    ab7 messageObject = yd2Var.getMessageObject();
+                    if (messageObject != null) {
+                        TLRPC.Message message = messageObject.k;
+                        long j2 = message.effect;
+                        long j3 = xd9Var4.c;
+                        int i2 = (j3 > j2 ? 1 : (j3 == j2 ? 0 : -1));
+                        b = 4;
+                        int i3 = message.flags2;
+                        if (i2 == 0) {
+                            message.flags2 = i3 & (-5);
+                            message.effect = 0L;
+                            z5 = true;
+                        } else {
+                            message.flags2 = i3 | 4;
+                            message.effect = j3;
+                            z5 = false;
+                        }
+                        if (!z3) {
+                            yd2 yd2Var2 = bd7Var.Q;
+                            va7 j4 = bd7Var.j(messageObject);
+                            if (bd7Var.N.size() > 1) {
+                                z6 = true;
+                            } else {
+                                z6 = false;
+                            }
+                            yd2Var2.B3(messageObject, j4, z6, false, false, false);
+                            tc7 tc7Var2 = bd7Var.e0;
+                            if (z5) {
+                                xd9Var3 = null;
+                            } else {
+                                xd9Var3 = xd9Var4;
+                            }
+                            tc7Var2.setSelectedReactionAnimated(xd9Var3);
+                            if (bd7Var.e0.getReactionsWindow() != null && bd7Var.e0.getReactionsWindow().m != null) {
+                                v73 v73Var = bd7Var.e0.getReactionsWindow().m;
+                                if (z5) {
+                                    xd9Var4 = null;
+                                }
+                                v73Var.setSelectedReaction(xd9Var4);
+                                bd7Var.e0.getReactionsWindow().a.invalidate();
+                            }
+                        }
+                        rc7Var.c();
+                        if (!z5) {
+                            rc7Var.n(bd7Var.Q, 0, false, false);
+                        }
+                        if (z3) {
+                            TLRPC.Message message2 = messageObject.k;
+                            message2.effect = j2;
+                            if (j2 == 0) {
+                                message2.flags2 &= -5;
+                            }
+                        }
+                        sc7 sc7Var = bd7Var.X;
+                        if (sc7Var != null) {
+                            sc7Var.setEffect(messageObject.k.effect);
+                        }
+                        bd7Var.m(messageObject.k.effect);
+                    } else {
+                        return;
+                    }
+                } else {
+                    b = 4;
+                    if (bd7Var.l0 != null) {
+                        long j5 = xd9Var4.c;
+                        if (j5 == bd7Var.I) {
+                            bd7Var.I = 0L;
+                            z4 = true;
+                            j = 0;
+                        } else {
+                            bd7Var.I = j5;
+                            j = j5;
+                            z4 = false;
+                        }
+                        sc7 sc7Var2 = bd7Var.X;
+                        if (sc7Var2 != null) {
+                            sc7Var2.setEffect(j);
+                        }
+                        bd7Var.m(bd7Var.I);
+                        if (!z3) {
+                            if (bd7Var.I == 0) {
+                                Z0 = null;
+                            } else {
+                                Z0 = lj7.s1(i).Z0(bd7Var.I);
+                            }
+                            om omVar = bd7Var.J;
+                            if (omVar != null) {
+                                if (bd7Var.I != 0 && Z0 != null) {
+                                    omVar.g(qy3.g(Z0.emoticon), true);
+                                } else {
+                                    omVar.g(null, true);
+                                }
+                            }
+                            tc7 tc7Var3 = bd7Var.e0;
+                            if (z4) {
+                                xd9Var2 = null;
+                            } else {
+                                xd9Var2 = xd9Var4;
+                            }
+                            tc7Var3.setSelectedReactionAnimated(xd9Var2);
+                            if (bd7Var.e0.getReactionsWindow() != null && bd7Var.e0.getReactionsWindow().m != null) {
+                                v73 v73Var2 = bd7Var.e0.getReactionsWindow().m;
+                                if (z4) {
+                                    xd9Var4 = null;
+                                }
+                                v73Var2.setSelectedReaction(xd9Var4);
+                                bd7Var.e0.getReactionsWindow().a.invalidate();
+                            }
+                        }
+                        rc7Var.c();
+                        if (!z4) {
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            long j6 = bd7Var.I;
+                            tL_message.effect = j6;
+                            if (j6 != 0) {
+                                tL_message.flags2 |= 4;
+                            }
+                            bd7Var.a0.d(null, 0, null, new ab7(i, tL_message, false, false), 0, false, false, 0.0f, 0.0f, true);
+                        }
+                    }
+                }
+                if (z3 && (eVar = this.a) != null) {
+                    new m41(bd7Var.G, bd7Var.b).Q(2131624214, 36, bm.Q2(hi6.M0(2131754238, null), -1, 2, new hh0(eVar, b), null)).j();
+                }
+                bd7Var.H.invalidate();
             }
         }
-        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int measuredHeight;
-        int l;
-        int i3;
-        yc7 yc7Var = this.k3;
-        if (yc7Var.N.isEmpty()) {
-            f = -6.0f;
-        } else {
-            f = 48.0f;
-        }
-        int M = bm.M(f);
-        ViewGroup viewGroup = yc7Var.Z;
-        if (viewGroup == null) {
-            measuredHeight = 0;
-        } else {
-            measuredHeight = viewGroup.getMeasuredHeight();
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, ((bm.q.y - (M + measuredHeight)) - bm.M(8.0f)) - yc7Var.d.b), Integer.MIN_VALUE));
-        if (yc7Var.p0) {
-            l = yc7Var.Y;
-        } else {
-            l = yc7Var.W.l();
-        }
-        int max = Math.max(bm.M(12.0f) + l, -((bm.M(7.0f) + yc7Var.r0[0]) - getMeasuredWidth()));
-        int i4 = yc7Var.O;
-        int measuredWidth = getMeasuredWidth() - max;
-        if (yc7Var.P.i()) {
-            i3 = 0;
-        } else {
-            i3 = 40;
-        }
-        float max2 = Math.max(1, getMeasuredWidth() - max) / Math.max(1, ((getMeasuredWidth() - max) - bm.M(8.0f)) + Math.max(0, i4 - (measuredWidth - bm.M(i3 + 8))));
-        setPivotX(getMeasuredWidth());
-        setPivotY(getMeasuredHeight());
-        setScaleX(max2);
-        setScaleY(max2);
+    public final boolean n() {
+        return true;
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void u() {
+    }
+
+    @Override
+    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

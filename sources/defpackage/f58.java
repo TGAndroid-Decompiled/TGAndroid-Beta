@@ -1,13 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import java.util.ArrayList;
-public final class f58 extends ha7 {
-    public final o58 O0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class f58 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final r58 b;
 
-    public f58(o58 o58Var, Context context, PointF pointF, ArrayList arrayList, cn0 cn0Var, boolean z, v10 v10Var) {
-        super(context, pointF, arrayList, cn0Var, z, v10Var);
-        this.O0 = o58Var;
+    public f58(r58 r58Var, byte b) {
+        this.a = b;
+        this.b = r58Var;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        r58 r58Var = this.b;
+        switch (b) {
+            case 0:
+                r58Var.C1 = 0.0f;
+                r58Var.A1.setAlpha(1.0f);
+                r58Var.A1.setVisibility(8);
+                r58Var.A1.k();
+                return;
+            case 1:
+                r58Var.U1.setTranslationY(0.0f);
+                return;
+            default:
+                r58Var.X1 = false;
+                r58Var.U1.setTranslationY(0.0f);
+                r58Var.n0();
+                return;
+        }
     }
 }

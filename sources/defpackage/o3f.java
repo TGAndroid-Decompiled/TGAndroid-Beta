@@ -1,23 +1,24 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.RandomAccess;
 public abstract class o3f {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        i7e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(v0f.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    public static void a(job jobVar, int i, ew2 ew2Var) {
+        long d = jobVar.d(i);
+        List g = jobVar.g(d);
+        if (!g.isEmpty()) {
+            if (i != jobVar.h() - 1) {
+                long d2 = jobVar.d(i + 1) - jobVar.d(i);
+                if (d2 > 0) {
+                    ew2Var.accept(new k73(d, d2, g));
+                    return;
+                }
+                return;
+            }
+            prb.a();
+        }
     }
 
-    public static AbstractList b(List list, aw4 aw4Var) {
-        if (list instanceof RandomAccess) {
-            return new ue6(list, aw4Var);
-        }
-        return new ve6(list, aw4Var);
+    public static void b(defpackage.job r12, defpackage.sob r13, defpackage.ew2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o3f.b(job, sob, ew2):void");
     }
 }

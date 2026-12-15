@@ -1,58 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-public final class vad extends xad {
-    public final RenderNode e;
-    public Bitmap f;
-    public Paint g;
-    public Rect h;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+public abstract class vad {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public vad(int i, int i2, int i3, int i4, String str) {
-        super(i, i2, i3, i4);
-        RenderNode renderNode = new RenderNode(str);
-        this.e = renderNode;
-        renderNode.setPosition(i, i2, i3, i4);
-    }
-
-    @Override
-    public final Canvas a() {
-        return this.e.beginRecording(this.c - this.a, this.d - this.b);
-    }
-
-    @Override
-    public final void b() {
-        this.e.discardDisplayList();
-    }
-
-    @Override
-    public final void c(android.graphics.Canvas r28, float r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vad.c(android.graphics.Canvas, float):void");
-    }
-
-    @Override
-    public final void d() {
-        this.e.endRecording();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.e.hasDisplayList();
-    }
-
-    @Override
-    public final void f() {
-        boolean z;
-        long j = this.c - this.a;
-        long j2 = this.d - this.b;
-        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
-            z = true;
-        } else {
-            z = false;
+    public static boolean a(s68 s68Var) {
+        String n = s68Var.n(StandardCharsets.UTF_8);
+        if (n != null && n.startsWith("WEBVTT")) {
+            return true;
         }
-        this.e.setUseCompositingLayer(z, null);
+        return false;
+    }
+
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+        }
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = nmc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() == 3) {
+                j2 += Long.parseLong(trim);
+            } else {
+                gi6.j("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(s68 s68Var) {
+        int i = s68Var.b;
+        if (a(s68Var)) {
+            return;
+        }
+        s68Var.N(i);
+        throw v68.a("Expected WEBVTT. Got " + s68Var.n(StandardCharsets.UTF_8), null);
     }
 }

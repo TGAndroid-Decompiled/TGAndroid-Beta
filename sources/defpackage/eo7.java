@@ -1,45 +1,47 @@
 package defpackage;
+public final class eo7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class eo7 extends t06 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
-
-    public eo7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    public eo7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override
+    public static eo7 a(int i) {
+        int i2;
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
+        }
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
+        } else {
+            i2 = 1;
+        }
+        return new eo7((i5 * i2) / 10.0f, i3, i4);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof eo7) {
+            eo7 eo7Var = (eo7) obj;
+            if (this.a == eo7Var.a && this.b == eo7Var.b && Float.compare(this.c, eo7Var.c) == 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
     public final String toString() {
-        return t06.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
-    }
-
-    public final eo7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            eo7 eo7Var = (eo7) arrayList.get(i2);
-            if (eo7Var.b == i) {
-                return eo7Var;
-            }
-        }
-        return null;
-    }
-
-    public final fo7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            fo7 fo7Var = (fo7) arrayList.get(i2);
-            if (fo7Var.b == i) {
-                return fo7Var;
-            }
-        }
-        return null;
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

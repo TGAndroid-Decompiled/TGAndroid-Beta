@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class g implements uad, tad {
+public final class g implements dbd, cbd {
     public final Object a;
 
     public g(Object obj) {
@@ -12,7 +12,7 @@ public final class g implements uad, tad {
     }
 
     @Override
-    public final void mo20run() {
-        WidgetEngineBackend.m((uad) this.a);
+    public final void mo21run() {
+        WidgetEngineBackend.m((dbd) this.a);
     }
 }

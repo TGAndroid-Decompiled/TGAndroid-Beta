@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface nq5 extends IInterface {
+public abstract class nq5 {
 }

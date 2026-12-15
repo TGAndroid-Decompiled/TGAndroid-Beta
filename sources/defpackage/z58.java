@@ -1,28 +1,27 @@
 package defpackage;
+public final class z58 implements Runnable {
+    public final byte a;
+    public final b68 b;
+    public final oy c;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class z58 extends kx3 {
-    public final byte i2;
-
-    public z58(Context context, byte b) {
-        super(context);
-        this.i2 = b;
+    public z58(b68 b68Var, oy oyVar, byte b) {
+        this.a = b;
+        this.b = b68Var;
+        this.c = oyVar;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i2) {
+    public final void run() {
+        byte b = this.a;
+        oy oyVar = this.c;
+        b68 b68Var = this.b;
+        switch (b) {
             case 0:
-                return false;
+                b68Var.p(oyVar, true);
+                return;
             default:
-                return super.onTouchEvent(motionEvent);
+                b68Var.f.f(new z58(b68Var, oyVar, (byte) 0));
+                return;
         }
     }
 }

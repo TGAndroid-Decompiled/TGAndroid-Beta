@@ -1,44 +1,51 @@
 package defpackage;
-public abstract class e9e {
-    public static Object a(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            if (i <= 256) {
-                return new byte[i];
+
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class e9e implements ServiceConnection {
+    public final int a;
+    public final rh0 b;
+
+    public e9e(rh0 rh0Var, int i) {
+        this.b = rh0Var;
+        this.a = i;
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ykd ykdVar;
+        rh0 rh0Var = this.b;
+        if (iBinder == null) {
+            rh0Var.z();
+            return;
+        }
+        synchronized (rh0Var.m) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
+            if (queryLocalInterface != null && (queryLocalInterface instanceof ykd)) {
+                ykdVar = (ykd) queryLocalInterface;
+            } else {
+                ykdVar = new ykd(iBinder);
             }
-            if (i <= 65536) {
-                return new short[i];
-            }
-            return new int[i];
+            rh0Var.n = ykdVar;
         }
-        ei6.j(ms9.j(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
+        rh0 rh0Var2 = this.b;
+        int i = this.a;
+        wle wleVar = new wle(rh0Var2, 0, null);
+        jrd jrdVar = rh0Var2.k;
+        jrdVar.sendMessage(jrdVar.obtainMessage(7, i, -1, wleVar));
     }
 
-    public static int b(int i, int i2, int i3) {
-        return (i & (~i3)) | (i2 & i3);
-    }
-
-    public static int c(java.lang.Object r9, java.lang.Object r10, int r11, java.lang.Object r12, int[] r13, java.lang.Object[] r14, java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e9e.c(java.lang.Object, java.lang.Object, int, java.lang.Object, int[], java.lang.Object[], java.lang.Object[]):int");
-    }
-
-    public static int d(int i, Object obj) {
-        if (obj instanceof byte[]) {
-            return ((byte[]) obj)[i] & 255;
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        rh0 rh0Var = this.b;
+        synchronized (rh0Var.m) {
+            rh0Var.n = null;
         }
-        if (obj instanceof short[]) {
-            return ((short[]) obj)[i] & 65535;
-        }
-        return ((int[]) obj)[i];
-    }
-
-    public static void e(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
-        }
+        rh0 rh0Var2 = this.b;
+        int i = this.a;
+        jrd jrdVar = rh0Var2.k;
+        jrdVar.sendMessage(jrdVar.obtainMessage(6, i, 1));
     }
 }

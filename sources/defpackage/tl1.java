@@ -11,16 +11,16 @@ public final class tl1 implements Iterable {
 
     public tl1(char c, char c2) {
         this.a = c;
-        this.b = (char) q7f.a(c, c2, 1);
+        this.b = (char) a8f.a(c, c2, 1);
     }
 
     public final boolean equals(Object obj) {
         if (obj instanceof tl1) {
             char c = this.a;
             char c2 = this.b;
-            if (by5.b(c, c2) > 0) {
+            if (dy5.b(c, c2) > 0) {
                 tl1 tl1Var = (tl1) obj;
-                if (by5.b(tl1Var.a, tl1Var.b) > 0) {
+                if (dy5.b(tl1Var.a, tl1Var.b) > 0) {
                     return true;
                 }
             }
@@ -36,7 +36,7 @@ public final class tl1 implements Iterable {
     public final int hashCode() {
         char c = this.a;
         char c2 = this.b;
-        if (by5.b(c, c2) > 0) {
+        if (dy5.b(c, c2) > 0) {
             return -1;
         }
         return (c * 31) + c2;

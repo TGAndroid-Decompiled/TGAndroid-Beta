@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.KeyEvent;
-public final class k12 implements nmc {
+public final class k12 implements umc {
     public final byte a;
     public final KeyEvent.Callback b;
 

@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Map;
-public final class je3 implements gs8 {
+public final class je3 implements js8 {
     public final byte a;
 
     @Override
@@ -18,8 +18,8 @@ public final class je3 implements gs8 {
                 }
                 return true;
             default:
-                xx5 xx5Var = (xx5) obj;
-                if (!xx5Var.b.equals("com.apple.iTunes") || !xx5Var.c.equals("iTunSMPB")) {
+                zx5 zx5Var = (zx5) obj;
+                if (!zx5Var.b.equals("com.apple.iTunes") || !zx5Var.c.equals("iTunSMPB")) {
                     return false;
                 }
                 return true;

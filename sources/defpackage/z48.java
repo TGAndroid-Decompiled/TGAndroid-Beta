@@ -1,17 +1,26 @@
 package defpackage;
-public final class z48 extends b46 {
-    public final rkb m;
 
-    public z48(rkb rkbVar, mlb mlbVar, j85 j85Var) {
-        super(mlbVar, false, j85Var);
-        this.m = rkbVar;
+import android.content.DialogInterface;
+public final class z48 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final r58 b;
+
+    public z48(r58 r58Var, byte b) {
+        this.a = b;
+        this.b = r58Var;
     }
 
     @Override
-    public final void b(boolean z) {
-        super.b(z);
-        if (z) {
-            this.m.J0(false);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        r58 r58Var = this.b;
+        switch (b) {
+            case 0:
+                r58Var.s0(false);
+                return;
+            default:
+                r58Var.s0(false);
+                return;
         }
     }
 }

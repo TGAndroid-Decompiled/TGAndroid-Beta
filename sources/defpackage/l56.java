@@ -1,20 +1,17 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class l56 implements ow4, Serializable {
-    public final byte a;
-
-    public l56(int i) {
-        this.a = i;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class l56 extends c4 {
+    public static final Parcelable.Creator<l56> CREATOR = new zvd((byte) 22);
+    public String a;
+    public String b;
 
     @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    public final String toString() {
-        oh9.a.getClass();
-        return ph9.a(this);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 2, this.a);
+        m9f.l(parcel, 3, this.b);
+        m9f.s(parcel, r);
     }
 }

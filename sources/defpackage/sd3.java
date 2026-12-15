@@ -12,42 +12,42 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-public final class sd3 implements mu3 {
+public final class sd3 implements ou3 {
     public final Set E;
     public int F;
-    public z84 G;
+    public b94 G;
     public od3 H;
     public od3 I;
     public Looper J;
     public Handler K;
     public byte[] L;
-    public zo8 M;
+    public cp8 M;
     public volatile d1 N;
     public final UUID a;
-    public final im4 b;
-    public final tl4 c;
+    public final km4 b;
+    public final vl4 c;
     public final HashMap d;
     public final boolean e;
     public final int[] f;
     public final boolean h;
     public final vj2 n;
-    public final ohf r;
+    public final yhf r;
     public final pv2 s;
     public final int w;
     public final ArrayList x;
     public final Set y;
 
-    public sd3(UUID uuid, tl4 tl4Var, HashMap hashMap, boolean z, int[] iArr, boolean z2, ohf ohfVar) {
+    public sd3(UUID uuid, vl4 vl4Var, HashMap hashMap, boolean z, int[] iArr, boolean z2, yhf yhfVar) {
         uuid.getClass();
-        a7f.e("Use C.CLEARKEY_UUID instead", !a71.c.equals(uuid));
+        k7f.e("Use C.CLEARKEY_UUID instead", !a71.c.equals(uuid));
         this.a = uuid;
-        this.b = mv4.d;
-        this.c = tl4Var;
+        this.b = ov4.d;
+        this.c = vl4Var;
         this.d = hashMap;
         this.e = z;
         this.f = iArr;
         this.h = z2;
-        this.r = ohfVar;
+        this.r = yhfVar;
         this.n = new vj2((byte) 20);
         this.s = new pv2(this);
         this.x = new ArrayList();
@@ -59,10 +59,10 @@ public final class sd3 implements mu3 {
     public static boolean d(od3 od3Var) {
         od3Var.p();
         if (od3Var.p == 1) {
-            fu3 g = od3Var.g();
+            hu3 g = od3Var.g();
             g.getClass();
             Throwable cause = g.getCause();
-            if ((cause instanceof ResourceBusyException) || kue.c(cause)) {
+            if ((cause instanceof ResourceBusyException) || uue.c(cause)) {
                 return true;
             }
             return false;
@@ -70,12 +70,12 @@ public final class sd3 implements mu3 {
         return false;
     }
 
-    public static ArrayList h(eu3 eu3Var, UUID uuid, boolean z) {
-        ArrayList arrayList = new ArrayList(eu3Var.d);
-        for (int i = 0; i < eu3Var.d; i++) {
-            du3 du3Var = eu3Var.a[i];
-            if ((du3Var.a(uuid) || (a71.d.equals(uuid) && du3Var.a(a71.c))) && (du3Var.e != null || z)) {
-                arrayList.add(du3Var);
+    public static ArrayList h(gu3 gu3Var, UUID uuid, boolean z) {
+        ArrayList arrayList = new ArrayList(gu3Var.d);
+        for (int i = 0; i < gu3Var.d; i++) {
+            fu3 fu3Var = gu3Var.a[i];
+            if ((fu3Var.a(uuid) || (a71.d.equals(uuid) && fu3Var.a(a71.c))) && (fu3Var.e != null || z)) {
+                arrayList.add(fu3Var);
             }
         }
         return arrayList;
@@ -83,7 +83,7 @@ public final class sd3 implements mu3 {
 
     @Override
     public final void a() {
-        z84 iufVar;
+        b94 sufVar;
         j(true);
         int i = this.F;
         this.F = i + 1;
@@ -94,20 +94,18 @@ public final class sd3 implements mu3 {
                 this.b.getClass();
                 try {
                     try {
-                        try {
-                            iufVar = new mv4(uuid);
-                        } catch (Exception e) {
-                            throw new Exception(e);
-                        }
-                    } catch (UnsupportedSchemeException e2) {
-                        throw new Exception(e2);
+                        sufVar = new ov4(uuid);
+                    } catch (mkc unused) {
+                        jqd.c("FrameworkMediaDrm", "Failed to instantiate a FrameworkMediaDrm for uuid: " + uuid + ".");
+                        sufVar = new suf((byte) 18);
                     }
-                } catch (fkc unused) {
-                    zpd.c("FrameworkMediaDrm", "Failed to instantiate a FrameworkMediaDrm for uuid: " + uuid + ".");
-                    iufVar = new iuf((byte) 18);
+                    this.G = sufVar;
+                    sufVar.k(new pd3(this, (byte) 0));
+                } catch (UnsupportedSchemeException e) {
+                    throw new Exception(e);
+                } catch (Exception e2) {
+                    throw new Exception(e2);
                 }
-                this.G = iufVar;
-                iufVar.k(new pd3(this, (byte) 0));
             } else if (this.w == -9223372036854775807L) {
             } else {
                 while (true) {
@@ -123,89 +121,89 @@ public final class sd3 implements mu3 {
         }
     }
 
-    public final defpackage.gu3 b(android.os.Looper r7, defpackage.ju3 r8, defpackage.fs4 r9, boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sd3.b(android.os.Looper, ju3, fs4, boolean):gu3");
+    public final defpackage.iu3 b(android.os.Looper r7, defpackage.lu3 r8, defpackage.hs4 r9, boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sd3.b(android.os.Looper, lu3, hs4, boolean):iu3");
     }
 
     @Override
-    public final gu3 c(ju3 ju3Var, fs4 fs4Var) {
+    public final iu3 c(lu3 lu3Var, hs4 hs4Var) {
         boolean z = false;
         j(false);
         if (this.F > 0) {
             z = true;
         }
-        a7f.p(z);
+        k7f.p(z);
         this.J.getClass();
-        return b(this.J, ju3Var, fs4Var, true);
+        return b(this.J, lu3Var, hs4Var, true);
     }
 
     @Override
-    public final lu3 e(ju3 ju3Var, fs4 fs4Var) {
+    public final nu3 e(lu3 lu3Var, hs4 hs4Var) {
         boolean z;
         if (this.F > 0) {
             z = true;
         } else {
             z = false;
         }
-        a7f.p(z);
+        k7f.p(z);
         this.J.getClass();
-        rd3 rd3Var = new rd3(this, ju3Var);
+        rd3 rd3Var = new rd3(this, lu3Var);
         Handler handler = this.K;
         handler.getClass();
-        handler.post(new ty2(rd3Var, fs4Var, (byte) 24));
+        handler.post(new ty2(rd3Var, hs4Var, (byte) 24));
         return rd3Var;
     }
 
-    public final od3 f(List list, boolean z, ju3 ju3Var) {
+    public final od3 f(List list, boolean z, lu3 lu3Var) {
         this.G.getClass();
-        z84 z84Var = this.G;
+        b94 b94Var = this.G;
         byte[] bArr = this.L;
         Looper looper = this.J;
         looper.getClass();
-        zo8 zo8Var = this.M;
-        zo8Var.getClass();
-        od3 od3Var = new od3(this.a, z84Var, this.n, this.s, list, this.h | z, z, bArr, this.d, this.c, looper, this.r, zo8Var);
-        od3Var.d(ju3Var);
+        cp8 cp8Var = this.M;
+        cp8Var.getClass();
+        od3 od3Var = new od3(this.a, b94Var, this.n, this.s, list, this.h | z, z, bArr, this.d, this.c, looper, this.r, cp8Var);
+        od3Var.d(lu3Var);
         if (this.w != -9223372036854775807L) {
             od3Var.d(null);
         }
         return od3Var;
     }
 
-    public final od3 g(List list, boolean z, ju3 ju3Var, boolean z2) {
-        od3 f = f(list, z, ju3Var);
+    public final od3 g(List list, boolean z, lu3 lu3Var, boolean z2) {
+        od3 f = f(list, z, lu3Var);
         boolean d = d(f);
         int i = this.w;
         Set set = this.E;
         if (d && !set.isEmpty()) {
-            ujc n = iv5.q(set).n();
+            bkc n = kv5.q(set).n();
             while (n.hasNext()) {
-                ((gu3) n.next()).c(null);
+                ((iu3) n.next()).c(null);
             }
-            f.c(ju3Var);
+            f.c(lu3Var);
             if (i != -9223372036854775807L) {
                 f.c(null);
             }
-            f = f(list, z, ju3Var);
+            f = f(list, z, lu3Var);
         }
         if (d(f) && z2) {
             Set set2 = this.y;
             if (!set2.isEmpty()) {
-                ujc n2 = iv5.q(set2).n();
+                bkc n2 = kv5.q(set2).n();
                 while (n2.hasNext()) {
                     ((rd3) n2.next()).release();
                 }
                 if (!set.isEmpty()) {
-                    ujc n3 = iv5.q(set).n();
+                    bkc n3 = kv5.q(set).n();
                     while (n3.hasNext()) {
-                        ((gu3) n3.next()).c(null);
+                        ((iu3) n3.next()).c(null);
                     }
                 }
-                f.c(ju3Var);
+                f.c(lu3Var);
                 if (i != -9223372036854775807L) {
                     f.c(null);
                 }
-                return f(list, z, ju3Var);
+                return f(list, z, lu3Var);
             }
         }
         return f;
@@ -213,28 +211,28 @@ public final class sd3 implements mu3 {
 
     public final void i() {
         if (this.G != null && this.F == 0 && this.x.isEmpty() && this.y.isEmpty()) {
-            z84 z84Var = this.G;
-            z84Var.getClass();
-            z84Var.release();
+            b94 b94Var = this.G;
+            b94Var.getClass();
+            b94Var.release();
             this.G = null;
         }
     }
 
     public final void j(boolean z) {
         if (z && this.J == null) {
-            zpd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed before setPlayer(), possibly on the wrong thread.", new IllegalStateException());
+            jqd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed before setPlayer(), possibly on the wrong thread.", new IllegalStateException());
             return;
         }
         Thread currentThread = Thread.currentThread();
         Looper looper = this.J;
         looper.getClass();
         if (currentThread != looper.getThread()) {
-            zpd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.J.getThread().getName(), new IllegalStateException());
+            jqd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.J.getThread().getName(), new IllegalStateException());
         }
     }
 
     @Override
-    public final void n(Looper looper, zo8 zo8Var) {
+    public final void n(Looper looper, cp8 cp8Var) {
         boolean z;
         synchronized (this) {
             Looper looper2 = this.J;
@@ -247,22 +245,22 @@ public final class sd3 implements mu3 {
                 } else {
                     z = false;
                 }
-                a7f.p(z);
+                k7f.p(z);
                 this.K.getClass();
             }
         }
-        this.M = zo8Var;
+        this.M = cp8Var;
     }
 
     @Override
-    public final int o(fs4 fs4Var) {
+    public final int o(hs4 hs4Var) {
         j(false);
-        z84 z84Var = this.G;
-        z84Var.getClass();
-        int v = z84Var.v();
-        eu3 eu3Var = fs4Var.x;
-        if (eu3Var == null) {
-            int h = qm7.h(fs4Var.t);
+        b94 b94Var = this.G;
+        b94Var.getClass();
+        int v = b94Var.v();
+        gu3 gu3Var = hs4Var.x;
+        if (gu3Var == null) {
+            int h = tm7.h(hs4Var.t);
             int i = 0;
             while (true) {
                 int[] iArr = this.f;
@@ -281,13 +279,13 @@ public final class sd3 implements mu3 {
             }
         } else if (this.L == null) {
             UUID uuid = this.a;
-            if (h(eu3Var, uuid, true).isEmpty()) {
-                if (eu3Var.d == 1 && eu3Var.a[0].a(a71.c)) {
-                    zpd.f("DefaultDrmSessionMgr", "DrmInitData only contains common PSSH SchemeData. Assuming support for: " + uuid);
+            if (h(gu3Var, uuid, true).isEmpty()) {
+                if (gu3Var.d == 1 && gu3Var.a[0].a(a71.c)) {
+                    jqd.f("DefaultDrmSessionMgr", "DrmInitData only contains common PSSH SchemeData. Assuming support for: " + uuid);
                 }
                 return 1;
             }
-            String str = eu3Var.c;
+            String str = gu3Var.c;
             if (str != null && !"cenc".equals(str) && (!"cbcs".equals(str) ? "cbc1".equals(str) || "cens".equals(str) : Build.VERSION.SDK_INT < 25)) {
                 return 1;
             }
@@ -309,7 +307,7 @@ public final class sd3 implements mu3 {
                 ((od3) arrayList.get(i2)).c(null);
             }
         }
-        ujc n = iv5.q(this.y).n();
+        bkc n = kv5.q(this.y).n();
         while (n.hasNext()) {
             ((rd3) n.next()).release();
         }

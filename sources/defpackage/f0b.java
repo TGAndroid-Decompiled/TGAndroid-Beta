@@ -1,34 +1,86 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class f0b implements TextWatcher {
-    public boolean a;
-    public final int b;
-    public final EditTextBoldCursor c;
-    public final t28 d;
-    public final int[] e;
-    public final TextView f;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
+public final class f0b implements kh3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public f0b(int i, EditTextBoldCursor editTextBoldCursor, t28 t28Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = t28Var;
-        this.e = iArr;
-        this.f = textView;
+    public f0b(char c) {
+        this.a = c;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f0b.afterTextChanged(android.text.Editable):void");
+    public final void a(uub uubVar, uub uubVar2, int i) {
+        kh3 kh3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (it.hasNext()) {
+                kh3Var = (kh3) it.next();
+                if (kh3Var.c() <= i) {
+                    break;
+                }
+            } else {
+                kh3Var = (kh3) linkedList.getFirst();
+                break;
+            }
+        }
+        kh3Var.a(uubVar, uubVar2, i);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final char b() {
+        return this.a;
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final int c() {
+        return this.b;
+    }
+
+    @Override
+    public final int d(jh3 jh3Var, jh3 jh3Var2) {
+        kh3 kh3Var;
+        int i = jh3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (it.hasNext()) {
+                kh3Var = (kh3) it.next();
+                if (kh3Var.c() <= i) {
+                    break;
+                }
+            } else {
+                kh3Var = (kh3) linkedList.getFirst();
+                break;
+            }
+        }
+        return kh3Var.d(jh3Var, jh3Var2);
+    }
+
+    @Override
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(kh3 kh3Var) {
+        int c = kh3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((kh3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(kh3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(kh3Var);
+        this.b = c;
     }
 }

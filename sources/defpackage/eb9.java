@@ -1,22 +1,20 @@
 package defpackage;
-public enum eb9 implements ek {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
 
-    eb9(int i) {
-        this.a = i;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class eb9 extends ImageReceiver {
+    public final gb9 K1;
+
+    public eb9(gb9 gb9Var) {
+        super(null);
+        this.K1 = gb9Var;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.K1.c();
+        }
+        return super.h0(drawable, str, i, z, i2);
     }
 }

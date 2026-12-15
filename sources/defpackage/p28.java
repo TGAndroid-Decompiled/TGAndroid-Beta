@@ -1,229 +1,79 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-public final class p28 extends lu2 {
-    public final byte d;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class p28 extends wmb {
+    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
+    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
+    public boolean n;
 
-    public p28(lb6 lb6Var, byte b) {
-        this.d = b;
-        this.a = Integer.MIN_VALUE;
-        this.c = new Rect();
-        this.b = lb6Var;
-    }
-
-    @Override
-    public final int a(View view) {
-        int x;
-        int i;
-        switch (this.d) {
-            case 0:
-                x = mg9.x(view);
-                i = ((ViewGroup.MarginLayoutParams) ((ng9) view.getLayoutParams())).rightMargin;
-                break;
-            default:
-                x = mg9.v(view);
-                i = ((ViewGroup.MarginLayoutParams) ((ng9) view.getLayoutParams())).bottomMargin;
-                break;
+    public static boolean e(s68 s68Var, byte[] bArr) {
+        if (s68Var.a() < bArr.length) {
+            return false;
         }
-        return x + i;
+        int i = s68Var.b;
+        byte[] bArr2 = new byte[bArr.length];
+        s68Var.k(0, bArr.length, bArr2);
+        s68Var.N(i);
+        return Arrays.equals(bArr2, bArr);
     }
 
     @Override
-    public final int b(View view) {
-        int measuredWidth;
-        int i;
-        switch (this.d) {
-            case 0:
-                ng9 ng9Var = (ng9) view.getLayoutParams();
-                Rect rect = ((ng9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) ng9Var).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) ng9Var).rightMargin;
-                break;
-            default:
-                ng9 ng9Var2 = (ng9) view.getLayoutParams();
-                Rect rect2 = ((ng9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) ng9Var2).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) ng9Var2).bottomMargin;
-                break;
+    public final long b(s68 s68Var) {
+        byte[] bArr = s68Var.a;
+        byte b = 0;
+        byte b2 = bArr[0];
+        if (bArr.length > 1) {
+            b = bArr[1];
         }
-        return measuredWidth + i;
+        return (this.i * n6f.b(b2, b)) / 1000000;
     }
 
     @Override
-    public final int c(View view) {
-        int measuredHeight;
-        int i;
-        switch (this.d) {
-            case 0:
-                ng9 ng9Var = (ng9) view.getLayoutParams();
-                Rect rect = ((ng9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) ng9Var).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) ng9Var).bottomMargin;
-                break;
-            default:
-                ng9 ng9Var2 = (ng9) view.getLayoutParams();
-                Rect rect2 = ((ng9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) ng9Var2).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) ng9Var2).rightMargin;
-                break;
-        }
-        return measuredHeight + i;
-    }
-
-    @Override
-    public final int d(View view) {
-        int w;
-        int i;
-        switch (this.d) {
-            case 0:
-                w = mg9.w(view);
-                i = ((ViewGroup.MarginLayoutParams) ((ng9) view.getLayoutParams())).leftMargin;
-                break;
-            default:
-                w = mg9.y(view);
-                i = ((ViewGroup.MarginLayoutParams) ((ng9) view.getLayoutParams())).topMargin;
-                break;
-        }
-        return w - i;
-    }
-
-    @Override
-    public final int e() {
-        switch (this.d) {
-            case 0:
-                return ((lb6) this.b).m;
-            default:
-                return ((lb6) this.b).n;
-        }
-    }
-
-    @Override
-    public final int f() {
-        int i;
-        int D;
-        switch (this.d) {
-            case 0:
-                lb6 lb6Var = (lb6) this.b;
-                i = lb6Var.m;
-                D = lb6Var.D();
-                break;
-            default:
-                lb6 lb6Var2 = (lb6) this.b;
-                i = lb6Var2.n;
-                D = lb6Var2.B();
-                break;
-        }
-        return i - D;
-    }
-
-    @Override
-    public final int g() {
-        switch (this.d) {
-            case 0:
-                return ((lb6) this.b).D();
-            default:
-                return ((lb6) this.b).B();
-        }
-    }
-
-    @Override
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return ((lb6) this.b).k;
-            default:
-                return ((lb6) this.b).l;
-        }
-    }
-
-    @Override
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return ((lb6) this.b).l;
-            default:
-                return ((lb6) this.b).k;
-        }
-    }
-
-    @Override
-    public final int j() {
-        switch (this.d) {
-            case 0:
-                return ((lb6) this.b).C();
-            default:
-                return ((lb6) this.b).I();
-        }
-    }
-
-    @Override
-    public final int k() {
-        switch (this.d) {
-            case 0:
-                lb6 lb6Var = (lb6) this.b;
-                return (lb6Var.m - lb6Var.C()) - lb6Var.D();
-            default:
-                return ((lb6) this.b).J();
-        }
-    }
-
-    @Override
-    public final int l(View view) {
-        switch (this.d) {
-            case 0:
-                Rect rect = (Rect) this.c;
-                ((lb6) this.b).K(view, rect);
-                return rect.right;
-            default:
-                Rect rect2 = (Rect) this.c;
-                ((lb6) this.b).K(view, rect2);
-                return rect2.bottom;
-        }
-    }
-
-    @Override
-    public final int m(View view) {
-        switch (this.d) {
-            case 0:
-                Rect rect = (Rect) this.c;
-                ((lb6) this.b).K(view, rect);
-                return rect.left;
-            default:
-                Rect rect2 = (Rect) this.c;
-                ((lb6) this.b).K(view, rect2);
-                return rect2.top;
-        }
-    }
-
-    @Override
-    public final void p(int i) {
-        int i2 = 0;
-        switch (this.d) {
-            case 0:
-                RecyclerView recyclerView = ((lb6) this.b).b;
-                if (recyclerView != null) {
-                    int K = recyclerView.e.K();
-                    while (i2 < K) {
-                        recyclerView.e.J(i2).offsetLeftAndRight(i);
-                        i2++;
+    public final boolean c(s68 s68Var, long j, qq4 qq4Var) {
+        if (e(s68Var, o)) {
+            byte[] copyOf = Arrays.copyOf(s68Var.a, s68Var.c);
+            int i = copyOf[9] & 255;
+            ArrayList a = n6f.a(copyOf);
+            if (((hs4) qq4Var.b) == null) {
+                gs4 gs4Var = new gs4();
+                gs4Var.r = tm7.n("audio/ogg");
+                gs4Var.s = tm7.n("audio/opus");
+                gs4Var.M = i;
+                gs4Var.O = 48000;
+                gs4Var.v = a;
+                qq4Var.b = new hs4(gs4Var);
+                return true;
+            }
+        } else {
+            boolean e = e(s68Var, p);
+            hs4 hs4Var = (hs4) qq4Var.b;
+            if (e) {
+                hs4Var.getClass();
+                if (!this.n) {
+                    this.n = true;
+                    s68Var.O(8);
+                    km7 a2 = zyc.a(yu5.r((String[]) def.b(s68Var, false, false).b));
+                    if (a2 != null) {
+                        gs4 a3 = ((hs4) qq4Var.b).a();
+                        a3.l = a2.b(((hs4) qq4Var.b).m);
+                        qq4Var.b = new hs4(a3);
+                        return true;
                     }
-                    return;
                 }
-                return;
-            default:
-                RecyclerView recyclerView2 = ((lb6) this.b).b;
-                if (recyclerView2 != null) {
-                    int K2 = recyclerView2.e.K();
-                    while (i2 < K2) {
-                        recyclerView2.e.J(i2).offsetTopAndBottom(i);
-                        i2++;
-                    }
-                    return;
-                }
-                return;
+            } else {
+                hs4Var.getClass();
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = false;
         }
     }
 }

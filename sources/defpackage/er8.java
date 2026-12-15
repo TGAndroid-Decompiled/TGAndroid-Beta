@@ -1,132 +1,109 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.util.SparseArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public abstract class er8 {
-    public static int a(xa7 xa7Var) {
-        TLRPC.MessageMedia messageMedia;
-        long B0;
-        int i;
-        int i2 = 0;
-        if (xa7Var.D == 17) {
-            TLRPC.Message message = xa7Var.k;
-            int i3 = xa7Var.K1;
-            TLRPC.MessageMedia o1 = xa7.o1(message);
-            if (TLRPC.TL_messageMediaPoll.class.isInstance(o1)) {
-                messageMedia = (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1);
-            } else {
-                messageMedia = null;
-            }
-            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
-            if (tL_messageMediaPoll != null) {
-                TLRPC.Poll poll = tL_messageMediaPoll.poll;
-                if (poll.closed) {
-                    i2 = 8;
-                }
-                if (poll.subscribers_only) {
-                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-                    if (messageFwdHeader != null) {
-                        B0 = ri3.n(messageFwdHeader.from_id);
-                    } else {
-                        B0 = xa7.B0(xa7Var.k);
-                    }
-                    TLRPC.Chat M0 = ij7.s1(i3).M0(Long.valueOf(-B0));
-                    if (M0 != null) {
-                        if (M0.left || M0.kicked) {
-                            i2 |= 1;
-                        }
-                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
-                        if (messageFwdHeader2 != null) {
-                            i = messageFwdHeader2.date;
-                        } else {
-                            i = message.date;
-                        }
-                        if (i - M0.date < 86400) {
-                            i2 |= 2;
-                        }
-                    }
-                }
-                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
-                if (arrayList != null && !arrayList.isEmpty()) {
-                    if (!tL_messageMediaPoll.poll.countries_iso2.contains(ij7.s1(i3).n4.b0.f)) {
-                        return i2 | 4;
-                    }
-                    return i2;
-                }
-                return i2;
-            }
-        }
-        return 0;
-    }
+public final class er8 {
+    public final TLRPC.TL_messageMediaPoll a;
+    public final TLRPC.TL_inputMediaPoll b;
+    public final long c;
+    public final String d;
+    public final ArrayList e;
 
-    public static SpannableStringBuilder b(int i, xa7 xa7Var) {
-        TLRPC.MessageMedia messageMedia;
-        long B0;
-        int i2;
-        int i3;
-        if (xa7Var.D == 17) {
-            TLRPC.Message message = xa7Var.k;
-            int i4 = xa7Var.K1;
-            TLRPC.MessageMedia o1 = xa7.o1(message);
-            if (TLRPC.TL_messageMediaPoll.class.isInstance(o1)) {
-                messageMedia = (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1);
-            } else {
-                messageMedia = null;
+    public er8(cq8 cq8Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, long j, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.c = j;
+        this.d = str;
+        this.e = arrayList;
+        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
+        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
+        tL_inputMediaPoll.poll = tL_poll;
+        TLRPC.Poll poll = tL_messageMediaPoll.poll;
+        tL_poll.id = poll.id;
+        tL_poll.flags = poll.flags;
+        tL_poll.closed = poll.closed;
+        tL_poll.public_voters = poll.public_voters;
+        tL_poll.multiple_choice = poll.multiple_choice;
+        tL_poll.open_answers = poll.open_answers;
+        tL_poll.revoting_disabled = poll.revoting_disabled;
+        tL_poll.shuffle_answers = poll.shuffle_answers;
+        tL_poll.subscribers_only = poll.subscribers_only;
+        tL_poll.countries_iso2 = poll.countries_iso2;
+        tL_poll.hide_results_until_close = poll.hide_results_until_close;
+        tL_poll.creator = poll.creator;
+        tL_poll.quiz = poll.quiz;
+        tL_poll.answers = new ArrayList<>(tL_messageMediaPoll.poll.answers);
+        ArrayList<TLRPC.PollAnswer> arrayList3 = tL_messageMediaPoll.poll.answers;
+        int size = arrayList3.size();
+        int i = 0;
+        while (i < size) {
+            TLRPC.PollAnswer pollAnswer = arrayList3.get(i);
+            i++;
+            new TLRPC.TL_inputPollAnswer().text = pollAnswer.text;
+        }
+        TLRPC.Poll poll2 = tL_inputMediaPoll.poll;
+        TLRPC.Poll poll3 = tL_messageMediaPoll.poll;
+        poll2.question = poll3.question;
+        poll2.close_period = poll3.close_period;
+        poll2.close_date = poll3.close_date;
+        poll2.hash = poll3.hash;
+        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
+            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
+            tL_inputMediaPoll.solution = pollResults2.solution;
+            tL_inputMediaPoll.solution_entities = pollResults2.solution_entities;
+            tL_inputMediaPoll.flags |= 2;
+        }
+        if (arrayList2 != null && !arrayList2.isEmpty()) {
+            tL_inputMediaPoll.correct_answers = new ArrayList<>(arrayList2);
+            tL_inputMediaPoll.flags |= 1;
+        }
+        if (cq8Var != null) {
+            SparseArray sparseArray = cq8Var.a;
+            int size2 = sparseArray.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                int keyAt = sparseArray.keyAt(i2);
+                tp8 tp8Var = (tp8) sparseArray.valueAt(i2);
+                if (tp8Var instanceof yp8) {
+                    TLRPC.TL_inputMediaWebPage tL_inputMediaWebPage = new TLRPC.TL_inputMediaWebPage();
+                    tL_inputMediaWebPage.url = ((yp8) tp8Var).b;
+                    tL_inputMediaWebPage.optional = true;
+                    cq8.k(tL_inputMediaPoll, keyAt, tL_inputMediaWebPage);
+                } else if (tp8Var instanceof aq8) {
+                    cq8.k(tL_inputMediaPoll, keyAt, j3c.h(((aq8) tp8Var).b));
+                } else if (tp8Var instanceof dq8) {
+                    TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
+                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                    TLRPC.Document document = ((dq8) tp8Var).b;
+                    tL_inputDocument.id = document.id;
+                    tL_inputDocument.access_hash = document.access_hash;
+                    tL_inputDocument.file_reference = document.file_reference;
+                    tL_inputMediaDocument.id = tL_inputDocument;
+                    cq8.k(tL_inputMediaPoll, keyAt, tL_inputMediaDocument);
+                }
             }
-            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
-            if (tL_messageMediaPoll != null) {
-                if (z3e.a(i, 4)) {
-                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
-                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
-                    int size = arrayList2.size();
-                    int i5 = 0;
-                    while (i5 < size) {
-                        String str = arrayList2.get(i5);
-                        i5++;
-                        String str2 = str;
-                        String i0 = fi6.i0(2131750475, str2);
-                        if (!TextUtils.isEmpty(i0)) {
-                            str2 = i0;
-                        }
-                        arrayList.add(str2);
-                    }
-                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
-                    if (arrayList.size() == 1) {
-                        if (z) {
-                            i3 = 2131746759;
-                        } else {
-                            i3 = 2131746756;
-                        }
-                        return bm.V2(fi6.a0(null, null, i3, arrayList.get(0)));
-                    }
-                    StringBuffer stringBuffer = new StringBuffer();
-                    for (int i6 = 0; i6 < arrayList.size() - 1; i6++) {
-                        if (stringBuffer.length() > 0) {
-                            stringBuffer.append(", ");
-                        }
-                        stringBuffer.append((String) arrayList.get(i6));
-                    }
-                    if (z) {
-                        i2 = 2131746758;
-                    } else {
-                        i2 = 2131746755;
-                    }
-                    return bm.V2(fi6.a0(null, null, i2, stringBuffer, o40.h(1, arrayList)));
-                } else if (z3e.a(i, 1)) {
-                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-                    if (messageFwdHeader != null) {
-                        B0 = ri3.n(messageFwdHeader.from_id);
-                    } else {
-                        B0 = xa7.B0(xa7Var.k);
-                    }
-                    return bm.V2(fi6.a0(null, null, 2131746760, ri3.t(ij7.s1(i4).M0(Long.valueOf(-B0)))));
-                } else if (z3e.a(i, 2)) {
-                    return bm.V2(fi6.M0(2131746757, null));
+            int size3 = sparseArray.size();
+            for (int i3 = 0; i3 < size3; i3++) {
+                int keyAt2 = sparseArray.keyAt(i3);
+                tp8 tp8Var2 = (tp8) sparseArray.valueAt(i3);
+                if (tp8Var2 instanceof yp8) {
+                    TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
+                    TLRPC.TL_webPage tL_webPage = new TLRPC.TL_webPage();
+                    tL_messageMediaWebPage.webpage = tL_webPage;
+                    String str2 = ((yp8) tp8Var2).b;
+                    tL_webPage.display_url = str2;
+                    tL_webPage.url = str2;
+                    cq8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaWebPage);
+                } else if (tp8Var2 instanceof aq8) {
+                    cq8.l(tL_messageMediaPoll, keyAt2, ((aq8) tp8Var2).b);
+                } else if (tp8Var2 instanceof dq8) {
+                    TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                    tL_messageMediaDocument.document = ((dq8) tp8Var2).b;
+                    cq8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaDocument);
                 }
             }
         }
-        return null;
+        this.a = tL_messageMediaPoll;
+        this.b = tL_inputMediaPoll;
     }
 }

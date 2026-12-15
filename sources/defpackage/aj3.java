@@ -1,40 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class aj3 implements qmc {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class aj3 implements Runnable {
     public final byte a;
-    public final int b;
+    public final lj3 b;
 
-    public aj3(int i, byte b) {
+    public aj3(lj3 lj3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = lj3Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
+    public final void run() {
         byte b = this.a;
-        int i = this.b;
+        lj3 lj3Var = this.b;
         switch (b) {
             case 0:
-                jj3 jj3Var = (jj3) ((View) obj);
-                jj3Var.invalidate();
-                jj3Var.E.setTextColor(i);
+                lj3Var.p(true, false);
+                return;
+            case 1:
+                um5 um5Var = lj3Var.K;
+                if (um5Var != null) {
+                    um5Var.f(true);
+                }
+                lj3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;
             default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        qm.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
-                    return;
-                }
+                lj3Var.c();
                 return;
         }
     }

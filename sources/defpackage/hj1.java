@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
-public final class hj1 implements rxb {
+public final class hj1 implements yxb {
     public final ij1 a;
 
     public hj1(ij1 ij1Var) {
@@ -19,7 +19,7 @@ public final class hj1 implements rxb {
 
     @Override
     public final ColorFilter b() {
-        return vxb.p3;
+        return cyb.p3;
     }
 
     @Override
@@ -27,17 +27,17 @@ public final class hj1 implements rxb {
         if (str.equals("paintDivider")) {
             return this.a.z0;
         }
-        return vxb.U0(str);
+        return cyb.U0(str);
     }
 
     @Override
-    public final sha d() {
-        return vxb.X;
+    public final vha d() {
+        return cyb.X;
     }
 
     @Override
     public final boolean e() {
-        return doa.C0;
+        return goa.C0;
     }
 
     @Override
@@ -68,17 +68,17 @@ public final class hj1 implements rxb {
             return ij1Var.w0;
         }
         if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(i(vxb.wb), PorterDuff.Mode.MULTIPLY);
+            drawable2.setColorFilter(i(cyb.wb), PorterDuff.Mode.MULTIPLY);
             return drawable2;
         } else if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(i(vxb.wb), PorterDuff.Mode.MULTIPLY);
+            drawable.setColorFilter(i(cyb.wb), PorterDuff.Mode.MULTIPLY);
             return drawable;
         } else {
-            rxb rxbVar = ij1Var.r0;
-            if (rxbVar != null) {
-                return rxbVar.getDrawable(str);
+            yxb yxbVar = ij1Var.r0;
+            if (yxbVar != null) {
+                return yxbVar.getDrawable(str);
             }
-            return vxb.P0(str);
+            return cyb.P0(str);
         }
     }
 
@@ -90,11 +90,11 @@ public final class hj1 implements rxb {
         if (indexOfKey >= 0) {
             return sparseIntArray.valueAt(indexOfKey);
         }
-        rxb rxbVar = ij1Var.r0;
-        if (rxbVar != null) {
-            return rxbVar.i(i);
+        yxb yxbVar = ij1Var.r0;
+        if (yxbVar != null) {
+            return yxbVar.i(i);
         }
-        return vxb.v0(null, i, false);
+        return cyb.v0(null, i, false);
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class hj1 implements rxb {
     }
 
     @Override
-    public final rxb h() {
+    public final yxb h() {
         return this;
     }
 

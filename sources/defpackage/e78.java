@@ -1,38 +1,60 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class e78 implements Runnable {
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
+public final class e78 implements TextWatcher {
     public final byte a;
-    public final q78 b;
+    public final PasscodeActivity b;
 
-    public e78(q78 q78Var, byte b) {
+    public e78(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
-        this.b = q78Var;
+        this.b = passcodeActivity;
     }
 
     @Override
-    public final void run() {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        q78 q78Var = this.b;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                EditTextBoldCursor editTextBoldCursor = q78Var.r;
-                if (!q78Var.Q && q78Var.isAttachedToWindow() && q78Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    bm.H3(editTextBoldCursor);
+                z68 z68Var = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(z68Var);
+                    z68Var.run();
                     return;
                 }
                 return;
             default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(q78Var.b0, 0.0f);
-                q78Var.T = ofFloat;
-                ofFloat.addUpdateListener(new f78(q78Var, (byte) 0));
-                ofFloat.addListener(new x38(q78Var, (byte) 2));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(f73.h);
-                ofFloat.start();
+                z68 z68Var2 = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(z68Var2);
+                    z68Var2.run();
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

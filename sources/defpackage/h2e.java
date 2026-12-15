@@ -1,60 +1,17 @@
 package defpackage;
+public final class h2e implements fz7 {
+    public static final h2e a = new Object();
 
-import java.util.Iterator;
-public final class h2e extends uxd {
-    public final transient Object s;
-
-    public h2e(Object obj) {
-        super((byte) 4);
-        this.s = obj;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
     }
 
     @Override
-    public final exd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            kvd kvdVar = exd.n;
-            if (objArr[i] == null) {
-                oad.f(ms9.j(i, "at index "));
-                return null;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return exd.A(1, objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new ozd(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return go4.x("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final ujc u() {
-        return new ozd(this.s);
+        throw new ClassCastException();
     }
 }

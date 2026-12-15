@@ -10,14 +10,14 @@ public final class oj0 {
         this.b = obj;
     }
 
-    public final String a(nmf nmfVar) {
+    public final String a(xmf xmfVar) {
         String str;
-        txd txdVar = (txd) this.b;
+        dyd dydVar = (dyd) this.b;
         byte b = this.a;
         try {
-            if (txdVar.E != null) {
-                jpd jpdVar = txdVar.E;
-                String packageName = txdVar.C.getPackageName();
+            if (dydVar.E != null) {
+                tpd tpdVar = dydVar.E;
+                String packageName = dydVar.C.getPackageName();
                 if (b != 2) {
                     if (b != 3) {
                         if (b != 4) {
@@ -39,22 +39,22 @@ public final class oj0 {
                 } else {
                     str = "LAUNCH_BILLING_FLOW";
                 }
-                cxd cxdVar = new cxd(nmfVar);
-                nod nodVar = (nod) jpdVar;
-                Parcel X = nodVar.X();
+                mxd mxdVar = new mxd(xmfVar);
+                xod xodVar = (xod) tpdVar;
+                Parcel X = xodVar.X();
                 X.writeString(packageName);
                 X.writeString(str);
-                int i = lod.a;
-                X.writeStrongBinder(cxdVar);
-                nodVar.b.transact(1, X, null, 1);
+                int i = vod.a;
+                X.writeStrongBinder(mxdVar);
+                xodVar.b.transact(1, X, null, 1);
                 X.recycle();
                 return "billingOverrideService.getBillingOverride";
             }
             throw null;
         } catch (Exception e) {
-            txdVar.F(95, 28, yyd.p);
-            ewd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            nmfVar.a(0);
+            dydVar.F(95, 28, izd.p);
+            owd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            xmfVar.a(0);
             return "billingOverrideService.getBillingOverride";
         }
     }

@@ -1,3 +1,10 @@
 package defpackage;
-public interface ug9 {
+
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class ug9 {
+    public void a(RecyclerView recyclerView, int i) {
+    }
+
+    public void b(RecyclerView recyclerView, int i, int i2) {
+    }
 }

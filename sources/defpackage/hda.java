@@ -1,26 +1,10 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class hda extends c8a {
-    public final AtomicReferenceArray g;
-
-    public hda(long j, hda hdaVar, int i) {
-        super(j, hdaVar, i);
-        this.g = new AtomicReferenceArray(gda.f);
-    }
+public final class hda extends sw4 implements gw4 {
+    public static final hda a = new sw4(2, jda.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
     @Override
-    public final int g() {
-        return gda.f;
-    }
-
-    @Override
-    public final void h(int i, d03 d03Var) {
-        this.g.set(i, gda.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    public final Object invoke(Object obj, Object obj2) {
+        int i = jda.a;
+        return new kda(((Number) obj).longValue(), (kda) obj2, 0);
     }
 }

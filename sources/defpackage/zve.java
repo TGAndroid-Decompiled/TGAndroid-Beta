@@ -1,12 +1,17 @@
 package defpackage;
-public final class zve extends lfe {
-    public final void c(sxe sxeVar) {
-        b();
-        lwe.q((lwe) this.b, (lye) sxeVar.a());
+public final class zve implements fz7 {
+    public static final zve a = new Object();
+
+    static {
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final void d(b6f b6fVar) {
-        b();
-        lwe.s((lwe) this.b, (j6f) b6fVar.a());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

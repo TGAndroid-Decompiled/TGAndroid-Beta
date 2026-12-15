@@ -1,11 +1,8 @@
 package defpackage;
+public final class csc {
+    public final ls1 a;
 
-import android.view.ViewGroup;
-public final class csc extends ViewGroup.LayoutParams {
-    public boolean a;
-    public int b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
+    public csc(ls1 ls1Var) {
+        this.a = ls1Var;
+    }
 }

@@ -1,12 +1,18 @@
 package defpackage;
 public final class nq7 {
-    public final int a;
-    public final byte b;
-    public final int c;
+    public final yu5 a;
+    public final int[] b;
 
-    public nq7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public nq7(ii9 ii9Var, int[] iArr, byte b) {
+        switch (b) {
+            case 1:
+                this.a = yu5.q(ii9Var);
+                this.b = iArr;
+                return;
+            default:
+                this.a = yu5.q(ii9Var);
+                this.b = iArr;
+                return;
+        }
     }
 }

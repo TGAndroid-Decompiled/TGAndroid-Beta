@@ -2,99 +2,101 @@ package defpackage;
 
 import android.media.session.PlaybackState;
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.ArrayList;
 import java.util.List;
-public final class jo8 implements Parcelable {
-    public static final Parcelable.Creator<jo8> CREATOR = new n37((byte) 9);
-    public final int a;
-    public final long b;
-    public final long c;
-    public final float d;
-    public final long e;
-    public final int f;
-    public final CharSequence h;
-    public final long n;
-    public final List r;
-    public final long s;
-    public final Bundle w;
-    public PlaybackState x;
-
-    public jo8(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readLong();
-        this.d = parcel.readFloat();
-        this.n = parcel.readLong();
-        this.c = parcel.readLong();
-        this.e = parcel.readLong();
-        this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        List createTypedArrayList = parcel.createTypedArrayList(io8.CREATOR);
-        if (createTypedArrayList == null) {
-            uu5 uu5Var = wu5.b;
-            createTypedArrayList = fi9.e;
-        }
-        this.r = createTypedArrayList;
-        this.s = parcel.readLong();
-        this.w = parcel.readBundle(r37.class.getClassLoader());
-        this.f = parcel.readInt();
+public abstract class jo8 {
+    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
+        builder.addCustomAction(customAction);
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
+        return builder.build();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PlaybackState {state=");
-        sb.append(this.a);
-        sb.append(", position=");
-        sb.append(this.b);
-        sb.append(", buffered position=");
-        sb.append(this.c);
-        sb.append(", speed=");
-        sb.append(this.d);
-        sb.append(", updated=");
-        sb.append(this.n);
-        sb.append(", actions=");
-        sb.append(this.e);
-        sb.append(", error code=");
-        sb.append(this.f);
-        sb.append(", error message=");
-        sb.append(this.h);
-        sb.append(", custom actions=");
-        sb.append(this.r);
-        sb.append(", active item id=");
-        return a37.p(sb, this.s, "}");
+    public static PlaybackState c(PlaybackState.Builder builder) {
+        return builder.build();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeLong(this.b);
-        parcel.writeFloat(this.d);
-        parcel.writeLong(this.n);
-        parcel.writeLong(this.c);
-        parcel.writeLong(this.e);
-        TextUtils.writeToParcel(this.h, parcel, i);
-        parcel.writeTypedList(this.r);
-        parcel.writeLong(this.s);
-        parcel.writeBundle(this.w);
-        parcel.writeInt(this.f);
+    public static PlaybackState.Builder d() {
+        return new PlaybackState.Builder();
     }
 
-    public jo8(int i, long j, long j2, float f, long j3, int i2, CharSequence charSequence, long j4, ArrayList arrayList, long j5, Bundle bundle) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = f;
-        this.e = j3;
-        this.f = i2;
-        this.h = charSequence;
-        this.n = j4;
-        this.r = new ArrayList(arrayList);
-        this.s = j5;
-        this.w = bundle;
+    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
+        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
+    }
+
+    public static String f(PlaybackState.CustomAction customAction) {
+        return customAction.getAction();
+    }
+
+    public static long g(PlaybackState playbackState) {
+        return playbackState.getActions();
+    }
+
+    public static long h(PlaybackState playbackState) {
+        return playbackState.getActiveQueueItemId();
+    }
+
+    public static long i(PlaybackState playbackState) {
+        return playbackState.getBufferedPosition();
+    }
+
+    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
+        return playbackState.getCustomActions();
+    }
+
+    public static CharSequence k(PlaybackState playbackState) {
+        return playbackState.getErrorMessage();
+    }
+
+    public static Bundle l(PlaybackState.CustomAction customAction) {
+        return customAction.getExtras();
+    }
+
+    public static int m(PlaybackState.CustomAction customAction) {
+        return customAction.getIcon();
+    }
+
+    public static long n(PlaybackState playbackState) {
+        return playbackState.getLastPositionUpdateTime();
+    }
+
+    public static CharSequence o(PlaybackState.CustomAction customAction) {
+        return customAction.getName();
+    }
+
+    public static float p(PlaybackState playbackState) {
+        return playbackState.getPlaybackSpeed();
+    }
+
+    public static long q(PlaybackState playbackState) {
+        return playbackState.getPosition();
+    }
+
+    public static int r(PlaybackState playbackState) {
+        return playbackState.getState();
+    }
+
+    public static void s(PlaybackState.Builder builder, long j) {
+        builder.setActions(j);
+    }
+
+    public static void t(PlaybackState.Builder builder, long j) {
+        builder.setActiveQueueItemId(j);
+    }
+
+    public static void u(PlaybackState.Builder builder, long j) {
+        builder.setBufferedPosition(j);
+    }
+
+    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
+        builder.setErrorMessage(charSequence);
+    }
+
+    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
+        builder.setState(i, j, f, j2);
     }
 }

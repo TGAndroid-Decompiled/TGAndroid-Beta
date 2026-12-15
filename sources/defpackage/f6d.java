@@ -1,56 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.view.WindowManager;
-public final class f6d implements SensorEventListener {
-    public final float[] a = new float[3];
-    public final float[] b = new float[3];
-    public int c;
-    public final WindowManager d;
-    public final SensorManager e;
-    public final Sensor f;
-    public boolean h;
-    public e6d n;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class f6d extends BitmapDrawable {
+    public final List a;
 
-    public f6d(Context context) {
-        this.d = (WindowManager) context.getSystemService("window");
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.e = sensorManager;
-        this.f = sensorManager.getDefaultSensor(1);
+    public f6d(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
     }
 
-    public static float a(int i, int i2) {
-        float f = i;
-        float M = bm.M(16.0f) << 1;
-        float f2 = (f + M) / f;
-        float f3 = i2;
-        return Math.max(f2, (M + f3) / f3);
-    }
-
-    public final void b(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            Sensor sensor = this.f;
-            if (sensor != null) {
-                SensorManager sensorManager = this.e;
-                if (z) {
-                    sensorManager.registerListener(this, sensor, 1);
-                } else {
-                    sensorManager.unregisterListener(this);
-                }
-            }
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
         }
-    }
-
-    @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f6d.onSensorChanged(android.hardware.SensorEvent):void");
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+        if (list != null && !list.isEmpty()) {
+            return new f6d(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

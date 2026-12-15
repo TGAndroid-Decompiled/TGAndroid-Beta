@@ -17,13 +17,13 @@ public final class bo3 implements Runnable {
     public final ArrayList n;
     public final TLObject r;
 
-    public bo3(my6 my6Var, TLObject tLObject, ArrayList arrayList, int i, ro6 ro6Var, TLRPC.StickerSet stickerSet, TLRPC.TL_messages_allStickers tL_messages_allStickers, int i2) {
+    public bo3(py6 py6Var, TLObject tLObject, ArrayList arrayList, int i, to6 to6Var, TLRPC.StickerSet stickerSet, TLRPC.TL_messages_allStickers tL_messages_allStickers, int i2) {
         this.a = (byte) 2;
-        this.b = my6Var;
+        this.b = py6Var;
         this.h = tLObject;
         this.n = arrayList;
         this.c = i;
-        this.e = ro6Var;
+        this.e = to6Var;
         this.f = stickerSet;
         this.r = tL_messages_allStickers;
         this.d = i2;
@@ -62,18 +62,18 @@ public final class bo3 implements Runnable {
                     if (tL_error == null) {
                         lo3Var.c0 = str;
                         TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
-                        wl7.a0(i5).p1(messages_messages.users, messages_messages.chats, true, true);
-                        ij7.s1(i5).k4(messages_messages.users, false);
-                        ij7.s1(i5).d4(messages_messages.chats, false);
+                        zl7.a0(i5).q1(messages_messages.users, messages_messages.chats, true, true);
+                        lj7.s1(i5).k4(messages_messages.users, false);
+                        lj7.s1(i5).d4(messages_messages.chats, false);
                         if (tL_messages_search.add_offset == 0) {
                             arrayList2.clear();
                         }
                         lo3Var.d0 = messages_messages.next_rate;
                         for (int i6 = 0; i6 < messages_messages.messages.size(); i6++) {
                             TLRPC.Message message = messages_messages.messages.get(i6);
-                            int i7 = ij7.s1(i5).W.get(xa7.B0(message));
+                            int i7 = lj7.s1(i5).W.get(ab7.B0(message));
                             if (i7 == 0 || message.id > i7) {
-                                arrayList2.add((xa7) arrayList.get(i6));
+                                arrayList2.add((ab7) arrayList.get(i6));
                             }
                         }
                         lo3Var.O = true;
@@ -93,14 +93,14 @@ public final class bo3 implements Runnable {
                             }
                         }
                         eo3Var.f(lo3Var.s, lo3Var.w0);
-                        wl3 wl3Var = lo3Var.V;
-                        if (wl3Var != null) {
+                        xl3 xl3Var = lo3Var.V;
+                        if (xl3Var != null) {
                             if (lo3Var.E0 > 0) {
                                 z2 = true;
                             } else {
                                 z2 = false;
                             }
-                            wl3Var.d(z2, true);
+                            xl3Var.d(z2, true);
                             lo3Var.V.c();
                         }
                         lo3Var.f();
@@ -122,9 +122,9 @@ public final class bo3 implements Runnable {
                     if (tL_error2 == null) {
                         lo3Var2.c0 = str2;
                         TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject2;
-                        wl7.a0(i8).p1(messages_messages2.users, messages_messages2.chats, true, true);
-                        ij7.s1(i8).k4(messages_messages2.users, false);
-                        ij7.s1(i8).d4(messages_messages2.chats, false);
+                        zl7.a0(i8).q1(messages_messages2.users, messages_messages2.chats, true, true);
+                        lj7.s1(i8).k4(messages_messages2.users, false);
+                        lj7.s1(i8).d4(messages_messages2.chats, false);
                         if (tL_messages_searchGlobal.offset_id == 0) {
                             arrayList3.clear();
                         }
@@ -132,22 +132,22 @@ public final class bo3 implements Runnable {
                         int i9 = 0;
                         while (i9 < messages_messages2.messages.size()) {
                             TLRPC.Message message2 = messages_messages2.messages.get(i9);
-                            int i10 = ij7.s1(i8).W.get(xa7.B0(message2));
+                            int i10 = lj7.s1(i8).W.get(ab7.B0(message2));
                             if (i10 == 0 || message2.id > i10) {
-                                xa7 xa7Var = (xa7) arrayList.get(i9);
+                                ab7 ab7Var = (ab7) arrayList.get(i9);
                                 if (!arrayList4.isEmpty()) {
                                     for (int i11 = i4; i11 < arrayList4.size(); i11++) {
-                                        xa7 xa7Var2 = (xa7) arrayList4.get(i11);
-                                        if (xa7Var2 == null || xa7Var == null || xa7Var.f1() != xa7Var2.f1() || xa7.B0(xa7Var.k) != xa7.B0(xa7Var2.k)) {
+                                        ab7 ab7Var2 = (ab7) arrayList4.get(i11);
+                                        if (ab7Var2 == null || ab7Var == null || ab7Var.f1() != ab7Var2.f1() || ab7.B0(ab7Var.k) != ab7.B0(ab7Var2.k)) {
                                         }
                                     }
                                 }
-                                arrayList3.add(xa7Var);
-                                long B0 = xa7.B0(message2);
+                                arrayList3.add(ab7Var);
+                                long B0 = ab7.B0(message2);
                                 if (message2.out) {
-                                    concurrentHashMap = ij7.s1(i8).S;
+                                    concurrentHashMap = lj7.s1(i8).S;
                                 } else {
-                                    concurrentHashMap = ij7.s1(i8).R;
+                                    concurrentHashMap = lj7.s1(i8).R;
                                 }
                                 Integer num = (Integer) concurrentHashMap.get(Long.valueOf(B0));
                                 if (num != null) {
@@ -179,23 +179,23 @@ public final class bo3 implements Runnable {
                             }
                         }
                         eo3Var2.f(lo3Var2.s, lo3Var2.w0);
-                        wl3 wl3Var2 = lo3Var2.V;
-                        if (wl3Var2 != null) {
+                        xl3 xl3Var2 = lo3Var2.V;
+                        if (xl3Var2 != null) {
                             if (lo3Var2.E0 > 0) {
                                 z4 = true;
                             } else {
                                 z4 = false;
                             }
-                            wl3Var2.d(z4, true);
+                            xl3Var2.d(z4, true);
                             lo3Var2.V.c();
                         }
                         lo3Var2.H0 = true;
                         lo3Var2.I0 = true;
                         i = 0;
                         lo3Var2.d = false;
-                        jyb jybVar = lo3Var2.F0;
-                        if (jybVar != null) {
-                            ((TextView) jybVar.b).setText(fi6.a0(null, null, 2131745390, lo3Var2.a0));
+                        qyb qybVar = lo3Var2.F0;
+                        if (qybVar != null) {
+                            ((TextView) qybVar.b).setText(hi6.a0(null, null, 2131745390, lo3Var2.a0));
                         }
                         lo3Var2.f();
                         lo3Var2.P = i;
@@ -206,14 +206,14 @@ public final class bo3 implements Runnable {
                 lo3Var2.P = i;
                 return;
             default:
-                my6 my6Var = (my6) obj3;
-                ro6 ro6Var = (ro6) obj2;
+                py6 py6Var = (py6) obj3;
+                to6 to6Var = (to6) obj2;
                 TLRPC.TL_messages_allStickers tL_messages_allStickers = (TLRPC.TL_messages_allStickers) tLObject;
                 TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
                 ArrayList arrayList5 = this.n;
                 arrayList5.set(i3, tL_messages_stickerSet);
-                ro6Var.k(((TLRPC.StickerSet) obj).id, tL_messages_stickerSet);
-                if (ro6Var.m() == tL_messages_allStickers.sets.size()) {
+                to6Var.k(((TLRPC.StickerSet) obj).id, tL_messages_stickerSet);
+                if (to6Var.m() == tL_messages_allStickers.sets.size()) {
                     while (i4 < arrayList5.size()) {
                         if (arrayList5.get(i4) == null) {
                             arrayList5.remove(i4);
@@ -221,7 +221,7 @@ public final class bo3 implements Runnable {
                         }
                         i4++;
                     }
-                    my6Var.B1(this.d, arrayList5, false, (int) (System.currentTimeMillis() / 1000), tL_messages_allStickers.hash2, null);
+                    py6Var.B1(this.d, arrayList5, false, (int) (System.currentTimeMillis() / 1000), tL_messages_allStickers.hash2, null);
                     return;
                 }
                 return;

@@ -1,20 +1,8 @@
 package defpackage;
+public interface jmb {
+    void i(boolean z);
 
-import android.content.Context;
-import android.view.View;
-public final class jmb extends ck6 {
-    public final kmb S;
+    void j0(long j, int i, ne8 ne8Var);
 
-    public jmb(kmb kmbVar, Context context, float f) {
-        super(context, f);
-        this.S = kmbVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        View view = this.S.c;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
+    boolean w(long j, int i, int i2, int i3, kmb kmbVar);
 }

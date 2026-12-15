@@ -1,6 +1,8 @@
 package defpackage;
+public final class cp7 {
+    public final a69 a;
 
-import android.graphics.Canvas;
-public interface cp7 {
-    void b(Canvas canvas);
+    public cp7(a69 a69Var) {
+        this.a = a69Var;
+    }
 }

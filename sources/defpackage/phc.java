@@ -1,41 +1,88 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class phc {
-    public static final wcf a;
-    public static final bp6 b;
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class phc implements Runnable {
+    public final byte a;
+    public final thc b;
+    public final TLRPC.TL_error c;
 
-    static {
-        mcf.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new wcf();
-        } else if (i >= 28) {
-            a = new shc();
-        } else if (i >= 26) {
-            a = new shc();
-        } else {
-            if (i >= 24) {
-                if (rhc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+    public phc(thc thcVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = thcVar;
+        this.c = tL_error;
+    }
+
+    @Override
+    public final void run() {
+        String G;
+        String G2;
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        thc thcVar = this.b;
+        switch (b) {
+            case 0:
+                thcVar.x0();
+                if (tL_error == null) {
+                    if (thcVar.getParentActivity() != null) {
+                        thcVar.e0(new lhc(thcVar, (byte) 4));
+                        return;
+                    }
+                    return;
+                } else if (tL_error.text.startsWith("CODE_INVALID")) {
+                    thcVar.z0();
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue = Utilities.z(tL_error.text).intValue();
+                    if (intValue < 60) {
+                        G = hi6.G(intValue, "Seconds", new Object[0]);
+                    } else {
+                        G = hi6.G(intValue / 60, "Minutes", new Object[0]);
+                    }
+                    thcVar.H0(hi6.M0(2131689472, null), hi6.a0("FloodWaitTime", null, 2131750640, G));
+                    return;
                 } else {
-                    a = new wcf();
+                    thcVar.H0(hi6.M0(2131689472, null), tL_error.text);
+                    return;
                 }
-            }
-            a = new wcf();
+            case 1:
+                thcVar.x0();
+                if (tL_error == null) {
+                    thcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(thcVar.getParentActivity());
+                    alertDialog$Builder.j(hi6.M0(2131747473, null), new mhc(thcVar, (byte) 3));
+                    String M0 = hi6.M0(2131747078, null);
+                    de deVar = alertDialog$Builder.a;
+                    deVar.U = M0;
+                    deVar.S = hi6.M0(2131743489, null);
+                    Dialog showDialog = thcVar.showDialog(deVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        return;
+                    }
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue2 = Utilities.z(tL_error.text).intValue();
+                    if (intValue2 < 60) {
+                        G2 = hi6.G(intValue2, "Seconds", new Object[0]);
+                    } else {
+                        G2 = hi6.G(intValue2 / 60, "Minutes", new Object[0]);
+                    }
+                    thcVar.H0(hi6.M0(2131743489, null), hi6.a0("FloodWaitTime", null, 2131750640, G2));
+                    return;
+                } else {
+                    thcVar.H0(hi6.M0(2131743489, null), tL_error.text);
+                    return;
+                }
+            case 2:
+                thcVar.m0(tL_error);
+                return;
+            default:
+                thcVar.r0(tL_error);
+                return;
         }
-        b = new bp6(16);
-        Trace.endSection();
-    }
-
-    public static android.graphics.Typeface a(android.content.Context r12, defpackage.wr4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.ir r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.phc.a(android.content.Context, wr4, android.content.res.Resources, int, java.lang.String, int, int, ir):android.graphics.Typeface");
-    }
-
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

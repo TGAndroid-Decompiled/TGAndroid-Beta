@@ -1,73 +1,83 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class pl3 extends UndoView {
-    public final nm3 k0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class pl3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final float b;
+    public final om3 c;
 
-    public pl3(nm3 nm3Var, Activity activity) {
-        super(activity);
-        this.k0 = nm3Var;
+    public pl3(om3 om3Var, float f, byte b) {
+        this.a = b;
+        this.c = om3Var;
+        this.b = f;
     }
 
     @Override
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            mm3[] mm3VarArr = this.k0.f0;
-            if (i < mm3VarArr.length) {
-                if (mm3VarArr[i].y.k()) {
-                    return false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        int i = 81;
+        int i2 = 0;
+        om3 om3Var = this.c;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                om3Var.x3 = null;
+                om3Var.P = false;
+                om3Var.R = true;
+                om3Var.S = true;
+                om3Var.fragmentView.invalidate();
+                if (!om3Var.L) {
+                    i = 0;
                 }
-                i++;
-            } else {
-                return true;
-            }
-        }
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        if (i != 1 && i != 27) {
-            return;
-        }
-        nm3 nm3Var = this.k0;
-        nm3Var.V4(true, true);
-        if (nm3Var.T1 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < nm3Var.T1.size()) {
-                    if (((TLRPC.Dialog) nm3Var.T1.get(i2)).id == j) {
-                        break;
+                om3Var.A3 = -(bm.M(i + 48) - f);
+                om3Var.f0[0].setTranslationY(0.0f);
+                while (true) {
+                    nm3[] nm3VarArr = om3Var.f0;
+                    if (i2 < nm3VarArr.length) {
+                        nm3 nm3Var = nm3VarArr[i2];
+                        if (nm3Var != null) {
+                            nm3Var.a.requestLayout();
+                        }
+                        i2++;
+                    } else {
+                        om3Var.fragmentView.requestLayout();
+                        bm3 bm3Var = om3Var.Y;
+                        if (bm3Var != null && om3Var.b.f) {
+                            bm3Var.r.requestFocus();
+                            bm.H3(om3Var.Y.r);
+                            return;
+                        }
+                        return;
                     }
-                    i2++;
-                } else {
-                    i2 = -1;
-                    break;
                 }
-            }
-            if (i2 >= 0) {
-                nm3Var.f0[0].d.f();
-                bm.f3(new ml7(this, i2, (TLRPC.Dialog) nm3Var.T1.remove(i2), (byte) 18));
-            } else {
-                nm3Var.V4(false, true);
-            }
-        }
-        nm3Var.I2();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        nm3 nm3Var = this.k0;
-        UndoView[] undoViewArr = nm3Var.z0;
-        if (this == undoViewArr[0]) {
-            UndoView undoView = undoViewArr[1];
-            if (undoView == null || undoView.getVisibility() != 0) {
-                nm3Var.w1 = Math.max(0.0f, (bm.M(8.0f) + getMeasuredHeight()) - f);
-                nm3Var.v5();
-            }
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                om3Var.x3 = null;
+                om3Var.Q = 0;
+                om3Var.P = true;
+                if (!om3Var.L) {
+                    i = 0;
+                }
+                om3Var.A3 = bm.M(i + 48) - f;
+                om3Var.f0[0].setTranslationY(0.0f);
+                int i3 = 0;
+                while (true) {
+                    nm3[] nm3VarArr2 = om3Var.f0;
+                    if (i3 < nm3VarArr2.length) {
+                        nm3 nm3Var2 = nm3VarArr2[i3];
+                        if (nm3Var2 != null) {
+                            nm3Var2.a.requestLayout();
+                        }
+                        i3++;
+                    } else {
+                        om3Var.F0.l(false, 1.0f);
+                        om3Var.fragmentView.requestLayout();
+                        return;
+                    }
+                }
         }
     }
 }

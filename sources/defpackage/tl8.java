@@ -1,330 +1,350 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Point;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.util.Property;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
-public final class tl8 extends FrameLayout implements kv7 {
-    public final FrameLayout a;
-    public final b6 b;
-    public final sva[] c;
-    public final jo d;
-    public AnimatorSet e;
-    public AnimatorSet f;
-    public boolean h;
-    public ValueAnimator n;
-    public float r;
-    public int s;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PhotoViewer;
+public final class tl8 extends nwa {
+    public final Paint b0;
+    public boolean c0;
+    public boolean d0;
+    public ArrayList e0;
+    public final PhotoViewer f0;
 
-    public tl8(Activity activity) {
-        super(activity);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        frameLayout.setPadding(bm.M(56.0f), 0, 0, 0);
-        addView(frameLayout, x2f.e(-1, -1, 119));
-        b6 b6Var = new b6(activity, (byte) 25);
-        this.b = b6Var;
-        b6Var.setPivotX(bm.M(16.0f));
-        b6Var.setPadding(bm.M(16.0f), 0, 0, 0);
-        b6Var.setClipToPadding(false);
-        frameLayout.addView(b6Var, x2f.e(-1, -1, 119));
-        this.c = new sva[2];
-        for (int i = 0; i < 2; i++) {
-            this.c[i] = new sva(activity);
-            this.c[i].setGravity(19);
-            this.c[i].setTextColor(-1);
-            this.c[i].setTextSize(20);
-            this.c[i].setTypeface(bm.o());
-            this.c[i].setDrawablePadding(bm.M(4.0f));
-            this.c[i].setScrollNonFitText(true);
-            this.b.addView(this.c[i], x2f.e(-1, -2, 19));
-        }
-        jo joVar = new jo(activity, true, false, false);
-        this.d = joVar;
-        joVar.b(0.4f, 320L, f73.h);
-        joVar.setTextSize(bm.M(14.0f));
-        joVar.setGravity(19);
-        joVar.setTextColor(-1);
-        joVar.setEllipsizeByGradient(true);
-        joVar.setImportantForAccessibility(1);
-        joVar.setAccessibilityLiveRegion(1);
-        this.a.addView(joVar, x2f.d(-1, 20.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f));
-    }
-
-    public final void a(CharSequence charSequence, boolean z) {
-        boolean z2;
-        int i;
-        int i2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        boolean z3 = !isEmpty;
-        boolean z4 = this.h;
-        jo joVar = this.d;
-        if (z3 != z4) {
-            this.h = z3;
-            AnimatorSet animatorSet = this.f;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            Point point = bm.q;
-            if (point.x > point.y) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (!isEmpty) {
-                i = 30;
-            } else {
-                i = 33;
-            }
-            if (z2) {
-                i2 = 6;
-            } else {
-                i2 = 0;
-            }
-            int M = bm.M(i - i2);
-            float f5 = 0.87f;
-            float f6 = 0.0f;
-            b6 b6Var = this.b;
-            if (z) {
-                ArrayList arrayList = new ArrayList();
-                if (!isEmpty) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.0f;
-                }
-                arrayList.add(ObjectAnimator.ofFloat(joVar, View.ALPHA, f3));
-                float[] fArr = {M};
-                Property property = View.TRANSLATION_Y;
-                arrayList.add(ObjectAnimator.ofFloat(joVar, property, fArr));
-                if (!isEmpty) {
-                    f6 = bm.M(-12.0f);
-                }
-                arrayList.add(ObjectAnimator.ofFloat(b6Var, property, f6));
-                if (!isEmpty) {
-                    f4 = 0.87f;
-                } else {
-                    f4 = 1.0f;
-                }
-                arrayList.add(ObjectAnimator.ofFloat(b6Var, View.SCALE_X, f4));
-                if (isEmpty) {
-                    f5 = 1.0f;
-                }
-                arrayList.add(ObjectAnimator.ofFloat(b6Var, View.SCALE_Y, f5));
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                this.f = animatorSet2;
-                animatorSet2.playTogether(arrayList);
-                this.f.setInterpolator(f73.h);
-                this.f.start();
-            } else {
-                if (!isEmpty) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                joVar.setAlpha(f);
-                joVar.setTranslationY(M);
-                if (!isEmpty) {
-                    f6 = bm.M(-12.0f);
-                }
-                b6Var.setTranslationY(f6);
-                if (!isEmpty) {
-                    f2 = 0.87f;
-                } else {
-                    f2 = 1.0f;
-                }
-                b6Var.setScaleX(f2);
-                if (isEmpty) {
-                    f5 = 1.0f;
-                }
-                b6Var.setScaleY(f5);
-            }
-        }
-        joVar.c(charSequence, z, true);
-        if (TextUtils.isEmpty(charSequence)) {
-            charSequence = null;
-        }
-        joVar.setContentDescription(charSequence);
-    }
-
-    public final void b(boolean z) {
-        int i;
-        int i2;
-        sva[] svaVarArr = this.c;
-        int i3 = 0;
-        TextPaint paint = svaVarArr[0].getPaint();
-        float O = bm.O(0.66f);
-        if (z) {
-            i = 1912602624;
-        } else {
-            i = 0;
-        }
-        paint.setShadowLayer(O, 0.0f, 1.0f, i);
-        TextPaint paint2 = svaVarArr[1].getPaint();
-        float O2 = bm.O(0.66f);
-        if (z) {
-            i2 = 1912602624;
-        } else {
-            i2 = 0;
-        }
-        paint2.setShadowLayer(O2, 0.0f, 1.0f, i2);
-        io drawable = this.d.getDrawable();
-        float O3 = bm.O(0.66f);
-        if (z) {
-            i3 = 1912602624;
-        }
-        drawable.s(O3, 1.0f, i3);
-    }
-
-    public final void c(CharSequence charSequence) {
-        boolean equals;
-        sva[] svaVarArr = this.c;
-        svaVarArr[1].setAlpha(0.0f);
-        svaVarArr[1].setVisibility(8);
-        CharSequence text = svaVarArr[0].getText();
-        if (text == null) {
-            equals = false;
-        } else {
-            equals = TextUtils.equals(text.toString(), charSequence.toString());
-        }
-        if (!equals) {
-            sva svaVar = svaVarArr[0];
-            svaVar.S = 0.0f;
-            svaVar.b();
-        }
-        svaVarArr[0].k(charSequence);
-        svaVarArr[0].setAlpha(1.0f);
-        svaVarArr[0].setTranslationX(0.0f);
-        svaVarArr[0].setTranslationY(0.0f);
-    }
-
-    public final void d(CharSequence charSequence, boolean z, boolean z2) {
-        boolean equals;
-        int i;
-        Property property;
-        sva[] svaVarArr = this.c;
-        CharSequence text = svaVarArr[0].getText();
-        if (text == null) {
-            equals = false;
-        } else {
-            equals = TextUtils.equals(text.toString(), charSequence.toString());
-        }
-        if (equals) {
-            return;
-        }
-        AnimatorSet animatorSet = this.e;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.e = null;
-        }
-        sva svaVar = svaVarArr[1];
-        sva svaVar2 = svaVarArr[0];
-        svaVar.getClass();
-        svaVar.S = svaVar2.S;
-        svaVar.b();
-        svaVarArr[1].k(svaVarArr[0].getText());
-        svaVarArr[1].setRightPadding((int) this.r);
-        sva svaVar3 = svaVarArr[0];
-        svaVar3.S = 0.0f;
-        svaVar3.b();
-        svaVarArr[0].k(charSequence);
-        int M = bm.M(8.0f);
-        if (z2) {
-            i = 1;
-        } else {
-            i = -1;
-        }
-        float f = M * i;
-        svaVarArr[1].setTranslationX(0.0f);
-        svaVarArr[1].setTranslationY(0.0f);
-        if (z) {
-            svaVarArr[0].setTranslationX(0.0f);
-            svaVarArr[0].setTranslationY(-f);
-        } else {
-            svaVarArr[0].setTranslationX(-f);
-            svaVarArr[0].setTranslationY(0.0f);
-        }
-        svaVarArr[0].setAlpha(0.0f);
-        svaVarArr[1].setAlpha(1.0f);
-        svaVarArr[0].setVisibility(0);
-        svaVarArr[1].setVisibility(0);
-        ArrayList arrayList = new ArrayList();
-        Property property2 = View.ALPHA;
-        arrayList.add(ObjectAnimator.ofFloat(svaVarArr[1], property2, 0.0f));
-        arrayList.add(ObjectAnimator.ofFloat(svaVarArr[0], property2, 1.0f));
-        sva svaVar4 = svaVarArr[1];
-        Property property3 = View.TRANSLATION_X;
-        Property property4 = View.TRANSLATION_Y;
-        if (z) {
-            property = property4;
-        } else {
-            property = property3;
-        }
-        arrayList.add(ObjectAnimator.ofFloat(svaVar4, property, f));
-        sva svaVar5 = svaVarArr[0];
-        if (z) {
-            property3 = property4;
-        }
-        arrayList.add(ObjectAnimator.ofFloat(svaVar5, property3, 0.0f));
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.e = animatorSet2;
-        animatorSet2.playTogether(arrayList);
-        this.e.addListener(new x38(this, (byte) 20));
-        this.e.setDuration(320L);
-        this.e.setInterpolator(f73.h);
-        this.e.start();
+    public tl8(PhotoViewer photoViewer, Activity activity, Activity activity2) {
+        super(activity, activity2);
+        this.f0 = photoViewer;
+        Paint paint = new Paint();
+        this.b0 = paint;
+        setWillNotDraw(false);
+        paint.setColor(855638016);
+        setLayerType(2, null);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ov7.n4) {
-            sva[] svaVarArr = this.c;
-            svaVarArr[0].invalidate();
-            svaVarArr[1].invalidate();
-            this.d.invalidate();
+    public final void K() {
+        float f;
+        super.K();
+        PhotoViewer photoViewer = this.f0;
+        if (photoViewer.s1) {
+            bk8 bk8Var = photoViewer.X0[0];
+            if (getKeyboardHeight() <= bm.M(20.0f)) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            bk8Var.e(2, f, true);
         }
+    }
+
+    public final void R() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            ArrayList arrayList = this.e0;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                this.e0 = arrayList;
+            }
+            arrayList.clear();
+            PhotoViewer photoViewer = this.f0;
+            if (photoViewer.t4 == 1 || photoViewer.n6 == 1) {
+                int measuredHeight = getMeasuredHeight();
+                int measuredWidth = getMeasuredWidth();
+                this.e0.add(new Rect(0, ct8.E(200.0f, measuredHeight, 2), bm.M(100.0f), (bm.M(200.0f) + measuredHeight) / 2));
+                this.e0.add(new Rect(measuredWidth - bm.M(100.0f), ct8.E(200.0f, measuredHeight, 2), measuredWidth, (bm.M(200.0f) + measuredHeight) / 2));
+            }
+            setSystemGestureExclusionRects(this.e0);
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        PhotoViewer photoViewer = this.f0;
+        photoViewer.R.m(photoViewer.h0.getContext()).draw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        PhotoViewer photoViewer = this.f0;
+        qwb m = photoViewer.R.m(getContext());
+        rwb rwbVar = m.r;
+        if (motionEvent.getAction() == 0) {
+            m.h = motionEvent.getX();
+            m.n = motionEvent.getY();
+            rwbVar.e = rwbVar.w();
+        } else if (rwbVar.e && Math.abs(motionEvent.getX() - m.h) < bm.e && Math.abs(motionEvent.getY() - m.n) < bm.e && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1)) {
+            motionEvent.getX();
+            motionEvent.getY();
+            if (!rwbVar.i && rwbVar.e) {
+                rwbVar.e(false);
+            }
+        }
+        if (photoViewer.R.w()) {
+            photoViewer.R.m(getContext()).onTouchEvent(motionEvent);
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        PhotoViewer photoViewer = this.f0;
+        fl8 fl8Var = photoViewer.g0;
+        if (fl8Var != null && fl8Var.y) {
+            int measuredHeight = ((int) ((photoViewer.Z5 - 1.0f) * fl8Var.getWebView().getMeasuredHeight())) / 2;
+            apc apcVar = photoViewer.A1;
+            if (apcVar != null && apcVar.j) {
+                apcVar.setBounds(photoViewer.g0.getLeft(), (photoViewer.g0.getWebView().getTop() - measuredHeight) + ((int) (photoViewer.X5 / photoViewer.Z5)), photoViewer.g0.getRight(), photoViewer.g0.getWebView().getBottom() + measuredHeight + ((int) (photoViewer.X5 / photoViewer.Z5)));
+                photoViewer.A1.draw(canvas);
+            }
+            a8a a8aVar = photoViewer.B1;
+            if (a8aVar != null && a8aVar.a()) {
+                photoViewer.B1.setBounds(photoViewer.g0.getLeft(), (int) ((photoViewer.G.getAlpha() * bm.M(90.0f)) + bm.m), photoViewer.g0.getRight(), photoViewer.g0.getWebView().getBottom() + measuredHeight + ((int) (photoViewer.X5 / photoViewer.Z5)));
+                photoViewer.B1.draw(canvas);
+            }
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        PhotoViewer photoViewer = this.f0;
+        if (view != photoViewer.R.m(photoViewer.h0.getContext()) && view != photoViewer.r5 && view != photoViewer.y4 && view != photoViewer.z4 && view != photoViewer.Y0) {
+            FrameLayout frameLayout = photoViewer.Y7;
+            if (view == frameLayout && frameLayout.getTranslationY() > 0.0f && photoViewer.Q0.getTranslationY() == 0.0f) {
+                canvas.save();
+                canvas.clipRect(photoViewer.Y7.getX(), photoViewer.Y7.getY(), photoViewer.Y7.getX() + photoViewer.Y7.getMeasuredWidth(), photoViewer.Y7.getBottom());
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            }
+            try {
+                if (view != photoViewer.z2 && view != photoViewer.x4) {
+                    if (super.drawChild(canvas, view, j)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            } catch (Throwable unused) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int getBottomPadding() {
+        return this.f0.Q0.getHeight();
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ov7.e().b(this, ov7.n4);
+        setTag(2131296353, new dz(this, (byte) 16));
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ov7.e().n(this, ov7.n4);
+        setTag(2131296353, null);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.a.layout(0, bm.m, i3 - i, i4 - i2);
+    public final void onDraw(Canvas canvas) {
+        e30 e30Var;
+        Canvas canvas2;
+        Drawable[] drawableArr = PhotoViewer.f9;
+        PhotoViewer photoViewer = this.f0;
+        photoViewer.Z0(canvas);
+        if (bm.m != 0 && (e30Var = photoViewer.G) != null) {
+            Paint paint = this.b0;
+            paint.setAlpha((int) (e30Var.getAlpha() * 255.0f * 0.498f));
+            if (getPaddingRight() > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(getMeasuredWidth() - getPaddingRight(), 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+            } else {
+                canvas2 = canvas;
+            }
+            if (getPaddingLeft() > 0) {
+                canvas2.drawRect(0.0f, 0.0f, getPaddingLeft(), getMeasuredHeight(), paint);
+            }
+            if (getPaddingBottom() > 0) {
+                float alpha = (1.0f - photoViewer.G.getAlpha()) * bm.O(24.0f);
+                canvas2.drawRect(0.0f, (getMeasuredHeight() - getPaddingBottom()) + alpha, getMeasuredWidth(), getMeasuredHeight() + alpha, paint);
+            }
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean r22, int r23, int r24, int r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tl8.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int q;
+        int o;
+        View view;
+        int i7;
+        tl8 tl8Var = this;
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
-        int i3 = bm.m;
-        int i4 = this.s;
-        int i5 = bm.q.y;
-        if (i4 != i5) {
-            this.s = i5;
-            this.h = !this.h;
-            a(this.d.getText(), false);
+        if (tl8Var.getLayoutParams().height > 0) {
+            size2 = tl8Var.getLayoutParams().height;
         }
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2 - i3, 1073741824));
-        setMeasuredDimension(size, size2);
+        int i8 = size2;
+        tl8Var.setMeasuredDimension(size, i8);
+        PhotoViewer photoViewer = tl8Var.f0;
+        boolean z = true;
+        if (!photoViewer.s1) {
+            tl8Var.c0 = true;
+            if (photoViewer.j2) {
+                Point point = bm.q;
+                if (point.x > point.y) {
+                    i7 = 5;
+                } else {
+                    i7 = 10;
+                }
+                photoViewer.R1.getCurrentView().setMaxLines(i7);
+                photoViewer.R1.getNextView().setMaxLines(i7);
+            } else {
+                photoViewer.R1.getCurrentView().setMaxLines(Integer.MAX_VALUE);
+                photoViewer.R1.getNextView().setMaxLines(Integer.MAX_VALUE);
+            }
+            tl8Var.c0 = false;
+        }
+        if (photoViewer.j0.getVisibility() != 8) {
+            i3 = bm.M(48.0f);
+        } else {
+            i3 = 0;
+        }
+        fk5 fk5Var = photoViewer.m1;
+        if (fk5Var != null && fk5Var.getVisibility() != 8) {
+            ((ViewGroup.MarginLayoutParams) photoViewer.m1.getLayoutParams()).bottomMargin = i3;
+            i4 = i;
+            tl8Var.measureChildWithMargins(photoViewer.m1, i4, 0, i2, 0);
+            int measuredHeight = photoViewer.m1.getMeasuredHeight();
+            tl8Var.c0 = true;
+            if (!bm.R1() && i8 < size) {
+                if (photoViewer.m1.getVisibility() != 4) {
+                    photoViewer.m1.setVisibility(4);
+                }
+            } else if (photoViewer.m1.getVisibility() != 0) {
+                photoViewer.m1.setVisibility(0);
+            }
+            tl8Var.c0 = false;
+            i5 = measuredHeight;
+        } else {
+            i4 = i;
+            i5 = 0;
+        }
+        dm8 dm8Var = photoViewer.i3;
+        if (dm8Var != null) {
+            dm8Var.e = size;
+            dm8Var.f = i8;
+        }
+        int paddingLeft = size - (tl8Var.getPaddingLeft() + tl8Var.getPaddingRight());
+        int paddingBottom = i8 - tl8Var.getPaddingBottom();
+        int childCount = tl8Var.getChildCount();
+        int i9 = 0;
+        while (i9 < childCount) {
+            View childAt = tl8Var.getChildAt(i9);
+            if (childAt.getVisibility() != 8 && childAt != photoViewer.m1) {
+                uk8 uk8Var = photoViewer.z2;
+                if (childAt == uk8Var) {
+                    childAt.measure(i4, View.MeasureSpec.makeMeasureSpec(tl8Var.getMeasuredHeight(), 1073741824));
+                } else if (childAt == photoViewer.x4) {
+                    if (uk8Var != null && uk8Var.getVisibility() == 0) {
+                        if (photoViewer.E2) {
+                            view = photoViewer.D2;
+                        } else {
+                            view = photoViewer.C2;
+                        }
+                        q = view.getMeasuredWidth();
+                        o = view.getMeasuredHeight();
+                    } else {
+                        q = photoViewer.B4.q();
+                        o = photoViewer.B4.o();
+                    }
+                    if (q == 0 || o == 0) {
+                        q = paddingLeft;
+                        o = paddingBottom;
+                    }
+                    photoViewer.x4.measure(View.MeasureSpec.makeMeasureSpec(q, 1073741824), View.MeasureSpec.makeMeasureSpec(o, 1073741824));
+                } else if (!photoViewer.V1.f.n(childAt) && !photoViewer.W1.f.n(childAt)) {
+                    if (childAt == photoViewer.U1) {
+                        if (photoViewer.n2) {
+                            if (tl8Var.d0) {
+                                i6 = i3 + i5;
+                                int currentActionBarHeight = (paddingBottom - (a.getCurrentActionBarHeight() + bm.m)) - i6;
+                                ((ViewGroup.MarginLayoutParams) photoViewer.U1.getLayoutParams()).bottomMargin = i6;
+                                childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(currentActionBarHeight, 1073741824));
+                            }
+                            i6 = i3;
+                            int currentActionBarHeight2 = (paddingBottom - (a.getCurrentActionBarHeight() + bm.m)) - i6;
+                            ((ViewGroup.MarginLayoutParams) photoViewer.U1.getLayoutParams()).bottomMargin = i6;
+                            childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(currentActionBarHeight2, 1073741824));
+                        } else if (photoViewer.m1.c() && (bm.R1() || paddingBottom > paddingLeft)) {
+                            i6 = i3 + i5;
+                            tl8Var.d0 = z;
+                            int currentActionBarHeight22 = (paddingBottom - (a.getCurrentActionBarHeight() + bm.m)) - i6;
+                            ((ViewGroup.MarginLayoutParams) photoViewer.U1.getLayoutParams()).bottomMargin = i6;
+                            childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(currentActionBarHeight22, 1073741824));
+                        } else {
+                            tl8Var.d0 = false;
+                            i6 = i3;
+                            int currentActionBarHeight222 = (paddingBottom - (a.getCurrentActionBarHeight() + bm.m)) - i6;
+                            ((ViewGroup.MarginLayoutParams) photoViewer.U1.getLayoutParams()).bottomMargin = i6;
+                            childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(currentActionBarHeight222, 1073741824));
+                        }
+                    } else if (childAt != photoViewer.Z1 && childAt != photoViewer.R0) {
+                        if (childAt == photoViewer.W1.N) {
+                            childAt.measure(i4, View.MeasureSpec.makeMeasureSpec(paddingBottom - (a.getCurrentActionBarHeight() + bm.m), 1073741824));
+                        } else {
+                            tl8Var.measureChildWithMargins(childAt, i4, 0, i2, 0);
+                        }
+                    } else {
+                        childAt.measure(i4, View.MeasureSpec.makeMeasureSpec(paddingBottom - (a.getCurrentActionBarHeight() + bm.m), 1073741824));
+                    }
+                } else if (photoViewer.s) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingBottom, 1073741824));
+                } else if (bm.E) {
+                    if (bm.R1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(320.0f), paddingBottom - bm.m), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingBottom - bm.m, 1073741824));
+                    }
+                } else {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height + bm.n, 1073741824));
+                }
+            }
+            i9++;
+            z = true;
+            tl8Var = this;
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.c0) {
+            return;
+        }
+        super.requestLayout();
     }
 }

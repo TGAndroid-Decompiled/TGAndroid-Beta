@@ -1,18 +1,11 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
+import org.telegram.ui.Dictation.DictationAsr;
 public abstract class aef {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            tta.u(window);
-        } else if (i >= 30) {
-            tta.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    public static boolean a() {
+        if (lj7.e1().getBoolean("asr_live_text", true) && DictationAsr.P()) {
+            return true;
         }
+        return false;
     }
 }

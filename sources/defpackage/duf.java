@@ -1,31 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-public final class duf implements stf {
-    public final v86 a;
-    public final mtf b;
+import java.util.ArrayList;
+public final class duf implements cuf {
+    public final ArrayList a;
 
-    public duf(Context context, mtf mtfVar) {
-        this.b = mtfVar;
-        c71 c71Var = c71.e;
-        ifc.b(context);
-        ffc c = ifc.a().c(c71Var);
-        if (c71.d.contains(new l64("json"))) {
-            new v86(new pdf(c, (byte) 6));
-        }
-        this.a = new v86(new pdf(c, (byte) 7));
+    public duf(Context context, wtf wtfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        wtfVar.getClass();
+        arrayList.add(new nuf(context, wtfVar));
     }
 
     @Override
     public final void a(oy oyVar) {
-        ya0 ya0Var;
-        this.b.getClass();
-        hfc hfcVar = (hfc) this.a.get();
-        if (oyVar.b) {
-            ya0Var = ya0.a(oyVar.k());
-        } else {
-            ya0Var = new ya0(null, oyVar.k(), jv8.b, null);
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((cuf) obj).a(oyVar);
         }
-        hfcVar.a(ya0Var, new gfc((byte) 0));
     }
 }

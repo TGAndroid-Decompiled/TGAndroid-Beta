@@ -23,9 +23,9 @@ public final class dg1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 eg1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = vxb.t6;
-                rxb rxbVar = eg1Var.b;
-                int f = hp2.f(eg1Var.F, vxb.u0(i, rxbVar), vxb.u0(vxb.h6, rxbVar));
+                int i = cyb.t6;
+                yxb yxbVar = eg1Var.b;
+                int f = hp2.f(eg1Var.F, cyb.u0(i, yxbVar), cyb.u0(cyb.h6, yxbVar));
                 eg1Var.e.b(f);
                 eg1Var.f.setTextColor(f);
                 return;

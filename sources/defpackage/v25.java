@@ -1,37 +1,38 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class v25 implements qmc {
+public final class v25 implements Runnable {
     public final byte a;
-    public final e b;
+    public final p35 b;
+    public final xmc c;
 
-    public v25(e eVar, byte b) {
+    public v25(p35 p35Var, xmc xmcVar, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = p35Var;
+        this.c = xmcVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        e eVar = this.b;
+        xmc xmcVar = this.c;
+        p35 p35Var = this.b;
         switch (b) {
             case 0:
-                ?? obj2 = new Object();
-                obj2.a = true;
-                eVar.showAsSheet((e) obj, obj2);
+                if (xmcVar != null) {
+                    xmcVar.a(Boolean.FALSE);
+                }
+                p35Var.dismiss();
+                return;
+            case 1:
+                if (xmcVar != null) {
+                    xmcVar.a(Boolean.FALSE);
+                }
+                p35Var.dismiss();
                 return;
             default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.b3(l.longValue()), true);
-                        return;
-                    } else {
-                        bm.f3(new in6((byte) 17));
-                        return;
-                    }
+                if (xmcVar != null) {
+                    xmcVar.a(Boolean.FALSE);
                 }
+                p35Var.dismiss();
                 return;
         }
     }

@@ -1,17 +1,36 @@
 package defpackage;
-public final class jyd implements cz7 {
-    public static final jyd a = new Object();
 
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jyd extends c4 {
+    public static final Parcelable.Creator<jyd> CREATOR = new zvd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public jyd(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        m9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        m9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        m9f.s(parcel, r);
     }
 }

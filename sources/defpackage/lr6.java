@@ -1,72 +1,65 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
+import java.util.AbstractMap;
+import java.util.Collection;
 import java.util.Map;
-import java.util.NoSuchElementException;
-public abstract class lr6 {
-    public static Object a(Map map, Object obj) {
+import java.util.Set;
+public final class lr6 extends AbstractMap {
+    public final Map a;
+    public final kr6 b;
+
+    public lr6(Map map, kr6 kr6Var) {
         map.getClass();
-        if (map instanceof dr6) {
-            return ((dr6) map).a();
-        }
+        this.a = map;
+        this.b = kr6Var;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override
+    public final Set entrySet() {
+        return new c3(this, (byte) 1);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Map map = this.a;
         Object obj2 = map.get(obj);
         if (obj2 == null && !map.containsKey(obj)) {
-            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
+            return null;
         }
-        return obj2;
+        return this.b.e(obj, obj2);
     }
 
-    public static int b(int i) {
-        if (i < 0) {
-            return i;
-        }
-        if (i < 3) {
-            return i + 1;
-        }
-        if (i < 1073741824) {
-            return (int) ((i / 0.75f) + 1.0f);
-        }
-        return Integer.MAX_VALUE;
+    @Override
+    public final Set keySet() {
+        return this.a.keySet();
     }
 
-    public static Map c(c68... c68VarArr) {
-        if (c68VarArr.length > 0) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap(b(c68VarArr.length));
-            d(linkedHashMap, c68VarArr);
-            return linkedHashMap;
+    @Override
+    public final Object remove(Object obj) {
+        Map map = this.a;
+        if (map.containsKey(obj)) {
+            return this.b.e(obj, map.remove(obj));
         }
-        return w54.a;
+        return null;
     }
 
-    public static final void d(LinkedHashMap linkedHashMap, c68[] c68VarArr) {
-        for (c68 c68Var : c68VarArr) {
-            linkedHashMap.put(c68Var.a, c68Var.b);
-        }
+    @Override
+    public final int size() {
+        return this.a.size();
     }
 
-    public static Map e(ArrayList arrayList) {
-        int size = arrayList.size();
-        if (size != 0) {
-            int i = 0;
-            if (size != 1) {
-                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
-                int size2 = arrayList.size();
-                while (i < size2) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    c68 c68Var = (c68) obj;
-                    linkedHashMap.put(c68Var.a, c68Var.b);
-                }
-                return linkedHashMap;
-            }
-            c68 c68Var2 = (c68) arrayList.get(0);
-            c68Var2.getClass();
-            Map singletonMap = Collections.singletonMap(c68Var2.a, c68Var2.b);
-            singletonMap.getClass();
-            return singletonMap;
-        }
-        return w54.a;
+    @Override
+    public final Collection values() {
+        return new q3((AbstractMap) this, (byte) 3);
     }
 }

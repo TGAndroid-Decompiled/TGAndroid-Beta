@@ -1,5 +1,5 @@
 package defpackage;
-public final class qf1 extends job {
+public final class qf1 extends qob {
     public ff1 c;
 
     @Override

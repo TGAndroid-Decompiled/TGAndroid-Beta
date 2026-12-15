@@ -1,4 +1,20 @@
 package defpackage;
-public abstract class vod extends ked implements jpd {
-    public static final int b = 0;
+
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class vod {
+    public static final int a = 0;
+
+    static {
+        vod.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

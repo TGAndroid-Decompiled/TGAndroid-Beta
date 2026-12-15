@@ -1,26 +1,23 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class xwc extends Drawable {
-    public final int a = -15130842;
+import org.webrtc.RendererCommon;
+public abstract class xwc {
+    public static final int[] a;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawColor(this.a);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    static {
+        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        a = iArr;
+        try {
+            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
     }
 }

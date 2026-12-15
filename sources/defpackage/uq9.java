@@ -1,101 +1,80 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class uq9 extends yvb {
-    public final er9 F0;
-    public final gr9 G0;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class uq9 implements ls9 {
+    public final u67 a;
+    public final wl0 b;
+    public final String c;
+    public final jr9 d;
 
-    public uq9(gr9 gr9Var, er9 er9Var) {
-        this.G0 = gr9Var;
-        this.F0 = er9Var;
+    public uq9(jr9 jr9Var, u67 u67Var, wl0 wl0Var, String str) {
+        this.d = jr9Var;
+        this.a = u67Var;
+        this.b = wl0Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean B() {
-        gr9 gr9Var = this.G0;
-        CharSequence q = gr9Var.w3.q();
-        if (q != null && q.length() != 0) {
-            gr9Var.m5(q);
-            return true;
+    public final void a() {
+        u67 u67Var = this.a;
+        u67Var.a = (byte) 3;
+        jr9 jr9Var = this.d;
+        jr9Var.i4.remove(u67Var);
+        jr9Var.u3.remove(this.b);
+        jr9Var.h3.O(true);
+        jr9Var.q3.onContentChanged();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document) {
+        String str = this.c;
+        document.localPath = str;
+        jr9 jr9Var = this.d;
+        wf4.H(jr9Var.o3).g0(str, document);
+        u67 u67Var = this.a;
+        u67Var.h = document;
+        u67Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockDocument) {
+            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
         }
-        return true;
+        jr9Var.i4.remove(u67Var);
+        jr9Var.h3.O(false);
+        jr9Var.q3.onContentChanged();
     }
 
     @Override
-    public final void C() {
-        gr9 gr9Var = this.G0;
-        CharSequence q = gr9Var.w3.q();
-        if (q != null && q.length() > 0) {
-            gr9Var.m5(q);
+    public final void g(float f) {
+        this.a.f = f;
+        wl0 wl0Var = this.b;
+        jr9 jr9Var = this.d;
+        View J1 = jr9Var.J1(wl0Var);
+        if (J1 instanceof ro9) {
+            ro9 ro9Var = (ro9) J1;
+            ro9Var.g(ro9Var.h());
+            ro9Var.l();
+            ro9Var.n(false);
+            ro9Var.requestLayout();
+            ro9Var.invalidate();
         }
-        gr9Var.H2();
+        jr9Var.q3.onContentChanged();
     }
 
     @Override
-    public final void E() {
-        super.E();
-        this.F0.n();
+    public final void c(TLRPC.Photo photo) {
     }
 
     @Override
-    public final void G() {
-        this.G0.j4();
+    public final void d(TLRPC.Document document) {
     }
 
     @Override
-    public final boolean I() {
-        if (Z()) {
-            return true;
-        }
-        return this.G0.c5();
+    public final void f(TLRPC.Document document) {
     }
 
     @Override
-    public final void J(float f, float f2) {
-        gr9 gr9Var = this.G0;
-        gr9Var.B3 = true;
-        gr9Var.C3 = f;
-        gr9Var.D3 = f2;
-    }
-
-    @Override
-    public final boolean i() {
-        int size;
-        String str;
-        int length;
-        gr9 gr9Var = this.G0;
-        uq9 uq9Var = gr9Var.w3;
-        ArrayList arrayList = gr9Var.u3;
-        boolean z = false;
-        if (!arrayList.isEmpty() && uq9Var.w() && uq9Var.p0 == 0 && uq9Var.q0 == 0 && uq9Var.r0 <= 0 && uq9Var.s0 == (size = arrayList.size() - 1)) {
-            wl0 wl0Var = (wl0) arrayList.get(size);
-            if (cv9.n(wl0Var.b)) {
-                str = ev9.l(cv9.h(wl0Var.b));
-            } else {
-                str = "";
-            }
-            int i = !str.isEmpty();
-            if (uq9Var.t0 == i) {
-                if (i == 1) {
-                    length = str.length();
-                } else {
-                    length = cv9.y(wl0Var.b).length();
-                }
-                if (uq9Var.u0 >= length) {
-                    z = true;
-                }
-            }
-        }
-        return !z;
-    }
-
-    @Override
-    public final int n() {
-        return this.G0.getPaddingBottom();
-    }
-
-    @Override
-    public final int o() {
-        return this.G0.getPaddingTop();
+    public final void b(int i, int i2) {
     }
 }

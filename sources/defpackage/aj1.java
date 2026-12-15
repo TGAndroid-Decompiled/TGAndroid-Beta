@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.widget.TextView;
-public final class aj1 extends sc8 {
+public final class aj1 extends vc8 {
     public final bj1 H;
 
-    public aj1(bj1 bj1Var, Context context, int i, long j, rxb rxbVar) {
-        super(i, j, rxbVar, context);
+    public aj1(bj1 bj1Var, Context context, int i, long j, yxb yxbVar) {
+        super(i, j, yxbVar, context);
         this.H = bj1Var;
     }
 

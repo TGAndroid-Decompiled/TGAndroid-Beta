@@ -1,42 +1,37 @@
 package defpackage;
-public final class x05 implements Runnable {
-    public final byte a;
-    public final g15 b;
 
-    public x05(g15 g15Var, byte b) {
-        this.a = b;
-        this.b = g15Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class x05 extends View {
+    public final Paint a;
+    public final RectF b;
+    public TL_stars.starGiftAttributeBackdrop c;
+
+    public x05(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new RectF();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        g15 g15Var = this.b;
-        switch (b) {
-            case 0:
-                g15Var.n.setVisibility(8);
-                return;
-            case 1:
-                if (!g15Var.B) {
-                    g15Var.o.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                g15Var.b.presentFragment(new g9b());
-                return;
-            case 3:
-                g15Var.b.presentFragment(new nrb());
-                return;
-            case 4:
-                if (!g15Var.A) {
-                    g15Var.i.setVisibility(8);
-                }
-                g15Var.f.a.z0();
-                return;
-            default:
-                g15Var.f();
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
         }
+        Paint paint = this.a;
+        if (paint.getShader() == null && getWidth() > 0) {
+            float width = 0.7f * getWidth();
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.c;
+            paint.setShader(new RadialGradient(getWidth() / 2.0f, getHeight() / 2.0f, width, new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, (float[]) null, Shader.TileMode.CLAMP));
+        }
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
     }
 }

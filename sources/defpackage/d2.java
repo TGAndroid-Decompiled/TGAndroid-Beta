@@ -7,13 +7,13 @@ public abstract class d2 implements b03 {
     }
 
     @Override
-    public final Object fold(Object obj, ew4 ew4Var) {
-        return ew4Var.invoke(obj, this);
+    public final Object fold(Object obj, gw4 gw4Var) {
+        return gw4Var.invoke(obj, this);
     }
 
     @Override
     public b03 get(c03 c03Var) {
-        return noe.a(this, c03Var);
+        return xoe.a(this, c03Var);
     }
 
     @Override
@@ -23,11 +23,11 @@ public abstract class d2 implements b03 {
 
     @Override
     public d03 minusKey(c03 c03Var) {
-        return noe.b(this, c03Var);
+        return xoe.b(this, c03Var);
     }
 
     @Override
     public final d03 plus(d03 d03Var) {
-        return noe.c(this, d03Var);
+        return xoe.c(this, d03Var);
     }
 }

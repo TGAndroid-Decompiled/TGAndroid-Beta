@@ -33,8 +33,8 @@ public final class h22 extends so {
                     if (!(p22Var2 instanceof v72) && !(b32Var.H1 instanceof v72)) {
                         p22Var2.setAlpha(f);
                         b32Var.H1.setAlpha(1.0f - f);
-                        b32Var.I1.E(f);
-                        b32Var.H1.E(1.0f - Math.min(1.0f, f / 0.7f));
+                        b32Var.I1.F(f);
+                        b32Var.H1.F(1.0f - Math.min(1.0f, f / 0.7f));
                         iz izVar = b32Var.f3;
                         if (izVar.m) {
                             izVar.n = f;

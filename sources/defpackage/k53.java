@@ -22,7 +22,7 @@ public abstract class k53 {
         int length = numArr.length;
         if (length != 0) {
             if (length != 1) {
-                set = new LinkedHashSet(lr6.b(numArr.length));
+                set = new LinkedHashSet(nr6.b(numArr.length));
                 for (Integer num : numArr) {
                     set.add(num);
                 }
@@ -31,7 +31,7 @@ public abstract class k53 {
                 set.getClass();
             }
         } else {
-            set = y54.a;
+            set = a64.a;
         }
         b = set;
         c = true;
@@ -45,13 +45,13 @@ public abstract class k53 {
         intent.setFlags(65536);
     }
 
-    public static boolean b(Bundle bundle, ew4 ew4Var, Executor executor, a53 a53Var, CancellationSignal cancellationSignal) {
+    public static boolean b(Bundle bundle, gw4 gw4Var, Executor executor, a53 a53Var, CancellationSignal cancellationSignal) {
         executor.getClass();
         a53Var.getClass();
         if (!bundle.getBoolean("FAILURE_RESPONSE")) {
             return false;
         }
-        Object invoke = ew4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        Object invoke = gw4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
         CredentialProviderPlayServicesImpl.Companion.getClass();
         if (!y53.a(cancellationSignal)) {
             executor.execute(new ty2(a53Var, invoke, (byte) 16));

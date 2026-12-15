@@ -1,24 +1,23 @@
 package defpackage;
-public final class uq4 implements iq4 {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
-    public final spb d;
 
-    public uq4(iq4 iq4Var, d03 d03Var) {
-        this.b = d03Var;
-        this.c = usd.b(d03Var);
-        this.d = new uj1(iq4Var, null, (byte) 8);
+import java.io.Serializable;
+public final class uq4 implements kq4 {
+    public final byte a = 0;
+    public final kq4 b;
+    public final Serializable c;
+
+    public uq4(kq4 kq4Var, oh9 oh9Var) {
+        this.b = kq4Var;
+        this.c = oh9Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r12, defpackage.qz2 r13) {
+    public final java.lang.Object c(java.lang.Object r10, defpackage.qz2 r11) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.uq4.c(java.lang.Object, qz2):java.lang.Object");
     }
 
-    public uq4(ih9 ih9Var, iq4 iq4Var, ra3 ra3Var) {
-        this.b = ih9Var;
-        this.c = iq4Var;
-        this.d = ra3Var;
+    public uq4(qa3 qa3Var, kq4 kq4Var) {
+        this.c = qa3Var;
+        this.b = kq4Var;
     }
 }

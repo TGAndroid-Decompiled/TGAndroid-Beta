@@ -1,21 +1,19 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 public abstract class gze {
-    public static int a(ByteBuffer byteBuffer, int i, int i2) {
-        int i3 = 0;
-        while (i < i2) {
-            int i4 = byteBuffer.get(i) & 255;
-            if (i3 >= 2 && i4 == 1) {
-                return i - 2;
-            }
-            if (i4 == 0) {
-                i3++;
-            } else {
-                i3 = 0;
-            }
-            i++;
-        }
-        return i2;
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
+    }
+
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

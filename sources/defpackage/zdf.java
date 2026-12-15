@@ -1,31 +1,34 @@
 package defpackage;
+public final class zdf implements a69 {
+    public final byte a;
+    public final mfc b;
 
-import android.content.Context;
-public final class zdf implements vcf {
-    public final v86 a;
-    public final nbf b;
-
-    public zdf(Context context, nbf nbfVar) {
-        this.b = nbfVar;
-        c71 c71Var = c71.e;
-        ifc.b(context);
-        ffc c = ifc.a().c(c71Var);
-        if (c71.d.contains(new l64("json"))) {
-            new v86(new pdf(c, (byte) 0));
-        }
-        this.a = new v86(new pdf(c, (byte) 1));
+    public zdf(mfc mfcVar, byte b) {
+        this.a = b;
+        this.b = mfcVar;
     }
 
     @Override
-    public final void a(oy oyVar) {
-        ya0 ya0Var;
-        this.b.getClass();
-        hfc hfcVar = (hfc) this.a.get();
-        if (oyVar.b) {
-            ya0Var = ya0.a(oyVar.k());
-        } else {
-            ya0Var = new ya0(null, oyVar.k(), jv8.b, null);
+    public final Object get() {
+        byte b = this.a;
+        mfc mfcVar = this.b;
+        switch (b) {
+            case 0:
+                return mfcVar.a("FIREBASE_ML_SDK", new n64("json"), yef.y);
+            case 1:
+                return mfcVar.a("FIREBASE_ML_SDK", new n64("proto"), hn7.x);
+            case 2:
+                return mfcVar.a("FIREBASE_ML_SDK", new n64("json"), utf.y);
+            case 3:
+                return mfcVar.a("FIREBASE_ML_SDK", new n64("proto"), yhf.E);
+            case 4:
+                return mfcVar.a("FIREBASE_ML_SDK", new n64("json"), zl5.E);
+            case 5:
+                return mfcVar.a("FIREBASE_ML_SDK", new n64("proto"), bm2.E);
+            case 6:
+                return mfcVar.a("FIREBASE_ML_SDK", new n64("json"), ule.y);
+            default:
+                return mfcVar.a("FIREBASE_ML_SDK", new n64("proto"), hn7.E);
         }
-        hfcVar.a(ya0Var, new gfc((byte) 0));
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class in7 extends c4 {
-    public static final Parcelable.Creator<in7> CREATOR = new igd((byte) 1);
-    public final PendingIntent a;
+import java.util.concurrent.Callable;
+public final class in7 implements Callable {
+    public final byte a;
+    public final Object b;
 
-    public in7(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public in7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.k(parcel, 1, this.a, i);
-        c9f.s(parcel, r);
+    public final java.lang.Object call() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.in7.call():java.lang.Object");
     }
 }

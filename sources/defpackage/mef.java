@@ -1,21 +1,37 @@
 package defpackage;
-
-import android.os.Bundle;
-import java.util.ArrayList;
 public abstract class mef {
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            gfd gfdVar = (gfd) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", gfdVar.a);
-            bundle.putLong("event_timestamp", gfdVar.b);
-            arrayList2.add(bundle);
+    public static int a(int i) {
+        if (i != 1) {
+            if (i == 2) {
+                return 1;
+            }
+            if (i == 4) {
+                return 2;
+            }
+            if (i != 8) {
+                if (i == 16) {
+                    return 4;
+                }
+                if (i != 32) {
+                    if (i != 64) {
+                        if (i != 128) {
+                            if (i == 256) {
+                                return 8;
+                            }
+                            if (i == 512) {
+                                return 9;
+                            }
+                            gi6.j(ps9.j(i, "type needs to be >= FIRST and <= LAST, type="));
+                            return 0;
+                        }
+                        return 7;
+                    }
+                    return 6;
+                }
+                return 5;
+            }
+            return 3;
         }
-        return arrayList2;
+        return 0;
     }
 }

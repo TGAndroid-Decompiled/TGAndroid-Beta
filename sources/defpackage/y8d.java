@@ -1,24 +1,33 @@
 package defpackage;
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-public interface y8d {
-    void a(boolean z, u8d u8dVar, float f, boolean z2);
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class y8d extends TLObject {
+    public final ArrayList a = new ArrayList();
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            z8d z8dVar = new z8d();
+            z8dVar.readParams(inputSerializedData, z);
+            if (!TextUtils.isEmpty(z8dVar.b)) {
+                this.a.add(z8dVar);
+            } else {
+                return;
+            }
+        }
+    }
 
-    void c();
-
-    void d(float f);
-
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(b9d b9dVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((z8d) arrayList.get(i)).serializeToStream(outputSerializedData);
+        }
+    }
 }

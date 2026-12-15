@@ -1,43 +1,54 @@
 package defpackage;
-public final class ii9 extends iv5 {
-    public final transient av5 d;
-    public final transient ji9 e;
 
-    public ii9(av5 av5Var, ji9 ji9Var) {
-        this.d = av5Var;
-        this.e = ji9Var;
+import j$.util.Objects;
+public final class ii9 extends yu5 {
+    public static final ii9 e = new ii9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public ii9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final wu5 h() {
-        return this.e;
+    public final Object get(int i) {
+        k7f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
     public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override
+    public final int k() {
+        return this.d;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
     }
 
     @Override
     public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final ujc iterator() {
-        return this.e.listIterator(0);
+        return false;
     }
 
     @Override
     public final int size() {
-        return this.d.size();
+        return this.d;
     }
 }

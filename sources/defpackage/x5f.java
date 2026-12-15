@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class x5f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+public final class x5f implements fz7 {
+    public static final x5f a = new Object();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

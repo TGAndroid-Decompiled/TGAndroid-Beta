@@ -4,275 +4,250 @@ import android.content.Context;
 import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public class ksa extends hsa {
-    public final ArrayList E;
-    public boolean F;
-    public final nsa G;
-    public final boolean h;
-    public final int n;
-    public final ArrayList r;
-    public rfb s;
-    public final int w;
-    public final isa x;
-    public boolean y;
+public class ksa extends lf9 {
+    public final Context c;
+    public boolean d;
+    public it2 e;
+    public final qsa f;
 
-    public ksa(defpackage.nsa r20, android.content.Context r21, int r22, boolean r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ksa.<init>(nsa, android.content.Context, int, boolean):void");
+    public ksa(qsa qsaVar, Context context) {
+        this.f = qsaVar;
+        this.c = context;
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
+    public boolean D(eh9 eh9Var) {
         return false;
     }
 
     @Override
-    public final String F(int i) {
-        xa7 xa7Var;
-        TL_stories.StoryItem storyItem;
-        rfb rfbVar = this.s;
-        if (rfbVar == null || i < 0 || i >= rfbVar.i.size() || (xa7Var = (xa7) this.s.i.get(i)) == null || (storyItem = xa7Var.l) == null) {
-            return null;
-        }
-        return fi6.e0(storyItem.date, true);
-    }
-
-    @Override
-    public final void I() {
+    public final boolean E(dg9 dg9Var) {
         int i;
-        if (this.h) {
-            i = 9;
-        } else {
-            i = 8;
-        }
-        this.G.r1(i, true);
-    }
-
-    public final boolean M(int i) {
-        rfb rfbVar;
-        if (!this.h && (rfbVar = this.s) != null) {
-            if (rfbVar instanceof lfb) {
-                nsa nsaVar = this.G;
-                TLRPC.User X1 = ij7.s1(nsaVar.y1.getCurrentAccount()).X1(Long.valueOf(nsaVar.m1));
-                if (X1 != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit) {
-                    return true;
-                }
-                return false;
-            } else if (i >= 0 && i < rfbVar.i.size()) {
-                xa7 xa7Var = (xa7) this.s.i.get(i);
-                rfb rfbVar2 = this.s;
-                if (rfbVar2.f > 0) {
-                    return true;
-                }
-                return rfbVar2.m(xa7Var.f1());
+        qsa qsaVar = this.f;
+        if (!qsaVar.u0()) {
+            if (this != qsaVar.K && qsaVar.C1(this) == -1) {
+                i = qsaVar.t1;
             } else {
-                return false;
+                i = qsaVar.p1[0];
+            }
+            int ceil = (int) Math.ceil(e() / i);
+            if (dg9Var.getChildCount() != 0 && dg9Var.getChildAt(0).getMeasuredHeight() * ceil > dg9Var.getMeasuredHeight()) {
+                return true;
             }
         }
         return false;
     }
 
-    public final void N() {
-        gra graVar;
-        gra graVar2;
-        gra graVar3;
-        gra graVar4;
-        rfb rfbVar = this.s;
-        if (rfbVar != null && !this.h) {
-            nsa nsaVar = this.G;
-            boolean z = nsaVar.o1;
-            gra[] graVarArr = nsaVar.n0;
-            int[] iArr = nsaVar.p1;
-            if ((!z || (nsaVar.n1 && rfbVar.g() > 1)) && this.s.g() > 0 && !nsaVar.w0()) {
-                boolean z2 = false;
-                if (this.s.g() < 5) {
-                    iArr[1] = this.s.g();
-                    if (graVarArr != null && (graVar3 = graVarArr[0]) != null && (graVar4 = graVarArr[1]) != null && graVar3.h != null && graVar4.h != null) {
-                        nsaVar.E1(false);
-                    }
-                    if (iArr[1] == 1) {
-                        z2 = true;
-                    }
-                    nsaVar.n1 = z2;
-                } else if (nsaVar.n1) {
-                    nsaVar.n1 = false;
-                    iArr[1] = Math.max(2, doa.q1);
-                    if (graVarArr != null && (graVar = graVarArr[0]) != null && (graVar2 = graVarArr[1]) != null && graVar.h != null && graVar2.h != null) {
-                        nsaVar.E1(false);
-                    }
+    @Override
+    public String F(int i) {
+        ArrayList arrayList = this.f.w1[0].e;
+        if (!arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (i <= ((qra) arrayList.get(i2)).b) {
+                    return ((qra) arrayList.get(i2)).a;
                 }
-                nsaVar.o1 = true;
             }
+            return ((qra) o40.h(1, arrayList)).a;
         }
+        return "";
     }
 
-    public final int O() {
-        nsa nsaVar = this.G;
-        sqa sqaVar = nsaVar.K;
-        int[] iArr = nsaVar.p1;
-        if (this == sqaVar) {
-            return iArr[0];
-        }
-        if (nsaVar.C1(this) != -1) {
-            return iArr[1];
-        }
-        return nsaVar.t1;
-    }
-
-    public final ArrayList P() {
-        ArrayList arrayList = new ArrayList();
-        if (this.s != null) {
-            for (int i = 0; i < this.s.i.size(); i++) {
-                arrayList.add(Integer.valueOf(((xa7) this.s.i.get(i)).f1()));
+    @Override
+    public final void G(dg9 dg9Var, float f, int[] iArr) {
+        int i;
+        int measuredHeight = dg9Var.getChildAt(0).getMeasuredHeight();
+        qsa qsaVar = this.f;
+        if (qsaVar.D1(this) == -1 && this != qsaVar.L) {
+            int C1 = qsaVar.C1(this);
+            int[] iArr2 = qsaVar.p1;
+            if (C1 != -1) {
+                i = iArr2[1];
+            } else {
+                i = iArr2[0];
             }
+        } else {
+            i = qsaVar.t1;
         }
-        return arrayList;
-    }
-
-    public final void Q() {
-        if (this.s == null) {
+        int ceil = (int) (Math.ceil(e() / i) * measuredHeight);
+        int measuredHeight2 = dg9Var.getMeasuredHeight() - dg9Var.getPaddingTop();
+        if (measuredHeight == 0) {
+            iArr[1] = 0;
+            iArr[0] = 0;
             return;
         }
-        int O = O();
-        this.s.p(Math.min(100, Math.max(1, O / 2) * O * O), false);
+        float f2 = f * (ceil - measuredHeight2);
+        iArr[0] = ((int) (f2 / measuredHeight)) * i;
+        iArr[1] = ((int) f2) % measuredHeight;
     }
 
     @Override
-    public final int b() {
-        int i = 0;
-        if (this.s == null) {
-            return 0;
+    public final float H(dg9 dg9Var) {
+        int i;
+        qsa qsaVar = this.f;
+        if (this != qsaVar.L && qsaVar.D1(this) == -1) {
+            int C1 = qsaVar.C1(this);
+            int[] iArr = qsaVar.p1;
+            if (C1 != -1) {
+                i = iArr[1];
+            } else {
+                i = iArr[0];
+            }
+        } else {
+            i = qsaVar.t1;
         }
-        int size = this.r.size();
-        if (!this.s.l() || !this.G.f0()) {
-            i = this.s.g();
+        int ceil = (int) Math.ceil(e() / i);
+        if (dg9Var.getChildCount() != 0) {
+            int measuredHeight = dg9Var.getChildAt(0).getMeasuredHeight();
+            View childAt = dg9Var.getChildAt(0);
+            int T = RecyclerView.T(childAt);
+            if (T < 0) {
+                return 0.0f;
+            }
+            return (((T / i) * measuredHeight) - (childAt.getTop() - dg9Var.getPaddingTop())) / ((ceil * measuredHeight) - (dg9Var.getMeasuredHeight() - dg9Var.getPaddingTop()));
         }
-        return size + i;
+        return 0.0f;
     }
 
     @Override
-    public final int d(int i) {
-        return 19;
+    public void I() {
+        this.f.r1(0, true);
     }
 
     @Override
-    public final int e() {
-        return b();
-    }
-
-    @Override
-    public void f() {
-        if (this.s != null) {
-            nsa nsaVar = this.G;
-            if (nsaVar.o0()) {
-                ArrayList arrayList = this.r;
-                arrayList.clear();
-                ArrayList E = ij7.s1(this.s.c).O1().E(nsaVar.m1);
-                if (E != null) {
-                    arrayList.addAll(E);
+    public final void J(dg9 dg9Var) {
+        if (this.d) {
+            this.d = false;
+            int i = 0;
+            for (int i2 = 0; i2 < dg9Var.getChildCount(); i2++) {
+                View childAt = dg9Var.getChildAt(i2);
+                if (childAt instanceof tsa) {
+                    i = ((tsa) childAt).getMessageId();
+                }
+                if (i != 0) {
+                    break;
                 }
             }
+            if (i == 0) {
+                this.f.N(0, dg9Var, true);
+            }
         }
-        super.f();
-        N();
     }
 
     @Override
-    public final void t(bh9 bh9Var, int i) {
+    public final void K() {
+        this.d = true;
+        kra R = this.f.R(0);
+        if (R != null) {
+            qsa.q1(R, null, false);
+        }
+    }
+
+    public int L(int i) {
+        return this.f.w1[0].m + i;
+    }
+
+    @Override
+    public int b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ksa.b():int");
+    }
+
+    @Override
+    public int d(int i) {
+        fsa[] fsaVarArr = this.f.w1;
+        if (!this.d && fsaVarArr[0].c().size() == 0) {
+            fsa fsaVar = fsaVarArr[0];
+            if (!fsaVar.g && fsaVar.l) {
+                return 2;
+            }
+        }
+        fsaVarArr[0].getClass();
+        fsaVarArr[0].c().size();
+        fsaVarArr[0].getClass();
+        return 0;
+    }
+
+    @Override
+    public int e() {
+        return this.f.w1[0].e();
+    }
+
+    @Override
+    public void t(eh9 eh9Var, int i) {
+        int i2;
         boolean z;
-        boolean z2;
         char c;
-        boolean z3;
-        if (this.s != null && bh9Var.f == 19) {
-            View view = bh9Var.a;
-            if (view instanceof qsa) {
-                qsa qsaVar = (qsa) view;
-                qsaVar.e0 = true;
-                ArrayList arrayList = this.r;
-                if (i >= 0 && i < arrayList.size()) {
-                    xfb xfbVar = (xfb) arrayList.get(i);
-                    qsaVar.g0 = false;
-                    xa7 xa7Var = xfbVar.L;
-                    if (xa7Var == null) {
-                        TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
-                        long j = xfbVar.a;
-                        int i2 = (int) (j ^ (j >>> 32));
-                        tL_storyItem.messageId = i2;
-                        tL_storyItem.id = i2;
-                        tL_storyItem.attachPath = xfbVar.f;
-                        xa7 xa7Var2 = new xa7(this.s.c, tL_storyItem);
-                        xfbVar.L = xa7Var2;
-                        xa7Var2.m = xfbVar;
-                        xa7Var = xa7Var2;
-                    }
-                    qsaVar.k(O(), xa7Var, false);
-                    qsaVar.e0 = true;
-                    qsaVar.setReorder(false);
-                    qsaVar.i(false, false);
-                    return;
+        qsa qsaVar = this.f;
+        int[] iArr = qsaVar.p1;
+        fsa[] fsaVarArr = qsaVar.w1;
+        if (eh9Var.f == 0) {
+            ArrayList c2 = fsaVarArr[0].c();
+            int d = i - fsaVarArr[0].d();
+            View view = eh9Var.a;
+            if (view instanceof tsa) {
+                tsa tsaVar = (tsa) view;
+                int messageId = tsaVar.getMessageId();
+                boolean z2 = true;
+                if (this == qsaVar.K) {
+                    i2 = iArr[0];
+                } else if (qsaVar.C1(this) != -1) {
+                    i2 = iArr[1];
+                } else {
+                    i2 = qsaVar.t1;
                 }
-                int size = i - arrayList.size();
-                if (size >= 0 && size < this.s.i.size()) {
-                    xa7 xa7Var3 = (xa7) this.s.i.get(size);
-                    if (xa7Var3 != null && this.s.m(xa7Var3.f1())) {
+                if (d >= 0 && d < c2.size()) {
+                    ab7 ab7Var = (ab7) c2.get(d);
+                    if (ab7Var.f1() == messageId) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    qsaVar.g0 = z;
-                    nsa nsaVar = this.G;
-                    if (!nsaVar.o0() && !qsaVar.g0) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    qsaVar.setReorder(z2);
-                    qsaVar.h = nsaVar.u0();
-                    qsaVar.k(O(), xa7Var3, false);
-                    if (nsaVar.F1 && xa7Var3 != null) {
-                        SparseArray[] sparseArrayArr = nsaVar.c1;
-                        if (xa7.B0(xa7Var3.k) == nsaVar.m1) {
+                    if (qsaVar.F1) {
+                        SparseArray[] sparseArrayArr = qsaVar.c1;
+                        if (ab7.B0(ab7Var.k) == qsaVar.m1) {
                             c = 0;
                         } else {
                             c = 1;
                         }
-                        if (sparseArrayArr[c].indexOfKey(xa7Var3.f1()) >= 0) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
+                        if (sparseArrayArr[c].indexOfKey(ab7Var.f1()) < 0) {
+                            z2 = false;
                         }
-                        qsaVar.i(z3, true);
+                        tsaVar.i(z2, z);
                     } else {
-                        qsaVar.i(false, false);
+                        tsaVar.i(false, z);
                     }
-                    qsaVar.l(this.y, false);
+                    tsaVar.k(i2, ab7Var, false);
                     return;
                 }
-                qsaVar.g0 = false;
-                qsaVar.k(O(), null, false);
-                qsaVar.e0 = true;
+                tsaVar.k(i2, null, false);
+                tsaVar.i(false, false);
             }
         }
     }
 
     @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        bh9 x = super.x(viewGroup, i);
-        View view = x.a;
-        if (view instanceof qsa) {
-            ((qsa) view).e0 = true;
+    public eh9 x(ViewGroup viewGroup, int i) {
+        qsa qsaVar = this.f;
+        yxb yxbVar = qsaVar.I1;
+        Context context = this.c;
+        if (i != 0 && i != 19) {
+            wi H = qsa.H(0, qsaVar.m1, yxbVar, context);
+            H.setLayoutParams(new qg9(-1, -1));
+            return new eh9(H);
         }
-        return x;
-    }
-
-    @Override
-    public final int L(int i) {
-        return i;
-    }
-
-    public ksa(nsa nsaVar, Context context, boolean z) {
-        this(nsaVar, context, 0, z);
+        if (this.e == null) {
+            this.e = new it2(viewGroup.getContext(), yxbVar);
+        }
+        tsa tsaVar = new tsa(context, this.e, qsaVar.y1.getCurrentAccount());
+        if (i == 19) {
+            tsaVar.x0 = true;
+        }
+        tsaVar.setGradientView(qsaVar.E);
+        if (qsaVar.C1(this) != -1) {
+            tsaVar.e0 = true;
+        }
+        tsaVar.setLayoutParams(new qg9(-1, -2));
+        return new eh9(tsaVar);
     }
 }

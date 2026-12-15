@@ -1,26 +1,17 @@
 package defpackage;
-public final class hme extends sme {
-    public hme(java.lang.String r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hme.<init>(java.lang.String, java.lang.String):void");
+public final class hme implements fz7 {
+    public static final hme a = new Object();
+
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        agf.b(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
-            vle vleVar = this.a;
-            char[] cArr = vleVar.b;
-            char[] cArr2 = vleVar.b;
-            sb.append(cArr[i4 >>> 18]);
-            sb.append(cArr2[(i4 >>> 12) & 63]);
-            sb.append(cArr2[(i4 >>> 6) & 63]);
-            sb.append(cArr2[i4 & 63]);
-            i2 += 3;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        if (i2 < i) {
-            b(i2, i - i2, sb, bArr);
-        }
+        throw new ClassCastException();
     }
 }

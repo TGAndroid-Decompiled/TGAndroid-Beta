@@ -7,9 +7,9 @@ public class ae0 {
     public int c;
 
     public ae0(String str, String str2) {
-        int l = cx9.l(35633, str);
+        int l = fx9.l(35633, str);
         this.b = l;
-        int l2 = cx9.l(35632, str2);
+        int l2 = fx9.l(35632, str2);
         this.c = l2;
         int glCreateProgram = GLES20.glCreateProgram();
         GLES20.glAttachShader(glCreateProgram, l);
@@ -28,7 +28,7 @@ public class ae0 {
         }
         String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
         GLES20.glDeleteProgram(glCreateProgram);
-        irb.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
+        prb.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
         throw null;
     }
 

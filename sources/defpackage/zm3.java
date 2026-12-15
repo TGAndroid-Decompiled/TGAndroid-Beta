@@ -25,54 +25,54 @@ public final class zm3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.zm3.run():void");
     }
 
-    public zm3(r47 r47Var, s47 s47Var, int i, q47 q47Var, boolean z) {
+    public zm3(u47 u47Var, v47 v47Var, int i, t47 t47Var, boolean z) {
         this.a = (byte) 2;
-        this.f = r47Var;
-        this.c = s47Var;
+        this.f = u47Var;
+        this.c = v47Var;
         this.b = i;
-        this.e = q47Var;
+        this.e = t47Var;
         this.d = z;
     }
 
-    public zm3(ij7 ij7Var, TLRPC.Chat chat, boolean z, int i, ao1 ao1Var) {
+    public zm3(lj7 lj7Var, TLRPC.Chat chat, boolean z, int i, ao1 ao1Var) {
         this.a = (byte) 3;
-        this.f = ij7Var;
+        this.f = lj7Var;
         this.c = chat;
         this.d = z;
         this.b = i;
         this.e = ao1Var;
     }
 
-    public zm3(y58 y58Var, w98 w98Var, int i, boolean z, fw5 fw5Var) {
+    public zm3(b68 b68Var, z98 z98Var, int i, boolean z, hw5 hw5Var) {
         this.a = (byte) 4;
-        this.f = y58Var;
-        this.c = w98Var;
+        this.f = b68Var;
+        this.c = z98Var;
         this.b = i;
         this.d = z;
-        this.e = fw5Var;
+        this.e = hw5Var;
     }
 
-    public zm3(nga ngaVar, TLObject tLObject, zfa zfaVar, boolean z, int i) {
+    public zm3(qga qgaVar, TLObject tLObject, cga cgaVar, boolean z, int i) {
         this.a = (byte) 5;
-        this.f = ngaVar;
+        this.f = qgaVar;
         this.e = tLObject;
-        this.c = zfaVar;
+        this.c = cgaVar;
         this.d = z;
         this.b = i;
     }
 
-    public zm3(r6b r6bVar, int[] iArr, TLObject tLObject, int i, boolean z) {
+    public zm3(u6b u6bVar, int[] iArr, TLObject tLObject, int i, boolean z) {
         this.a = (byte) 6;
-        this.f = r6bVar;
+        this.f = u6bVar;
         this.c = iArr;
         this.e = tLObject;
         this.b = i;
         this.d = z;
     }
 
-    public zm3(kjc kjcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
+    public zm3(rjc rjcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
         this.a = b;
-        this.f = kjcVar;
+        this.f = rjcVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;

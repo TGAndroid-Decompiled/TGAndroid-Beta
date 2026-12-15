@@ -1,45 +1,54 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class lwb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final mwb b;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class lwb extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
 
-    public lwb(mwb mwbVar, byte b) {
-        this.a = b;
-        this.b = mwbVar;
+    private lwb() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        mwb mwbVar = this.b;
-        switch (b) {
-            case 0:
-                mwbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mwbVar.invalidate();
-                return;
-            case 1:
-                mwbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mwbVar.invalidate();
-                return;
-            case 2:
-                mwbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mwbVar.invalidate();
-                return;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mwbVar.s = floatValue;
-                mwbVar.x = (int) ((mwbVar.h * floatValue) + 0.0f);
-                mwbVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mwbVar.w = floatValue2;
-                int i = mwbVar.r;
-                mwbVar.y = i + ((int) Math.ceil((mwbVar.n - i) * floatValue2));
-                mwbVar.invalidate();
-                return;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        RectF rectF;
+        ArrayList arrayList = d;
+        if (arrayList != null && arrayList.size() > 0) {
+            rectF = (RectF) d.remove(0);
+        } else {
+            rectF = new RectF();
         }
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
+
+    @Override
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
+        }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public lwb(int i) {
+        this();
     }
 }

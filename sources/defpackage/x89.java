@@ -1,74 +1,20 @@
 package defpackage;
+public final class x89 {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final long f;
+    public final boolean g;
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.nio.ByteBuffer;
-public final class x89 implements Runnable {
-    public final byte a;
-    public final g99 b;
-    public final int c;
-
-    public x89(g99 g99Var, int i, byte b) {
-        this.a = b;
-        this.b = g99Var;
-        this.c = i;
-    }
-
-    @Override
-    public final void run() {
-        float M;
-        byte[] bArr;
-        switch (this.a) {
-            case 0:
-                g99 g99Var = this.b;
-                int i = this.c;
-                synchronized (g99.class) {
-                    if (g99.N9 != null) {
-                        bArr = g99.N9;
-                    } else {
-                        float M2 = bm.M(30.0f) / 4.0f;
-                        int ceil = (int) Math.ceil(3.0f * M);
-                        int ceil2 = ((int) Math.ceil(M2)) + ceil + 1;
-                        int i2 = (ceil2 << 1) + 2;
-                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
-                        Paint paint = new Paint(1);
-                        paint.setMaskFilter(new BlurMaskFilter(zu2.B(((bm.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
-                        float f = ceil;
-                        float f2 = i2 - ceil;
-                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M2, M2, paint);
-                        Bitmap extractAlpha = createBitmap.extractAlpha();
-                        createBitmap.recycle();
-                        int rowBytes = extractAlpha.getRowBytes();
-                        byte[] bArr2 = new byte[rowBytes * i2];
-                        byte[] bArr3 = new byte[i2 * i2];
-                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
-                        extractAlpha.recycle();
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
-                        }
-                        g99.O9 = i2;
-                        g99.P9 = ceil;
-                        g99.Q9 = ceil2;
-                        g99.N9 = bArr3;
-                        bArr = bArr3;
-                    }
-                }
-                int i4 = g99.O9;
-                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
-                int[] iArr = new int[i4 * i4];
-                g99.s(iArr, bArr, i);
-                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
-                createBitmap2.prepareToDraw();
-                bm.f3(new la6(g99Var, createBitmap2, iArr, i, (byte) 25));
-                return;
-            case 1:
-                this.b.F0(this.c);
-                return;
-            default:
-                this.b.F0(this.c);
-                return;
-        }
+    public x89(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+        this.f = j;
+        this.g = z4;
     }
 }

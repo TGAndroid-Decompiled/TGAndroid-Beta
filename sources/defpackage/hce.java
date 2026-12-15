@@ -3,21 +3,21 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class hce extends c4 {
-    public static final Parcelable.Creator<hce> CREATOR = new y4e((byte) 28);
+    public static final Parcelable.Creator<hce> CREATOR = new i5e((byte) 27);
     public final int a;
-    public final String b;
+    public final qoe b;
 
-    public hce(int i, String str) {
+    public hce(int i, qoe qoeVar) {
         this.a = i;
-        this.b = str;
+        this.b = qoeVar;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        c9f.l(parcel, 3, this.b);
-        c9f.s(parcel, r);
+        m9f.k(parcel, 3, this.b, i);
+        m9f.s(parcel, r);
     }
 }

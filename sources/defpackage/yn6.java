@@ -1,53 +1,62 @@
 package defpackage;
-public final class yn6 implements Runnable {
-    public final byte a;
-    public final ho6 b;
 
-    public yn6(ho6 ho6Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
+public final class yn6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final zn6 b;
+
+    public yn6(zn6 zn6Var, byte b) {
         this.a = b;
-        this.b = ho6Var;
+        this.b = zn6Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ho6 ho6Var = this.b;
+        zn6 zn6Var = this.b;
         switch (b) {
             case 0:
-                fo6 fo6Var = ho6Var.a;
-                io6 io6Var = ho6Var.h0;
-                fo6 fo6Var2 = ho6Var.b;
-                if (fo6Var2 != null) {
-                    if (io6Var.d0) {
-                        fo6Var.clearFocus();
-                        fo6Var2.clearFocus();
-                    } else if (fo6Var.length() != 0) {
-                        fo6Var2.requestFocus();
-                        if (!ho6Var.U) {
-                            fo6Var2.setSelection(fo6Var2.length());
-                        }
-                        io6Var.O1(fo6Var2);
-                    } else {
-                        fo6Var.requestFocus();
-                        io6Var.O1(fo6Var);
-                    }
-                }
-                if (io6Var.G == 0) {
-                    ho6Var.s();
+                if (bm.D1()) {
+                    zn6Var.h.requestFocus();
                     return;
                 }
                 return;
-            case 1:
-                ho6Var.postDelayed(new yn6(ho6Var, (byte) 2), 200L);
+            default:
+                if (zn6Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) zn6Var.getParent()).removeView(zn6Var);
+                }
+                zn6Var.c.setVisibility(0);
                 return;
-            case 2:
-                ho6Var.h(null);
-                return;
-            case 3:
-                ho6Var.t(true);
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                zn6 zn6Var = this.b;
+                zn6Var.c.setVisibility(8);
+                int measuredWidth = (int) (zn6Var.b.getMeasuredWidth() / 10.0f);
+                int measuredHeight = (int) (zn6Var.b.getMeasuredHeight() / 10.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.scale(0.1f, 0.1f);
+                canvas.drawColor(cyb.v0(null, cyb.X5, false));
+                zn6Var.b.draw(canvas);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / 150));
+                zn6Var.d.setBackground(new BitmapDrawable(zn6Var.getContext().getResources(), createBitmap));
+                zn6Var.d.setAlpha(0.0f);
+                zn6Var.d.setVisibility(0);
+                zn6Var.b.addView(zn6Var);
                 return;
             default:
-                ho6Var.h0.O1(ho6Var.b);
+                super.onAnimationStart(animator);
                 return;
         }
     }

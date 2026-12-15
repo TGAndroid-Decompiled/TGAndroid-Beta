@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class eq2 implements jmc {
+public final class eq2 implements qmc {
     public final byte a;
     public final iq2 b;
 
@@ -33,8 +33,8 @@ public final class eq2 implements jmc {
                 return;
             default:
                 ArrayList arrayList2 = (ArrayList) obj;
-                kjc kjcVar = (kjc) obj2;
-                arrayList2.add(zhc.l(140, iq2Var.s));
+                rjc rjcVar = (rjc) obj2;
+                arrayList2.add(gic.l(140, iq2Var.s));
                 if (bf2.y(1, iq2Var.J)) {
                     TLRPC.Chat chat = iq2Var.J;
                     if (chat != null && (chatPhoto = chat.photo) != null && !(chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) {
@@ -42,26 +42,26 @@ public final class eq2 implements jmc {
                     } else {
                         i = 2131751810;
                     }
-                    zhc c = zhc.c(141, 2131232522, fi6.M0(i, null));
+                    gic c = gic.c(141, 2131232522, hi6.M0(i, null));
                     c.r = true;
                     arrayList2.add(c);
-                    arrayList2.add(zhc.G(2, bm.M(14.0f)));
-                    arrayList2.add(zhc.u(0, fi6.M0(2131751833, null)));
-                    arrayList2.add(zhc.j(7, iq2Var.r));
-                    arrayList2.add(zhc.G(1, bm.M(14.0f)));
+                    arrayList2.add(gic.G(2, bm.M(14.0f)));
+                    arrayList2.add(gic.u(0, hi6.M0(2131751833, null)));
+                    arrayList2.add(gic.j(7, iq2Var.r));
+                    arrayList2.add(gic.G(1, bm.M(14.0f)));
                 }
                 if (bf2.w(2, iq2Var.J)) {
-                    arrayList2.add(zhc.u(3, fi6.M0(2131751831, null)));
-                    zhc z = zhc.z(150, fi6.M0(2131751802, null), fi6.M0(2131751801, null));
+                    arrayList2.add(gic.u(3, hi6.M0(2131751831, null)));
+                    gic z = gic.z(150, hi6.M0(2131751802, null), hi6.M0(2131751801, null));
                     z.N(iq2Var.n);
                     arrayList2.add(z);
-                    zhc z2 = zhc.z(151, fi6.M0(2131751800, null), fi6.M0(2131751799, null));
+                    gic z2 = gic.z(151, hi6.M0(2131751800, null), hi6.M0(2131751799, null));
                     z2.N(!iq2Var.n);
                     arrayList2.add(z2);
-                    arrayList2.add(zhc.G(4, bm.M(14.0f)));
+                    arrayList2.add(gic.G(4, bm.M(14.0f)));
                 }
                 if (bf2.N(iq2Var.J)) {
-                    String M0 = fi6.M0(2131751924, null);
+                    String M0 = hi6.M0(2131751924, null);
                     TLRPC.ChatFull chatFull = iq2Var.K;
                     String str3 = "";
                     if (chatFull == null) {
@@ -69,24 +69,24 @@ public final class eq2 implements jmc {
                     } else {
                         str = Integer.toString(chatFull.admins_count);
                     }
-                    arrayList2.add(zhc.d(142, 2131232059, M0, str));
-                    String M02 = fi6.M0(2131751854, null);
+                    arrayList2.add(gic.d(142, 2131232059, M0, str));
+                    String M02 = hi6.M0(2131751854, null);
                     TLRPC.ChatFull chatFull2 = iq2Var.K;
                     if (chatFull2 == null) {
                         str2 = "";
                     } else {
                         str2 = Integer.toString(chatFull2.requests_pending);
                     }
-                    arrayList2.add(zhc.d(143, 2131231034, M02, str2));
-                    String M03 = fi6.M0(2131751840, null);
+                    arrayList2.add(gic.d(143, 2131231034, M02, str2));
+                    String M03 = hi6.M0(2131751840, null);
                     TLRPC.ChatFull chatFull3 = iq2Var.K;
                     if (chatFull3 != null) {
                         str3 = Integer.toString(chatFull3.kicked_count);
                     }
-                    arrayList2.add(zhc.d(144, 2131232425, M03, str3));
+                    arrayList2.add(gic.d(144, 2131232425, M03, str3));
                 }
-                arrayList2.add(zhc.G(5, bm.M(14.0f)));
-                zhc c2 = zhc.c(146, 2131232186, fi6.M0(2131751877, null));
+                arrayList2.add(gic.G(5, bm.M(14.0f)));
+                gic c2 = gic.c(146, 2131232186, hi6.M0(2131751877, null));
                 c2.r = true;
                 arrayList2.add(c2);
                 TLRPC.ChatFull chatFull4 = iq2Var.K;
@@ -95,7 +95,7 @@ public final class eq2 implements jmc {
                     while (i2 < size) {
                         TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
                         i2++;
-                        arrayList2.add(zhc.x(iq2Var.getMessagesController().b2(ri3.n(communityPeer.peer))));
+                        arrayList2.add(gic.x(iq2Var.getMessagesController().b2(si3.n(communityPeer.peer))));
                     }
                     return;
                 }

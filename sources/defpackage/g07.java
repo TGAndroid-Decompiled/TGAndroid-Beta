@@ -1,220 +1,174 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Looper;
+import android.util.SparseIntArray;
 import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class g07 extends c4 {
-    public static final Parcelable.Creator<g07> CREATOR = new pvd((byte) 15);
-    public MediaInfo a;
-    public int b;
-    public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public long[] h;
-    public String n;
-    public JSONObject r;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+public final class g07 {
+    public long b;
+    public final ui9 c;
+    public final tqf f;
+    public BasePendingResult k;
+    public BasePendingResult l;
+    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
+    public final bl6 a = new bl6("MediaQueue", null);
+    public ArrayList d = new ArrayList();
+    public final SparseIntArray e = new SparseIntArray();
+    public final ArrayList g = new ArrayList();
+    public final ArrayDeque h = new ArrayDeque(20);
+    public final ai9 i = new ai9(Looper.getMainLooper(), (byte) 3);
+    public final wz3 j = new wz3(this, (byte) 4);
 
-    public g07(MediaInfo mediaInfo, int i, boolean z, double d, double d2, double d3, long[] jArr, String str) {
-        this.a = mediaInfo;
-        this.b = i;
-        this.c = z;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.h = jArr;
-        this.n = str;
-        if (str != null) {
-            try {
-                this.r = new JSONObject(this.n);
-                return;
-            } catch (JSONException unused) {
-                this.r = null;
-                this.n = null;
-                return;
-            }
-        }
-        this.r = null;
+    public g07(ui9 ui9Var) {
+        this.c = ui9Var;
+        ui9Var.p(new sqf(this, (byte) 1));
+        this.f = new tqf(this);
+        this.b = d();
+        c();
     }
 
-    public final boolean b(JSONObject jSONObject) {
-        boolean z;
-        long[] jArr;
-        boolean z2;
+    public static void a(g07 g07Var) {
+        SparseIntArray sparseIntArray = g07Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < g07Var.d.size(); i++) {
+            sparseIntArray.put(((Integer) g07Var.d.get(i)).intValue(), i);
+        }
+    }
+
+    public final void b() {
+        h();
+        this.d.clear();
+        this.e.clear();
+        this.f.evictAll();
+        this.g.clear();
+        this.i.removeCallbacks(this.j);
+        this.h.clear();
+        BasePendingResult basePendingResult = this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult2 = this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
+        }
+        f();
+        e();
+    }
+
+    public final void c() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        j7f.e("Must be called from the main thread.");
+        if (this.b != 0 && (basePendingResult = this.l) == null) {
+            if (basePendingResult != null) {
+                basePendingResult.c();
+                this.l = null;
+            }
+            BasePendingResult basePendingResult3 = this.k;
+            if (basePendingResult3 != null) {
+                basePendingResult3.c();
+                this.k = null;
+            }
+            ui9 ui9Var = this.c;
+            ui9Var.getClass();
+            j7f.e("Must be called from the main thread.");
+            if (!ui9Var.w()) {
+                basePendingResult2 = ui9.t();
+            } else {
+                qld qldVar = new qld(ui9Var);
+                ui9.x(qldVar);
+                basePendingResult2 = qldVar;
+            }
+            this.l = basePendingResult2;
+            basePendingResult2.i(new alf(this, (byte) 0));
+        }
+    }
+
+    public final long d() {
         int i;
-        boolean z3 = false;
-        if (jSONObject.has("media")) {
-            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
-            z = true;
-        } else {
-            z = false;
-        }
-        if (jSONObject.has("itemId") && this.b != (i = jSONObject.getInt("itemId"))) {
-            this.b = i;
-            z = true;
-        }
-        if (jSONObject.has("autoplay") && this.c != (z2 = jSONObject.getBoolean("autoplay"))) {
-            this.c = z2;
-            z = true;
-        }
-        double optDouble = jSONObject.optDouble("startTime");
-        if (Double.isNaN(optDouble) != Double.isNaN(this.d) || (!Double.isNaN(optDouble) && Math.abs(optDouble - this.d) > 1.0E-7d)) {
-            this.d = optDouble;
-            z = true;
-        }
-        if (jSONObject.has("playbackDuration")) {
-            double d = jSONObject.getDouble("playbackDuration");
-            if (Math.abs(d - this.e) > 1.0E-7d) {
-                this.e = d;
-                z = true;
+        n67 e = this.c.e();
+        if (e != null) {
+            MediaInfo mediaInfo = e.a;
+            if (mediaInfo == null) {
+                i = -1;
+            } else {
+                i = mediaInfo.b;
             }
-        }
-        if (jSONObject.has("preloadTime")) {
-            double d2 = jSONObject.getDouble("preloadTime");
-            if (Math.abs(d2 - this.f) > 1.0E-7d) {
-                this.f = d2;
-                z = true;
-            }
-        }
-        if (jSONObject.has("activeTrackIds")) {
-            JSONArray jSONArray = jSONObject.getJSONArray("activeTrackIds");
-            int length = jSONArray.length();
-            jArr = new long[length];
-            for (int i2 = 0; i2 < length; i2++) {
-                jArr[i2] = jSONArray.getLong(i2);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2 != null && jArr2.length == length) {
-                for (int i3 = 0; i3 < length; i3++) {
-                    if (this.h[i3] == jArr[i3]) {
+            int i2 = e.e;
+            int i3 = e.f;
+            int i4 = e.x;
+            if (i2 == 1) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 3) {
+                            return 0L;
+                        }
+                    } else if (i != 2) {
+                        return 0L;
                     }
                 }
-            }
-            z3 = true;
-            break;
-        } else {
-            jArr = null;
-        }
-        if (z3) {
-            this.h = jArr;
-            z = true;
-        }
-        if (jSONObject.has("customData")) {
-            this.r = jSONObject.getJSONObject("customData");
-            return true;
-        }
-        return z;
-    }
-
-    public final JSONObject c() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            MediaInfo mediaInfo = this.a;
-            if (mediaInfo != null) {
-                jSONObject.put("media", mediaInfo.b());
-            }
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("itemId", i);
-            }
-            jSONObject.put("autoplay", this.c);
-            if (!Double.isNaN(this.d)) {
-                jSONObject.put("startTime", this.d);
-            }
-            double d = this.e;
-            if (d != Double.POSITIVE_INFINITY) {
-                jSONObject.put("playbackDuration", d);
-            }
-            jSONObject.put("preloadTime", this.f);
-            if (this.h != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (long j : this.h) {
-                    jSONArray.put(j);
+                if (i4 == 0) {
+                    return 0L;
                 }
-                jSONObject.put("activeTrackIds", jSONArray);
             }
-            JSONObject jSONObject2 = this.r;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
+            return e.b;
+        }
+        return 0L;
+    }
+
+    public final void e() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
             }
-        } catch (JSONException unused) {
         }
-        return jSONObject;
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
+    public final void f() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
         }
-        if (!(obj instanceof g07)) {
-            return false;
-        }
-        g07 g07Var = (g07) obj;
-        JSONObject jSONObject = this.r;
-        if (jSONObject != null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        JSONObject jSONObject2 = g07Var.r;
-        if (jSONObject2 != null) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (z != z2) {
-            return false;
-        }
-        if ((jSONObject == null || jSONObject2 == null || k36.a(jSONObject, jSONObject2)) && ef1.d(this.a, g07Var.a) && this.b == g07Var.b && this.c == g07Var.c && (((Double.isNaN(this.d) && Double.isNaN(g07Var.d)) || this.d == g07Var.d) && this.e == g07Var.e && this.f == g07Var.f && Arrays.equals(this.h, g07Var.h))) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Boolean.valueOf(this.c), Double.valueOf(this.d), Double.valueOf(this.e), Double.valueOf(this.f), Integer.valueOf(Arrays.hashCode(this.h)), String.valueOf(this.r)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.r;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
+    public final void g() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
         }
-        this.n = jSONObject;
-        int r = c9f.r(parcel, 20293);
-        c9f.k(parcel, 2, this.a, i);
-        int i2 = this.b;
-        c9f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        boolean z = this.c;
-        c9f.q(parcel, 4, 4);
-        parcel.writeInt(z ? 1 : 0);
-        double d = this.d;
-        c9f.q(parcel, 5, 8);
-        parcel.writeDouble(d);
-        double d2 = this.e;
-        c9f.q(parcel, 6, 8);
-        parcel.writeDouble(d2);
-        double d3 = this.f;
-        c9f.q(parcel, 7, 8);
-        parcel.writeDouble(d3);
-        c9f.j(parcel, 8, this.h);
-        c9f.l(parcel, 9, this.n);
-        c9f.s(parcel, r);
     }
 
-    public g07(JSONObject jSONObject) {
-        this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
-        b(jSONObject);
+    public final void h() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
     }
 }

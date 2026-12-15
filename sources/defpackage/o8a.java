@@ -1,43 +1,60 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class o8a implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
+public final class o8a implements Runnable {
     public final byte a;
-    public final jaa b;
-    public final boolean c;
+    public final maa b;
 
-    public o8a(jaa jaaVar, boolean z, byte b) {
+    public o8a(maa maaVar, byte b) {
         this.a = b;
-        this.b = jaaVar;
-        this.c = z;
+        this.b = maaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        jaa jaaVar = this.b;
+        maa maaVar = this.b;
         switch (b) {
             case 0:
-                f9a f9aVar = jaaVar.i0;
-                v8a v8aVar = jaaVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
+                maaVar.getClass();
+                HashSet hashSet = ap5.a;
+                jz2 jz2Var = rt5.z().p;
+                if (((CountDownLatch) jz2Var.c) == null) {
+                    jz2Var.c = new CountDownLatch(1);
                 }
-                float f = 1.0f - floatValue;
-                f9aVar.setAlpha(f);
-                f9aVar.setTranslationY(bm.M(8.0f) * floatValue);
-                v8aVar.setAlpha(floatValue);
-                v8aVar.setTranslationY(bm.M(8.0f) * f);
-                jaaVar.k0.setAlpha(v8aVar.getAlpha() * floatValue);
+                ap5.b = true;
+                ap5.e = false;
+                ap5.g = false;
+                bm.g3(new o8a(maaVar, (byte) 2), 0L);
+                return;
+            case 1:
+                ArrayList arrayList = maaVar.C1;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                ArrayList arrayList2 = maaVar.D1;
+                if (arrayList2 != null) {
+                    arrayList2.clear();
+                }
+                ArrayList arrayList3 = maaVar.F1;
+                if (arrayList3 != null) {
+                    arrayList3.clear();
+                }
+                maaVar.r0.E(true);
+                return;
+            case 2:
+                maaVar.W1.start();
+                return;
+            case 3:
+                maaVar.B(true, true, true);
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                jaaVar.k0.setAlpha(jaaVar.j0.getAlpha() * floatValue2);
+                rv7 e = rv7.e();
+                o8a o8aVar = maaVar.T1;
+                e.e.remove(o8aVar);
+                rv7.e().d(o8aVar);
                 return;
         }
     }

@@ -1,65 +1,81 @@
 package defpackage;
-public final class a36 {
-    public static final a36 d = new a36();
-    public final jp3 a = new jp3((byte) 14);
-    public final iuf b = gsd.a;
-    public final rjd c = new rjd((byte) 27);
 
-    public final Object a(r36 r36Var, String str) {
-        byte b;
-        r36Var.getClass();
-        ccc cccVar = new ccc(str);
-        Object l = new ovf(this, bed.c, cccVar, r36Var.d()).l(r36Var);
-        String str2 = (String) cccVar.f;
-        int i = cccVar.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                cccVar.b = i2;
-                b = n0e.a(charAt);
-                break;
-            }
-            i = i2;
-        }
-        cccVar.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
-        }
-        ccc.m(cccVar, "Expected EOF after parsing, but had " + str.charAt(cccVar.b - 1) + " instead", 0, 6);
-        throw null;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.Iterator;
+import java.util.List;
+public final class a36 implements yv3 {
+    public final byte a = 1;
+    public String b;
+
+    public a36(String str) {
+        str.getClass();
+        this.b = str;
     }
 
-    public final String b(r36 r36Var, Object obj) {
-        char[] cArr;
-        Object removeLast;
-        r36Var.getClass();
-        il1 il1Var = new il1((byte) 1);
-        hl1 hl1Var = hl1.c;
-        synchronized (hl1Var) {
-            kt ktVar = hl1Var.a;
-            cArr = null;
-            if (ktVar.isEmpty()) {
-                removeLast = null;
-            } else {
-                removeLast = ktVar.removeLast();
-            }
-            char[] cArr2 = (char[]) removeLast;
-            if (cArr2 != null) {
-                hl1Var.b -= cArr2.length;
-                cArr = cArr2;
-            }
+    public static CharSequence e(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
         }
-        if (cArr == null) {
-            cArr = new char[128];
-        }
-        il1Var.b = cArr;
+        return obj.toString();
+    }
+
+    @Override
+    public final int a(int i) {
+        return -1;
+    }
+
+    @Override
+    public final boolean b(int i) {
+        return false;
+    }
+
+    public final void c(StringBuilder sb, Iterator it) {
         try {
-            new k40(new w41(il1Var, (byte) 3), this, bed.c, new k40[bed.n.h()]).j(r36Var, obj);
-            return il1Var.toString();
-        } finally {
-            il1Var.b();
+            if (it.hasNext()) {
+                sb.append(e(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.b);
+                    sb.append(e(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            i57.a(e);
         }
+    }
+
+    @Override
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    public final String d(List list) {
+        Iterator it = list.iterator();
+        StringBuilder sb = new StringBuilder();
+        c(sb, it);
+        return sb.toString();
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b;
+            default:
+                return super.toString();
+        }
+    }
+
+    public a36() {
     }
 }

@@ -1,43 +1,32 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class fy6 implements Runnable {
+public final class fy6 implements RequestDelegate {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final boolean b;
+    public final long c;
+    public final zg0 d;
 
-    public fy6(TLObject tLObject, ij7 ij7Var, mba mbaVar) {
-        this.a = (byte) 21;
-        this.d = tLObject;
-        this.c = ij7Var;
-        this.b = mbaVar;
+    public fy6(zg0 zg0Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = zg0Var;
+        this.b = z;
+        this.c = j;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fy6.run():void");
-    }
-
-    public fy6(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
-    }
-
-    public fy6(byte b, Object obj, Object obj2, TLObject tLObject) {
-        this.a = b;
-        this.c = obj;
-        this.d = tLObject;
-        this.b = obj2;
-    }
-
-    public fy6(TLRPC.TL_error tL_error, qmc qmcVar, qmc qmcVar2) {
-        this.a = (byte) 19;
-        this.b = tL_error;
-        this.c = qmcVar;
-        this.d = qmcVar2;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        zg0 zg0Var = this.d;
+        switch (b) {
+            case 0:
+                bm.f3(new v71((py6) zg0Var, tLObject, this.b, this.c, (byte) 4));
+                return;
+            default:
+                bm.f3(new v71((lj7) zg0Var, tLObject, this.b, this.c, (byte) 6));
+                return;
+        }
     }
 }

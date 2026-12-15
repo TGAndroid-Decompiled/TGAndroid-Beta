@@ -1,81 +1,71 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import org.telegram.tgnet.TLRPC;
-public final class owb {
-    public int a;
-    public int b;
-    public int c;
-    public TLRPC.MessageEntity d;
-    public boolean e;
+import android.graphics.Canvas;
+import android.text.Layout;
+public class owb extends rwb {
+    public final dhb p0;
 
-    public owb(owb owbVar) {
-        this.a = owbVar.a;
-        this.b = owbVar.b;
-        this.c = owbVar.c;
-        this.d = owbVar.d;
-        this.e = owbVar.e;
+    public owb(dhb dhbVar, s83 s83Var) {
+        this.p0 = dhbVar;
+        this.g0 = s83Var;
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface b = b();
-        if (b != null) {
-            textPaint.setTypeface(b);
-        }
-        if ((this.a & 16) != 0) {
-            textPaint.setFlags(textPaint.getFlags() | 8);
-        } else {
-            textPaint.setFlags(textPaint.getFlags() & (-9));
-        }
-        int i = this.a;
-        if ((i & 8) == 0 && (i & 8192) == 0) {
-            textPaint.setFlags(textPaint.getFlags() & (-17));
-        } else {
-            textPaint.setFlags(textPaint.getFlags() | 16);
-        }
-        if ((this.a & 512) != 0) {
-            textPaint.bgColor = vxb.v0(null, vxb.L9, false);
-        }
-        int i2 = this.a;
-        if ((i2 & 8192) != 0) {
-            textPaint.setColor(vxb.v0(null, vxb.k7, false));
-        } else if ((i2 & 4096) != 0) {
-            textPaint.setColor(vxb.v0(null, vxb.xi, false));
-        }
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int u0 = cyb.u0(cyb.xe, this.g0);
+        this.o.setColor(u0);
+        this.p.setColor(u0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
     }
 
-    public final Typeface b() {
-        boolean z = this.e;
-        int i = this.a;
-        if (z) {
-            if ((i & 2) != 0) {
-                return bm.q1("fonts/mw_bolditalic.ttf");
-            }
-            return bm.q1("fonts/mw_bold.ttf");
-        } else if ((i & 4) == 0 && (i & 2048) == 0) {
-            int i2 = i & 1;
-            int i3 = i & 2;
-            if (i2 != 0) {
-                if (i3 != 0) {
-                    return bm.q1("fonts/rmediumitalic.ttf");
+    @Override
+    public final void h(int i, nl2 nl2Var, boolean z) {
+        nl2Var.d = this.p0.getStaticTextLayout();
+        nl2Var.b = 0.0f;
+        nl2Var.c = 0.0f;
+        nl2Var.a = 0;
+    }
+
+    @Override
+    public final int j(int i, int i2, int i3, int i4, mwb mwbVar, boolean z) {
+        nwb nwbVar = (nwb) mwbVar;
+        if (i2 < 0) {
+            i2 = 1;
+        }
+        Layout staticTextLayout = nwbVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        }
+        nl2 nl2Var = this.a0;
+        Layout layout = (Layout) nl2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - nl2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 < layout.getLineCount()) {
+                    if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                        break;
+                    }
+                    i6++;
+                } else {
+                    i6 = -1;
+                    break;
                 }
-                return bm.o();
-            } else if (i3 != 0) {
-                return bm.q1("fonts/ritalic.ttf");
-            } else {
-                return null;
             }
-        } else {
-            return Typeface.MONOSPACE;
+            if (i6 >= 0) {
+                try {
+                    return nl2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                }
+            }
         }
+        return -1;
     }
 
-    public final void c(owb owbVar) {
-        TLRPC.MessageEntity messageEntity;
-        this.a |= owbVar.a;
-        if (this.d == null && (messageEntity = owbVar.d) != null) {
-            this.d = messageEntity;
-        }
+    @Override
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

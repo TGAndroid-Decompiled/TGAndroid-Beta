@@ -1,95 +1,63 @@
 package defpackage;
-public final class w37 implements sw4 {
-    public final byte a = 0;
-    public final x27 b;
-    public final boolean c;
-    public final a47 d;
 
-    public w37(a47 a47Var, x27 x27Var, boolean z) {
-        this.d = a47Var;
-        this.b = x27Var;
-        this.c = z;
+import android.os.RemoteException;
+public final class w37 implements Runnable {
+    public final byte a;
+    public final d47 b;
+
+    public w37(d47 d47Var, byte b) {
+        this.a = b;
+        this.b = d47Var;
     }
 
     @Override
-    public final void k(Throwable th) {
-        switch (this.a) {
-            case 0:
-                zpd.d("MediaSessionImpl", "Failed calling onPlayRequested", th);
-                return;
-            default:
-                if (th instanceof UnsupportedOperationException) {
-                    zpd.g("MediaSessionImpl", "UnsupportedOperationException: Make sure to implement MediaSession.Callback.onPlaybackResumption() if you add a media button receiver to your manifest or if you implement the recent media item contract with your MediaLibraryService.", th);
-                } else {
-                    zpd.d("MediaSessionImpl", "Failure calling MediaSession.Callback.onPlaybackResumption(): " + th.getMessage(), th);
-                }
-                a47 a47Var = this.d;
-                gmc.L(a47Var.t);
-                if (this.c) {
-                    a47Var.n(this.b);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        boolean z;
-        boolean z2;
+    public final void run() {
         byte b = this.a;
-        a47 a47Var = this.d;
-        boolean z3 = this.c;
-        x27 x27Var = this.b;
+        d47 d47Var = this.b;
         switch (b) {
             case 0:
-                if (((Boolean) obj).booleanValue()) {
-                    if (a47Var.t.m0(16) && a47Var.t.u() != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (!a47Var.t.m0(31) && !a47Var.t.m0(20)) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    x27 q = a47Var.q(x27Var);
-                    po8 po8Var = new po8();
-                    po8Var.a.b(1);
-                    qo8 b2 = po8Var.b();
-                    if (!z) {
-                        if (!z2) {
-                            zpd.f("MediaSessionImpl", "Play requested without current MediaItem, but playback resumption prevented by missing available commands");
-                        } else {
-                            a47Var.e.getClass();
-                            ju5 b3 = dye.b(new UnsupportedOperationException());
-                            b3.b(new tw4(b3, new w37(a47Var, q, z3, b2), (byte) 0), new wg2(a47Var, (byte) 3));
-                            return;
+                d47Var.getClass();
+                return;
+            case 1:
+                synchronized (d47Var.a) {
+                    if (!d47Var.v) {
+                        final ija R0 = d47Var.t.R0();
+                        if (!d47Var.c.hasMessages(1)) {
+                            ija ijaVar = d47Var.s.c;
+                            wo8 wo8Var = R0.a;
+                            int i = wo8Var.b;
+                            wo8 wo8Var2 = ijaVar.a;
+                            if (i == wo8Var2.b && wo8Var.e == wo8Var2.e && wo8Var.h == wo8Var2.h && wo8Var.i == wo8Var2.i) {
+                                v37 v37Var = d47Var.g.b;
+                                yu5 L = v37Var.L();
+                                for (int i2 = 0; i2 < L.size(); i2++) {
+                                    final a37 a37Var = (a37) L.get(i2);
+                                    v37Var.y0();
+                                    kv2 kv2Var = (kv2) ((pt) v37Var.c).get(a37Var);
+                                    final boolean Z = v37Var.Z(a37Var, 16);
+                                    final boolean Z2 = v37Var.Z(a37Var, 17);
+                                    d47Var.c(a37Var, new c47() {
+                                        @Override
+                                        public final void d(z27 z27Var, int i3) {
+                                            z27Var.i(i3, ija.this, Z, Z2, a37Var.c);
+                                        }
+                                    });
+                                }
+                                try {
+                                    d47Var.h.l.i(0, R0, true, true, 0);
+                                } catch (RemoteException e) {
+                                    jqd.d("MediaSessionImpl", "Exception in using media1 API", e);
+                                }
+                            }
                         }
-                    }
-                    gmc.L(a47Var.t);
-                    if (z3) {
-                        a47Var.n(q);
+                        d47Var.r();
                         return;
                     }
                     return;
                 }
-                return;
             default:
-                m4f.b(a47Var.t, (y27) obj);
-                gmc.L(a47Var.t);
-                if (z3) {
-                    a47Var.n(x27Var);
-                    return;
-                }
+                d47Var.r();
                 return;
         }
-    }
-
-    public w37(a47 a47Var, x27 x27Var, boolean z, qo8 qo8Var) {
-        this.d = a47Var;
-        this.b = x27Var;
-        this.c = z;
     }
 }

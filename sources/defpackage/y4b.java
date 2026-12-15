@@ -1,36 +1,127 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class y4b implements Runnable {
-    public final byte a;
-    public final b5b b;
+import java.util.ArrayList;
+public class y4b {
+    public boolean B;
+    public Matrix[] C;
+    public float[][] D;
+    public int[] E;
+    public float[] F;
+    public boolean G;
+    public boolean M;
+    public yxb O;
+    public long Q;
+    public long R;
+    public boolean g;
+    public boolean h;
+    public ymc l;
+    public boolean m;
+    public final short p;
+    public boolean q;
+    public int z;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public Bitmap[] d = new Bitmap[3];
+    public boolean[] e = new boolean[3];
+    public boolean[] f = new boolean[3];
+    public final Paint i = new Paint();
+    public float j = 0.0f;
+    public float k = 0.0f;
+    public final ArrayList n = new ArrayList();
+    public float o = 1.0f;
+    public byte r = 14;
+    public byte s = 12;
+    public byte t = 10;
+    public float u = 0.85f;
+    public float v = 0.85f;
+    public float w = 0.9f;
+    public short x = 2000;
+    public short y = 1000;
+    public final float A = 1000.0f / bm.r;
+    public boolean H = false;
+    public boolean I = true;
+    public boolean J = false;
+    public boolean K = false;
+    public boolean L = true;
+    public int N = -1;
+    public int P = cyb.Dk;
+    public int S = 0;
 
-    public y4b(b5b b5bVar, byte b) {
-        this.a = b;
-        this.b = b5bVar;
+    public y4b(int i) {
+        this.p = i;
+        this.B = i < 50;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        b5b b5bVar = this.b;
-        switch (b) {
-            case 0:
-                b5bVar.invalidate();
-                bm.f3(new y4b(b5bVar, (byte) 1));
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y4b.a():void");
+    }
+
+    public int b() {
+        int i = this.N;
+        int i2 = this.P;
+        yxb yxbVar = this.O;
+        if (i == 100) {
+            return hp2.o(cyb.u0(i2, yxbVar), 200);
+        }
+        return cyb.u0(i2, yxbVar);
+    }
+
+    public final void c() {
+        a();
+        boolean z = this.G;
+        short s = this.p;
+        if (z) {
+            int length = this.d.length;
+            this.C = new Matrix[length];
+            this.D = new float[length];
+            this.E = new int[length];
+            this.F = new float[length];
+            for (int i = 0; i < length; i++) {
+                this.C[i] = new Matrix();
+                this.D[i] = new float[s << 1];
+            }
+        }
+        ArrayList arrayList = this.n;
+        if (arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < s; i2++) {
+                arrayList.add(new x4b(this));
+            }
+        }
+    }
+
+    public final void d(Canvas canvas) {
+        e(canvas, 1.0f);
+    }
+
+    public final void e(android.graphics.Canvas r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y4b.e(android.graphics.Canvas, float):void");
+    }
+
+    public final void f() {
+        long currentTimeMillis = System.currentTimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                ((x4b) arrayList.get(i)).b(currentTimeMillis);
+                i++;
+            } else {
                 return;
-            default:
-                a5b a5bVar = b5bVar.e;
-                if (a5bVar != null) {
-                    b5bVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((tx8) a5bVar).b;
-                    RectF rectF = ProfileActivity.s7;
-                    profileActivity.r.setTranslationX(profileActivity.q2(profileActivity.U6, profileActivity.W6));
-                    profileActivity.r.setTranslationY(profileActivity.r2(profileActivity.X6));
-                    return;
-                }
-                return;
+            }
+        }
+    }
+
+    public final void g() {
+        int u0 = cyb.u0(this.P, this.O);
+        if (this.z != u0) {
+            this.z = u0;
+            a();
         }
     }
 }

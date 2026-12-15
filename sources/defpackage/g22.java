@@ -61,69 +61,69 @@ public final class g22 extends AnimatorListenerAdapter {
                     h22Var.a(p22Var, valueOf);
                     b32Var.i2.b(0.0f);
                     final float M = bm.M(78.0f);
-                    jza jzaVar = new jza(new so4(M));
-                    kza kzaVar = new kza(0.0f);
-                    jzaVar.m = kzaVar;
-                    kzaVar.a(0.75f);
-                    jzaVar.m.b(500.0f);
-                    jzaVar.b(new ov3() {
+                    mza mzaVar = new mza(new uo4(M));
+                    nza nzaVar = new nza(0.0f);
+                    mzaVar.m = nzaVar;
+                    nzaVar.a(0.75f);
+                    mzaVar.m.b(500.0f);
+                    mzaVar.b(new qv3() {
                         @Override
-                        public final void a(jza jzaVar2, float f, float f2) {
+                        public final void a(mza mzaVar2, float f, float f2) {
                             izVar.o = f / M;
                             ((b32) g22.this.e).d.invalidate();
                         }
                     });
                     final es0 es0Var = (es0) obj2;
                     final p22 p22Var2 = (p22) obj;
-                    jzaVar.a(new nv3() {
+                    mzaVar.a(new pv3() {
                         @Override
-                        public final void a(jza jzaVar2, boolean z, float f, float f2) {
+                        public final void a(mza mzaVar2, boolean z, float f, float f2) {
                             b32 b32Var2 = (b32) g22.this.e;
-                            if (b32Var2.z2 != jzaVar2) {
+                            if (b32Var2.z2 != mzaVar2) {
                                 return;
                             }
                             iz izVar2 = izVar;
                             izVar2.m = false;
                             izVar2.o = 0.0f;
                             b32Var2.I1.setTranslationY(0.0f);
-                            b32Var2.I1.u();
+                            b32Var2.I1.v();
                             b32Var2.d.invalidate();
                             es0Var.run();
                             p22Var2.setTranslationY(0.0f);
                             b32Var2.u1();
                         }
                     });
-                    b32Var.z2 = jzaVar;
-                    jzaVar.h();
+                    b32Var.z2 = mzaVar;
+                    mzaVar.h();
                     return;
                 }
                 return;
             case 1:
-                bh9 bh9Var = (bh9) obj3;
+                eh9 eh9Var = (eh9) obj3;
                 cd2 cd2Var = (cd2) obj4;
                 View view = (View) obj2;
                 if (view instanceof yd2) {
                     ((yd2) view).getTransitionParams().i = false;
                 }
                 ((ViewPropertyAnimator) obj).setListener(null);
-                if (cd2Var.y.remove(bh9Var)) {
-                    cd2Var.u(bh9Var);
+                if (cd2Var.y.remove(eh9Var)) {
+                    cd2Var.u(eh9Var);
                     cd2Var.G();
                     return;
                 }
                 return;
             case 2:
-                ((bh9) obj2).a.setAlpha(1.0f);
+                ((eh9) obj2).a.setAlpha(1.0f);
                 ((AnimatorSet) obj).removeAllListeners();
-                mk3 mk3Var = (mk3) obj4;
+                nk3 nk3Var = (nk3) obj4;
                 rn3 rn3Var = (rn3) obj3;
-                mk3Var.d(rn3Var.a);
-                ArrayList arrayList = mk3Var.y;
+                nk3Var.d(rn3Var.a);
+                ArrayList arrayList = nk3Var.y;
                 arrayList.remove(rn3Var.a);
-                mk3Var.A();
-                mk3Var.d(rn3Var.b);
+                nk3Var.A();
+                nk3Var.d(rn3Var.b);
                 arrayList.remove(rn3Var.b);
-                mk3Var.A();
+                nk3Var.A();
                 return;
             case 3:
                 ((ViewPropertyAnimator) obj2).setListener(null);
@@ -133,11 +133,11 @@ public final class g22 extends AnimatorListenerAdapter {
                 view2.setTranslationY(0.0f);
                 view2.setScaleX(1.0f);
                 view2.setScaleY(1.0f);
-                jl4 jl4Var = (jl4) obj4;
-                bh9 bh9Var2 = (bh9) obj3;
-                jl4Var.d(bh9Var2);
-                jl4Var.A.remove(bh9Var2);
-                jl4Var.G();
+                ll4 ll4Var = (ll4) obj4;
+                eh9 eh9Var2 = (eh9) obj3;
+                ll4Var.d(eh9Var2);
+                ll4Var.A.remove(eh9Var2);
+                ll4Var.G();
                 return;
             case 4:
                 Runnable runnable = (Runnable) obj;
@@ -173,17 +173,17 @@ public final class g22 extends AnimatorListenerAdapter {
                 profileActivity.fragmentView.invalidate();
                 return;
             case 5:
-                ((nsa) obj4).L1 = false;
+                ((qsa) obj4).L1 = false;
                 View view3 = (View) obj3;
                 if (view3.getParent() != null) {
-                    ((gra) obj2).removeView(view3);
+                    ((kra) obj2).removeView(view3);
                     ((Bitmap) obj).recycle();
                     return;
                 }
                 return;
             default:
-                fwc fwcVar = (fwc) obj4;
-                TextView[] textViewArr = fwcVar.a;
+                nwc nwcVar = (nwc) obj4;
+                TextView[] textViewArr = nwcVar.a;
                 View view4 = (View) obj3;
                 view4.setVisibility(8);
                 view4.setAlpha(1.0f);
@@ -200,16 +200,16 @@ public final class g22 extends AnimatorListenerAdapter {
                 if (runnable2 != null) {
                     runnable2.run();
                 }
-                fwcVar.f = false;
-                CharSequence charSequence = fwcVar.e;
+                nwcVar.f = false;
+                CharSequence charSequence = nwcVar.e;
                 if (charSequence != null) {
                     if (charSequence.equals("timer")) {
-                        fwcVar.e(true);
+                        nwcVar.e(true);
                     } else {
-                        textViewArr[1].setText(fwcVar.e);
-                        fwcVar.a(textViewArr[0], textViewArr[1], new koc(this, (byte) 21));
+                        textViewArr[1].setText(nwcVar.e);
+                        nwcVar.a(textViewArr[0], textViewArr[1], new roc(this, (byte) 21));
                     }
-                    fwcVar.e = null;
+                    nwcVar.e = null;
                     return;
                 }
                 return;

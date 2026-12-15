@@ -1,25 +1,16 @@
 package defpackage;
-public final class d7f extends f6f {
-    @Override
-    public final void a(t2f t2fVar, t2f t2fVar2, long j) {
-        q4f q4fVar = (q4f) pff.l(t2fVar, j);
-        q4f q4fVar2 = (q4f) pff.l(t2fVar2, j);
-        int size = q4fVar.size();
-        int size2 = q4fVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!q4fVar.zza()) {
-                q4fVar = q4fVar.zza(size2 + size);
-            }
-            q4fVar.addAll(q4fVar2);
-        }
-        if (size > 0) {
-            q4fVar2 = q4fVar;
-        }
-        pff.d(j, t2fVar, q4fVar2);
-    }
 
-    @Override
-    public final void b(long j, Object obj) {
-        ((q4f) pff.l(obj, j)).zzb();
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+public abstract class d7f {
+    public static fn8 a;
+
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 26 || !context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") || ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) != 0) {
+            return false;
+        }
+        return true;
     }
 }

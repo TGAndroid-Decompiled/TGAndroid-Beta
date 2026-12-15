@@ -6,8 +6,8 @@ import android.os.Parcel;
 import android.os.SystemClock;
 import java.io.ByteArrayOutputStream;
 import java.util.concurrent.Semaphore;
-public final class w extends Binder implements tr5 {
-    public final hbd a;
+public final class w extends Binder implements vr5 {
+    public final qbd a;
     public final WidgetSandboxBackend b;
     public volatile long c;
     public final ByteArrayOutputStream d;
@@ -16,14 +16,14 @@ public final class w extends Binder implements tr5 {
     public long i;
     public final x j;
 
-    public w(x xVar, hbd hbdVar, WidgetSandboxBackend widgetSandboxBackend) {
+    public w(x xVar, qbd qbdVar, WidgetSandboxBackend widgetSandboxBackend) {
         this.j = xVar;
         attachInterface(this, "org.telegram.utils.twidget.IWidgetEngineCallback");
         this.d = new ByteArrayOutputStream();
         this.e = new Semaphore(4);
         this.f = 2000.0d;
         this.i = SystemClock.elapsedRealtime();
-        this.a = hbdVar;
+        this.a = qbdVar;
         this.b = widgetSandboxBackend;
     }
 
@@ -34,7 +34,7 @@ public final class w extends Binder implements tr5 {
 
     @Override
     public final void E(final int i, final int i2, final byte[] bArr) {
-        a(new gbd() {
+        a(new pbd() {
             @Override
             public final Object run() {
                 w wVar = w.this;
@@ -46,7 +46,7 @@ public final class w extends Binder implements tr5 {
 
     @Override
     public final void I(byte[] bArr) {
-        a(new a7d(this, bArr));
+        a(new k7d(this, bArr));
     }
 
     @Override
@@ -62,14 +62,14 @@ public final class w extends Binder implements tr5 {
         a(new q(this, i, (byte) 0));
     }
 
-    public final Object a(gbd gbdVar) {
+    public final Object a(pbd pbdVar) {
         if (this.a.w == 0) {
             this.a.w = Binder.getCallingPid();
         }
         if (this.e.tryAcquire()) {
             try {
                 if (this.j.i.tryAcquire()) {
-                    Object run = gbdVar.run();
+                    Object run = pbdVar.run();
                     this.j.i.release();
                     return run;
                 }
@@ -77,7 +77,7 @@ public final class w extends Binder implements tr5 {
             } finally {
             }
         } else {
-            irb.b("Widget engine: too many calls at once");
+            prb.b("Widget engine: too many calls at once");
             return null;
         }
     }
@@ -98,7 +98,7 @@ public final class w extends Binder implements tr5 {
 
     @Override
     public final byte[] n(final int i, final int i2, final int i3, final int i4, final int i5) {
-        return (byte[]) a(new gbd() {
+        return (byte[]) a(new pbd() {
             @Override
             public final Object run() {
                 return w.this.b.canvasRead(i, i2, i3, i4, i5);
@@ -193,7 +193,7 @@ public final class w extends Binder implements tr5 {
 
     @Override
     public final void p(final byte[] bArr, final byte[] bArr2, final double d, final int i, final int i2, final float f, final float f2, final int i3, final int i4) {
-        a(new gbd() {
+        a(new pbd() {
             @Override
             public final Object run() {
                 int i5;
@@ -212,7 +212,7 @@ public final class w extends Binder implements tr5 {
                         return null;
                     }
                 }
-                ei6.j("Frame size");
+                gi6.j("Frame size");
                 return null;
             }
         });
@@ -220,7 +220,7 @@ public final class w extends Binder implements tr5 {
 
     @Override
     public final float[] q(final int i, final byte[] bArr, final float f, final int i2, final boolean z, final byte[] bArr2) {
-        return (float[]) a(new gbd() {
+        return (float[]) a(new pbd() {
             @Override
             public final Object run() {
                 return w.this.b.defineFont(i, bArr, f, i2, z, bArr2);

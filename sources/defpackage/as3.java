@@ -1,19 +1,8 @@
 package defpackage;
+public abstract class as3 {
+    public static final mf3 a = mf3.d;
 
-import java.util.concurrent.ScheduledFuture;
-public final class as3 implements bs3 {
-    public final ScheduledFuture a;
-
-    public as3(ScheduledFuture scheduledFuture) {
-        this.a = scheduledFuture;
-    }
-
-    @Override
-    public final void dispose() {
-        this.a.cancel(false);
-    }
-
-    public final String toString() {
-        return "DisposableFutureHandle[" + this.a + ']';
+    static {
+        int i = uic.c;
     }
 }

@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 public final class r62 implements Runnable {
-    public final byte a = 0;
+    public final byte a = 1;
     public final int b;
     public final byte c;
     public final Object d;
@@ -15,8 +15,8 @@ public final class r62 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public r62(zs5 zs5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = zs5Var;
+    public r62(bt5 bt5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = bt5Var;
         this.e = file;
         this.f = str;
         this.b = i;
@@ -29,10 +29,10 @@ public final class r62 implements Runnable {
         byte b;
         gw1 gw1Var;
         boolean z;
-        fg4 F;
+        hg4 F;
         int i;
         byte b2 = this.a;
-        xa7 xa7Var = null;
+        ab7 ab7Var = null;
         Object obj = this.h;
         Object obj2 = this.f;
         Object obj3 = this.e;
@@ -93,30 +93,30 @@ public final class r62 implements Runnable {
                 }
                 return;
             default:
-                zs5 zs5Var = (zs5) obj4;
+                bt5 bt5Var = (bt5) obj4;
                 File file = (File) obj3;
                 String str = (String) obj2;
-                zs5Var.getClass();
+                bt5Var.getClass();
                 int i2 = this.b;
-                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = uf4.F(obj)) != null)) {
-                    if (obj instanceof xa7) {
-                        xa7Var = (xa7) obj;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = wf4.F(obj)) != null)) {
+                    if (obj instanceof ab7) {
+                        ab7Var = (ab7) obj;
                     }
                     long j = F.a;
                     if (j >= 0) {
                         i = 1;
-                    } else if (bf2.V(ij7.s1(i2).M0(Long.valueOf(-j)))) {
+                    } else if (bf2.V(lj7.s1(i2).M0(Long.valueOf(-j)))) {
                         i = 4;
                     } else {
                         i = 2;
                     }
-                    if (f9f.d(i, F, xa7Var, i2)) {
+                    if (p9f.d(i, F, ab7Var, i2)) {
                         bm.e(file.toString());
                     }
                 }
-                ov7.f(i2).k(145, str, file);
-                pt5 pt5Var = zs5Var.b;
-                pt5Var.s.b(new sx2(pt5Var, str, this.c, file, (byte) 1));
+                rv7.f(i2).k(145, str, file);
+                rt5 rt5Var = bt5Var.b;
+                rt5Var.s.b(new sx2(rt5Var, str, this.c, file, (byte) 1));
                 return;
         }
     }

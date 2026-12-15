@@ -1,35 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-public final class lsa extends ksa {
-    public final msa H;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+public final class lsa extends ptc {
+    public final nsa h;
 
-    public lsa(msa msaVar, Context context, int i) {
-        super(msaVar.e, context, i, false);
-        this.H = msaVar;
+    public lsa(nsa nsaVar, bgb bgbVar, long j, int i) {
+        super(i, j, bgbVar);
+        this.h = nsaVar;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        msa msaVar = this.H;
-        nsa nsaVar = msaVar.e;
-        int i = msaVar.a;
-        int[] iArr = nsa.y2;
-        gra R = nsaVar.R(i);
-        if (R != null && R.n.getVisibility() == 0) {
-            msaVar.d.f();
-        }
-        if (R != null) {
-            cqa cqaVar = R.w;
-            rfb rfbVar = this.s;
-            if (rfbVar != null && (rfbVar.k() || (nsaVar.f0() && this.s.g() > 0))) {
-                z = true;
+    public final void a(ArrayList arrayList) {
+        tpa tpaVar;
+        ab7 messageObject;
+        nsa nsaVar = this.h;
+        qsa qsaVar = nsaVar.G;
+        int i = 0;
+        while (true) {
+            kra[] kraVarArr = qsaVar.n0;
+            if (i < kraVarArr.length) {
+                tpa tpaVar2 = kraVarArr[i].h;
+                if (tpaVar2 != null && tpaVar2.getAdapter() == nsaVar) {
+                    tpaVar = qsaVar.n0[i].h;
+                    break;
+                }
+                i++;
             } else {
-                z = false;
+                tpaVar = null;
+                break;
             }
-            cqaVar.e(z, true);
         }
+        if (tpaVar != null) {
+            for (int i2 = 0; i2 < tpaVar.getChildCount(); i2++) {
+                View childAt = tpaVar.getChildAt(i2);
+                if ((childAt instanceof tsa) && (messageObject = ((tsa) childAt).getMessageObject()) != null && messageObject.y4()) {
+                    arrayList.add(Integer.valueOf(messageObject.l.id));
+                }
+            }
+        }
+    }
+
+    @Override
+    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        TL_stories.StoryItem storyItem;
+        ufb ufbVar = this.h.s;
+        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
+        ufbVar.getClass();
+        if (arrayList != null && arrayList2 != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Integer num = (Integer) arrayList.get(i);
+                num.getClass();
+                if (i >= arrayList2.size()) {
+                    break;
+                }
+                TL_stories.StoryViews storyViews = arrayList2.get(i);
+                ab7 ab7Var = (ab7) ufbVar.j.get(num);
+                if (ab7Var != null && (storyItem = ab7Var.l) != null) {
+                    storyItem.views = storyViews;
+                    z = true;
+                }
+            }
+            if (z) {
+                ufbVar.x();
+            }
+        }
+        return true;
     }
 }

@@ -1,18 +1,7 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-public final class vnb {
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-
-    public vnb(Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-    }
+public final class vnb extends x9f {
+    public static final vnb b = new x9f();
+    public static final vnb c = new x9f();
+    public static final vnb d = new x9f();
+    public static final vnb e = new x9f();
 }

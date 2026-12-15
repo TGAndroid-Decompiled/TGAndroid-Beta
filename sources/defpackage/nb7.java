@@ -1,34 +1,29 @@
 package defpackage;
 public final class nb7 implements Runnable {
     public final byte a;
-    public final ob7 b;
+    public final wb7 b;
 
-    public nb7(ob7 ob7Var, byte b) {
+    public nb7(wb7 wb7Var, byte b) {
         this.a = b;
-        this.b = ob7Var;
+        this.b = wb7Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ob7 ob7Var = this.b;
+        wb7 wb7Var = this.b;
         switch (b) {
             case 0:
-                if (ob7Var.W != -1) {
-                    ov7.f(ob7Var.Y.d0.x).j(ob7Var.W);
-                    ob7Var.W = -1;
+                boolean z = wb7Var.d0.d.r;
+                cv cvVar = wb7Var.f;
+                if (z) {
+                    cvVar.C0(-cvVar.computeVerticalScrollOffset(), 250, cd2.V);
                     return;
                 }
-                return;
-            case 1:
-                ob7Var.Y.i();
+                cvVar.C0(cvVar.computeVerticalScrollRange() - (cvVar.computeVerticalScrollExtent() + cvVar.computeVerticalScrollOffset()), 250, cd2.V);
                 return;
             default:
-                if (ob7Var.W != -1) {
-                    ov7.f(ob7Var.Y.d0.x).j(ob7Var.W);
-                    ob7Var.W = -1;
-                    return;
-                }
+                wb7Var.g(true, false);
                 return;
         }
     }

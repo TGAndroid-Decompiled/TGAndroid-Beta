@@ -1,33 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class l38 extends View {
-    public final Paint a;
-    public float b;
+import java.util.ArrayList;
+public final class l38 implements Runnable {
+    public final byte a;
+    public final n38 b;
 
-    public l38(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(2.0f));
+    public l38(n38 n38Var, byte b) {
+        this.a = b;
+        this.b = n38Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(-5.33f, -7.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(-5.33f, 0.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    public final void run() {
+        byte b = this.a;
+        n38 n38Var = this.b;
+        switch (b) {
+            case 0:
+                n38Var.invalidate();
+                n38Var.b();
+                return;
+            default:
+                ArrayList arrayList = n38Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((db9) obj).y(true);
+                }
+                arrayList.clear();
+                return;
+        }
     }
 }

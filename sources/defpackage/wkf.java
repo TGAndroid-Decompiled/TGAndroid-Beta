@@ -1,41 +1,30 @@
 package defpackage;
-public final class wkf extends buf {
-    private static final wkf zzb;
-    private int zzd;
-    private long zzf;
-    private long zzg;
-    private int zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zze = "";
-    private juf zzh = xvf.d;
-    private String zzk = "";
+
+import android.content.Context;
+import android.util.Log;
+public abstract class wkf {
+    public static final d3e a;
+    public static final d3e b;
+    public static Context c;
 
     static {
-        wkf wkfVar = new wkf();
-        zzb = wkfVar;
-        buf.e(wkf.class, wkfVar);
+        new d3e(m2f.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
+        new d3e(m2f.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
+        new d3e(m2f.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
+        new d3e(m2f.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
+        a = new d3e(m2f.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
+        b = new d3e(m2f.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
     }
 
-    @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new auf(zzb);
+    public static synchronized void a(Context context) {
+        synchronized (wkf.class) {
+            if (c == null) {
+                if (context != null) {
+                    c = context.getApplicationContext();
                 }
-                return new wkf();
+                return;
             }
-            return new yvf(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", tkf.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
+            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
         }
-        return (byte) 1;
     }
 }

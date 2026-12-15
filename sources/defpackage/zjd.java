@@ -1,26 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-public final class zjd implements zrd, rv3, et2, fuf {
-    @Override
-    public final Object H(mo2 mo2Var) {
-        return new ti9(mo2Var.e(kle.class));
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+public abstract class zjd {
+    public static final vi0 a = new vi0("GoogleSignInCommon", new String[0]);
+
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return tv3.d(context, str, z);
-    }
-
-    @Override
-    public final int b(Context context, String str) {
-        return tv3.a(context, str);
-    }
-
-    @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public static void b(Context context) {
+        akd.P2(context).Q2();
+        Set<h65> set = h65.a;
+        synchronized (set) {
+        }
+        for (h65 h65Var : set) {
+            h65Var.e();
+        }
+        i65.a();
     }
 }

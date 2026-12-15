@@ -1,14 +1,14 @@
 package defpackage;
 public final class af9 {
-    public final h27 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
 
-    public af9(h27 h27Var, int i, int i2, boolean z) {
-        this.a = h27Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public af9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 }

@@ -19,12 +19,12 @@ public final class he implements Animation.AnimationListener {
                 ((je) obj).o1.setAlpha(0.0f);
                 return;
             case 1:
-                ((eq4) obj).f.post(new il4(this, (byte) 6));
+                ((gq4) obj).f.post(new kl4(this, (byte) 6));
                 return;
             default:
-                x17 x17Var = ((v17) obj).x;
-                x17Var.P = false;
-                x17Var.o();
+                a27 a27Var = ((y17) obj).x;
+                a27Var.P = false;
+                a27Var.o();
                 return;
         }
     }
@@ -42,13 +42,13 @@ public final class he implements Animation.AnimationListener {
             case 0:
                 return;
             case 1:
-                eq4 eq4Var = (eq4) obj;
-                eq4Var.i.setEnabled(false);
-                eq4Var.g.setVisibility(0);
-                eq4Var.h.setVisibility(0);
+                gq4 gq4Var = (gq4) obj;
+                gq4Var.i.setEnabled(false);
+                gq4Var.g.setVisibility(0);
+                gq4Var.h.setVisibility(0);
                 return;
             default:
-                ((v17) obj).x.P = true;
+                ((y17) obj).x.P = true;
                 return;
         }
     }

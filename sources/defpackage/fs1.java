@@ -21,7 +21,7 @@ public final class fs1 implements Runnable {
                     gw1Var.ja = -1;
                 }
                 if (o21.a) {
-                    zf4.b("chatItemAnimator enable notifications");
+                    bg4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;
@@ -33,7 +33,7 @@ public final class fs1 implements Runnable {
                     gw1Var2.ja = -1;
                 }
                 if (o21.a) {
-                    zf4.b("chatItemAnimator enable notifications");
+                    bg4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;

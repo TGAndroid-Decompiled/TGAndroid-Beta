@@ -1,4 +1,8 @@
 package defpackage;
 public interface hq4 {
-    Object g(iq4 iq4Var, qz2 qz2Var);
+    void a(int i, int i2, int i3);
+
+    void b(int i, int i2, int i3);
+
+    int c(int i, int i2);
 }

@@ -1,32 +1,46 @@
 package defpackage;
+public final class cmd extends kmd {
+    public final transient int r;
+    public final transient int s;
+    public final kmd w;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class cmd extends c4 {
-    public static final Parcelable.Creator<cmd> CREATOR = new dkd((byte) 18);
-    public final String a;
-
-    public cmd(String str) {
-        z6f.h(str);
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof cmd)) {
-            return false;
-        }
-        return this.a.equals(((cmd) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public cmd(kmd kmdVar, int i, int i2) {
+        super((byte) 2);
+        this.w = kmdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.s(parcel, r);
+    public final Object get(int i) {
+        plf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final kmd subList(int i, int i2) {
+        plf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

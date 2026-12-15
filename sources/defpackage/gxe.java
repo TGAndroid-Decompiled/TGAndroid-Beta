@@ -1,17 +1,19 @@
 package defpackage;
-public final class gxe implements cz7 {
-    public static final gxe a = new Object();
 
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gxe extends c4 {
+    public static final Parcelable.Creator<gxe> CREATOR = new hxe((byte) 6);
+    public final byte[] a;
+
+    public gxe(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.c(parcel, 2, this.a);
+        m9f.s(parcel, r);
     }
 }

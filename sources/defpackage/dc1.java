@@ -21,13 +21,13 @@ public final class dc1 implements SurfaceTexture.OnFrameAvailableListener {
                 ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
                 return;
             case 1:
-                ((pj4) obj).b(false, true, true);
+                ((rj4) obj).b(false, true, true);
                 return;
             case 2:
-                iy9 iy9Var = (iy9) obj;
-                synchronized (iy9Var.b) {
-                    iy9Var.m = true;
-                    iy9Var.b.notifyAll();
+                ly9 ly9Var = (ly9) obj;
+                synchronized (ly9Var.b) {
+                    ly9Var.m = true;
+                    ly9Var.b.notifyAll();
                 }
                 return;
             default:

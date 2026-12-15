@@ -1,101 +1,75 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 public final class b85 implements Runnable {
     public final byte a;
-    public final c b;
-    public final boolean[] c;
-    public final jmc d;
-    public final bb5 e;
+    public final qmc b;
 
-    public b85(c cVar, boolean[] zArr, jmc jmcVar, bb5 bb5Var, byte b) {
-        this.a = b;
-        this.b = cVar;
-        this.c = zArr;
-        this.d = jmcVar;
-        this.e = bb5Var;
+    public b85(c cVar, qmc qmcVar) {
+        this.a = (byte) 0;
+        this.b = qmcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        bb5 bb5Var = this.e;
-        final jmc jmcVar = this.d;
-        final boolean[] zArr = this.c;
-        c cVar = this.b;
+        qmc qmcVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine2 = cVar.b;
-                    if (walletEngine2 == null) {
-                        jmcVar.a(null, "NULL_ENGINE");
-                        return;
-                    } else {
-                        walletEngine2.previewTonConnect(bb5Var, new jmc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                byte b2 = r1;
-                                jmc jmcVar2 = jmcVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b2) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            jmcVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            jmcVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                }
+                c.m("getSecretPhrase: password request closed without a result");
+                qmcVar.a(null, "WALLET_SEND_CANCELLED");
+                return;
+            case 1:
+                qmcVar.a(null, "CANCELLED");
+                return;
+            case 2:
+                qmcVar.a(null, "EMPTY");
+                return;
+            case 3:
+                qmcVar.a(Boolean.FALSE, null);
+                return;
+            case 4:
+                qmcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                return;
+            case 5:
+                qmcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                return;
+            case 6:
+                bg4.b("StarsController.buy onCanceled");
+                bm.f3(new b85(qmcVar, (byte) 3));
+                return;
+            case 7:
+                qmcVar.a(null, Boolean.FALSE);
+                return;
+            case 8:
+                qmcVar.a(null, "Wallet engine is closed");
+                return;
+            case 9:
+                qmcVar.a(null, "NO_WALLET_ENGINE");
+                return;
+            case 10:
+                qmcVar.a(null, "NO_WALLET_ENGINE");
+                return;
+            case 11:
+                qmcVar.a(null, "Recovery phrase is required");
+                return;
+            case 12:
+                qmcVar.a(null, "Transaction hash is required");
+                return;
+            case 13:
+                qmcVar.a(null, "NO_WALLET_ENGINE");
+                return;
+            case 14:
+                qmcVar.a(null, "NO_WALLET_ENGINE");
                 return;
             default:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine22 = cVar.b;
-                    if (walletEngine22 == null) {
-                        jmcVar.a(null, "NULL_ENGINE");
-                        return;
-                    } else {
-                        walletEngine22.previewTonConnect(bb5Var, new jmc() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                byte b2 = r1;
-                                jmc jmcVar2 = jmcVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b2) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            jmcVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            jmcVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                }
+                qmcVar.a(null, "NO_WALLET_ENGINE");
                 return;
         }
+    }
+
+    public b85(qmc qmcVar, byte b) {
+        this.a = b;
+        this.b = qmcVar;
     }
 }

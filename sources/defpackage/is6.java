@@ -1,37 +1,6 @@
 package defpackage;
-
-import j$.util.Objects;
-public final class is6 implements Comparable {
-    public final long a;
-    public final long b;
-    public final long c;
-
-    public is6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((is6) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof is6)) {
-            return false;
-        }
-        is6 is6Var = (is6) obj;
-        if (this.a == is6Var.a && this.b == is6Var.b && this.c == is6Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
-    }
+public final class is6 {
+    public int a;
+    public int b = 5;
+    public long c;
 }

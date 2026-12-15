@@ -1,55 +1,60 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import org.telegram.messenger.WearAuthListenerService;
-public final class aif extends Handler {
-    public boolean a;
-    public final hff b;
-    public final WearAuthListenerService c;
-
-    public aif(WearAuthListenerService wearAuthListenerService, Looper looper) {
-        super(looper);
-        this.c = wearAuthListenerService;
-        this.b = new Object();
-    }
-
-    public final synchronized void a(String str) {
-        if (!this.a) {
-            return;
-        }
-        if (Log.isLoggable("WearableLS", 2)) {
-            String valueOf = String.valueOf(this.c.a);
-            Log.v("WearableLS", "unbindService: " + str + ", " + valueOf);
-        }
-        try {
-            this.c.unbindService(this.b);
-        } catch (RuntimeException e) {
-            Log.e("WearableLS", "Exception when unbinding from local service", e);
-        }
-        this.a = false;
-    }
-
-    @Override
-    public final void dispatchMessage(Message message) {
-        synchronized (this) {
-            if (!this.a) {
-                if (Log.isLoggable("WearableLS", 2)) {
-                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class aif {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String sb;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = ct8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
                 }
-                WearAuthListenerService wearAuthListenerService = this.c;
-                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
-                this.a = true;
             }
+            objArr[i2] = sb;
+            i2++;
         }
-        try {
-            super.dispatchMessage(message);
-        } finally {
-            if (!hasMessages(0)) {
-                a("dispatch");
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
             }
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
+        sb2.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

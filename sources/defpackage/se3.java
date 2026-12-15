@@ -36,7 +36,7 @@ public final class se3 extends AnimatorListenerAdapter {
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                bh9 bh9Var = te3Var.a;
+                eh9 eh9Var = te3Var.a;
                 ve3Var.O();
                 ve3Var.d(te3Var.a);
                 ve3Var.B.remove(te3Var.a);
@@ -51,7 +51,7 @@ public final class se3 extends AnimatorListenerAdapter {
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                bh9 bh9Var2 = te3Var.b;
+                eh9 eh9Var2 = te3Var.b;
                 ve3Var.O();
                 ve3Var.d(te3Var.b);
                 ve3Var.B.remove(te3Var.b);
@@ -64,10 +64,10 @@ public final class se3 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                bh9 bh9Var = this.b.a;
+                eh9 eh9Var = this.b.a;
                 return;
             default:
-                bh9 bh9Var2 = this.b.b;
+                eh9 eh9Var2 = this.b.b;
                 return;
         }
     }

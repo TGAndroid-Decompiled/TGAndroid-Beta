@@ -1,13 +1,15 @@
 package defpackage;
 
-import android.transition.Transition;
 import android.widget.PopupWindow;
-public abstract class v87 {
-    public static void a(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setEnterTransition(transition);
+public final class v87 implements PopupWindow.OnDismissListener {
+    public final x87 a;
+
+    public v87(x87 x87Var) {
+        this.a = x87Var;
     }
 
-    public static void b(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setExitTransition(transition);
+    @Override
+    public final void onDismiss() {
+        this.a.c();
     }
 }

@@ -1,31 +1,84 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public class cs4 extends CharacterStyle implements UpdateAppearance {
-    public int a;
-    public int b;
-    public float c;
-    public final rxb d;
+import android.os.Bundle;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public final class cs4 {
+    public final byte a;
+    public final List b;
+    public final boolean c;
 
-    public cs4(int i, rxb rxbVar) {
-        this.c = 1.0f;
-        this.b = i;
-        this.d = rxbVar;
+    public cs4(ArrayList arrayList, boolean z) {
+        this.a = (byte) 1;
+        if (arrayList.isEmpty()) {
+            this.b = Collections.EMPTY_LIST;
+        } else {
+            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
+        }
+        this.c = z;
     }
 
-    @Override
-    public void updateDrawState(TextPaint textPaint) {
-        this.a = vxb.p1(this.c, vxb.u0(this.b, this.d));
-        int color = textPaint.getColor();
-        int i = this.a;
-        if (color != i) {
-            textPaint.setColor(i);
+    public static cs4 a(Bundle bundle) {
+        i17 i17Var;
+        if (bundle == null) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
+        if (parcelableArrayList != null) {
+            for (int i = 0; i < parcelableArrayList.size(); i++) {
+                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
+                if (bundle2 != null) {
+                    i17Var = new i17(bundle2);
+                } else {
+                    i17Var = null;
+                }
+                arrayList.add(i17Var);
+            }
+        }
+        return new cs4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
+                List list = this.b;
+                sb.append(Arrays.toString(list.toArray()));
+                sb.append(", isValid=");
+                int size = list.size();
+                boolean z = false;
+                int i = 0;
+                while (true) {
+                    if (i < size) {
+                        i17 i17Var = (i17) list.get(i);
+                        if (i17Var != null && i17Var.e()) {
+                            i++;
+                        }
+                    } else {
+                        z = true;
+                    }
+                }
+                sb.append(z);
+                sb.append(" }");
+                return sb.toString();
+            default:
+                return super.toString();
         }
     }
 
-    public cs4(int i) {
-        this(i, null);
+    public cs4() {
+        this.a = (byte) 0;
+        this.c = true;
+        this.b = Collections.singletonList(null);
+    }
+
+    public cs4(ArrayList arrayList) {
+        this.a = (byte) 0;
+        this.c = false;
+        this.b = arrayList;
     }
 }

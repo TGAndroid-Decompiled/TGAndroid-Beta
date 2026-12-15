@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class rte {
-    public boolean a(int i, int i2) {
-        return true;
+public final class rte implements fz7 {
+    public static final rte a = new Object();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
     }
 
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

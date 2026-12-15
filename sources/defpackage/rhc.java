@@ -1,147 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class rhc extends wcf {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class rhc extends d6 {
+    public final thc a;
 
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
+    public rhc(thc thcVar) {
+        this.a = thcVar;
     }
 
     @Override
-    public final Typeface a(Context context, xr4 xr4Var, Resources resources, int i) {
-        Object obj;
-        yr4[] yr4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            for (yr4 yr4Var : xr4Var.a) {
-                int i2 = yr4Var.f;
-                File c2 = xcf.c(context);
-                if (c2 != null) {
-                    try {
-                        if (xcf.a(c2, resources, i2)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
-                                }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, yr4Var.e, yr4Var.b, yr4Var.c)) {
-                            }
-                        }
-                    } finally {
-                        c2.delete();
-                    }
-                }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
+    public final void b(int i) {
+        String M0;
+        fr5 fr5Var;
+        thc thcVar = this.a;
+        if (i == -1) {
+            if (thcVar.J >= 0) {
+                fr5Var = ((e) thcVar).parentLayout;
+                if (fr5Var.getFragmentStack().size() == 1) {
+                    thcVar.I0();
+                    return;
                 }
             }
-            return g(obj);
-        }
-        return null;
-    }
-
-    @Override
-    public final Typeface b(Context context, bs4[] bs4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            int i2 = 0;
-            iva ivaVar = new iva(0);
-            int length = bs4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    bs4 bs4Var = bs4VarArr[i2];
-                    Uri uri = bs4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) ivaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = xcf.d(context, uri);
-                        ivaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, bs4Var.b, bs4Var.c, bs4Var.d)) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
-                }
+            thcVar.finishFragment();
+        } else if (i == 2) {
+            thcVar.D0();
+        } else if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(thcVar.getParentActivity());
+            TL_account.Password password = thcVar.U;
+            if (password != null && password.has_password) {
+                M0 = hi6.M0(2131752561, null);
+            } else {
+                M0 = hi6.M0(2131752553, null);
+            }
+            String M02 = hi6.M0(2131752560, null);
+            String M03 = hi6.M0(2131754946, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.U = M0;
+            deVar.S = M02;
+            alertDialog$Builder.j(M03, new d3c(this, (byte) 4));
+            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+            thcVar.showDialog(deVar);
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                ezb.X(textView, cyb.k7, null);
             }
         }
-        return null;
     }
 }

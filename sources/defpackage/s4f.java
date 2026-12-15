@@ -1,59 +1,37 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
+import android.content.Context;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
 public abstract class s4f {
-    public static lm7 a(MappedByteBuffer mappedByteBuffer) {
-        long j;
-        ByteBuffer duplicate = mappedByteBuffer.duplicate();
-        duplicate.order(ByteOrder.BIG_ENDIAN);
-        duplicate.position(duplicate.position() + 4);
-        int i = duplicate.getShort() & 65535;
-        if (i <= 100) {
-            duplicate.position(duplicate.position() + 6);
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    int i3 = duplicate.getInt();
-                    duplicate.position(duplicate.position() + 4);
-                    j = duplicate.getInt() & 4294967295L;
-                    duplicate.position(duplicate.position() + 4);
-                    if (1835365473 == i3) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    j = -1;
-                    break;
-                }
-            }
-            if (j != -1) {
-                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
-                duplicate.position(duplicate.position() + 12);
-                long j2 = duplicate.getInt() & 4294967295L;
-                for (int i4 = 0; i4 < j2; i4++) {
-                    int i5 = duplicate.getInt();
-                    long j3 = duplicate.getInt() & 4294967295L;
-                    duplicate.getInt();
-                    if (1164798569 == i5 || 1701669481 == i5) {
-                        duplicate.position((int) (j3 + j));
-                        ?? trbVar = new trb();
-                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
-                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                        trbVar.b = duplicate;
-                        trbVar.a = position;
-                        int i6 = position - duplicate.getInt(position);
-                        trbVar.c = i6;
-                        trbVar.d = trbVar.b.getShort(i6);
-                        return trbVar;
-                    }
-                }
-            }
-            tu3.d("Cannot read metadata.");
-            return null;
+    public static int a(Context context) {
+        boolean z;
+        int i;
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
+            z = true;
+        } else {
+            z = false;
         }
-        tu3.d("Cannot read metadata.");
-        return null;
+        TypedValue typedValue = new TypedValue();
+        Resources resources = context.getResources();
+        if (z) {
+            i = 2131165335;
+        } else {
+            i = 2131165334;
+        }
+        resources.getValue(i, typedValue, true);
+        int i2 = typedValue.type;
+        if (i2 == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
+        } else if (i2 == 6) {
+            int i3 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i3, i3);
+        } else {
+            return -2;
+        }
+        return (int) fraction;
     }
 }

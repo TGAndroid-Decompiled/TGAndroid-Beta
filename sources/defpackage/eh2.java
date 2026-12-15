@@ -25,7 +25,7 @@ public final class eh2 implements RequestDelegate {
                 bm.f3(new fk1(tL_error, (byte) 1));
                 return;
             case 3:
-                bm.f3(new ve7(tLObject, (byte) 1));
+                bm.f3(new ye7(tLObject, (byte) 1));
                 return;
             case 4:
                 RectF rectF = ProfileActivity.s7;

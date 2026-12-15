@@ -1,25 +1,23 @@
 package defpackage;
 public final class c1d implements Runnable {
     public final byte a;
-    public final f1d b;
+    public final d1d b;
 
-    public c1d(f1d f1dVar, byte b) {
+    public c1d(d1d d1dVar, byte b) {
         this.a = b;
-        this.b = f1dVar;
+        this.b = d1dVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        f1d f1dVar = this.b;
+        d1d d1dVar = this.b;
         switch (b) {
             case 0:
-                f1dVar.performClick();
+                bm.f3(new c1d(d1dVar, (byte) 1));
                 return;
             default:
-                f1dVar.h.invalidate();
-                f1dVar.n.invalidate();
-                f1dVar.e.invalidate();
+                d1dVar.a();
                 return;
         }
     }

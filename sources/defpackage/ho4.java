@@ -1,28 +1,54 @@
 package defpackage;
-public final class ho4 implements Runnable {
-    public final byte a;
-    public final mo4 b;
-    public final kq9 c;
 
-    public ho4(mo4 mo4Var, kq9 kq9Var, byte b) {
-        this.a = b;
-        this.b = mo4Var;
-        this.c = kq9Var;
+import android.os.Build;
+import android.util.SparseBooleanArray;
+public final class ho4 {
+    public final SparseBooleanArray a;
+
+    public ho4(SparseBooleanArray sparseBooleanArray) {
+        this.a = sparseBooleanArray;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        kq9 kq9Var = this.c;
-        mo4 mo4Var = this.b;
-        mo4Var.getClass();
-        switch (b) {
-            case 0:
-                bm.g3(new ho4(mo4Var, kq9Var, (byte) 1), 320L);
-                return;
-            default:
-                kq9Var.a(new sm3(mo4Var, (byte) 9));
-                return;
+    public final int a(int i) {
+        SparseBooleanArray sparseBooleanArray = this.a;
+        k7f.j(i, sparseBooleanArray.size());
+        return sparseBooleanArray.keyAt(i);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ho4) {
+                ho4 ho4Var = (ho4) obj;
+                SparseBooleanArray sparseBooleanArray = ho4Var.a;
+                int i = Build.VERSION.SDK_INT;
+                SparseBooleanArray sparseBooleanArray2 = this.a;
+                if (i < 24) {
+                    if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
+                        for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
+                            if (a(i2) == ho4Var.a(i2)) {
+                            }
+                        }
+                        return true;
+                    }
+                } else {
+                    return sparseBooleanArray2.equals(sparseBooleanArray);
+                }
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        SparseBooleanArray sparseBooleanArray = this.a;
+        if (i < 24) {
+            int size = sparseBooleanArray.size();
+            for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
+                size = (size * 31) + a(i2);
+            }
+            return size;
+        }
+        return sparseBooleanArray.hashCode();
     }
 }

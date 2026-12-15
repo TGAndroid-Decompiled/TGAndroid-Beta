@@ -1,55 +1,51 @@
 package defpackage;
-public final class cn4 extends spb implements ew4 {
-    public final byte a;
-    public byte b;
-    public Object c;
-    public final Object d;
 
-    public cn4(Object obj, Object obj2, qz2 qz2Var, byte b) {
-        super(2, qz2Var);
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+public abstract class cn4 {
+    public static ym4 a;
+
+    public static defpackage.vi0 a(android.content.Context r8, defpackage.doc r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn4.a(android.content.Context, doc):vi0");
     }
 
-    @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                return new cn4((dn4) this.c, (cka) obj2, qz2Var, (byte) 0);
-            case 1:
-                return new cn4((fta) this.c, (qia) obj2, qz2Var, (byte) 1);
-            default:
-                return new cn4((wha) obj2, qz2Var);
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
+            }
+            boolean z = false;
+            SubscriptionInfo subscriptionInfo = null;
+            int[] iArr = null;
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                if (subscriptionManager != null) {
+                    iArr = subscriptionManager.getSubscriptionIds(i);
+                }
+                if (iArr != null && iArr.length > 0) {
+                    return iArr[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    z = true;
+                }
+                if (z) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    if (subscriptionManager2 != null) {
+                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
+                    }
+                    if (subscriptionInfo != null) {
+                        return subscriptionInfo.getSubscriptionId();
+                    }
+                }
+            }
+            return -1;
+        } catch (Exception e) {
+            bg4.g(e, true);
+            return -1;
         }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fjc fjcVar = fjc.a;
-        l03 l03Var = (l03) obj;
-        qz2 qz2Var = (qz2) obj2;
-        switch (b) {
-            case 0:
-                return ((cn4) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
-            case 1:
-                return ((cn4) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
-            default:
-                return ((cn4) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
-        }
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn4.invokeSuspend(java.lang.Object):java.lang.Object");
-    }
-
-    public cn4(wha whaVar, qz2 qz2Var) {
-        super(2, qz2Var);
-        this.a = (byte) 2;
-        this.d = whaVar;
     }
 }

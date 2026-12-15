@@ -1,15 +1,45 @@
 package defpackage;
-public final class nm4 implements Runnable {
-    public final byte a;
-    public final om4 b;
+public final class nm4 {
+    public final String a;
+    public final String b;
 
-    public nm4(om4 om4Var, byte b) {
-        this.a = b;
-        this.b = om4Var;
+    public nm4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nm4.run():void");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof nm4)) {
+            return false;
+        }
+        nm4 nm4Var = (nm4) obj;
+        if (dy5.a(this.a, nm4Var.a) && dy5.a(this.b, nm4Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i2 = hashCode * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 + i;
+    }
+
+    public final String toString() {
+        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

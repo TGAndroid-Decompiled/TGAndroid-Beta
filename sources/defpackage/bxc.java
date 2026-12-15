@@ -1,33 +1,50 @@
 package defpackage;
-public final class bxc implements Runnable {
-    public final byte a;
-    public final gxc b;
-    public final int c;
 
-    public bxc(gxc gxcVar, int i, byte b) {
-        this.a = b;
-        this.b = gxcVar;
-        this.c = i;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class bxc extends View {
+    public final TextPaint a;
+    public final Paint b;
+    public final float c;
+    public final String d;
+    public volatile Bitmap e;
+
+    public bxc(Context context, String str) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(bm.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(bm.o());
+        this.c = textPaint.measureText(str);
+        this.d = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        gxc gxcVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new bxc(gxcVar, i, (byte) 2));
-                return;
-            case 1:
-                bm.f3(new bxc(gxcVar, i, (byte) 3));
-                return;
-            case 2:
-                gxcVar.c(i);
-                return;
-            default:
-                gxcVar.a(i);
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
         }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (z) {
+            Utilities.e.b(new roc(this, (byte) 23));
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

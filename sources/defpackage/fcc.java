@@ -1,18 +1,45 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-public final class fcc extends ShapeDrawable.ShaderFactory {
-    public final wr5 a;
+import java.util.Collections;
+import java.util.List;
+public final class fcc {
+    public static final String c;
+    public static final String d;
+    public final zbc a;
+    public final yu5 b;
 
-    public fcc(wr5 wr5Var) {
-        this.a = wr5Var;
+    static {
+        String str = nmc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override
-    public final Shader resize(int i, int i2) {
-        wr5 wr5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, wr5Var.a, wr5Var.b, Shader.TileMode.CLAMP);
+    public fcc(zbc zbcVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= zbcVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = zbcVar;
+        this.b = yu5.q(list);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && fcc.class == obj.getClass()) {
+            fcc fccVar = (fcc) obj;
+            if (this.a.equals(fccVar.a) && this.b.equals(fccVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public fcc(zbc zbcVar, int i) {
+        this(zbcVar, yu5.u(Integer.valueOf(i)));
     }
 }

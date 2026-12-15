@@ -23,11 +23,11 @@ public final class rf3 implements ThreadFactory {
                 thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
                 return thread;
             case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new n84(runnable, (byte) 0));
+                Thread newThread = Executors.defaultThreadFactory().newThread(new p84(runnable, (byte) 0));
                 newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
                 return newThread;
             default:
-                return ((ThreadFactory) obj).newThread(new j1a(runnable, (byte) 4));
+                return ((ThreadFactory) obj).newThread(new m1a(runnable, (byte) 4));
         }
     }
 

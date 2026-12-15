@@ -1,12 +1,44 @@
 package defpackage;
+public final class ppe extends gqe {
+    public final int d;
+    public final int e;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class ppe {
-    public static final ppe c = new ppe();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final pv2 a = new pv2((byte) 1);
+    public ppe(byte[] bArr, int i, int i2) {
+        super(bArr);
+        gqe.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
+    }
 
-    public final defpackage.hqe a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ppe.a(java.lang.Class):hqe");
+    @Override
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(ps9.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+        }
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.e;
+    }
+
+    @Override
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

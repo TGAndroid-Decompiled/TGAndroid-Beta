@@ -1,47 +1,72 @@
 package defpackage;
 
-import java.util.Arrays;
+import android.os.SystemClock;
+import j$.util.Objects;
 public final class ynb {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public boolean e;
+    public long f;
+    public final za0 g;
 
-    public ynb(r10 r10Var) {
-        this.a = r10Var.a;
-        this.b = r10Var.b;
-        this.c = r10Var.c;
+    public ynb(za0 za0Var, int i) {
+        this.g = za0Var;
+        this.a = i;
     }
 
-    public final urf a() {
-        mo2 mo2Var = new mo2((byte) 22, false);
-        Boolean bool = Boolean.FALSE;
-        mo2Var.b = bool;
-        mo2Var.c = Boolean.valueOf(this.a);
-        mo2Var.d = Boolean.valueOf(this.b);
-        mo2Var.e = bool;
-        mo2Var.f = Boolean.valueOf(this.c);
-        return new urf(mo2Var);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ynb) {
-                ynb ynbVar = (ynb) obj;
-                if (this.a == ynbVar.a && this.b == ynbVar.b && this.c == ynbVar.c && x5f.a(null, null)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a() {
+        Object l;
+        long j;
+        za0 za0Var = this.g;
+        e2c e2cVar = (e2c) za0Var.e;
+        yqb yqbVar = (yqb) za0Var.f;
+        q94 q94Var = (q94) za0Var.a;
+        h2c y0 = q94Var.y0();
+        if (y0.p()) {
+            l = null;
+        } else {
+            l = y0.l(q94Var.A());
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        Boolean valueOf = Boolean.valueOf(this.a);
-        Boolean valueOf2 = Boolean.valueOf(this.b);
-        Boolean valueOf3 = Boolean.valueOf(this.c);
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
+        int k0 = q94Var.k0();
+        int L = q94Var.L();
+        long n = q94Var.n();
+        if (l != null && k0 == -1) {
+            y0.g(l, e2cVar);
+            n -= nmc.i0(e2cVar.e);
+            j = nmc.i0(e2cVar.d);
+        } else if (k0 != -1) {
+            j = q94Var.getDuration();
+        } else {
+            j = -9223372036854775807L;
+        }
+        boolean k = q94Var.k();
+        if (k && j != -9223372036854775807L && n >= j) {
+            ((wqb) za0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.e;
+            int i = this.a;
+            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+                if (elapsedRealtime - this.f >= i) {
+                    ((l94) za0Var.c).a.t1(new c94(2, new aob(3, i), 1003));
+                    return;
+                }
+                return;
+            }
+            this.e = true;
+            this.f = elapsedRealtime;
+            this.b = l;
+            this.c = k0;
+            this.d = L;
+            yqbVar.g(3);
+            yqbVar.a.sendEmptyMessageDelayed(3, i);
+            return;
+        }
+        yqbVar.g(3);
+        if (k && j != -9223372036854775807L) {
+            yqbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil(((float) (j - n)) / q94Var.e().a));
+        }
+        this.e = false;
     }
 }

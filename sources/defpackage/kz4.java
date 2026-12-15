@@ -1,20 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class kz4 extends k53 {
-    public final Context e;
-    public a53 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final j43 i;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class kz4 implements iab {
+    public final bnc a;
+    public final TaskCompletionSource b;
 
-    public kz4(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new j43(this, new Handler(Looper.getMainLooper()), (byte) 4);
+    public kz4(bnc bncVar, TaskCompletionSource taskCompletionSource) {
+        this.a = bncVar;
+        this.b = taskCompletionSource;
+    }
+
+    @Override
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override
+    public final boolean b(rb0 rb0Var) {
+        if (rb0Var.b == 4 && !this.a.a(rb0Var)) {
+            String str = rb0Var.c;
+            if (str != null) {
+                this.b.setResult(new ib0(rb0Var.e, rb0Var.f, str));
+                return true;
+            }
+            xad.f("Null token");
+        }
+        return false;
     }
 }

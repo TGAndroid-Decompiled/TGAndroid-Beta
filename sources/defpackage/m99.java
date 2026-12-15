@@ -1,66 +1,41 @@
 package defpackage;
+public final class m99 {
+    public final Class a;
+    public final Class b;
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
-public final class m99 extends InputStream {
-    public int a;
-    public int b;
-    public final o99 c;
-
-    public m99(o99 o99Var, l99 l99Var) {
-        this.c = o99Var;
-        this.a = o99Var.d(l99Var.b + 4);
-        this.b = l99Var.c;
+    public m99(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr != null) {
-            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
-                int i3 = this.b;
-                if (i3 > 0) {
-                    if (i2 > i3) {
-                        i2 = i3;
-                    }
-                    int i4 = this.a;
-                    o99 o99Var = this.c;
-                    int d = o99Var.d(i4);
-                    int i5 = d + i2;
-                    int i6 = o99Var.b;
-                    RandomAccessFile randomAccessFile = o99Var.a;
-                    if (i5 <= i6) {
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i2);
-                    } else {
-                        int i7 = i6 - d;
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i7);
-                        randomAccessFile.seek(16L);
-                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-                    }
-                    this.a = o99Var.d(this.a + i2);
-                    this.b -= i2;
-                    return i2;
-                }
-                return -1;
+    public static m99 a(Class cls) {
+        return new m99(l99.class, cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && m99.class == obj.getClass()) {
+            m99 m99Var = (m99) obj;
+            if (this.b.equals(m99Var.b)) {
+                return this.a.equals(m99Var.a);
             }
-            throw new ArrayIndexOutOfBoundsException();
+            return false;
         }
-        oad.f("buffer");
-        return 0;
+        return false;
     }
 
-    @Override
-    public final int read() {
-        o99 o99Var = this.c;
-        RandomAccessFile randomAccessFile = o99Var.a;
-        if (this.b == 0) {
-            return -1;
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
+    }
+
+    public final String toString() {
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == l99.class) {
+            return cls.getName();
         }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = o99Var.d(this.a + 1);
-        this.b--;
-        return read;
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

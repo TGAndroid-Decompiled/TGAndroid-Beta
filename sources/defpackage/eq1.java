@@ -1,5 +1,5 @@
 package defpackage;
-public final class eq1 implements imc {
+public final class eq1 implements pmc {
     public final byte a;
     public final Object b;
     public final Object c;

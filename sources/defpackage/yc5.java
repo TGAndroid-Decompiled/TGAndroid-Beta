@@ -1,20 +1,39 @@
 package defpackage;
-public final class yc5 extends yp {
-    public final sf5 c;
 
-    public yc5(sf5 sf5Var) {
-        this.c = sf5Var;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class yc5 extends og9 {
+    public final uf5 a;
+
+    public yc5(uf5 uf5Var) {
+        this.a = uf5Var;
     }
 
     @Override
-    public final int i(int i) {
-        int size = this.c.c4.e.size();
-        if (size > 1 && size != 2) {
-            if (size != 3 || i == 0 || i == 1) {
-                return 3;
+    public final void d(Rect rect, View view, RecyclerView recyclerView, bh9 bh9Var) {
+        int i;
+        int T = RecyclerView.T(view);
+        if (T >= 0) {
+            rect.setEmpty();
+            pf5 pf5Var = this.a.E1;
+            int i2 = pf5Var.H;
+            if (T >= i2 && T < pf5Var.I) {
+                int i3 = T - i2;
+                if (uf5.q5) {
+                    i = 6;
+                } else {
+                    i = 2;
+                }
+                int i4 = i3 % i;
+                if (i4 == 0) {
+                    rect.right = bm.M(2.0f);
+                } else if (i4 == i - 1) {
+                    rect.left = bm.M(2.0f);
+                } else {
+                    rect.left = bm.M(1.0f);
+                }
             }
-            return 6;
         }
-        return 6;
     }
 }

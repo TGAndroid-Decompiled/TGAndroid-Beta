@@ -1,680 +1,103 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Point;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.AnimatedVectorDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.util.Size;
-import android.view.MenuItem;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AnimationSet;
-import android.view.animation.AnimationUtils;
-import android.view.animation.Interpolator;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-public final class eq4 {
-    public final Rect A = new Rect();
-    public final Point B = new Point();
-    public final int[] C = new int[2];
-    public final Region D = new Region();
-    public final int E;
-    public boolean F;
-    public boolean G;
-    public final Size H;
-    public Size I;
-    public Size J;
-    public MenuItem.OnMenuItemClickListener K;
-    public final h6 L;
-    public boolean M;
-    public boolean N;
-    public int O;
-    public int P;
-    public final gq4 Q;
-    public final Context a;
-    public final View b;
-    public final PopupWindow c;
-    public final int d;
-    public final int e;
-    public final RelativeLayout f;
-    public final jyb g;
-    public final cq4 h;
-    public final FrameLayout i;
-    public final View j;
-    public final zp4 k;
-    public final TextView l;
-    public final Drawable m;
-    public final Drawable n;
-    public final AnimatedVectorDrawable o;
-    public final AnimatedVectorDrawable p;
-    public final dq4 q;
-    public final bq4 r;
-    public final Interpolator s;
-    public final Interpolator t;
-    public final Interpolator u;
-    public final AnimatorSet v;
-    public final AnimatorSet w;
-    public final AnimatorSet x;
-    public final AnimationSet y;
-    public final AnimationSet z;
+import android.view.animation.PathInterpolator;
+import android.widget.ListView;
+public final class eq4 extends ListView {
+    public final gq4 a;
+    public final LinearGradient b;
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
 
-    public eq4(gq4 gq4Var, Context context, View view) {
-        float f;
-        float f2;
-        int i;
-        int i2;
-        int u0;
-        int i3;
-        this.Q = gq4Var;
-        new bx3(this, (byte) 7);
-        this.F = true;
-        this.L = new h6(this, (byte) 6);
-        this.P = -4;
-        this.b = view;
-        this.a = context;
-        rxb rxbVar = gq4Var.n;
-        int i4 = gq4Var.i;
-        RelativeLayout relativeLayout = new RelativeLayout(context);
-        ViewGroup.MarginLayoutParams marginLayoutParams = new ViewGroup.MarginLayoutParams(-2, -2);
-        int M = bm.M(20.0f);
-        marginLayoutParams.rightMargin = M;
-        marginLayoutParams.topMargin = M;
-        marginLayoutParams.leftMargin = M;
-        marginLayoutParams.bottomMargin = M;
-        relativeLayout.setLayoutParams(marginLayoutParams);
-        relativeLayout.setElevation(bm.M(1.0f));
-        relativeLayout.setFocusable(true);
-        relativeLayout.setFocusableInTouchMode(true);
-        tm0 tm0Var = gq4Var.o;
-        if (tm0Var != null) {
-            rm0 c = tm0Var.c(relativeLayout, null, true);
-            xm0 xm0Var = new xm0(rxbVar);
-            f = 1.0f;
-            f2 = 12.0f;
-            xm0Var.e = new g10((byte) 18);
-            xm0Var.d(687865855, 687865855);
-            xm0Var.c(352321535, 352321535);
-            float O = bm.O(0.6666667f);
-            float O2 = bm.O(0.6666667f);
-            xm0Var.f = O;
-            xm0Var.h = O2;
-            c.q(xm0Var);
-            c.s(bm.M(12.0f));
-            relativeLayout.setBackground(c);
-        } else {
-            f = 1.0f;
-            f2 = 12.0f;
-            GradientDrawable gradientDrawable = new GradientDrawable();
-            gradientDrawable.setShape(0);
-            float M2 = bm.M(12.0f);
-            gradientDrawable.setCornerRadii(new float[]{M2, M2, M2, M2, M2, M2, M2, M2});
-            if (i4 == 0) {
-                i = vxb.b5;
-            } else {
-                if (i4 == 2) {
-                    gradientDrawable.setColor(-115203550);
-                } else if (i4 == 1) {
-                    i = vxb.X5;
-                }
-                i = -1;
-            }
-            if (i >= 0) {
-                gradientDrawable.setColor(-1);
-            }
-            relativeLayout.setBackground(gradientDrawable);
-            if (i >= 0) {
-                xyb.x(relativeLayout, gradientDrawable, i, rxbVar, PorterDuff.Mode.SRC_IN);
-            }
-        }
-        relativeLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
-        relativeLayout.setClipToOutline(true);
-        this.f = relativeLayout;
-        h7 h7Var = new h7(relativeLayout.getContext());
-        PopupWindow popupWindow = new PopupWindow(h7Var);
-        popupWindow.setClippingEnabled(false);
-        popupWindow.setAnimationStyle(0);
-        popupWindow.setBackgroundDrawable(new ColorDrawable(0));
-        popupWindow.setSplitTouchEnabled(true);
-        relativeLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
-        h7Var.addView(relativeLayout);
-        this.c = popupWindow;
-        this.d = bm.M(16.0f);
-        this.e = bm.M(8.0f);
-        this.E = bm.M(48.0f);
-        int M3 = bm.M(8.0f);
-        this.r = new bq4();
-        this.s = AnimationUtils.loadInterpolator(context, 17563661);
-        this.t = AnimationUtils.loadInterpolator(context, 17563662);
-        this.u = AnimationUtils.loadInterpolator(context, 17563663);
-        Drawable mutate = context.getDrawable(2131231218).mutate();
-        this.m = mutate;
-        mutate.setAutoMirrored(true);
-        Drawable mutate2 = context.getDrawable(2131231216).mutate();
-        this.n = mutate2;
-        mutate2.setAutoMirrored(true);
-        AnimatedVectorDrawable animatedVectorDrawable = (AnimatedVectorDrawable) context.getDrawable(2131231217).mutate();
-        this.o = animatedVectorDrawable;
-        animatedVectorDrawable.setAutoMirrored(true);
-        AnimatedVectorDrawable animatedVectorDrawable2 = (AnimatedVectorDrawable) context.getDrawable(2131231219).mutate();
-        this.p = animatedVectorDrawable2;
-        animatedVectorDrawable2.setAutoMirrored(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.i = frameLayout;
-        zp4 zp4Var = new zp4(this, context);
-        this.k = zp4Var;
-        zp4Var.setLayoutParams(new ViewGroup.LayoutParams(bm.M(56.0f), bm.M(48.0f)));
-        zp4Var.setPaddingRelative(bm.M(16.0f), bm.M(f2), bm.M(16.0f), bm.M(f2));
-        zp4Var.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        zp4Var.setImageDrawable(mutate2);
-        TextView textView = new TextView(context);
-        this.l = textView;
-        go4.u(16.0f, 2131753742, 1, textView, null);
-        textView.setAlpha(0.0f);
-        View view2 = new View(context);
-        this.j = view2;
-        if (i4 == 0) {
-            int i5 = vxb.d5;
-            int u02 = vxb.u0(i5, rxbVar);
-            int i6 = vxb.c6;
-            i2 = M3;
-            tv9 c0 = vxb.c0(vxb.u0(i6, rxbVar), 1, -1);
-            tyb M4 = xyb.M(i6);
-            zp4Var.setBackground(c0);
-            xyb.j(zp4Var, c0, null, M4, rxbVar);
-            tv9 c02 = vxb.c0(vxb.u0(i6, rxbVar), 2, -1);
-            tyb M5 = xyb.M(i6);
-            frameLayout.setBackground(c02);
-            xyb.j(frameLayout, c02, null, M5, rxbVar);
-            xyb.i(view2, xyb.K(0.4f, i5), rxbVar);
-            u0 = u02;
-        } else {
-            i2 = M3;
-            if (i4 == 2) {
-                zp4Var.setBackground(vxb.c0(553648127, 1, -1));
-                frameLayout.setBackground(vxb.c0(553648127, 2, -1));
-                view2.setBackgroundColor(553648127);
-                u0 = -328966;
-            } else {
-                u0 = vxb.u0(vxb.A6, rxbVar);
-                int i7 = vxb.c6;
-                tv9 c03 = vxb.c0(vxb.u0(i7, rxbVar), 1, -1);
-                tyb M6 = xyb.M(i7);
-                zp4Var.setBackground(c03);
-                xyb.j(zp4Var, c03, null, M6, rxbVar);
-                tv9 c04 = vxb.c0(vxb.u0(i7, rxbVar), 2, -1);
-                tyb M7 = xyb.M(i7);
-                frameLayout.setBackground(c04);
-                xyb.j(frameLayout, c04, null, M7, rxbVar);
-                xyb.h(vxb.X6, rxbVar, view2);
-            }
-        }
-        mutate2.setTint(u0);
-        mutate.setTint(u0);
-        animatedVectorDrawable.setTint(u0);
-        animatedVectorDrawable2.setTint(u0);
-        textView.setTextColor(u0);
-        if (i4 != 2) {
-            if (i4 == 0) {
-                i3 = vxb.d5;
-            } else {
-                i3 = vxb.A6;
-            }
-            xyb.X(textView, i3, rxbVar);
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            xyb.x(zp4Var, mutate2, i3, rxbVar, mode);
-            xyb.x(zp4Var, mutate, i3, rxbVar, mode);
-            xyb.x(zp4Var, animatedVectorDrawable, i3, rxbVar, mode);
-            xyb.x(zp4Var, animatedVectorDrawable2, i3, rxbVar, mode);
-        }
-        zp4Var.setOnClickListener(new up4(this, (byte) 2));
-        frameLayout.addView(zp4Var, x2f.e(-2, -2, 19));
-        frameLayout.addView(textView, x2f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
-        frameLayout.addView(view2, x2f.a(-1.0f, f / bm.p, 55));
-        zp4Var.measure(0, 0);
-        this.H = new Size(zp4Var.getMeasuredWidth(), zp4Var.getMeasuredHeight());
-        this.g = new jyb((byte) 6, context, this);
-        this.q = new dq4(this, context, i2);
-        final cq4 cq4Var = new cq4(this);
-        cq4Var.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        cq4Var.setDivider(null);
-        cq4Var.setDividerHeight(0);
-        yp4 yp4Var = new yp4(this, context);
-        cq4Var.setPadding(0, bm.M(4.0f), 0, bm.M(2.0f));
-        cq4Var.setClipToPadding(false);
-        cq4Var.setAdapter((ListAdapter) yp4Var);
-        cq4Var.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public final void onItemClick(AdapterView adapterView, View view3, int i8, long j) {
-                MenuItem menuItem = (MenuItem) cq4Var.getAdapter().getItem(i8);
-                eq4 eq4Var = eq4.this;
-                gq4 gq4Var2 = eq4Var.Q;
-                if (gq4Var2.j != null && gq4.r.contains(Integer.valueOf(menuItem.getItemId()))) {
-                    int i9 = -eq4Var.P;
-                    eq4Var.P = i9;
-                    bm.D3(i9, view3, null);
-                    gy0.APP_ERROR.a();
-                    gq4Var2.j.run();
-                    return;
-                }
-                MenuItem.OnMenuItemClickListener onMenuItemClickListener = eq4Var.K;
-                if (onMenuItemClickListener != null) {
-                    onMenuItemClickListener.onMenuItemClick(menuItem);
-                }
-            }
-        });
-        this.h = cq4Var;
-        he heVar = new he(this, (byte) 1);
-        AnimationSet animationSet = new AnimationSet(true);
-        this.y = animationSet;
-        animationSet.setAnimationListener(heVar);
-        AnimationSet animationSet2 = new AnimationSet(true);
-        this.z = animationSet2;
-        animationSet2.setAnimationListener(heVar);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, View.ALPHA, 0.0f, 1.0f).setDuration(150L));
-        this.v = animatorSet;
-        this.w = gq4.a(relativeLayout, 150, new aq4(this, (byte) 0));
-        this.x = gq4.a(relativeLayout, 0, new aq4(this, (byte) 1));
+    public eq4(gq4 gq4Var) {
+        super(gq4Var.a);
+        int[] iArr = new int[8];
+        PathInterpolator pathInterpolator = i75.i;
+        i75.a(pathInterpolator, -16777216, iArr);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, bm.M(16.0f), 0.0f, 0.0f, iArr, (float[]) null, tileMode);
+        int[] iArr2 = new int[8];
+        i75.a(pathInterpolator, -16777216, iArr2);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(16.0f), iArr2, (float[]) null, tileMode);
+        this.b = linearGradient2;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = gq4Var;
+        setVerticalScrollBarEnabled(false);
     }
 
-    public static void l(View view, int i, int i2) {
-        view.setMinimumWidth(i);
-        view.setMinimumHeight(i2);
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        if (layoutParams == null) {
-            layoutParams = new ViewGroup.LayoutParams(0, 0);
+    @Override
+    public final boolean awakenScrollBars() {
+        return super.awakenScrollBars();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.d()) {
+            return true;
         }
-        layoutParams.width = i;
-        layoutParams.height = i2;
-        view.setLayoutParams(layoutParams);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public static void m(View view, Size size) {
-        l(view, size.getWidth(), size.getHeight());
-    }
-
-    public final int a(int i) {
-        int i2;
-        int max = Math.max(2, i);
-        cq4 cq4Var = this.h;
-        int min = Math.min(4, Math.min(max, cq4Var.getCount()));
-        int count = cq4Var.getCount();
-        int i3 = this.E;
-        if (min < count) {
-            i2 = (int) (i3 * 0.5f);
-        } else {
-            i2 = 0;
-        }
-        return this.H.getHeight() + (min * i3) + i2;
-    }
-
-    public final void b() {
-        this.f.clearAnimation();
-        this.g.animate().cancel();
-        this.h.animate().cancel();
-        this.o.stop();
-        this.p.stop();
-    }
-
-    public final int c() {
-        int i = this.O;
-        if (i < 150) {
-            return 200;
-        }
-        if (i > 300) {
-            return 300;
-        }
-        return 250;
-    }
-
-    public final boolean d() {
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
         boolean z;
         boolean z2;
-        AnimationSet animationSet = this.y;
-        if (animationSet.hasStarted() && !animationSet.hasEnded()) {
+        float y = view.getY();
+        float height = y + view.getHeight();
+        if (y < bm.M(16.0f)) {
             z = true;
         } else {
             z = false;
         }
-        AnimationSet animationSet2 = this.z;
-        if (animationSet2.hasStarted() && !animationSet2.hasEnded()) {
+        if (height > getHeight() - bm.M(16.0f)) {
             z2 = true;
         } else {
             z2 = false;
         }
         if (!z && !z2) {
-            return false;
+            return super.drawChild(canvas, view, j);
         }
-        return true;
-    }
-
-    public final boolean e() {
-        if (!this.F && !this.G) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void f() {
-        boolean z = this.N;
-        Interpolator interpolator = this.t;
-        cq4 cq4Var = this.h;
-        jyb jybVar = this.g;
-        bq4 bq4Var = this.r;
-        Interpolator interpolator2 = this.s;
-        FrameLayout frameLayout = this.i;
-        RelativeLayout relativeLayout = this.f;
-        zp4 zp4Var = this.k;
+        canvas.saveLayer(0.0f, y, getWidth(), height, null);
+        boolean drawChild = super.drawChild(canvas, view, j);
         if (z) {
-            AnimatedVectorDrawable animatedVectorDrawable = this.p;
-            zp4Var.setImageDrawable(animatedVectorDrawable);
-            animatedVectorDrawable.start();
-            int width = this.J.getWidth();
-            int width2 = relativeLayout.getWidth();
-            float x = relativeLayout.getX();
-            wp4 wp4Var = new wp4(this, width, width2, x, relativeLayout.getWidth() + x, (byte) 3);
-            wp4 wp4Var2 = new wp4(this, this.J.getHeight(), relativeLayout.getHeight(), relativeLayout.getY() + relativeLayout.getHeight(), (byte) 0);
-            float x2 = frameLayout.getX();
-            xp4 xp4Var = new xp4(this, x2, (width2 + x2) - zp4Var.getWidth(), width2, (byte) 0);
-            wp4Var.setInterpolator(interpolator2);
-            wp4Var.setDuration(c());
-            wp4Var2.setInterpolator(bq4Var);
-            wp4Var2.setDuration(c());
-            xp4Var.setInterpolator(interpolator2);
-            xp4Var.setDuration(c());
-            AnimationSet animationSet = this.z;
-            animationSet.getAnimations().clear();
-            animationSet.addAnimation(wp4Var);
-            animationSet.addAnimation(wp4Var2);
-            animationSet.addAnimation(xp4Var);
-            relativeLayout.startAnimation(animationSet);
-            this.N = false;
-            n();
-            jybVar.animate().alpha(1.0f).withLayer().setInterpolator(this.u).setDuration(100L).start();
-            cq4Var.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(150L).start();
-            return;
+            canvas.drawRect(0.0f, 0.0f, getWidth(), bm.M(16.0f), this.c);
         }
-        AnimatedVectorDrawable animatedVectorDrawable2 = this.o;
-        zp4Var.setImageDrawable(animatedVectorDrawable2);
-        animatedVectorDrawable2.start();
-        int width3 = this.I.getWidth();
-        int height = this.I.getHeight();
-        int width4 = relativeLayout.getWidth();
-        int height2 = relativeLayout.getHeight();
-        float y = relativeLayout.getY();
-        float x3 = relativeLayout.getX();
-        wp4 wp4Var3 = new wp4(this, width3, width4, x3, x3 + relativeLayout.getWidth(), (byte) 1);
-        wp4 wp4Var4 = new wp4(this, height, height2, y, (byte) 2);
-        float x4 = frameLayout.getX();
-        xp4 xp4Var2 = new xp4(this, x4, zp4Var.getWidth() + (x4 - width3), width4, (byte) 1);
-        wp4Var3.setInterpolator(bq4Var);
-        wp4Var3.setDuration(c());
-        wp4Var4.setInterpolator(interpolator2);
-        wp4Var4.setDuration(c());
-        xp4Var2.setInterpolator(interpolator2);
-        xp4Var2.setDuration(c());
-        AnimationSet animationSet2 = this.y;
-        animationSet2.getAnimations().clear();
-        animationSet2.addAnimation(wp4Var3);
-        animationSet2.addAnimation(wp4Var4);
-        animationSet2.addAnimation(xp4Var2);
-        relativeLayout.startAnimation(animationSet2);
-        this.N = true;
-        n();
-        jybVar.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(250L).start();
-        RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) frameLayout.getLayoutParams();
-        layoutParams.width = cq4Var.getWidth();
-        frameLayout.setLayoutParams(layoutParams);
-        cq4Var.setAlpha(1.0f);
+        if (z2) {
+            canvas.drawRect(0.0f, getHeight() - bm.M(16.0f), getWidth(), getHeight(), this.d);
+        }
+        canvas.restore();
+        return drawChild;
     }
 
-    public final void g() {
-        if (this.M) {
-            RelativeLayout relativeLayout = this.f;
-            this.g.setY(relativeLayout.getHeight() - this.J.getHeight());
-            int height = relativeLayout.getHeight();
-            FrameLayout frameLayout = this.i;
-            frameLayout.setY(height - frameLayout.getHeight());
-            this.h.setY(relativeLayout.getHeight() - this.I.getHeight());
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        gq4 gq4Var = this.a;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gq4Var.I.getHeight() - gq4Var.H.getHeight(), 1073741824));
     }
 
-    public final void h() {
-        RelativeLayout relativeLayout = this.f;
-        relativeLayout.removeAllViews();
-        if (this.I != null) {
-            relativeLayout.addView(this.h);
-        }
-        relativeLayout.addView(this.g);
-        if (this.I != null) {
-            relativeLayout.addView(this.i);
-        }
-        k();
-        j();
-    }
-
-    public final void i(Rect rect) {
-        View view = this.b;
-        Rect rect2 = this.A;
-        view.getWindowVisibleDisplayFrame(rect2);
-        int centerX = rect.centerX();
-        PopupWindow popupWindow = this.c;
-        int min = Math.min(centerX - (popupWindow.getWidth() / 2), rect2.right - popupWindow.getWidth());
-        int i = rect.top;
-        int i2 = rect2.top;
-        int i3 = i - i2;
-        int i4 = rect2.bottom;
-        int i5 = rect.bottom;
-        int i6 = i4 - i5;
-        int i7 = this.e;
-        int i8 = i7 << 1;
-        int i9 = this.E;
-        int i10 = i9 + i8;
-        if (this.I != null) {
-            int a = a(2) + i8;
-            int i11 = (rect2.bottom - rect.top) + i10;
-            int i12 = (rect.bottom - rect2.top) + i10;
-            if (i3 >= a) {
-                o(i3 - i8);
-                i5 = rect.top - popupWindow.getHeight();
-                this.M = true;
-            } else if (i3 >= i10 && i11 >= a) {
-                o(i11 - i8);
-                i5 = rect.top - i10;
-                this.M = false;
-            } else if (i6 >= a) {
-                o(i6 - i8);
-                i5 = rect.bottom;
-                this.M = false;
-            } else if (i6 >= i10 && rect2.height() >= a) {
-                o(i12 - i8);
-                i5 = (rect.bottom + i10) - popupWindow.getHeight();
-                this.M = true;
-            } else {
-                o(rect2.height() - i8);
-                i5 = rect2.top;
-                this.M = false;
-            }
-        } else if (i3 >= i10) {
-            i5 = i - i10;
-        } else if (i6 < i10) {
-            if (i6 >= i9) {
-                i5 -= i7;
-            } else {
-                i5 = Math.max(i2, i - i10);
-            }
-        }
-        View rootView = view.getRootView();
-        int[] iArr = this.C;
-        rootView.getLocationOnScreen(iArr);
-        int i13 = iArr[0];
-        int i14 = iArr[1];
-        view.getRootView().getLocationInWindow(iArr);
-        this.B.set(Math.max(0, min - (i13 - iArr[0])), Math.max(0, i5 - (i14 - iArr[1])));
-    }
-
-    public final void j() {
-        int width;
-        int height;
-        if (this.N) {
-            width = this.I.getWidth();
-            height = this.I.getHeight();
-        } else {
-            width = this.J.getWidth();
-            height = this.J.getHeight();
-        }
-        RelativeLayout relativeLayout = this.f;
-        this.D.set((int) relativeLayout.getX(), (int) relativeLayout.getY(), ((int) relativeLayout.getX()) + width, ((int) relativeLayout.getY()) + height);
-    }
-
-    public final void k() {
-        FrameLayout frameLayout = this.i;
-        frameLayout.setEnabled(true);
-        cq4 cq4Var = this.h;
-        cq4Var.awakenScrollBars();
-        boolean z = this.N;
-        PopupWindow popupWindow = this.c;
-        zp4 zp4Var = this.k;
-        int i = this.d;
-        Size size = this.H;
-        int i2 = this.e;
-        RelativeLayout relativeLayout = this.f;
-        jyb jybVar = this.g;
-        if (z) {
-            Size size2 = this.I;
-            m(relativeLayout, size2);
-            jybVar.setAlpha(0.0f);
-            jybVar.setVisibility(4);
-            cq4Var.setAlpha(1.0f);
-            cq4Var.setVisibility(0);
-            zp4Var.setImageDrawable(this.m);
-            frameLayout.setContentDescription(fi6.M0(2131754834, null));
-            relativeLayout.setX((popupWindow.getWidth() - size2.getWidth()) - i);
-            jybVar.setX(-relativeLayout.getX());
-            frameLayout.setX(0.0f);
-            cq4Var.setX(0.0f);
-            if (this.M) {
-                relativeLayout.setY(i2);
-                jybVar.setY(size2.getHeight() - relativeLayout.getHeight());
-                frameLayout.setY(size2.getHeight() - size.getHeight());
-                cq4Var.setY(0.0f);
-                return;
-            }
-            relativeLayout.setY(i2);
-            jybVar.setY(0.0f);
-            frameLayout.setY(0.0f);
-            cq4Var.setY(size.getHeight());
-            return;
-        }
-        Size size3 = this.J;
-        m(relativeLayout, size3);
-        jybVar.setAlpha(1.0f);
-        jybVar.setVisibility(0);
-        cq4Var.setAlpha(0.0f);
-        cq4Var.setVisibility(4);
-        zp4Var.setImageDrawable(this.n);
-        frameLayout.setContentDescription(fi6.M0(2131754834, null));
-        if (this.I != null) {
-            relativeLayout.setX((popupWindow.getWidth() - size3.getWidth()) - i);
-            jybVar.setX(0.0f);
-            frameLayout.setX(size3.getWidth() - size.getWidth());
-            cq4Var.setX(size3.getWidth() - this.I.getWidth());
-            if (this.M) {
-                relativeLayout.setY((this.I.getHeight() + i2) - size3.getHeight());
-                jybVar.setY(0.0f);
-                frameLayout.setY(0.0f);
-                cq4Var.setY(size3.getHeight() - this.I.getHeight());
-                return;
-            }
-            relativeLayout.setY(i2);
-            jybVar.setY(0.0f);
-            frameLayout.setY(0.0f);
-            cq4Var.setY(size.getHeight());
-            return;
-        }
-        relativeLayout.setX(i);
-        relativeLayout.setY(i2);
-        jybVar.setX(0.0f);
-        jybVar.setY(0.0f);
-    }
-
-    public final void n() {
-        boolean z = this.N;
-        zp4 zp4Var = this.k;
-        FrameLayout frameLayout = this.i;
-        if (z) {
-            frameLayout.setClickable(true);
-            frameLayout.setOnClickListener(new up4(this, (byte) 0));
-            zp4Var.setClickable(false);
-            zp4Var.setOnClickListener(null);
-            return;
-        }
-        frameLayout.setClickable(false);
-        frameLayout.setOnClickListener(null);
-        zp4Var.setClickable(true);
-        zp4Var.setOnClickListener(new up4(this, (byte) 1));
-    }
-
-    public final void o(int i) {
-        if (this.I != null) {
-            int a = a((i - this.H.getHeight()) / this.E);
-            if (this.I.getHeight() != a) {
-                this.I = new Size(this.I.getWidth(), a);
-            }
-            m(this.h, this.I);
-            boolean z = this.N;
-            RelativeLayout relativeLayout = this.f;
-            if (z) {
-                m(relativeLayout, this.I);
-                if (this.M) {
-                    float height = this.I.getHeight() - a;
-                    relativeLayout.setY(relativeLayout.getY() + height);
-                    FrameLayout frameLayout = this.i;
-                    frameLayout.setY(frameLayout.getY() - height);
-                }
-            } else {
-                m(relativeLayout, this.J);
-            }
-            p();
-        }
-    }
-
-    public final void p() {
-        int i;
-        Size size = this.J;
-        int i2 = 0;
-        if (size != null) {
-            i2 = Math.max(0, size.getWidth());
-            i = Math.max(0, this.J.getHeight());
-        } else {
-            i = 0;
-        }
-        Size size2 = this.I;
-        if (size2 != null) {
-            i2 = Math.max(i2, size2.getWidth());
-            i = Math.max(i, this.I.getHeight());
-        }
-        int i3 = i2 + (this.d << 1);
-        PopupWindow popupWindow = this.c;
-        popupWindow.setWidth(i3);
-        popupWindow.setHeight(i + (this.e << 1));
-        Size size3 = this.J;
-        if (size3 != null && this.I != null) {
-            int width = size3.getWidth() - this.I.getWidth();
-            int height = this.I.getHeight() - this.J.getHeight();
-            this.O = (int) (Math.sqrt((height * height) + (width * width)) / this.f.getContext().getResources().getDisplayMetrics().density);
-        }
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        Matrix matrix = this.e;
+        matrix.reset();
+        matrix.postTranslate(0.0f, i2 - bm.M(16.0f));
+        this.b.setLocalMatrix(matrix);
     }
 }

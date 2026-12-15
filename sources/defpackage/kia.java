@@ -1,32 +1,34 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashSet;
-public final class kia {
-    public static final kia b = new kia(new HashSet());
-    public static final String c;
-    public final iv5 a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
+public final class kia extends vy0 {
+    public TLRPC.TL_authorization h1;
+    public SessionsActivity i1;
+    public gb9 j1;
 
-    static {
-        String str = gmc.a;
-        c = "0";
+    @Override
+    public final void show() {
+        super.show();
+        this.j1.d();
     }
 
-    public kia(HashSet hashSet) {
-        this.a = iv5.q(hashSet);
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{hi6.M0(2131751726, null)}, new ii(this, str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof kia)) {
-            return false;
-        }
-        return this.a.equals(((kia) obj).a);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
+    public final void z0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.h1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new eh2((byte) 0));
     }
 }

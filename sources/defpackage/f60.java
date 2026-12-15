@@ -1,3 +1,3 @@
 package defpackage;
-public class f60 extends lnb {
+public class f60 extends snb {
 }

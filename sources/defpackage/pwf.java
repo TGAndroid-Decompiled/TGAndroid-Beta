@@ -1,51 +1,35 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class pwf extends hod implements Set {
-    public transient puf f;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
+public final class pwf {
+    public final Context a;
+    public int b;
+    public byte c = 0;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
+    public pwf(Context context) {
+        this.a = context;
+    }
+
+    public final synchronized int a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pwf.a():int");
+    }
+
+    public final synchronized int b() {
+        PackageInfo packageInfo;
+        if (this.b == 0) {
             try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
+                packageInfo = hed.a(this.a).b(0, "com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
+                packageInfo = null;
+            }
+            if (packageInfo != null) {
+                this.b = packageInfo.versionCode;
             }
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
-    }
-
-    public final puf l() {
-        puf pufVar = this.f;
-        if (pufVar == null) {
-            fxf fxfVar = new fxf((mkd) this);
-            this.f = fxfVar;
-            return fxfVar;
-        }
-        return pufVar;
+        return this.b;
     }
 }

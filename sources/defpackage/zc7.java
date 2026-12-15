@@ -1,96 +1,45 @@
 package defpackage;
-public final class zc7 implements z2a {
-    public final xy4 a;
-    public final sjc b;
-    public final sa4 c;
-
-    public zc7(sjc sjcVar, sa4 sa4Var, xy4 xy4Var) {
-        this.b = sjcVar;
-        sa4Var.getClass();
-        this.c = sa4Var;
-        this.a = xy4Var;
-    }
+public final class zc7 extends cd2 {
+    public Runnable W;
 
     @Override
-    public final xy4 a() {
-        xy4 xy4Var = this.a;
-        if (zs8.B(xy4Var)) {
-            return xy4Var.i();
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            bm.r(runnable);
+            this.W = null;
         }
-        return ((vy4) xy4Var.c(5)).b();
+        yc7 yc7Var = new yc7(this, (byte) 0);
+        this.W = yc7Var;
+        bm.f3(yc7Var);
     }
 
     @Override
-    public final void b(Object obj, Object obj2) {
-        c3a.k(this.b, obj, obj2);
-    }
-
-    @Override
-    public final void c(Object obj) {
-        this.b.getClass();
-        rjc rjcVar = ((xy4) obj).unknownFields;
-        if (rjcVar.e) {
-            rjcVar.e = false;
+    public final void V() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            bm.r(runnable);
+            this.W = null;
         }
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean d(Object obj) {
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean e(xy4 xy4Var, xy4 xy4Var2) {
-        this.b.getClass();
-        if (!xy4Var.unknownFields.equals(xy4Var2.unknownFields)) {
-            return false;
+        if (o21.a) {
+            bg4.b("chatItemAnimator disable notifications");
         }
-        return true;
     }
 
     @Override
-    public final int f(xy4 xy4Var) {
-        this.b.getClass();
-        return xy4Var.unknownFields.hashCode();
-    }
-
-    @Override
-    public final int g(xy4 xy4Var) {
-        this.b.getClass();
-        rjc rjcVar = xy4Var.unknownFields;
-        int i = rjcVar.d;
-        if (i != -1) {
-            return i;
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            bm.r(runnable);
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < rjcVar.a; i3++) {
-            int h = jn2.h(rjcVar.b[i3] >>> 3) + jn2.g(2);
-            int g = jn2.g(3);
-            int size = ((z61) rjcVar.c[i3]).size();
-            i2 += jn2.h(size) + size + g + h + (jn2.g(1) << 1);
-        }
-        rjcVar.d = i2;
-        return i2;
+        yc7 yc7Var = new yc7(this, (byte) 1);
+        this.W = yc7Var;
+        bm.f3(yc7Var);
     }
 
     @Override
-    public final void h(Object obj, lg0 lg0Var, ra4 ra4Var) {
-        this.b.getClass();
-        sjc.a(obj);
-        this.c.getClass();
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final void i(Object obj, ui9 ui9Var) {
-        this.c.getClass();
-        zu2.t(obj);
-        throw null;
+    public final void F() {
     }
 }

@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public final class oc2 extends zf9 {
+public final class oc2 extends cg9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -20,16 +20,16 @@ public final class oc2 extends zf9 {
     }
 
     @Override
-    public final void A(bh9 bh9Var) {
-        View view = bh9Var.a;
-        if (view instanceof cq6) {
-            ((cq6) view).a();
+    public final void A(eh9 eh9Var) {
+        View view = eh9Var.a;
+        if (view instanceof eq6) {
+            ((eq6) view).a();
         }
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        if (bh9Var.f != 1) {
+    public final boolean D(eh9 eh9Var) {
+        if (eh9Var.f != 1) {
             return true;
         }
         return false;
@@ -59,10 +59,10 @@ public final class oc2 extends zf9 {
             super.f();
             return;
         }
-        qr3 qr3Var = Utilities.g;
+        sr3 sr3Var = Utilities.g;
         nc2 nc2Var = new nc2(this, str, (byte) 0);
         this.f = nc2Var;
-        qr3Var.c(nc2Var, 300L);
+        sr3Var.c(nc2Var, 300L);
     }
 
     @Override
@@ -76,7 +76,7 @@ public final class oc2 extends zf9 {
     }
 
     @Override
-    public final void t(bh9 bh9Var, int i) {
+    public final void t(eh9 eh9Var, int i) {
         TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
         String K = bf2.K(chat, false);
         CharSequence charSequence = (CharSequence) this.e.get(i);
@@ -87,15 +87,15 @@ public final class oc2 extends zf9 {
                 charSequence = null;
             }
         }
-        cq6 cq6Var = (cq6) bh9Var.a;
-        cq6Var.setTag(Integer.valueOf(i));
-        cq6Var.c(chat, charSequence, charSequence2, false);
+        eq6 eq6Var = (eq6) eh9Var.a;
+        eq6Var.setTag(Integer.valueOf(i));
+        eq6Var.c(chat, charSequence, charSequence2, false);
     }
 
     @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        cq6 cq6Var = new cq6(this.c, 6, 2, false, null);
-        xyb.h(vxb.X5, null, cq6Var);
-        return new bh9(cq6Var);
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        eq6 eq6Var = new eq6(this.c, 6, 2, false, null);
+        ezb.h(cyb.X5, null, eq6Var);
+        return new eh9(eq6Var);
     }
 }

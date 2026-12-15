@@ -1,24 +1,17 @@
 package defpackage;
-public final class gme extends pmd {
-    public static final gme n = new gme(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class gme implements fz7 {
+    public static final gme a = new Object();
 
-    public gme(Object obj, Object[] objArr, int i) {
-        super((byte) 4);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    static {
+        j4c.y(j4c.o(bod.class, new umd(1)));
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gme.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

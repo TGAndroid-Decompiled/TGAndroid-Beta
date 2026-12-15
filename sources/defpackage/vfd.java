@@ -2,21 +2,21 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.List;
+import java.util.ArrayList;
 public final class vfd extends c4 {
-    public static final Parcelable.Creator<vfd> CREATOR = new n37((byte) 26);
-    public final List a;
+    public static final Parcelable.Creator<vfd> CREATOR = new q37((byte) 24);
+    public final ArrayList a;
 
-    public vfd(List list) {
-        list.getClass();
-        this.a = list;
+    public vfd(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = c9f.r(parcel, 20293);
-        c9f.h(parcel, 1, this.a);
-        c9f.s(parcel, r);
+        int r = m9f.r(parcel, 20293);
+        m9f.p(parcel, 1, this.a);
+        m9f.s(parcel, r);
     }
 }

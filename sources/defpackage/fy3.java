@@ -1,109 +1,88 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RadialProgressView;
-public final class fy3 extends k4e {
-    public final boolean a;
-    public final hy3 b;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.webkit.WebView;
+public final class fy3 extends WebView {
+    public final byte a;
+    public final Context b;
+    public final KeyEvent.Callback c;
 
-    public fy3(hy3 hy3Var, boolean z) {
-        this.b = hy3Var;
-        this.a = z;
+    public fy3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
+        super(context);
+        this.a = b;
+        this.c = callback;
+        this.b = context2;
     }
 
     @Override
-    public final void a() {
-        String str;
-        int intValue;
-        hy3 hy3Var = this.b;
-        RadialProgressView radialProgressView = hy3Var.n1;
-        dy3 dy3Var = hy3Var.h1;
-        b9d b9dVar = hy3Var.i1;
-        if (this.a && hy3Var.i1.g(hy3Var.A1, null, null, hy3Var.y1, true)) {
-            radialProgressView.setVisibility(4);
-            dy3Var.setVisibility(4);
-            b9dVar.setVisibility(0);
-            return;
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.draw(canvas);
+                ViewParent parent = getParent();
+                fl8 fl8Var = (fl8) this.c;
+                if (parent != fl8Var && fl8Var.h.getVisibility() == 0) {
+                    canvas.drawColor(-16777216);
+                    fl8Var.j(canvas, getWidth(), getHeight());
+                    return;
+                }
+                return;
+            default:
+                super.draw(canvas);
+                return;
         }
-        radialProgressView.setVisibility(0);
-        dy3Var.setVisibility(0);
-        hy3Var.p1.setVisibility(0);
-        hy3Var.q1.setVisibility(4);
-        dy3Var.setKeepScreenOn(true);
-        b9dVar.setVisibility(4);
-        b9dVar.getControlsView().setVisibility(4);
-        b9dVar.getTextureView().setVisibility(4);
-        if (b9dVar.getTextureImageView() != null) {
-            b9dVar.getTextureImageView().setVisibility(4);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                bm.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                return;
+            default:
+                bm.u(this.b, true);
+                super.onAttachedToWindow();
+                return;
         }
-        hy3Var.i1.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", "messenger.telegram.org");
-        try {
-            String youtubeId = b9dVar.getYoutubeId();
-            if (youtubeId != null) {
-                hy3Var.m1.setVisibility(0);
-                hy3Var.t1 = true;
-                dy3Var.addJavascriptInterface(new gy3(hy3Var), "YoutubeProxy");
-                String str2 = hy3Var.y1;
-                if (str2 != null) {
-                    try {
-                        Uri parse = Uri.parse(str2);
-                        int i = hy3Var.G1;
-                        if (i > 0) {
-                            str = String.valueOf(i);
-                        } else {
-                            str = null;
-                        }
-                        if (str == null && (str = parse.getQueryParameter("t")) == null) {
-                            str = parse.getQueryParameter("time_continue");
-                        }
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                    }
-                    if (str != null) {
-                        if (str.contains("m")) {
-                            String[] split = str.split("m");
-                            intValue = (Utilities.z(split[0]).intValue() * 60) + Utilities.z(split[1]).intValue();
-                        } else {
-                            intValue = Utilities.z(str).intValue();
-                        }
-                        hy3Var.h1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
-                        return;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                bm.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                bm.u(this.b, false);
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if (onTouchEvent) {
+                    int action = motionEvent.getAction();
+                    jy3 jy3Var = (jy3) this.c;
+                    if (action == 1) {
+                        jy3Var.C0 = false;
+                    } else {
+                        jy3Var.C0 = true;
                     }
                 }
-                intValue = 0;
-                hy3Var.h1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
-                return;
-            }
-            dy3Var.loadUrl(hy3Var.A1, hashMap);
-        } catch (Exception e2) {
-            zf4.g(e2, true);
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        hy3 hy3Var = this.b;
-        b9d b9dVar = hy3Var.i1;
-        boolean z = b9dVar.U;
-        if (z) {
-            if (z) {
-                b9dVar.U = false;
-                b9dVar.m();
-                b9dVar.l(false);
-            }
-            return false;
-        }
-        try {
-            hy3Var.o1.getWindow().clearFlags(128);
-            return true;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return true;
+                return onTouchEvent;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

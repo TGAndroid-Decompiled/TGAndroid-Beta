@@ -1,78 +1,59 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.TextView;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
-public final class l5d implements View.OnClickListener {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class l5d extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
 
-    public l5d(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public l5d(int i, boolean z) {
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                m5d m5dVar = (m5d) obj;
-                EditText editText = m5dVar.a;
-                TextView[] textViewArr = m5dVar.O;
-                TextView textView = textViewArr[i];
-                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-                    String charSequence = textViewArr[i].getText().toString();
-                    editText.setText(charSequence);
-                    editText.setSelection(charSequence.length());
-                    m5dVar.a();
-                    m5dVar.a();
-                    Runnable runnable = m5dVar.r;
-                    if (runnable != null) {
-                        editText.post(runnable);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                jkc jkcVar = (jkc) obj;
-                int i2 = jkcVar.b.i.q;
-                if (i2 == 2) {
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    yi0.e().b(false);
-                    jkcVar.updateAppUpdateViews(i, true);
-                    return;
-                } else if (i2 == 3) {
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    yi0 e = yi0.e();
-                    if (e.j) {
-                        HttpGetFileTask httpGetFileTask = e.l;
-                        if (httpGetFileTask != null) {
-                            httpGetFileTask.cancel(false);
-                        }
-                        e.j = false;
-                        ov7.e().k(299, new Object[0]);
-                    }
-                    jkcVar.updateAppUpdateViews(i, true);
-                    return;
-                } else {
-                    File g = a.a.g();
-                    if (g != null) {
-                        bm.v2(g, "Telegram.apk", "application/vnd.android.package-archive", jkcVar.d, null, false);
-                        return;
-                    }
-                    return;
-                }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5927778f * min;
+        float f2 = min * 0.14833334f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
         }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

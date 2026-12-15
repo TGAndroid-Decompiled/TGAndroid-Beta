@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class vlf {
+public final class vlf extends kuf {
 }

@@ -1,7 +1,8 @@
 package defpackage;
 
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
-public final class qz8 extends ol8 {
+public final class qz8 implements um0 {
     public final ProfileActivity a;
 
     public qz8(ProfileActivity profileActivity) {
@@ -9,17 +10,93 @@ public final class qz8 extends ol8 {
     }
 
     @Override
-    public final void F() {
-        this.a.f0.getImageReceiver().v0(true, true);
+    public final int A0() {
+        int A0 = a().A0();
+        RectF rectF = ProfileActivity.s7;
+        return hp2.f(this.a.g2(), A0, 352321535);
     }
 
     @Override
-    public final defpackage.vl8 M(defpackage.xa7 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz8.M(xa7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):vl8");
+    public final float J0() {
+        return -1.0f;
     }
 
     @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.r0.p(str, str2, z);
+    public final float K0() {
+        return -1.0f;
+    }
+
+    @Override
+    public final int K1() {
+        xm0 xm0Var = (xm0) a();
+        int a = xm0Var.a(xm0Var.e);
+        RectF rectF = ProfileActivity.s7;
+        return cyb.p1(1.0f - this.a.g2(), a);
+    }
+
+    @Override
+    public final int M() {
+        int M = a().M();
+        RectF rectF = ProfileActivity.s7;
+        return hp2.f(this.a.g2(), M, 553648127);
+    }
+
+    @Override
+    public final float O() {
+        return ((xm0) a()).h;
+    }
+
+    @Override
+    public final float T() {
+        ((xm0) a()).getClass();
+        return 0.0f;
+    }
+
+    @Override
+    public final float W0() {
+        return a().W0();
+    }
+
+    public final um0 a() {
+        ProfileActivity profileActivity = this.a;
+        xm0 xm0Var = profileActivity.d6;
+        if (xm0Var == null) {
+            xm0 l = q4e.l(profileActivity.A0);
+            profileActivity.d6 = l;
+            return l;
+        }
+        return xm0Var;
+    }
+
+    @Override
+    public final float c1() {
+        return 0.0f;
+    }
+
+    @Override
+    public final int g1() {
+        return 0;
+    }
+
+    @Override
+    public final int h1() {
+        int h1 = a().h1();
+        RectF rectF = ProfileActivity.s7;
+        return cyb.p1(1.0f - this.a.g2(), h1);
+    }
+
+    @Override
+    public final float i0() {
+        return ((xm0) a()).f;
+    }
+
+    @Override
+    public final int j0() {
+        return 0;
+    }
+
+    @Override
+    public final float r0() {
+        return a().r0();
     }
 }

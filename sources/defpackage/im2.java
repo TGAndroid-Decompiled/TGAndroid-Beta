@@ -1,16 +1,16 @@
 package defpackage;
-public final class im2 extends pp6 {
+public final class im2 extends rp6 {
     public final byte g;
     public String h;
 
     @Override
-    public final void a(z0e z0eVar) {
+    public final void a(j1e j1eVar) {
         switch (this.g) {
             case 0:
-                z0eVar.c(this);
+                j1eVar.c(this);
                 return;
             default:
-                z0eVar.q(this);
+                j1eVar.q(this);
                 return;
         }
     }

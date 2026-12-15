@@ -1,33 +1,90 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
-public abstract class qi3 {
-    public static final SparseArray a = new SparseArray(6);
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class qi3 extends rg0 {
+    public boolean E;
+    public int F;
+    public boolean G;
+    public int H;
+    public TLRPC.RecentMeUrl e;
+    public ImageReceiver f;
+    public ad0 h;
+    public int n;
+    public StaticLayout r;
+    public int s;
+    public int w;
+    public int x;
+    public StaticLayout y;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (charSequence instanceof SpannableStringBuilder) {
-            spannableStringBuilder = (SpannableStringBuilder) charSequence;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.K();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.G) {
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), cyb.r0);
         } else {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
+            canvas2 = canvas;
         }
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
+        if (this.r != null) {
+            canvas2.save();
+            canvas2.translate(this.n, bm.M(13.0f));
+            this.r.draw(canvas2);
+            canvas2.restore();
         }
-        SparseArray sparseArray = a;
-        ip2 ip2Var = (ip2) sparseArray.get(i);
-        if (ip2Var == null) {
-            ip2Var = new ip2(i, 0);
-            ip2Var.a(vxb.Rl);
-            sparseArray.put(i, ip2Var);
+        if (this.y != null) {
+            canvas2.save();
+            canvas2.translate(this.x, this.w);
+            try {
+                this.y.draw(canvas2);
+            } catch (Exception e) {
+                bg4.g(e, true);
+            }
+            canvas2.restore();
         }
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
+        if (this.E) {
+            rg0.r(this.s, bm.M(16.5f), cyb.c1);
+            rg0.r(this.s, bm.M(16.5f), cyb.g1);
+            cyb.c1.draw(canvas2);
+            cyb.g1.draw(canvas2);
         }
-        return spannableStringBuilder;
+        this.f.h(canvas2, null);
+    }
+
+    @Override
+    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi3.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(72.0f));
+    }
+
+    public void setDialogSelected(boolean z) {
+        if (this.G != z) {
+            invalidate();
+        }
+        this.G = z;
+    }
+
+    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
+        this.e = recentMeUrl;
+        requestLayout();
     }
 }

@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.List;
-public final class tt2 implements fha {
-    public final fha a;
-    public final wu5 b;
+public final class tt2 implements iha {
+    public final iha a;
+    public final yu5 b;
 
-    public tt2(fha fhaVar, List list) {
-        this.a = fhaVar;
-        this.b = wu5.q(list);
+    public tt2(iha ihaVar, List list) {
+        this.a = ihaVar;
+        this.b = yu5.q(list);
     }
 
     @Override
@@ -21,8 +21,8 @@ public final class tt2 implements fha {
     }
 
     @Override
-    public final boolean u(nh6 nh6Var) {
-        return this.a.u(nh6Var);
+    public final boolean u(ph6 ph6Var) {
+        return this.a.u(ph6Var);
     }
 
     @Override

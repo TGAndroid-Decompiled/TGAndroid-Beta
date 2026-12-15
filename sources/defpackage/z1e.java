@@ -1,12 +1,11 @@
 package defpackage;
 
-import java.io.IOException;
+import com.google.android.gms.common.api.Status;
 public abstract class z1e {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            irb.c(e);
+    public static bp a(Status status) {
+        if (status.c != null) {
+            return new bp(status);
         }
+        return new bp(status);
     }
 }

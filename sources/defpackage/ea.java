@@ -9,8 +9,8 @@ public final class ea extends c4 {
     public final String c;
     public final String d;
     public final long e;
-    public static final zk6 f = new zk6("AdBreakStatus", null);
-    public static final Parcelable.Creator<ea> CREATOR = new pvd((byte) 8);
+    public static final bl6 f = new bl6("AdBreakStatus", null);
+    public static final Parcelable.Creator<ea> CREATOR = new zvd((byte) 8);
 
     public ea(long j, long j2, String str, String str2, long j3) {
         this.a = j;
@@ -40,15 +40,15 @@ public final class ea extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 8);
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        c9f.q(parcel, 3, 8);
+        m9f.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        c9f.l(parcel, 4, this.c);
-        c9f.l(parcel, 5, this.d);
-        c9f.q(parcel, 6, 8);
+        m9f.l(parcel, 4, this.c);
+        m9f.l(parcel, 5, this.d);
+        m9f.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        c9f.s(parcel, r);
+        m9f.s(parcel, r);
     }
 }

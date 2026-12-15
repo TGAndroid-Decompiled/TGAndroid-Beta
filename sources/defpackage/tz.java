@@ -8,14 +8,14 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class tz implements jmc {
+public final class tz implements qmc {
     public final byte a;
     public final long b;
     public final Object c;
 
-    public tz(ij7 ij7Var, long j, yq0 yq0Var) {
+    public tz(lj7 lj7Var, long j, yq0 yq0Var) {
         this.a = (byte) 4;
-        this.c = ij7Var;
+        this.c = lj7Var;
         this.b = j;
     }
 
@@ -47,25 +47,25 @@ public final class tz implements jmc {
                     } else {
                         i = 2131750257;
                     }
-                    String M0 = fi6.M0(i, null);
+                    String M0 = hi6.M0(i, null);
                     TextView textView = a41Var.b;
                     textView.setText(M0);
                     textView.setSingleLine(true);
                     textView.setTextSize(1, 15.0f);
                     textView.setMaxLines(1);
                     textView.setTypeface(bm.o());
-                    String a0 = fi6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
+                    String a0 = hi6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
                     TextView textView2 = a41Var.c;
                     textView2.setText(a0);
                     textView2.setSingleLine(false);
                     textView2.setMaxLines(5);
                     e00Var.X0();
                     e41.f(frameLayout, a41Var, 2750).j();
-                    a7b.v(e00Var.a, false).n(null, false, true);
+                    d7b.v(e00Var.a, false).n(null, false, true);
                 }
                 if (str != null) {
                     e00Var.X0();
-                    new m41(frameLayout, e00Var.H0).Q(2131624012, 36, fi6.a0(null, null, 2131743436, str)).j();
+                    new m41(frameLayout, e00Var.H0).Q(2131624012, 36, hi6.a0(null, null, 2131743436, str)).j();
                     return;
                 }
                 return;
@@ -85,21 +85,21 @@ public final class tz implements jmc {
                 rr2.d(1, -j, eVar);
                 return;
             case 2:
-                c05 c05Var = (c05) obj3;
+                e05 e05Var = (e05) obj3;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = c05Var.e;
+                LongSparseArray longSparseArray = e05Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    c05Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
-                    c05Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
+                    e05Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
+                    e05Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
                     Boolean bool3 = Boolean.FALSE;
                     long j2 = this.b;
                     if (!((Boolean) longSparseArray.get(j2, bool3)).booleanValue()) {
                         longSparseArray.put(j2, Boolean.TRUE);
-                        c05Var.j(j2, new oec(c05Var, j2, tL_StarGiftAuctionState, (byte) 3));
+                        e05Var.j(j2, new vec(e05Var, j2, tL_StarGiftAuctionState, (byte) 3));
                         return;
                     }
-                    c05Var.f(j2, tL_StarGiftAuctionState);
+                    e05Var.f(j2, tL_StarGiftAuctionState);
                     return;
                 }
                 return;
@@ -113,10 +113,10 @@ public final class tz implements jmc {
                 }
                 return;
             default:
-                ij7 ij7Var = (ij7) obj3;
+                lj7 lj7Var = (lj7) obj3;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (((TLRPC.Bool) obj) != null) {
-                    ij7Var.e3(0, j, true);
+                    lj7Var.e3(0, j, true);
                     return;
                 }
                 return;

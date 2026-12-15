@@ -42,20 +42,20 @@ public final class pk0 {
                 return 1;
             }
             return nk0.a(biometricManager, i);
-        } else if (!b3e.c(i)) {
+        } else if (!l3e.c(i)) {
             return -2;
         } else {
             if (i != 0) {
                 ok0 ok0Var = this.a;
                 Context context = ok0Var.a;
-                if (d46.a(context) != null) {
+                if (f46.a(context) != null) {
                     int i4 = 0;
-                    if (b3e.b(i)) {
-                        KeyguardManager a = d46.a(context);
+                    if (l3e.b(i)) {
+                        KeyguardManager a = f46.a(context);
                         if (a == null) {
                             b4 = false;
                         } else {
-                            b4 = d46.b(a);
+                            b4 = f46.b(a);
                         }
                         if (b4) {
                             return 0;
@@ -71,7 +71,7 @@ public final class pk0 {
                             return mk0.a(biometricManager2);
                         }
                         Method c = mk0.c();
-                        if (c != null && (b3 = bre.b(bre.a())) != null) {
+                        if (c != null && (b3 = lre.b(lre.a())) != null) {
                             try {
                                 Object invoke = c.invoke(this.b, b3);
                                 if (invoke instanceof Integer) {
@@ -97,11 +97,11 @@ public final class pk0 {
                             }
                         }
                         if (i3 == 0) {
-                            KeyguardManager a2 = d46.a(ok0Var.a);
+                            KeyguardManager a2 = f46.a(ok0Var.a);
                             if (a2 == null) {
                                 b2 = false;
                             } else {
-                                b2 = d46.b(a2);
+                                b2 = f46.b(a2);
                             }
                             if (!b2) {
                                 i4 = b();
@@ -112,14 +112,14 @@ public final class pk0 {
                         }
                         return i3;
                     } else if (i2 == 28) {
-                        if (context == null || context.getPackageManager() == null || !y28.a(context.getPackageManager())) {
+                        if (context == null || context.getPackageManager() == null || !c38.a(context.getPackageManager())) {
                             return 12;
                         }
-                        KeyguardManager a3 = d46.a(ok0Var.a);
+                        KeyguardManager a3 = f46.a(ok0Var.a);
                         if (a3 == null) {
                             b = false;
                         } else {
-                            b = d46.b(a3);
+                            b = f46.b(a3);
                         }
                         if (!b) {
                             return b();
@@ -144,10 +144,10 @@ public final class pk0 {
             return 1;
         }
         Context context = ok0Var.a;
-        FingerprintManager c = am4.c(context);
-        if (c != null && am4.e(c)) {
-            FingerprintManager c2 = am4.c(context);
-            if (c2 != null && am4.d(c2)) {
+        FingerprintManager c = cm4.c(context);
+        if (c != null && cm4.e(c)) {
+            FingerprintManager c2 = cm4.c(context);
+            if (c2 != null && cm4.d(c2)) {
                 return 0;
             }
             return 11;

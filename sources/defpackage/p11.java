@@ -32,7 +32,7 @@ public final class p11 implements v01 {
     @Override
     public final void a(String str) {
         if (o21.a) {
-            zf4.b("[BroadcastListener] ".concat(str));
+            bg4.b("[BroadcastListener] ".concat(str));
         }
     }
 

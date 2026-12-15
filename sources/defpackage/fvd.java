@@ -1,17 +1,36 @@
 package defpackage;
-public final class fvd implements cz7 {
-    public static final fvd a = new Object();
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+import java.io.Serializable;
+import java.util.Comparator;
+public final class fvd extends c1e implements Serializable {
+    public final Comparator a;
+
+    public fvd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj instanceof fvd) {
+            return this.a.equals(((fvd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

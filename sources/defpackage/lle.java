@@ -1,76 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.mlkit.nl.languageid.IdentifiedLanguage;
-import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-public final class lle extends kt2 {
-    public ThickLanguageIdentifier d;
-    public final Context e;
-    public final djd f;
+import java.util.Iterator;
+import java.util.Map;
+public final class lle extends hke {
+    public final transient ymd s;
+    public final transient Object[] w;
+    public final transient int x;
 
-    public lle(Context context, djd djdVar) {
-        super((byte) 1);
-        this.e = context;
-        this.f = djdVar;
-        djdVar.getClass();
+    public lle(ymd ymdVar, Object[] objArr, int i) {
+        super((byte) 5);
+        this.s = ymdVar;
+        this.w = objArr;
+        this.x = i;
+    }
+
+    public final lje A() {
+        return new fle(this);
     }
 
     @Override
-    public final void d() {
-        z6f.k(Thread.currentThread().equals(((AtomicReference) ((tl4) this.a).d).get()));
-        if (this.d == null) {
-            this.f.getClass();
-            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
-            this.d = thickLanguageIdentifier;
-            thickLanguageIdentifier.b();
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
+                return true;
+            }
         }
+        return false;
     }
 
     @Override
-    public final void e() {
-        z6f.k(Thread.currentThread().equals(((AtomicReference) ((tl4) this.a).d).get()));
-        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-        if (thickLanguageIdentifier != null) {
-            thickLanguageIdentifier.c();
-            this.d = null;
+    public final Iterator iterator() {
+        lje ljeVar = this.n;
+        if (ljeVar == null) {
+            ljeVar = A();
+            this.n = ljeVar;
         }
+        return ljeVar.listIterator(0);
     }
 
-    public final String h(String str) {
-        String str2;
-        if (this.d == null) {
-            d();
+    @Override
+    public final int p(Object[] objArr) {
+        lje ljeVar = this.n;
+        if (ljeVar == null) {
+            ljeVar = A();
+            this.n = ljeVar;
         }
-        if (!str.isEmpty()) {
-            ThickLanguageIdentifier thickLanguageIdentifier = this.d;
-            z6f.h(thickLanguageIdentifier);
-            ArrayList a = thickLanguageIdentifier.a(str);
-            int size = a.size();
-            int i = 0;
-            while (true) {
-                if (i < size) {
-                    Object obj = a.get(i);
-                    i++;
-                    IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
-                    if (!"unknown".equals(identifiedLanguage.a)) {
-                        str2 = identifiedLanguage.a;
-                        break;
-                    }
-                } else {
-                    str2 = "";
-                    break;
-                }
-            }
-            if (str2.isEmpty()) {
-                return "und";
-            }
-            if ("iw".equals(str2)) {
-                return "he";
-            }
-            return str2;
-        }
-        return "und";
+        return ljeVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.x;
     }
 }

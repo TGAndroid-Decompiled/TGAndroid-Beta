@@ -1,48 +1,50 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class uwf implements psd {
-    public transient dff a;
-    public transient e3 b;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class uwf extends AbstractList implements RandomAccess, ivf {
+    public final gvf a;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            bxf bxfVar = (bxf) this;
-            e3 e3Var2 = new e3(bxfVar, bxfVar.c, (byte) 1);
-            this.b = e3Var2;
-            return e3Var2;
-        }
-        return e3Var;
+    public uwf(gvf gvfVar) {
+        this.a = gvfVar;
     }
 
-    public final Set b() {
-        dff dffVar = this.a;
-        if (dffVar == null) {
-            bxf bxfVar = (bxf) this;
-            dff dffVar2 = new dff(bxfVar, bxfVar.c);
-            this.a = dffVar2;
-            return dffVar2;
-        }
-        return dffVar;
+    @Override
+    public final Object b(int i) {
+        return this.a.b.get(i);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof psd)) {
-            return false;
-        }
-        return a().equals(((uwf) ((psd) obj)).a());
+    @Override
+    public final Object get(int i) {
+        return this.a.get(i);
     }
 
-    public final int hashCode() {
-        return ((wr2) ((e3) a()).d).hashCode();
+    @Override
+    public final Iterator iterator() {
+        return new xrd(this);
     }
 
-    public final String toString() {
-        return ((wr2) ((e3) a()).d).toString();
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new wee(this, i);
+    }
+
+    @Override
+    public final int size() {
+        return this.a.b.size();
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final ivf zzd() {
+        return this;
     }
 }

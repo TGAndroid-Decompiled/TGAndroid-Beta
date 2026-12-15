@@ -212,18 +212,18 @@ public final class y {
         }
     }
 
-    public final void f(android.graphics.Canvas r50, defpackage.sad r51, int r52, defpackage.mbd r53, float r54, boolean r55) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.y.f(android.graphics.Canvas, sad, int, mbd, float, boolean):void");
+    public final void f(android.graphics.Canvas r50, defpackage.bbd r51, int r52, defpackage.vbd r53, float r54, boolean r55) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.y.f(android.graphics.Canvas, bbd, int, vbd, float, boolean):void");
     }
 
-    public final void g(Canvas canvas, sad sadVar, mbd mbdVar, float f, float f2, float f3, float f4, float f5) {
+    public final void g(Canvas canvas, bbd bbdVar, vbd vbdVar, float f, float f2, float f3, float f4, float f5) {
         boolean z;
         int i;
         RectF rectF = this.A;
         rectF.set(f2, f3, f4, f5);
         this.D = 0L;
         this.E = i(rectF.width(), rectF.height(), f) << 6;
-        if (Build.VERSION.SDK_INT >= 31 && canvas.isHardwareAccelerated() && sadVar.c) {
+        if (Build.VERSION.SDK_INT >= 31 && canvas.isHardwareAccelerated() && bbdVar.c) {
             z = true;
         } else {
             z = false;
@@ -233,7 +233,7 @@ public final class y {
         } else {
             i = -1;
         }
-        f(canvas, sadVar, sadVar.b, mbdVar, f, true);
+        f(canvas, bbdVar, bbdVar.b, vbdVar, f, true);
         if (z) {
             canvas.restoreToCount(i);
         }
@@ -260,45 +260,45 @@ public final class y {
         return new RadialGradient(f, f2, Math.max(f5, 0.01f), iArr, fArr2, Shader.TileMode.CLAMP);
     }
 
-    public final void j(rxa rxaVar, float f) {
+    public final void j(uxa uxaVar, float f) {
         Object obj;
         int i;
-        lbd lbdVar = (lbd) go4.l(1, (ArrayList) rxaVar.h);
-        if (lbdVar.c != null || lbdVar.f != null) {
-            rxaVar.b--;
+        ubd ubdVar = (ubd) io4.l(1, (ArrayList) uxaVar.h);
+        if (ubdVar.c != null || ubdVar.f != null) {
+            uxaVar.b--;
         }
         while (true) {
-            int i2 = rxaVar.a;
-            obj = lbdVar.c;
-            if (obj == null && lbdVar.f == null) {
-                i = lbdVar.b;
+            int i2 = uxaVar.a;
+            obj = ubdVar.c;
+            if (obj == null && ubdVar.f == null) {
+                i = ubdVar.b;
             } else {
                 i = 0;
             }
             if (i2 <= i) {
                 break;
             }
-            rxaVar.t();
+            uxaVar.t();
         }
         if (obj != null) {
-            fz.l(lbdVar, f);
-            rxaVar.d = lbdVar.a;
+            fz.l(ubdVar, f);
+            uxaVar.d = ubdVar.a;
         } else {
-            Bitmap bitmap = lbdVar.f;
+            Bitmap bitmap = ubdVar.f;
             if (bitmap != null) {
-                mo2 mo2Var = lbdVar.i;
-                WidgetClientNative.filterPixels(bitmap, (int[]) mo2Var.b, (float[]) mo2Var.f, (float[]) mo2Var.d, (float[]) mo2Var.e, (int[]) mo2Var.c, lbdVar.h);
-                rxaVar.d = lbdVar.a;
+                mo2 mo2Var = ubdVar.i;
+                WidgetClientNative.filterPixels(bitmap, (int[]) mo2Var.b, (float[]) mo2Var.f, (float[]) mo2Var.d, (float[]) mo2Var.e, (int[]) mo2Var.c, ubdVar.h);
+                uxaVar.d = ubdVar.a;
                 Matrix matrix = new Matrix();
-                if (lbdVar.g.invert(matrix)) {
-                    ((Canvas) rxaVar.d).save();
-                    ((Canvas) rxaVar.d).concat(matrix);
-                    ((Canvas) rxaVar.d).drawBitmap(lbdVar.f, lbdVar.d, lbdVar.e, this.c);
-                    ((Canvas) rxaVar.d).restore();
+                if (ubdVar.g.invert(matrix)) {
+                    ((Canvas) uxaVar.d).save();
+                    ((Canvas) uxaVar.d).concat(matrix);
+                    ((Canvas) uxaVar.d).drawBitmap(ubdVar.f, ubdVar.d, ubdVar.e, this.c);
+                    ((Canvas) uxaVar.d).restore();
                 }
             }
         }
-        rxaVar.a = lbdVar.b;
+        uxaVar.a = ubdVar.b;
     }
 
     public final void m(qd qdVar, Path path) {
@@ -311,8 +311,8 @@ public final class y {
         int Y2 = qdVar.Y(6291456, 1);
         int i4 = qdVar.b;
         long j = (Y + 3) / 4;
-        sad sadVar = (sad) qdVar.c;
-        if ((j << 2) <= sadVar.d - i4) {
+        bbd bbdVar = (bbd) qdVar.c;
+        if ((j << 2) <= bbdVar.d - i4) {
             qdVar.b = (((int) j) << 2) + i4;
             float[] fArr = this.u;
             if (fArr.length < Y2) {
@@ -323,7 +323,7 @@ public final class y {
             int i5 = 0;
             int i6 = 0;
             while (i5 < Y) {
-                int i7 = sadVar.a.get(i4 + i5) & 255;
+                int i7 = bbdVar.a.get(i4 + i5) & 255;
                 if (i7 == 3) {
                     i = 6;
                 } else if (i7 == 2) {
@@ -385,7 +385,7 @@ public final class y {
             path.setFillType(fillType);
             return;
         }
-        throw sad.a();
+        throw bbd.a();
     }
 
     public final void o(RectF rectF, Path path) {
@@ -417,9 +417,9 @@ public final class y {
         return false;
     }
 
-    public final boolean q(rxa rxaVar, RectF rectF, float f) {
+    public final boolean q(uxa uxaVar, RectF rectF, float f) {
         Matrix matrix = this.C;
-        if (!((Matrix) rxaVar.f).invert(matrix)) {
+        if (!((Matrix) uxaVar.f).invert(matrix)) {
             return false;
         }
         RectF rectF2 = this.A;

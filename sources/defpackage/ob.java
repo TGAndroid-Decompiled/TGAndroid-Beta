@@ -1,50 +1,50 @@
 package defpackage;
 
 import java.util.List;
-public final class ob implements za4 {
+public final class ob implements bb4 {
     public final int a;
-    public final p68 d;
+    public final s68 d;
     public final nf1 e;
-    public bb4 f;
+    public db4 f;
     public long g;
     public boolean j;
     public boolean k;
     public boolean l;
     public final pb b = new pb(0, null, "audio/mp4a-latm", true);
-    public final p68 c = new p68(2048);
+    public final s68 c = new s68(2048);
     public int i = -1;
     public long h = -1;
 
     public ob(int i) {
         this.a = i;
-        p68 p68Var = new p68(10);
-        this.d = p68Var;
-        byte[] bArr = p68Var.a;
+        s68 s68Var = new s68(10);
+        this.d = s68Var;
+        byte[] bArr = s68Var.a;
         this.e = new nf1(bArr.length, bArr);
     }
 
     @Override
-    public final int b(defpackage.ab4 r20, defpackage.e31 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob.b(ab4, e31):int");
+    public final int b(defpackage.cb4 r20, defpackage.e31 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ob.b(cb4, e31):int");
     }
 
     @Override
-    public final boolean c(ab4 ab4Var) {
-        yd3 yd3Var = (yd3) ab4Var;
+    public final boolean c(cb4 cb4Var) {
+        yd3 yd3Var = (yd3) cb4Var;
         int g = g(yd3Var);
         int i = g;
         int i2 = 0;
         int i3 = 0;
         do {
-            p68 p68Var = this.d;
-            yd3Var.f(p68Var.a, 0, 2, false);
-            p68Var.N(0);
-            if ((p68Var.H() & 65526) == 65520) {
+            s68 s68Var = this.d;
+            yd3Var.f(s68Var.a, 0, 2, false);
+            s68Var.N(0);
+            if ((s68Var.H() & 65526) == 65520) {
                 i2++;
                 if (i2 >= 4 && i3 > 188) {
                     return true;
                 }
-                yd3Var.f(p68Var.a, 0, 4, false);
+                yd3Var.f(s68Var.a, 0, 4, false);
                 nf1 nf1Var = this.e;
                 nf1Var.l(14);
                 int f = nf1Var.f(13);
@@ -76,28 +76,28 @@ public final class ob implements za4 {
 
     @Override
     public final List e() {
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
     }
 
     @Override
-    public final void f(bb4 bb4Var) {
-        this.f = bb4Var;
-        this.b.h(bb4Var, new mgc(0, 1));
-        bb4Var.C();
+    public final void f(db4 db4Var) {
+        this.f = db4Var;
+        this.b.h(db4Var, new tgc(0, 1));
+        db4Var.C();
     }
 
     public final int g(yd3 yd3Var) {
         int i = 0;
         while (true) {
-            p68 p68Var = this.d;
-            yd3Var.f(p68Var.a, 0, 10, false);
-            p68Var.N(0);
-            if (p68Var.D() != 4801587) {
+            s68 s68Var = this.d;
+            yd3Var.f(s68Var.a, 0, 10, false);
+            s68Var.N(0);
+            if (s68Var.D() != 4801587) {
                 break;
             }
-            p68Var.O(3);
-            int z = p68Var.z();
+            s68Var.O(3);
+            int z = s68Var.z();
             i += z + 10;
             yd3Var.a(z, false);
         }
@@ -110,7 +110,7 @@ public final class ob implements za4 {
     }
 
     @Override
-    public final za4 a() {
+    public final bb4 a() {
         return this;
     }
 

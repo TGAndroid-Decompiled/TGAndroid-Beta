@@ -39,7 +39,7 @@ public final class yv2 implements Runnable {
                 return;
             default:
                 Bitmap[] bitmapArr = (Bitmap[]) serializable;
-                qmc qmcVar = (qmc) obj;
+                xmc xmcVar = (xmc) obj;
                 Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 Path path = new Path();
@@ -61,7 +61,7 @@ public final class yv2 implements Runnable {
                     }
                 }
                 Utilities.stackBlurBitmap(createBitmap, 1);
-                bm.f3(new bl8(qmcVar, createBitmap, (byte) 8));
+                bm.f3(new el8(xmcVar, createBitmap, (byte) 9));
                 return;
         }
     }

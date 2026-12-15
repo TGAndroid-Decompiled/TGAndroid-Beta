@@ -1,33 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.UUID;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class nle {
-    public static final zk6 i = new zk6("ClientCastAnalytics", null);
-    public static final boolean j = true;
-    public final dja a;
-    public final gtd b;
-    public final zld c;
-    public Long e;
-    public hfc g;
-    public byte h = 1;
-    public final String d = UUID.randomUUID().toString();
-    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class nle extends c4 implements dn9 {
+    public static final Parcelable.Creator<nle> CREATOR = new hee((byte) 20);
+    public final Status a;
 
-    public nle(Context context, ne4 ne4Var, dja djaVar, gtd gtdVar, zld zldVar) {
-        this.a = djaVar;
-        this.b = gtdVar;
-        this.c = zldVar;
+    public nle(Status status) {
+        this.a = status;
     }
 
-    public final void a(final fjf fjfVar, final int i2) {
-        this.f.execute(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.eee.run():void");
-            }
-        });
+    @Override
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.k(parcel, 1, this.a, i);
+        m9f.s(parcel, r);
     }
 }

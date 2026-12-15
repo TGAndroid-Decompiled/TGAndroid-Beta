@@ -1,41 +1,20 @@
 package defpackage;
+public final class z3c extends v06 {
+    public final StringBuilder e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum z3c implements Parcelable {
-    PRESENT("present"),
-    SUPPORTED("supported"),
-    NOT_SUPPORTED("not-supported");
-    
-    public static final Parcelable.Creator<z3c> CREATOR = new tod((byte) 8);
-    public final String a;
-
-    z3c(String str) {
-        this.a = str;
-    }
-
-    public static z3c a(String str) {
-        z3c[] values;
-        for (z3c z3cVar : values()) {
-            if (str.equals(z3cVar.a)) {
-                return z3cVar;
-            }
-        }
-        throw new Exception(go4.x("TokenBindingStatus ", str, " not supported"));
+    public z3c() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final v06 s() {
+        v06.t(this.e);
+        return this;
     }
 
     @Override
     public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        return "<!--" + this.e.toString() + "-->";
     }
 }

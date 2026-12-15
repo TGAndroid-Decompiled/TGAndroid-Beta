@@ -27,12 +27,12 @@ public final class g61 {
         StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
         this.d = staticLayout;
         h61 h61Var = this.i;
-        xa7 xa7Var = h61Var.i;
+        ab7 ab7Var = h61Var.i;
         ArrayList arrayList = this.f;
-        if (xa7Var != null && xa7Var.N0) {
+        if (ab7Var != null && ab7Var.N0) {
             arrayList.clear();
         } else {
-            zya.b(h61Var.a, staticLayout, -1, i, null, arrayList);
+            cza.b(h61Var.a, staticLayout, -1, i, null, arrayList);
         }
         this.h = bn.update(0, (View) h61Var.a, false, this.h, this.d);
     }

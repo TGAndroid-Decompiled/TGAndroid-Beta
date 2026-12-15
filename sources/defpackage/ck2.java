@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class ck2 implements u7a {
+public final class ck2 implements x7a {
     public final int a;
     public final int[] b;
     public final long[] c;
@@ -35,17 +35,17 @@ public final class ck2 implements u7a {
     }
 
     @Override
-    public final t7a f(long j) {
+    public final w7a f(long j) {
         long[] jArr = this.e;
-        int f = gmc.f(jArr, j, true);
+        int f = nmc.f(jArr, j, true);
         long j2 = jArr[f];
         long[] jArr2 = this.c;
-        w7a w7aVar = new w7a(j2, jArr2[f]);
+        z7a z7aVar = new z7a(j2, jArr2[f]);
         if (j2 < j && f != this.a - 1) {
             int i = f + 1;
-            return new t7a(w7aVar, new w7a(jArr[i], jArr2[i]));
+            return new w7a(z7aVar, new z7a(jArr[i], jArr2[i]));
         }
-        return new t7a(w7aVar, w7aVar);
+        return new w7a(z7aVar, z7aVar);
     }
 
     @Override

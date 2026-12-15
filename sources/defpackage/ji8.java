@@ -1,103 +1,64 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
-public final class ji8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final PhotoViewer b;
-
-    public ji8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class ji8 {
+    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
+        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+        boolean z2 = false;
+        TLRPC.PhotoSize x = wf4.x(arrayList, 100, false, null, false);
+        TLRPC.PhotoSize x2 = wf4.x(arrayList, 1000, false, null, false);
+        user.flags |= 32;
+        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+        user.photo = tL_userProfilePhoto;
+        tL_userProfilePhoto.personal = z;
+        tL_userProfilePhoto.photo_id = photo.id;
+        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
+        if (arrayList2 != null && arrayList2.size() > 0) {
+            z2 = true;
+        }
+        tL_userProfilePhoto.has_video = z2;
+        if (x != null) {
+            user.photo.photo_small = x.location;
+        }
+        if (x2 != null) {
+            user.photo.photo_big = x2.location;
+        }
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float U1 = bm.U1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
-                float U12 = bm.U1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
-                float U13 = bm.U1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = U1;
-                cropAreaView.q0 = U12;
-                cropAreaView.r0 = U13;
-                cropAreaView.invalidate();
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.f9;
-                photoViewer.M1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.f9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.f9;
-                photoViewer.D2();
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.f9;
-                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.f9;
-                vk8 vk8Var = photoViewer.M1;
-                if (vk8Var != null) {
-                    vk8Var.E0.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.f9;
-                photoViewer.M1.p0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.f9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.f9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.Y5 = floatValue;
-                vk8 vk8Var2 = photoViewer.M1;
-                if (vk8Var2 != null && Math.abs(floatValue - vk8Var2.y1) > 0.1f) {
-                    vk8Var2.y1 = floatValue;
-                    vk8Var2.r0(vk8Var2.j0, vk8Var2.k0, vk8Var2.l0, vk8Var2.o0, vk8Var2.p0);
-                }
-                photoViewer.f0.invalidate();
-                return;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.H0();
-                return;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.f9;
-                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                return;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.f9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
+    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
+        TLRPC.PhotoSize x = wf4.x(photo.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x2 = wf4.x(photo.sizes, 1000, false, null, false);
+        TLRPC.PhotoSize x3 = wf4.x(photo2.sizes, 100, false, null, false);
+        TLRPC.PhotoSize x4 = wf4.x(photo2.sizes, 1000, false, null, false);
+        if (x3 != null && x != null) {
+            wf4.H(i);
+            File L = wf4.L(x3, null, true, true);
+            wf4.H(i);
+            wf4.L(x, null, true, true).renameTo(L);
+            StringBuilder sb = new StringBuilder();
+            sb.append(x.location.volume_id);
+            sb.append("_");
+            String k = ps9.k(sb, x.location.local_id, "@50_50");
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(x3.location.volume_id);
+            sb2.append("_");
+            rt5.z().P(k, ps9.k(sb2, x3.location.local_id, "@50_50"), st5.i(x, photo));
+        }
+        if (x4 != null && x2 != null) {
+            wf4.H(i);
+            File L2 = wf4.L(x4, null, true, true);
+            wf4.H(i);
+            wf4.L(x2, null, true, true).renameTo(L2);
+            StringBuilder sb3 = new StringBuilder();
+            sb3.append(x2.location.volume_id);
+            sb3.append("_");
+            String k2 = ps9.k(sb3, x2.location.local_id, "@150_150");
+            StringBuilder sb4 = new StringBuilder();
+            sb4.append(x4.location.volume_id);
+            sb4.append("_");
+            rt5.z().P(k2, ps9.k(sb4, x4.location.local_id, "@150_150"), st5.i(x2, photo));
         }
     }
 }

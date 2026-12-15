@@ -25,7 +25,7 @@ public final class kf1 extends rf1 {
     public static final int[] E = {193, 201, 211, 218, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, 192, 194, 199, 200, 202, 203, 235, 206, 207, 239, 212, 217, 249, 219, 171, 187};
     public static final int[] F = {195, 227, 205, 204, 236, 210, 242, 213, 245, 123, 125, 92, 94, 95, 124, 126, 196, 228, 214, 246, 223, 165, 164, 9474, 197, 229, 216, 248, 9484, 9488, 9492, 9496};
     public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
-    public final p68 h = new p68();
+    public final s68 h = new s68();
     public final ArrayList m = new ArrayList();
     public jf1 n = new jf1(0, 4);
     public int w = 0;
@@ -43,7 +43,7 @@ public final class kf1 extends rf1 {
             if (i != 2) {
                 if (i != 3) {
                     if (i != 4) {
-                        zpd.f("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
+                        jqd.f("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
                         this.k = false;
                         this.j = false;
                     } else {
@@ -105,24 +105,24 @@ public final class kf1 extends rf1 {
     }
 
     @Override
-    public final job c() {
-        job jobVar;
-        job c = super.c();
+    public final qob c() {
+        qob qobVar;
+        qob c = super.c();
         if (c != null) {
             return c;
         }
         long j = this.l;
         if (j != -9223372036854775807L) {
             long j2 = this.y;
-            if (j2 != -9223372036854775807L && this.e - j2 >= j && (jobVar = (job) this.b.pollFirst()) != null) {
+            if (j2 != -9223372036854775807L && this.e - j2 >= j && (qobVar = (qob) this.b.pollFirst()) != null) {
                 this.o = Collections.EMPTY_LIST;
                 this.y = -9223372036854775807L;
                 pv2 f = f();
                 long j3 = this.e;
-                jobVar.timeUs = j3;
-                jobVar.a = f;
-                jobVar.b = j3;
-                return jobVar;
+                qobVar.timeUs = j3;
+                qobVar.a = f;
+                qobVar.b = j3;
+                return qobVar;
             }
             return null;
         }

@@ -1,35 +1,187 @@
 package defpackage;
-public final class bnf extends buf {
-    private static final bnf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private kmf zzg;
 
-    static {
-        ?? bufVar = new buf();
-        zzb = bufVar;
-        buf.e(bnf.class, bufVar);
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.Messenger;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+public final class bnf implements ServiceConnection {
+    public byte a = 0;
+    public final Messenger b;
+    public qgc c;
+    public final ArrayDeque d;
+    public final SparseArray e;
+    public final yvf f;
+
+    public bnf(yvf yvfVar) {
+        this.f = yvfVar;
+        Handler handler = new Handler(Looper.getMainLooper(), new vkf(this, (byte) 0));
+        Looper.getMainLooper();
+        this.b = new Messenger(handler);
+        this.d = new ArrayDeque();
+        this.e = new SparseArray();
+    }
+
+    public final synchronized boolean a(uqf uqfVar) {
+        Throwable th;
+        bnf bnfVar;
+        boolean z;
+        pv2 R;
+        yvf yvfVar;
+        Context context;
+        try {
+            try {
+                byte b = this.a;
+                try {
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b != 2) {
+                                return false;
+                            }
+                            this.d.add(uqfVar);
+                            ((ScheduledExecutorService) this.f.c).execute(new j2f(this, (byte) 1));
+                            return true;
+                        }
+                        this.d.add(uqfVar);
+                        return true;
+                    }
+                    this.d.add(uqfVar);
+                    if (this.a == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    j7f.k(z);
+                    if (Log.isLoggable("MessengerIpcClient", 2)) {
+                        Log.v("MessengerIpcClient", "Starting bind to GmsCore");
+                    }
+                    this.a = (byte) 1;
+                    Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                    intent.setPackage("com.google.android.gms");
+                    try {
+                        R = pv2.R();
+                        yvfVar = this.f;
+                        try {
+                            context = (Context) yvfVar.b;
+                            bnfVar = this;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            bnfVar = this;
+                        }
+                    } catch (SecurityException e) {
+                        e = e;
+                        bnfVar = this;
+                    }
+                    try {
+                        try {
+                            if (!R.Y(context, context.getClass().getName(), intent, bnfVar, 1)) {
+                                bnfVar.b("Unable to bind to service");
+                            } else {
+                                ((ScheduledExecutorService) yvfVar.c).schedule(new j2f(bnfVar, (byte) 0), 30L, TimeUnit.SECONDS);
+                            }
+                        } catch (SecurityException e2) {
+                            e = e2;
+                            bnfVar.c("Unable to bind to service", e);
+                            return true;
+                        }
+                        return true;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        th = th;
+                        throw th;
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    bnfVar = this;
+                }
+            } catch (Throwable th5) {
+                th = th5;
+                bnfVar = this;
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th6) {
+            th = th6;
+        }
+    }
+
+    public final synchronized void b(String str) {
+        c(str, null);
+    }
+
+    public final synchronized void c(String str, SecurityException securityException) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            Log.d("MessengerIpcClient", "Disconnected: ".concat(String.valueOf(str)));
+        }
+        byte b = this.a;
+        if (b != 0) {
+            if (b != 1 && b != 2) {
+                if (b != 3) {
+                    return;
+                }
+                this.a = (byte) 4;
+                return;
+            }
+            if (Log.isLoggable("MessengerIpcClient", 2)) {
+                Log.v("MessengerIpcClient", "Unbinding service");
+            }
+            this.a = (byte) 4;
+            pv2.R().X((Context) this.f.b, this);
+            ?? exc = new Exception(str, securityException);
+            ArrayDeque arrayDeque = this.d;
+            Iterator it = arrayDeque.iterator();
+            while (it.hasNext()) {
+                ((uqf) it.next()).c(exc);
+            }
+            arrayDeque.clear();
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.e;
+                if (i < sparseArray.size()) {
+                    ((uqf) sparseArray.valueAt(i)).c(exc);
+                    i++;
+                } else {
+                    sparseArray.clear();
+                    return;
+                }
+            }
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    public final synchronized void d() {
+        if (this.a == 2 && this.d.isEmpty() && this.e.size() == 0) {
+            if (Log.isLoggable("MessengerIpcClient", 2)) {
+                Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
+            }
+            this.a = (byte) 3;
+            pv2.R().X((Context) this.f.b, this);
+        }
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new auf(zzb);
-                }
-                return new buf();
-            }
-            return new yvf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Service connected");
         }
-        return (byte) 1;
+        ((ScheduledExecutorService) this.f.c).execute(new vw4(this, iBinder, (byte) 21));
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Service disconnected");
+        }
+        ((ScheduledExecutorService) this.f.c).execute(new j2f(this, (byte) 2));
     }
 }

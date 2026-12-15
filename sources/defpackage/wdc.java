@@ -1,30 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class wdc extends hza {
-    public final jp3 V;
-    public final zdc W;
+import android.view.View;
+import android.view.ViewGroup;
+public final class wdc extends ig9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    public wdc(zdc zdcVar, Context context) {
-        super(context);
-        this.W = zdcVar;
-        this.V = new jp3((byte) 8);
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
+        }
+        this.e++;
+        this.d = view;
+        g(1);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M = bm.M(8.0f) + this.W.d.getWidth();
-        canvas.saveLayerAlpha(getScrollX(), 0.0f, (getWidth() + getScrollX()) - M, getHeight(), 255, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        lza.a(canvas, getLayout());
-        canvas.restore();
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - M) - bm.M(24.0f), 0.0f, getWidth() - M, getHeight());
-        this.V.q(canvas, rectF, 2, 1.0f);
-        canvas.restore();
+    public final int b() {
+        return 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return this.e;
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        if (i == 0) {
+            return new eh9(new vdc(this.c, (byte) 0));
+        }
+        return new eh9(this.d);
     }
 }

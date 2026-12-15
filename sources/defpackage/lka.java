@@ -1,27 +1,60 @@
 package defpackage;
-public final class lka implements Runnable {
-    public final byte a;
-    public final wka b;
 
-    public lka(wka wkaVar, byte b) {
-        this.a = b;
-        this.b = wkaVar;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class lka extends AbstractSet {
+    public final byte a;
+
+    @Override
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                if (collection instanceof iv5) {
+                    oi9 oi9Var = (oi9) ((iv5) collection);
+                    hv5 hv5Var = oi9Var.h;
+                    if (hv5Var == null) {
+                        hv5Var = new hv5(oi9Var, (byte) 1);
+                        oi9Var.h = hv5Var;
+                    }
+                    collection = hv5Var;
+                }
+                boolean z = false;
+                if ((collection instanceof Set) && collection.size() > size()) {
+                    Iterator<E> it = iterator();
+                    while (it.hasNext()) {
+                        if (collection.contains(it.next())) {
+                            it.remove();
+                            z = true;
+                        }
+                    }
+                } else {
+                    for (Object obj : collection) {
+                        z |= remove(obj);
+                    }
+                }
+                return z;
+            case 1:
+                return ogf.a(this, collection);
+            default:
+                return wgf.a(this, collection);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wka wkaVar = this.b;
-        switch (b) {
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
             case 0:
-                wkaVar.d0();
-                return;
+                collection.getClass();
+                return super.retainAll(collection);
             case 1:
-                v11.u(wkaVar.getParentActivity(), fi6.M0(2131752113, null));
-                return;
+                collection.getClass();
+                return super.retainAll(collection);
             default:
-                wkaVar.c.h3.O(true);
-                return;
+                collection.getClass();
+                return super.retainAll(collection);
         }
     }
 }

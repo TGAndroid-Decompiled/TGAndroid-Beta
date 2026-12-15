@@ -1,24 +1,16 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class v94 {
-    public boolean a;
-    public eo8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+    public final ArrayList a;
+    public final zta b;
+    public final int c;
+    public final long d;
 
-    public v94(eo8 eo8Var) {
-        this.b = eo8Var;
-    }
-
-    public final void a(int i) {
-        boolean z;
-        boolean z2 = this.a;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = z2 | z;
-        this.c += i;
+    public v94(ArrayList arrayList, zta ztaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = ztaVar;
+        this.c = i;
+        this.d = j;
     }
 }

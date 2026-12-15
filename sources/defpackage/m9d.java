@@ -1,32 +1,17 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-public class m9d {
-    public final String a;
-    public final LinkedHashMap b;
+import org.telegram.tgnet.RequestTimeDelegate;
+public final class m9d implements RequestTimeDelegate {
+    public final o9d a;
+    public final n9d b;
 
-    public m9d(String str) {
-        if (hbf.a(str)) {
-            this.a = str;
-            this.b = new LinkedHashMap();
-            return;
-        }
-        ei6.j("'name' is not a valid token.");
-        throw null;
+    public m9d(o9d o9dVar, n9d n9dVar) {
+        this.a = o9dVar;
+        this.b = n9dVar;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
-        }
-        return sb.toString();
+    @Override
+    public final void run(long j) {
+        bm.f3(new ifb(this.a, this.b, j, (byte) 15));
     }
 }

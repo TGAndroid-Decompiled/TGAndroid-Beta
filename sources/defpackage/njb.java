@@ -1,66 +1,50 @@
 package defpackage;
+public final class njb extends ve3 {
+    public final sjb F;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-public final class njb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ArrayList b;
-    public final vba c;
-
-    public njb(vba vbaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = vbaVar;
-        this.b = arrayList;
+    public njb(sjb sjbVar) {
+        this.F = sjbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vba vbaVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    vbaVar.removeView((View) arrayList.get(i));
-                }
-                vbaVar.getClass();
-                ojb ojbVar = (ojb) vbaVar.n;
-                vbaVar.h.clear();
-                vbaVar.b = null;
-                vbaVar.c = false;
-                ojbVar.b.setAllowDrawCursor(true);
-                cjb cjbVar = ojbVar.h;
-                if (cjbVar != null) {
-                    cjbVar.run();
-                }
-                if (ojbVar.M) {
-                    ojbVar.fullScroll(130);
-                    ojbVar.M = false;
-                    return;
-                }
-                return;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    vbaVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = vbaVar.h;
-                ojb ojbVar2 = (ojb) vbaVar.n;
-                arrayList2.clear();
-                vbaVar.b = null;
-                vbaVar.c = false;
-                ojbVar2.b.setAllowDrawCursor(true);
-                cjb cjbVar2 = ojbVar2.h;
-                if (cjbVar2 != null) {
-                    cjbVar2.run();
-                }
-                if (ojbVar2.M) {
-                    ojbVar2.fullScroll(130);
-                    ojbVar2.M = false;
-                    return;
-                }
-                return;
-        }
+    public final void M() {
+        sjb sjbVar = this.F;
+        yjb yjbVar = sjbVar.a0;
+        int i = yjb.T1;
+        yjbVar.b.invalidate();
+        sjbVar.e.invalidate();
+    }
+
+    @Override
+    public final void O() {
+        sjb sjbVar = this.F;
+        yjb yjbVar = sjbVar.a0;
+        int i = yjb.T1;
+        yjbVar.b.invalidate();
+        sjbVar.e.invalidate();
+    }
+
+    @Override
+    public final void P(eh9 eh9Var) {
+        sjb sjbVar = this.F;
+        yjb yjbVar = sjbVar.a0;
+        int i = yjb.T1;
+        yjbVar.b.invalidate();
+        sjbVar.e.invalidate();
+        sjbVar.f.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        sjb sjbVar = this.F;
+        yjb yjbVar = sjbVar.a0;
+        int i = yjb.T1;
+        yjbVar.b.invalidate();
+        sjbVar.e.invalidate();
+    }
+
+    @Override
+    public final boolean t(eh9 eh9Var) {
+        return true;
     }
 }

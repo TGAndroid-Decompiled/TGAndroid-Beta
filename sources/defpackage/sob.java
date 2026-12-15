@@ -1,25 +1,29 @@
 package defpackage;
+public final class sob {
+    public static final sob c = new sob(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface sob {
-    boolean a();
+    public sob(long j, boolean z) {
+        this.a = j;
+        this.b = z;
+    }
 
-    void d(TextWatcher textWatcher);
+    public final void a(long j) {
+        this.a = py6.r(this.a, j);
+    }
 
-    EditTextBoldCursor getEditField();
+    public final void b(boolean z) {
+        long j;
+        if (z) {
+            j = 1;
+        } else {
+            j = 0;
+        }
+        a(j);
+    }
 
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
+    }
 }

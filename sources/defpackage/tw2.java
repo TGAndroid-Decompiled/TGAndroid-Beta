@@ -24,11 +24,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
-public final class tw2 extends e implements kv7, fu5 {
-    public pub E;
+public final class tw2 extends e implements nv7, hu5 {
+    public wub E;
     public rw2 F;
-    public pub G;
-    public qi7 H;
+    public wub G;
+    public ti7 H;
     public long I;
     public boolean J;
     public boolean K;
@@ -37,37 +37,37 @@ public final class tw2 extends e implements kv7, fu5 {
     public String N;
     public String O;
     public sw2 P;
-    public final gu5 Q;
+    public final iu5 Q;
     public TLRPC.FileLocation R;
     public byte S;
     public byte T;
     public TLRPC.Photo U;
     public mf0 V;
     public FrameLayout W;
-    public pjc X;
+    public wjc X;
     public boolean Y;
     public boolean Z;
-    public bva a;
-    public xa7 a0;
-    public xw3 b;
-    public xw3 c;
-    public xw3 d;
+    public eva a;
+    public ab7 a0;
+    public zw3 b;
+    public zw3 c;
+    public zw3 d;
     public mf0 e;
     public TextView f;
     public TextView h;
     public ad0 n;
-    public final rxb r;
+    public final yxb r;
     public RadialProgressView s;
     public n91 w;
     public AnimatorSet x;
-    public pub y;
+    public wub y;
 
-    public tw2(Bundle bundle, rxb rxbVar) {
+    public tw2(Bundle bundle, yxb yxbVar) {
         super(bundle);
         this.Y = false;
         this.Z = true;
-        this.r = rxbVar;
-        this.Q = new gu5(0, true, true);
+        this.r = yxbVar;
+        this.Q = new iu5(0, true, true);
     }
 
     @Override
@@ -107,19 +107,19 @@ public final class tw2 extends e implements kv7, fu5 {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(vxb.O7));
-        hashSet.add(Integer.valueOf(vxb.N7));
-        hashSet.add(Integer.valueOf(vxb.M7));
-        hashSet.add(Integer.valueOf(vxb.L7));
-        hashSet.add(Integer.valueOf(vxb.K7));
-        hashSet.add(Integer.valueOf(vxb.J7));
-        hashSet.add(Integer.valueOf(vxb.I7));
-        hashSet.add(Integer.valueOf(vxb.D7));
-        hashSet.add(Integer.valueOf(vxb.f6));
-        hashSet.add(Integer.valueOf(vxb.e6));
-        hashSet.add(Integer.valueOf(vxb.B6));
-        hashSet.add(Integer.valueOf(vxb.n8));
-        hashSet.add(Integer.valueOf(vxb.u8));
+        hashSet.add(Integer.valueOf(cyb.O7));
+        hashSet.add(Integer.valueOf(cyb.N7));
+        hashSet.add(Integer.valueOf(cyb.M7));
+        hashSet.add(Integer.valueOf(cyb.L7));
+        hashSet.add(Integer.valueOf(cyb.K7));
+        hashSet.add(Integer.valueOf(cyb.J7));
+        hashSet.add(Integer.valueOf(cyb.I7));
+        hashSet.add(Integer.valueOf(cyb.D7));
+        hashSet.add(Integer.valueOf(cyb.f6));
+        hashSet.add(Integer.valueOf(cyb.e6));
+        hashSet.add(Integer.valueOf(cyb.B6));
+        hashSet.add(Integer.valueOf(cyb.n8));
+        hashSet.add(Integer.valueOf(cyb.u8));
     }
 
     public final String c0() {
@@ -146,49 +146,49 @@ public final class tw2 extends e implements kv7, fu5 {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
         boolean z = this.J;
-        yua yuaVar = this.simpleActionBar;
+        bva bvaVar = this.simpleActionBar;
         if (z) {
-            yuaVar.setTitle(fi6.M0(2131747994, null));
+            bvaVar.setTitle(hi6.M0(2131747994, null));
         } else {
-            yuaVar.setTitle(fi6.M0(2131751241, null));
+            bvaVar.setTitle(hi6.M0(2131751241, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new pw2(this));
-        yua yuaVar2 = this.simpleActionBar;
+        bva bvaVar2 = this.simpleActionBar;
         if (this.J) {
             i = 2131751712;
         } else {
             i = 2131745586;
         }
-        this.a = yuaVar2.C(1, fi6.M0(i, null), null, null);
+        this.a = bvaVar2.C(1, hi6.M0(i, null), null, null);
         FrameLayout frameLayout = new FrameLayout(context);
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.W = frameLayout2;
-        int i8 = vxb.X5;
-        rxb rxbVar = this.r;
-        xyb.h(i8, rxbVar, frameLayout2);
+        int i8 = cyb.X5;
+        yxb yxbVar = this.r;
+        ezb.h(i8, yxbVar, frameLayout2);
         mf0 mf0Var = new mf0(context);
         this.e = mf0Var;
         mf0Var.setRoundRadius(bm.M(32.0f));
         FrameLayout frameLayout3 = this.W;
         mf0 mf0Var2 = this.e;
         int i9 = 3;
-        if (fi6.a0) {
+        if (hi6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        frameLayout3.addView(mf0Var2, x2f.d(64, 64.0f, i2 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        frameLayout3.addView(mf0Var2, h3f.d(64, 64.0f, i2 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         Paint paint = new Paint(1);
         paint.setColor(1426063360);
         n91 n91Var = new n91(this, context, paint, (byte) 5);
         this.w = n91Var;
         FrameLayout frameLayout4 = this.W;
-        if (fi6.a0) {
+        if (hi6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        frameLayout4.addView(n91Var, x2f.d(64, 64.0f, i3 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        frameLayout4.addView(n91Var, h3f.d(64, 64.0f, i3 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.s = radialProgressView;
         radialProgressView.setSize(bm.M(30.0f));
@@ -196,16 +196,16 @@ public final class tw2 extends e implements kv7, fu5 {
         this.s.setNoProgress(false);
         FrameLayout frameLayout5 = this.W;
         RadialProgressView radialProgressView2 = this.s;
-        if (fi6.a0) {
+        if (hi6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        frameLayout5.addView(radialProgressView2, x2f.d(64, 64.0f, i4 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
+        frameLayout5.addView(radialProgressView2, h3f.d(64, 64.0f, i4 | 48, 16.0f, 13.0f, 16.0f, 13.0f));
         j0(false, false);
         TextView textView = new TextView(context);
         this.f = textView;
-        xyb.X(textView, vxb.A6, rxbVar);
+        ezb.X(textView, cyb.A6, yxbVar);
         this.f.setTextSize(1, 18.0f);
         this.f.setLines(1);
         this.f.setMaxLines(1);
@@ -214,7 +214,7 @@ public final class tw2 extends e implements kv7, fu5 {
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView2.setEllipsize(truncateAt);
         TextView textView3 = this.f;
-        if (fi6.a0) {
+        if (hi6.a0) {
             i5 = 5;
         } else {
             i5 = 3;
@@ -223,7 +223,7 @@ public final class tw2 extends e implements kv7, fu5 {
         this.f.setTypeface(bm.o());
         FrameLayout frameLayout6 = this.W;
         TextView textView4 = this.f;
-        boolean z2 = fi6.a0;
+        boolean z2 = hi6.a0;
         if (z2) {
             i6 = 5;
         } else {
@@ -240,16 +240,16 @@ public final class tw2 extends e implements kv7, fu5 {
         } else {
             f2 = 0.0f;
         }
-        TextView l = zs8.l(frameLayout6, textView4, x2f.d(-2, -2.0f, i10, f, 25.66f, f2, 0.0f), context);
+        TextView l = ct8.l(frameLayout6, textView4, h3f.d(-2, -2.0f, i10, f, 25.66f, f2, 0.0f), context);
         this.h = l;
-        xyb.X(l, vxb.u6, rxbVar);
+        ezb.X(l, cyb.u6, yxbVar);
         this.h.setTextSize(1, 14.0f);
         this.h.setLines(1);
         this.h.setMaxLines(1);
         this.h.setSingleLine(true);
         this.h.setEllipsize(truncateAt);
         TextView textView5 = this.h;
-        if (fi6.a0) {
+        if (hi6.a0) {
             i7 = 5;
         } else {
             i7 = 3;
@@ -257,7 +257,7 @@ public final class tw2 extends e implements kv7, fu5 {
         textView5.setGravity(i7);
         FrameLayout frameLayout7 = this.W;
         TextView textView6 = this.h;
-        boolean z3 = fi6.a0;
+        boolean z3 = hi6.a0;
         if (z3) {
             i9 = 5;
         }
@@ -272,11 +272,11 @@ public final class tw2 extends e implements kv7, fu5 {
         } else {
             f4 = 0.0f;
         }
-        frameLayout7.addView(textView6, x2f.d(-2, -2.0f, i11, f3, 49.66f, f4, 0.0f));
-        xw3 xw3Var = new xw3(context, fi6.M0(2131750648, null), false, false, -1, this.r);
-        this.b = xw3Var;
-        xw3Var.d.setImeOptions(5);
-        xyb.h(i8, rxbVar, this.b);
+        frameLayout7.addView(textView6, h3f.d(-2, -2.0f, i11, f3, 49.66f, f4, 0.0f));
+        zw3 zw3Var = new zw3(context, hi6.M0(2131750648, null), false, false, -1, this.r);
+        this.b = zw3Var;
+        zw3Var.d.setImeOptions(5);
+        ezb.h(i8, yxbVar, this.b);
         this.b.setDivider(true);
         this.b.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final tw2 b;
@@ -295,8 +295,8 @@ public final class tw2 extends e implements kv7, fu5 {
                             return false;
                         }
                         tw2Var.c.d.requestFocus();
-                        ww3 ww3Var = tw2Var.c.d;
-                        ww3Var.setSelection(ww3Var.length());
+                        yw3 yw3Var = tw2Var.c.d;
+                        yw3Var.setSelection(yw3Var.length());
                         return true;
                     case 1:
                         if (i12 == 6) {
@@ -319,10 +319,10 @@ public final class tw2 extends e implements kv7, fu5 {
         });
         this.b.d.setOnFocusChangeListener(new Object());
         this.b.setText(this.N);
-        xw3 xw3Var2 = new xw3(context, fi6.M0(2131748750, null), false, false, -1, this.r);
-        this.c = xw3Var2;
-        xw3Var2.d.setImeOptions(5);
-        xyb.h(i8, rxbVar, this.c);
+        zw3 zw3Var2 = new zw3(context, hi6.M0(2131748750, null), false, false, -1, this.r);
+        this.c = zw3Var2;
+        zw3Var2.d.setImeOptions(5);
+        ezb.h(i8, yxbVar, this.c);
         this.c.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final tw2 b;
 
@@ -340,8 +340,8 @@ public final class tw2 extends e implements kv7, fu5 {
                             return false;
                         }
                         tw2Var.c.d.requestFocus();
-                        ww3 ww3Var = tw2Var.c.d;
-                        ww3Var.setSelection(ww3Var.length());
+                        yw3 yw3Var = tw2Var.c.d;
+                        yw3Var.setSelection(yw3Var.length());
                         return true;
                     case 1:
                         if (i12 == 6) {
@@ -363,11 +363,11 @@ public final class tw2 extends e implements kv7, fu5 {
             }
         });
         this.c.setText(this.O);
-        xw3 xw3Var3 = new xw3(context, fi6.M0(2131754388, null), true, true, getMessagesController().n4.G.f(), this.r);
-        this.d = xw3Var3;
-        xyb.G(xw3Var3.d, vxb.Rc, rxbVar);
+        zw3 zw3Var3 = new zw3(context, hi6.M0(2131754388, null), true, true, getMessagesController().n4.G.f(), this.r);
+        this.d = zw3Var3;
+        ezb.G(zw3Var3.d, cyb.Rc, yxbVar);
         this.d.d.setImeOptions(6);
-        xyb.h(i8, rxbVar, this.d);
+        ezb.h(i8, yxbVar, this.d);
         this.d.d.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
             public final tw2 b;
 
@@ -385,8 +385,8 @@ public final class tw2 extends e implements kv7, fu5 {
                             return false;
                         }
                         tw2Var.c.d.requestFocus();
-                        ww3 ww3Var = tw2Var.c.d;
-                        ww3Var.setSelection(ww3Var.length());
+                        yw3 yw3Var = tw2Var.c.d;
+                        yw3Var.setSelection(yw3Var.length());
                         return true;
                     case 1:
                         if (i12 == 6) {
@@ -409,17 +409,17 @@ public final class tw2 extends e implements kv7, fu5 {
         });
         if (!this.J) {
             final TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
-            pub pubVar = new pub(context, rxbVar);
-            this.y = pubVar;
-            pubVar.o(2131232057, fi6.a0(null, null, 2131743954, X1.first_name), true);
-            this.y.setBackground(vxb.J0(rxbVar, true));
-            pub pubVar2 = this.y;
-            int i12 = vxb.p6;
-            int i13 = vxb.o6;
-            pubVar2.g(i12, i13);
-            final ab9 ab9Var = new ab9(2131624136, bm.M(50.0f), bm.M(50.0f), false, null);
+            wub wubVar = new wub(context, yxbVar);
+            this.y = wubVar;
+            wubVar.o(2131232057, hi6.a0(null, null, 2131743954, X1.first_name), true);
+            this.y.setBackground(cyb.J0(yxbVar, true));
+            wub wubVar2 = this.y;
+            int i12 = cyb.p6;
+            int i13 = cyb.o6;
+            wubVar2.g(i12, i13);
+            final db9 db9Var = new db9(2131624136, bm.M(50.0f), bm.M(50.0f), false, null);
             this.y.e.setTranslationX(-bm.M(8.0f));
-            this.y.e.setAnimation(ab9Var);
+            this.y.e.setAnimation(db9Var);
             this.y.setOnClickListener(new View.OnClickListener(this) {
                 public final tw2 b;
 
@@ -433,14 +433,14 @@ public final class tw2 extends e implements kv7, fu5 {
                     boolean z5;
                     byte b = r4;
                     TLRPC.FileLocation fileLocation = null;
-                    final ab9 ab9Var2 = ab9Var;
+                    final db9 db9Var2 = db9Var;
                     TLRPC.User user = X1;
                     final tw2 tw2Var = this.b;
                     switch (b) {
                         case 0:
                             tw2Var.S = (byte) 1;
-                            gu5 gu5Var = tw2Var.Q;
-                            gu5Var.M = user;
+                            iu5 iu5Var = tw2Var.Q;
+                            iu5Var.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
                             if (userProfilePhoto != null) {
                                 fileLocation = userProfilePhoto.photo_small;
@@ -450,40 +450,40 @@ public final class tw2 extends e implements kv7, fu5 {
                             } else {
                                 z4 = false;
                             }
-                            gu5Var.n(z4, new vc((byte) 10), new DialogInterface.OnDismissListener() {
+                            iu5Var.n(z4, new vc((byte) 10), new DialogInterface.OnDismissListener() {
                                 @Override
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b2 = r3;
-                                    ab9 ab9Var3 = ab9Var2;
+                                    db9 db9Var3 = db9Var2;
                                     tw2 tw2Var2 = tw2Var;
                                     switch (b2) {
                                         case 0:
                                             if (!tw2Var2.Q.g()) {
-                                                ab9Var3.L(86);
+                                                db9Var3.L(86);
                                                 tw2Var2.E.e.d();
                                                 return;
                                             }
-                                            ab9Var3.J(0, false, false);
+                                            db9Var3.J(0, false, false);
                                             return;
                                         default:
                                             if (!tw2Var2.Q.g()) {
-                                                ab9Var3.L(85);
+                                                db9Var3.L(85);
                                                 tw2Var2.y.e.d();
                                                 return;
                                             }
-                                            ab9Var3.J(0, false, false);
+                                            db9Var3.J(0, false, false);
                                             return;
                                     }
                                 }
                             }, 2);
-                            ab9Var2.I(0);
-                            ab9Var2.L(43);
+                            db9Var2.I(0);
+                            db9Var2.L(43);
                             tw2Var.y.e.d();
                             return;
                         default:
                             tw2Var.S = (byte) 2;
-                            gu5 gu5Var2 = tw2Var.Q;
-                            gu5Var2.M = user;
+                            iu5 iu5Var2 = tw2Var.Q;
+                            iu5Var2.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;
                             if (userProfilePhoto2 != null) {
                                 fileLocation = userProfilePhoto2.photo_small;
@@ -493,47 +493,47 @@ public final class tw2 extends e implements kv7, fu5 {
                             } else {
                                 z5 = false;
                             }
-                            gu5Var2.n(z5, new vc((byte) 10), new DialogInterface.OnDismissListener() {
+                            iu5Var2.n(z5, new vc((byte) 10), new DialogInterface.OnDismissListener() {
                                 @Override
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b2 = r3;
-                                    ab9 ab9Var3 = ab9Var2;
+                                    db9 db9Var3 = db9Var2;
                                     tw2 tw2Var2 = tw2Var;
                                     switch (b2) {
                                         case 0:
                                             if (!tw2Var2.Q.g()) {
-                                                ab9Var3.L(86);
+                                                db9Var3.L(86);
                                                 tw2Var2.E.e.d();
                                                 return;
                                             }
-                                            ab9Var3.J(0, false, false);
+                                            db9Var3.J(0, false, false);
                                             return;
                                         default:
                                             if (!tw2Var2.Q.g()) {
-                                                ab9Var3.L(85);
+                                                db9Var3.L(85);
                                                 tw2Var2.y.e.d();
                                                 return;
                                             }
-                                            ab9Var3.J(0, false, false);
+                                            db9Var3.J(0, false, false);
                                             return;
                                     }
                                 }
                             }, 1);
-                            ab9Var2.I(0);
-                            ab9Var2.L(43);
+                            db9Var2.I(0);
+                            db9Var2.L(43);
                             tw2Var.E.e.d();
                             return;
                     }
                 }
             });
-            pub pubVar3 = new pub(context, rxbVar);
-            this.E = pubVar3;
-            pubVar3.o(2131232057, fi6.a0(null, null, 2131743237, X1.first_name), false);
-            this.E.setBackground(vxb.J0(rxbVar, true));
+            wub wubVar3 = new wub(context, yxbVar);
+            this.E = wubVar3;
+            wubVar3.o(2131232057, hi6.a0(null, null, 2131743237, X1.first_name), false);
+            this.E.setBackground(cyb.J0(yxbVar, true));
             this.E.g(i12, i13);
-            final ab9 ab9Var2 = new ab9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
+            final db9 db9Var2 = new db9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
             this.E.e.setTranslationX(-bm.M(8.0f));
-            this.E.e.setAnimation(ab9Var2);
+            this.E.e.setAnimation(db9Var2);
             this.E.setOnClickListener(new View.OnClickListener(this) {
                 public final tw2 b;
 
@@ -547,14 +547,14 @@ public final class tw2 extends e implements kv7, fu5 {
                     boolean z5;
                     byte b = r4;
                     TLRPC.FileLocation fileLocation = null;
-                    final ab9 ab9Var22 = ab9Var2;
+                    final db9 db9Var22 = db9Var2;
                     TLRPC.User user = X1;
                     final tw2 tw2Var = this.b;
                     switch (b) {
                         case 0:
                             tw2Var.S = (byte) 1;
-                            gu5 gu5Var = tw2Var.Q;
-                            gu5Var.M = user;
+                            iu5 iu5Var = tw2Var.Q;
+                            iu5Var.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
                             if (userProfilePhoto != null) {
                                 fileLocation = userProfilePhoto.photo_small;
@@ -564,40 +564,40 @@ public final class tw2 extends e implements kv7, fu5 {
                             } else {
                                 z4 = false;
                             }
-                            gu5Var.n(z4, new vc((byte) 10), new DialogInterface.OnDismissListener() {
+                            iu5Var.n(z4, new vc((byte) 10), new DialogInterface.OnDismissListener() {
                                 @Override
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b2 = r3;
-                                    ab9 ab9Var3 = ab9Var22;
+                                    db9 db9Var3 = db9Var22;
                                     tw2 tw2Var2 = tw2Var;
                                     switch (b2) {
                                         case 0:
                                             if (!tw2Var2.Q.g()) {
-                                                ab9Var3.L(86);
+                                                db9Var3.L(86);
                                                 tw2Var2.E.e.d();
                                                 return;
                                             }
-                                            ab9Var3.J(0, false, false);
+                                            db9Var3.J(0, false, false);
                                             return;
                                         default:
                                             if (!tw2Var2.Q.g()) {
-                                                ab9Var3.L(85);
+                                                db9Var3.L(85);
                                                 tw2Var2.y.e.d();
                                                 return;
                                             }
-                                            ab9Var3.J(0, false, false);
+                                            db9Var3.J(0, false, false);
                                             return;
                                     }
                                 }
                             }, 2);
-                            ab9Var22.I(0);
-                            ab9Var22.L(43);
+                            db9Var22.I(0);
+                            db9Var22.L(43);
                             tw2Var.y.e.d();
                             return;
                         default:
                             tw2Var.S = (byte) 2;
-                            gu5 gu5Var2 = tw2Var.Q;
-                            gu5Var2.M = user;
+                            iu5 iu5Var2 = tw2Var.Q;
+                            iu5Var2.M = user;
                             TLRPC.UserProfilePhoto userProfilePhoto2 = user.photo;
                             if (userProfilePhoto2 != null) {
                                 fileLocation = userProfilePhoto2.photo_small;
@@ -607,57 +607,57 @@ public final class tw2 extends e implements kv7, fu5 {
                             } else {
                                 z5 = false;
                             }
-                            gu5Var2.n(z5, new vc((byte) 10), new DialogInterface.OnDismissListener() {
+                            iu5Var2.n(z5, new vc((byte) 10), new DialogInterface.OnDismissListener() {
                                 @Override
                                 public final void onDismiss(DialogInterface dialogInterface) {
                                     byte b2 = r3;
-                                    ab9 ab9Var3 = ab9Var22;
+                                    db9 db9Var3 = db9Var22;
                                     tw2 tw2Var2 = tw2Var;
                                     switch (b2) {
                                         case 0:
                                             if (!tw2Var2.Q.g()) {
-                                                ab9Var3.L(86);
+                                                db9Var3.L(86);
                                                 tw2Var2.E.e.d();
                                                 return;
                                             }
-                                            ab9Var3.J(0, false, false);
+                                            db9Var3.J(0, false, false);
                                             return;
                                         default:
                                             if (!tw2Var2.Q.g()) {
-                                                ab9Var3.L(85);
+                                                db9Var3.L(85);
                                                 tw2Var2.y.e.d();
                                                 return;
                                             }
-                                            ab9Var3.J(0, false, false);
+                                            db9Var3.J(0, false, false);
                                             return;
                                     }
                                 }
                             }, 1);
-                            ab9Var22.I(0);
-                            ab9Var22.L(43);
+                            db9Var22.I(0);
+                            db9Var22.L(43);
                             tw2Var.E.e.d();
                             return;
                     }
                 }
             });
             this.V = new mf0(context);
-            this.F = new rw2(this, context, rxbVar);
+            this.F = new rw2(this, context, yxbVar);
             ad0 ad0Var = this.n;
             if (ad0Var == null) {
                 ad0Var = new ad0(0, X1);
                 this.n = ad0Var;
             }
             this.V.g(X1.photo, ad0Var);
-            this.F.addView(this.V, x2f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-            this.F.k(fi6.M0(2131745727, null), false);
+            this.F.addView(this.V, h3f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+            this.F.k(hi6.M0(2131745727, null), false);
             this.F.getImageView().setVisibility(0);
-            this.F.setBackground(vxb.J0(rxbVar, true));
+            this.F.setBackground(cyb.J0(yxbVar, true));
             this.F.g(i12, i13);
             this.F.setOnClickListener(new c0(this, context, X1, (byte) 26));
-            pub pubVar4 = new pub(context, rxbVar);
-            this.G = pubVar4;
-            pubVar4.o(2131231775, fi6.a0(null, null, 2131743236, new Object[0]), false);
-            this.G.setBackground(vxb.J0(rxbVar, true));
+            wub wubVar4 = new wub(context, yxbVar);
+            this.G = wubVar4;
+            wubVar4.o(2131231775, hi6.a0(null, null, 2131743236, new Object[0]), false);
+            this.G.setBackground(cyb.J0(yxbVar, true));
             this.G.g(i12, i13);
             this.G.setNeedDivider(true);
             this.G.e.setTranslationX(bm.M(4.0f));
@@ -672,12 +672,12 @@ public final class tw2 extends e implements kv7, fu5 {
             }
             l0();
         }
-        pjc pjcVar = new pjc(this, new la2(this, (byte) 10), new ow2(this, (byte) 0), null);
-        this.X = pjcVar;
-        pjcVar.y1();
+        wjc wjcVar = new wjc(this, new la2(this, (byte) 10), new ow2(this, (byte) 0), null);
+        this.X = wjcVar;
+        wjcVar.y1();
         this.X.setSectionsDrawBackground(true);
         this.X.setOnScrollListener(new ok1(this, frameLayout, (byte) 2));
-        frameLayout.addView(this.X, x2f.e(-1, -1, 119));
+        frameLayout.addView(this.X, h3f.e(-1, -1, 119));
         if (this.J && this.L) {
             this.Y = true;
         }
@@ -695,15 +695,15 @@ public final class tw2 extends e implements kv7, fu5 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        qi7 qi7Var;
+        ti7 ti7Var;
         if (i == 2) {
             int intValue = ((Integer) objArr[0]).intValue();
-            int i3 = ij7.w5;
+            int i3 = lj7.w5;
             if ((intValue & 2) != 0 || (intValue & 4) != 0) {
                 k0();
             }
-        } else if (i == ov7.h3 && (qi7Var = (qi7) objArr[0]) == this.H) {
-            ArrayList arrayList = new ArrayList(qi7Var.b);
+        } else if (i == rv7.h3 && (ti7Var = (ti7) objArr[0]) == this.H) {
+            ArrayList arrayList = new ArrayList(ti7Var.b);
             int i4 = 0;
             while (i4 < arrayList.size()) {
                 if (arrayList.get(i4) == null) {
@@ -732,18 +732,18 @@ public final class tw2 extends e implements kv7, fu5 {
         i0(null, null, null, null, null, 0.0d, 2);
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
         X1.photo.personal = false;
-        TLRPC.UserFull Y1 = ij7.s1(this.currentAccount).Y1(this.I);
+        TLRPC.UserFull Y1 = lj7.s1(this.currentAccount).Y1(this.I);
         if (Y1 != null) {
             Y1.personal_photo = null;
             Y1.flags &= -2097153;
-            getMessagesStorage().o2(Y1, true);
+            getMessagesStorage().p2(Y1, true);
         }
         TLRPC.Photo photo = this.U;
         if (photo != null) {
             X1.photo.photo_id = photo.id;
             ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
-            TLRPC.PhotoSize x = uf4.x(arrayList, 100, false, null, false);
-            TLRPC.PhotoSize x2 = uf4.x(arrayList, 1000, false, null, false);
+            TLRPC.PhotoSize x = wf4.x(arrayList, 100, false, null, false);
+            TLRPC.PhotoSize x2 = wf4.x(arrayList, 1000, false, null, false);
             if (x != null) {
                 X1.photo.photo_small = x.location;
             }
@@ -756,9 +756,9 @@ public final class tw2 extends e implements kv7, fu5 {
         }
         ArrayList arrayList2 = new ArrayList();
         arrayList2.add(user);
-        getMessagesStorage().p1(arrayList2, null, false, true);
+        getMessagesStorage().q1(arrayList2, null, false, true);
         l0();
-        getNotificationCenter().k(ov7.e0, new Object[0]);
+        getNotificationCenter().k(rv7.e0, new Object[0]);
         getNotificationCenter().k(2, 2);
     }
 
@@ -766,21 +766,21 @@ public final class tw2 extends e implements kv7, fu5 {
         if (this.a0 != null) {
             ArrayList arrayList = new ArrayList();
             arrayList.add(Integer.valueOf(this.a0.f1()));
-            ov7.f(this.currentAccount).k(ov7.v, arrayList, 0L, Boolean.FALSE);
+            rv7.f(this.currentAccount).k(rv7.v, arrayList, 0L, Boolean.FALSE);
         }
     }
 
     public final void g0(TLRPC.PhotoSize photoSize, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.PhotoSize photoSize2, TLRPC.VideoSize videoSize, double d, boolean z) {
         boolean z2;
-        gu5 gu5Var = this.Q;
-        if (gu5Var.U) {
+        iu5 iu5Var = this.Q;
+        if (iu5Var.U) {
             return;
         }
         byte b = this.T;
         if (b == 2) {
             this.R = photoSize.location;
         } else if (b == 1 && getParentLayout() != null) {
-            dr5 parentLayout = getParentLayout();
+            fr5 parentLayout = getParentLayout();
             e lastFragment = getParentLayout().getLastFragment();
             List fragmentStack = lastFragment.getParentLayout().getFragmentStack();
             ArrayList arrayList = new ArrayList();
@@ -814,13 +814,13 @@ public final class tw2 extends e implements kv7, fu5 {
             }
         }
         if (inputFile == null && inputFile2 == null) {
-            this.e.n(qt5.e(this.R), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
+            this.e.n(st5.e(this.R), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
             if (this.T == 2) {
                 j0(true, false);
             } else {
                 TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                nga.B(this.currentAccount);
-                tL_messageService.random_id = nga.D();
+                qga.B(this.currentAccount);
+                tL_messageService.random_id = qga.D();
                 tL_messageService.dialog_id = this.I;
                 tL_messageService.unread = true;
                 tL_messageService.out = true;
@@ -844,12 +844,12 @@ public final class tw2 extends e implements kv7, fu5 {
                 tL_messageActionSuggestProfilePhoto.video = z;
                 tL_messageActionSuggestProfilePhoto.photo.file_reference = new byte[0];
                 ArrayList arrayList2 = new ArrayList();
-                xa7 xa7Var = new xa7(this.currentAccount, tL_messageService, false, false);
-                this.a0 = xa7Var;
-                arrayList2.add(xa7Var);
+                ab7 ab7Var = new ab7(this.currentAccount, tL_messageService, false, false);
+                this.a0 = ab7Var;
+                arrayList2.add(ab7Var);
                 new ArrayList().add(tL_messageService);
-                ij7.s1(this.currentAccount).A5(0, this.I, arrayList2);
-                getMessagesController().p4.put(tL_messageService.local_id, gu5Var);
+                lj7.s1(this.currentAccount).A5(0, this.I, arrayList2);
+                getMessagesController().p4.put(tL_messageService.local_id, iu5Var);
             }
         } else {
             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
@@ -873,10 +873,10 @@ public final class tw2 extends e implements kv7, fu5 {
                 }
                 ArrayList arrayList3 = new ArrayList();
                 arrayList3.add(X1);
-                getMessagesStorage().p1(arrayList3, null, false, true);
-                getNotificationCenter().k(ov7.e0, new Object[0]);
-                ov7 notificationCenter = getNotificationCenter();
-                int i2 = ij7.w5;
+                getMessagesStorage().q1(arrayList3, null, false, true);
+                getNotificationCenter().k(rv7.e0, new Object[0]);
+                rv7 notificationCenter = getNotificationCenter();
+                int i2 = lj7.w5;
                 notificationCenter.k(2, 2);
             }
             i0(this.R, photoSize2.location, inputFile, inputFile2, videoSize, d, this.T);
@@ -886,7 +886,7 @@ public final class tw2 extends e implements kv7, fu5 {
     }
 
     @Override
-    public final vl8 getCloseIntoObject() {
+    public final yl8 getCloseIntoObject() {
         return null;
     }
 
@@ -896,12 +896,12 @@ public final class tw2 extends e implements kv7, fu5 {
     }
 
     @Override
-    public final ag9 getListViewForSimpleGlass() {
+    public final dg9 getListViewForSimpleGlass() {
         return this.X;
     }
 
     @Override
-    public final rxb getResourceProvider() {
+    public final yxb getResourceProvider() {
         return this.r;
     }
 
@@ -916,47 +916,47 @@ public final class tw2 extends e implements kv7, fu5 {
                 TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
                 ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
                 TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
-                TLRPC.UserFull Y1 = ij7.s1(this.currentAccount).Y1(this.I);
+                TLRPC.UserFull Y1 = lj7.s1(this.currentAccount).Y1(this.I);
                 if (Y1 != null) {
                     Y1.personal_photo = tL_photos_photo.photo;
                     Y1.flags |= 2097152;
-                    getMessagesStorage().o2(Y1, true);
+                    getMessagesStorage().p2(Y1, true);
                 }
                 if (X1 != null) {
-                    TLRPC.PhotoSize x = uf4.x(arrayList, 100, false, null, false);
-                    TLRPC.PhotoSize x2 = uf4.x(arrayList, 1000, false, null, false);
+                    TLRPC.PhotoSize x = wf4.x(arrayList, 100, false, null, false);
+                    TLRPC.PhotoSize x2 = wf4.x(arrayList, 1000, false, null, false);
                     if (x != null && fileLocation != null) {
-                        uf4.H(this.currentAccount);
-                        File L = uf4.L(x, null, true, true);
-                        uf4.H(this.currentAccount);
-                        uf4.L(fileLocation, null, true, true).renameTo(L);
+                        wf4.H(this.currentAccount);
+                        File L = wf4.L(x, null, true, true);
+                        wf4.H(this.currentAccount);
+                        wf4.L(fileLocation, null, true, true).renameTo(L);
                         StringBuilder sb = new StringBuilder();
                         sb.append(fileLocation.volume_id);
                         sb.append("_");
-                        String k = ms9.k(sb, fileLocation.local_id, "@50_50");
+                        String k = ps9.k(sb, fileLocation.local_id, "@50_50");
                         StringBuilder sb2 = new StringBuilder();
                         sb2.append(x.location.volume_id);
                         sb2.append("_");
-                        pt5.z().P(k, ms9.k(sb2, x.location.local_id, "@50_50"), qt5.l(this.currentAccount, 1, X1));
+                        rt5.z().P(k, ps9.k(sb2, x.location.local_id, "@50_50"), st5.l(this.currentAccount, 1, X1));
                     }
                     if (x2 != null && fileLocation2 != null) {
-                        uf4.H(this.currentAccount);
-                        File L2 = uf4.L(x2, null, true, true);
-                        uf4.H(this.currentAccount);
-                        uf4.L(fileLocation2, null, true, true).renameTo(L2);
+                        wf4.H(this.currentAccount);
+                        File L2 = wf4.L(x2, null, true, true);
+                        wf4.H(this.currentAccount);
+                        wf4.L(fileLocation2, null, true, true).renameTo(L2);
                     }
-                    gi8.a(tL_photos_photo.photo, X1, true);
+                    ji8.a(tL_photos_photo.photo, X1, true);
                     ArrayList arrayList2 = new ArrayList();
                     arrayList2.add(X1);
-                    getMessagesStorage().p1(arrayList2, null, false, true);
+                    getMessagesStorage().q1(arrayList2, null, false, true);
                     getMessagesController().U0(this.I);
-                    getNotificationCenter().k(ov7.e0, new Object[0]);
+                    getNotificationCenter().k(rv7.e0, new Object[0]);
                     getNotificationCenter().k(2, 2);
                     if (getParentActivity() != null) {
                         if (i == 2) {
-                            m41.b0(this).V(arrayList2, bm.V2(fi6.a0("UserCustomPhotoSeted", null, 2131743301, X1.first_name)), null, null).j();
+                            m41.b0(this).V(arrayList2, bm.V2(hi6.a0("UserCustomPhotoSeted", null, 2131743301, X1.first_name)), null, null).j();
                         } else {
-                            m41.b0(this).V(arrayList2, bm.V2(fi6.a0("UserCustomPhotoSeted", null, 2131743301, X1.first_name)), null, null).j();
+                            m41.b0(this).V(arrayList2, bm.V2(hi6.a0("UserCustomPhotoSeted", null, 2131743301, X1.first_name)), null, null).j();
                         }
                     }
                 }
@@ -1052,12 +1052,12 @@ public final class tw2 extends e implements kv7, fu5 {
             boolean isEmpty = TextUtils.isEmpty(c0());
             TextView textView = this.f;
             if (isEmpty) {
-                textView.setText(fi6.M0(2131748121, null));
+                textView.setText(hi6.M0(2131748121, null));
             } else {
-                sf8 g = sf8.g();
+                vf8 g = vf8.g();
                 textView.setText(g.f("+" + c0()));
             }
-            this.h.setText(fi6.d0(this.currentAccount, X1, null, null));
+            this.h.setText(hi6.d0(this.currentAccount, X1, null, null));
             if (this.R == null) {
                 mf0 mf0Var = this.e;
                 ad0 ad0Var = new ad0(0, X1);
@@ -1075,7 +1075,7 @@ public final class tw2 extends e implements kv7, fu5 {
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
         TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
         if (userProfilePhoto != null && userProfilePhoto.personal && (photo = this.U) != null) {
-            this.V.n(qt5.i(uf4.x(photo.sizes, 1000, false, null, false), this.U), "50_50", this.n, null);
+            this.V.n(st5.i(wf4.x(photo.sizes, 1000, false, null, false), this.U), "50_50", this.n, null);
         }
         ad0 ad0Var = this.n;
         if (ad0Var == null) {
@@ -1087,7 +1087,7 @@ public final class tw2 extends e implements kv7, fu5 {
         if (fileLocation == null) {
             mf0Var.g(X1, ad0Var);
         } else {
-            mf0Var.n(qt5.e(fileLocation), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
+            mf0Var.n(st5.e(fileLocation), "50_50", this.n, getMessagesController().X1(Long.valueOf(this.I)));
         }
     }
 
@@ -1095,26 +1095,26 @@ public final class tw2 extends e implements kv7, fu5 {
     public final boolean onFragmentCreate() {
         TLRPC.User user;
         getNotificationCenter().b(this, 2);
-        getNotificationCenter().b(this, ov7.h3);
+        getNotificationCenter().b(this, rv7.h3);
         this.I = getArguments().getLong("user_id", 0L);
         this.M = getArguments().getString("phone");
         this.N = getArguments().getString("first_name_card");
         this.O = getArguments().getString("last_name_card");
         this.J = getArguments().getBoolean("addContact", false);
         this.K = getArguments().getBoolean("focus_notes", false);
-        SharedPreferences sharedPreferences = ij7.s1(this.currentAccount).Z3;
+        SharedPreferences sharedPreferences = lj7.s1(this.currentAccount).Z3;
         this.L = sharedPreferences.getBoolean("dialog_bar_exception" + this.I, false);
         if (this.I != 0) {
             user = getMessagesController().X1(Long.valueOf(this.I));
         } else {
             user = null;
         }
-        gu5 gu5Var = this.Q;
-        if (gu5Var != null) {
-            gu5Var.a = this;
-            gu5Var.b = this;
+        iu5 iu5Var = this.Q;
+        if (iu5Var != null) {
+            iu5Var.a = this;
+            iu5Var.b = this;
         }
-        this.H = ij7.s1(this.currentAccount).U0(this.I);
+        this.H = lj7.s1(this.currentAccount).U0(this.I);
         if (user == null || !super.onFragmentCreate()) {
             return false;
         }
@@ -1125,10 +1125,10 @@ public final class tw2 extends e implements kv7, fu5 {
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, ov7.h3);
-        gu5 gu5Var = this.Q;
-        if (gu5Var != null) {
-            gu5Var.c();
+        getNotificationCenter().n(this, rv7.h3);
+        iu5 iu5Var = this.Q;
+        if (iu5Var != null) {
+            iu5Var.c();
         }
     }
 
@@ -1155,7 +1155,7 @@ public final class tw2 extends e implements kv7, fu5 {
                 this.e.invalidate();
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
@@ -1173,6 +1173,6 @@ public final class tw2 extends e implements kv7, fu5 {
         super(bundle);
         this.Y = false;
         this.Z = true;
-        this.Q = new gu5(0, true, true);
+        this.Q = new iu5(0, true, true);
     }
 }

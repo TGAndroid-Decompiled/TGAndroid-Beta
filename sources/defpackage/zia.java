@@ -1,18 +1,33 @@
 package defpackage;
-public final class zia extends rz2 {
-    public Object a;
-    public final aja b;
-    public int c;
+public final class zia {
+    public final fja a;
+    public final rs b;
 
-    public zia(aja ajaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.b = ajaVar;
+    public zia(fja fjaVar, rs rsVar) {
+        this.a = fjaVar;
+        this.b = rsVar;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.a(this);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof zia) {
+                zia ziaVar = (zia) obj;
+                if (!this.a.equals(ziaVar.a) || !this.b.equals(ziaVar.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (h84.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + h84.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

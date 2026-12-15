@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface dxe extends IInterface {
+public final class dxe extends vfe {
 }

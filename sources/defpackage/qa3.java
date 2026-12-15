@@ -1,14 +1,14 @@
 package defpackage;
 
 import android.util.Log;
-public final class qa3 extends spb implements ew4 {
+public final class qa3 extends zpb implements gw4 {
     public final byte a;
     public Object b;
 
-    public qa3(nia niaVar, qz2 qz2Var) {
+    public qa3(qia qiaVar, qz2 qz2Var) {
         super(2, qz2Var);
         this.a = (byte) 2;
-        this.b = niaVar;
+        this.b = qiaVar;
     }
 
     @Override
@@ -23,22 +23,22 @@ public final class qa3 extends spb implements ew4 {
                 qa3Var2.b = obj;
                 return qa3Var2;
             default:
-                return new qa3((nia) this.b, qz2Var);
+                return new qa3((qia) this.b, qz2Var);
         }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         switch (b) {
             case 0:
-                return ((qa3) create((bab) obj, (qz2) obj2)).invokeSuspend(fjcVar);
+                return ((qa3) create((eab) obj, (qz2) obj2)).invokeSuspend(mjcVar);
             case 1:
-                ((qa3) create((String) obj, (qz2) obj2)).invokeSuspend(fjcVar);
-                return fjcVar;
+                ((qa3) create((String) obj, (qz2) obj2)).invokeSuspend(mjcVar);
+                return mjcVar;
             default:
-                return ((qa3) create((nia) obj, (qz2) obj2)).invokeSuspend(fjcVar);
+                return ((qa3) create((qia) obj, (qz2) obj2)).invokeSuspend(mjcVar);
         }
     }
 
@@ -46,15 +46,15 @@ public final class qa3 extends spb implements ew4 {
     public final Object invokeSuspend(Object obj) {
         switch (this.a) {
             case 0:
-                q8f.b(obj);
-                return Boolean.valueOf(!(((bab) this.b) instanceof ql4));
+                a9f.b(obj);
+                return Boolean.valueOf(!(((eab) this.b) instanceof sl4));
             case 1:
-                q8f.b(obj);
+                a9f.b(obj);
                 Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return fjc.a;
+                return mjc.a;
             default:
-                q8f.b(obj);
-                return (nia) this.b;
+                a9f.b(obj);
+                return (qia) this.b;
         }
     }
 

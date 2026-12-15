@@ -10,7 +10,7 @@ public interface ILocationServiceProvider {
     public static final int STATUS_SETTINGS_CHANGE_UNAVAILABLE = 2;
     public static final int STATUS_SUCCESS = 0;
 
-    void checkLocationSettings(xp5 xp5Var, fw2 fw2Var);
+    void checkLocationSettings(zp5 zp5Var, fw2 fw2Var);
 
     boolean checkServices();
 
@@ -18,11 +18,11 @@ public interface ILocationServiceProvider {
 
     void init(Context context);
 
-    xp5 onCreateLocationRequest();
+    zp5 onCreateLocationRequest();
 
-    yp5 onCreateLocationServicesAPI(Context context, up5 up5Var, vp5 vp5Var);
+    aq5 onCreateLocationServicesAPI(Context context, wp5 wp5Var, xp5 xp5Var);
 
-    void removeLocationUpdates(wp5 wp5Var);
+    void removeLocationUpdates(yp5 yp5Var);
 
-    void requestLocationUpdates(xp5 xp5Var, wp5 wp5Var);
+    void requestLocationUpdates(zp5 zp5Var, yp5 yp5Var);
 }

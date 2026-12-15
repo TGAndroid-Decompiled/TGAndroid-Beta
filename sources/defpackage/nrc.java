@@ -1,15 +1,15 @@
 package defpackage;
-public final class nrc {
-    public static final qd d = new qd(20, (byte) 11);
-    public int a;
-    public l99 b;
-    public l99 c;
 
-    public static nrc a() {
-        nrc nrcVar = (nrc) d.U();
-        if (nrcVar == null) {
-            return new Object();
-        }
-        return nrcVar;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.view.View;
+public abstract class nrc {
+    public static View.AccessibilityDelegate a(View view) {
+        return view.getAccessibilityDelegate();
+    }
+
+    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
+        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
     }
 }

@@ -1,27 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class p0b extends kjc {
-    public final u0b Q;
+import android.os.Build;
+public final class p0b implements h45, i45 {
+    public final x0b a;
 
-    public p0b(u0b u0bVar, ag9 ag9Var, Context context, int i, cr8 cr8Var, rxb rxbVar) {
-        super(ag9Var, context, i, 0, true, cr8Var, rxbVar);
-        this.Q = u0bVar;
+    @Override
+    public final int h() {
+        return this.a.T0();
     }
 
     @Override
-    public final void t(bh9 bh9Var, int i) {
-        super.t(bh9Var, i);
-        View view = bh9Var.a;
-        if (!(view instanceof s0b)) {
-            return;
+    public final void q(int i) {
+        x0b x0bVar = this.a;
+        st3 st3Var = x0bVar.i2;
+        if (Build.VERSION.SDK_INT >= 31 && st3Var != null) {
+            if (j4e.a(i, 4)) {
+                st3Var.h(x0bVar.V0.e());
+            }
+            st3Var.e(x0bVar.n2, x0bVar.b.getWidth(), x0bVar.b.getHeight());
         }
-        s0b s0bVar = (s0b) view;
-        q0b q0bVar = s0bVar.w;
-        boolean V0 = this.Q.V0(q0bVar);
-        s0bVar.c.g(V0, false);
-        s0bVar.r.a(V0, false);
-        s0bVar.setOnClickListener(new gy8(this, q0bVar, (byte) 19));
     }
 }

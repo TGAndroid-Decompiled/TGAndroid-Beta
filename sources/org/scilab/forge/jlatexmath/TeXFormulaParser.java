@@ -73,7 +73,7 @@ public class TeXFormulaParser {
             try {
                 return Color.class.getDeclaredField(str).get(null);
             } catch (Exception e) {
-                throw new XMLResourceParseException("PredefinedTeXFormulas.xml", "Argument", "value", go4.x("has an unknown color constant name as value : '", str, "'!"), e);
+                throw new XMLResourceParseException("PredefinedTeXFormulas.xml", "Argument", "value", io4.x("has an unknown color constant name as value : '", str, "'!"), e);
             }
         }
     }
@@ -98,13 +98,13 @@ public class TeXFormulaParser {
                 for (Object obj : argumentValues) {
                     str = str + "Created object: " + obj + "\n";
                 }
-                StringBuilder p = zs8.p("Error creating the temporary command '", attrValueAndCheckIfNotNull, "' while constructing the predefined command '");
+                StringBuilder p = ct8.p("Error creating the temporary command '", attrValueAndCheckIfNotNull, "' while constructing the predefined command '");
                 p.append(TeXFormulaParser.this.formulaName);
                 p.append("'!\n");
                 p.append(str);
                 throw new XMLResourceParseException(p.toString());
             } catch (Exception e) {
-                StringBuilder p2 = zs8.p("Error creating the temporary command '", attrValueAndCheckIfNotNull, "' while constructing the predefined command '");
+                StringBuilder p2 = ct8.p("Error creating the temporary command '", attrValueAndCheckIfNotNull, "' while constructing the predefined command '");
                 p2.append(TeXFormulaParser.this.formulaName);
                 p2.append("'!\n");
                 p2.append(e.toString());
@@ -126,7 +126,7 @@ public class TeXFormulaParser {
             try {
                 TeXFormulaParser.this.tempFormulas.put(attrValueAndCheckIfNotNull, (TeXFormula) TeXFormula.class.getConstructor(argumentClasses).newInstance(argumentValues));
             } catch (Exception e) {
-                StringBuilder p = zs8.p("Error creating the temporary TeXFormula '", attrValueAndCheckIfNotNull, "' while constructing the predefined TeXFormula '");
+                StringBuilder p = ct8.p("Error creating the temporary TeXFormula '", attrValueAndCheckIfNotNull, "' while constructing the predefined TeXFormula '");
                 p.append(TeXFormulaParser.this.formulaName);
                 p.append("'!\n");
                 p.append(e.toString());
@@ -181,14 +181,14 @@ public class TeXFormulaParser {
                     TeXFormula.class.getMethod(attrValueAndCheckIfNotNull, argumentClasses).invoke((TeXFormula) obj, TeXFormulaParser.this.getArgumentValues(elementsByTagName));
                     return;
                 } catch (Exception e) {
-                    StringBuilder l = c4c.l("Error invoking the method '", attrValueAndCheckIfNotNull, "' on the temporary TeXFormula '", attrValueAndCheckIfNotNull2, "' while constructing the predefined TeXFormula '");
+                    StringBuilder l = j4c.l("Error invoking the method '", attrValueAndCheckIfNotNull, "' on the temporary TeXFormula '", attrValueAndCheckIfNotNull2, "' while constructing the predefined TeXFormula '");
                     l.append(TeXFormulaParser.this.formulaName);
                     l.append("'!\n");
                     l.append(e.toString());
                     throw new XMLResourceParseException(l.toString());
                 }
             }
-            yc3.b("PredefinedTeXFormulas.xml", "Argument", "formula", go4.x("has an unknown temporary TeXFormula name as value : '", attrValueAndCheckIfNotNull2, "'!"));
+            yc3.b("PredefinedTeXFormulas.xml", "Argument", "formula", io4.x("has an unknown temporary TeXFormula name as value : '", attrValueAndCheckIfNotNull2, "'!"));
         }
     }
 
@@ -206,7 +206,7 @@ public class TeXFormulaParser {
                 TeXFormulaParser.this.result = obj;
                 return;
             }
-            StringBuilder p = zs8.p("contains an unknown temporary TeXFormula variable name '", attrValueAndCheckIfNotNull, "' for the predefined TeXFormula '");
+            StringBuilder p = ct8.p("contains an unknown temporary TeXFormula variable name '", attrValueAndCheckIfNotNull, "' for the predefined TeXFormula '");
             p.append(TeXFormulaParser.this.formulaName);
             p.append("'!");
             throw new XMLResourceParseException("PredefinedTeXFormulas.xml", "Return", "name", p.toString());
@@ -223,7 +223,7 @@ public class TeXFormulaParser {
             try {
                 return Integer.valueOf(TeXConstants.class.getDeclaredField(str).getInt(null));
             } catch (Exception e) {
-                throw new XMLResourceParseException("PredefinedTeXFormulas.xml", "Argument", "value", go4.x("has an unknown constant name as value : '", str, "'!"), e);
+                throw new XMLResourceParseException("PredefinedTeXFormulas.xml", "Argument", "value", io4.x("has an unknown constant name as value : '", str, "'!"), e);
             }
         }
     }
@@ -241,7 +241,7 @@ public class TeXFormulaParser {
             if (obj != null) {
                 return (TeXFormula) obj;
             }
-            yc3.b("PredefinedTeXFormulas.xml", "Argument", "value", go4.x("has an unknown temporary TeXFormula name as value : '", str, "'!"));
+            yc3.b("PredefinedTeXFormulas.xml", "Argument", "value", io4.x("has an unknown temporary TeXFormula name as value : '", str, "'!"));
             return null;
         }
     }
@@ -292,7 +292,7 @@ public class TeXFormulaParser {
         if (!str.equals("")) {
             return;
         }
-        yc3.b("PredefinedTeXFormulas.xml", "Argument", "value", go4.x("is required for an argument of type '", str2, "'!"));
+        yc3.b("PredefinedTeXFormulas.xml", "Argument", "value", io4.x("is required for an argument of type '", str2, "'!"));
     }
 
     public static Class<?>[] getArgumentClasses(NodeList nodeList) {

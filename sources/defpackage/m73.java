@@ -29,7 +29,7 @@ public final class m73 implements Runnable {
                 if (currencyrates != null && currencyrates.rates != null) {
                     try {
                         InputStream open = a.b.getAssets().open("currencies.json");
-                        String str2 = gmc.a;
+                        String str2 = nmc.a;
                         JSONObject jSONObject = new JSONObject(new String(v61.b(open), xl1.a));
                         ArrayList<TL_wallet.currencyRate> arrayList = currencyrates.rates;
                         int size = arrayList.size();
@@ -86,7 +86,7 @@ public final class m73 implements Runnable {
                         b = 1;
                     } catch (Exception e) {
                         b = 1;
-                        zf4.g(e, true);
+                        bg4.g(e, true);
                     }
                 } else {
                     b = 1;

@@ -1,124 +1,98 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class rsd extends ked {
-    public final eja b;
-    public final Class c;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ResolveInfo;
+import android.content.res.XmlResourceParser;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class rsd {
+    public static volatile ArrayList a;
+    public static final Object b = new Object();
 
-    public rsd(eja ejaVar) {
-        super("com.google.android.gms.cast.framework.ISessionManagerListener", (byte) 4);
-        this.b = ejaVar;
-        this.c = af1.class;
+    public static String a(XmlResourceParser xmlResourceParser, String str) {
+        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        if (attributeValue == null) {
+            return xmlResourceParser.getAttributeValue(null, str);
+        }
+        return attributeValue;
     }
 
-    @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        boolean z = false;
-        Class cls = this.c;
-        eja ejaVar = this.b;
-        switch (i) {
-            case 1:
-                ez7 ez7Var = new ez7(ejaVar);
-                parcel2.writeNoException();
-                qvd.d(parcel2, ez7Var);
-                return true;
-            case 2:
-                hr5 T = ez7.T(parcel.readStrongBinder());
-                qvd.b(parcel);
-                xha xhaVar = (xha) ez7.U(T);
-                if (cls.isInstance(xhaVar) && ejaVar != null) {
-                    ejaVar.j((xha) cls.cast(xhaVar));
+    public static zna b(XmlResourceParser xmlResourceParser) {
+        String a2 = a(xmlResourceParser, "targetClass");
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next != 1) {
+                if (next == 2) {
+                    String name = xmlResourceParser.getName();
+                    name.getClass();
+                    if (!name.equals("data")) {
+                        if (name.equals("category")) {
+                            arrayList2.add(a(xmlResourceParser, "name"));
+                        }
+                    } else {
+                        a(xmlResourceParser, "scheme");
+                        a(xmlResourceParser, "host");
+                        a(xmlResourceParser, "port");
+                        a(xmlResourceParser, "path");
+                        a(xmlResourceParser, "pathPattern");
+                        a(xmlResourceParser, "pathPrefix");
+                        arrayList.add(new yna(a(xmlResourceParser, "mimeType")));
+                    }
+                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
+                    break;
                 }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                hr5 T2 = ez7.T(parcel.readStrongBinder());
-                String readString = parcel.readString();
-                qvd.b(parcel);
-                xha xhaVar2 = (xha) ez7.U(T2);
-                if (cls.isInstance(xhaVar2) && ejaVar != null) {
-                    ejaVar.D((xha) cls.cast(xhaVar2), readString);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                hr5 T3 = ez7.T(parcel.readStrongBinder());
-                int readInt = parcel.readInt();
-                qvd.b(parcel);
-                xha xhaVar3 = (xha) ez7.U(T3);
-                if (cls.isInstance(xhaVar3) && ejaVar != null) {
-                    ejaVar.y((xha) cls.cast(xhaVar3), readInt);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 5:
-                hr5 T4 = ez7.T(parcel.readStrongBinder());
-                qvd.b(parcel);
-                xha xhaVar4 = (xha) ez7.U(T4);
-                if (cls.isInstance(xhaVar4) && ejaVar != null) {
-                    ejaVar.r((xha) cls.cast(xhaVar4));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                hr5 T5 = ez7.T(parcel.readStrongBinder());
-                int readInt2 = parcel.readInt();
-                qvd.b(parcel);
-                xha xhaVar5 = (xha) ez7.U(T5);
-                if (cls.isInstance(xhaVar5) && ejaVar != null) {
-                    ejaVar.f((xha) cls.cast(xhaVar5), readInt2);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                hr5 T6 = ez7.T(parcel.readStrongBinder());
-                String readString2 = parcel.readString();
-                qvd.b(parcel);
-                xha xhaVar6 = (xha) ez7.U(T6);
-                if (cls.isInstance(xhaVar6) && ejaVar != null) {
-                    ejaVar.C((xha) cls.cast(xhaVar6), readString2);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 8:
-                hr5 T7 = ez7.T(parcel.readStrongBinder());
-                int i2 = qvd.a;
-                if (parcel.readInt() != 0) {
-                    z = true;
-                }
-                qvd.b(parcel);
-                xha xhaVar7 = (xha) ez7.U(T7);
-                if (cls.isInstance(xhaVar7) && ejaVar != null) {
-                    ejaVar.u((xha) cls.cast(xhaVar7), z);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 9:
-                hr5 T8 = ez7.T(parcel.readStrongBinder());
-                int readInt3 = parcel.readInt();
-                qvd.b(parcel);
-                xha xhaVar8 = (xha) ez7.U(T8);
-                if (cls.isInstance(xhaVar8) && ejaVar != null) {
-                    ejaVar.w((xha) cls.cast(xhaVar8), readInt3);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 10:
-                hr5 T9 = ez7.T(parcel.readStrongBinder());
-                int readInt4 = parcel.readInt();
-                qvd.b(parcel);
-                xha xhaVar9 = (xha) ez7.U(T9);
-                if (cls.isInstance(xhaVar9) && ejaVar != null) {
-                    ejaVar.l((xha) cls.cast(xhaVar9), readInt4);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 11:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            default:
-                return false;
+            } else {
+                break;
+            }
         }
+        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
+            return new zna((yna[]) arrayList.toArray(new yna[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+        }
+        return null;
+    }
+
+    public static ArrayList c(Context context) {
+        zna b2;
+        ArrayList arrayList = new ArrayList();
+        Intent intent = new Intent("android.intent.action.MAIN");
+        intent.addCategory("android.intent.category.LAUNCHER");
+        intent.setPackage(context.getPackageName());
+        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
+        if (queryIntentActivities != null) {
+            for (ResolveInfo resolveInfo : queryIntentActivities) {
+                ActivityInfo activityInfo = resolveInfo.activityInfo;
+                Bundle bundle = activityInfo.metaData;
+                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
+                    if (loadXmlMetaData != null) {
+                        while (true) {
+                            try {
+                                int next = loadXmlMetaData.next();
+                                if (next == 1) {
+                                    break;
+                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
+                                    arrayList2.add(b2);
+                                }
+                            } catch (Exception e) {
+                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
+                            }
+                        }
+                        loadXmlMetaData.close();
+                        arrayList.addAll(arrayList2);
+                    } else {
+                        p32.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        return null;
+                    }
+                }
+            }
+        }
+        return arrayList;
     }
 }

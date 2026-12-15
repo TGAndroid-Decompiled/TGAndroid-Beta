@@ -1,32 +1,40 @@
 package defpackage;
-public final class go7 implements u7a {
-    public final long a;
-    public final ho7[] b;
-    public final int c;
+public final class go7 implements im7 {
+    public final int a;
 
-    public go7(long j, ho7[] ho7VarArr, int i) {
-        this.a = j;
-        this.b = ho7VarArr;
-        this.c = i;
+    public go7(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    public final hs4 a() {
+        return null;
     }
 
     @Override
-    public final boolean e() {
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof go7) && this.a == ((go7) obj).a) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final defpackage.t7a f(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.go7.f(long):t7a");
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "Mp4AlternateGroup: " + this.a;
     }
 
     @Override
-    public final long h() {
-        return this.a;
+    public final void b(qz6 qz6Var) {
     }
 }

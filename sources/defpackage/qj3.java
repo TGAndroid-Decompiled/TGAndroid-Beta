@@ -1,32 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class qj3 implements Runnable {
+import android.animation.ValueAnimator;
+public final class qj3 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final nm3 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final LaunchActivity d;
+    public final om3 b;
 
-    public qj3(nm3 nm3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
+    public qj3(om3 om3Var, byte b) {
         this.a = b;
-        this.b = nm3Var;
-        this.c = tL_attachMenuBot;
-        this.d = launchActivity;
+        this.b = om3Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        nm3 nm3Var = this.b;
+        om3 om3Var = this.b;
         switch (b) {
             case 0:
-                nm3Var.e4(tL_attachMenuBot, launchActivity);
+                om3Var.U4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                om3Var.a5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                nm3Var.c4(tL_attachMenuBot, launchActivity);
+                om3Var.Y4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

@@ -7,7 +7,7 @@ import android.util.SparseBooleanArray;
 import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.Map;
-public final class cg3 extends bcc {
+public final class cg3 extends icc {
     public static final cg3 F0 = new cg3(new bg3());
     public static final String G0;
     public static final String H0;
@@ -39,7 +39,7 @@ public final class cg3 extends bcc {
     public final boolean z0;
 
     static {
-        String str = gmc.a;
+        String str = nmc.a;
         G0 = "rs";
         H0 = "rt";
         I0 = "ru";
@@ -75,7 +75,7 @@ public final class cg3 extends bcc {
     }
 
     @Override
-    public final acc a() {
+    public final hcc a() {
         return new bg3(this);
     }
 
@@ -107,14 +107,14 @@ public final class cg3 extends bcc {
                 int keyAt = sparseArray2.keyAt(i);
                 for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
                     if (entry.getValue() == null) {
-                        arrayList2.add((tbc) entry.getKey());
+                        arrayList2.add((acc) entry.getKey());
                         arrayList.add(Integer.valueOf(keyAt));
                     } else {
-                        gfc.e();
+                        nfc.e();
                         return null;
                     }
                 }
-                c.putIntArray(Q0, v0f.e(arrayList));
+                c.putIntArray(Q0, f1f.e(arrayList));
                 c.putParcelableArrayList(R0, n41.c(arrayList2, new y41((byte) 5)));
                 SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
                 if (sparseArray.size() <= 0) {
@@ -166,9 +166,9 @@ public final class cg3 extends bcc {
                                             Map map2 = (Map) sparseArray.valueAt(indexOfKey);
                                             if (map2.size() == map.size()) {
                                                 for (Map.Entry entry : map.entrySet()) {
-                                                    tbc tbcVar = (tbc) entry.getKey();
-                                                    if (map2.containsKey(tbcVar)) {
-                                                        if (!Objects.equals(entry.getValue(), map2.get(tbcVar))) {
+                                                    acc accVar = (acc) entry.getKey();
+                                                    if (map2.containsKey(accVar)) {
+                                                        if (!Objects.equals(entry.getValue(), map2.get(accVar))) {
                                                         }
                                                     }
                                                 }

@@ -1,57 +1,139 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class w18 implements TextWatcher {
-    public final x18 a;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class w18 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public w18(x18 x18Var) {
-        this.a = x18Var;
+    public w18(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        String obj;
-        boolean z;
-        ik i;
-        long j;
-        if (editable == null) {
-            obj = "";
-        } else {
-            obj = editable.toString();
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
         }
-        int indexOf = obj.indexOf(46);
-        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-            return;
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
         }
-        if (!obj.isEmpty() && !".".equals(obj)) {
-            z = false;
-        } else {
-            z = true;
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
         }
-        if (z) {
-            i = null;
-        } else {
-            i = ik.i(obj, jk.b);
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
         }
-        if (!z && i == null) {
-            editable.delete(obj.length() - 1, obj.length());
-            return;
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
         }
-        if (z) {
-            j = 0;
-        } else {
-            j = i.b;
-        }
-        this.a.z0(j);
+        return null;
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static defpackage.w18 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w18.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):w18");
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static w18 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
+        } else {
+            j4 = j;
+        }
+        return new w18(i, 2131232877, true, 0, j4, j2, 0L, j3, 0, str, 2131742573);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return j9b.c1(true, hi6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
+        byte b = this.a;
+        long j = this.e;
+        long j2 = this.f;
+        switch (b) {
+            case 0:
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742613, j2);
+            case 1:
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742602, j2);
+            case 2:
+                return f(2131742612, Math.abs(j));
+            case 3:
+                if (j2 != 0) {
+                    return f(2131742606, j2);
+                }
+                return hi6.M0(2131742607, null);
+            case 4:
+                return hi6.M0(2131742605, null);
+            case 5:
+                return hi6.M0(2131742608, null);
+            case 6:
+                return hi6.M0(2131742611, null);
+            case 7:
+                return hi6.M0(2131742610, null);
+            case 8:
+                return hi6.M0(2131742609, null);
+            case 9:
+                return f(2131742604, j2);
+            default:
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return hi6.M0(2131742599, null);
+            case 1:
+                return hi6.M0(2131742596, null);
+            case 2:
+                return hi6.M0(2131742601, null);
+            case 3:
+                return hi6.M0(2131742598, null);
+            case 4:
+                return hi6.M0(2131742597, null);
+            case 5:
+                return hi6.M0(2131742608, null);
+            case 6:
+                return hi6.M0(2131742611, null);
+            case 7:
+                return hi6.M0(2131742610, null);
+            case 8:
+                return hi6.M0(2131742609, null);
+            case 9:
+                return hi6.M0(2131742600, null);
+            default:
+                return "";
+        }
     }
 }

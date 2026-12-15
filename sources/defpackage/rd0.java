@@ -28,7 +28,7 @@ public final class rd0 {
     public int s;
     public boolean w;
     public boolean x;
-    public zfb y;
+    public cgb y;
     public final Random z;
     public final qd0[] b = new qd0[3];
     public final qd0[] c = new qd0[3];
@@ -52,7 +52,7 @@ public final class rd0 {
             ImageReceiver imageReceiver = this.b[i].e;
             imageReceiver.K0 = true;
             imageReceiver.q0(bm.M(12.0f));
-            this.b[i].a = new ad0((rxb) null);
+            this.b[i].a = new ad0((yxb) null);
             this.b[i].a.s(bm.M(12.0f));
             qd0[] qd0VarArr2 = this.c;
             ?? obj2 = new Object();
@@ -61,7 +61,7 @@ public final class rd0 {
             ImageReceiver imageReceiver2 = this.c[i].e;
             imageReceiver2.K0 = true;
             imageReceiver2.q0(bm.M(12.0f));
-            this.c[i].a = new ad0((rxb) null);
+            this.c[i].a = new ad0((yxb) null);
             this.c[i].a.s(bm.M(12.0f));
         }
         this.m = z;
@@ -106,10 +106,10 @@ public final class rd0 {
                             if (i2 == i3) {
                                 qd0 qd0Var3 = qd0VarArr2[i2];
                                 qd0Var3.i = -1;
-                                gi5 gi5Var = qd0Var3.b;
+                                ii5 ii5Var = qd0Var3.b;
                                 qd0 qd0Var4 = qd0VarArr[i2];
                                 qd0Var3.b = qd0Var4.b;
-                                qd0Var4.b = gi5Var;
+                                qd0Var4.b = ii5Var;
                             } else {
                                 qd0 qd0Var5 = qd0VarArr2[i2];
                                 qd0Var5.i = 2;
@@ -238,7 +238,7 @@ public final class rd0 {
                 this.c[i].e.K();
             }
             if (this.k == 3) {
-                vxb.D0().a(0.0f);
+                cyb.D0().a(0.0f);
             }
         }
     }
@@ -287,19 +287,19 @@ public final class rd0 {
         if (tLObject instanceof TLRPC.GroupCallParticipant) {
             TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) tLObject;
             qd0Var.f = groupCallParticipant;
-            long C1 = xa7.C1(groupCallParticipant.peer);
-            if (ri3.D(C1)) {
-                user = ij7.s1(i2).X1(Long.valueOf(C1));
+            long C1 = ab7.C1(groupCallParticipant.peer);
+            if (si3.D(C1)) {
+                user = lj7.s1(i2).X1(Long.valueOf(C1));
                 qd0VarArr[i].a.q(user);
                 chat = null;
             } else {
-                TLRPC.Chat M0 = ij7.s1(i2).M0(Long.valueOf(-C1));
+                TLRPC.Chat M0 = lj7.s1(i2).M0(Long.valueOf(-C1));
                 qd0VarArr[i].a.p(M0);
                 chat = M0;
                 user = null;
             }
             if (this.k == 4) {
-                if (C1 == wkc.h(k5.a(i2).a).e()) {
+                if (C1 == dlc.h(k5.a(i2).a).e()) {
                     qd0VarArr[i].d = 0L;
                 } else if (this.m) {
                     qd0VarArr[i].d = groupCallParticipant.lastActiveDate;
@@ -343,13 +343,13 @@ public final class rd0 {
             TLRPC.MessageMedia messageMedia = storyItem.media;
             TLRPC.Document document = messageMedia.document;
             if (document != null) {
-                TLRPC.PhotoSize x = uf4.x(document.thumbs, 50, true, null, false);
-                qd0VarArr[i].e.Z(qt5.c(uf4.x(storyItem.media.document.thumbs, 50, true, x, true), storyItem.media.document), go4.m(b, b, "_"), qt5.c(x, storyItem.media.document), go4.m(b, b, "_"), null, 0L, null, storyItem, 0);
+                TLRPC.PhotoSize x = wf4.x(document.thumbs, 50, true, null, false);
+                qd0VarArr[i].e.Z(st5.c(wf4.x(storyItem.media.document.thumbs, 50, true, x, true), storyItem.media.document), io4.m(b, b, "_"), st5.c(x, storyItem.media.document), io4.m(b, b, "_"), null, 0L, null, storyItem, 0);
             } else {
                 TLRPC.Photo photo = messageMedia.photo;
                 if (photo != null) {
-                    TLRPC.PhotoSize x2 = uf4.x(photo.sizes, 50, true, null, false);
-                    qd0VarArr[i].e.Z(qt5.i(uf4.x(storyItem.media.photo.sizes, 50, true, x2, true), storyItem.media.photo), go4.m(b, b, "_"), qt5.i(x2, storyItem.media.photo), go4.m(b, b, "_"), null, 0L, null, storyItem, 0);
+                    TLRPC.PhotoSize x2 = wf4.x(photo.sizes, 50, true, null, false);
+                    qd0VarArr[i].e.Z(st5.i(wf4.x(storyItem.media.photo.sizes, 50, true, x2, true), storyItem.media.photo), io4.m(b, b, "_"), st5.i(x2, storyItem.media.photo), io4.m(b, b, "_"), null, 0L, null, storyItem, 0);
                 }
             }
         } else if (user != null) {

@@ -1,18 +1,32 @@
 package defpackage;
-public final class zzb extends p0c {
-    public final gw1 m2;
-    public final boolean n2;
 
-    public zzb(Object obj, gw1 gw1Var, boolean z) {
-        super(obj, null, true);
-        this.m2 = gw1Var;
-        this.n2 = z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+public final class zzb extends FrameLayout {
+    public final int a;
+    public final Rect b;
+    public final w0c c;
+
+    public zzb(w0c w0cVar, Context context, int i, Rect rect) {
+        super(context);
+        this.c = w0cVar;
+        this.a = i;
+        this.b = rect;
     }
 
     @Override
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        ew1 ew1Var = this.m2.Ga;
-        ew1Var.r(ew1Var.f, ew1Var.g, false, Boolean.valueOf(this.n2), false);
+    public final void onDraw(Canvas canvas) {
+        w0c w0cVar = this.c;
+        Drawable drawable = w0cVar.r;
+        Rect rect = this.b;
+        if (this.a == 0) {
+            drawable.setBounds(w0cVar.X.getLeft() - rect.left, 0, w0cVar.X.getRight() + rect.right, getMeasuredHeight());
+        } else {
+            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+        }
+        w0cVar.r.draw(canvas);
     }
 }

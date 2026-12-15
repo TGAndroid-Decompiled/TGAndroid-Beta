@@ -1,10 +1,17 @@
 package defpackage;
-public final class cxd extends ked {
-    public final nmf b;
+public final class cxd implements fz7 {
+    public static final cxd a = new Object();
 
-    public cxd(nmf nmfVar) {
-        super((byte) 3, false);
-        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
-        this.b = nmfVar;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 public final class zl1 {
     public long[] a;
-    public vt4 b;
+    public xt4 b;
     public String c;
     public String d;
     public int g;

@@ -1,109 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Cells.f;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
 import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-public final class kyb extends f {
-    public final byte s3 = 1;
-    public final Object t3;
+public final class kyb implements Runnable {
+    public final byte a;
+    public final ThemeActivity b;
 
-    public kyb(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
-        super(context, eVar, i, arrayList, arrayList2);
-        this.t3 = f0Var;
+    public kyb(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
     @Override
-    public final void J1(uxb uxbVar) {
-        boolean z;
-        String M0;
-        String str;
-        String str2;
-        CharSequence[] charSequenceArr;
-        boolean z2;
-        int[] iArr;
-        switch (this.s3) {
-            case 0:
-                f0 f0Var = ((f0) this.t3).e.a;
-                ThemeActivity themeActivity = f0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if ((uxbVar.G == null || uxbVar.V) && themeActivity.f != 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        if (uxbVar.b == null) {
-                            charSequenceArr = new CharSequence[]{null, fi6.M0(2131750817, "ExportTheme")};
-                            iArr = new int[]{0, 2131232375};
-                            z2 = false;
-                        } else {
-                            TLRPC.TL_theme tL_theme = uxbVar.G;
-                            if (tL_theme != null && tL_theme.isDefault) {
-                                z = false;
-                            } else {
-                                z = true;
-                            }
-                            String M02 = fi6.M0(2131745093, "ShareFile");
-                            String M03 = fi6.M0(2131750817, "ExportTheme");
-                            TLRPC.TL_theme tL_theme2 = uxbVar.G;
-                            if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
-                                M0 = null;
-                            } else {
-                                M0 = fi6.M0(2131751294, "Edit");
-                            }
-                            TLRPC.TL_theme tL_theme3 = uxbVar.G;
-                            if (tL_theme3 != null && tL_theme3.creator) {
-                                str = fi6.M0(2131743701, "ThemeSetUrl");
-                            } else {
-                                str = null;
-                            }
-                            if (z) {
-                                str2 = fi6.M0(2131751557, "Delete");
-                            } else {
-                                str2 = null;
-                            }
-                            boolean z3 = z;
-                            charSequenceArr = new CharSequence[]{M02, M03, M0, str, str2};
-                            z2 = z3;
-                            iArr = new int[]{2131232373, 2131232375, 2131232126, 2131232213, 2131232118};
-                        }
-                        ii iiVar = new ii(f0Var, uxbVar, (byte) 14);
-                        de deVar = alertDialog$Builder.a;
-                        deVar.Q = charSequenceArr;
-                        deVar.R = iArr;
-                        deVar.N = iiVar;
-                        themeActivity.showDialog(deVar);
-                        if (z2) {
-                            deVar.m(deVar.L0.size() - 1, vxb.v0(null, vxb.k7, false), vxb.v0(null, vxb.j7, false));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void K1() {
-        byte b = this.s3;
-        Object obj = this.t3;
+    public final void run() {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
         switch (b) {
             case 0:
-                ((f0) obj).e.H0(false);
+                themeActivity.b.j1(new lyb(themeActivity, (byte) 0));
                 return;
             default:
-                ((vy0) ((rjd) obj).a).w0.run();
+                String str = null;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(cyb.x, cyb.y, 1);
+                    if (fromLocation.size() > 0) {
+                        str = fromLocation.get(0).getLocality();
+                    }
+                } catch (Exception unused) {
+                }
+                bm.f3(new gsb(themeActivity, str, (byte) 2));
                 return;
         }
-    }
-
-    public kyb(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, rjd rjdVar) {
-        super(context, eVar, 2, arrayList, arrayList2);
-        this.t3 = rjdVar;
     }
 }

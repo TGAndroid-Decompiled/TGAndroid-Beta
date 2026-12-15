@@ -6,10 +6,10 @@ import android.view.View;
 public final class v03 extends View {
     public final u03 a;
 
-    public v03(Context context, rxb rxbVar) {
+    public v03(Context context, yxb yxbVar) {
         super(context);
         setVisibility(8);
-        u03 u03Var = new u03(rxbVar, this, true);
+        u03 u03Var = new u03(yxbVar, this, true);
         this.a = u03Var;
         u03Var.E = true;
     }

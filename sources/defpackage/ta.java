@@ -15,23 +15,23 @@ public final class ta extends ReplacementSpan {
     public float d;
     public float e;
     public int f;
-    public final rxb h;
+    public final yxb h;
 
-    public ta(rxb rxbVar) {
+    public ta(yxb yxbVar) {
         TextPaint textPaint = new TextPaint(1);
         this.a = textPaint;
         this.b = new RectF();
-        this.h = rxbVar;
+        this.h = yxbVar;
         textPaint.setTextSize(bm.M(15.0f));
-        textPaint.setColor(vxb.u0(vxb.w6, rxbVar));
+        textPaint.setColor(cyb.u0(cyb.w6, yxbVar));
     }
 
     public final void a() {
         Layout.Alignment alignment;
         if (this.c == null) {
-            String M0 = fi6.M0(2131746050, null);
+            String M0 = hi6.M0(2131746050, null);
             int i = bm.q.x;
-            if (fi6.a0) {
+            if (hi6.a0) {
                 alignment = Layout.Alignment.ALIGN_OPPOSITE;
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
@@ -46,7 +46,7 @@ public final class ta extends ReplacementSpan {
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         a();
-        this.a.setColor(vxb.u0(vxb.w6, this.h));
+        this.a.setColor(cyb.u0(cyb.w6, this.h));
         Rect clipBounds = canvas.getClipBounds();
         RectF rectF = this.b;
         rectF.set(clipBounds);

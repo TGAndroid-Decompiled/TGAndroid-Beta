@@ -1,17 +1,10 @@
 package defpackage;
-public final class n8f implements cz7 {
-    public static final n8f a = new Object();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+public abstract class n8f {
+    public static rx5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            rx5 rx5Var = rx5.d;
+            return rx5.d;
         }
-        throw new ClassCastException();
+        return new rx5(i, i2 - 1, 1);
     }
 }

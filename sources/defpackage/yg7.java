@@ -1,17 +1,27 @@
 package defpackage;
-public final class yg7 implements jmc {
+public final class yg7 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final fw2 b;
+    public final int c;
 
-    public yg7(Object obj, Object obj2, byte b) {
+    public yg7(fw2 fw2Var, int i, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = fw2Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(java.lang.Object r31, java.lang.Object r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yg7.a(java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        fw2 fw2Var = this.b;
+        switch (b) {
+            case 0:
+                fw2Var.accept(Integer.valueOf(i));
+                return;
+            default:
+                fw2Var.accept(Integer.valueOf(i));
+                return;
+        }
     }
 }

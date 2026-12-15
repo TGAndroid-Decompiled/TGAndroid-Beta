@@ -1,20 +1,24 @@
 package defpackage;
-public final class wq4 extends rz2 {
-    public sq4 a;
-    public Object b;
-    public int c;
-    public final sq4 d;
-    public Object e;
+public final class wq4 implements kq4 {
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final zpb d;
 
-    public wq4(sq4 sq4Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.d = sq4Var;
+    public wq4(kq4 kq4Var, d03 d03Var) {
+        this.b = d03Var;
+        this.c = etd.b(d03Var);
+        this.d = new uj1(kq4Var, null, (byte) 8);
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final java.lang.Object c(java.lang.Object r12, defpackage.qz2 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wq4.c(java.lang.Object, qz2):java.lang.Object");
+    }
+
+    public wq4(lh9 lh9Var, kq4 kq4Var, ra3 ra3Var) {
+        this.b = lh9Var;
+        this.c = kq4Var;
+        this.d = ra3Var;
     }
 }

@@ -1,46 +1,76 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class d1b implements lmc {
+public final class d1b implements xmc {
     public final byte a;
-    public final p4b b;
+    public final s4b b;
 
-    public d1b(p4b p4bVar, byte b) {
+    public d1b(s4b s4bVar, byte b) {
         this.a = b;
-        this.b = p4bVar;
+        this.b = s4bVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        TLRPC.Message message;
+        byte b = this.a;
+        s4b s4bVar = this.b;
+        switch (b) {
             case 0:
-                boolean booleanValue = ((Boolean) obj3).booleanValue();
-                this.b.r2((View) obj2, (CharSequence) obj, booleanValue);
+                ((Boolean) obj).booleanValue();
+                s4bVar.dismiss();
+                return;
+            case 1:
+                if (((Boolean) obj).booleanValue()) {
+                    s4bVar.M0 = true;
+                }
+                s4bVar.dismiss();
+                return;
+            case 2:
+                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
+                if (stargiftupgradepreview == null) {
+                    s4bVar.getClass();
+                    return;
+                }
+                s4bVar.m3 = stargiftupgradepreview.sample_attributes;
+                s4bVar.n3 = stargiftupgradepreview.prices;
+                s4bVar.o3 = stargiftupgradepreview.next_prices;
+                s4bVar.b2();
                 return;
             default:
-                ArrayList arrayList = (ArrayList) obj;
-                jmc jmcVar = (jmc) obj2;
-                Runnable runnable = (Runnable) obj3;
-                p4b p4bVar = this.b;
-                cm9 cm9Var = p4bVar.R2;
-                if (cm9Var != null) {
-                    cm9Var.b();
-                    p4bVar.R2 = null;
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                s4bVar.H2 = false;
+                s4bVar.I2 = true;
+                if (savedStarGift != null) {
+                    s4bVar.k3 = Boolean.valueOf(savedStarGift.unsaved);
+                    ab7 ab7Var = s4bVar.B2;
+                    if (ab7Var != null && (message = ab7Var.k) != null) {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                            boolean z = tL_messageActionStarGiftUnique.saved;
+                            boolean z2 = !savedStarGift.unsaved;
+                            if (z != z2) {
+                                tL_messageActionStarGiftUnique.saved = z2;
+                            } else {
+                                return;
+                            }
+                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                            boolean z3 = tL_messageActionStarGift.saved;
+                            boolean z4 = !savedStarGift.unsaved;
+                            if (z3 != z4) {
+                                tL_messageActionStarGift.saved = z4;
+                            } else {
+                                return;
+                            }
+                        }
+                        s4bVar.h2(ab7Var, null);
+                        return;
+                    }
+                    return;
                 }
-                TL_stars.craftStarGift craftstargift = new TL_stars.craftStarGift();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
-                    tL_inputSavedStarGiftSlug.slug = ((TL_stars.StarGift) obj4).slug;
-                    craftstargift.stargift.add(tL_inputSavedStarGiftSlug);
-                }
-                ConnectionsManager.getInstance(p4bVar.a).sendRequestTyped(craftstargift, new tc((byte) 0), new wv0(p4bVar, jmcVar, arrayList, runnable, (byte) 15));
                 return;
         }
     }

@@ -1,23 +1,39 @@
 package defpackage;
-public final class c85 implements jmc {
+public final class c85 implements Runnable {
     public final byte a;
-    public final jmc b;
+    public final qmc b;
+    public final Exception c;
 
-    public c85(jmc jmcVar, byte b) {
+    public c85(qmc qmcVar, Exception exc, byte b) {
         this.a = b;
-        this.b = jmcVar;
+        this.b = qmcVar;
+        this.c = exc;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        jmc jmcVar = this.b;
+        String str = "NULL_ERROR";
+        Exception exc = this.c;
+        qmc qmcVar = this.b;
         switch (b) {
             case 0:
-                jmcVar.a((w85) obj, (String) obj2);
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                qmcVar.a(null, str);
+                return;
+            case 1:
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                qmcVar.a(null, str);
+                return;
+            case 2:
+                qmcVar.a(null, exc.getMessage());
                 return;
             default:
-                jmcVar.a((Long) obj, (Boolean) obj2);
+                qmcVar.a(null, exc.getMessage());
                 return;
         }
     }

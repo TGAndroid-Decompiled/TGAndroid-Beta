@@ -1,76 +1,55 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.text.TextUtils;
-public final class eld extends w55 {
-    public final Context F;
-    public final byte G;
-    public final String H;
-    public final boolean I;
-    public final boolean J;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class eld extends ted {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public eld(int i, eh4 eh4Var, d65 d65Var, e65 e65Var, Context context, Looper looper) {
-        super(4, eh4Var, d65Var, e65Var, context, looper);
-        this.F = context;
-        this.G = i;
-        this.H = null;
-        this.I = true;
-        this.J = true;
+    public eld(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public final Bundle B() {
-        String packageName = this.F.getPackageName();
-        Bundle bundle = new Bundle();
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
-        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
-        bundle.putString("androidPackageName", packageName);
-        String str = this.H;
-        if (!TextUtils.isEmpty(str)) {
-            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
+    @Override
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                dbf.a(status, Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
         }
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
-        return bundle;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void R(Status status, ka8 ka8Var) {
+        switch (this.b) {
+            case 0:
+                int i = w80.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (b) {
+                    taskCompletionSource.setResult(ka8Var);
+                    return;
+                } else {
+                    taskCompletionSource.setException(z1e.a(status));
+                    return;
+                }
+            default:
+                return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
-        if (queryLocalInterface instanceof csf) {
-            return (csf) queryLocalInterface;
+    }
+
+    @Override
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                dbf.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
         }
-        return new csf(iBinder);
-    }
-
-    @Override
-    public final vb4[] f() {
-        return tzd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.wallet.internal.IOwService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.wallet.service.BIND";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

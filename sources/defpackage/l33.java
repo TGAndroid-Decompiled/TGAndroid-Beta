@@ -40,9 +40,9 @@ public abstract class l33 {
             if (i == 0) {
                 str2 = l;
             } else if (i == arrayList.size() - 1) {
-                str2 = fi6.a0(null, null, 2131751678, str2, l);
+                str2 = hi6.a0(null, null, 2131751678, str2, l);
             } else {
-                str2 = fi6.a0(null, null, 2131751680, str2, l);
+                str2 = hi6.a0(null, null, 2131751680, str2, l);
             }
         }
         return str2;
@@ -63,7 +63,7 @@ public abstract class l33 {
         return str2;
     }
 
-    public static CharSequence d(int i, String str, TreeSet treeSet, String str2, f33 f33Var, rxb rxbVar) {
+    public static CharSequence d(int i, String str, TreeSet treeSet, String str2, f33 f33Var, yxb yxbVar) {
         String a0;
         if (str2 != null) {
             String upperCase = str2.toUpperCase(Locale.US);
@@ -115,30 +115,30 @@ public abstract class l33 {
             }
             switch (c) {
                 case 0:
-                    return fi6.a0(null, null, 2131751684, Integer.valueOf(ij7.s1(i).n4.a0.f()), b(treeSet));
+                    return hi6.a0(null, null, 2131751684, Integer.valueOf(lj7.s1(i).n4.a0.f()), b(treeSet));
                 case 1:
                     String c2 = c(str, treeSet);
                     if (c2 == null) {
-                        a0 = fi6.M0(2131751682, null);
+                        a0 = hi6.M0(2131751682, null);
                     } else {
-                        a0 = fi6.a0(null, null, 2131751683, c2);
+                        a0 = hi6.a0(null, null, 2131751683, c2);
                     }
-                    return bm.P2(a0, vxb.Rc, rxbVar, f33Var, false);
+                    return bm.P2(a0, cyb.Rc, yxbVar, f33Var, false);
                 case 2:
-                    return fi6.a0(null, null, 2131751681, b(treeSet));
+                    return hi6.a0(null, null, 2131751681, b(treeSet));
                 case 3:
-                    return fi6.M0(2131743214, null);
+                    return hi6.M0(2131743214, null);
                 case 4:
                 case 5:
-                    return fi6.M0(2131743216, null);
+                    return hi6.M0(2131743216, null);
                 case 6:
-                    return fi6.M0(2131751687, null);
+                    return hi6.M0(2131751687, null);
             }
         }
         return null;
     }
 
-    public static void e(Context context, int i, TLRPC.User user, TLRPC.TL_requestPeerTypeCreateBot tL_requestPeerTypeCreateBot, boolean z, qmc qmcVar, rxb rxbVar, m41 m41Var) {
+    public static void e(Context context, int i, TLRPC.User user, TLRPC.TL_requestPeerTypeCreateBot tL_requestPeerTypeCreateBot, boolean z, xmc xmcVar, yxb yxbVar, m41 m41Var) {
         String str;
         boolean[] zArr;
         byte b;
@@ -149,24 +149,24 @@ public abstract class l33 {
             if (m41Var == null) {
                 e S = LaunchActivity.S();
                 if (S == null) {
-                    qmcVar.a(null);
+                    xmcVar.a(null);
                     return;
                 }
                 m41Var2 = m41.b0(S);
             } else {
                 m41Var2 = m41Var;
             }
-            if (!TextUtils.isEmpty(klc.p(user))) {
-                r = "@" + klc.p(user);
+            if (!TextUtils.isEmpty(rlc.p(user))) {
+                r = "@" + rlc.p(user);
             } else {
-                r = klc.r(user);
+                r = rlc.r(user);
             }
-            m41Var2.Q(2131624012, 36, bm.O2(vxb.u0(vxb.pj, rxbVar), fi6.a0(null, null, 2131751689, r))).j();
-            qmcVar.a(null);
+            m41Var2.Q(2131624012, 36, bm.O2(cyb.u0(cyb.pj, yxbVar), hi6.a0(null, null, 2131751689, r))).j();
+            xmcVar.a(null);
             return;
         }
         TreeSet treeSet = new TreeSet();
-        Set<String> set = ij7.s1(i).n4.v0.f;
+        Set<String> set = lj7.s1(i).n4.v0.f;
         if (set != null) {
             for (String str2 : set) {
                 if (!TextUtils.isEmpty(str2)) {
@@ -175,104 +175,104 @@ public abstract class l33 {
             }
         }
         treeSet.remove("bot");
-        vy0 g = ms9.g(1, rxbVar, context, true);
+        vy0 g = ps9.g(1, yxbVar, context, true);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(1);
         g.N = linearLayout;
         mf0 mf0Var = new mf0(context);
-        ad0 ad0Var = new ad0((rxb) null);
+        ad0 ad0Var = new ad0((yxb) null);
         ad0Var.q(user);
         mf0Var.g(user, ad0Var);
         mf0Var.setRoundRadius(bm.M(40.0f));
-        linearLayout.addView(mf0Var, x2f.t(80, 80, 49, 0, 22, 0, 16));
+        linearLayout.addView(mf0Var, h3f.t(80, 80, 49, 0, 22, 0, 16));
         TextView textView = new TextView(context);
         textView.setTypeface(bm.o());
-        int i2 = vxb.A6;
-        xyb.X(textView, i2, rxbVar);
+        int i2 = cyb.A6;
+        ezb.X(textView, i2, yxbVar);
         zu2.p(20.0f, 1, 2131751690, textView, null);
         textView.setGravity(17);
-        linearLayout.addView(textView, x2f.t(-1, -2, 55, 16, 0, 16, 5));
+        linearLayout.addView(textView, h3f.t(-1, -2, 55, 16, 0, 16, 5));
         TextView textView2 = new TextView(context);
-        xyb.X(textView2, i2, rxbVar);
+        ezb.X(textView2, i2, yxbVar);
         textView2.setTextSize(1, 14.0f);
-        String a0 = fi6.a0(null, null, 2131751691, klc.r(user));
-        int i3 = vxb.Rc;
-        textView2.setText(bm.P2(a0, i3, rxbVar, null, true));
+        String a0 = hi6.a0(null, null, 2131751691, rlc.r(user));
+        int i3 = cyb.Rc;
+        textView2.setText(bm.P2(a0, i3, yxbVar, null, true));
         textView2.setGravity(17);
-        linearLayout.addView(textView2, x2f.t(-1, -2, 55, 16, 0, 16, 22));
-        xw3 xw3Var = new xw3(context, fi6.M0(2131751693, null), false, false, -1, rxbVar);
-        xw3Var.d.setImeOptions(5);
+        linearLayout.addView(textView2, h3f.t(-1, -2, 55, 16, 0, 16, 22));
+        zw3 zw3Var = new zw3(context, hi6.M0(2131751693, null), false, false, -1, yxbVar);
+        zw3Var.d.setImeOptions(5);
         int M = bm.M(16.0f);
-        int i4 = vxb.X5;
-        ShapeDrawable Y = vxb.Y(M, vxb.u0(i4, rxbVar));
-        tyb M2 = xyb.M(i4);
-        xw3Var.setBackground(Y);
-        xyb.j(xw3Var, Y, M2, null, rxbVar);
-        xw3Var.setText(tL_requestPeerTypeCreateBot.suggested_name);
-        linearLayout.addView(xw3Var, x2f.t(-1, -2, 55, 12, 0, 12, 0));
-        fvb fvbVar = new fvb(context, rxbVar);
-        fvbVar.setText(fi6.M0(2131751692, null));
-        linearLayout.addView(fvbVar, x2f.t(-1, -2, 55, 9, 0, 9, 0));
-        xw3 xw3Var2 = new xw3(context, fi6.M0(2131751688, null), false, false, 32, rxbVar);
-        LinearLayout i5 = ms9.i(context, 0);
-        xw3Var2.removeView(xw3Var2.d);
-        xyb.A(xw3Var2.d, vxb.B6, rxbVar);
-        xw3Var2.d.setPadding(0, bm.M(15.0f), bm.M(63.0f), bm.M(15.0f));
+        int i4 = cyb.X5;
+        ShapeDrawable Y = cyb.Y(M, cyb.u0(i4, yxbVar));
+        azb M2 = ezb.M(i4);
+        zw3Var.setBackground(Y);
+        ezb.j(zw3Var, Y, M2, null, yxbVar);
+        zw3Var.setText(tL_requestPeerTypeCreateBot.suggested_name);
+        linearLayout.addView(zw3Var, h3f.t(-1, -2, 55, 12, 0, 12, 0));
+        mvb mvbVar = new mvb(context, yxbVar);
+        mvbVar.setText(hi6.M0(2131751692, null));
+        linearLayout.addView(mvbVar, h3f.t(-1, -2, 55, 9, 0, 9, 0));
+        zw3 zw3Var2 = new zw3(context, hi6.M0(2131751688, null), false, false, 32, yxbVar);
+        LinearLayout i5 = ps9.i(context, 0);
+        zw3Var2.removeView(zw3Var2.d);
+        ezb.A(zw3Var2.d, cyb.B6, yxbVar);
+        zw3Var2.d.setPadding(0, bm.M(15.0f), bm.M(63.0f), bm.M(15.0f));
         TextView textView3 = new TextView(context);
         textView3.setTextSize(1, 17.0f);
         textView3.setText("@");
-        xyb.X(textView3, i2, rxbVar);
+        ezb.X(textView3, i2, yxbVar);
         textView3.setGravity(17);
         textView3.setPadding(0, bm.M(15.0f), 0, bm.M(15.0f));
-        i5.addView(textView3, x2f.k(21.0f, -1.0f, 0.0f, 0.0f, -2, -1));
-        i5.addView(xw3Var2.d, x2f.q(0, -1, 119.0f, 1, 0, 0, 0, 0));
-        xw3Var2.addView(i5, x2f.c(-1.0f, -1));
-        Drawable Y2 = vxb.Y(bm.M(16.0f), vxb.u0(i4, rxbVar));
-        tyb M3 = xyb.M(i4);
-        xw3Var2.setBackground(Y2);
-        xyb.j(xw3Var2, Y2, M3, null, rxbVar);
-        xw3Var2.d.setImeOptions(6);
-        xw3Var2.d.setInputType(145);
-        xw3Var2.d.setSingleLine(true);
+        i5.addView(textView3, h3f.k(21.0f, -1.0f, 0.0f, 0.0f, -2, -1));
+        i5.addView(zw3Var2.d, h3f.q(0, -1, 119.0f, 1, 0, 0, 0, 0));
+        zw3Var2.addView(i5, h3f.c(-1.0f, -1));
+        Drawable Y2 = cyb.Y(bm.M(16.0f), cyb.u0(i4, yxbVar));
+        azb M3 = ezb.M(i4);
+        zw3Var2.setBackground(Y2);
+        ezb.j(zw3Var2, Y2, M3, null, yxbVar);
+        zw3Var2.d.setImeOptions(6);
+        zw3Var2.d.setInputType(145);
+        zw3Var2.d.setSingleLine(true);
         String str3 = tL_requestPeerTypeCreateBot.suggested_username;
         if (str3 != null) {
             str3 = str3.trim();
         }
-        xw3Var2.setText(str3);
-        linearLayout.addView(xw3Var2, x2f.t(-1, -2, 55, 12, 0, 12, 0));
-        xw3Var.d.setOnEditorActionListener(new t6(xw3Var2, (byte) 10));
-        fvb fvbVar2 = new fvb(context, rxbVar);
-        linearLayout.addView(fvbVar2, x2f.t(-1, -2, 55, 9, 0, 9, 0));
+        zw3Var2.setText(str3);
+        linearLayout.addView(zw3Var2, h3f.t(-1, -2, 55, 12, 0, 12, 0));
+        zw3Var.d.setOnEditorActionListener(new t6(zw3Var2, (byte) 10));
+        mvb mvbVar2 = new mvb(context, yxbVar);
+        linearLayout.addView(mvbVar2, h3f.t(-1, -2, 55, 9, 0, 9, 0));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         String str4 = str3;
         linearLayout2.setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(12.0f));
         linearLayout2.setClipToPadding(false);
-        linearLayout.addView(linearLayout2, x2f.o(-1, -2));
-        o61 o61Var = new o61(rxbVar, context, true);
+        linearLayout.addView(linearLayout2, h3f.o(-1, -2));
+        o61 o61Var = new o61(yxbVar, context, true);
         o61Var.setRoundRadius(24);
         o61Var.e();
-        o61Var.setColor(vxb.p1(0.1f, vxb.u0(i2, rxbVar)));
+        o61Var.setColor(cyb.p1(0.1f, cyb.u0(i2, yxbVar)));
         if (o61Var.getBackground() != null) {
             Drawable background = o61Var.getBackground();
-            tyb K = xyb.K(0.1f, i2);
+            azb K = ezb.K(0.1f, i2);
             o61Var.setBackground(background);
             str = null;
-            xyb.j(o61Var, background, K, null, rxbVar);
+            ezb.j(o61Var, background, K, null, yxbVar);
         } else {
             str = null;
         }
-        o61Var.setText(fi6.M0(2131752564, str));
-        linearLayout2.addView(o61Var, x2f.q(0, 48, 119.0f, 1, 0, 0, 5, 0));
-        o61 i6 = c4c.i(24, rxbVar, context, true);
-        i6.setText(fi6.M0(2131751700, null));
-        linearLayout2.addView(i6, x2f.q(0, 48, 119.0f, 1, 5, 0, 0, 0));
+        o61Var.setText(hi6.M0(2131752564, str));
+        linearLayout2.addView(o61Var, h3f.q(0, 48, 119.0f, 1, 0, 0, 5, 0));
+        o61 i6 = j4c.i(24, yxbVar, context, true);
+        i6.setText(hi6.M0(2131751700, null));
+        linearLayout2.addView(i6, h3f.q(0, 48, 119.0f, 1, 5, 0, 0, 0));
         g.R0 = false;
         g.O0 = true;
         g.n = true;
-        g.p0(vxb.U6);
+        g.p0(cyb.U6);
         g.G();
         new WeakReference(g);
         boolean[] zArr2 = new boolean[1];
@@ -286,31 +286,31 @@ public abstract class l33 {
         f33 f33Var = new f33(g, i, (byte) 0);
         String b2 = b(treeSet);
         if (TextUtils.isEmpty(b2)) {
-            P2 = fi6.M0(2131751685, null);
+            P2 = hi6.M0(2131751685, null);
             zArr = zArr2;
             b = 0;
         } else {
             zArr = zArr2;
             b = 0;
-            P2 = bm.P2(fi6.a0(null, null, 2131751679, b2), i3, rxbVar, f33Var, false);
+            P2 = bm.P2(hi6.a0(null, null, 2131751679, b2), i3, yxbVar, f33Var, false);
         }
-        g33 g33Var = new g33(fvbVar2, P2, rxbVar, b);
-        jv6 jv6Var = new jv6(iArr3, runnableArr, iArr2, i, (byte) 19);
-        ty2 ty2Var = new ty2(xw3Var2, treeSet, (byte) 7);
-        h33 h33Var = new h33(zArr3, iArr, jv6Var, strArr, i6, xw3Var2, treeSet, g33Var, fvbVar2, rxbVar, iArr3, runnableArr, iArr2, i, f33Var, g);
+        g33 g33Var = new g33(mvbVar2, P2, yxbVar, b);
+        mv6 mv6Var = new mv6(iArr3, runnableArr, iArr2, i, (byte) 19);
+        ty2 ty2Var = new ty2(zw3Var2, treeSet, (byte) 7);
+        h33 h33Var = new h33(zArr3, iArr, mv6Var, strArr, i6, zw3Var2, treeSet, g33Var, mvbVar2, yxbVar, iArr3, runnableArr, iArr2, i, f33Var, g);
         g33Var.run();
         boolean[] zArr4 = zArr;
-        i33 i33Var = new i33(zArr3, iArr, xw3Var2, treeSet, strArr, h33Var, xw3Var, iArr4, jv6Var, i6, z, i, user, zArr4, qmcVar, g, f33Var, rxbVar, fvbVar2, context);
-        xw3Var2.d.addTextChangedListener(new j33(ty2Var, h33Var));
+        i33 i33Var = new i33(zArr3, iArr, zw3Var2, treeSet, strArr, h33Var, zw3Var, iArr4, mv6Var, i6, z, i, user, zArr4, xmcVar, g, f33Var, yxbVar, mvbVar2, context);
+        zw3Var2.d.addTextChangedListener(new j33(ty2Var, h33Var));
         ty2Var.run();
         if (!TextUtils.isEmpty(str4)) {
             h33Var.run();
         }
-        xw3Var2.d.setOnEditorActionListener(new t6(i33Var, (byte) 11));
+        zw3Var2.d.setOnEditorActionListener(new t6(i33Var, (byte) 11));
         o61Var.setOnClickListener(new lh(g, (byte) 5));
         i6.setEnabled(false);
         i6.setOnClickListener(new x81(i33Var, (byte) 23));
-        g.setOnDismissListener(new e33(zArr3, jv6Var, zArr4, qmcVar, iArr, i));
+        g.setOnDismissListener(new e33(zArr3, mv6Var, zArr4, xmcVar, iArr, i));
         g.show();
     }
 }

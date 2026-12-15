@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 public interface r02 {
-    jwa D();
+    mwa D();
 
     boolean L();
 

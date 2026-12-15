@@ -1,115 +1,428 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.Intent;
-import android.text.TextUtils;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.time.DayOfWeek;
+import j$.time.format.TextStyle;
 import java.util.ArrayList;
-public abstract class i28 {
-    public static final vb4[] a = new vb4[0];
-    public static final vb4 b;
-    public static final vb4 c;
-    public static final fod d;
+import java.util.Calendar;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+public final class i28 extends e implements nv7 {
+    public wjc a;
+    public eva b;
+    public boolean c;
+    public boolean d;
+    public ArrayList[] e;
+    public ArrayList[] f;
+    public String h;
+    public String n;
 
-    static {
-        vb4 vb4Var = new vb4("vision.barcode", 1L);
-        vb4 vb4Var2 = new vb4("vision.custom.ica", 1L);
-        vb4 vb4Var3 = new vb4("vision.face", 1L);
-        vb4 vb4Var4 = new vb4("vision.ica", 1L);
-        vb4 vb4Var5 = new vb4("vision.ocr", 1L);
-        vb4 vb4Var6 = new vb4("mlkit.langid", 1L);
-        b = vb4Var6;
-        vb4 vb4Var7 = new vb4("mlkit.nlclassifier", 1L);
-        vb4 vb4Var8 = new vb4("tflite_dynamite", 1L);
-        vb4 vb4Var9 = new vb4("mlkit.barcode.ui", 1L);
-        vb4 vb4Var10 = new vb4("mlkit.smartreply", 1L);
-        c = new vb4("mlkit.segmentation.subject", 1L);
-        kq kqVar = new kq((byte) 17);
-        kqVar.B("barcode", vb4Var);
-        kqVar.B("custom_ica", vb4Var2);
-        kqVar.B("face", vb4Var3);
-        kqVar.B("ica", vb4Var4);
-        kqVar.B("ocr", vb4Var5);
-        kqVar.B("langid", vb4Var6);
-        kqVar.B("nlclassifier", vb4Var7);
-        kqVar.B("tflite_dynamite", vb4Var8);
-        kqVar.B("barcode_ui", vb4Var9);
-        kqVar.B("smart_reply", vb4Var10);
-        fmd fmdVar = (fmd) kqVar.d;
-        if (fmdVar == null) {
-            fod c2 = fod.c(kqVar.b, (Object[]) kqVar.c, kqVar);
-            fmd fmdVar2 = (fmd) kqVar.d;
-            if (fmdVar2 == null) {
-                d = c2;
-                kq kqVar2 = new kq((byte) 17);
-                kqVar2.B("com.google.android.gms.vision.barcode", vb4Var);
-                kqVar2.B("com.google.android.gms.vision.custom.ica", vb4Var2);
-                kqVar2.B("com.google.android.gms.vision.face", vb4Var3);
-                kqVar2.B("com.google.android.gms.vision.ica", vb4Var4);
-                kqVar2.B("com.google.android.gms.vision.ocr", vb4Var5);
-                kqVar2.B("com.google.android.gms.mlkit.langid", vb4Var6);
-                kqVar2.B("com.google.android.gms.mlkit.nlclassifier", vb4Var7);
-                kqVar2.B("com.google.android.gms.tflite_dynamite", vb4Var8);
-                kqVar2.B("com.google.android.gms.mlkit_smartreply", vb4Var10);
-                fmd fmdVar3 = (fmd) kqVar2.d;
-                if (fmdVar3 == null) {
-                    fod.c(kqVar2.b, (Object[]) kqVar2.c, kqVar2);
-                    fmd fmdVar4 = (fmd) kqVar2.d;
-                    if (fmdVar4 == null) {
-                        return;
-                    }
-                    throw fmdVar4.a();
-                }
-                throw fmdVar3.a();
-            }
-            throw fmdVar2.a();
-        }
-        throw fmdVar.a();
+    public i28() {
+        super(null);
+        this.e = null;
+        this.f = new ArrayList[]{new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList()};
     }
 
-    public static void a(Context context) {
-        lld lldVar = bmd.n;
-        Object[] objArr = {"ica"};
-        zef.a(1, objArr);
-        lnd lndVar = new lnd(1, objArr);
-        c65.b.getClass();
-        if (v65.a(context) >= 221500000) {
-            int i = lndVar.s;
-            vb4[] vb4VarArr = new vb4[i];
-            for (int i2 = 0; i2 < i; i2++) {
-                vb4 vb4Var = (vb4) d.get(lndVar.get(i2));
-                z6f.h(vb4Var);
-                vb4VarArr[i2] = vb4Var;
+    public static ArrayList[] d0(ArrayList arrayList) {
+        int i;
+        ArrayList[] arrayListArr = new ArrayList[7];
+        for (int i2 = 0; i2 < 7; i2++) {
+            arrayListArr[i2] = new ArrayList();
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen = (TL_account.TL_businessWeeklyOpen) arrayList.get(i3);
+            int i4 = tL_businessWeeklyOpen.start_minute;
+            int i5 = i4 % 1440;
+            arrayListArr[(i4 / 1440) % 7].add(new h28(i5, (tL_businessWeeklyOpen.end_minute - i4) + i5));
+        }
+        int i6 = 0;
+        while (i6 < 7) {
+            int i7 = i6 * 1440;
+            int i8 = i6 + 1;
+            int i9 = i8 * 1440;
+            int i10 = i7;
+            for (int i11 = 0; i11 < arrayList.size(); i11++) {
+                TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen2 = (TL_account.TL_businessWeeklyOpen) arrayList.get(i11);
+                if (tL_businessWeeklyOpen2.start_minute <= i10 && (i = tL_businessWeeklyOpen2.end_minute) >= i10) {
+                    i10 = i + 1;
+                }
             }
-            b(context, vb4VarArr);
+            if (i10 >= i9) {
+                int i12 = (i6 + 6) % 7;
+                if (!arrayListArr[i12].isEmpty() && ((h28) o40.h(1, arrayListArr[i12])).b >= 1440) {
+                    ((h28) o40.h(1, arrayListArr[i12])).b = 1439;
+                }
+                int min = Math.min((i10 - i7) - 1, 2879);
+                ArrayList arrayList2 = arrayListArr[(i6 + 8) % 7];
+                if (min >= 1440 && !arrayList2.isEmpty() && ((h28) arrayList2.get(0)).a < min - 1440) {
+                    min = ((h28) arrayList2.get(0)).a + 1439;
+                }
+                arrayListArr[i6].clear();
+                arrayListArr[i6].add(new h28(0, min));
+            } else {
+                int i13 = i8 % 7;
+                if (!arrayListArr[i6].isEmpty() && !arrayListArr[i13].isEmpty()) {
+                    h28 h28Var = (h28) o40.h(1, arrayListArr[i6]);
+                    h28 h28Var2 = (h28) arrayListArr[i13].get(0);
+                    int i14 = h28Var.b;
+                    if (i14 > 1440 && i14 - 1439 == h28Var2.a) {
+                        h28Var.b = 1439;
+                        h28Var2.a = 0;
+                    }
+                }
+            }
+            i6 = i8;
+        }
+        return arrayListArr;
+    }
+
+    public static String e0(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return hi6.M0(2131752730, null);
+        }
+        if (g0(arrayList)) {
+            return hi6.M0(2131752729, null);
+        }
+        String str = "";
+        for (int i = 0; i < arrayList.size(); i++) {
+            h28 h28Var = (h28) arrayList.get(i);
+            if (i > 0) {
+                str = str.concat("\n");
+            }
+            str = str + h28.a(h28Var.a) + " - " + h28.a(h28Var.b);
+        }
+        return str;
+    }
+
+    public static boolean g0(ArrayList arrayList) {
+        if (arrayList == null || arrayList.isEmpty()) {
+            return false;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            h28 h28Var = (h28) arrayList.get(i2);
+            if (i < h28Var.a) {
+                return false;
+            }
+            i = h28Var.b;
+        }
+        if (i != 1439 && i != 1440) {
+            return false;
+        }
+        return true;
+    }
+
+    public static String l0(int i, TLRPC.User user, TL_account.TL_businessWorkHours tL_businessWorkHours) {
+        int i2;
+        if (tL_businessWorkHours == null) {
+            return null;
+        }
+        ArrayList[] d0 = d0(tL_businessWorkHours.weekly_open);
+        StringBuilder sb = new StringBuilder();
+        if (user != null) {
+            sb.append(hi6.a0(null, null, 2131752734, rlc.r(user)));
+            sb.append("\n");
+        }
+        for (int i3 = 0; i3 < 7; i3++) {
+            ArrayList arrayList = d0[i3];
+            String displayName = DayOfWeek.values()[i3].getDisplayName(TextStyle.FULL, hi6.D0().y);
+            sb.append(displayName.substring(0, 1).toUpperCase() + displayName.substring(1));
+            sb.append(": ");
+            if (g0(arrayList)) {
+                sb.append(hi6.M0(2131752716, null));
+            } else if (arrayList.isEmpty()) {
+                sb.append(hi6.M0(2131752720, null));
+            } else {
+                for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                    if (i4 > 0) {
+                        sb.append(", ");
+                    }
+                    h28 h28Var = (h28) arrayList.get(i4);
+                    sb.append(h28.a(h28Var.a));
+                    sb.append(" - ");
+                    sb.append(h28.a(h28Var.b));
+                }
+            }
+            sb.append("\n");
+        }
+        TLRPC.TL_timezone a = f3c.b(i).a(tL_businessWorkHours.timezone_id);
+        int rawOffset = Calendar.getInstance().getTimeZone().getRawOffset() / 1000;
+        if (a == null) {
+            i2 = 0;
+        } else {
+            i2 = a.utc_offset;
+        }
+        if ((rawOffset - i2) / 60 != 0 && a != null) {
+            f3c.b(i);
+            sb.append(hi6.a0(null, null, 2131752735, f3c.e(a, true)));
+        }
+        return sb.toString();
+    }
+
+    public final void a0(int i) {
+        h28 h28Var;
+        h28 h28Var2 = null;
+        if (this.f[i].isEmpty()) {
+            h28Var = null;
+        } else {
+            h28Var = (h28) o40.h(1, this.f[i]);
+        }
+        if (h28Var != null) {
+            int i2 = (i + 6) % 7;
+            if (!this.f[i2].isEmpty()) {
+                h28Var2 = (h28) o40.h(1, this.f[i2]);
+            }
+            if (h28Var2 != null && h28Var2.b > 1439) {
+                h28Var2.b = 1439;
+                if (h28Var2.a >= 1439) {
+                    this.f[i2].remove(h28Var2);
+                }
+                View I1 = this.a.I1(i2);
+                if (I1 instanceof cx7) {
+                    ((cx7) I1).setValue(e0(this.f[i2]));
+                } else {
+                    this.a.h3.O(true);
+                }
+            }
+        }
+    }
+
+    public final void b0(boolean z) {
+        if (this.b == null) {
             return;
         }
-        Intent intent = new Intent();
-        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", lndVar));
-        intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
-        context.sendBroadcast(intent);
+        this.b.a(f0(), z);
     }
 
-    public static void b(Context context, vb4[] vb4VarArr) {
-        Task e;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new jkf(vb4VarArr, (byte) 0));
-        z6f.a("APIs must not be empty.", !arrayList.isEmpty());
-        a65 a65Var = new a65(context, ne4.p, xo.g, z55.c);
-        fp b2 = fp.b(arrayList, true);
-        if (b2.a.isEmpty()) {
-            e = Tasks.forResult(new jn7(0, false));
-        } else {
-            qtb b3 = rtb.b();
-            b3.c = new vb4[]{jtd.a};
-            b3.b = true;
-            b3.d = (char) 27304;
-            b3.a = new jgc(a65Var, b2, (byte) 9);
-            e = a65Var.e(0, b3.a());
+    public final void c0(ArrayList arrayList) {
+        String M0 = hi6.M0(2131752739, null);
+        String M02 = hi6.M0(2131752724, null);
+        gic gicVar = new gic(2);
+        gicVar.m = M0;
+        gicVar.p = M02;
+        gicVar.k = 2131623939;
+        arrayList.add(gicVar);
+        gic i = gic.i(-1, hi6.M0(2131752704, null));
+        i.N(this.d);
+        arrayList.add(i);
+        arrayList.add(gic.D(-100, null));
+        if (this.d) {
+            arrayList.add(gic.v(hi6.M0(2131752739, null)));
+            int i2 = 0;
+            while (true) {
+                ArrayList[] arrayListArr = this.f;
+                if (i2 < arrayListArr.length) {
+                    if (arrayListArr[i2] == null) {
+                        arrayListArr[i2] = new ArrayList();
+                    }
+                    String displayName = DayOfWeek.values()[i2].getDisplayName(TextStyle.FULL, hi6.D0().y);
+                    String e0 = e0(this.f[i2]);
+                    gic gicVar2 = new gic(5);
+                    gicVar2.d = i2;
+                    gicVar2.m = displayName.substring(0, 1).toUpperCase() + displayName.substring(1);
+                    gicVar2.n = e0;
+                    gicVar2.N(!this.f[i2].isEmpty());
+                    arrayList.add(gicVar2);
+                    i2++;
+                } else {
+                    arrayList.add(gic.D(-101, null));
+                    arrayList.add(gic.f(hi6.M0(2131752703, null), f3c.b(this.currentAccount).d(this.n, false), -2));
+                    arrayList.add(gic.D(-102, null));
+                    return;
+                }
+            }
         }
-        e.addOnFailureListener(new jkd((byte) 4));
+    }
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(hi6.M0(2131752739, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ny5(this, (byte) 14));
+        this.b = this.simpleActionBar.C(1, hi6.M0(2131745586, null), null, null);
+        b0(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        wjc wjcVar = new wjc(this, new gy4(this, (byte) 25), new ts6(this, (byte) 23), null);
+        this.a = wjcVar;
+        wjcVar.y1();
+        wjc wjcVar2 = this.a;
+        wjcVar2.h3.r = false;
+        wjcVar2.setSectionsDrawBackground(true);
+        frameLayout.addView(this.a, h3f.c(-1.0f, -1));
+        k0();
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        rjc rjcVar;
+        if (i == rv7.G0) {
+            k0();
+        } else if (i == rv7.u3) {
+            if (this.e == null) {
+                this.n = f3c.b(this.currentAccount).c();
+            }
+            wjc wjcVar = this.a;
+            if (wjcVar != null && (rjcVar = wjcVar.h3) != null) {
+                rjcVar.O(true);
+            }
+        }
+    }
+
+    public final boolean f0() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i28.f0():boolean");
+    }
+
+    @Override
+    public final dg9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    public final void h0(View view, String str) {
+        f3c b = f3c.b(this.currentAccount);
+        this.n = str;
+        ((wub) view).w(b.d(str, false), true);
+        b0(true);
+    }
+
+    public final void i0(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            this.b.b(false);
+            m41.e0(tL_error);
+        } else if (tLObject instanceof TLRPC.TL_boolFalse) {
+            if (getParentActivity() != null) {
+                this.b.b(false);
+                j4c.x(null, 2131743437, m41.b0(this), null);
+            }
+        } else if (!this.isFinished && !this.finishing) {
+            finishFragment();
+        }
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0() {
+        if (this.b.y.f) {
+            return;
+        }
+        if (!f0()) {
+            finishFragment();
+            return;
+        }
+        this.b.b(true);
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
+        ArrayList[] arrayListArr = this.f;
+        ArrayList arrayList = new ArrayList();
+        if (arrayListArr != null) {
+            for (int i = 0; i < arrayListArr.length; i++) {
+                if (arrayListArr[i] != null) {
+                    for (int i2 = 0; i2 < arrayListArr[i].size(); i2++) {
+                        h28 h28Var = (h28) arrayListArr[i].get(i2);
+                        TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen = new TL_account.TL_businessWeeklyOpen();
+                        int i3 = i * 1440;
+                        tL_businessWeeklyOpen.start_minute = h28Var.a + i3;
+                        tL_businessWeeklyOpen.end_minute = i3 + h28Var.b;
+                        arrayList.add(tL_businessWeeklyOpen);
+                    }
+                }
+            }
+        }
+        if (this.d && !arrayList.isEmpty()) {
+            TL_account.TL_businessWorkHours tL_businessWorkHours = new TL_account.TL_businessWorkHours();
+            tL_businessWorkHours.timezone_id = this.n;
+            tL_businessWorkHours.weekly_open.addAll(arrayList);
+            updatebusinessworkhours.flags |= 1;
+            updatebusinessworkhours.business_work_hours = tL_businessWorkHours;
+            if (Y1 != null) {
+                Y1.flags2 |= 1;
+                Y1.business_work_hours = tL_businessWorkHours;
+            }
+        } else if (Y1 != null) {
+            Y1.flags2 &= -2;
+            Y1.business_work_hours = null;
+        }
+        getConnectionsManager().sendRequest(updatebusinessworkhours, new r75(this, (byte) 17));
+        getMessagesStorage().p2(Y1, false);
+    }
+
+    public final void k0() {
+        boolean z;
+        rjc rjcVar;
+        if (this.c) {
+            return;
+        }
+        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
+        if (Y1 == null) {
+            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
+            return;
+        }
+        TL_account.TL_businessWorkHours tL_businessWorkHours = Y1.business_work_hours;
+        if (tL_businessWorkHours != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
+        if (z) {
+            String str = tL_businessWorkHours.timezone_id;
+            this.n = str;
+            this.h = str;
+            this.e = d0(tL_businessWorkHours.weekly_open);
+            this.f = d0(Y1.business_work_hours.weekly_open);
+        } else {
+            String c = f3c.b(this.currentAccount).c();
+            this.n = c;
+            this.h = c;
+            this.e = null;
+            this.f = new ArrayList[7];
+            int i = 0;
+            while (true) {
+                ArrayList[] arrayListArr = this.f;
+                if (i >= arrayListArr.length) {
+                    break;
+                }
+                arrayListArr[i] = new ArrayList();
+                if (i >= 0 && i < 5) {
+                    this.f[i].add(new h28(0, 1439));
+                }
+                i++;
+            }
+        }
+        wjc wjcVar = this.a;
+        if (wjcVar != null && (rjcVar = wjcVar.h3) != null) {
+            rjcVar.O(true);
+        }
+        b0(false);
+        this.c = true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        f3c.b(this.currentAccount).g();
+        this.n = f3c.b(this.currentAccount).c();
+        getNotificationCenter().b(this, rv7.G0);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, rv7.G0);
+        super.onFragmentDestroy();
+        j0();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,36 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class le5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final tg5 b;
-    public final sf5 c;
+import android.view.TextureView;
+public final class le5 implements um8 {
+    public final uf5 a;
 
-    public le5(sf5 sf5Var, tg5 tg5Var, byte b) {
-        this.a = b;
-        this.c = sf5Var;
-        this.b = tg5Var;
+    public le5(uf5 uf5Var) {
+        this.a = uf5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        sf5 sf5Var = this.c;
-        tg5 tg5Var = this.b;
-        switch (b) {
-            case 0:
-                if (tg5Var.getParent() != null) {
-                    sf5Var.b.removeView(tg5Var);
-                    return;
-                }
-                return;
-            default:
-                if (tg5Var.getParent() != null) {
-                    sf5Var.b.removeView(tg5Var);
-                    return;
-                }
-                return;
-        }
+    public final void h(ab7 ab7Var) {
+        uf5 uf5Var = this.a;
+        uf5Var.F1.O0(true);
+        uf5Var.R3.f.r0(bm.M(13.0f), bm.M(13.0f), 0, 0);
+        uf5Var.b.invalidate();
+    }
+
+    @Override
+    public final TextureView m0() {
+        return null;
+    }
+
+    @Override
+    public final void w0(ab7 ab7Var) {
+        this.a.b.invalidate();
     }
 }

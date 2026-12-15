@@ -1,17 +1,33 @@
 package defpackage;
-public final class xle implements cz7 {
-    public static final xle a = new Object();
 
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)));
+import android.content.Context;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class xle {
+    public static final bl6 i = new bl6("ClientCastAnalytics", null);
+    public static final boolean j = true;
+    public final gja a;
+    public final qtd b;
+    public final imd c;
+    public Long e;
+    public ofc g;
+    public byte h = 1;
+    public final String d = UUID.randomUUID().toString();
+    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+
+    public xle(Context context, pe4 pe4Var, gja gjaVar, qtd qtdVar, imd imdVar) {
+        this.a = gjaVar;
+        this.b = qtdVar;
+        this.c = imdVar;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void a(final pjf pjfVar, final int i2) {
+        this.f.execute(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.oee.run():void");
+            }
+        });
     }
 }

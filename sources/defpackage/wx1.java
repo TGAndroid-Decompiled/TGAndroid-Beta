@@ -81,9 +81,9 @@ public final class wx1 extends AnimatorListenerAdapter {
                     recordCircle.P = false;
                     recordCircle.invalidate();
                 }
-                e5b e5bVar = chatActivityEnterView.L5;
-                if (e5bVar != null) {
-                    e5bVar.a();
+                h5b h5bVar = chatActivityEnterView.L5;
+                if (h5bVar != null) {
+                    h5bVar.a();
                 }
                 Bitmap bitmap = chatActivityEnterView.O5;
                 if (bitmap != null) {

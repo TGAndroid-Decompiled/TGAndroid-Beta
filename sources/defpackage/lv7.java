@@ -1,4 +1,7 @@
 package defpackage;
-public interface lv7 {
-    void a();
+
+import android.os.SystemClock;
+public final class lv7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

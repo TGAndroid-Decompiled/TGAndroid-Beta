@@ -1,81 +1,42 @@
 package defpackage;
 
 import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class rre extends c4 {
-    public static final Parcelable.Creator<rre> CREATOR = new xwe((byte) 4);
-    public final boolean a;
-    public final wpe b;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+public final class rre extends th0 {
+    public final d9e q;
 
-    public rre(boolean z, wpe wpeVar) {
-        this.a = z;
-        this.b = wpeVar;
-    }
-
-    public final JSONObject b() {
-        byte[] p;
-        try {
-            JSONObject jSONObject = new JSONObject();
-            if (this.a) {
-                jSONObject.put("enabled", true);
-            }
-            wpe wpeVar = this.b;
-            if (wpeVar == null) {
-                p = null;
-            } else {
-                p = wpeVar.p();
-            }
-            if (p != null) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
-                if (p.length == 64) {
-                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
-                }
-                jSONObject.put("results", jSONObject2);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            gfc.h("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof rre) {
-            rre rreVar = (rre) obj;
-            if (this.a == rreVar.a && x5f.a(this.b, rreVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return go4.x("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+    public rre(d9e d9eVar, nhd nhdVar) {
+        super(ll2.j, nhdVar);
+        this.q = d9eVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        wpe wpeVar = this.b;
-        if (wpeVar == null) {
-            p = null;
-        } else {
-            p = wpeVar.p();
+    public final void n(y55 y55Var) {
+        d9e d9eVar = this.q;
+        p2f p2fVar = (p2f) y55Var;
+        kxe kxeVar = new kxe(this);
+        try {
+            jse jseVar = d9eVar.r;
+            int c = jseVar.c();
+            byte[] bArr = new byte[c];
+            cke.b(jseVar, bArr, c);
+            d9eVar.b = bArr;
+            zkf zkfVar = (zkf) p2fVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = bwd.a;
+            obtain.writeStrongBinder(kxeVar);
+            obtain.writeInt(1);
+            d9eVar.writeToParcel(obtain, 0);
+            try {
+                zkfVar.a.transact(1, obtain, null, 1);
+            } finally {
+                obtain.recycle();
+            }
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
         }
-        c9f.c(parcel, 2, p);
-        c9f.s(parcel, r);
     }
 }

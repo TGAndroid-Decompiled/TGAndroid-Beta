@@ -1,56 +1,66 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class oqa implements ViewTreeObserver.OnPreDrawListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class oqa extends AnimatorListenerAdapter {
     public final byte a;
-    public final int b;
-    public final KeyEvent.Callback c;
+    public final qsa b;
 
-    public oqa(KeyEvent.Callback callback, int i, byte b) {
+    public oqa(qsa qsaVar, byte b) {
         this.a = b;
-        this.c = callback;
-        this.b = i;
+        this.b = qsaVar;
     }
 
     @Override
-    public final boolean onPreDraw() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
+        qsa qsaVar = this.b;
         switch (b) {
             case 0:
-                nsa nsaVar = (nsa) callback;
-                nsaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                nsaVar.P(i);
-                return true;
+                qsaVar.O0 = null;
+                return;
             default:
-                xlc xlcVar = (xlc) callback;
-                tc9 tc9Var = xlcVar.j1;
-                tc9Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = tc9Var.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = tc9Var.getChildAt(i2);
-                    tc9Var.getClass();
-                    int T = RecyclerView.T(childAt);
-                    if (T >= i) {
-                        if (T == 1 && tc9Var.getAdapter() == xlcVar.k1 && (childAt instanceof sb5)) {
-                            childAt = ((sb5) childAt).getTextView();
+                t7 t7Var = qsaVar.q0;
+                qsaVar.i1 = null;
+                boolean z = qsaVar.l1;
+                kra[] kraVarArr = qsaVar.n0;
+                int i = 4;
+                if (z) {
+                    kraVarArr[1].setVisibility(8);
+                    if (t7Var != null && !qsaVar.s()) {
+                        if (qsaVar.w0()) {
+                            i = 8;
                         }
-                        childAt.setAlpha(0.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay((int) ((Math.min(tc9Var.getMeasuredHeight(), Math.max(0, childAt.getTop())) / tc9Var.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
+                        qsaVar.setSearchItemVisibility(i);
+                        qsaVar.r0 = 0.0f;
+                    } else {
+                        qsaVar.r0 = qsaVar.X(0.0f);
+                        qsaVar.P1(0.0f);
                     }
+                    qsaVar.L1(false);
+                    qsaVar.A0 = (byte) 0;
+                } else {
+                    kra kraVar = kraVarArr[0];
+                    kraVarArr[0] = kraVarArr[1];
+                    kraVarArr[1] = kraVar;
+                    kraVar.setVisibility(8);
+                    if (t7Var != null && qsaVar.A0 == 2) {
+                        if (qsaVar.w0()) {
+                            i = 8;
+                        }
+                        qsaVar.setSearchItemVisibility(i);
+                    }
+                    qsaVar.A0 = (byte) 0;
+                    qsaVar.k1(1.0f, kraVarArr[0].F);
+                    qsaVar.W0();
+                    qsaVar.u1();
                 }
-                animatorSet.start();
-                return true;
+                qsaVar.j1 = false;
+                qsaVar.B1 = false;
+                qsaVar.A1 = false;
+                qsaVar.setHeaderEnabled(true);
+                qsaVar.L0.setEnabled(true);
+                return;
         }
     }
 }

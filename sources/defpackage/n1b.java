@@ -1,26 +1,35 @@
 package defpackage;
-public final class n1b implements vd {
+public final class n1b implements xmc {
     public final byte a;
-    public final p4b b;
+    public final s4b b;
+    public final a25 c;
 
-    public n1b(p4b p4bVar, byte b) {
+    public n1b(s4b s4bVar, a25 a25Var, byte b) {
         this.a = b;
-        this.b = p4bVar;
+        this.b = s4bVar;
+        this.c = a25Var;
     }
 
     @Override
-    public final void o(de deVar, int i) {
+    public final void a(Object obj) {
         byte b = this.a;
-        p4b p4bVar = this.b;
+        a25 a25Var = this.c;
+        s4b s4bVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                p4bVar.U1();
-                return;
-            case 1:
-                z0d.P0(p4bVar.a, p4bVar.H0, p4bVar.getContext());
+                s4bVar.b2.setLoading(bool.booleanValue());
+                if (a25Var != null) {
+                    a25Var.z0(bool.booleanValue());
+                    return;
+                }
                 return;
             default:
-                p4bVar.U1();
+                s4bVar.b2.setLoading(bool.booleanValue());
+                if (a25Var != null) {
+                    a25Var.z0(bool.booleanValue());
+                    return;
+                }
                 return;
         }
     }

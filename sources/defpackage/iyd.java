@@ -1,17 +1,28 @@
 package defpackage;
-public final class iyd implements cz7 {
-    public static final iyd a = new Object();
+public final class iyd extends ymd {
+    public static final iyd n = new iyd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)), 5)));
+    public iyd(Object obj, Object[] objArr, int i) {
+        super((byte) 3);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    public static defpackage.iyd c(int r19, java.lang.Object[] r20, defpackage.kq r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iyd.c(int, java.lang.Object[], kq):iyd");
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iyd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

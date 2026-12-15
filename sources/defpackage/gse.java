@@ -1,13 +1,17 @@
 package defpackage;
+public final class gse implements fz7 {
+    public static final gse a = new Object();
 
-import java.io.IOException;
-public abstract class gse {
-    public static void a(ca3 ca3Var) {
-        if (ca3Var != null) {
-            try {
-                ca3Var.close();
-            } catch (IOException unused) {
-            }
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

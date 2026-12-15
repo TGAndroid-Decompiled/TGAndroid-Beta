@@ -1,14 +1,14 @@
 package defpackage;
-public final class y60 implements cz7 {
+public final class y60 implements fz7 {
     public static final y60 a = new Object();
-    public static final pe4 b = pe4.c("networkType");
-    public static final pe4 c = pe4.c("mobileSubtype");
+    public static final re4 b = re4.c("networkType");
+    public static final re4 c = re4.c("mobileSubtype");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        rr7 rr7Var = (rr7) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, ((ob0) rr7Var).a);
-        dz7Var.a(c, ((ob0) rr7Var).b);
+        ur7 ur7Var = (ur7) obj;
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, ((ob0) ur7Var).a);
+        gz7Var.a(c, ((ob0) ur7Var).b);
     }
 }

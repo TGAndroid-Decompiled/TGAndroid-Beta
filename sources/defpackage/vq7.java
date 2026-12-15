@@ -1,28 +1,34 @@
 package defpackage;
 
-import java.io.FilterOutputStream;
-public final class vq7 extends FilterOutputStream {
-    public final void a() {
-        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class vq7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
+
+    public vq7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
+        }
     }
 
-    @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (!it.hasNext()) {
             return;
         }
-        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
-        ((FilterOutputStream) this).out.write(bArr, i, i2);
-        ((FilterOutputStream) this).out.write("\r\n".getBytes());
+        throw d37.l(it);
     }
 
     @Override
-    public final void write(byte[] bArr) {
-        write(bArr, 0, bArr.length);
-    }
-
-    @Override
-    public final void write(int i) {
-        write(new byte[]{(byte) i}, 0, 1);
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

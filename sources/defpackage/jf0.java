@@ -1,19 +1,19 @@
 package defpackage;
 
 import java.util.regex.Pattern;
-public final class jf0 extends dw5 {
-    public static final Pattern e = wr6.m;
+public final class jf0 extends fw5 {
+    public static final Pattern e = yr6.m;
 
     @Override
-    public final pp6 b() {
+    public final rp6 b() {
         int i = this.d + 1;
         this.d = i;
-        wr6 wr6Var = this.a;
-        wr6Var.g = i;
-        if (wr6Var.d() == '\n') {
-            n54 n54Var = new n54((byte) 1);
+        yr6 yr6Var = this.a;
+        yr6Var.g = i;
+        if (yr6Var.d() == '\n') {
+            p54 p54Var = new p54((byte) 1);
             this.d++;
-            return n54Var;
+            return p54Var;
         }
         if (this.d < this.c.length()) {
             String str = this.c;
@@ -22,9 +22,9 @@ public final class jf0 extends dw5 {
                 String str2 = this.c;
                 int i3 = this.d;
                 this.a.getClass();
-                nub nubVar = new nub(str2.substring(i3, i3 + 1));
+                uub uubVar = new uub(str2.substring(i3, i3 + 1));
                 this.d++;
-                return nubVar;
+                return uubVar;
             }
         }
         return e("\\");

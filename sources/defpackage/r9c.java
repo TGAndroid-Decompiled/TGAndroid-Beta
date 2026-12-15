@@ -1,113 +1,87 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class r9c extends t06 {
-    public boolean e;
-    public final s9c f;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.e;
+public final class r9c extends oa {
+    public final z9c d;
 
-    public r9c(s9c s9cVar) {
-        this.f = s9cVar;
+    public r9c(z9c z9cVar) {
+        this.d = z9cVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, bh9 bh9Var) {
-        super.a(recyclerView, bh9Var);
-        bh9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, bh9 bh9Var) {
-        s9c s9cVar = this.f;
-        ArrayList arrayList = s9cVar.b;
-        int m = t06.m(0, 0);
-        int b = bh9Var.b();
-        if (b >= 0 && b < arrayList.size() && ((l9c) arrayList.get(b)).c != null && bf2.y(15, s9cVar.f())) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((l9c) arrayList.get(b)).c;
-            if (s9cVar.b0.isEmpty()) {
-                View view = bh9Var.a;
-                if ((view instanceof p9c) && tL_forumTopic.id == 1) {
-                    this.e = true;
-                    ((p9c) view).setSliding(true);
-                    return t06.m(0, 4);
-                }
-            }
-            if (tL_forumTopic.pinned) {
-                return t06.m(3, 0);
-            }
+    public final boolean D(eh9 eh9Var) {
+        int i = eh9Var.f;
+        if (i != 0 && i != 3) {
+            return false;
         }
-        return m;
+        return true;
     }
 
     @Override
-    public final boolean l() {
-        return !this.f.b0.isEmpty();
+    public final int b() {
+        return this.d.b.size() + 1;
     }
 
     @Override
-    public final boolean o(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2) {
-        int b;
-        s9c s9cVar = this.f;
-        ArrayList arrayList = s9cVar.b;
-        if (bh9Var.f == bh9Var2.f && (b = bh9Var2.b()) >= 0 && b < arrayList.size() && ((l9c) arrayList.get(b)).c != null && ((l9c) arrayList.get(b)).c.pinned) {
-            k9c k9cVar = s9cVar.r;
-            int b2 = bh9Var.b();
-            int b3 = bh9Var2.b();
-            s9c s9cVar2 = k9cVar.d;
-            ArrayList arrayList2 = s9cVar2.b;
-            arrayList2.add(b3, (l9c) arrayList2.remove(b2));
-            kg9 itemAnimator = s9cVar2.O.getItemAnimator();
-            h9c h9cVar = s9cVar2.J0;
-            if (itemAnimator != h9cVar) {
-                s9cVar2.O.setItemAnimator(h9cVar);
-            }
-            k9cVar.j(b2, b3);
-            return true;
+    public final int d(int i) {
+        if (i == b() - 1) {
+            return 2;
         }
-        return false;
+        return ((s9c) this.d.b.get(i)).a;
     }
 
     @Override
-    public final void q(bh9 bh9Var, int i) {
-        s9c s9cVar = this.f;
-        if (i == 0) {
-            ArrayList arrayList = s9cVar.b;
-            ArrayList arrayList2 = new ArrayList();
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.TL_forumTopic tL_forumTopic = ((l9c) arrayList.get(i2)).c;
-                if (tL_forumTopic != null && tL_forumTopic.pinned) {
-                    arrayList2.add(Integer.valueOf(tL_forumTopic.id));
-                }
-            }
-            s9cVar.getMessagesController().j4.w(arrayList2, s9cVar.a);
-            return;
-        }
-        s9cVar.O.O0(false);
-        bh9Var.a.setPressed(true);
+    public final void f() {
+        this.d.c = b();
+        super.f();
     }
 
     @Override
-    public final void r(bh9 bh9Var) {
-        if (bh9Var != null) {
-            p9c p9cVar = (p9c) bh9Var.a;
-            TLRPC.TL_forumTopic tL_forumTopic = p9cVar.N;
-            s9c s9cVar = this.f;
-            if (tL_forumTopic != null) {
-                s8c s8cVar = s9cVar.getMessagesController().j4;
-                long j = s9cVar.a;
-                TLRPC.TL_forumTopic tL_forumTopic2 = p9cVar.N;
-                s8cVar.A(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
+    public final void t(defpackage.eh9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r9c.t(eh9, int):void");
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        boolean z;
+        int i2;
+        int i3;
+        int i4;
+        z9c z9cVar = this.d;
+        if (i != 0 && i != 3) {
+            if (i == 2) {
+                q9c q9cVar = new q9c(this, z9cVar.getParentActivity());
+                z9cVar.F0 = q9cVar;
+                return new eh9(q9cVar);
             }
-            s9cVar.d1 = p9cVar;
-            int i = q9c.p3;
-            s9cVar.O.I1(!p9cVar.N.hidden, p9cVar);
-            s9cVar.a1(true, true);
-            TLRPC.TL_forumTopic tL_forumTopic3 = p9cVar.c5;
-            if (tL_forumTopic3 != null) {
-                p9cVar.setTopicIcon(tL_forumTopic3);
-            }
+            qo4 qo4Var = new qo4(viewGroup.getContext(), null);
+            qo4Var.setViewType(24);
+            qo4Var.setIsSingleCell(true);
+            qo4Var.x = true;
+            return new eh9(qo4Var);
         }
+        w9c w9cVar = new w9c(z9cVar, viewGroup.getContext(), false);
+        if (i == 3) {
+            i2 = ((e) z9cVar).currentAccount;
+            boolean x = rlc.x(lj7.s1(i2).X1(Long.valueOf(-z9cVar.a)));
+            w9cVar.setForumIcon(os4.d(ls4.k[0], ""));
+            if (!x) {
+                i3 = 2131753053;
+            } else {
+                i3 = 2131753055;
+            }
+            w9cVar.setTitleOverride(hi6.M0(i3, null));
+            if (!x) {
+                i4 = 2131753054;
+            } else {
+                i4 = 2131753056;
+            }
+            w9cVar.setCustomMessage(hi6.M0(i4, null));
+        }
+        z = ((e) z9cVar).inPreviewMode;
+        w9cVar.k0 = z;
+        w9cVar.setArchivedPullAnimation(z9cVar.x);
+        return new eh9(w9cVar);
     }
 }

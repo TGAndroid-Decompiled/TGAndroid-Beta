@@ -1,26 +1,26 @@
 package defpackage;
 
-import java.util.TimerTask;
-public final class ln6 extends TimerTask {
-    public final byte a;
-    public final mn6 b;
+import android.content.Context;
+public final class ln6 extends lm2 {
+    public final byte h;
+    public final on6 n;
 
-    public ln6(mn6 mn6Var, byte b) {
-        this.a = b;
-        this.b = mn6Var;
+    public ln6(on6 on6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = on6Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void a() {
+        byte b = this.h;
+        on6 on6Var = this.n;
+        switch (b) {
             case 0:
-                bm.f3(new d86(this, (byte) 15));
+                on6Var.h(null);
                 return;
             default:
-                if (this.b.U != null) {
-                    bm.f3(new d86(this, (byte) 16));
-                    return;
-                }
+                on6Var.h(null);
                 return;
         }
     }

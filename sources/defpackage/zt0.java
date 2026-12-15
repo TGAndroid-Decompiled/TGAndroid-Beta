@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class zt0 implements jmc {
+public final class zt0 implements qmc {
     public final byte a;
     public final ju0 b;
 
@@ -19,7 +19,7 @@ public final class zt0 implements jmc {
                 this.b.q0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
                 return;
             default:
-                kjc kjcVar = (kjc) obj2;
+                rjc rjcVar = (rjc) obj2;
                 this.b.p0((ArrayList) obj);
                 return;
         }

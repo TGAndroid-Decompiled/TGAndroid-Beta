@@ -1,134 +1,97 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.os.Bundle;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.recyclerview.widget.RecyclerView;
-public final class fh9 implements qg9 {
-    public RecyclerView a;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public final eh9 k;
-    public int b = -1;
-    public final int j = bm.M(80.0f);
-    public final dd7 l = new dd7(this, (byte) 15);
+public final class fh9 extends r4 {
+    public final byte d = 0;
+    public final Object e;
 
-    public fh9(eh9 eh9Var) {
-        this.k = eh9Var;
+    public fh9(gh9 gh9Var) {
+        this.e = gh9Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        int i;
-        int i2;
-        View G = recyclerView.G(motionEvent.getX(), motionEvent.getY());
-        if (G != null) {
-            i = RecyclerView.T(G);
-        } else {
-            i = -1;
-        }
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        eh9 eh9Var = this.k;
-        dd7 dd7Var = this.l;
-        if (action != 1) {
-            if (action == 2) {
-                if (this.j > -1) {
-                    if (y >= 0.0f && y <= this.d) {
-                        this.h = false;
-                        if (!this.g) {
-                            this.g = true;
-                            bm.r(dd7Var);
-                            bm.f3(dd7Var);
-                        }
-                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
-                    } else if (y >= this.e && y <= this.f) {
-                        this.g = false;
-                        if (!this.h) {
-                            this.h = true;
-                            bm.r(dd7Var);
-                            bm.f3(dd7Var);
-                        }
-                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
-                    } else if (this.g || this.h) {
-                        bm.r(dd7Var);
-                        this.g = false;
-                        this.h = false;
-                    }
-                }
-                if (i != -1 && this.b != i) {
-                    this.b = i;
-                    eh9Var.S(G, !eh9Var.c0(i));
+    public final void b(android.view.View r2, android.view.accessibility.AccessibilityEvent r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh9.b(android.view.View, android.view.accessibility.AccessibilityEvent):void");
+    }
+
+    @Override
+    public final void c(View view, v4 v4Var) {
+        boolean z;
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                gh9 gh9Var = (gh9) obj;
+                boolean e = gh9Var.e();
+                RecyclerView recyclerView = gh9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
                     return;
                 }
                 return;
-            }
-            return;
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(nsc.class.getName());
+                nsc nscVar = (nsc) obj;
+                g38 g38Var = nscVar.e;
+                if (g38Var != null && g38Var.b() > 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                accessibilityNodeInfo.setScrollable(z);
+                if (nscVar.canScrollHorizontally(1)) {
+                    v4Var.a(4096);
+                }
+                if (nscVar.canScrollHorizontally(-1)) {
+                    v4Var.a(8192);
+                    return;
+                }
+                return;
         }
-        this.c = false;
-        this.g = false;
-        this.h = false;
-        bm.r(dd7Var);
-        eh9Var.m(false);
     }
 
     @Override
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
-            z = false;
-        } else {
-            z = true;
+    public final boolean d(View view, int i, Bundle bundle) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                gh9 gh9Var = (gh9) obj;
+                if (super.d(view, i, bundle)) {
+                    return true;
+                }
+                boolean e = gh9Var.e();
+                RecyclerView recyclerView = gh9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    yj2 yj2Var = recyclerView.getLayoutManager().b.b;
+                }
+                return false;
+            default:
+                nsc nscVar = (nsc) obj;
+                if (super.d(view, i, bundle)) {
+                    return true;
+                }
+                if (i != 4096) {
+                    if (i == 8192 && nscVar.canScrollHorizontally(-1)) {
+                        nscVar.setCurrentItem(nscVar.f - 1);
+                        return true;
+                    }
+                } else if (nscVar.canScrollHorizontally(1)) {
+                    nscVar.setCurrentItem(nscVar.f + 1);
+                    return true;
+                }
+                return false;
         }
-        if (this.c && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            this.a = recyclerView;
-            int i = this.j;
-            if (i > -1) {
-                this.d = i;
-                this.e = recyclerView.getMeasuredHeight() - i;
-                this.f = recyclerView.getMeasuredHeight();
-            }
-        }
-        if (z2 && motionEvent.getAction() == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            bm.r(this.l);
-            this.k.m(false);
-        }
-        return z2;
     }
 
-    public final void d(int i, View view, boolean z) {
-        if (this.c) {
-            return;
-        }
-        this.b = -1;
-        bm.r(this.l);
-        this.g = false;
-        this.h = false;
-        eh9 eh9Var = this.k;
-        if (!eh9Var.t(i)) {
-            this.c = false;
-            return;
-        }
-        eh9Var.m(true);
-        eh9Var.S(view, z);
-        this.c = true;
-        this.b = i;
-    }
-
-    @Override
-    public final void c(boolean z) {
+    public fh9(nsc nscVar) {
+        this.e = nscVar;
     }
 }

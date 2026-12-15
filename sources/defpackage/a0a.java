@@ -1,59 +1,55 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class a0a implements VideoSink {
-    public volatile bn8 a;
-    public volatile hwc b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final fv9 f = new fv9(this, (byte) 8);
-    public final d0a h;
+import android.widget.OverScroller;
+import org.telegram.ui.ActionBar.a;
+public final class a0a implements Runnable {
+    public final byte a;
+    public final b0a b;
 
-    public a0a(d0a d0aVar) {
-        this.h = d0aVar;
-    }
-
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (this.e < j) {
-            if (elapsedRealtime - j >= 700) {
-                return false;
-            }
-            return true;
-        } else if (elapsedRealtime - this.e >= 5000) {
-            return false;
-        } else {
-            return true;
-        }
+    public a0a(b0a b0aVar, byte b) {
+        this.a = b;
+        this.b = b0aVar;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.e > 5000) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            bm.f3(this.f);
-        }
-        bn8 bn8Var = this.a;
-        hwc hwcVar = this.b;
-        if (bn8Var != null) {
-            bn8Var.onFrame(videoFrame);
-        }
-        if (hwcVar != null) {
-            hwcVar.onFrame(videoFrame);
+    public final void run() {
+        float f;
+        byte b = this.a;
+        b0a b0aVar = this.b;
+        switch (b) {
+            case 0:
+                b0aVar.requestLayout();
+                return;
+            default:
+                c0a c0aVar = b0aVar.P;
+                OverScroller overScroller = b0aVar.r;
+                float f2 = 0.0f;
+                if (overScroller.computeScrollOffset()) {
+                    int currY = overScroller.getCurrY();
+                    float f3 = -b0aVar.f();
+                    float f4 = currY;
+                    b0aVar.k(f4);
+                    if ((f4 <= f3 || currY >= 0) && !overScroller.isFinished()) {
+                        if (currY >= 0) {
+                            f = Math.min(overScroller.getCurrVelocity(), bm.M(1200.0f));
+                        } else {
+                            f = -Math.min(overScroller.getCurrVelocity(), bm.M(2400.0f));
+                        }
+                        overScroller.abortAnimation();
+                        if (currY < 0) {
+                            f2 = f3;
+                        }
+                        b0aVar.l(f2, f, 380.0f);
+                        return;
+                    }
+                    b0aVar.postOnAnimation(b0aVar.s);
+                    return;
+                }
+                if (c0aVar.e0 + c0aVar.i0 < a.getCurrentActionBarHeight() + c0aVar.R.b && c0aVar.i0 > (-b0aVar.f())) {
+                    b0aVar.l(-b0aVar.f(), 0.0f, 180.0f);
+                    return;
+                }
+                return;
         }
     }
 }

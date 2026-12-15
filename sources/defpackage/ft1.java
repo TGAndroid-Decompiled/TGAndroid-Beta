@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.view.TextureView;
 import android.view.View;
 import org.telegram.messenger.MediaController;
-public final class ft1 implements rm8, xj1 {
+public final class ft1 implements um8, xj1 {
     public final gw1 a;
 
     public ft1(gw1 gw1Var) {
@@ -15,16 +15,16 @@ public final class ft1 implements rm8, xj1 {
     }
 
     @Override
-    public final View F() {
+    public final View E() {
         return this.a.U;
     }
 
     @Override
-    public final void h(xa7 xa7Var) {
+    public final void h(ab7 ab7Var) {
         gw1 gw1Var = this.a;
         gw1Var.A0.O0(true);
         gw1Var.A0.H0();
-        if (MediaController.y().H(xa7Var)) {
+        if (MediaController.y().H(ab7Var)) {
             gw1Var.m1.removeView(gw1Var.K8);
             gw1Var.K8 = null;
             gw1Var.N8 = null;
@@ -33,7 +33,7 @@ public final class ft1 implements rm8, xj1 {
         for (int i = 0; i < gw1Var.A0.getChildCount(); i++) {
             if (gw1Var.A0.getChildAt(i) instanceof yd2) {
                 yd2 yd2Var = (yd2) gw1Var.A0.getChildAt(i);
-                if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().f1() == xa7Var.f1()) {
+                if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().f1() == ab7Var.f1()) {
                     yd2Var.getPhotoImage().v0(false, true);
                 }
             }
@@ -53,18 +53,18 @@ public final class ft1 implements rm8, xj1 {
     }
 
     @Override
-    public final void w(RectF rectF) {
+    public final void v(RectF rectF) {
         rectF.set(this.a.U.r.T.m);
     }
 
     @Override
-    public final void w0(xa7 xa7Var) {
+    public final void w0(ab7 ab7Var) {
         gw1 gw1Var;
         Bitmap bitmap;
-        if (xa7Var == null) {
+        if (ab7Var == null) {
             return;
         }
-        if (MediaController.y().H(xa7Var)) {
+        if (MediaController.y().H(ab7Var)) {
             int i = 0;
             while (true) {
                 int childCount = this.a.A0.getChildCount();
@@ -74,7 +74,7 @@ public final class ft1 implements rm8, xj1 {
                 }
                 if (gw1Var.A0.getChildAt(i) instanceof yd2) {
                     yd2 yd2Var = (yd2) this.a.A0.getChildAt(i);
-                    if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().f1() == xa7Var.f1()) {
+                    if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().f1() == ab7Var.f1()) {
                         fn m = yd2Var.getPhotoImage().m();
                         if (m.c0) {
                             m.stop();
@@ -85,16 +85,16 @@ public final class ft1 implements rm8, xj1 {
                                 et1 et1Var = this.a.Ya;
                                 int width = m2.getWidth();
                                 int height = m2.getHeight();
-                                tm8 tm8Var = et1Var.d;
-                                if (tm8Var == null) {
+                                wm8 wm8Var = et1Var.d;
+                                if (wm8Var == null) {
                                     bitmap = null;
                                 } else {
-                                    bitmap = tm8Var.b.getBitmap(width, height);
+                                    bitmap = wm8Var.b.getBitmap(width, height);
                                 }
                                 new Canvas(m2).drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
                                 bitmap.recycle();
                             } catch (Throwable th) {
-                                zf4.g(th, true);
+                                bg4.g(th, true);
                             }
                         }
                     }

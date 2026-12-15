@@ -1,102 +1,65 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.util.SparseIntArray;
-public final class e9a extends v14 {
-    public final int g0;
-    public final jaa h0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class e9a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final maa c;
 
-    public e9a(jaa jaaVar, Context context, rxb rxbVar, boolean z, boolean z2, int i, ty9 ty9Var, int i2, int i3) {
-        super(context, rxbVar, z, z2, false, true, i, ty9Var, i2, false);
-        this.h0 = jaaVar;
-        this.g0 = i3;
+    public e9a(maa maaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = maaVar;
+        this.b = z;
     }
 
     @Override
-    public final ColorFilter getEmojiColorFilter() {
-        return this.h0.l1;
-    }
-
-    @Override
-    public final boolean h(int i) {
-        int i2;
-        int i3;
-        w9a w9aVar;
-        int i4;
-        int i5;
-        jaa jaaVar = this.h0;
-        SparseIntArray sparseIntArray = jaaVar.y0;
-        int i6 = 0;
-        if (jaaVar.y1) {
-            return false;
-        }
-        int i7 = this.g0;
-        if (i7 == 4 && i == 0) {
-            jaaVar.R = !jaaVar.R;
-            jaaVar.e0.setVisibility(8);
-            v14 v14Var = jaaVar.d0[jaaVar.R ? 1 : 0];
-            jaaVar.e0 = v14Var;
-            v14Var.setVisibility(0);
-            s14 s14Var = jaaVar.e0.x;
-            Context context = getContext();
-            if (jaaVar.R) {
-                i4 = 2131232137;
-            } else {
-                i4 = 2131232136;
-            }
-            s14Var.setDrawable(context.getDrawable(i4));
-            s14 s14Var2 = jaaVar.e0.x;
-            if (jaaVar.R) {
-                i5 = 2131754751;
-            } else {
-                i5 = 2131751155;
-            }
-            s14Var2.setContentDescription(fi6.M0(i5, null));
-            jaaVar.B(true, false, false);
-            jaaVar.s0.g1(0, 0);
-            return true;
-        }
-        s14 s14Var3 = this.E;
-        if (s14Var3 != null && this.b0) {
-            i2 = 1;
-        } else {
-            i2 = 0;
-        }
-        int i8 = i2 + 1;
-        if (s14Var3 != null && this.b0 && i == 1) {
-            i3 = jaaVar.n;
-        } else {
-            if ((i7 != 4 || i != 0) && i > 0) {
-                int i9 = i - i8;
-                if (sparseIntArray.indexOfKey(i9) >= 0) {
-                    i3 = sparseIntArray.get(i9);
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        byte b = this.a;
+        int i2 = 8;
+        boolean z = this.b;
+        maa maaVar = this.c;
+        switch (b) {
+            case 0:
+                y8a y8aVar = maaVar.j0;
+                if (z) {
+                    i = 0;
+                } else {
+                    i = 8;
                 }
-            }
-            i3 = 0;
+                y8aVar.setVisibility(i);
+                i9a i9aVar = maaVar.i0;
+                if (!z) {
+                    i2 = 0;
+                }
+                i9aVar.setVisibility(i2);
+                maaVar.G1 = null;
+                if (!z && (arrayList2 = maaVar.C1) != null) {
+                    arrayList2.clear();
+                    ArrayList arrayList3 = maaVar.F1;
+                    if (arrayList3 != null) {
+                        arrayList3.clear();
+                    }
+                    maaVar.r0.E(false);
+                }
+                if (!z && (arrayList = maaVar.D1) != null) {
+                    arrayList.clear();
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = maaVar.k0;
+                if (z && maaVar.j0.getVisibility() == 0) {
+                    i2 = 0;
+                }
+                frameLayout.setVisibility(i2);
+                maaVar.J1 = null;
+                return;
         }
-        if (i7 == 6) {
-            i6 = 7;
-        }
-        jaaVar.u(i3, bm.M(i6 - 2));
-        jaaVar.e0.j(i, true);
-        jaaVar.i0.K1 = true;
-        jaaVar.v(null, true, true);
-        z8a z8aVar = jaaVar.g0;
-        if (z8aVar != null && (w9aVar = z8aVar.n) != null) {
-            w9aVar.P1(null);
-        }
-        return true;
-    }
-
-    @Override
-    public final void i(s14 s14Var) {
-        ValueAnimator valueAnimator = this.h0.W1;
-        if (valueAnimator != null && !valueAnimator.isRunning()) {
-            return;
-        }
-        s14Var.setScaleX(0.0f);
-        s14Var.setScaleY(0.0f);
     }
 }

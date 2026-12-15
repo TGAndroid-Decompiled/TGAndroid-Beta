@@ -1,42 +1,29 @@
 package defpackage;
 
-import android.os.Handler;
-import j$.util.Objects;
-public final class aw9 implements Runnable {
-    public final byte a;
-    public final jw9 b;
-    public final vx9 c;
-    public final long d;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class aw9 extends ViewOutlineProvider {
+    public final byte a = 1;
+    public float b;
 
-    public aw9(jw9 jw9Var, vx9 vx9Var, long j, byte b) {
-        this.a = b;
-        this.b = jw9Var;
-        this.c = vx9Var;
-        this.d = j;
+    public aw9(int i) {
+        this.b = i;
     }
 
     @Override
-    public final void run() {
+    public final void getOutline(View view, Outline outline) {
         switch (this.a) {
             case 0:
-                jw9 jw9Var = this.b;
-                jw9Var.c.post(new aw9(jw9Var, this.c, this.d, (byte) 1));
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.O(this.b));
                 return;
             default:
-                jw9 jw9Var2 = this.b;
-                vx9 vx9Var = this.c;
-                long j = this.d;
-                if (jw9Var2.U && jw9Var2.F == vx9Var) {
-                    nw9 nw9Var = jw9Var2.j;
-                    nw9Var.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + jw9.y(j));
-                    cy9 cy9Var = (cy9) jw9Var2.k.b;
-                    Handler handler = cy9Var.i;
-                    ul4 ul4Var = cy9Var.d;
-                    Objects.requireNonNull(ul4Var);
-                    handler.post(new fv9(ul4Var, (byte) 3));
-                    return;
-                }
+                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
                 return;
         }
+    }
+
+    public aw9(float f) {
+        this.b = f;
     }
 }

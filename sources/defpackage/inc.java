@@ -1,16 +1,43 @@
 package defpackage;
+public final class inc {
+    public float a;
+    public float b;
+    public float c;
 
-import org.telegram.messenger.ImageReceiver;
-public final class inc extends ImageReceiver {
-    public final jnc K1;
-
-    public inc(jnc jncVar) {
-        super(null);
-        this.K1 = jncVar;
+    public inc(float f) {
+        d(f);
     }
 
-    @Override
-    public final void invalidate() {
-        this.K1.invalidate();
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = io4.z(this.c, f2, f, f2);
+        if (this.a != z) {
+            this.a = z;
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

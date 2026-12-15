@@ -1,21 +1,21 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qfd extends c4 {
-    public static final Parcelable.Creator<qfd> CREATOR = new n37((byte) 25);
-    public final String a;
-
-    public qfd(String str) {
-        str.getClass();
-        this.a = str;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.s(parcel, r);
+import android.util.Log;
+public final class qfd {
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
+            }
+            sb.append("] ");
+        }
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
 }

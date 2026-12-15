@@ -1,35 +1,14 @@
 package defpackage;
+public final class azb {
+    public final int a;
+    public final int b;
+    public final byte c;
+    public final float d;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.s;
-public final class azb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ThemeEditorView b;
-
-    public azb(ThemeEditorView themeEditorView, byte b) {
-        this.a = b;
-        this.b = themeEditorView;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ThemeEditorView themeEditorView = this.b;
-        switch (b) {
-            case 0:
-                s sVar = themeEditorView.c;
-                if (sVar != null) {
-                    sVar.setBackground(null);
-                    themeEditorView.j.removeView(themeEditorView.c);
-                    return;
-                }
-                return;
-            default:
-                vxb.v1(themeEditorView.o, true, false, false);
-                themeEditorView.a();
-                return;
-        }
+    public azb(int i, int i2, float f, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
     }
 }

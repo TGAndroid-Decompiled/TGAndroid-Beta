@@ -13,7 +13,7 @@ public final class qm2 extends CharacterStyle {
     @Override
     public final void updateDrawState(TextPaint textPaint) {
         int i;
-        HashMap hashMap = rv8.b;
+        HashMap hashMap = uv8.b;
         int i2 = this.a & 255;
         switch (i2) {
             case 8:
@@ -45,32 +45,32 @@ public final class qm2 extends CharacterStyle {
         }
         switch (i2) {
             case 1:
-                i = vxb.rl;
+                i = cyb.rl;
                 break;
             case 2:
-                i = vxb.sl;
+                i = cyb.sl;
                 break;
             case 3:
-                i = vxb.tl;
+                i = cyb.tl;
                 break;
             case 4:
-                i = vxb.ul;
+                i = cyb.ul;
                 break;
             case 5:
-                i = vxb.vl;
+                i = cyb.vl;
                 break;
             case 6:
-                i = vxb.wl;
+                i = cyb.wl;
                 break;
             case 7:
-                i = vxb.xl;
+                i = cyb.xl;
                 break;
             default:
                 i = -1;
                 break;
         }
         if (i >= 0) {
-            textPaint.setColor(vxb.v0(null, i, false));
+            textPaint.setColor(cyb.v0(null, i, false));
         }
     }
 }

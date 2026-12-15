@@ -4,7 +4,7 @@ public interface j73 {
 
     boolean b(k73 k73Var, long j);
 
-    wu5 c(long j);
+    yu5 c(long j);
 
     void clear();
 

@@ -1,7 +1,18 @@
 package defpackage;
+public final class cla extends rz2 {
+    public Object a;
+    public final dla b;
+    public int c;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.a;
-public abstract class cla {
-    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
+    public cla(dla dlaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.b = dlaVar;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.c(null, this);
+    }
 }

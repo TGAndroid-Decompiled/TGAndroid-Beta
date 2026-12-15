@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class zg5 extends AnimatorListenerAdapter {
-    public final yg5 a;
-    public final kd b;
-    public final WindowManager c;
-    public final FrameLayout d;
-    public final m91 e;
-    public final ah5 f;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class zg5 implements Runnable {
+    public final ah5 a;
 
-    public zg5(ah5 ah5Var, yg5 yg5Var, kd kdVar, WindowManager windowManager, FrameLayout frameLayout, m91 m91Var) {
-        this.f = ah5Var;
-        this.a = yg5Var;
-        this.b = kdVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = m91Var;
+    public zg5(ah5 ah5Var) {
+        this.a = ah5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        ov7.f(this.f.h).d(new j25(this.a, this.b, this.c, this.d, this.e, (byte) 7));
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.isMicMute()) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || bf2.w(14, sharedInstance.getChat())) {
+                ah5 ah5Var = this.a;
+                bm.g3(ah5Var.f, 90L);
+                try {
+                    ah5Var.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                ah5Var.c = true;
+            }
+        }
     }
 }

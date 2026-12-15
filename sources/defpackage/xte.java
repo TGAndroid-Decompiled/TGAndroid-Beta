@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class xte {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof l43) {
-            return new l43(i1Var, str);
+public final class xte implements fz7 {
+    public static final xte a = new Object();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        if (exc instanceof sz4) {
-            return new sz4(i1Var, str);
-        }
-        throw new Exception();
+        throw new ClassCastException();
     }
 }

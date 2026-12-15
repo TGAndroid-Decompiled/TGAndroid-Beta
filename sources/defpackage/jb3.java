@@ -2,46 +2,46 @@ package defpackage;
 
 import java.util.List;
 public final class jb3 implements ja3 {
-    public final zg4 a;
-    public final hx8 b;
+    public final bh4 a;
+    public final kx8 b;
     public final l03 c;
     public int f;
-    public i0b g;
-    public final wha i;
-    public final wha l;
-    public final uz8 d = new uz8(new va3(this, null, (byte) 0), (byte) 9);
-    public final gq7 e = new gq7();
+    public l0b g;
+    public final zha i;
+    public final zha l;
+    public final zz8 d = new zz8(new va3(this, null, (byte) 0), (byte) 9);
+    public final jq7 e = new jq7();
     public final pv2 h = new pv2((byte) 22);
-    public final nqb j = new nqb(new oa3(this, (byte) 1));
-    public final nqb k = new nqb(new oa3(this, (byte) 0));
+    public final uqb j = new uqb(new oa3(this, (byte) 1));
+    public final uqb k = new uqb(new oa3(this, (byte) 0));
 
-    public jb3(zg4 zg4Var, List list, hx8 hx8Var, l03 l03Var) {
-        this.a = zg4Var;
-        this.b = hx8Var;
+    public jb3(bh4 bh4Var, List list, kx8 kx8Var, l03 l03Var) {
+        this.a = bh4Var;
+        this.b = kx8Var;
         this.c = l03Var;
-        this.i = new wha(this, list);
-        this.l = new wha(l03Var, new gb3(this, (byte) 0), new uj1(this, null, (byte) 5));
+        this.i = new zha(this, list);
+        this.l = new zha(l03Var, new gb3(this, (byte) 0), new uj1(this, null, (byte) 5));
     }
 
     @Override
-    public final Object a(ew4 ew4Var, rz2 rz2Var) {
-        lkc lkcVar = (lkc) rz2Var.getContext().get(en7.d);
-        if (lkcVar != null) {
-            lkcVar.a(this);
+    public final Object a(gw4 gw4Var, rz2 rz2Var) {
+        skc skcVar = (skc) rz2Var.getContext().get(hn7.d);
+        if (skcVar != null) {
+            skcVar.a(this);
         }
-        return i5e.c(new lkc(lkcVar, this), new tj1(this, ew4Var, null, (byte) 1), rz2Var);
+        return s5e.c(new skc(skcVar, this), new tj1(this, gw4Var, null, (byte) 1), rz2Var);
     }
 
     public final java.lang.Object b(defpackage.rz2 r5) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.jb3.b(rz2):java.lang.Object");
     }
 
-    public final ux5 c() {
-        return (ux5) this.k.getValue();
+    public final wx5 c() {
+        return (wx5) this.k.getValue();
     }
 
-    public final java.lang.Object d(defpackage.m97 r10, defpackage.rz2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb3.d(m97, rz2):java.lang.Object");
+    public final java.lang.Object d(defpackage.p97 r10, defpackage.rz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb3.d(p97, rz2):java.lang.Object");
     }
 
     public final java.lang.Object e(defpackage.rz2 r5) {
@@ -57,7 +57,7 @@ public final class jb3 implements ja3 {
     }
 
     @Override
-    public final hq4 getData() {
+    public final jq4 getData() {
         return this.d;
     }
 

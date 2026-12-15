@@ -1,81 +1,31 @@
 package defpackage;
+public final class y26 implements Runnable {
+    public final byte a;
+    public final z26 b;
+    public final boolean c;
+    public final boolean d;
 
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.Iterator;
-import java.util.List;
-public final class y26 implements wv3 {
-    public final byte a = 1;
-    public String b;
-
-    public y26(String str) {
-        str.getClass();
-        this.b = str;
-    }
-
-    public static CharSequence e(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
+    public y26(z26 z26Var, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = z26Var;
+        this.c = z;
+        this.d = z2;
     }
 
     @Override
-    public final int a(int i) {
-        return -1;
-    }
-
-    @Override
-    public final boolean b(int i) {
-        return false;
-    }
-
-    public final void c(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(e(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.b);
-                    sb.append(e(it.next()));
-                }
-            }
-        } catch (IOException e) {
-            f57.a(e);
-        }
-    }
-
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    public final String d(List list) {
-        Iterator it = list.iterator();
-        StringBuilder sb = new StringBuilder();
-        c(sb, it);
-        return sb.toString();
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        boolean z2 = this.c;
+        z26 z26Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new y26(z26Var, z2, z, (byte) 1));
+                return;
             default:
-                return super.toString();
+                z26Var.setJoinRequest(z2);
+                z26Var.setJoinToSend(z);
+                return;
         }
-    }
-
-    public y26() {
     }
 }

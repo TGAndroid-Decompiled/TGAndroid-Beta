@@ -1,96 +1,70 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
-public class pfc extends vy0 {
-    public final int h1;
-    public final GradientDrawable i1;
-    public final dgc j1;
-    public int k1;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class pfc {
+    public static volatile p83 e;
+    public final zl2 a;
+    public final zl2 b;
+    public final nf3 c;
+    public final kb0 d;
 
-    public pfc(Context context, e eVar, dgc dgcVar, rxb rxbVar) {
-        super(1, rxbVar, context, true);
-        this.h1 = bm.M(12.0f);
-        this.i1 = new GradientDrawable();
-        ofc ofcVar = new ofc(this, context);
-        ofcVar.addView(dgcVar, x2f.c(-1.0f, -1));
-        this.b = ofcVar;
-        this.j1 = dgcVar;
-        dgcVar.setParentFragment(eVar);
-        dgcVar.setOnScrollListener(new mfc(this));
+    public pfc(zl2 zl2Var, zl2 zl2Var2, nf3 nf3Var, kb0 kb0Var, o9d o9dVar) {
+        this.a = zl2Var;
+        this.b = zl2Var2;
+        this.c = nf3Var;
+        this.d = kb0Var;
+        ((Executor) o9dVar.a).execute(new z2d(o9dVar, (byte) 16));
     }
 
-    @Override
-    public final boolean A() {
-        return false;
+    public static pfc a() {
+        p83 p83Var = e;
+        if (p83Var != null) {
+            return (pfc) p83Var.f.mo22get();
+        }
+        prb.b("Not initialized!");
+        return null;
     }
 
-    @Override
-    public final ArrayList P() {
-        ArrayList arrayList = new ArrayList();
-        dgc dgcVar = this.j1;
-        Objects.requireNonNull(dgcVar);
-        b20 b20Var = new b20(dgcVar, (byte) 24);
-        sfc sfcVar = dgcVar.h;
-        arrayList.add(new zyb(sfcVar.a, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.I5));
-        arrayList.add(new zyb(sfcVar.b, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.K5));
-        cgc cgcVar = dgcVar.s;
-        tfc tfcVar = dgcVar.n;
-        cgcVar.getClass();
-        cc4.a(arrayList, b20Var);
-        arrayList.add(new zyb(tfcVar, 4, new Class[]{zb4.class}, new String[]{"delButton"}, (Drawable[]) null, (yyb) null, vxb.Ai));
-        arrayList.add(new zyb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, vxb.wi));
-        arrayList.add(new zyb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, vxb.zi));
-        teb tebVar = dgcVar.w;
-        tebVar.getClass();
-        cc4.a(arrayList, b20Var);
-        int i = vxb.Ff;
-        arrayList.add(new zyb(tfcVar, 4, new Class[]{odb.class}, new String[]{"textView"}, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(tfcVar, 4, new Class[]{odb.class}, new String[]{"urlTextView"}, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(tfcVar, 8, new Class[]{odb.class}, new String[]{"buttonView"}, (Drawable[]) null, (yyb) null, vxb.Hf));
-        arrayList.add(new zyb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, vxb.Gf));
-        arrayList.add(new zyb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, i));
-        ImageView imageView = tebVar.M;
-        int i2 = vxb.xf;
-        arrayList.add(new zyb(imageView, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
-        arrayList.add(new zyb(tebVar.N, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
-        arrayList.add(new zyb(dgcVar.f, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.P5));
-        arrayList.add(new zyb(dgcVar.x, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.b5));
-        return arrayList;
+    public static void b(Context context) {
+        if (e == null) {
+            synchronized (pfc.class) {
+                if (e == null) {
+                    ?? obj = new Object();
+                    context.getClass();
+                    obj.a = context;
+                    e = obj.b();
+                }
+            }
+        }
     }
 
-    @Override
-    public void dismiss() {
-        super.dismiss();
-        dgc dgcVar = this.j1;
-        ov7 f = ov7.f(dgcVar.a);
-        f.n(dgcVar, ov7.z0);
-        f.n(dgcVar, ov7.B0);
-        ov7.e().k(ov7.m1, 2);
-    }
-
-    @Override
-    public final void n0(boolean z) {
-        this.p0 = true;
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        ov7.e().k(ov7.l1, 2);
-    }
-
-    @Override
-    public final void y(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.rj));
-        hashSet.add(Integer.valueOf(vxb.b5));
+    public final mfc c(c71 c71Var) {
+        Set singleton;
+        byte[] bytes;
+        if (ct8.B(c71Var)) {
+            singleton = DesugarCollections.unmodifiableSet(c71.d);
+        } else {
+            singleton = Collections.singleton(new n64("proto"));
+        }
+        v37 a = cc0.a();
+        c71Var.getClass();
+        a.b = "cct";
+        String str = c71Var.a;
+        String str2 = c71Var.b;
+        if (str2 == null && str == null) {
+            bytes = null;
+        } else {
+            if (str2 == null) {
+                str2 = "";
+            }
+            bytes = io4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
+        }
+        a.c = bytes;
+        return new mfc(singleton, a.r(), this);
     }
 }

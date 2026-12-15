@@ -1,35 +1,15 @@
 package defpackage;
+public abstract class va4 {
+    public static final ua4 a = new Object();
+    public static final ua4 b;
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
-public final class va4 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final int b;
-    public final int[] c;
-
-    public va4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
-    }
-
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
-            default:
-                String str = LaunchActivity.D1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
+    static {
+        t59 t59Var = t59.c;
+        ua4 ua4Var = null;
+        try {
+            ua4Var = (ua4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
+        b = ua4Var;
     }
 }

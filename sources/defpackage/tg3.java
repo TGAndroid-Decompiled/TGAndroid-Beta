@@ -20,15 +20,15 @@ public final class tg3 implements xg3 {
     }
 
     @Override
-    public final ScheduledFuture a(ui9 ui9Var) {
+    public final ScheduledFuture a(xi9 xi9Var) {
         byte b = this.a;
         Runnable runnable = this.c;
         wg3 wg3Var = this.b;
         switch (b) {
             case 0:
-                return wg3Var.b.scheduleAtFixedRate(new ug3(wg3Var, runnable, ui9Var, (byte) 0), this.d, this.e, this.f);
+                return wg3Var.b.scheduleAtFixedRate(new ug3(wg3Var, runnable, xi9Var, (byte) 0), this.d, this.e, this.f);
             default:
-                return wg3Var.b.scheduleWithFixedDelay(new ug3(wg3Var, runnable, ui9Var, (byte) 2), this.d, this.e, this.f);
+                return wg3Var.b.scheduleWithFixedDelay(new ug3(wg3Var, runnable, xi9Var, (byte) 2), this.d, this.e, this.f);
         }
     }
 }

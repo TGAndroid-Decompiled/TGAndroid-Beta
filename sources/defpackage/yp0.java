@@ -13,10 +13,10 @@ import android.text.Layout;
 public final class yp0 extends Drawable {
     public final RectF a = new RectF();
     public final int b;
-    public final rxb c;
-    public final uha d;
-    public final mub e;
-    public final mub f;
+    public final yxb c;
+    public final xha d;
+    public final tub e;
+    public final tub f;
     public final Drawable g;
     public final Drawable h;
     public int i;
@@ -24,20 +24,20 @@ public final class yp0 extends Drawable {
     public final Paint k;
     public int l;
 
-    public yp0(Context context, int i, rxb rxbVar, uha uhaVar) {
+    public yp0(Context context, int i, yxb yxbVar, xha xhaVar) {
         Paint paint = new Paint(1);
         this.k = paint;
         this.b = i;
-        this.c = rxbVar;
-        this.d = uhaVar;
-        mub mubVar = new mub(fi6.M0(2131753055, null), 14.0f, bm.o());
-        this.e = mubVar;
+        this.c = yxbVar;
+        this.d = xhaVar;
+        tub tubVar = new tub(hi6.M0(2131753055, null), 14.0f, bm.o());
+        this.e = tubVar;
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        mubVar.a();
-        mub mubVar2 = new mub("", 13.0f, null);
-        this.f = mubVar2;
-        mubVar2.l(4);
-        mubVar2.a();
+        tubVar.a();
+        tub tubVar2 = new tub("", 13.0f, null);
+        this.f = tubVar2;
+        tubVar2.l(4);
+        tubVar2.a();
         this.g = context.getResources().getDrawable(2131231182).mutate();
         Drawable e = o40.e(context, 2131230874);
         this.h = e;
@@ -50,10 +50,10 @@ public final class yp0 extends Drawable {
     public final void draw(Canvas canvas) {
         int i;
         int i2;
-        rxb rxbVar = this.c;
-        if (vxb.g1(rxbVar)) {
-            int u0 = vxb.u0(vxb.za, rxbVar);
-            i = vxb.u0(vxb.Aa, rxbVar);
+        yxb yxbVar = this.c;
+        if (cyb.g1(yxbVar)) {
+            int u0 = cyb.u0(cyb.za, yxbVar);
+            i = cyb.u0(cyb.Aa, yxbVar);
             i2 = u0;
         } else {
             i = -1;
@@ -82,14 +82,14 @@ public final class yp0 extends Drawable {
         canvas.translate(0.0f, bm.M(70.0f));
         canvas.translate(0.0f, bm.M(14.0f));
         float centerX2 = rectF.centerX();
-        mub mubVar = this.e;
-        this.e.c(centerX2 - (mubVar.j() / 2.0f), mubVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, mubVar.h());
+        tub tubVar = this.e;
+        this.e.c(centerX2 - (tubVar.j() / 2.0f), tubVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, tubVar.h());
         canvas.translate(0.0f, bm.M(4.0f));
         float centerX3 = rectF.centerX();
-        mub mubVar2 = this.f;
-        this.f.c(centerX3 - (mubVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, mubVar2.h());
+        tub tubVar2 = this.f;
+        this.f.c(centerX3 - (tubVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, tubVar2.h());
         canvas.translate(0.0f, bm.M(2.0f));
         drawable.setBounds((int) (rectF.centerX() - bm.M(10.0f)), 0, (int) (rectF.centerX() + bm.M(10.0f)), bm.M(20.0f));
         drawable.draw(canvas);

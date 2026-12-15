@@ -1,19 +1,11 @@
 package defpackage;
-
-import java.util.concurrent.CountDownLatch;
 public final class xj7 implements Runnable {
     public final byte a;
-    public final wl7 b;
-    public final long c;
-    public final boolean[] d;
-    public final CountDownLatch e;
+    public final zl7 b;
 
-    public xj7(wl7 wl7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
+    public xj7(zl7 zl7Var, byte b) {
         this.a = b;
-        this.b = wl7Var;
-        this.c = j;
-        this.d = zArr;
-        this.e = countDownLatch;
+        this.b = zl7Var;
     }
 
     @Override

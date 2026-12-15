@@ -1,15 +1,20 @@
 package defpackage;
+public final class frc {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.view.View;
-public abstract class frc {
-    public static View.AccessibilityDelegate a(View view) {
-        return view.getAccessibilityDelegate();
+    public frc(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.frc.a(android.view.View, java.lang.Object):void");
     }
 }

@@ -1,26 +1,35 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vk5 extends c4 {
-    public static final Parcelable.Creator<vk5> CREATOR = new pvd((byte) 3);
-    public final String a;
-    public final byte[] b;
-    public final int c;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Choreographer;
+public abstract class vk5 {
+    private static volatile Choreographer choreographer;
 
-    public vk5(int i, String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
+    static {
+        Object an9Var;
+        try {
+            an9Var = new uk5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            an9Var = new an9(th);
+        }
+        if (an9Var instanceof an9) {
+            an9Var = null;
+        }
+        uk5 uk5Var = (uk5) an9Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 2, this.a);
-        c9f.c(parcel, 3, this.b);
-        c9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        c9f.s(parcel, r);
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT >= 28) {
+            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+            invoke.getClass();
+            return (Handler) invoke;
+        }
+        try {
+            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+        } catch (NoSuchMethodException unused) {
+            return new Handler(looper);
+        }
     }
 }

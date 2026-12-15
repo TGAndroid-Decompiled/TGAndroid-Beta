@@ -8,8 +8,8 @@ import org.telegram.ui.ActionBar.e;
 public final class ns1 extends lm1 {
     public final gw1 y0;
 
-    public ns1(gw1 gw1Var, rxb rxbVar, Context context) {
-        super(rxbVar, context, false);
+    public ns1(gw1 gw1Var, yxb yxbVar, Context context) {
+        super(yxbVar, context, false);
         this.y0 = gw1Var;
     }
 

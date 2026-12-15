@@ -1,12 +1,16 @@
 package defpackage;
 
-import java.util.Date;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class pse {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
-    }
+    public static final byte[] a;
 
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

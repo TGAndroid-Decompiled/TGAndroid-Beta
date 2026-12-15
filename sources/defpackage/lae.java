@@ -1,17 +1,24 @@
 package defpackage;
-public final class lae implements cz7 {
-    public static final lae a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class lae extends c4 {
+    public static final Parcelable.Creator<lae> CREATOR = new i5e((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
+
+    public lae(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.o(parcel, 3, this.b, i);
+        m9f.s(parcel, r);
     }
 }

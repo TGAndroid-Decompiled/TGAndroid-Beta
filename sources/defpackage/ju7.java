@@ -1,18 +1,60 @@
 package defpackage;
-public final class ju7 implements p56, o56 {
-    public final tv0 a;
+public final class ju7 extends ve3 {
+    public final lu7 F;
 
-    public ju7(tv0 tv0Var) {
-        this.a = tv0Var;
+    public ju7(lu7 lu7Var) {
+        this.F = lu7Var;
     }
 
     @Override
-    public final void a(String str) {
-        bm.f3(new cl7(this.a, str, (byte) 16));
+    public final long K(long j, long j2, long j3) {
+        long j4;
+        long j5 = 0;
+        if (j > 0) {
+            j4 = 150;
+        } else {
+            j4 = 0;
+        }
+        if (j2 > 0 || j3 > 0) {
+            j5 = 150;
+        }
+        return j4 + j5;
     }
 
     @Override
-    public final void k(Exception exc) {
-        bm.f3(new z97(this.a, (byte) 21));
+    public final long L() {
+        return 150L;
+    }
+
+    @Override
+    public final void M() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void O() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void P(eh9 eh9Var) {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void Q() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
     }
 }

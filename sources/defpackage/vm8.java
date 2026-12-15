@@ -1,3 +1,4 @@
 package defpackage;
-public final class vm8 extends x43 {
+public interface vm8 {
+    void b(float[] fArr);
 }

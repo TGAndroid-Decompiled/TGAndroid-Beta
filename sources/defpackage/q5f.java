@@ -1,17 +1,8 @@
 package defpackage;
-public final class q5f implements cz7 {
-    public static final q5f a = new Object();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class q5f {
+    public static long a(long j) {
+        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
+        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
+        return j3 ^ (j3 >>> 33);
     }
 }

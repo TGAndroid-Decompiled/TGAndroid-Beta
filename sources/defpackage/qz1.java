@@ -5,8 +5,8 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 public final class qz1 extends xr0 {
     public final ChatActivityEnterView E;
 
-    public qz1(ChatActivityEnterView chatActivityEnterView, Context context, rxb rxbVar) {
-        super(context, rxbVar);
+    public qz1(ChatActivityEnterView chatActivityEnterView, Context context, yxb yxbVar) {
+        super(context, yxbVar);
         this.E = chatActivityEnterView;
     }
 

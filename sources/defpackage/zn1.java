@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.text.style.CharacterStyle;
 public final class zn1 implements Runnable {
-    public final byte a = 1;
+    public final byte a = 0;
     public final int b;
     public final byte c;
     public final Object d;
@@ -35,17 +35,17 @@ public final class zn1 implements Runnable {
                 ((yd2) obj).invalidate();
                 return;
             default:
-                c1d c1dVar = (c1d) obj;
-                bm.f3(new szc((f1d) obj3, new b1d(((Context) obj2).getApplicationContext(), i, b2, c1dVar), c1dVar, (byte) 3));
+                l1d l1dVar = (l1d) obj;
+                bm.f3(new b0d((o1d) obj3, new k1d(((Context) obj2).getApplicationContext(), i, b2, l1dVar), l1dVar, (byte) 3));
                 return;
         }
     }
 
-    public zn1(f1d f1dVar, Context context, int i, int i2, c1d c1dVar) {
-        this.d = f1dVar;
+    public zn1(o1d o1dVar, Context context, int i, int i2, l1d l1dVar) {
+        this.d = o1dVar;
         this.e = context;
         this.b = i;
         this.c = i2;
-        this.f = c1dVar;
+        this.f = l1dVar;
     }
 }

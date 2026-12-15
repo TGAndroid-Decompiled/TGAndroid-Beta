@@ -1,21 +1,41 @@
 package defpackage;
-public final class amc implements Runnable {
-    public final byte a;
-    public final bmc b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
 
-    public amc(bmc bmcVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = bmcVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum amc implements Parcelable {
+    USER_VERIFICATION_REQUIRED("required"),
+    USER_VERIFICATION_PREFERRED("preferred"),
+    USER_VERIFICATION_DISCOURAGED("discouraged");
+    
+    public static final Parcelable.Creator<amc> CREATOR = new dpd((byte) 21);
+    public final String a;
+
+    amc(String str) {
+        this.a = str;
+    }
+
+    public static amc a(String str) {
+        amc[] values;
+        for (amc amcVar : values()) {
+            if (str.equals(amcVar.a)) {
+                return amcVar;
+            }
+        }
+        throw new Exception(io4.x("User verification requirement ", str, " not supported"));
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.amc.run():void");
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

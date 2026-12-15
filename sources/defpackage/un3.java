@@ -11,7 +11,7 @@ public final class un3 extends LinearLayout {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int v0 = vxb.v0(null, vxb.X5, false);
+        int v0 = cyb.v0(null, cyb.X5, false);
         Paint paint = this.b;
         if (paint.getColor() != v0) {
             paint.setColor(v0);

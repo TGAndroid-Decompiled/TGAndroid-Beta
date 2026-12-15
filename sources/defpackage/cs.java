@@ -11,13 +11,13 @@ public final class cs {
     public static final int[] e = {16844156};
     public static final int[] f = {16844148};
     public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
-    public static final iva h = new iva(0);
+    public static final lva h = new lva(0);
     public final Object[] a = new Object[2];
 
     public final View a(Context context, String str, String str2) {
         String concat;
-        iva ivaVar = h;
-        Constructor constructor = (Constructor) ivaVar.get(str);
+        lva lvaVar = h;
+        Constructor constructor = (Constructor) lvaVar.get(str);
         if (constructor == null) {
             if (str2 != null) {
                 try {
@@ -29,7 +29,7 @@ public final class cs {
                 concat = str;
             }
             constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
-            ivaVar.put(str, constructor);
+            lvaVar.put(str, constructor);
         }
         constructor.setAccessible(true);
         return (View) constructor.newInstance(this.a);

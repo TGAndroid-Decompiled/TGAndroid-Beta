@@ -1,38 +1,30 @@
 package defpackage;
-public final class ime implements cz7 {
+public final class ime implements fz7 {
     public static final ime a = new Object();
-    public static final pe4 b = new pe4("appId", o40.o(c4c.o(snd.class, new lmd(1))));
-    public static final pe4 c = new pe4("appVersion", o40.o(c4c.o(snd.class, new lmd(2))));
-    public static final pe4 d = new pe4("firebaseProjectId", o40.o(c4c.o(snd.class, new lmd(3))));
-    public static final pe4 e = new pe4("mlSdkVersion", o40.o(c4c.o(snd.class, new lmd(4))));
-    public static final pe4 f = new pe4("tfliteSchemaVersion", o40.o(c4c.o(snd.class, new lmd(5))));
-    public static final pe4 g = new pe4("gcmSenderId", o40.o(c4c.o(snd.class, new lmd(6))));
-    public static final pe4 h = new pe4("apiKey", o40.o(c4c.o(snd.class, new lmd(7))));
-    public static final pe4 i = new pe4("languages", o40.o(c4c.o(snd.class, new lmd(8))));
-    public static final pe4 j = new pe4("mlSdkInstanceId", o40.o(c4c.o(snd.class, new lmd(9))));
-    public static final pe4 k = new pe4("isClearcutClient", o40.o(c4c.o(snd.class, new lmd(10))));
-    public static final pe4 l = new pe4("isStandaloneMlkit", o40.o(c4c.o(snd.class, new lmd(11))));
-    public static final pe4 m = new pe4("isJsonLogging", o40.o(c4c.o(snd.class, new lmd(12))));
-    public static final pe4 n = new pe4("buildLevel", o40.o(c4c.o(snd.class, new lmd(13))));
-    public static final pe4 o = new pe4("optionalModuleVersion", o40.o(c4c.o(snd.class, new lmd(14))));
+    public static final re4 b = new re4("durationMs", o40.o(j4c.q(c0e.class, new uyd(1))));
+    public static final re4 c = new re4("errorCode", o40.o(j4c.q(c0e.class, new uyd(2))));
+    public static final re4 d = new re4("isColdCall", o40.o(j4c.q(c0e.class, new uyd(3))));
+    public static final re4 e = new re4("autoManageModelOnBackground", o40.o(j4c.q(c0e.class, new uyd(4))));
+    public static final re4 f = new re4("autoManageModelOnLowMemory", o40.o(j4c.q(c0e.class, new uyd(5))));
+    public static final re4 g = new re4("isNnApiEnabled", o40.o(j4c.q(c0e.class, new uyd(6))));
+    public static final re4 h = new re4("eventsCount", o40.o(j4c.q(c0e.class, new uyd(7))));
+    public static final re4 i = new re4("otherErrors", o40.o(j4c.q(c0e.class, new uyd(8))));
+    public static final re4 j = new re4("remoteConfigValueForAcceleration", o40.o(j4c.q(c0e.class, new uyd(9))));
+    public static final re4 k = new re4("isAccelerated", o40.o(j4c.q(c0e.class, new uyd(10))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        h8f h8fVar = (h8f) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, h8fVar.a);
-        dz7Var.a(c, h8fVar.b);
-        dz7Var.a(d, null);
-        dz7Var.a(e, h8fVar.c);
-        dz7Var.a(f, h8fVar.d);
-        dz7Var.a(g, null);
-        dz7Var.a(h, null);
-        dz7Var.a(i, h8fVar.e);
-        dz7Var.a(j, h8fVar.f);
-        dz7Var.a(k, h8fVar.g);
-        dz7Var.a(l, h8fVar.h);
-        dz7Var.a(m, h8fVar.i);
-        dz7Var.a(n, h8fVar.j);
-        dz7Var.a(o, h8fVar.k);
+        b7f b7fVar = (b7f) obj;
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, b7fVar.a);
+        gz7Var.a(c, b7fVar.b);
+        gz7Var.a(d, b7fVar.c);
+        gz7Var.a(e, b7fVar.d);
+        gz7Var.a(f, b7fVar.e);
+        gz7Var.a(g, null);
+        gz7Var.a(h, null);
+        gz7Var.a(i, null);
+        gz7Var.a(j, null);
+        gz7Var.a(k, null);
     }
 }

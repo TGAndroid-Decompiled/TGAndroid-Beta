@@ -13,10 +13,10 @@ public final class fy2 extends AbstractThreadedSyncAdapter {
         try {
             fy2 fy2Var = ContactsSyncAdapterService.a;
             if (o21.a) {
-                zf4.b("performSync: " + account.toString());
+                bg4.b("performSync: " + account.toString());
             }
         } catch (OperationCanceledException e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 }

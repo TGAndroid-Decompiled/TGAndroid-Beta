@@ -1,59 +1,26 @@
 package defpackage;
-public abstract class v74 extends g03 {
-    public static final int f = 0;
-    public long c;
-    public boolean d;
-    public kt e;
 
-    public final void f(boolean z) {
-        long j;
-        long j2 = this.c;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 1;
-        }
-        long j3 = j2 - j;
-        this.c = j3;
-        if (j3 <= 0 && this.d) {
-            shutdown();
-        }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class v74 implements hob, h79 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
+
+    public v74(Executor executor) {
+        this.c = executor;
     }
 
-    public final void g(boolean z) {
-        long j;
-        long j2 = this.c;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 1;
-        }
-        this.c = j + j2;
-        if (!z) {
-            this.d = true;
+    public final void a(km4 km4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(m93.class)) {
+                this.a.put(m93.class, new ConcurrentHashMap());
+            }
+            ((ConcurrentHashMap) this.a.get(m93.class)).put(km4Var, executor);
         }
     }
-
-    public abstract long h();
-
-    public final boolean i() {
-        Object removeFirst;
-        kt ktVar = this.e;
-        if (ktVar == null) {
-            return false;
-        }
-        if (ktVar.isEmpty()) {
-            removeFirst = null;
-        } else {
-            removeFirst = ktVar.removeFirst();
-        }
-        xr3 xr3Var = (xr3) removeFirst;
-        if (xr3Var == null) {
-            return false;
-        }
-        xr3Var.run();
-        return true;
-    }
-
-    public abstract void shutdown();
 }

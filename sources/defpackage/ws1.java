@@ -14,8 +14,8 @@ public final class ws1 extends ChatActivityEnterView {
     public int X7;
     public final gw1 Y7;
 
-    public ws1(gw1 gw1Var, Activity activity, jwa jwaVar, gw1 gw1Var2, boolean z, rxb rxbVar) {
-        super(activity, jwaVar, gw1Var2, z, rxbVar);
+    public ws1(gw1 gw1Var, Activity activity, mwa mwaVar, gw1 gw1Var2, boolean z, yxb yxbVar) {
+        super(activity, mwaVar, gw1Var2, z, yxbVar);
         this.Y7 = gw1Var;
     }
 
@@ -30,7 +30,7 @@ public final class ws1 extends ChatActivityEnterView {
         }
     }
 
-    public final void U2() {
+    public final void V2() {
         a aVar;
         f73 f73Var;
         f73 f73Var2;
@@ -246,7 +246,7 @@ public final class ws1 extends ChatActivityEnterView {
         boolean z;
         super.setVisibility(i);
         gw1 gw1Var = this.Y7;
-        ovf ovfVar = gw1Var.Jd;
+        yvf yvfVar = gw1Var.Jd;
         boolean z2 = false;
         if (i == 0) {
             z = true;
@@ -256,7 +256,7 @@ public final class ws1 extends ChatActivityEnterView {
         if (getMeasuredWidth() > 0 && !gw1Var.zd) {
             z2 = true;
         }
-        ovfVar.s(1, z, z2);
+        yvfVar.s(1, z, z2);
         gw1Var.Rc();
     }
 

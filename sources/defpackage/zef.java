@@ -1,11 +1,7 @@
 package defpackage;
-public abstract class zef {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                oad.f(ms9.j(i2, "at index "));
-                return;
-            }
-        }
-    }
+
+import java.io.Closeable;
+public abstract class zef implements Closeable {
+    public static final int a = 0;
+    public static final int b = 0;
 }

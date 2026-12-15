@@ -1,108 +1,135 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-public final class qz5 extends zf9 {
-    public ArrayList c = new ArrayList();
-    public ArrayList d = new ArrayList();
-    public final m4a e;
-    public int f;
-    public Runnable h;
-    public final uz5 n;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qz5 implements Runnable {
+    public final byte a;
+    public final sz5 b;
+    public final String c;
 
-    public qz5(uz5 uz5Var) {
-        this.n = uz5Var;
-        m4a m4aVar = new m4a(false);
-        this.e = m4aVar;
-        m4aVar.a = new x55(this, (byte) 15);
+    public qz5(sz5 sz5Var, String str, byte b) {
+        this.a = b;
+        this.b = sz5Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        if (bh9Var.f == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        int size = this.c.size();
-        m4a m4aVar = this.e;
-        int size2 = m4aVar.d.size();
-        int size3 = m4aVar.e.size();
-        int i = size + size2;
-        if (size3 != 0) {
-            i += size3 + 1;
-        }
-        int i2 = i + 2;
-        this.f = i2;
-        return i2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 2;
-        }
-        if (i == this.f - 1) {
-            return 4;
-        }
-        if (i - 1 != this.e.d.size() + this.c.size()) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.bh9 r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz5.t(bh9, int):void");
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        View view;
+    public final void run() {
+        boolean z;
+        boolean z2;
+        int i;
+        String str;
+        String K;
         int i2;
-        Context context = viewGroup.getContext();
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 4) {
-                    ?? frameLayout = new FrameLayout(context);
-                    xyb.h(vxb.Y6, null, frameLayout);
-                    Drawable drawable = frameLayout.getResources().getDrawable(2131232750);
-                    frameLayout.a = drawable;
-                    xyb.x(frameLayout, drawable, vxb.Ii, null, PorterDuff.Mode.MULTIPLY);
-                    TextView textView = new TextView(frameLayout.getContext());
-                    frameLayout.b = textView;
-                    zu2.r(textView, 1, 14.0f);
-                    xyb.X(textView, vxb.Ji, null);
-                    int i3 = 3;
-                    if (fi6.a0) {
-                        i2 = 5;
-                    } else {
-                        i2 = 3;
-                    }
-                    textView.setGravity(i2 | 16);
-                    if (fi6.a0) {
-                        i3 = 5;
-                    }
-                    frameLayout.addView(textView, x2f.d(-1, -1.0f, i3 | 48, 16.0f, 0.0f, 16.0f, 0.0f));
-                    view = frameLayout;
+        ?? r4 = 0;
+        switch (this.a) {
+            case 0:
+                sz5 sz5Var = this.b;
+                String str2 = this.c;
+                sz5Var.getClass();
+                bm.f3(new qz5(sz5Var, str2, (byte) 1));
+                return;
+            case 1:
+                sz5 sz5Var2 = this.b;
+                String str3 = this.c;
+                p4a p4aVar = sz5Var2.e;
+                gx3 gx3Var = sz5Var2.n.c2;
+                if (gx3Var != null) {
+                    z = true;
                 } else {
-                    view = new View(context);
+                    z = false;
                 }
-            } else {
-                view = new wb((byte) 18, context, this);
-            }
-        } else {
-            view = new hj5(context, 1, 0, false);
+                if (gx3Var != null) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                p4aVar.g(str3, true, z, true, z2, 0L, false, 0, 0);
+                sr3 sr3Var = Utilities.g;
+                qz5 qz5Var = new qz5(sz5Var2, str3, (byte) 2);
+                sz5Var2.h = qz5Var;
+                sr3Var.b(qz5Var);
+                return;
+            default:
+                sz5 sz5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = sz5Var3.n.U1;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    bm.f3(new rz5(sz5Var3, new ArrayList(), new ArrayList(), (byte) 0));
+                    return;
+                }
+                String S0 = hi6.D0().S0(lowerCase, true, false);
+                S0 = (lowerCase.equals(S0) || S0.length() == 0) ? null : null;
+                if (S0 != null) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                int i3 = i + 1;
+                String[] strArr = new String[i3];
+                strArr[0] = lowerCase;
+                if (S0 != null) {
+                    strArr[1] = S0;
+                }
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                int i4 = 0;
+                while (i4 < arrayList.size()) {
+                    TLObject tLObject = (TLObject) arrayList.get(i4);
+                    boolean z3 = tLObject instanceof TLRPC.User;
+                    if (z3) {
+                        TLRPC.User user = (TLRPC.User) tLObject;
+                        str = by2.m(r4, user.first_name, user.last_name).toLowerCase();
+                        K = rlc.p(user);
+                    } else {
+                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                        str = chat.title;
+                        K = bf2.K(chat, r4);
+                    }
+                    String S02 = hi6.D0().S0(str, true, r4);
+                    if (str.equals(S02)) {
+                        S02 = null;
+                    }
+                    int i5 = r4;
+                    int i6 = i5;
+                    while (true) {
+                        if (i5 < i3) {
+                            String str5 = strArr[i5];
+                            if (!str.startsWith(str5) && !ps9.s(" ", str5, str) && (S02 == null || (!S02.startsWith(str5) && !ps9.s(" ", str5, S02)))) {
+                                if (K != null && K.startsWith(str5)) {
+                                    i2 = 2;
+                                } else {
+                                    i2 = i6;
+                                }
+                            } else {
+                                i2 = 1;
+                            }
+                            if (i2 != 0) {
+                                if (i2 == 1) {
+                                    if (z3) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(bm.s0(user2.first_name, user2.last_name, str5));
+                                    } else {
+                                        arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                    }
+                                } else {
+                                    arrayList3.add(bm.s0(o40.j("@", K), null, "@" + str5));
+                                }
+                                arrayList2.add(tLObject);
+                            } else {
+                                i5++;
+                                i6 = i2;
+                            }
+                        }
+                    }
+                    i4++;
+                    r4 = 0;
+                }
+                bm.f3(new rz5(sz5Var3, arrayList2, arrayList3, (byte) 0));
+                return;
         }
-        return new bh9(view);
     }
 }

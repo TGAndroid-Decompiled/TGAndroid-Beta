@@ -31,29 +31,29 @@ public final class ne1 {
     public final Object n;
 
     public ne1(String str, Integer num, Integer num2, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11, String str12, String str13, String str14, String str15) {
-        this.a = kaf.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
+        this.a = uaf.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
         this.m = num;
         this.n = num2;
-        this.b = kaf.e(str2);
-        this.c = kaf.e(str3);
-        this.d = kaf.e(str4);
-        this.e = kaf.e(str5);
-        this.f = kaf.e(str6);
-        this.g = kaf.e(str7);
-        this.h = kaf.e(str8);
-        this.i = kaf.e(str9);
-        this.k = kaf.a(str10) == null ? c() : str10;
-        this.j = kaf.e(str11) == null ? d() : str11;
-        kaf.e(str12);
-        kaf.b(str13);
-        kaf.e(str14);
-        this.l = kaf.e(str15);
+        this.b = uaf.e(str2);
+        this.c = uaf.e(str3);
+        this.d = uaf.e(str4);
+        this.e = uaf.e(str5);
+        this.f = uaf.e(str6);
+        this.g = uaf.e(str7);
+        this.h = uaf.e(str8);
+        this.i = uaf.e(str9);
+        this.k = uaf.a(str10) == null ? c() : str10;
+        this.j = uaf.e(str11) == null ? d() : str11;
+        uaf.e(str12);
+        uaf.b(str13);
+        uaf.e(str14);
+        this.l = uaf.e(str15);
     }
 
     public final void a(ud1 ud1Var) {
-        s37.u();
-        s37.u();
-        ((r37) this.d).v();
+        v37.v();
+        v37.v();
+        ((u37) this.d).v();
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", "Initialization marker file was created.", null);
         }
@@ -81,7 +81,7 @@ public final class ne1 {
     }
 
     public final void b(ud1 ud1Var) {
-        Future<?> submit = ((y23) ((s37) this.n).b).a.submit(new p13(this, ud1Var, (byte) 1));
+        Future<?> submit = ((y23) ((v37) this.n).b).a.submit(new p13(this, ud1Var, (byte) 1));
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "Crashlytics detected incomplete initialization on previous app launch. Will initialize synchronously.", null);
         }
@@ -100,18 +100,18 @@ public final class ne1 {
     public final String c() {
         String str;
         String str2 = (String) this.a;
-        if (kaf.d((String) this.k) && !kaf.d(str2)) {
-            if (kaf.c(str2, o)) {
+        if (uaf.d((String) this.k) && !uaf.d(str2)) {
+            if (uaf.c(str2, o)) {
                 str = "American Express";
-            } else if (kaf.c(str2, p)) {
+            } else if (uaf.c(str2, p)) {
                 str = "Discover";
-            } else if (kaf.c(str2, q)) {
+            } else if (uaf.c(str2, q)) {
                 str = "JCB";
-            } else if (kaf.c(str2, r)) {
+            } else if (uaf.c(str2, r)) {
                 str = "Diners Club";
-            } else if (kaf.c(str2, s)) {
+            } else if (uaf.c(str2, s)) {
                 str = "Visa";
-            } else if (kaf.c(str2, t)) {
+            } else if (uaf.c(str2, t)) {
                 str = "MasterCard";
             } else {
                 str = "Unknown";
@@ -123,7 +123,7 @@ public final class ne1 {
 
     public final String d() {
         String str = (String) this.a;
-        if (!kaf.d((String) this.j)) {
+        if (!uaf.d((String) this.j)) {
             return (String) this.j;
         }
         if (str != null && str.length() > 4) {
@@ -135,10 +135,10 @@ public final class ne1 {
     }
 
     public final void e() {
-        s37.u();
+        v37.v();
         try {
-            r37 r37Var = (r37) this.d;
-            if (!new File((File) ((eh4) r37Var.c).c, (String) r37Var.b).delete()) {
+            u37 u37Var = (u37) this.d;
+            if (!new File((File) ((gh4) u37Var.c).c, (String) u37Var.b).delete()) {
                 Log.w("FirebaseCrashlytics", "Initialization marker file was not properly removed.", null);
             }
         } catch (Exception e) {
@@ -146,19 +146,19 @@ public final class ne1 {
         }
     }
 
-    public ne1(gm4 gm4Var, gs5 gs5Var, q13 q13Var, k93 k93Var, mk mkVar, mk mkVar2, eh4 eh4Var, k13 k13Var, o89 o89Var, s37 s37Var) {
+    public ne1(im4 im4Var, is5 is5Var, q13 q13Var, k93 k93Var, mk mkVar, mk mkVar2, gh4 gh4Var, k13 k13Var, r89 r89Var, v37 v37Var) {
         this.b = k93Var;
-        gm4Var.a();
-        this.a = gm4Var.a;
-        this.g = gs5Var;
+        im4Var.a();
+        this.a = im4Var.a;
+        this.g = is5Var;
         this.l = q13Var;
         this.i = mkVar;
         this.j = mkVar2;
-        this.h = eh4Var;
+        this.h = gh4Var;
         this.k = k13Var;
-        this.m = o89Var;
-        this.n = s37Var;
+        this.m = r89Var;
+        this.n = v37Var;
         System.currentTimeMillis();
-        this.c = new oq4();
+        this.c = new qq4();
     }
 }

@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class cg1 extends FrameLayout implements oxb {
+public final class cg1 extends FrameLayout implements vxb {
     public final EditTextBoldCursor a;
     public final TextView b;
     public final ig1 c;
@@ -21,15 +21,15 @@ public final class cg1 extends FrameLayout implements oxb {
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
         this.a = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 17.0f);
-        xyb.D(editTextBoldCursor, vxb.B6, null);
-        int i2 = vxb.A6;
-        xyb.X(editTextBoldCursor, i2, null);
+        ezb.D(editTextBoldCursor, cyb.B6, null);
+        int i2 = cyb.A6;
+        ezb.X(editTextBoldCursor, i2, null);
         editTextBoldCursor.setBackgroundDrawable(null);
         editTextBoldCursor.setMaxLines(1);
         editTextBoldCursor.setLines(1);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setSingleLine(true);
-        if (fi6.a0) {
+        if (hi6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -37,8 +37,8 @@ public final class cg1 extends FrameLayout implements oxb {
         editTextBoldCursor.setGravity(i | 48);
         editTextBoldCursor.setInputType(180224);
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(fi6.M0(2131743206, null));
-        xyb.l(editTextBoldCursor, 30, i2, null);
+        editTextBoldCursor.setHint(hi6.M0(2131743206, null));
+        ezb.l(editTextBoldCursor, 30, i2, null);
         editTextBoldCursor.setCursorSize(bm.M(19.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 4));
@@ -58,12 +58,12 @@ public final class cg1 extends FrameLayout implements oxb {
         textView.setSingleLine(true);
         textView.setText(ig1Var.getMessagesController().P2 + "/");
         textView.setTextSize(1, 17.0f);
-        xyb.X(textView, i2, null);
-        textView.setGravity((fi6.a0 ? 5 : 3) | 48);
+        ezb.X(textView, i2, null);
+        textView.setGravity((hi6.a0 ? 5 : 3) | 48);
         textView.setTranslationY(-bm.M(3.0f));
-        linearLayout.addView(textView, x2f.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
-        linearLayout.addView(editTextBoldCursor, x2f.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
-        addView(linearLayout, x2f.e(-1, -1, 48));
+        linearLayout.addView(textView, h3f.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, h3f.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, h3f.e(-1, -1, 48));
         if (i3 != 0) {
             editTextBoldCursor.setAlpha(0.6f);
             textView.setAlpha(0.6f);
@@ -78,10 +78,10 @@ public final class cg1 extends FrameLayout implements oxb {
     @Override
     public final void updateColors() {
         try {
-            this.a.setCursorColor(vxb.v0(null, vxb.A6, false));
+            this.a.setCursorColor(cyb.v0(null, cyb.A6, false));
             invalidate();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 

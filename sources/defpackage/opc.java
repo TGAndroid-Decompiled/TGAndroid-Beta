@@ -1,38 +1,53 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class opc implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
+import android.content.Context;
+import java.nio.ByteBuffer;
+public final class opc extends kf3 {
+    public final tpc d;
 
-    public opc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
+    public opc(tpc tpcVar, Context context) {
+        super(context);
+        this.d = tpcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerHolderBase.k(videoPlayerHolderBase);
-                return;
-            case 1:
-                VideoPlayerHolderBase.j(videoPlayerHolderBase);
-                return;
-            case 2:
-                VideoPlayerHolderBase.h(videoPlayerHolderBase);
-                return;
-            case 3:
-                VideoPlayerHolderBase.g(videoPlayerHolderBase);
-                return;
-            case 4:
-                VideoPlayerHolderBase.a(videoPlayerHolderBase);
-                return;
-            default:
-                VideoPlayerHolderBase.f(videoPlayerHolderBase);
-                return;
+    public final ed3 b(Context context) {
+        k40 k40Var = new k40(context, (byte) 2);
+        ?? obj = new Object();
+        obj.f = this.d;
+        ?? obj2 = new Object();
+        obj2.d = new float[0];
+        obj2.e = (byte) 3;
+        obj2.c = new float[513];
+        obj2.a = new float[1024];
+        obj2.b = new float[1024];
+        int[] iArr = new int[1024];
+        obj2.f = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = obj2.f;
+                iArr2[i3 + i2] = iArr2[i3] + i;
+            }
+            i2 <<= 1;
+            i >>= 1;
         }
+        obj2.g = new float[1024];
+        obj2.h = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            obj2.g[i4] = (float) Math.sin(d);
+            obj2.h[i4] = (float) Math.cos(d);
+        }
+        obj.c = obj2;
+        obj.d = new float[1024];
+        obj.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
+        obj.e = allocateDirect;
+        allocateDirect.position(0);
+        k40Var.d = new v37(new w30[]{new bub(obj)});
+        return k40Var.b();
     }
 }

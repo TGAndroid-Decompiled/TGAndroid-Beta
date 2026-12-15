@@ -1,19 +1,18 @@
 package defpackage;
-public final class o59 {
-    public static final o59 a;
-    public static final o59[] b;
+
+import java.util.HashMap;
+public abstract class o59 {
+    public static final w59 a;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new o59[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static o59 valueOf(String str) {
-        return (o59) Enum.valueOf(o59.class, str);
-    }
-
-    public static o59[] values() {
-        return (o59[]) b.clone();
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(o59.class, s80.a);
+        hashMap2.remove(o59.class);
+        hashMap.put(em7.class, r80.a);
+        hashMap2.remove(em7.class);
+        hashMap.put(dm7.class, q80.a);
+        hashMap2.remove(dm7.class);
+        a = new w59(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

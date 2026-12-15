@@ -1,5 +1,5 @@
 package defpackage;
-public final class yq1 implements rf9 {
+public final class yq1 implements uf9 {
     public final gw1 a;
 
     public yq1(gw1 gw1Var) {
@@ -7,8 +7,8 @@ public final class yq1 implements rf9 {
     }
 
     @Override
-    public final boolean mo23g(float r10, float r11, int r12, android.view.View r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yq1.mo23g(float, float, int, android.view.View):boolean");
+    public final boolean mo4g(float r10, float r11, int r12, android.view.View r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yq1.mo4g(float, float, int, android.view.View):boolean");
     }
 
     @Override

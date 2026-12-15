@@ -40,7 +40,7 @@ public final class p12 implements ValueAnimator.AnimatorUpdateListener {
                 b32 b32Var = ((a22) obj3).e;
                 p22 p22Var = b32Var.H1;
                 a aVar = b32Var.g2;
-                yua yuaVar = b32Var.h2;
+                bva bvaVar = b32Var.h2;
                 if (p22Var != w32Var && b32Var.I1 != w32Var) {
                     w32Var.setCustomActionBarBackground(i);
                     w32Var.setCustomActionBarColorsOverride(z);
@@ -64,26 +64,26 @@ public final class p12 implements ValueAnimator.AnimatorUpdateListener {
                 b32Var.H1.invalidate();
                 b32Var.y2.invalidate();
                 ax0Var.b(aVar, floatValue);
-                if (yuaVar != null) {
-                    int a = ax0Var.a(vxb.A6);
-                    yuaVar.setTitleColor(a);
-                    yuaVar.c0(a, false);
-                    yuaVar.b0(ax0Var.a(vxb.o8), false);
-                    yuaVar.g0();
+                if (bvaVar != null) {
+                    int a = ax0Var.a(cyb.A6);
+                    bvaVar.setTitleColor(a);
+                    bvaVar.c0(a, false);
+                    bvaVar.b0(ax0Var.a(cyb.o8), false);
+                    bvaVar.g0();
                     return;
                 }
                 return;
             default:
                 ArrayList arrayList = (ArrayList) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                h27 h27Var = ((bf9) obj3).e;
-                ag9 ag9Var = (ag9) h27Var.e;
+                k27 k27Var = ((ef9) obj3).e;
+                dg9 dg9Var = (dg9) k27Var.e;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 int size = arrayList.size();
                 for (int i3 = 0; i3 < size; i3++) {
                     View view = (View) arrayList.get(i3);
                     float y = view.getY();
-                    if (view.getY() + view.getMeasuredHeight() >= 0.0f && y <= ag9Var.getMeasuredHeight()) {
+                    if (view.getY() + view.getMeasuredHeight() >= 0.0f && y <= dg9Var.getMeasuredHeight()) {
                         if (z) {
                             view.setTranslationY((-i2) * floatValue2);
                         } else {
@@ -91,7 +91,7 @@ public final class p12 implements ValueAnimator.AnimatorUpdateListener {
                         }
                     }
                 }
-                int paddingBottom = i - ag9Var.getPaddingBottom();
+                int paddingBottom = i - dg9Var.getPaddingBottom();
                 int size2 = arrayList2.size();
                 for (int i4 = 0; i4 < size2; i4++) {
                     View view2 = (View) arrayList2.get(i4);
@@ -101,18 +101,18 @@ public final class p12 implements ValueAnimator.AnimatorUpdateListener {
                         view2.setTranslationY((1.0f - floatValue2) * (-i2));
                     }
                 }
-                ag9Var.invalidate();
-                df9 df9Var = (df9) h27Var.h;
-                if (df9Var != null) {
-                    df9Var.e();
+                dg9Var.invalidate();
+                gf9 gf9Var = (gf9) k27Var.h;
+                if (gf9Var != null) {
+                    gf9Var.e();
                     return;
                 }
                 return;
         }
     }
 
-    public p12(bf9 bf9Var, ArrayList arrayList, boolean z, int i, int i2, ArrayList arrayList2) {
-        this.e = bf9Var;
+    public p12(ef9 ef9Var, ArrayList arrayList, boolean z, int i, int i2, ArrayList arrayList2) {
+        this.e = ef9Var;
         this.f = arrayList;
         this.b = z;
         this.c = i;

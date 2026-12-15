@@ -20,10 +20,10 @@ public final class EncryptedFileDataSource extends ah0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(ucc uccVar) {
+    public EncryptedFileDataSource(bdc bdcVar) {
         this();
-        if (uccVar != null) {
-            addTransferListener(uccVar);
+        if (bdcVar != null) {
+            addTransferListener(bdcVar);
         }
     }
 
@@ -57,8 +57,8 @@ public final class EncryptedFileDataSource extends ah0 {
         this.uri = ia3Var.a;
         File file = new File(ia3Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = uf4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), go4.o(name, ".key")));
+        Pattern pattern = wf4.J;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), io4.o(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
         encryptedFileInputStream.skip(ia3Var.e);
         int length = (int) file.length();

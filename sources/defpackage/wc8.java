@@ -1,45 +1,137 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class wc8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
-    public final byte a;
-    public final PeerConnection b;
-    public final MediaStream c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class wc8 extends FrameLayout {
+    public int E;
+    public int F;
+    public fc8 G;
+    public rm0 H;
+    public rm0 I;
+    public boolean J;
+    private Path K;
+    public int L;
+    public final cv a;
+    public final nb6 b;
+    public final js c;
+    public int d;
+    public final gn e;
+    public final ArrayList f;
+    public ic8 h;
+    public final RectF n;
+    public final RectF r;
+    public final RectF s;
+    public final Paint w;
+    public final Paint x;
+    public int y;
 
-    public wc8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
+    public wc8(Context context, yxb yxbVar) {
+        super(context);
+        this.f = new ArrayList();
+        this.n = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        this.K = new Path();
+        this.L = Integer.MIN_VALUE;
+        cv cvVar = new cv(this, context, yxbVar, (byte) 29);
+        this.a = cvVar;
+        cvVar.setClipToPadding(false);
+        cvVar.setClipChildren(false);
+        cvVar.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        cvVar.setOverScrollMode(2);
+        cvVar.setHorizontalScrollBarEnabled(false);
+        cvVar.setItemAnimator(null);
+        nb6 nb6Var = new nb6(0, false);
+        this.b = nb6Var;
+        cvVar.setLayoutManager(nb6Var);
+        js jsVar = new js(this, (byte) 6);
+        this.c = jsVar;
+        cvVar.setAdapter(jsVar);
+        cvVar.setOnItemClickListener(new zk4(this, (byte) 18));
+        addView(cvVar, h3f.e(-1, -1, 119));
+        setHorizontalScrollBarEnabled(false);
+        setClipToPadding(false);
+        setClipChildren(false);
+        this.e = new gn(cvVar, 0L, 320L, f73.h);
     }
 
-    @Override
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
+    public final void a(int i, boolean z) {
+        int i2 = this.d;
+        this.d = i;
+        if (!z) {
+            this.e.e(true, i);
+        }
+        b(i2);
+        if (i != i2) {
+            b(i);
+        }
+        ArrayList arrayList = this.f;
+        boolean isEmpty = arrayList.isEmpty();
+        cv cvVar = this.a;
+        if (!isEmpty) {
+            int j = Utilities.j(i, arrayList.size() - 1, 0);
+            if (z) {
+                cvVar.D0(j);
+            } else {
+                cvVar.A0(j);
+            }
+        }
+        cvVar.invalidate();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
-                return;
-            default:
-                peerConnection.lambda$dispose$47(mediaStream);
-                return;
+    public final void b(int i) {
+        int i2;
+        View m = this.b.m(i);
+        if (m instanceof TextView) {
+            TextView textView = (TextView) m;
+            if (i == this.d) {
+                i2 = this.F;
+            } else {
+                i2 = this.E;
+            }
+            textView.setTextColor(i2);
+            m.invalidate();
         }
     }
 
     @Override
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
+    public final void dispatchDraw(Canvas canvas) {
+        rm0 rm0Var;
+        au3.g(this.H, 0, 0, getWidth(), getHeight());
+        au3.g(this.I, 0, 0, getWidth(), getHeight());
+        if (this.J) {
+            rm0Var = this.I;
+        } else {
+            rm0Var = this.H;
+        }
+        rm0Var.draw(canvas);
+        canvas.save();
+        canvas.clipPath(this.K);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = bm.M(3.0f);
+        this.K.rewind();
+        float f = M;
+        this.K.addRoundRect(f, f, i - M, i2 - M, bm.M(18.0f) - M, bm.M(18.0f) - M, Path.Direction.CW);
     }
 }

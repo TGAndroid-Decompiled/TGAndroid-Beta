@@ -1,6 +1,5 @@
 package defpackage;
 
-import android.net.Uri;
-public interface t68 {
-    Object s(Uri uri, ga3 ga3Var);
+import java.util.ArrayList;
+public final class t68 extends ArrayList {
 }

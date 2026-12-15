@@ -1,30 +1,30 @@
 package defpackage;
-public final class kz5 implements Runnable {
-    public final byte a;
-    public final n7 b;
 
-    public kz5(n7 n7Var, byte b) {
-        this.a = b;
-        this.b = n7Var;
+import android.content.Context;
+public final class kz5 extends mvb {
+    public final lz5 E;
+    public final dx3 x;
+    public boolean y;
+
+    public kz5(lz5 lz5Var, Context context) {
+        super(context);
+        this.E = lz5Var;
+        this.x = new dx3(this, (byte) 18);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        n7 n7Var = this.b;
-        switch (b) {
-            case 0:
-                bm.H3(n7Var);
-                return;
-            case 1:
-                bm.H3(n7Var);
-                return;
-            case 2:
-                bm.H3(n7Var);
-                return;
-            default:
-                bm.H3(n7Var);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        dx3 dx3Var = this.x;
+        bm.r(dx3Var);
+        if (this.y) {
+            bm.g3(dx3Var, 500L);
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bm.r(this.x);
     }
 }

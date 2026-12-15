@@ -1,12 +1,21 @@
 package defpackage;
-public interface wv3 {
-    int a(int i);
+public enum wv3 implements ek {
+    ED256(-260),
+    ED512(-261),
+    ED25519(-8),
+    ES256(-7),
+    ECDH_HKDF_256(-25),
+    ES384(-35),
+    ES512(-36);
+    
+    public final short a;
 
-    boolean b(int i);
+    wv3(int i) {
+        this.a = i;
+    }
 
-    char charAt(int i);
-
-    int length();
-
-    CharSequence subSequence(int i, int i2);
+    @Override
+    public final int a() {
+        return this.a;
+    }
 }

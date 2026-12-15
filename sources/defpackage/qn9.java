@@ -1,316 +1,227 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.TextureView;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.io.Serializable;
-import java.util.function.IntSupplier;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_iv;
-import org.webrtc.FrameDecryptor;
-import org.webrtc.FrameEncryptor;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class qn9 implements tw3, do9, omc, hm3, vd, l7a, qu9, lh0, wm0, vt5, NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, qf9, sz7, pj9, pf9, fgb, aj2 {
-    public final byte a;
-    public final Object b;
+public final class qn9 extends wz0 {
+    public final int O1;
+    public final xmc P1;
+    public rjc Q1;
+    public final FrameLayout R1;
+    public final FrameLayout S1;
+    public final us9 T1;
+    public final FrameLayout U1;
+    public final zw3 V1;
+    public final o61 W1;
+    public boolean X1;
+    public int Y1;
+    public TL_iv.RichMessage Z1;
 
-    public qn9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+    public qn9(int i, yxb yxbVar, xmc xmcVar, Context context) {
+        super(context, null, true, false, yxbVar);
+        this.O1 = i;
+        this.P1 = xmcVar;
+        int i2 = cyb.U6;
+        p0(i2);
+        I(i2);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.R1 = frameLayout;
+        TextView textView = new TextView(context);
+        textView.setText(hi6.M0(2131754045, null));
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(bm.o());
+        int i3 = cyb.A6;
+        ezb.X(textView, i3, yxbVar);
+        textView.setGravity(19);
+        frameLayout.addView(textView, h3f.d(-1, 56.0f, 51, 22.0f, 6.0f, 56.0f, 0.0f));
+        this.y1 = bm.M(-8.0f);
+        ImageView k = io4.k(context, 2131231275);
+        k.setScaleType(ImageView.ScaleType.CENTER);
+        ezb.s(k, i3, yxbVar, PorterDuff.Mode.SRC_IN);
+        r9f.a(k);
+        k.setOnClickListener(new View.OnClickListener(this) {
+            public final qn9 b;
 
-    @Override
-    public final boolean G() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void a() {
-        tna tnaVar = (tna) this.b;
-        float progress = 1.0f - (tnaVar.d.getProgress() * 0.143f);
-        mf0 mf0Var = tnaVar.a;
-        mf0Var.setScaleX(progress);
-        mf0Var.setScaleY(progress);
-        tnaVar.invalidate();
-    }
-
-    public final void b(int i) {
-        rn9 rn9Var = (rn9) this.b;
-        rn9Var.c = i;
-        rn9Var.e(i);
-    }
-
-    @Override
-    public final boolean c(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 21:
-                u4a u4aVar = (u4a) obj;
-                wy0 wy0Var = u4aVar.c;
-                xa7 E = wy0Var.E(i);
-                u4a u4aVar2 = (u4a) wy0Var.d;
-                if (E == null) {
-                    return false;
-                }
-                if (!u4aVar.J.u()) {
-                    u4aVar.J.h();
-                    wy0Var.m(0, u4aVar2.r);
-                }
-                if (u4aVar.J.u()) {
-                    u4aVar.J.i(E, view, 0);
-                    if (!u4aVar.J.u()) {
-                        wy0Var.m(0, u4aVar2.r);
-                    }
-                    ok4 ok4Var = u4aVar.K;
-                    int f1 = E.f1();
-                    ok4Var.a = xa7.B0(E.k);
-                    ok4Var.b = f1;
-                }
-                return true;
-            default:
-                return ((fba) obj).U0(i, view);
-        }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$setParameters$4;
-        Boolean lambda$setDirection$5;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 17:
-                lambda$setParameters$4 = RtpSender.lambda$setParameters$4((RtpParameters) obj, j);
-                return lambda$setParameters$4;
-            default:
-                lambda$setDirection$5 = RtpTransceiver.lambda$setDirection$5((RtpTransceiver.RtpTransceiverDirection) obj, j);
-                return lambda$setDirection$5;
-        }
-    }
-
-    @Override
-    public final q06 d(vo9 vo9Var) {
-        return q06.K((pp9) ((hx8) this.b).b, vo9Var);
-    }
-
-    @Override
-    public final void dispose(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 18:
-                ((RtpSender) obj).lambda$dispose$8(j);
-                return;
-            default:
-                ((RtpTransceiver) obj).lambda$dispose$10(j);
-                return;
-        }
-    }
-
-    @Override
-    public final void e() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                io9 io9Var = (io9) obj;
-                vo9 vo9Var = io9Var.d;
-                wl0 wl0Var = io9Var.f;
-                if (wl0Var != null) {
-                    wl0Var.s = true;
-                    wl0Var.r = vo9Var.r2;
-                }
-                if (wl0Var != null) {
-                    TL_iv.PageBlock pageBlock = wl0Var.b;
-                    if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                        ((TL_iv.pageBlockDetails) pageBlock).title = ev9.f(vo9Var.getText());
-                    }
-                }
-                pq9 pq9Var = io9Var.h;
-                if (pq9Var != null && io9Var.f != null) {
-                    pq9Var.a.d4();
-                    return;
-                }
-                return;
-            case 7:
-                ((hu9) obj).g();
-                return;
-            default:
-                pu9 pu9Var = (pu9) obj;
-                wl0 wl0Var2 = pu9Var.a;
-                if (wl0Var2 != null) {
-                    wl0Var2.s = true;
-                    wl0Var2.r = pu9Var.r.r2;
-                }
-                pu9Var.w();
-                oq9 oq9Var = pu9Var.F;
-                if (oq9Var != null && pu9Var.a != null) {
-                    oq9Var.a.d4();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void f(float f) {
-        xa7 xa7Var = ((us9) this.b).Z;
-        if (xa7Var == null) {
-            return;
-        }
-        xa7Var.b0 = f;
-        MediaController.y().f0(xa7Var, f);
-    }
-
-    @Override
-    public final void g(float r18, float r19, int r20, android.view.View r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qn9.g(float, float, int, android.view.View):void");
-    }
-
-    @Override
-    public final void i(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 27:
-                tca tcaVar = (tca) obj;
-                if (tcaVar != null) {
-                    tcaVar.c();
-                    return;
-                }
-                return;
-            default:
-                rfb rfbVar = (rfb) obj;
-                if (z) {
-                    rfbVar.p(30, false);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        zhc zhcVar = (zhc) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        if (((gr9[]) this.b)[0] != null && (view instanceof cv9)) {
-            ((cv9) view).A();
-        }
-    }
-
-    public final void k(Canvas canvas) {
-        yz9 yz9Var = (yz9) this.b;
-        Paint paint = yz9Var.K;
-        RectF rectF = yz9Var.d;
-        yz9Var.d(canvas);
-        zz9 zz9Var = yz9Var.P;
-        FrameLayout frameLayout = zz9Var.h;
-        TextureView textureView = zz9Var.n;
-        if (frameLayout.getVisibility() == 0 && frameLayout.getWidth() > 0) {
-            canvas.save();
-            canvas.translate(frameLayout.getLeft(), frameLayout.getTop());
-            canvas.concat(frameLayout.getMatrix());
-            float M = (1.0f - zz9Var.U) * bm.M(12.0f);
-            rectF.set(0.0f, 0.0f, frameLayout.getWidth(), frameLayout.getHeight());
-            canvas.clipRect(rectF);
-            paint.setColor(-16777216);
-            canvas.drawRoundRect(rectF, M, M, paint);
-            if (textureView.isAvailable() && textureView.isAttachedToWindow()) {
-                canvas.translate(textureView.getLeft(), textureView.getTop());
-                canvas.concat(textureView.getMatrix());
-                textureView.draw(canvas);
+            {
+                this.b = this;
             }
-            canvas.restore();
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                qn9 qn9Var = this.b;
+                switch (b) {
+                    case 0:
+                        qn9Var.dismiss();
+                        return;
+                    default:
+                        zw3 zw3Var = qn9Var.V1;
+                        if (!qn9Var.X1) {
+                            TL_iv.RichMessage richMessage = qn9Var.Z1;
+                            if (richMessage != null) {
+                                xmc xmcVar2 = qn9Var.P1;
+                                if (xmcVar2 != null) {
+                                    xmcVar2.a(richMessage);
+                                }
+                                qn9Var.dismiss();
+                                return;
+                            }
+                            String trim = zw3Var.d.getText().toString().trim();
+                            if (!TextUtils.isEmpty(trim)) {
+                                qn9Var.X1 = true;
+                                qn9Var.W1.setLoading(true);
+                                TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = new TLRPC.TL_messages_composeRichMessageWithAI();
+                                TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
+                                inputaicomposetonesingleuse.custom_prompt = trim;
+                                tL_messages_composeRichMessageWithAI.tone = inputaicomposetonesingleuse;
+                                qn9Var.Y1 = ConnectionsManager.getInstance(qn9Var.O1).sendRequest(tL_messages_composeRichMessageWithAI, new r75(qn9Var, (byte) 27));
+                                bm.w1(zw3Var.d);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        frameLayout.addView(k, h3f.d(48, 48.0f, 53, 0.0f, 10.0f, 12.0f, 0.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.S1 = frameLayout2;
+        us9 us9Var = new us9(i, yxbVar, context);
+        this.T1 = us9Var;
+        us9Var.setPadding(bm.M(14.0f), bm.M(12.0f), bm.M(14.0f), bm.M(12.0f));
+        int M = bm.M(12.0f);
+        int i4 = cyb.X5;
+        ShapeDrawable Y = cyb.Y(M, cyb.u0(i4, yxbVar));
+        azb M2 = ezb.M(i4);
+        us9Var.setBackground(Y);
+        ezb.j(us9Var, Y, M2, null, yxbVar);
+        frameLayout2.addView(us9Var, h3f.c(-2.0f, -1));
+        frameLayout2.setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), 0);
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.U1 = frameLayout3;
+        zw3 zw3Var = new zw3(context, hi6.M0(2131754043, null), true, false, lj7.s1(i).n4.e0.f(), yxbVar);
+        this.V1 = zw3Var;
+        yw3 yw3Var = zw3Var.d;
+        yw3Var.setImeOptions(6);
+        yw3Var.setMaxLines(5);
+        ShapeDrawable Y2 = cyb.Y(bm.M(20.0f), cyb.u0(i4, yxbVar));
+        azb M3 = ezb.M(i4);
+        zw3Var.setBackground(Y2);
+        ezb.j(zw3Var, Y2, M3, null, yxbVar);
+        yw3Var.addTextChangedListener(new pn9(this));
+        frameLayout3.addView(zw3Var, h3f.c(-2.0f, -1));
+        frameLayout3.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
+        o61 i5 = j4c.i(24, yxbVar, context, true);
+        this.W1 = i5;
+        i5.i(hi6.M0(2131754044, null), false, true);
+        i5.setOnClickListener(new View.OnClickListener(this) {
+            public final qn9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                qn9 qn9Var = this.b;
+                switch (b) {
+                    case 0:
+                        qn9Var.dismiss();
+                        return;
+                    default:
+                        zw3 zw3Var2 = qn9Var.V1;
+                        if (!qn9Var.X1) {
+                            TL_iv.RichMessage richMessage = qn9Var.Z1;
+                            if (richMessage != null) {
+                                xmc xmcVar2 = qn9Var.P1;
+                                if (xmcVar2 != null) {
+                                    xmcVar2.a(richMessage);
+                                }
+                                qn9Var.dismiss();
+                                return;
+                            }
+                            String trim = zw3Var2.d.getText().toString().trim();
+                            if (!TextUtils.isEmpty(trim)) {
+                                qn9Var.X1 = true;
+                                qn9Var.W1.setLoading(true);
+                                TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = new TLRPC.TL_messages_composeRichMessageWithAI();
+                                TL_aicompose.inputAiComposeToneSingleUse inputaicomposetonesingleuse = new TL_aicompose.inputAiComposeToneSingleUse();
+                                inputaicomposetonesingleuse.custom_prompt = trim;
+                                tL_messages_composeRichMessageWithAI.tone = inputaicomposetonesingleuse;
+                                qn9Var.Y1 = ConnectionsManager.getInstance(qn9Var.O1).sendRequest(tL_messages_composeRichMessageWithAI, new r75(qn9Var, (byte) 27));
+                                bm.w1(zw3Var2.d);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        this.b.addView(i5, h3f.d(-1, 48.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).leftMargin += this.s0;
+        ((ViewGroup.MarginLayoutParams) i5.getLayoutParams()).rightMargin += this.s0;
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        dg9 dg9Var = this.j1;
+        int i6 = this.s0;
+        dg9Var.setPadding(i6, 0, i6, bm.M(72.0f));
+        this.j1.setClipToPadding(false);
+        this.Q1.O(false);
+        T0();
+    }
+
+    @Override
+    public final cg9 B0(dg9 dg9Var) {
+        rjc rjcVar = new rjc(dg9Var, getContext(), this.O1, 0, true, new fr8(this, (byte) 13), this.H0);
+        this.Q1 = rjcVar;
+        return rjcVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return hi6.M0(2131754045, null);
+    }
+
+    public final void T0() {
+        TL_iv.RichMessage richMessage = this.Z1;
+        o61 o61Var = this.W1;
+        if (richMessage != null) {
+            o61Var.setEnabled(true);
+        } else {
+            o61Var.setEnabled(!TextUtils.isEmpty(this.V1.d.getText().toString().trim()));
         }
     }
 
     @Override
-    public final int m(rxb rxbVar, boolean z) {
-        return ((IntSupplier) this.b).getAsInt();
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        ((ki7) this.b).run();
-    }
-
-    @Override
-    public final boolean r(defpackage.nm3 r24, java.util.ArrayList r25, java.lang.CharSequence r26, boolean r27, boolean r28, int r29, int r30, defpackage.s9c r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qn9.r(nm3, java.util.ArrayList, java.lang.CharSequence, boolean, boolean, int, int, s9c):boolean");
-    }
-
-    @Override
-    public final edd r1(View view, edd eddVar) {
-        sw5 I0 = bm.I0(eddVar, false);
-        ((j7a) this.b).setPadding(I0.a, I0.b, I0.c, I0.d);
-        return edd.b;
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 15:
-                RtpReceiver.lambda$setFrameDecryptor$5((FrameDecryptor) obj, j);
-                return;
-            default:
-                RtpSender.lambda$setFrameEncryptor$7((FrameEncryptor) obj, j);
-                return;
+    public final void dismiss() {
+        if (this.Y1 != 0) {
+            ConnectionsManager.getInstance(this.O1).cancelRequest(this.Y1, true);
+            this.Y1 = 0;
         }
+        bm.w1(this.V1.d);
+        super.dismiss();
     }
 
     @Override
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        b0a b0aVar = (b0a) this.b;
-        if (z && !z2) {
-            b0aVar.a();
-        }
-    }
-
-    @Override
-    public final boolean u(nm3 nm3Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void v(long j, p68 p68Var) {
-        e6e.a(j, p68Var, ((j8a) this.b).c);
-    }
-
-    @Override
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override
-    public final void h(float f) {
-    }
-
-    @Override
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void x(int i, Drawable drawable) {
-    }
-
-    @Override
-    public final void l(View view, float f, float f2) {
+    public final void show() {
+        super.show();
+        bm.g3(new i49(this, (byte) 20), 200L);
     }
 }

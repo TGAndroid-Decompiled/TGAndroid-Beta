@@ -1,21 +1,13 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class jc4 {
-    public float f;
-    public float g;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public int p;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public RectF[] e = new RectF[0];
-    public float h = 1.0f;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class jc4 extends vh0 {
+    public final ArrayList d;
+    public final Bitmap e;
+    public final boolean f;
+
+    public jc4(int r22, defpackage.yxb r23, android.content.Context r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jc4.<init>(int, yxb, android.content.Context):void");
+    }
 }

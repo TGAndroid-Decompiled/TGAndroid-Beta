@@ -1,20 +1,17 @@
 package defpackage;
+public final class f3f implements fz7 {
+    public static final f3f a = new Object();
 
-import android.content.Context;
-public abstract class f3f {
-    public static qs2 a(String str, String str2) {
-        jb0 jb0Var = new jb0(str, str2);
-        ps2 b = qs2.b(jb0.class);
-        b.e = true;
-        b.f = new os2(jb0Var, (byte) 1);
-        return b.b();
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
     }
 
-    public static qs2 b(String str, tu3 tu3Var) {
-        ps2 b = qs2.b(jb0.class);
-        b.e = true;
-        b.a(lh3.b(Context.class));
-        b.f = new s64(str, tu3Var, (byte) 17);
-        return b.b();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

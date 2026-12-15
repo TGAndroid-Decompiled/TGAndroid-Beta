@@ -1,0 +1,59 @@
+package defpackage;
+public final class foc {
+    public static final int[] e = {31892, 34236, 39577, 42195, 48118, 51042, 55367, 58893, 63784, 68472, 70749, 76311, 79154, 84390, 87683, 92361, 96236, 102084, 102881, 110507, 110734, 117786, 119615, 126325, 127568, 133589, 136944, 141498, 145311, 150283, 152622, 158308, 161089, 167017};
+    public static final foc[] f = a();
+    public final byte a;
+    public final int[] b;
+    public final oj0[] c;
+    public final int d;
+
+    public foc(int i, int[] iArr, oj0... oj0VarArr) {
+        eoc[] eocVarArr;
+        this.a = i;
+        this.b = iArr;
+        this.c = oj0VarArr;
+        oj0 oj0Var = oj0VarArr[0];
+        byte b = oj0Var.a;
+        int i2 = 0;
+        for (eoc eocVar : (eoc[]) oj0Var.b) {
+            i2 += (eocVar.b + b) * eocVar.a;
+        }
+        this.d = i2;
+    }
+
+    public static foc[] a() {
+        return new foc[]{new foc(1, new int[0], new oj0(7, new eoc[]{new eoc(1, 19)}), new oj0(10, new eoc[]{new eoc(1, 16)}), new oj0(13, new eoc[]{new eoc(1, 13)}), new oj0(17, new eoc[]{new eoc(1, 9)})), new foc(2, new int[]{6, 18}, new oj0(10, new eoc[]{new eoc(1, 34)}), new oj0(16, new eoc[]{new eoc(1, 28)}), new oj0(22, new eoc[]{new eoc(1, 22)}), new oj0(28, new eoc[]{new eoc(1, 16)})), new foc(3, new int[]{6, 22}, new oj0(15, new eoc[]{new eoc(1, 55)}), new oj0(26, new eoc[]{new eoc(1, 44)}), new oj0(18, new eoc[]{new eoc(2, 17)}), new oj0(22, new eoc[]{new eoc(2, 13)})), new foc(4, new int[]{6, 26}, new oj0(20, new eoc[]{new eoc(1, 80)}), new oj0(18, new eoc[]{new eoc(2, 32)}), new oj0(26, new eoc[]{new eoc(2, 24)}), new oj0(16, new eoc[]{new eoc(4, 9)})), new foc(5, new int[]{6, 30}, new oj0(26, new eoc[]{new eoc(1, 108)}), new oj0(24, new eoc[]{new eoc(2, 43)}), new oj0(18, new eoc[]{new eoc(2, 15), new eoc(2, 16)}), new oj0(22, new eoc[]{new eoc(2, 11), new eoc(2, 12)})), new foc(6, new int[]{6, 34}, new oj0(18, new eoc[]{new eoc(2, 68)}), new oj0(16, new eoc[]{new eoc(4, 27)}), new oj0(24, new eoc[]{new eoc(4, 19)}), new oj0(28, new eoc[]{new eoc(4, 15)})), new foc(7, new int[]{6, 22, 38}, new oj0(20, new eoc[]{new eoc(2, 78)}), new oj0(18, new eoc[]{new eoc(4, 31)}), new oj0(18, new eoc[]{new eoc(2, 14), new eoc(4, 15)}), new oj0(26, new eoc[]{new eoc(4, 13), new eoc(1, 14)})), new foc(8, new int[]{6, 24, 42}, new oj0(24, new eoc[]{new eoc(2, 97)}), new oj0(22, new eoc[]{new eoc(2, 38), new eoc(2, 39)}), new oj0(22, new eoc[]{new eoc(4, 18), new eoc(2, 19)}), new oj0(26, new eoc[]{new eoc(4, 14), new eoc(2, 15)})), new foc(9, new int[]{6, 26, 46}, new oj0(30, new eoc[]{new eoc(2, 116)}), new oj0(22, new eoc[]{new eoc(3, 36), new eoc(2, 37)}), new oj0(20, new eoc[]{new eoc(4, 16), new eoc(4, 17)}), new oj0(24, new eoc[]{new eoc(4, 12), new eoc(4, 13)})), new foc(10, new int[]{6, 28, 50}, new oj0(18, new eoc[]{new eoc(2, 68), new eoc(2, 69)}), new oj0(26, new eoc[]{new eoc(4, 43), new eoc(1, 44)}), new oj0(24, new eoc[]{new eoc(6, 19), new eoc(2, 20)}), new oj0(28, new eoc[]{new eoc(6, 15), new eoc(2, 16)})), new foc(11, new int[]{6, 30, 54}, new oj0(20, new eoc[]{new eoc(4, 81)}), new oj0(30, new eoc[]{new eoc(1, 50), new eoc(4, 51)}), new oj0(28, new eoc[]{new eoc(4, 22), new eoc(4, 23)}), new oj0(24, new eoc[]{new eoc(3, 12), new eoc(8, 13)})), new foc(12, new int[]{6, 32, 58}, new oj0(24, new eoc[]{new eoc(2, 92), new eoc(2, 93)}), new oj0(22, new eoc[]{new eoc(6, 36), new eoc(2, 37)}), new oj0(26, new eoc[]{new eoc(4, 20), new eoc(6, 21)}), new oj0(28, new eoc[]{new eoc(7, 14), new eoc(4, 15)})), new foc(13, new int[]{6, 34, 62}, new oj0(26, new eoc[]{new eoc(4, 107)}), new oj0(22, new eoc[]{new eoc(8, 37), new eoc(1, 38)}), new oj0(24, new eoc[]{new eoc(8, 20), new eoc(4, 21)}), new oj0(22, new eoc[]{new eoc(12, 11), new eoc(4, 12)})), new foc(14, new int[]{6, 26, 46, 66}, new oj0(30, new eoc[]{new eoc(3, 115), new eoc(1, 116)}), new oj0(24, new eoc[]{new eoc(4, 40), new eoc(5, 41)}), new oj0(20, new eoc[]{new eoc(11, 16), new eoc(5, 17)}), new oj0(24, new eoc[]{new eoc(11, 12), new eoc(5, 13)})), new foc(15, new int[]{6, 26, 48, 70}, new oj0(22, new eoc[]{new eoc(5, 87), new eoc(1, 88)}), new oj0(24, new eoc[]{new eoc(5, 41), new eoc(5, 42)}), new oj0(30, new eoc[]{new eoc(5, 24), new eoc(7, 25)}), new oj0(24, new eoc[]{new eoc(11, 12), new eoc(7, 13)})), new foc(16, new int[]{6, 26, 50, 74}, new oj0(24, new eoc[]{new eoc(5, 98), new eoc(1, 99)}), new oj0(28, new eoc[]{new eoc(7, 45), new eoc(3, 46)}), new oj0(24, new eoc[]{new eoc(15, 19), new eoc(2, 20)}), new oj0(30, new eoc[]{new eoc(3, 15), new eoc(13, 16)})), new foc(17, new int[]{6, 30, 54, 78}, new oj0(28, new eoc[]{new eoc(1, 107), new eoc(5, 108)}), new oj0(28, new eoc[]{new eoc(10, 46), new eoc(1, 47)}), new oj0(28, new eoc[]{new eoc(1, 22), new eoc(15, 23)}), new oj0(28, new eoc[]{new eoc(2, 14), new eoc(17, 15)})), new foc(18, new int[]{6, 30, 56, 82}, new oj0(30, new eoc[]{new eoc(5, 120), new eoc(1, 121)}), new oj0(26, new eoc[]{new eoc(9, 43), new eoc(4, 44)}), new oj0(28, new eoc[]{new eoc(17, 22), new eoc(1, 23)}), new oj0(28, new eoc[]{new eoc(2, 14), new eoc(19, 15)})), new foc(19, new int[]{6, 30, 58, 86}, new oj0(28, new eoc[]{new eoc(3, 113), new eoc(4, 114)}), new oj0(26, new eoc[]{new eoc(3, 44), new eoc(11, 45)}), new oj0(26, new eoc[]{new eoc(17, 21), new eoc(4, 22)}), new oj0(26, new eoc[]{new eoc(9, 13), new eoc(16, 14)})), new foc(20, new int[]{6, 34, 62, 90}, new oj0(28, new eoc[]{new eoc(3, 107), new eoc(5, 108)}), new oj0(26, new eoc[]{new eoc(3, 41), new eoc(13, 42)}), new oj0(30, new eoc[]{new eoc(15, 24), new eoc(5, 25)}), new oj0(28, new eoc[]{new eoc(15, 15), new eoc(10, 16)})), new foc(21, new int[]{6, 28, 50, 72, 94}, new oj0(28, new eoc[]{new eoc(4, 116), new eoc(4, 117)}), new oj0(26, new eoc[]{new eoc(17, 42)}), new oj0(28, new eoc[]{new eoc(17, 22), new eoc(6, 23)}), new oj0(30, new eoc[]{new eoc(19, 16), new eoc(6, 17)})), new foc(22, new int[]{6, 26, 50, 74, 98}, new oj0(28, new eoc[]{new eoc(2, 111), new eoc(7, 112)}), new oj0(28, new eoc[]{new eoc(17, 46)}), new oj0(30, new eoc[]{new eoc(7, 24), new eoc(16, 25)}), new oj0(24, new eoc[]{new eoc(34, 13)})), new foc(23, new int[]{6, 30, 54, 78, 102}, new oj0(30, new eoc[]{new eoc(4, 121), new eoc(5, 122)}), new oj0(28, new eoc[]{new eoc(4, 47), new eoc(14, 48)}), new oj0(30, new eoc[]{new eoc(11, 24), new eoc(14, 25)}), new oj0(30, new eoc[]{new eoc(16, 15), new eoc(14, 16)})), new foc(24, new int[]{6, 28, 54, 80, 106}, new oj0(30, new eoc[]{new eoc(6, 117), new eoc(4, 118)}), new oj0(28, new eoc[]{new eoc(6, 45), new eoc(14, 46)}), new oj0(30, new eoc[]{new eoc(11, 24), new eoc(16, 25)}), new oj0(30, new eoc[]{new eoc(30, 16), new eoc(2, 17)})), new foc(25, new int[]{6, 32, 58, 84, 110}, new oj0(26, new eoc[]{new eoc(8, 106), new eoc(4, 107)}), new oj0(28, new eoc[]{new eoc(8, 47), new eoc(13, 48)}), new oj0(30, new eoc[]{new eoc(7, 24), new eoc(22, 25)}), new oj0(30, new eoc[]{new eoc(22, 15), new eoc(13, 16)})), new foc(26, new int[]{6, 30, 58, 86, 114}, new oj0(28, new eoc[]{new eoc(10, 114), new eoc(2, 115)}), new oj0(28, new eoc[]{new eoc(19, 46), new eoc(4, 47)}), new oj0(28, new eoc[]{new eoc(28, 22), new eoc(6, 23)}), new oj0(30, new eoc[]{new eoc(33, 16), new eoc(4, 17)})), new foc(27, new int[]{6, 34, 62, 90, 118}, new oj0(30, new eoc[]{new eoc(8, 122), new eoc(4, 123)}), new oj0(28, new eoc[]{new eoc(22, 45), new eoc(3, 46)}), new oj0(30, new eoc[]{new eoc(8, 23), new eoc(26, 24)}), new oj0(30, new eoc[]{new eoc(12, 15), new eoc(28, 16)})), new foc(28, new int[]{6, 26, 50, 74, 98, 122}, new oj0(30, new eoc[]{new eoc(3, 117), new eoc(10, 118)}), new oj0(28, new eoc[]{new eoc(3, 45), new eoc(23, 46)}), new oj0(30, new eoc[]{new eoc(4, 24), new eoc(31, 25)}), new oj0(30, new eoc[]{new eoc(11, 15), new eoc(31, 16)})), new foc(29, new int[]{6, 30, 54, 78, 102, 126}, new oj0(30, new eoc[]{new eoc(7, 116), new eoc(7, 117)}), new oj0(28, new eoc[]{new eoc(21, 45), new eoc(7, 46)}), new oj0(30, new eoc[]{new eoc(1, 23), new eoc(37, 24)}), new oj0(30, new eoc[]{new eoc(19, 15), new eoc(26, 16)})), new foc(30, new int[]{6, 26, 52, 78, 104, 130}, new oj0(30, new eoc[]{new eoc(5, 115), new eoc(10, 116)}), new oj0(28, new eoc[]{new eoc(19, 47), new eoc(10, 48)}), new oj0(30, new eoc[]{new eoc(15, 24), new eoc(25, 25)}), new oj0(30, new eoc[]{new eoc(23, 15), new eoc(25, 16)})), new foc(31, new int[]{6, 30, 56, 82, 108, 134}, new oj0(30, new eoc[]{new eoc(13, 115), new eoc(3, 116)}), new oj0(28, new eoc[]{new eoc(2, 46), new eoc(29, 47)}), new oj0(30, new eoc[]{new eoc(42, 24), new eoc(1, 25)}), new oj0(30, new eoc[]{new eoc(23, 15), new eoc(28, 16)})), new foc(32, new int[]{6, 34, 60, 86, 112, 138}, new oj0(30, new eoc[]{new eoc(17, 115)}), new oj0(28, new eoc[]{new eoc(10, 46), new eoc(23, 47)}), new oj0(30, new eoc[]{new eoc(10, 24), new eoc(35, 25)}), new oj0(30, new eoc[]{new eoc(19, 15), new eoc(35, 16)})), new foc(33, new int[]{6, 30, 58, 86, 114, 142}, new oj0(30, new eoc[]{new eoc(17, 115), new eoc(1, 116)}), new oj0(28, new eoc[]{new eoc(14, 46), new eoc(21, 47)}), new oj0(30, new eoc[]{new eoc(29, 24), new eoc(19, 25)}), new oj0(30, new eoc[]{new eoc(11, 15), new eoc(46, 16)})), new foc(34, new int[]{6, 34, 62, 90, 118, 146}, new oj0(30, new eoc[]{new eoc(13, 115), new eoc(6, 116)}), new oj0(28, new eoc[]{new eoc(14, 46), new eoc(23, 47)}), new oj0(30, new eoc[]{new eoc(44, 24), new eoc(7, 25)}), new oj0(30, new eoc[]{new eoc(59, 16), new eoc(1, 17)})), new foc(35, new int[]{6, 30, 54, 78, 102, 126, 150}, new oj0(30, new eoc[]{new eoc(12, 121), new eoc(7, 122)}), new oj0(28, new eoc[]{new eoc(12, 47), new eoc(26, 48)}), new oj0(30, new eoc[]{new eoc(39, 24), new eoc(14, 25)}), new oj0(30, new eoc[]{new eoc(22, 15), new eoc(41, 16)})), new foc(36, new int[]{6, 24, 50, 76, 102, 128, 154}, new oj0(30, new eoc[]{new eoc(6, 121), new eoc(14, 122)}), new oj0(28, new eoc[]{new eoc(6, 47), new eoc(34, 48)}), new oj0(30, new eoc[]{new eoc(46, 24), new eoc(10, 25)}), new oj0(30, new eoc[]{new eoc(2, 15), new eoc(64, 16)})), new foc(37, new int[]{6, 28, 54, 80, 106, 132, 158}, new oj0(30, new eoc[]{new eoc(17, 122), new eoc(4, 123)}), new oj0(28, new eoc[]{new eoc(29, 46), new eoc(14, 47)}), new oj0(30, new eoc[]{new eoc(49, 24), new eoc(10, 25)}), new oj0(30, new eoc[]{new eoc(24, 15), new eoc(46, 16)})), new foc(38, new int[]{6, 32, 58, 84, 110, 136, 162}, new oj0(30, new eoc[]{new eoc(4, 122), new eoc(18, 123)}), new oj0(28, new eoc[]{new eoc(13, 46), new eoc(32, 47)}), new oj0(30, new eoc[]{new eoc(48, 24), new eoc(14, 25)}), new oj0(30, new eoc[]{new eoc(42, 15), new eoc(32, 16)})), new foc(39, new int[]{6, 26, 54, 82, 110, 138, 166}, new oj0(30, new eoc[]{new eoc(20, 117), new eoc(4, 118)}), new oj0(28, new eoc[]{new eoc(40, 47), new eoc(7, 48)}), new oj0(30, new eoc[]{new eoc(43, 24), new eoc(22, 25)}), new oj0(30, new eoc[]{new eoc(10, 15), new eoc(67, 16)})), new foc(40, new int[]{6, 30, 58, 86, 114, 142, 170}, new oj0(30, new eoc[]{new eoc(19, 118), new eoc(6, 119)}), new oj0(28, new eoc[]{new eoc(18, 47), new eoc(31, 48)}), new oj0(30, new eoc[]{new eoc(34, 24), new eoc(34, 25)}), new oj0(30, new eoc[]{new eoc(20, 15), new eoc(61, 16)}))};
+    }
+
+    public static foc b(int i) {
+        int i2 = Integer.MAX_VALUE;
+        int i3 = 0;
+        for (int i4 = 0; i4 < 34; i4++) {
+            int i5 = e[i4];
+            if (i5 == i) {
+                return c(i4 + 7);
+            }
+            int bitCount = Integer.bitCount(i5 ^ i);
+            if (bitCount < i2) {
+                i3 = i4 + 7;
+                i2 = bitCount;
+            }
+        }
+        if (i2 <= 3) {
+            return c(i3);
+        }
+        return null;
+    }
+
+    public static foc c(int i) {
+        if (i >= 1 && i <= 40) {
+            return f[i - 1];
+        }
+        id8.h();
+        return null;
+    }
+
+    public final String toString() {
+        return String.valueOf((int) this.a);
+    }
+}

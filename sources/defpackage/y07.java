@@ -1,94 +1,39 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class y07 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final c17 e;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class y07 extends Animation {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final View d;
 
-    public y07(c17 c17Var) {
-        Bitmap bitmap;
-        this.e = c17Var;
-        MediaDescriptionCompat mediaDescriptionCompat = c17Var.m0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
-        } else {
-            bitmap = mediaDescriptionCompat.e;
-        }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = c17Var.m0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = c17.G0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
+    public y07(int i, int i2, View view, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y07.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        c17 c17Var = this.e;
-        c17Var.n0 = null;
-        Bitmap bitmap2 = c17Var.o0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(c17Var.p0, uri)) {
-            return;
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                f17.o(i2 - ((int) ((i2 - i) * f)), view);
+                return;
+            default:
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = a27.k0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
+                return;
         }
-        c17Var.o0 = bitmap3;
-        c17Var.r0 = bitmap;
-        c17Var.p0 = uri;
-        c17Var.s0 = this.c;
-        boolean z = true;
-        c17Var.q0 = true;
-        if (SystemClock.uptimeMillis() - this.d <= 120) {
-            z = false;
-        }
-        c17Var.q(z);
-    }
-
-    @Override
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        c17 c17Var = this.e;
-        c17Var.q0 = false;
-        c17Var.r0 = null;
-        c17Var.s0 = 0;
     }
 }

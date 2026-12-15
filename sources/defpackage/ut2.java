@@ -1,21 +1,21 @@
 package defpackage;
 
 import java.util.List;
-public final class ut2 implements fha {
-    public final fi9 a;
+public final class ut2 implements iha {
+    public final ii9 a;
     public long b;
 
     public ut2(List list, List list2) {
         boolean z;
-        tu5 p = wu5.p();
+        vu5 p = yu5.p();
         if (list.size() == list2.size()) {
             z = true;
         } else {
             z = false;
         }
-        a7f.f(z);
+        k7f.f(z);
         for (int i = 0; i < list.size(); i++) {
-            p.c(new tt2((fha) list.get(i), (List) list2.get(i)));
+            p.c(new tt2((iha) list.get(i), (List) list2.get(i)));
         }
         this.a = p.f();
         this.b = -9223372036854775807L;
@@ -25,11 +25,11 @@ public final class ut2 implements fha {
     public final boolean d() {
         int i = 0;
         while (true) {
-            fi9 fi9Var = this.a;
-            if (i >= fi9Var.d) {
+            ii9 ii9Var = this.a;
+            if (i >= ii9Var.d) {
                 return false;
             }
-            if (((tt2) fi9Var.get(i)).a.d()) {
+            if (((tt2) ii9Var.get(i)).a.d()) {
                 return true;
             }
             i++;
@@ -41,11 +41,11 @@ public final class ut2 implements fha {
         int i = 0;
         long j = Long.MAX_VALUE;
         while (true) {
-            fi9 fi9Var = this.a;
-            if (i >= fi9Var.d) {
+            ii9 ii9Var = this.a;
+            if (i >= ii9Var.d) {
                 break;
             }
-            long g = ((tt2) fi9Var.get(i)).a.g();
+            long g = ((tt2) ii9Var.get(i)).a.g();
             if (g != Long.MIN_VALUE) {
                 j = Math.min(j, g);
             }
@@ -58,7 +58,7 @@ public final class ut2 implements fha {
     }
 
     @Override
-    public final boolean u(nh6 nh6Var) {
+    public final boolean u(ph6 ph6Var) {
         boolean z;
         boolean z2;
         boolean z3 = false;
@@ -70,16 +70,16 @@ public final class ut2 implements fha {
             int i = 0;
             z = false;
             while (true) {
-                fi9 fi9Var = this.a;
-                if (i < fi9Var.d) {
-                    long g2 = ((tt2) fi9Var.get(i)).a.g();
-                    if (g2 != Long.MIN_VALUE && g2 <= nh6Var.a) {
+                ii9 ii9Var = this.a;
+                if (i < ii9Var.d) {
+                    long g2 = ((tt2) ii9Var.get(i)).a.g();
+                    if (g2 != Long.MIN_VALUE && g2 <= ph6Var.a) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
                     if (g2 == g || z2) {
-                        z |= ((tt2) fi9Var.get(i)).a.u(nh6Var);
+                        z |= ((tt2) ii9Var.get(i)).a.u(ph6Var);
                     }
                     i++;
                 } else {
@@ -96,14 +96,14 @@ public final class ut2 implements fha {
         long j = Long.MAX_VALUE;
         long j2 = Long.MAX_VALUE;
         while (true) {
-            fi9 fi9Var = this.a;
-            if (i >= fi9Var.d) {
+            ii9 ii9Var = this.a;
+            if (i >= ii9Var.d) {
                 break;
             }
-            tt2 tt2Var = (tt2) fi9Var.get(i);
+            tt2 tt2Var = (tt2) ii9Var.get(i);
             long v = tt2Var.a.v();
-            wu5 wu5Var = tt2Var.b;
-            if ((wu5Var.contains(1) || wu5Var.contains(2) || wu5Var.contains(4)) && v != Long.MIN_VALUE) {
+            yu5 yu5Var = tt2Var.b;
+            if ((yu5Var.contains(1) || yu5Var.contains(2) || yu5Var.contains(4)) && v != Long.MIN_VALUE) {
                 j = Math.min(j, v);
             }
             if (v != Long.MIN_VALUE) {
@@ -129,9 +129,9 @@ public final class ut2 implements fha {
     public final void w(long j) {
         int i = 0;
         while (true) {
-            fi9 fi9Var = this.a;
-            if (i < fi9Var.d) {
-                ((tt2) fi9Var.get(i)).w(j);
+            ii9 ii9Var = this.a;
+            if (i < ii9Var.d) {
+                ((tt2) ii9Var.get(i)).w(j);
                 i++;
             } else {
                 return;

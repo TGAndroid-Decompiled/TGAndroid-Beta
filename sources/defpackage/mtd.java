@@ -1,12 +1,48 @@
 package defpackage;
-public abstract class mtd {
-    public static final vb4 a;
-    public static final vb4[] b;
+public final class mtd extends upd {
+    public static final mtd r = new mtd(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    static {
-        vb4 vb4Var = new vb4("auth_api_credentials_begin_sign_in", 9L);
-        vb4 vb4Var2 = new vb4("auth_api_credentials_sign_out", 2L);
-        a = vb4Var2;
-        b = new vb4[]{vb4Var, vb4Var2, new vb4("auth_api_credentials_authorize", 1L), new vb4("auth_api_credentials_revoke_access", 1L), new vb4("auth_api_credentials_save_password", 4L), new vb4("auth_api_credentials_get_sign_in_intent", 6L), new vb4("auth_api_credentials_save_account_linking_token", 3L), new vb4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
+    public mtd(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+    }
+
+    @Override
+    public final Object get(int i) {
+        vif.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

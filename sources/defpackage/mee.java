@@ -1,124 +1,41 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class mee implements ListIterator {
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class mee extends Binder implements IInterface {
     public final byte a;
-    public ListIterator b;
+    public final TaskCompletionSource b;
 
-    public mee(kwf kwfVar, int i) {
-        this.a = (byte) 2;
-        this.b = kwfVar.a.listIterator(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
+    public mee(TaskCompletionSource taskCompletionSource, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
+                return;
             default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
+                return;
         }
     }
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
-        }
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasPrevious();
-            case 1:
-                return this.b.hasPrevious();
-            default:
-                return this.b.hasPrevious();
-        }
+    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mee.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
     }
 
-    @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.next();
-            case 1:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
-        }
-    }
-
-    @Override
-    public final int nextIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.nextIndex();
-            case 1:
-                return this.b.nextIndex();
-            default:
-                return this.b.nextIndex();
-        }
-    }
-
-    @Override
-    public final Object previous() {
-        switch (this.a) {
-            case 0:
-                return (String) this.b.previous();
-            case 1:
-                return (String) this.b.previous();
-            default:
-                return (String) this.b.previous();
-        }
-    }
-
-    @Override
-    public final int previousIndex() {
-        switch (this.a) {
-            case 0:
-                return this.b.previousIndex();
-            case 1:
-                return this.b.previousIndex();
-            default:
-                return this.b.previousIndex();
-        }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                String str = (String) obj;
-                throw new UnsupportedOperationException();
-            default:
-                String str2 = (String) obj;
-                throw new UnsupportedOperationException();
-        }
+    public mee(pe4 pe4Var, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 1;
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
     }
 }

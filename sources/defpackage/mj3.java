@@ -1,15 +1,35 @@
 package defpackage;
-public final class mj3 implements Runnable {
+public final class mj3 implements sl7 {
     public final byte a;
-    public final nm3 b;
+    public final om3 b;
 
-    public mj3(nm3 nm3Var, byte b) {
+    public mj3(om3 om3Var, byte b) {
         this.a = b;
-        this.b = nm3Var;
+        this.b = om3Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj3.run():void");
+    public final void a(int i) {
+        byte b = this.a;
+        boolean z = true;
+        om3 om3Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    z = false;
+                }
+                om3Var.W1 = z;
+                lj7.f1().edit().putBoolean("askAboutContacts", om3Var.W1).apply();
+                om3Var.C2(false);
+                return;
+            default:
+                if (i == 0) {
+                    z = false;
+                }
+                om3Var.W1 = z;
+                lj7.f1().edit().putBoolean("askAboutContacts", om3Var.W1).commit();
+                om3Var.C2(false);
+                return;
+        }
     }
 }

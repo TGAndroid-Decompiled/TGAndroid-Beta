@@ -1,22 +1,31 @@
 package defpackage;
+public final class ky4 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final jj2 e;
 
-import java.lang.ref.WeakReference;
-public final class ky4 implements my4 {
-    public final WeakReference a;
-    public final ly4 b;
-
-    public ky4(WeakReference weakReference, ly4 ly4Var) {
-        this.a = weakReference;
-        this.b = ly4Var;
+    public ky4(String str, String str2, String str3, String str4, jj2 jj2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = jj2Var;
     }
 
-    @Override
-    public final void a(jy4 jy4Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            ny4.a().c(this);
-        } else {
-            this.b.c(obj, jy4Var, iArr);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ky4) {
+            ky4 ky4Var = (ky4) obj;
+            if (this.a.equals(ky4Var.a) && this.b.equals(ky4Var.b) && this.c.equals(ky4Var.c) && this.d.equals(ky4Var.d) && this.e == ky4Var.e) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class lc2 extends x26 {
+public final class lc2 extends z26 {
     public final TLRPC.Chat x;
     public final mc2 y;
 
@@ -13,24 +13,24 @@ public final class lc2 extends x26 {
     }
 
     @Override
-    public final boolean a(boolean z, v26 v26Var) {
+    public final boolean a(boolean z, x26 x26Var) {
         pc2 pc2Var = this.y.d;
         if (pc2Var.Q) {
             return false;
         }
         pc2Var.Q = true;
-        e(new kc2(this, v26Var, (byte) 1), new fh(this, this.x, z, (Runnable) v26Var, (byte) 11));
+        e(new kc2(this, x26Var, (byte) 1), new fh(this, this.x, z, (Runnable) x26Var, (byte) 11));
         return true;
     }
 
     @Override
-    public final boolean b(boolean z, w26 w26Var) {
+    public final boolean b(boolean z, y26 y26Var) {
         pc2 pc2Var = this.y.d;
         if (pc2Var.P) {
             return false;
         }
         pc2Var.P = true;
-        e(new kc2(this, w26Var, (byte) 1), new fh(this, this.x, z, (Runnable) w26Var, (byte) 10));
+        e(new kc2(this, y26Var, (byte) 1), new fh(this, this.x, z, (Runnable) y26Var, (byte) 10));
         return true;
     }
 

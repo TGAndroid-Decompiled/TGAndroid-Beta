@@ -1,15 +1,29 @@
 package defpackage;
 
 import org.telegram.ui.PrivacyControlActivity;
-public final class aw8 extends ve3 {
-    public final PrivacyControlActivity F;
+public final class aw8 implements vd {
+    public final byte a;
+    public final PrivacyControlActivity b;
 
-    public aw8(PrivacyControlActivity privacyControlActivity) {
-        this.F = privacyControlActivity;
+    public aw8(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
     }
 
     @Override
-    public final void P(bh9 bh9Var) {
-        this.F.c.invalidate();
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        PrivacyControlActivity privacyControlActivity = this.b;
+        switch (b) {
+            case 0:
+                privacyControlActivity.K0();
+                return;
+            case 1:
+                privacyControlActivity.finishFragment();
+                return;
+            default:
+                privacyControlActivity.finishFragment();
+                return;
+        }
     }
 }

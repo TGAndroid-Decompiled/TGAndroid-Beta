@@ -3,7 +3,7 @@ package defpackage;
 import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.a;
-public final class x52 implements o7, gq5, iq5, vd, xh0 {
+public final class x52 implements o7, iq5, kq5, vd, xh0 {
     public final i62 a;
 
     public x52(i62 i62Var) {
@@ -11,7 +11,7 @@ public final class x52 implements o7, gq5, iq5, vd, xh0 {
     }
 
     @Override
-    public final boolean a(MotionEvent motionEvent, t65 t65Var) {
+    public final boolean a(MotionEvent motionEvent, v65 v65Var) {
         MotionEvent motionEvent2;
         i62 i62Var = this.a;
         if (i62Var.b0 != 0.0f) {
@@ -21,7 +21,7 @@ public final class x52 implements o7, gq5, iq5, vd, xh0 {
         } else {
             motionEvent2 = null;
         }
-        boolean booleanValue = t65Var.a(motionEvent).booleanValue();
+        boolean booleanValue = v65Var.a(motionEvent).booleanValue();
         if (motionEvent2 != null) {
             motionEvent2.recycle();
         }
@@ -38,7 +38,7 @@ public final class x52 implements o7, gq5, iq5, vd, xh0 {
     @Override
     public final void c(int i) {
         View childAt;
-        bh9 V;
+        eh9 V;
         int M;
         i62 i62Var = this.a;
         cv cvVar = i62Var.g0;
@@ -58,8 +58,8 @@ public final class x52 implements o7, gq5, iq5, vd, xh0 {
                 }
                 int top = childAt.getTop();
                 if (top < (-M)) {
-                    f15 d = i62Var.V.d();
-                    i62Var.a0 = ((oef) a.j()).newCameraUpdateLatLngZoom((hq5) d.b, d.a);
+                    h15 d = i62Var.V.d();
+                    i62Var.a0 = ((yef) a.j()).newCameraUpdateLatLngZoom((jq5) d.b, d.a);
                     cvVar.B0(0, top + M, null);
                 }
             }
@@ -68,14 +68,14 @@ public final class x52 implements o7, gq5, iq5, vd, xh0 {
 
     @Override
     public final void l(int i) {
-        q65 q65Var = this.a.V;
-        if (q65Var != null) {
+        s65 s65Var = this.a.V;
+        if (s65Var != null) {
             if (i == 2) {
-                q65Var.j(0);
+                s65Var.j(0);
             } else if (i == 3) {
-                q65Var.j(1);
+                s65Var.j(1);
             } else if (i == 4) {
-                q65Var.j(2);
+                s65Var.j(2);
             }
         }
     }

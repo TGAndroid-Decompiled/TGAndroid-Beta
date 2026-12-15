@@ -1,13 +1,8 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.os.IBinder;
-public final class qw7 {
-    public final ComponentName a;
-    public final IBinder b;
-
-    public qw7(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+import android.app.Notification;
+public abstract class qw7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAllowGeneratedReplies(z);
     }
 }

@@ -1,4 +1,8 @@
 package defpackage;
-public interface trc {
-    src f();
+public abstract class trc {
+    public static final int a = 0;
+
+    static {
+        ndd.b.g();
+    }
 }

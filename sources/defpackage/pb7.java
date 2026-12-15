@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.view.View;
-public final class pb7 implements of9 {
-    public final sb7 a;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class pb7 extends c8 {
+    public final byte b0;
 
-    public pb7(sb7 sb7Var) {
-        this.a = sb7Var;
+    public pb7(Context context, int i, boolean z, boolean z2, yxb yxbVar, byte b) {
+        super(i, yxbVar, context, z, z2);
+        this.b0 = b;
     }
 
     @Override
-    public final void c(int i, View view) {
-        sb7 sb7Var = this.a;
-        if (sb7Var.a == 1 && sb7Var.r.f.size() > 1) {
-            int f1 = ((xa7) sb7Var.r.f.get(i)).f1();
-            boolean z = sb7Var.r.g.get(f1, false);
-            boolean z2 = !z;
-            if (sb7Var.r.g.size() != 1 || !z) {
-                za7 za7Var = sb7Var.r;
-                if (z) {
-                    za7Var.g.delete(f1);
-                } else {
-                    za7Var.g.put(f1, z2);
+    public final void m() {
+        switch (this.b0) {
+            case 0:
+                setBackground(null);
+                return;
+            default:
+                setBackground(null);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.b0) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
                 }
-                if (view instanceof yd2) {
-                    ((yd2) view).p3(z2, z2, true);
+                return false;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
                 }
-                sb7Var.l(true);
-            }
+                return false;
         }
     }
 }

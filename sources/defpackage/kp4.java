@@ -1,59 +1,62 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class kp4 extends FrameLayout {
+import android.widget.ImageView;
+public final class kp4 implements Runnable {
     public final byte a;
-    public final rp4 b;
+    public final tp4 b;
 
-    public kp4(rp4 rp4Var, Activity activity, byte b) {
-        super(activity);
+    public kp4(tp4 tp4Var, byte b) {
         this.a = b;
-        this.b = rp4Var;
+        this.b = tp4Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        boolean z = false;
+        tp4 tp4Var = this.b;
+        switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                rp4 rp4Var = this.b;
-                x7a x7aVar = rp4Var.J;
-                if (x7aVar != null && x7aVar.a()) {
-                    rp4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    rp4Var.J.draw(canvas);
+                ImageView imageView = tp4Var.n;
+                if (imageView != null) {
+                    imageView.setVisibility(8);
+                    tp4Var.n.setImageDrawable(null);
                     return;
                 }
                 return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kp4.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                rp4 rp4Var = this.b;
-                toc tocVar = rp4Var.I;
-                if (tocVar.j) {
-                    tocVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    tocVar.draw(canvas);
+            case 1:
+                ImageView imageView2 = tp4Var.n;
+                if (imageView2 != null) {
+                    imageView2.setVisibility(8);
+                    tp4Var.n.setImageDrawable(null);
+                    return;
                 }
-                canvas.save();
-                canvas.translate(getLeft(), getTop());
-                rp4Var.b.p2(canvas, getRight() - getLeft(), getBottom() - getTop());
-                canvas.restore();
+                return;
+            case 2:
+                if (tp4Var.b() && tp4Var.c()) {
+                    float f = tp4Var.S[0];
+                    if (f >= tp4Var.A * 0.5f) {
+                        z = true;
+                    }
+                    if (tp4Var.b.T(z, f, tp4Var.J) && !tp4Var.x) {
+                        tp4Var.x = true;
+                        tp4Var.q(true);
+                        if (!tp4Var.z) {
+                            tp4Var.z = true;
+                            bm.g3(tp4Var.V, 1500L);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                bm.f3(new kp4(tp4Var, (byte) 0));
                 return;
             default:
-                super.onDraw(canvas);
+                tp4Var.getClass();
+                bm.f3(new kp4(tp4Var, (byte) 1));
                 return;
         }
     }

@@ -11,7 +11,6 @@ import android.util.Log;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.Callable;
-import org.telegram.ui.Dictation.DictationLid;
 import org.webrtc.EglBase;
 import org.webrtc.EglThread;
 public final class da3 implements Callable {
@@ -19,10 +18,10 @@ public final class da3 implements Callable {
     public final Object b;
     public final Object c;
 
-    public da3(byte[] bArr, int[] iArr) {
-        this.a = (byte) 2;
-        this.c = bArr;
-        this.b = iArr;
+    public da3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
@@ -69,14 +68,12 @@ public final class da3 implements Callable {
                     throw th;
                 }
             case 2:
-                return DictationLid.e((byte[]) this.c, (int[]) this.b);
-            case 3:
                 lambda$create$0 = EglThread.lambda$create$0((EglBase.Context) this.b, (int[]) this.c);
                 return lambda$create$0;
             default:
                 Context context = (Context) this.b;
                 Intent intent = (Intent) this.c;
-                wha E = wha.E();
+                zha E = zha.E();
                 if (Log.isLoggable("FirebaseMessaging", 3)) {
                     Log.d("FirebaseMessaging", "Starting service");
                 }
@@ -114,7 +111,7 @@ public final class da3 implements Callable {
                 }
                 try {
                     if (E.K(context)) {
-                        startService = xsd.d(context, intent2);
+                        startService = htd.d(context, intent2);
                     } else {
                         startService = context.startService(intent2);
                         Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");
@@ -136,11 +133,5 @@ public final class da3 implements Callable {
                 }
                 return Integer.valueOf(i2);
         }
-    }
-
-    public da3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
     }
 }

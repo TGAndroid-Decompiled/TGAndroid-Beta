@@ -1,65 +1,107 @@
 package defpackage;
 
+import android.view.KeyEvent;
 import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class f88 implements View.OnTouchListener {
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class f88 implements TextView.OnEditorActionListener {
     public final byte a;
-    public final o98 b;
+    public final r98 b;
 
-    public f88(o98 o98Var, byte b) {
+    public f88(r98 r98Var, byte b) {
         this.a = b;
-        this.b = o98Var;
+        this.b = r98Var;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        o98 o98Var = this.b;
+        r98 r98Var = this.b;
         switch (b) {
             case 0:
-                if (o98Var.getParentActivity() == null) {
+                if (i == 5) {
+                    r98Var.Z[2].requestFocus();
+                    return true;
+                } else if (i != 6) {
                     return false;
+                } else {
+                    r98Var.M.callOnClick();
+                    return true;
                 }
-                if (motionEvent.getAction() == 1) {
-                    b13 b13Var = new b13(null, false);
-                    b13Var.r = new et6(o98Var, view, (byte) 16);
-                    o98Var.presentFragment(b13Var);
-                }
-                return true;
             case 1:
-                if (o98Var.getParentActivity() == null) {
+                if (i != 5) {
                     return false;
                 }
-                if (motionEvent.getAction() == 1) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(o98Var.getParentActivity());
-                    String M0 = fi6.M0(2131747108, null);
-                    de deVar = alertDialog$Builder.a;
-                    deVar.S = M0;
-                    alertDialog$Builder.e(new CharSequence[]{fi6.M0(2131747150, null), fi6.M0(2131747211, null)}, new y30(o98Var, (byte) 3));
-                    alertDialog$Builder.j(fi6.M0(2131752564, null), null);
-                    o98Var.showDialog(deVar);
+                int intValue = ((Integer) textView.getTag()).intValue() + 1;
+                EditTextBoldCursor[] editTextBoldCursorArr = r98Var.Z;
+                if (intValue >= editTextBoldCursorArr.length) {
+                    return true;
                 }
+                boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
+                EditTextBoldCursor[] editTextBoldCursorArr2 = r98Var.Z;
+                if (isFocusable) {
+                    editTextBoldCursorArr2[intValue].requestFocus();
+                    return true;
+                }
+                editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                textView.clearFocus();
+                bm.w1(textView);
                 return true;
             case 2:
-                if (o98Var.getParentActivity() == null) {
+                if (i != 5) {
                     return false;
                 }
-                if (motionEvent.getAction() == 1) {
-                    b13 b13Var2 = new b13(null, false);
-                    b13Var2.r = new g88(o98Var, (byte) 2);
-                    o98Var.presentFragment(b13Var2);
+                int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
+                EditTextBoldCursor[] editTextBoldCursorArr3 = r98Var.b0;
+                if (intValue2 >= editTextBoldCursorArr3.length) {
+                    return true;
                 }
+                boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
+                EditTextBoldCursor[] editTextBoldCursorArr4 = r98Var.b0;
+                if (isFocusable2) {
+                    editTextBoldCursorArr4[intValue2].requestFocus();
+                    return true;
+                }
+                editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                textView.clearFocus();
+                bm.w1(textView);
+                return true;
+            case 3:
+                if (i != 6 && i != 5) {
+                    return false;
+                }
+                r98Var.M.callOnClick();
+                return true;
+            case 4:
+                if (i != 5) {
+                    return false;
+                }
+                int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
+                EditTextBoldCursor[] editTextBoldCursorArr5 = r98Var.Z;
+                if (intValue3 >= editTextBoldCursorArr5.length) {
+                    return true;
+                }
+                boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
+                EditTextBoldCursor[] editTextBoldCursorArr6 = r98Var.Z;
+                if (isFocusable3) {
+                    editTextBoldCursorArr6[intValue3].requestFocus();
+                    return true;
+                }
+                editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                textView.clearFocus();
+                bm.w1(textView);
+                return true;
+            case 5:
+                if (i != 5 && i != 6) {
+                    return false;
+                }
+                r98Var.M.callOnClick();
                 return true;
             default:
-                if (o98Var.getParentActivity() == null) {
+                if (i != 6 && i != 5) {
                     return false;
                 }
-                if (motionEvent.getAction() == 1) {
-                    b13 b13Var3 = new b13(null, false);
-                    b13Var3.r = new g88(o98Var, (byte) 3);
-                    o98Var.presentFragment(b13Var3);
-                }
+                r98Var.M.callOnClick();
                 return true;
         }
     }

@@ -1,15 +1,38 @@
 package defpackage;
-public final class ur3 implements Runnable {
-    public final boolean a;
-    public final et5 b;
 
-    public ur3(int i, et5 et5Var) {
-        this.a = i;
-        this.b = et5Var;
-    }
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public final class ur3 {
+    public static ArrayList j;
+    public static ur3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final pw m = new pw((byte) 6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public p1 i;
 
-    @Override
-    public final void run() {
-        this.b.run();
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = o21.a;
+            bg4.g(new RuntimeException("wrong thread"), true);
+            return;
+        }
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (!arrayList.isEmpty()) {
+                j = (ArrayList) io4.l(1, arrayList);
+            } else {
+                j = new ArrayList(100);
+            }
+            bm.f3(m);
+        }
+        j.add(runnable);
     }
 }

@@ -1,16 +1,12 @@
 package defpackage;
-public abstract class cze {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+
+import java.io.IOException;
+public final class cze extends IOException {
+    public cze(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cze.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
     }
 
-    public static int b(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        return a(hashCode);
+    public cze(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

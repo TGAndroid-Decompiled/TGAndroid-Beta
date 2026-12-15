@@ -1,17 +1,53 @@
 package defpackage;
-public final class vfe implements cz7 {
-    public static final vfe a = new Object();
+public abstract class vfe implements Cloneable {
+    public final the a;
+    public the b;
 
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
+    public vfe(the theVar) {
+        this.a = theVar;
+        if (!theVar.m()) {
+            this.b = (the) theVar.d(4);
+        } else {
+            gi6.j("Default instance must be immutable.");
             throw null;
         }
-        throw new ClassCastException();
+    }
+
+    public final the a() {
+        boolean m = this.b.m();
+        the theVar = this.b;
+        if (m) {
+            theVar.getClass();
+            zpe.c.a(theVar.getClass()).zzf(theVar);
+            theVar.j();
+            theVar = this.b;
+        }
+        theVar.getClass();
+        if (the.c(theVar, true)) {
+            return theVar;
+        }
+        throw new lte();
+    }
+
+    public final void b() {
+        if (!this.b.m()) {
+            the theVar = (the) this.a.d(4);
+            zpe.c.a(theVar.getClass()).zzg(theVar, this.b);
+            this.b = theVar;
+        }
+    }
+
+    public final Object clone() {
+        vfe vfeVar = (vfe) this.a.d(5);
+        boolean m = this.b.m();
+        the theVar = this.b;
+        if (m) {
+            theVar.getClass();
+            zpe.c.a(theVar.getClass()).zzf(theVar);
+            theVar.j();
+            theVar = this.b;
+        }
+        vfeVar.b = theVar;
+        return vfeVar;
     }
 }

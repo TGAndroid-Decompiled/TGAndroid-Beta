@@ -1,20 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-public final class idc extends qdc {
-    public final vtb P1;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class idc extends dg9 {
+    public final xdc g3;
 
-    public idc(Context context, String str, String str2, CharSequence charSequence, vtb vtbVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = vtbVar;
+    public idc(xdc xdcVar, Context context) {
+        super(context, null);
+        this.g3 = xdcVar;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        vtb vtbVar = this.P1;
-        if (vtbVar != null) {
-            vtbVar.run();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            xdc xdcVar = this.g3;
+            if (y < xdcVar.B0(true) - getTop()) {
+                xdcVar.dismiss();
+                return true;
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
     }
 }

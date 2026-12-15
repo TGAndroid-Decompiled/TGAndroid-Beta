@@ -1,17 +1,5 @@
 package defpackage;
-public final class rzd implements cz7 {
-    public static final rzd a = new Object();
-
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class rzd {
+    public static final xue a = new xue("id");
+    public static final xue b = new xue("type");
 }

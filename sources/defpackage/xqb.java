@@ -1,7 +1,24 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-public abstract class xqb extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+import android.os.Message;
+import java.util.ArrayList;
+public final class xqb {
+    public Message a;
+
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = yqb.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
+        }
+    }
+
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
+    }
 }

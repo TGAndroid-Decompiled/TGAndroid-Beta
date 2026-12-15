@@ -6,19 +6,19 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 public final class jq2 extends wz0 {
     public final cj2 O1;
-    public kjc P1;
+    public rjc P1;
 
     public jq2(Context context, TLRPC.Chat chat, Runnable runnable) {
-        super((rxb) null, context, false);
+        super((yxb) null, context, false);
         int i;
         int i2;
         this.A1 = bm.M(30.0f);
-        ag9 ag9Var = this.j1;
+        dg9 dg9Var = this.j1;
         int i3 = this.s0;
-        ag9Var.setPadding(i3, 0, i3, bm.M(130.0f) + bm.n);
+        dg9Var.setPadding(i3, 0, i3, bm.M(130.0f) + bm.n);
         this.j1.setClipToPadding(false);
         o61 o61Var = new o61(this.H0, context, true);
-        o61Var.setText(fi6.M0(2131752564, null));
+        o61Var.setText(hi6.M0(2131752564, null));
         o61Var.e();
         o61Var.f();
         o61Var.setOnClickListener(new x81(this, (byte) 19));
@@ -29,7 +29,7 @@ public final class jq2 extends wz0 {
         } else {
             i = 2131751881;
         }
-        o61Var2.setText(fi6.M0(i, null));
+        o61Var2.setText(hi6.M0(i, null));
         o61Var2.f();
         o61Var2.setOnClickListener(new fd1(this, runnable, (byte) 23));
         cj2 cj2Var = new cj2(context, (byte) 3);
@@ -38,9 +38,9 @@ public final class jq2 extends wz0 {
         this.O1 = cj2Var;
         cj2Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(17.0f));
         ((mf0) cj2Var.b).g(chat, new ad0(chat));
-        textView2.setText(ri3.l(chat));
-        int i4 = vxb.A6;
-        xyb.X(textView2, i4, this.H0);
+        textView2.setText(si3.l(chat));
+        int i4 = cyb.A6;
+        ezb.X(textView2, i4, this.H0);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "* ");
         spannableStringBuilder.setSpan(new ip2(2131231950, 0), 0, 1, 33);
@@ -49,20 +49,20 @@ public final class jq2 extends wz0 {
         } else {
             i2 = 2131751882;
         }
-        spannableStringBuilder.append((CharSequence) fi6.M0(i2, null));
-        xyb.X(textView, i4, this.H0);
+        spannableStringBuilder.append((CharSequence) hi6.M0(i2, null));
+        ezb.X(textView, i4, this.H0);
         textView.setText(spannableStringBuilder);
-        this.b.addView(o61Var2, x2f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(70.0f) + bm.n));
-        this.b.addView(o61Var, x2f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
+        this.b.addView(o61Var2, h3f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(70.0f) + bm.n));
+        this.b.addView(o61Var, h3f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
         this.P1.O(false);
     }
 
     @Override
-    public final zf9 B0(ag9 ag9Var) {
-        kjc kjcVar = new kjc(this.j1, getContext(), this.a, 0, true, new la2(this, (byte) 8), this.H0);
-        this.P1 = kjcVar;
-        kjcVar.r = false;
-        return kjcVar;
+    public final cg9 B0(dg9 dg9Var) {
+        rjc rjcVar = new rjc(this.j1, getContext(), this.a, 0, true, new la2(this, (byte) 8), this.H0);
+        this.P1 = rjcVar;
+        rjcVar.r = false;
+        return rjcVar;
     }
 
     @Override

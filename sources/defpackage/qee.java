@@ -1,17 +1,15 @@
 package defpackage;
-public final class qee implements cz7 {
+public final class qee implements fz7 {
     public static final qee a = new Object();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
-    }
+    public static final re4 b = new re4("confidence", o40.o(j4c.o(bod.class, new umd(1))));
+    public static final re4 c = new re4("languageCode", o40.o(j4c.o(bod.class, new umd(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        u1f u1fVar = (u1f) obj;
+        gz7 gz7Var = (gz7) obj2;
+        u1fVar.getClass();
+        gz7Var.a(b, null);
+        gz7Var.a(c, u1fVar.a);
     }
 }

@@ -1,18 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface tsc {
-    void E();
+import android.content.Context;
+public final class tsc extends ctc {
+    public final dtc v0;
 
-    void a(float f);
+    public tsc(dtc dtcVar, Context context, boolean z, int i, yxb yxbVar) {
+        super(i, yxbVar, context, z);
+        this.v0 = dtcVar;
+    }
 
-    boolean b();
-
-    void c(int i, boolean z);
-
-    void i();
-
-    boolean s(int i);
-
-    void z(ArrayList arrayList);
+    @Override
+    public final void g(float f, int i, int i2) {
+        int i3;
+        boolean z;
+        super.g(f, i, i2);
+        if (f <= 0.5f) {
+            i3 = i;
+        } else {
+            i3 = i2;
+        }
+        if (i < i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.v0.z(i3, z);
+    }
 }

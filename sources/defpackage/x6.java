@@ -19,7 +19,7 @@ public final class x6 implements View.OnClickListener {
 
     @Override
     public final void onClick(View view) {
-        yc7 yc7Var;
+        bd7 bd7Var;
         boolean z;
         int i;
         int i2;
@@ -51,17 +51,17 @@ public final class x6 implements View.OnClickListener {
             case 1:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 int i3 = ChatActivityEnterView.U7;
-                uw1 uw1Var = chatActivityEnterView.o6;
+                vw1 vw1Var = chatActivityEnterView.o6;
                 chatActivityEnterView.N0 = System.currentTimeMillis();
                 boolean D1 = chatActivityEnterView.D1();
-                if (!z2 && (yc7Var = chatActivityEnterView.M0) != null) {
-                    yc7Var.f(!D1);
+                if (!z2 && (bd7Var = chatActivityEnterView.M0) != null) {
+                    bd7Var.f(!D1);
                     chatActivityEnterView.M0 = null;
                     return;
                 }
                 chatActivityEnterView.n6 = !D1;
-                bm.r(uw1Var);
-                bm.g3(uw1Var, 500L);
+                bm.r(vw1Var);
+                bm.g3(vw1Var, 500L);
                 return;
             case 2:
                 b32 b32Var = (b32) obj;
@@ -73,29 +73,29 @@ public final class x6 implements View.OnClickListener {
                 }
                 HashMap hashMap = new HashMap();
                 ArrayList arrayList = new ArrayList();
-                ei8 ei8Var = new ei8(hashMap, arrayList, 0, true, (gw1) eVar);
+                hi8 hi8Var = new hi8(hashMap, arrayList, 0, true, (gw1) eVar);
                 n22 n22Var = new n22(b32Var, hashMap, arrayList);
-                wh8 wh8Var = ei8Var.a;
-                wh8Var.t0 = n22Var;
-                wh8 wh8Var2 = ei8Var.b;
-                wh8Var2.t0 = n22Var;
-                wh8Var.u0 = new ul4(ei8Var, (byte) 27);
-                wh8Var2.u0 = new vl4(ei8Var, (byte) 26);
+                zh8 zh8Var = hi8Var.a;
+                zh8Var.t0 = n22Var;
+                zh8 zh8Var2 = hi8Var.b;
+                zh8Var2.t0 = n22Var;
+                zh8Var.u0 = new wl4(hi8Var, (byte) 27);
+                zh8Var2.u0 = new xl4(hi8Var, (byte) 26);
                 int i4 = b32Var.W2;
                 boolean z3 = b32Var.X2;
-                wh8Var.l0(i4, z3);
-                wh8Var2.l0(i4, z3);
+                zh8Var.l0(i4, z3);
+                zh8Var2.l0(i4, z3);
                 if (z2) {
-                    eVar.showAsSheet(ei8Var);
+                    eVar.showAsSheet(hi8Var);
                 } else {
-                    eVar.presentFragment(ei8Var);
+                    eVar.presentFragment(hi8Var);
                 }
                 b32Var.dismiss();
                 return;
             case 3:
-                jyb jybVar = (jyb) obj;
+                qyb qybVar = (qyb) obj;
                 for (int i5 = 0; i5 < 2; i5++) {
-                    rc2 rc2Var = ((rc2[]) jybVar.b)[i5];
+                    rc2 rc2Var = ((rc2[]) qybVar.b)[i5];
                     qc2 qc2Var = (qc2) rc2Var.d;
                     if (rc2Var == view) {
                         z = true;
@@ -104,35 +104,35 @@ public final class x6 implements View.OnClickListener {
                     }
                     qc2Var.a(z, true);
                 }
-                doa.l1 = z2;
-                SharedPreferences.Editor edit = ij7.e1().edit();
-                edit.putBoolean("useThreeLinesLayout", doa.l1);
+                goa.l1 = z2;
+                SharedPreferences.Editor edit = lj7.e1().edit();
+                edit.putBoolean("useThreeLinesLayout", goa.l1);
                 edit.apply();
-                ov7.e().k(3, Boolean.TRUE);
+                rv7.e().k(3, Boolean.TRUE);
                 return;
             case 4:
-                kc6 kc6Var = (kc6) obj;
+                mc6 mc6Var = (mc6) obj;
                 if (!z2) {
-                    tub tubVar = kc6Var.n;
-                    if (tubVar != null && tubVar.e.h) {
-                        int i6 = -kc6Var.N;
-                        kc6Var.N = i6;
-                        bm.D3(i6, tubVar, null);
+                    avb avbVar = mc6Var.n;
+                    if (avbVar != null && avbVar.e.h) {
+                        int i6 = -mc6Var.N;
+                        mc6Var.N = i6;
+                        bm.D3(i6, avbVar, null);
                         return;
                     }
-                    tub tubVar2 = (tub) view;
-                    boolean z4 = tubVar2.e.h;
-                    tubVar2.setChecked(!z4);
-                    kc6Var.f0(z4);
-                    tub tubVar3 = kc6Var.n;
-                    if (tubVar3 != null) {
-                        if (tubVar2.e.h) {
-                            tubVar3.setChecked(false);
-                            kc6Var.n.setCheckBoxIcon(2131232539);
-                            kc6Var.r.setVisibility(8);
+                    avb avbVar2 = (avb) view;
+                    boolean z4 = avbVar2.e.h;
+                    avbVar2.setChecked(!z4);
+                    mc6Var.f0(z4);
+                    avb avbVar3 = mc6Var.n;
+                    if (avbVar3 != null) {
+                        if (avbVar2.e.h) {
+                            avbVar3.setChecked(false);
+                            mc6Var.n.setCheckBoxIcon(2131232539);
+                            mc6Var.r.setVisibility(8);
                             return;
-                        } else if (kc6Var.e == null) {
-                            tubVar3.setCheckBoxIcon(0);
+                        } else if (mc6Var.e == null) {
+                            avbVar3.setCheckBoxIcon(0);
                             return;
                         } else {
                             return;
@@ -142,43 +142,43 @@ public final class x6 implements View.OnClickListener {
                 }
                 return;
             case 5:
-                bf8 bf8Var = (bf8) obj;
+                ef8 ef8Var = (ef8) obj;
                 boolean z5 = !z2;
-                ij7 s1 = ij7.s1(bf8Var.d2);
+                lj7 s1 = lj7.s1(ef8Var.d2);
                 if (s1.T3 != z5) {
                     SharedPreferences.Editor edit2 = s1.a4.edit();
                     s1.T3 = z5;
                     edit2.putBoolean("storyQualityFull", z5).apply();
                     s1.getNotificationCenter().k(213, new Object[0]);
                 }
-                m41 m41Var = new m41(bf8Var.D0, bf8Var.c0);
+                m41 m41Var = new m41(ef8Var.D0, ef8Var.c0);
                 if (!z2) {
                     i = 2131744064;
                 } else {
                     i = 2131744067;
                 }
-                String M0 = fi6.M0(i, null);
+                String M0 = hi6.M0(i, null);
                 if (!z2) {
                     i2 = 2131744065;
                 } else {
                     i2 = 2131744068;
                 }
-                m41Var.I(2131623982, M0, fi6.M0(i2, null)).j();
-                we8 we8Var = bf8Var.U0;
-                if (we8Var != null) {
-                    we8Var.a();
+                m41Var.I(2131623982, M0, hi6.M0(i2, null)).j();
+                ze8 ze8Var = ef8Var.U0;
+                if (ze8Var != null) {
+                    ze8Var.a();
                     return;
                 }
                 return;
             default:
-                we8 we8Var2 = (we8) obj;
-                ng6 ng6Var = ng6.N;
-                if (ng6Var != null) {
-                    ng6Var.D(!z2);
+                ze8 ze8Var2 = (ze8) obj;
+                pg6 pg6Var = pg6.N;
+                if (pg6Var != null) {
+                    pg6Var.D(!z2);
                 }
-                we8 we8Var3 = we8Var2.x.U0;
-                if (we8Var3 != null) {
-                    we8Var3.a();
+                ze8 ze8Var3 = ze8Var2.x.U0;
+                if (ze8Var3 != null) {
+                    ze8Var3.a();
                     return;
                 }
                 return;

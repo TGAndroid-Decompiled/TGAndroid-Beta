@@ -1,18 +1,28 @@
 package defpackage;
-
-import android.os.Looper;
 public final class oe6 {
-    public final uk5 a;
-    public volatile me6 b;
+    public final Object a;
+    public final String b;
 
-    public oe6(Looper looper, Object obj, String str) {
-        this.a = new uk5(looper);
-        z6f.i(obj, "Listener must not be null");
-        z6f.f(str);
-        this.b = new me6(obj, str);
+    public oe6(Object obj, String str) {
+        this.a = obj;
+        this.b = str;
     }
 
-    public final void a(ne6 ne6Var) {
-        this.a.execute(new tw4(this, ne6Var, (byte) 15));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof oe6) {
+                oe6 oe6Var = (oe6) obj;
+                if (this.a == oe6Var.a && this.b.equals(oe6Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
     }
 }

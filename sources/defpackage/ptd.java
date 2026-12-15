@@ -1,13 +1,29 @@
 package defpackage;
-public abstract class ptd {
-    public static final vb4 a;
-    public static final vb4[] b;
 
-    static {
-        vb4 vb4Var = new vb4("sms_code_autofill", 2L);
-        vb4 vb4Var2 = new vb4("sms_code_browser", 2L);
-        vb4 vb4Var3 = new vb4("sms_retrieve", 1L);
-        a = vb4Var3;
-        b = new vb4[]{vb4Var, vb4Var2, vb4Var3, new vb4("user_consent", 3L)};
+import java.util.AbstractMap;
+public final class ptd extends upd {
+    public final utd h;
+
+    public ptd(utd utdVar) {
+        super((byte) 0);
+        this.h = utdVar;
+    }
+
+    @Override
+    public final Object get(int i) {
+        utd utdVar = this.h;
+        vif.a(i, utdVar.r ? 1 : 0);
+        Object[] objArr = utdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

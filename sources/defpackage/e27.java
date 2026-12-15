@@ -1,39 +1,19 @@
 package defpackage;
 public abstract class e27 {
-    public abstract void e(j27 j27Var);
+    public abstract void f(int i);
 
-    public void h(l27 l27Var, j27 j27Var, int i) {
-        g(j27Var);
+    public void h(int i) {
+        g();
     }
 
-    public void j(l27 l27Var, j27 j27Var, int i) {
-        i();
+    public abstract void i(int i);
+
+    public void d() {
     }
 
-    public void a() {
+    public void e() {
     }
 
-    public void b() {
-    }
-
-    public void c() {
-    }
-
-    public void i() {
-    }
-
-    public void d(j27 j27Var) {
-    }
-
-    public void f(j27 j27Var) {
-    }
-
-    public void g(j27 j27Var) {
-    }
-
-    public void k(j27 j27Var) {
-    }
-
-    public void l(n27 n27Var) {
+    public void g() {
     }
 }

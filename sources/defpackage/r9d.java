@@ -1,7 +1,15 @@
 package defpackage;
 
-import android.net.Uri;
-import android.webkit.WebView;
-public interface r9d {
-    void i(WebView webView, oy oyVar, Uri uri, boolean z, n16 n16Var);
+import java.net.Socket;
+public final class r9d {
+    public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
+
+    public r9d(int i, Socket socket) {
+        this.a = i;
+        this.b = socket;
+    }
 }

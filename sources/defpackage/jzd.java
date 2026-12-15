@@ -1,18 +1,10 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class jzd extends nr5 {
-    public final Boolean b;
-    public final TaskCompletionSource c;
-
-    public jzd(Boolean bool, TaskCompletionSource taskCompletionSource) {
-        this.b = bool;
-        this.c = taskCompletionSource;
-    }
-
-    @Override
-    public final void T(Status status) {
-        taf.a(status, this.b, this.c);
-    }
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class jzd extends ygf {
+    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(mzd.class, Thread.class, "a");
+    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(mzd.class, mzd.class, "b");
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(szd.class, mzd.class, "c");
+    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(szd.class, ezd.class, "b");
+    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(szd.class, Object.class, "a");
 }

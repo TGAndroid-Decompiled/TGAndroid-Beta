@@ -1,77 +1,92 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 public final class jf4 implements Runnable {
     public final byte a = 1;
-    public final int b;
-    public final ArrayList c;
+    public final long b;
+    public final boolean c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public jf4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    public jf4(wf4 wf4Var, boolean z, String str, long j, long j2, Float f) {
+        this.e = wf4Var;
+        this.c = z;
+        this.f = str;
+        this.b = j;
+        this.d = j2;
+        this.h = f;
     }
 
     @Override
     public final void run() {
+        nh4 nh4Var;
         switch (this.a) {
             case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            zf4.g(e, true);
-                        }
-                        try {
-                            File cacheDir = a.b.getCacheDir();
-                            File file3 = new File(cacheDir, file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            zf4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            zf4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File parentFile = file.getParentFile();
-                        File file4 = new File(parentFile, "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        zf4.g(e4, true);
-                    }
+                wf4 wf4Var = (wf4) this.e;
+                boolean z = this.c;
+                String str = (String) this.f;
+                long j = this.b;
+                long j2 = this.d;
+                Float f = (Float) this.h;
+                if (z) {
+                    nh4Var = (nh4) wf4Var.n.get(str);
+                } else {
+                    nh4Var = (nh4) wf4Var.h.get(str);
                 }
-                if (i == 2) {
-                    pt5.z().f();
+                nh4 nh4Var2 = nh4Var;
+                if (nh4Var2 != null) {
+                    Utilities.d.b(new w40(nh4Var2, f, j2, j, (byte) 3));
+                    return;
+                } else if (j2 != 0) {
+                    wf4Var.y.put(str, Long.valueOf(j2));
+                    return;
+                } else {
                     return;
                 }
-                return;
             default:
-                int i3 = this.b;
-                ij7.s1(i3).k4(this.c, true);
+                bgb bgbVar = (bgb) this.e;
+                long j3 = this.b;
+                boolean z2 = this.c;
+                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
+                long j4 = this.d;
+                TLObject tLObject = (TLObject) this.h;
+                bgbVar.D.remove(Long.valueOf(j3));
+                if (!z2) {
+                    peerStories = bgbVar.x(j4);
+                }
+                if (peerStories != null) {
+                    if (tLObject instanceof TL_stories.TL_stories_stories) {
+                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
+                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
+                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
+                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
+                                    bgbVar.Y(j4, tL_stories_stories.stories.get(i));
+                                }
+                            }
+                        }
+                        if (!z2) {
+                            mgb mgbVar = bgbVar.k;
+                            mgbVar.b.a.b(new lgb(mgbVar, peerStories, (byte) 0));
+                        }
+                    }
+                    rv7.f(bgbVar.a).k(330, new Object[0]);
+                    return;
+                }
                 return;
         }
     }
 
-    public jf4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
+    public jf4(bgb bgbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
+        this.e = bgbVar;
+        this.b = j;
+        this.c = z;
+        this.f = peerStories;
+        this.d = j2;
+        this.h = tLObject;
     }
 }

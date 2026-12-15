@@ -1,60 +1,191 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-public final class rac implements nb4, omc, pmc {
-    public final kbc a;
+import android.widget.FrameLayout;
+public final class rac extends FrameLayout implements r06 {
+    public final mf0 a;
+    public final Paint b;
+    public boolean c;
+    public StaticLayout d;
+    public StaticLayout e;
+    public StaticLayout f;
+    public String h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public Drawable w;
+    public Drawable x;
+    public final sac y;
 
-    public rac(kbc kbcVar) {
-        this.a = kbcVar;
+    public rac(sac sacVar, Context context) {
+        super(context);
+        this.y = sacVar;
+        this.b = new Paint(1);
+        setWillNotDraw(false);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        addView(mf0Var, h3f.d(20, 20.0f, 51, 12.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
-        kbc kbcVar = this.a;
-        boolean z = false;
-        if (!kbcVar.K.l3 && !kbcVar.y.l3) {
-            Object obj = zhcVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = kbcVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
-        }
-        return Boolean.valueOf(z);
+    public final void d(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        zhc zhcVar = (zhc) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        kbc kbcVar = this.a;
-        if (kbcVar.n) {
-            jmc jmcVar = kbcVar.j0;
-            if (jmcVar != null) {
-                jmcVar.a(Long.valueOf(zhcVar.C), Boolean.FALSE);
-            }
-        } else if (zhcVar.C == -2) {
-            Runnable runnable = kbcVar.i0;
-            if (runnable != null) {
-                runnable.run();
-            }
+    public final void e(Canvas canvas, float f) {
+        int u0 = cyb.u0(cyb.X5, this.y.e);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
+        draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        StaticLayout staticLayout;
+        float f;
+        float f2;
+        float f3;
+        int i;
+        Drawable drawable;
+        Drawable drawable2;
+        sac sacVar = this.y;
+        TextPaint textPaint = sacVar.q0;
+        yxb yxbVar = sacVar.e;
+        int i2 = (getTranslationY() > 0.0f ? 1 : (getTranslationY() == 0.0f ? 0 : -1));
+        Paint paint = this.b;
+        if (i2 != 0) {
+            paint.setColor(cyb.u0(cyb.X5, yxbVar));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            paint = paint;
         } else {
-            jmc jmcVar2 = kbcVar.h0;
-            if (jmcVar2 != null) {
-                jmcVar2.a(Integer.valueOf(zhcVar.d), Boolean.FALSE);
+            canvas2 = canvas;
+        }
+        if (this.s) {
+            paint.setColor(cyb.p1(0.06f, cyb.u0(cyb.A6, yxbVar)));
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
+        }
+        int M = bm.M(12.0f);
+        int width = getWidth() - bm.M(12.0f);
+        if (this.d != null) {
+            canvas2.save();
+            canvas2.translate(bm.M(26.0f) + M, ((bm.M(20.0f) - this.d.getHeight()) / 2.0f) + bm.M(10.0f));
+            this.d.draw(canvas2);
+            canvas2.restore();
+        }
+        float f4 = width;
+        if (this.f != null) {
+            float width2 = f4 - staticLayout.getWidth();
+            canvas2.save();
+            canvas2.translate(width2, ((bm.M(20.0f) - this.f.getHeight()) / 2.0f) + bm.M(10.0f));
+            this.f.draw(canvas2);
+            canvas2.restore();
+            f = width2 - bm.M(6.0f);
+        } else {
+            f = f4;
+        }
+        int u0 = cyb.u0(cyb.s6, yxbVar);
+        if (this.r && (drawable2 = this.x) != null) {
+            drawable2.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            int M2 = bm.M(13.0f);
+            int i3 = (int) f;
+            f2 = 12.0f;
+            f3 = 2.0f;
+            this.x.setBounds(i3 - M2, bm.M(14.0f), i3, bm.M(14.0f) + M2);
+            this.x.draw(canvas2);
+            f -= bm.M(6.0f) + M2;
+        } else {
+            f2 = 12.0f;
+            f3 = 2.0f;
+        }
+        if (this.n && (drawable = this.w) != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            int M3 = bm.M(f2);
+            int i4 = (int) f;
+            this.w.setBounds(i4 - M3, bm.M(14.0f), i4, bm.M(14.0f) + M3);
+            this.w.draw(canvas2);
+        }
+        if (this.e != null) {
+            canvas2.save();
+            canvas2.translate(M, bm.M(34.0f));
+            this.e.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.h != null) {
+            float max = Math.max(bm.M(23.0f), textPaint.measureText(this.h) + bm.M(14.0f));
+            if (this.n) {
+                i = cyb.P8;
+            } else {
+                i = cyb.O8;
             }
+            paint.setColor(cyb.u0(i, yxbVar));
+            RectF rectF2 = bm.P;
+            rectF2.set(f4 - max, bm.M(34.0f), f4, bm.M(57.0f));
+            canvas2.drawRoundRect(rectF2, bm.M(11.5f), bm.M(11.5f), paint);
+            textPaint.setColor(cyb.u0(cyb.Q8, yxbVar));
+            canvas2.drawText(this.h, rectF2.centerX() - (textPaint.measureText(this.h) / f3), rectF2.centerY() - ((textPaint.ascent() + textPaint.descent()) / f3), textPaint);
+        }
+        if (this.c && !this.s) {
+            paint.setColor(cyb.u0(cyb.X6, yxbVar));
+            canvas2.drawRect(M, getHeight() - 1, f4, getHeight(), paint);
         }
     }
 
     @Override
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
-        this.a.e();
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        float f;
+        StaticLayout staticLayout = this.e;
+        if (staticLayout != null && staticLayout.getText().length() > 0) {
+            i3 = this.e.getHeight();
+        } else {
+            i3 = 0;
+        }
+        int M = bm.M(34.0f) + i3;
+        if (i3 > bm.M(24.0f)) {
+            f = 6.0f;
+        } else {
+            f = 10.0f;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(bm.M(48.0f), bm.M(f) + M), 1073741824));
     }
 
     @Override
-    public final void F(float f, int i) {
+    public final void setScrimHidden(boolean z) {
+        io4.a(this, z);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        boolean z;
+        boolean z2 = false;
+        if (getTranslationY() != 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (f != 0.0f) {
+            z2 = true;
+        }
+        if (z != z2) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

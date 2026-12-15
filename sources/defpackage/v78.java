@@ -1,66 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import android.app.Dialog;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-public final class v78 extends yhc {
-    public static final int b = 0;
+import java.util.WeakHashMap;
+import org.telegram.ui.LaunchActivity;
+public final class v78 extends Dialog {
+    public final FrameLayout a;
+    public final u78 b;
 
-    static {
-        yhc.h(new yhc());
+    public v78(LaunchActivity launchActivity) {
+        super(launchActivity, 2131755352);
+        bm.T(getWindow());
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        ps7 ps7Var = new ps7((byte) 26);
+        WeakHashMap weakHashMap = rrc.a;
+        jrc.i(frameLayout, ps7Var);
+        u78 u78Var = new u78(this, launchActivity);
+        this.b = u78Var;
+        frameLayout.addView(u78Var, h3f.e(-1, -1, 119));
+    }
+
+    public static void a(v78 v78Var) {
+        super.dismiss();
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        w78 w78Var = (w78) view;
-        TL_account.Passkey passkey = (TL_account.Passkey) zhcVar.H;
-        View.OnClickListener onClickListener = zhcVar.E;
-        rxb rxbVar = w78Var.d;
-        FrameLayout frameLayout = w78Var.e;
-        mf0 mf0Var = w78Var.f;
-        w78Var.w = passkey.id;
-        long j = passkey.software_emoji_id;
-        if (j != 0) {
-            mf0Var.setAnimatedEmojiDrawable(qm.m(w78Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            mf0Var.setColorFilter(null);
-            w78Var.a = false;
-            mf0Var.setScaleX(1.0f);
-            mf0Var.setScaleY(1.0f);
-        } else {
-            int M = bm.M(4.0f);
-            int i = vxb.A6;
-            xyb.B(frameLayout, vxb.Y(M, vxb.p1(0.04f, vxb.u0(i, rxbVar))), xyb.K(0.04f, i), rxbVar);
-            w78Var.a();
-            mf0Var.setImageResource(2131232042);
-            mf0Var.setScaleX(0.666f);
-            mf0Var.setScaleY(0.666f);
-            mf0Var.setAnimatedEmojiDrawable(null);
+    public final void dismiss() {
+        LaunchActivity launchActivity;
+        if (this.b.i() && (launchActivity = LaunchActivity.I1) != null) {
+            launchActivity.moveTaskToBack(true);
         }
-        boolean isEmpty = TextUtils.isEmpty(passkey.name);
-        TextView textView = w78Var.h;
-        if (isEmpty) {
-            textView.setText(fi6.M0(2131747270, null));
-        } else {
-            textView.setText(passkey.name);
-        }
-        int i2 = passkey.last_usage_date;
-        TextView textView2 = w78Var.n;
-        if (i2 != 0) {
-            textView2.setText(fi6.a0(null, null, 2131747276, fi6.x(i2, false)));
-        } else {
-            textView2.setText(fi6.a0(null, null, 2131747289, fi6.x(passkey.date, false)));
-        }
-        w78Var.r.setOnClickListener(onClickListener);
-        w78Var.s = z;
-        w78Var.setWillNotDraw(!z);
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new w78(i, rxbVar, context);
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        LaunchActivity launchActivity;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            if (this.b.i() && (launchActivity = LaunchActivity.I1) != null) {
+                launchActivity.moveTaskToBack(true);
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public final void onBackPressed() {
+        LaunchActivity launchActivity;
+        if (this.b.i() && (launchActivity = LaunchActivity.I1) != null) {
+            launchActivity.moveTaskToBack(true);
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        FrameLayout frameLayout = this.a;
+        setContentView(frameLayout, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.flags = i;
+        attributes.softInputMode = 16;
+        boolean z = o21.a;
+        attributes.flags = i | 8192;
+        bm.i2();
+        attributes.flags |= -2013198976;
+        window.setAttributes(attributes);
+        frameLayout.setSystemUiVisibility(256);
+        bm.l3(this, false);
     }
 }

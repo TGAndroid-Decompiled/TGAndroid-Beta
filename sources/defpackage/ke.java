@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
-public final class ke implements vd, o78 {
+public final class ke implements vd, r78 {
     public final byte a;
     public final LaunchActivity b;
 
@@ -17,9 +17,9 @@ public final class ke implements vd, o78 {
     }
 
     @Override
-    public final void b(q78 q78Var) {
+    public final void b(t78 t78Var) {
         String str = LaunchActivity.D1;
-        doa.B = false;
+        goa.B = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.K0;
         if (intent != null) {
@@ -47,11 +47,11 @@ public final class ke implements vd, o78 {
                 launchActivity.r0.getView().setVisibility(0);
             }
         }
-        ov7.e().k(ov7.q0, q78Var);
+        rv7.e().k(rv7.q0, t78Var);
         try {
-            mx7.n(wkc.t0).Y();
+            px7.n(dlc.t0).Y();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
@@ -67,7 +67,7 @@ public final class ke implements vd, o78 {
                     launchActivity.startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 1:
@@ -78,7 +78,7 @@ public final class ke implements vd, o78 {
                 return;
             default:
                 String str = LaunchActivity.D1;
-                ij7.s1(launchActivity.P).K3(2);
+                lj7.s1(launchActivity.P).K3(2);
                 return;
         }
     }

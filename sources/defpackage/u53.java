@@ -2,12 +2,12 @@ package defpackage;
 public final class u53 implements Runnable {
     public final byte a;
     public final a53 b;
-    public final mz4 c;
+    public final oz4 c;
 
-    public u53(a53 a53Var, mz4 mz4Var, byte b) {
+    public u53(a53 a53Var, oz4 oz4Var, byte b) {
         this.a = b;
         this.b = a53Var;
-        this.c = mz4Var;
+        this.c = oz4Var;
     }
 
     @Override
@@ -21,7 +21,7 @@ public final class u53 implements Runnable {
                 return;
             case 1:
                 if (obj == null) {
-                    obj = new lz4("No provider data returned", (byte) 2);
+                    obj = new nz4("No provider data returned", (byte) 2);
                 }
                 a53Var.M(obj);
                 return;

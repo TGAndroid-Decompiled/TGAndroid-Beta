@@ -1,5 +1,5 @@
 package defpackage;
-public final class ei2 implements bq6, lwa {
+public final class ei2 implements dq6, owa {
     public final byte a;
     public final fi2 b;
 
@@ -9,9 +9,9 @@ public final class ei2 implements bq6, lwa {
     }
 
     @Override
-    public final boolean d(cq6 cq6Var, boolean z) {
+    public final boolean d(eq6 eq6Var, boolean z) {
         ji2 ji2Var = this.b.d;
-        return ji2Var.j0(ji2Var.a.E(((Integer) cq6Var.getTag()).intValue()), !z, cq6Var);
+        return ji2Var.j0(ji2Var.a.E(((Integer) eq6Var.getTag()).intValue()), !z, eq6Var);
     }
 
     @Override

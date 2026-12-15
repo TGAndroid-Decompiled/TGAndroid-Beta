@@ -1,18 +1,31 @@
 package defpackage;
-public final class ddc extends ve3 {
-    public final qdc F;
 
-    public ddc(qdc qdcVar) {
-        this.F = qdcVar;
+import java.util.Iterator;
+import java.util.Map;
+public abstract class ddc implements Iterator {
+    public final Iterator a;
+
+    public ddc(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
     @Override
-    public final void O() {
-        this.F.b.invalidate();
+    public final boolean hasNext() {
+        return this.a.hasNext();
     }
 
     @Override
-    public final void P(bh9 bh9Var) {
-        this.F.b.invalidate();
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override
+    public final void remove() {
+        this.a.remove();
     }
 }

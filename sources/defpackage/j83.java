@@ -10,7 +10,7 @@ public abstract class j83 {
     public static final String e;
 
     static {
-        String str = gmc.a;
+        String str = nmc.a;
         a = "0";
         b = "1";
         c = "2";

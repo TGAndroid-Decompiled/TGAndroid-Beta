@@ -1,114 +1,44 @@
 package defpackage;
 
-import android.text.Editable;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
-public final class ju9 implements uo9 {
-    public final su9 a;
-    public final pu9 b;
+public final class ju9 extends fic {
+    public static final int b = 0;
 
-    public ju9(pu9 pu9Var, su9 su9Var) {
-        this.b = pu9Var;
-        this.a = su9Var;
+    static {
+        fic.h(new fic());
     }
 
     @Override
-    public final void I(final vo9 vo9Var, final int i, final int i2) {
-        oq9 oq9Var;
-        final yvb textSelectionHelper;
-        final int l;
-        pu9 pu9Var = this.b;
-        if (!pu9Var.H && i != i2 && (oq9Var = pu9Var.F) != null && (textSelectionHelper = oq9Var.a.getTextSelectionHelper()) != null) {
-            if ((!textSelectionHelper.w() || textSelectionHelper.W != pu9Var) && (l = pu9Var.l(this.a.b)) >= 0) {
-                pu9Var.post(new Runnable() {
-                    @Override
-                    public final void run() {
-                        pu9 pu9Var2 = ju9.this.b;
-                        vo9 vo9Var2 = vo9Var;
-                        int length = vo9Var2.length();
-                        int i3 = i2;
-                        if (length >= i3 && vo9Var2.getSelectionStart() != vo9Var2.getSelectionEnd() && textSelectionHelper.i0(pu9Var2, l, i, i3)) {
-                            pu9Var2.H = true;
-                            vo9Var2.setSelection(i3);
-                            pu9Var2.H = false;
-                        }
-                    }
-                });
-            }
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        TL_iv.RichText richText;
+        ku9 ku9Var = (ku9) view;
+        wl0 wl0Var = (wl0) gicVar.H;
+        iu9 iu9Var = (iu9) gicVar.I;
+        yo9 yo9Var = ku9Var.r;
+        ku9Var.a = wl0Var;
+        ku9Var.s = iu9Var;
+        ku9Var.f(bm.M(16.0f), bm.M(1.0f), bm.M(16.0f), bm.M(8.0f));
+        ku9Var.c(wl0Var);
+        if (iu9Var != null) {
+            richText = (TL_iv.RichText) ((qq9) iu9Var).a.v3.get(Long.valueOf(wl0Var.t));
+        } else {
+            richText = null;
+        }
+        if (!String.valueOf(yo9Var.getText()).equals(hv9.l(richText))) {
+            yo9Var.setTextSilently(qy3.m(hv9.r(richText, null, true), yo9Var.getPaint().getFontMetricsInt(), false, null, 0));
+            yo9Var.f();
         }
     }
 
     @Override
-    public final boolean O1(boolean z) {
-        return this.b.u(this.a, z);
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new ku9(context, yxbVar);
     }
 
     @Override
-    public final boolean U(vo9 vo9Var) {
+    public final boolean f() {
         return false;
-    }
-
-    @Override
-    public final void U0(CharSequence charSequence) {
-        oq9 oq9Var = this.b.F;
-        if (oq9Var != null && charSequence != null && charSequence.length() > 0) {
-            oq9Var.a.B4(charSequence.toString());
-        }
-    }
-
-    @Override
-    public final void d(vo9 vo9Var) {
-        oq9 oq9Var = this.b.F;
-        if (oq9Var != null) {
-            gr9 gr9Var = oq9Var.a;
-            gr9Var.p4(vo9Var);
-            gr9Var.q3.r(vo9Var, true);
-        }
-    }
-
-    @Override
-    public final boolean l() {
-        pu9 pu9Var = this.b;
-        oq9 oq9Var = pu9Var.F;
-        if (oq9Var != null && pu9Var.a != null) {
-            return oq9Var.a.c5();
-        }
-        return false;
-    }
-
-    @Override
-    public final void l1(Editable editable) {
-        TL_iv.pageTableCell pagetablecell = this.a.b;
-        if (pagetablecell != null) {
-            wsb.d(pagetablecell, editable);
-        }
-        pu9 pu9Var = this.b;
-        pu9Var.w.requestLayout();
-        oq9 oq9Var = pu9Var.F;
-        if (oq9Var != null && pu9Var.a != null) {
-            oq9Var.a();
-        }
-    }
-
-    @Override
-    public final boolean s0(vo9 vo9Var) {
-        return false;
-    }
-
-    @Override
-    public final void z(int i, int i2) {
-        tp9 tp9Var;
-        pu9 pu9Var = this.b;
-        oq9 oq9Var = pu9Var.F;
-        if (oq9Var != null && pu9Var.a != null && (tp9Var = oq9Var.a.S3) != null) {
-            tp9Var.f(i, i2);
-        }
-    }
-
-    @Override
-    public final void v0() {
-    }
-
-    @Override
-    public final void F1(vo9 vo9Var) {
     }
 }

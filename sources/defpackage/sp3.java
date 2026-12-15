@@ -1,30 +1,52 @@
 package defpackage;
-public final class sp3 implements Runnable {
-    public final byte a;
-    public final xp3 b;
-    public final String c;
 
-    public sp3(xp3 xp3Var, String str, byte b) {
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Components.d;
+public final class sp3 implements aq3, n15 {
+    public final byte a;
+    public final zp3 b;
+
+    public sp3(zp3 zp3Var, byte b) {
         this.a = b;
-        this.b = xp3Var;
-        this.c = str;
+        this.b = zp3Var;
+    }
+
+    public final int a(float f, float f2) {
+        zp3 zp3Var = this.b;
+        RectF rectF = zp3Var.y;
+        if (zp3Var.p(rectF)) {
+            return zp3Var.x.a(f, f2, rectF);
+        }
+        return 0;
     }
 
     @Override
-    public final void run() {
+    public final void b(Canvas canvas) {
         byte b = this.a;
-        String str = this.c;
-        xp3 xp3Var = this.b;
+        zp3 zp3Var = this.b;
         switch (b) {
-            case 0:
-                xp3Var.D(str);
+            case 3:
+                int[] iArr = new int[2];
+                int[] iArr2 = new int[2];
+                d dVar = zp3Var.f;
+                dVar.a.b2.getLocationInWindow(iArr);
+                zp3Var.w.getLocationInWindow(iArr2);
+                canvas.save();
+                canvas.translate(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
+                dVar.a(canvas);
+                canvas.restore();
                 return;
             default:
-                xp3Var.L = str;
-                uo3 uo3Var = new uo3(qdc.A0(qdc.F0(str, null, null, false)), 0L, null, false);
-                uo3Var.e = str;
-                uo3Var.f = 2131232502;
-                xp3Var.c(uo3Var);
+                int[] iArr3 = new int[2];
+                int[] iArr4 = new int[2];
+                d dVar2 = zp3Var.f;
+                dVar2.a.b2.getLocationInWindow(iArr3);
+                zp3Var.w.getLocationInWindow(iArr4);
+                canvas.save();
+                canvas.translate(iArr3[0] - iArr4[0], iArr3[1] - iArr4[1]);
+                dVar2.a(canvas);
+                canvas.restore();
                 return;
         }
     }

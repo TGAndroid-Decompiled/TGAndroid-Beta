@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class l implements tad, gbd {
+public final class l implements cbd, pbd {
     public final byte a;
     public final byte[] b;
     public final Object c;
@@ -11,13 +11,13 @@ public final class l implements tad, gbd {
     }
 
     @Override
-    public final void mo20run() {
+    public final void mo21run() {
         byte b = this.a;
         byte[] bArr = this.b;
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((uad) obj).a(bArr);
+                ((dbd) obj).a(bArr);
                 return;
             default:
                 ((WidgetEngineBackend) obj).lambda$send$11(bArr);

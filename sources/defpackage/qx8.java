@@ -1,32 +1,45 @@
 package defpackage;
-public enum qx8 {
-    d(2131231159, 2131232520, "MESSAGE"),
-    e(2131231160, 2131232521, "NOTIFICATION_MUTE"),
-    f(2131231166, 2131232526, "NOTIFICATION_UNMUTE"),
-    h(2131231159, 2131232520, "DISCUSS"),
-    n(2131231222, 2131231510, "GIFT"),
-    r(2131230863, 2131232373, "SHARE"),
-    s(2131231156, 2131232517, "CALL"),
-    w(2131231167, 2131232527, "VIDEO"),
-    x(2131231158, 2131232519, "JOIN"),
-    y(2131232701, 2131232343, "REPORT"),
-    E(2131231627, 2131231627, "LEAVE"),
-    F(2131231640, 2131231640, "VOICE_CHAT"),
-    G(2131231640, 2131231640, "STREAM"),
-    H(2131231165, 2131232525, "STORY"),
-    I(2131231164, 2131232524, "STOP"),
-    J(2131231161, 2131232522, "SET_PHOTO"),
-    EF16(2131231157, 2131232518, "EDIT_USERNAME"),
-    K(2131231157, 2131232518, "EDIT_INFO"),
-    L(2131231163, 2131232523, "SETTINGS");
-    
-    public final int a;
-    public final int b;
-    public final int c;
 
-    qx8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class qx8 {
+    public final String a;
+    public final wq7 b;
+
+    public qx8(JSONObject jSONObject) {
+        jSONObject.optString("basePlanId");
+        jSONObject.optString("offerId").getClass();
+        this.a = jSONObject.getString("offerIdToken");
+        this.b = new wq7(jSONObject.getJSONArray("pricingPhases"));
+        JSONObject optJSONObject = jSONObject.optJSONObject("installmentPlanDetails");
+        if (optJSONObject != null) {
+            optJSONObject.getInt("commitmentPaymentsCount");
+            optJSONObject.optInt("subsequentCommitmentPaymentsCount");
+        }
+        JSONObject optJSONObject2 = jSONObject.optJSONObject("transitionPlanDetails");
+        if (optJSONObject2 != null) {
+            optJSONObject2.getString("productId");
+            optJSONObject2.optString("title");
+            optJSONObject2.optString("name");
+            optJSONObject2.optString("description");
+            optJSONObject2.optString("basePlanId");
+            JSONObject optJSONObject3 = optJSONObject2.optJSONObject("pricingPhase");
+            if (optJSONObject3 != null) {
+                optJSONObject3.optString("billingPeriod");
+                optJSONObject3.optString("priceCurrencyCode");
+                optJSONObject3.optString("formattedPrice");
+                optJSONObject3.optLong("priceAmountMicros");
+                optJSONObject3.optInt("recurrenceMode");
+                optJSONObject3.optInt("billingCycleCount");
+            }
+        }
+        ArrayList arrayList = new ArrayList();
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        if (optJSONArray != null) {
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(optJSONArray.getString(i));
+            }
+        }
     }
 }

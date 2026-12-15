@@ -76,7 +76,7 @@ public final class dm1 {
             if (i == 1) {
                 return "≈" + mj0.h().e(j, "USD");
             }
-            return g9b.c1(false, "XTR ".concat(fi6.E(j, ' ')), 0.65f, null);
+            return j9b.c1(false, "XTR ".concat(hi6.E(j, ' ')), 0.65f, null);
         } else {
             return bm.p0((int) j, 0);
         }

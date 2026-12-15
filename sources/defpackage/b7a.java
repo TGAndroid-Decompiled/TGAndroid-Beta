@@ -1,45 +1,65 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class b7a extends FrameLayout {
-    private final Path a;
-    public final d7a b;
+import org.telegram.messenger.MediaController;
+public final class b7a implements Runnable {
+    public final byte a;
+    public final g7a b;
 
-    public b7a(d7a d7aVar, Activity activity) {
-        super(activity);
-        this.b = d7aVar;
-        this.a = new Path();
+    public b7a(g7a g7aVar, byte b) {
+        this.a = b;
+        this.b = g7aVar;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        d7a d7aVar = this.b;
-        RectF rectF = d7aVar.S;
-        if (view != d7aVar.O && view != d7aVar.y) {
-            if (view == d7aVar.Q) {
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(rectF.centerX() + d7aVar.O.getX(), rectF.centerY() + d7aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                canvas.clipRect(0.0f, bm.U1(d7aVar.U, 0.0f, d7aVar.s), getWidth(), bm.U1(d7aVar.V, getHeight(), d7aVar.s));
-                canvas.translate(-d7aVar.Q.getX(), -d7aVar.Q.getY());
-                canvas.translate(d7aVar.O.getX() + rectF.left, d7aVar.O.getY() + rectF.top);
-                canvas.scale(rectF.width() / d7aVar.Q.getMeasuredWidth(), rectF.height() / d7aVar.Q.getMeasuredHeight(), d7aVar.Q.getX(), d7aVar.Q.getY());
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            return super.drawChild(canvas, view, j);
+    public final void run() {
+        byte b = this.a;
+        g7a g7aVar = this.b;
+        switch (b) {
+            case 0:
+                b7a b7aVar = g7aVar.a0;
+                tpc tpcVar = g7aVar.x;
+                if (tpcVar != null) {
+                    g7aVar.b0 = ((float) tpcVar.S()) / ((float) g7aVar.x.U());
+                    f7a f7aVar = g7aVar.O;
+                    if (f7aVar != null) {
+                        f7aVar.Jc = (g7aVar.x.U() - g7aVar.x.S()) / 1000;
+                        g7aVar.O.b4();
+                        v7a seekBarWaveform = g7aVar.O.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = g7aVar.b0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            yd2 yd2Var = seekBarWaveform.n;
+                            if (yd2Var != null) {
+                                yd2Var.invalidate();
+                            }
+                        }
+                    }
+                    if (g7aVar.x.c0()) {
+                        bm.r(b7aVar);
+                        bm.g3(b7aVar, 16L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                g7aVar.c();
+                return;
+            case 2:
+                g7aVar.b();
+                return;
+            default:
+                if (g7aVar.d == null) {
+                    bm.f3(new b7a(g7aVar, (byte) 2));
+                    yd2 yd2Var2 = g7aVar.P;
+                    if (yd2Var2 != null) {
+                        yd2Var2.setVisibility(0);
+                        g7aVar.P.invalidate();
+                    }
+                }
+                MediaController.y().D0();
+                return;
         }
-        canvas.save();
-        canvas.clipRect(0.0f, bm.U1(d7aVar.U, 0.0f, d7aVar.s), getWidth(), bm.U1(d7aVar.V, getHeight(), d7aVar.s));
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
     }
 }

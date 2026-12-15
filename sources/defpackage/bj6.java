@@ -1,50 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class bj6 extends mj6 {
-    public boolean e0;
-    public final lj6 f0;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class bj6 extends d6 {
+    public final nj6 a;
 
-    public bj6(lj6 lj6Var, Context context, int i, long j, rxb rxbVar, boolean z, boolean z2) {
-        super(context, i, j, false, rxbVar, false, z, z2);
-        this.f0 = lj6Var;
-        this.e0 = true;
+    public bj6(nj6 nj6Var) {
+        this.a = nj6Var;
     }
 
     @Override
-    public final void J() {
-        this.f0.C0(null);
-    }
-
-    @Override
-    public final void N(ArrayList arrayList) {
-        int i;
-        lj6 lj6Var = this.f0;
-        xa7 xa7Var = lj6Var.J0;
-        if (xa7Var != null && xa7Var.E3()) {
-            int i2 = 0;
-            if (arrayList != null) {
-                i = 0;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    gj6 gj6Var = (gj6) arrayList.get(i3);
-                    if (gj6Var != null && !klc.D(gj6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.e0 && i == 1) {
-                lj6Var.q0 = ((gj6) arrayList.get(0)).a;
-            }
-            this.e0 = false;
-            fva fvaVar = lj6Var.W;
-            if (i != 1) {
-                i2 = 8;
-            }
-            fvaVar.setVisibility(i2);
+    public final void b(int i) {
+        nj6 nj6Var = this.a;
+        if (i == -1) {
+            nj6Var.finishFragment();
+            return;
         }
-        super.N(arrayList);
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = nj6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                nj6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                bg4.g(e, true);
+            }
+        } else if (i == 5) {
+            nj6Var.D0(false);
+        } else if (i == 6) {
+            nj6Var.C0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && nj6Var.F != null) {
+            nj6Var.E0();
+            s65 s65Var = nj6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
+                }
+            }
+            s65Var.j(i2);
+        }
     }
 }

@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class kf2 extends fg9 {
+public final class kf2 extends ig9 {
     public final Context c;
     public final lf2 d;
 
@@ -42,9 +42,9 @@ public final class kf2 extends fg9 {
     }
 
     @Override
-    public final void t(bh9 bh9Var, int i) {
+    public final void t(eh9 eh9Var, int i) {
         int i2;
-        View view = bh9Var.a;
+        View view = eh9Var.a;
         int d = d(i);
         lf2 lf2Var = this.d;
         if (d != 0) {
@@ -58,38 +58,38 @@ public final class kf2 extends fg9 {
                 }
                 return;
             }
-            ((tl5) view).setText(fi6.M0(2131747464, null));
+            ((vl5) view).setText(hi6.M0(2131747464, null));
             return;
         }
-        fvb fvbVar = (fvb) view;
-        xyb.X(fvbVar.getTextView(), vxb.v6, null);
+        mvb mvbVar = (mvb) view;
+        ezb.X(mvbVar.getTextView(), cyb.v6, null);
         int i3 = lf2Var.s;
         if (i3 == 1) {
-            fvbVar.setText(fi6.M0(2131751106, null));
+            mvbVar.setText(hi6.M0(2131751106, null));
         } else if (i3 == 0) {
-            fvbVar.setText(fi6.M0(2131751118, null));
+            mvbVar.setText(hi6.M0(2131751118, null));
         } else if (i3 == 2) {
-            fvbVar.setText(fi6.M0(2131751388, null));
+            mvbVar.setText(hi6.M0(2131751388, null));
         }
     }
 
     @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
+    public final eh9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         if (i != 0) {
             if (i != 1) {
                 if (i != 3) {
-                    return new bh9(new gc0(context, false, false));
+                    return new eh9(new gc0(context, false, false));
                 }
                 FrameLayout frameLayout = new FrameLayout(context);
                 lf2 lf2Var = this.d;
                 bm.E2(lf2Var.r);
                 frameLayout.addView(lf2Var.r);
-                frameLayout.setLayoutParams(new ng9(-1, -2));
-                return new bh9(frameLayout);
+                frameLayout.setLayoutParams(new qg9(-1, -2));
+                return new eh9(frameLayout);
             }
-            return new bh9(new tl5(context, 23));
+            return new eh9(new vl5(context, 23));
         }
-        return new bh9(new fvb(context));
+        return new eh9(new mvb(context));
     }
 }

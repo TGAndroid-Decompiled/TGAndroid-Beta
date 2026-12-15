@@ -1,83 +1,212 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class wt8 implements of9 {
+import android.content.Context;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+public class wt8 extends ImageView {
+    public static final int M = 0;
+    public Paint E;
+    public ImageReceiver F;
+    public qm G;
+    public float H;
+    public boolean I;
+    public boolean J;
+    public tf1 K;
+    public Integer L;
     public final byte a;
-    public final int b;
-    public final e c;
-    public final Object d;
+    public final float[] b;
+    public final y4b c;
+    public final yxb d;
+    public boolean e;
+    public final float f;
+    public boolean h;
+    public int n;
+    public int r;
+    public int s;
+    public LinearGradient w;
+    Path x;
+    public Paint y;
 
-    public wt8(Object obj, int i, e eVar, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = eVar;
+    public wt8(int i, yxb yxbVar, Context context) {
+        super(context);
+        int i2;
+        this.b = new float[3];
+        this.f = 1.0f;
+        this.h = false;
+        this.n = -1;
+        this.w = null;
+        this.x = new Path();
+        this.y = new Paint(1);
+        this.H = 1.0f;
+        this.a = i;
+        this.d = yxbVar;
+        if (i == 0) {
+            i2 = 2131232318;
+        } else {
+            i2 = 2131232255;
+        }
+        setImageResource(i2);
+        if (i == 0) {
+            y4b y4bVar = new y4b(5);
+            this.c = y4bVar;
+            y4bVar.g();
+            y4bVar.L = false;
+            y4bVar.s = (byte) 4;
+            y4bVar.t = (byte) 4;
+            y4bVar.r = (byte) 2;
+            y4bVar.o = 0.1f;
+            y4bVar.c();
+        } else if (i == 2) {
+            this.f = 0.8f;
+            this.y.setColor(cyb.v0(null, cyb.U6, false));
+        } else if (i == 3) {
+            setScaleType(ImageView.ScaleType.CENTER);
+            setImageResource(2131232063);
+        } else if (i == 4) {
+            setScaleType(ImageView.ScaleType.CENTER);
+            setImageResource(2131232211);
+        }
+    }
+
+    public final void a() {
+        if (this.e && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
+            int i = this.n;
+            float[] fArr = this.b;
+            Color.colorToHSV(i, fArr);
+            fArr[1] = fArr[1] * 1.0f;
+            if (fArr[2] > 0.7f) {
+                fArr[2] = 0.7f;
+            }
+            int HSVToColor = Color.HSVToColor(fArr);
+            int i2 = cyb.X5;
+            yxb yxbVar = this.d;
+            int f = hp2.f(0.5f, HSVToColor, cyb.u0(i2, yxbVar));
+            int f2 = hp2.f(0.4f, HSVToColor, cyb.u0(i2, yxbVar));
+            if (this.w == null || this.r != f2 || this.s != f) {
+                if (this.J) {
+                    Paint paint = this.y;
+                    this.E = paint;
+                    paint.setAlpha(255);
+                    this.H = 0.0f;
+                }
+                this.y = new Paint(1);
+                this.r = f2;
+                this.s = f;
+                LinearGradient linearGradient = new LinearGradient(0.0f, getMeasuredHeight(), 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
+                this.w = linearGradient;
+                this.y.setShader(linearGradient);
+                invalidate();
+            }
+        }
+    }
+
+    public ImageReceiver getImageReceiver() {
+        return this.F;
     }
 
     @Override
-    public final void c(int i, View view) {
-        ud9 ud9Var;
-        byte b = this.a;
-        e eVar = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                bu8 bu8Var = (bu8) obj;
-                if (view instanceof pt8) {
-                    pt8 pt8Var = (pt8) view;
-                    PremiumPreviewFragment.w0(i2, pt8Var.f.a);
-                    bu8Var.t(new ot8(eVar, (int) pt8Var.f.a, false));
-                    return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        if (this.a != 0) {
+            a();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+        Paint paint = this.y;
+        if (paint != null && this.a != 2) {
+            paint.setShader(null);
+            this.y = null;
+        }
+        this.w = null;
+        this.J = false;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wt8.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.a == 0) {
+            this.x.rewind();
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            Path.Direction direction = Path.Direction.CW;
+            this.x.addCircle(rectF.width() / 2.0f, rectF.centerY(), rectF.width() / 2.0f, direction);
+            rectF.set((getMeasuredWidth() / 2.0f) + bm.M(2.5f), bm.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.O(0.2f), getMeasuredHeight());
+            this.x.addRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), direction);
+            this.x.close();
+            y4b y4bVar = this.c;
+            y4bVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            y4bVar.a.inset(bm.M(6.0f), bm.M(6.0f));
+            return;
+        }
+        a();
+    }
+
+    public void setAnimatedEmojiDrawable(qm qmVar) {
+        this.G = qmVar;
+        if (qmVar != null) {
+            this.I = true;
+            invalidate();
+        }
+    }
+
+    public void setBlendWithColor(Integer num) {
+        this.L = num;
+    }
+
+    public void setColor(int i) {
+        this.h = true;
+        Integer num = this.L;
+        if (num != null) {
+            i = cyb.s(i, num.intValue());
+        }
+        if (this.n != i) {
+            this.n = i;
+            byte b = this.a;
+            if (b != 0 && b != 2) {
+                a();
+            } else {
+                Paint paint = this.y;
+                if (paint != null) {
+                    paint.setColor(i);
                 }
-                return;
-            default:
-                i5a i5aVar = (i5a) obj;
-                ArrayList arrayList = i5aVar.r;
-                tc9 tc9Var = i5aVar.d;
-                if (i >= 0 && i < arrayList.size()) {
-                    if (!wkc.h(i2).p()) {
-                        new ot8(eVar, 24, true).show();
-                        return;
-                    }
-                    long j = ((f5a) arrayList.get(i)).a.h;
-                    if (i5aVar.h == j) {
-                        ud9Var = null;
-                    } else {
-                        ud9Var = ((f5a) arrayList.get(i)).a;
-                    }
-                    if (i5aVar.f(ud9Var)) {
-                        for (int i3 = 0; i3 < tc9Var.getChildCount(); i3++) {
-                            if (tc9Var.getChildAt(i3) == view) {
-                                float f = 50.0f;
-                                if (i3 <= 1) {
-                                    if (i3 == 0) {
-                                        f = 90.0f;
-                                    }
-                                    tc9Var.B0(-bm.M(f), 0, null);
-                                } else if (i3 >= tc9Var.getChildCount() - 2) {
-                                    if (i3 == tc9Var.getChildCount() - 1) {
-                                        f = 80.0f;
-                                    }
-                                    tc9Var.B0(bm.M(f), 0, null);
-                                }
-                            }
-                        }
-                        tc9Var.O(new j62((byte) 3));
-                        if (i5aVar.h == j) {
-                            i5aVar.h = 0L;
-                            return;
-                        }
-                        i5aVar.h = j;
-                        ((h5a) view).a(true, true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            invalidate();
+        }
+    }
+
+    public void setImageReceiver(ImageReceiver imageReceiver) {
+        this.F = imageReceiver;
+        if (imageReceiver != null) {
+            this.I = true;
+            invalidate();
+        }
+    }
+
+    public void setLocked(boolean z) {
+        int i;
+        if (this.a != 0) {
+            if (z) {
+                i = 2131232255;
+            } else {
+                i = 2131232259;
+            }
+            setImageResource(i);
         }
     }
 }

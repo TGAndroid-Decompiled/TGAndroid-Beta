@@ -26,6 +26,6 @@ public final class lr3 implements Executor {
 
     @Override
     public final String toString() {
-        return "DirectExecutor";
+        return "MoreExecutors.directExecutor()";
     }
 }

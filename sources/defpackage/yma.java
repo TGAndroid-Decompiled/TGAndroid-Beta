@@ -1,51 +1,77 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class yma implements View.OnTouchListener {
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class yma implements TextWatcher {
     public final byte a;
-    public final Rect b;
-    public final qna c;
+    public final tna b;
 
-    public yma(qna qnaVar, byte b) {
+    public yma(tna tnaVar, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.c = qnaVar;
-                this.b = new Rect();
+        this.b = tnaVar;
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                bm.f3(new zea(this, (byte) 4));
                 return;
             default:
-                this.c = qnaVar;
-                this.b = new Rect();
+                tna tnaVar = this.b;
+                lna lnaVar = tnaVar.B1;
+                wcb wcbVar = tnaVar.H1;
+                ou4 ou4Var = tnaVar.p2;
+                if (!TextUtils.isEmpty(ou4Var.r.getText())) {
+                    tnaVar.y0(false);
+                }
+                if (tnaVar.r2) {
+                    String obj = ou4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (wcbVar != null) {
+                            wcbVar.d.setText(hi6.M0(2131747813, null));
+                        }
+                    } else if (tnaVar.w1.getAdapter() != lnaVar) {
+                        int C0 = tnaVar.C0();
+                        wcbVar.d.setText(hi6.M0(2131747813, null));
+                        wcbVar.e(false, true);
+                        tnaVar.y0(false);
+                        lnaVar.f();
+                        if (C0 > 0) {
+                            tnaVar.y1.g1(0, -C0);
+                        }
+                    }
+                    qna qnaVar = tnaVar.D1;
+                    if (qnaVar != null) {
+                        qnaVar.E(obj);
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        o8 o8Var;
-        o8 o8Var2;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.a;
-        qna qnaVar = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0 && (o8Var = qnaVar.A2) != null && o8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        qnaVar.A2.d(true);
-                    }
-                }
-                return false;
-            default:
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = qnaVar.A2) != null && o8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        qnaVar.A2.d(true);
-                    }
-                }
-                return false;
-        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

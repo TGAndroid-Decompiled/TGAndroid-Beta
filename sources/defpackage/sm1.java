@@ -21,7 +21,7 @@ public final class sm1 implements Runnable {
         int i2;
         int i3;
         yd2 yd2Var;
-        xa7 messageObject;
+        ab7 messageObject;
         byte b = this.a;
         boolean z = this.c;
         gw1 gw1Var = this.b;
@@ -88,7 +88,7 @@ public final class sm1 implements Runnable {
                     for (int i4 = 0; i4 < childCount; i4++) {
                         View childAt = gw1Var.A0.getChildAt(i4);
                         if ((childAt instanceof yd2) && (messageObject = (yd2Var = (yd2) childAt).getMessageObject()) != null && messageObject.T(gw1Var.V3)) {
-                            yd2Var.N3(z ? 1 : 0, true, true);
+                            yd2Var.O3(z ? 1 : 0, true, true);
                         }
                     }
                 }

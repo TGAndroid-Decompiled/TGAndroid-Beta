@@ -1,5 +1,5 @@
 package defpackage;
-public final class tq extends ps4 {
+public final class tq extends rs4 {
     public final cr s;
     public final fr w;
 
@@ -10,7 +10,7 @@ public final class tq extends ps4 {
     }
 
     @Override
-    public final vta b() {
+    public final yta b() {
         return this.s;
     }
 

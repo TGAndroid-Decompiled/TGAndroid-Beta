@@ -48,17 +48,17 @@ public final class wm3 extends na {
             if (i5 != 7 && i5 != 8) {
                 this.g = dialog.pinned;
             } else {
-                ni7[] ni7VarArr = ij7.s1(i6).N;
+                qi7[] qi7VarArr = lj7.s1(i6).N;
                 if (ym3Var.h == 8) {
                     c = 1;
                 } else {
                     c = 0;
                 }
-                ni7 ni7Var = ni7VarArr[c];
-                this.g = (ni7Var == null || ni7Var.j.indexOfKey(dialog.id) < 0) ? false : z;
+                qi7 qi7Var = qi7VarArr[c];
+                this.g = (qi7Var == null || qi7Var.j.indexOfKey(dialog.id) < 0) ? false : z;
             }
             this.h = dialog.isFolder;
-            this.f = ij7.s1(i6).v2(dialog.id);
+            this.f = lj7.s1(i6).v2(dialog.id);
         }
     }
 

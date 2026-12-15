@@ -1,17 +1,34 @@
 package defpackage;
-public final class n1f implements cz7 {
-    public static final n1f a = new Object();
+public final class n1f extends the {
+    private static final n1f zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
     static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
+        ?? theVar = new the();
+        zzb = theVar;
+        the.k(n1f.class, theVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new vfe(zzb);
+                }
+                return new the();
+            }
+            return new lqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

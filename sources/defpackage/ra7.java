@@ -1,19 +1,10 @@
 package defpackage;
-public final class ra7 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public yd2 m;
-    public float n;
-    public boolean o;
-    public boolean p;
+
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class ra7 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(cyb.i2.linkColor);
+    }
 }

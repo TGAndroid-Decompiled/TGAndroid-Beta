@@ -1,60 +1,73 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Build;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class ae5 extends FrameLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final sf5 e;
+public final class ae5 extends lx3 {
+    public final uf5 d0;
 
-    public ae5(sf5 sf5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.e = sf5Var;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public ae5(uf5 uf5Var, LaunchActivity launchActivity, bf5 bf5Var, e eVar, yxb yxbVar) {
+        super(launchActivity, bf5Var, eVar, 5, true, yxbVar);
+        this.d0 = uf5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        sf5 sf5Var = this.e;
-        be5 be5Var = sf5Var.u1;
-        float y = be5Var.getY() + be5Var.getMeasuredHeight();
-        ob4 ob4Var = sf5Var.m5;
-        RectF rectF = this.a;
-        rectF.set(0.0f, y - ob4Var.f, getMeasuredWidth(), getMeasuredHeight());
-        RectF rectF2 = this.b;
-        rectF2.set(0.0f, be5Var.getY() + be5Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        float y2 = be5Var.getY() + be5Var.getMeasuredHeight();
-        RectF rectF3 = this.c;
-        rectF3.set(0.0f, (be5Var.getY() + be5Var.getMeasuredHeight()) - ob4Var.f, getMeasuredWidth(), y2);
-        int i = Build.VERSION.SDK_INT;
-        Paint paint = this.d;
-        if (i >= 29 && sf5Var.C4 != null && canvas.isHardwareAccelerated()) {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF, paint);
+    public final void C() {
+        this.d0.b.requestApplyInsets();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == getEditText()) {
             canvas.save();
-            canvas.clipRect(rectF);
-            canvas.translate(-getX(), -getY());
-            float f = sf5Var.D4;
-            canvas.scale(f, f);
-            canvas.drawRenderNode(sf5Var.C4);
+            uf5 uf5Var = this.d0;
+            uf5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - uf5Var.m5.f);
+            boolean drawChild = super.drawChild(canvas, view, j);
             canvas.restore();
-            paint.setColor(234881023);
-            canvas.drawRect(rectF2, paint);
-        } else {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF3, paint);
-            paint.setColor(hp2.k(234881023, -14933463));
-            canvas.drawRect(rectF2, paint);
+            return drawChild;
         }
-        super.dispatchDraw(canvas);
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        o54 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        qb4 qb4Var = this.d0.m5;
+        if (qb4Var.f == 0.0f) {
+            qb4Var.c(getMeasuredHeight());
+        } else {
+            qb4Var.a(getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void r() {
+        int i;
+        if (this.e) {
+            i = Math.max(0, getEmojiPadding());
+        } else if (this.N) {
+            i = Math.max(0, getKeyboardHeight());
+        } else {
+            i = 0;
+        }
+        vdd vddVar = this.d0.s3;
+        if (i > 0) {
+            vddVar.g(i);
+        } else {
+            vddVar.i(false);
+        }
     }
 }

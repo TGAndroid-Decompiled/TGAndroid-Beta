@@ -1,28 +1,17 @@
 package defpackage;
+public final class rfe implements fz7 {
+    public static final rfe a = new Object();
 
-import java.lang.ref.WeakReference;
-public final class rfe extends WeakReference {
-    public final int a;
-
-    public rfe(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == rfe.class) {
-            if (this == obj) {
-                return true;
-            }
-            rfe rfeVar = (rfe) obj;
-            if (this.a == rfeVar.a && get() == rfeVar.get()) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw new ClassCastException();
     }
 }

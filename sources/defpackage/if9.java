@@ -1,28 +1,46 @@
 package defpackage;
-public abstract class if9 extends zf9 {
-    public boolean E(ag9 ag9Var) {
-        return true;
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class if9 extends Drawable {
+    public int a = 255;
+    public final View b;
+    public final vmc c;
+    public final RectF d;
+    public final float e;
+    public final float f;
+
+    public if9(View view, vmc vmcVar, RectF rectF, float f, float f2) {
+        this.b = view;
+        this.c = vmcVar;
+        this.d = rectF;
+        this.e = f;
+        this.f = f2;
     }
 
-    public String F(int i) {
-        return null;
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        this.c.j(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
+        canvas.restore();
     }
 
-    public void G(ag9 ag9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
+    @Override
+    public final int getOpacity() {
+        return -3;
     }
 
-    public float H(ag9 ag9Var) {
-        return ag9Var.computeVerticalScrollOffset() / ((e() * ag9Var.getChildAt(0).getMeasuredHeight()) - ag9Var.getMeasuredHeight());
+    @Override
+    public final void setAlpha(int i) {
+        this.a = i;
     }
 
-    public void I() {
-    }
-
-    public void J(ag9 ag9Var) {
-    }
-
-    public void K() {
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

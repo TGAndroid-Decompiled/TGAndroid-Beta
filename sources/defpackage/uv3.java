@@ -1,21 +1,6 @@
 package defpackage;
-public enum uv3 implements ek {
-    ED256(-260),
-    ED512(-261),
-    ED25519(-8),
-    ES256(-7),
-    ECDH_HKDF_256(-25),
-    ES384(-35),
-    ES512(-36);
-    
-    public final short a;
 
-    uv3(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
-    }
+import android.content.Context;
+public interface uv3 {
+    ae0 a(Context context, String str, tv3 tv3Var);
 }

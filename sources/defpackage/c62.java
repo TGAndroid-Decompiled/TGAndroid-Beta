@@ -16,7 +16,7 @@ public final class c62 implements fw2 {
         i62 i62Var = this.b;
         switch (b) {
             case 0:
-                i62Var.i0((q65) obj);
+                i62Var.i0((s65) obj);
                 return;
             default:
                 i62Var.p0((Location) obj);

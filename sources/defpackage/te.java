@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.time.LocalDate;
 import j$.time.ZoneOffset;
-public final class te implements hy7, lf9, pe6, ew2 {
+public final class te implements ky7, of9, re6, ew2 {
     public final byte a;
     public final int b;
 
@@ -15,19 +15,19 @@ public final class te implements hy7, lf9, pe6, ew2 {
     public final void accept(Object obj) {
         byte b = this.a;
         int i = this.b;
-        fp8 fp8Var = (fp8) obj;
+        ip8 ip8Var = (ip8) obj;
         switch (b) {
             case 6:
-                fp8Var.e0(i);
+                ip8Var.e0(i);
                 return;
             case 7:
-                fp8Var.K(i);
+                ip8Var.K(i);
                 return;
             case 8:
-                fp8Var.n0(i);
+                ip8Var.n0(i);
                 return;
             default:
-                fp8Var.I0(i);
+                ip8Var.I0(i);
                 return;
         }
     }
@@ -44,15 +44,15 @@ public final class te implements hy7, lf9, pe6, ew2 {
                 return String.format("%02d", Integer.valueOf(i));
             default:
                 if (i == 0) {
-                    return fi6.M0(2131748249, null);
+                    return hi6.M0(2131748249, null);
                 }
                 LocalDate plusDays = LocalDate.now().plusDays(i);
                 int year = plusDays.getYear();
                 long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
                 if (year == i2) {
-                    return fi6.D0().z0().format(epochMilli) + ", " + fi6.D0().v0().format(epochMilli);
+                    return hi6.D0().z0().format(epochMilli) + ", " + hi6.D0().v0().format(epochMilli);
                 }
-                return fi6.D0().x0().format(epochMilli);
+                return hi6.D0().x0().format(epochMilli);
         }
     }
 
@@ -60,13 +60,13 @@ public final class te implements hy7, lf9, pe6, ew2 {
     public final void invoke(Object obj) {
         byte b = this.a;
         int i = this.b;
-        so8 so8Var = (so8) obj;
+        vo8 vo8Var = (vo8) obj;
         switch (b) {
             case 3:
-                so8Var.g(i);
+                vo8Var.g(i);
                 return;
             default:
-                so8Var.e(i);
+                vo8Var.e(i);
                 return;
         }
     }

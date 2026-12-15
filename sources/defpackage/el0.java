@@ -1,16 +1,16 @@
 package defpackage;
 public final class el0 {
-    public final hr5 a;
+    public final jr5 a;
 
-    public el0(hr5 hr5Var, byte b) {
+    public el0(jr5 jr5Var, byte b) {
         switch (b) {
             case 1:
-                z6f.h(hr5Var);
-                this.a = hr5Var;
+                j7f.h(jr5Var);
+                this.a = jr5Var;
                 return;
             default:
-                z6f.h(hr5Var);
-                this.a = hr5Var;
+                j7f.h(jr5Var);
+                this.a = jr5Var;
                 return;
         }
     }

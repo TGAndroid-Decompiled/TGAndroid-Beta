@@ -1,17 +1,16 @@
 package defpackage;
-public final class qfe implements cz7 {
-    public static final qfe a = new Object();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
-    }
+public final class qfe extends shf {
+    public final byte a;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final void a(Exception exc) {
+        switch (this.a) {
+            case 0:
+                exc.printStackTrace();
+                return;
+            default:
+                exc.printStackTrace();
+                return;
         }
-        throw new ClassCastException();
     }
 }

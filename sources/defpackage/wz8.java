@@ -1,15 +1,23 @@
 package defpackage;
-public final class wz8 extends lj6 {
-    public final byte X0;
+public final class wz8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public wz8(int i, byte b) {
-        super(i);
-        this.X0 = b;
+    public wz8(xz8 xz8Var, to6 to6Var, int i) {
+        this.a = (byte) 0;
+        this.b = xz8Var;
+        this.c = to6Var;
     }
 
     @Override
-    public final boolean k0() {
-        byte b = this.X0;
-        return true;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz8.run():void");
+    }
+
+    public wz8(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

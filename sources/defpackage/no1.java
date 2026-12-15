@@ -1,5 +1,5 @@
 package defpackage;
-public final class no1 implements qmc {
+public final class no1 implements xmc {
     public final byte a;
     public final long b;
     public final long c;

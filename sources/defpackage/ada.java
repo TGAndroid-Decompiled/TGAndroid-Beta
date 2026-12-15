@@ -1,7 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class ada {
-    public TL_stories.StoryItem a;
-    public xfb b;
+import android.content.Context;
+public final class ada extends xca {
+    public final bda d0;
+
+    public ada(bda bdaVar, nmb nmbVar, Context context, lca lcaVar, hp9 hp9Var) {
+        super(nmbVar, context, lcaVar, hp9Var);
+        this.d0 = bdaVar;
+    }
 }

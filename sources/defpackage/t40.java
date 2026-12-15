@@ -18,16 +18,16 @@ public final class t40 implements Runnable {
                 kc3 kc3Var = this.c;
                 synchronized (kc3Var) {
                 }
-                String str = gmc.a;
-                zc3 zc3Var = ((j94) ((x40) vj2Var.c)).a.s;
-                ok R = zc3Var.R((w57) zc3Var.d.e);
+                String str = nmc.a;
+                zc3 zc3Var = ((l94) ((x40) vj2Var.c)).a.s;
+                ok R = zc3Var.R((z57) zc3Var.d.e);
                 zc3Var.V(R, 1013, new vc3(R, kc3Var, (byte) 15));
                 return;
             default:
                 vj2 vj2Var2 = this.b;
                 kc3 kc3Var2 = this.c;
-                String str2 = gmc.a;
-                zc3 zc3Var2 = ((j94) ((x40) vj2Var2.c)).a.s;
+                String str2 = nmc.a;
+                zc3 zc3Var2 = ((l94) ((x40) vj2Var2.c)).a.s;
                 ok U = zc3Var2.U();
                 zc3Var2.V(U, 1007, new vc3(U, kc3Var2, (byte) 10));
                 return;

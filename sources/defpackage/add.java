@@ -1,31 +1,55 @@
 package defpackage;
 
 import android.view.WindowInsets;
-public final class add extends zcd {
-    public static final edd s;
+public class add extends ddd {
+    public final WindowInsets.Builder c;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = edd.h(null, windowInsets);
-    }
-
-    public add(edd eddVar, WindowInsets windowInsets) {
-        super(eddVar, windowInsets);
-    }
-
-    @Override
-    public sw5 f(int i) {
-        return sw5.c(this.c.getInsets(ddd.a(i)));
+    public add(ndd nddVar) {
+        super(nddVar);
+        WindowInsets.Builder h;
+        WindowInsets g = nddVar.g();
+        if (g != null) {
+            h = iw1.i(g);
+        } else {
+            h = iw1.h();
+        }
+        this.c = h;
     }
 
     @Override
-    public sw5 g(int i) {
-        return sw5.c(this.c.getInsetsIgnoringVisibility(ddd.a(i)));
+    public ndd b() {
+        a();
+        ndd h = ndd.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
     }
 
     @Override
-    public boolean p(int i) {
-        return this.c.isVisible(ddd.a(i));
+    public void e(uw5 uw5Var) {
+        this.c.setMandatorySystemGestureInsets(uw5Var.d());
+    }
+
+    @Override
+    public void f(uw5 uw5Var) {
+        this.c.setStableInsets(uw5Var.d());
+    }
+
+    @Override
+    public void g(uw5 uw5Var) {
+        this.c.setSystemGestureInsets(uw5Var.d());
+    }
+
+    @Override
+    public void h(uw5 uw5Var) {
+        this.c.setSystemWindowInsets(uw5Var.d());
+    }
+
+    @Override
+    public void i(uw5 uw5Var) {
+        this.c.setTappableElementInsets(uw5Var.d());
+    }
+
+    public add() {
+        this.c = iw1.h();
     }
 }

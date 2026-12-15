@@ -1,35 +1,38 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
-public abstract class tk5 {
-    private static volatile Choreographer choreographer;
+import java.util.LinkedHashMap;
+public final class tk5 implements ds3 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        Object xm9Var;
-        try {
-            xm9Var = new sk5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            xm9Var = new xm9(th);
-        }
-        if (xm9Var instanceof xm9) {
-            xm9Var = null;
-        }
-        sk5 sk5Var = (sk5) xm9Var;
+    public tk5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-            invoke.getClass();
-            return (Handler) invoke;
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (NoSuchMethodException unused) {
-            return new Handler(looper);
+    @Override
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                ((uk5) this.b).c.removeCallbacks((v2c) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                op7 op7Var = (op7) this.c;
+                synchronized (pp7.b) {
+                    LinkedHashMap linkedHashMap = pp7.c;
+                    pp7 pp7Var = (pp7) linkedHashMap.get(str);
+                    if (pp7Var != null) {
+                        pp7Var.a.remove(op7Var);
+                        if (pp7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            pp7Var.stopWatching();
+                        }
+                    }
+                }
+                return;
         }
     }
 }

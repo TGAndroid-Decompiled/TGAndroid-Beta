@@ -1,32 +1,26 @@
 package defpackage;
-public final class psb {
-    public final int a;
-    public final int b;
+public final class psb extends tsb {
+    public int d;
 
-    public psb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final int a(ctb ctbVar, vsb vsbVar, osb osbVar, int i, boolean z) {
+        return Math.max(0, this.a - osbVar.a(vsbVar, i));
     }
 
-    public final int a() {
-        return this.b - this.a;
+    @Override
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || psb.class != obj.getClass()) {
-            return false;
-        }
-        psb psbVar = (psb) obj;
-        if (this.b == psbVar.b && this.a == psbVar.a) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void c() {
+        super.c();
+        this.d = Integer.MIN_VALUE;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
     }
 }

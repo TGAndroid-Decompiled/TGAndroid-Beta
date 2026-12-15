@@ -1,36 +1,66 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class j34 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final m54 c;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
+public final class j34 extends hgc {
+    public final o54 b;
 
-    public j34(m54 m54Var, boolean z, byte b) {
-        this.a = b;
-        this.c = m54Var;
-        this.b = z;
+    public j34(o54 o54Var) {
+        this.b = o54Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        m54 m54Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    m54Var.y.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    m54Var.E.setVisibility(4);
-                    return;
-                }
-                return;
+    public final boolean a() {
+        return this.b.u1.b();
+    }
+
+    @Override
+    public final String[] b() {
+        return this.b.X0;
+    }
+
+    @Override
+    public final boolean c() {
+        return this.b.u1.c();
+    }
+
+    @Override
+    public final boolean d(agc agcVar, MotionEvent motionEvent) {
+        iz2 e = iz2.e();
+        o54 o54Var = this.b;
+        o54Var.getMeasuredHeight();
+        return e.h(motionEvent, agcVar, o54Var.h2, o54Var.a2);
+    }
+
+    @Override
+    public final boolean e(agc agcVar, gc9 gc9Var, MotionEvent motionEvent) {
+        iz2 e = iz2.e();
+        o54 o54Var = this.b;
+        o54Var.getMeasuredHeight();
+        return e.i(motionEvent, agcVar, gc9Var, o54Var.h2, o54Var.a2);
+    }
+
+    @Override
+    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
+        this.b.u1.x(null, document, null, obj, null, z, i);
+    }
+
+    @Override
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        o54 o54Var = this.b;
+        o54Var.u1.q(stickerSetCovered);
+        if (z) {
+            o54Var.Y(true);
         }
+    }
+
+    @Override
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        this.b.u1.i(stickerSetCovered);
+    }
+
+    @Override
+    public final void i(String[] strArr) {
+        this.b.X0 = strArr;
     }
 }

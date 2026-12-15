@@ -1,17 +1,11 @@
 package defpackage;
-public final class u4e implements cz7 {
-    public static final u4e a = new Object();
-
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+public abstract class u4e implements qy0 {
+    @Override
+    public boolean b() {
+        return true;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void a() {
     }
 }

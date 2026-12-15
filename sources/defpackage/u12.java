@@ -7,12 +7,12 @@ import android.graphics.RectF;
 import android.widget.FrameLayout;
 public final class u12 extends FrameLayout {
     private final Path a;
-    public final jp3 b;
+    public final lp3 b;
 
     public u12(Context context) {
         super(context);
         this.a = new Path();
-        this.b = new jp3((byte) 8);
+        this.b = new lp3((byte) 8);
     }
 
     @Override
@@ -28,10 +28,10 @@ public final class u12 extends FrameLayout {
         canvas.saveLayerAlpha(rectF, 255, 31);
         super.dispatchDraw(canvas);
         rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), bm.M(6.0f) + getPaddingTop());
-        jp3 jp3Var = this.b;
-        jp3Var.q(canvas, rectF, 1, 1.0f);
+        lp3 lp3Var = this.b;
+        lp3Var.q(canvas, rectF, 1, 1.0f);
         rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - bm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        jp3Var.q(canvas, rectF, 3, 1.0f);
+        lp3Var.q(canvas, rectF, 3, 1.0f);
         canvas.restore();
         canvas.restore();
     }

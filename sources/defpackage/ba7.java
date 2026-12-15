@@ -1,32 +1,44 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class ba7 extends ag9 {
-    public final ArrayList g3;
-    public final ArrayList h3;
-    public final ArrayList i3;
-    public final ArrayList j3;
-    public final ArrayList k3;
-    public final f58 l3;
+public final class ba7 extends View {
+    public final ArrayList a;
+    public final int b;
+    public final ViewGroup c;
+    public final f86 d;
 
-    public ba7(f58 f58Var, Context context, fa7 fa7Var) {
-        super(context, fa7Var);
-        this.l3 = f58Var;
-        this.g3 = new ArrayList();
-        this.h3 = new ArrayList();
-        this.i3 = new ArrayList();
-        this.j3 = new ArrayList();
-        this.k3 = new ArrayList(10);
+    public ba7(ViewGroup viewGroup, int i) {
+        super(viewGroup.getContext());
+        this.a = new ArrayList();
+        this.d = new f86(this, (byte) 29);
+        this.c = viewGroup;
+        this.b = i;
+    }
+
+    public final void a() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        f86 f86Var = this.d;
+        int i = this.b;
+        if (isEmpty && getVisibility() != 8) {
+            rv7.f(i).e.remove(f86Var);
+            rv7.f(i).d(f86Var);
+        } else if (!arrayList.isEmpty() && getVisibility() != 0) {
+            rv7.f(i).e.remove(f86Var);
+            setVisibility(0);
+        }
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ba7.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(android.graphics.Canvas r19, android.view.View r20, long r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ba7.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
+    public final void onDraw(Canvas canvas) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((aa7) arrayList.get(i)).a(canvas);
+            }
+        }
     }
 }

@@ -1,153 +1,149 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class cq7 extends FrameLayout {
-    public final FrameLayout a;
-    public final View b;
-    public final ImageView c;
-    public final op0 d;
-    public boolean e;
-    public ValueAnimator f;
+import android.os.Looper;
+import java.util.Map;
+public class cq7 {
+    public static final Object k = new Object();
+    public final Object a = new Object();
+    public final l1a b = new l1a();
+    public int c = 0;
+    public boolean d;
+    public volatile Object e;
+    public volatile Object f;
+    public int g;
     public boolean h;
-    public float n;
-    public ValueAnimator r;
+    public boolean i;
+    public final dx3 j;
 
-    public cq7(Context context, km0 km0Var) {
-        super(context);
-        h9f.a(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        nnb nnbVar = new nnb();
-        nnbVar.a = km0Var;
-        nnbVar.a();
-        nnbVar.g.setColor(-14670806);
-        nnbVar.invalidateSelf();
-        nnbVar.f = bm.M(1.0f);
-        frameLayout.setBackground(nnbVar);
-        addView(frameLayout, x2f.e(40, 40, 17));
-        View view = new View(context);
-        this.b = view;
-        view.setBackground(vxb.H(bm.M(40.0f), -13522392));
-        frameLayout.addView(view, x2f.e(38, 38, 17));
-        view.setAlpha(0.0f);
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
-        op0 op0Var = new op0(context);
-        this.d = op0Var;
-        addView(op0Var, x2f.e(42, 42, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.75f);
-        imageView.setScaleY(0.75f);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, x2f.e(40, 40, 17));
-        b(false, false);
+    public cq7() {
+        Object obj = k;
+        this.f = obj;
+        this.j = new dx3(this, (byte) 23);
+        this.e = obj;
+        this.g = -1;
     }
 
-    public final void a(boolean z, boolean z2) {
-        int i;
-        if (this.e == z && z2) {
+    public static void a(String str) {
+        ws.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
             return;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        boolean z3 = true;
-        float f = 1.0f;
-        op0 op0Var = this.d;
-        if (!z2) {
-            if (z) {
-                f = 0.0f;
+        prb.b(io4.x("Cannot invoke ", str, " on a background thread"));
+    }
+
+    public final void b(kg6 kg6Var) {
+        if (kg6Var.b) {
+            if (!kg6Var.e()) {
+                kg6Var.a(false);
+                return;
             }
-            op0Var.setAlpha(f);
-            if (z) {
-                i = 8;
+            int i = kg6Var.c;
+            int i2 = this.g;
+            if (i >= i2) {
+                return;
+            }
+            kg6Var.c = i2;
+            kg6Var.a.A2(this.e);
+        }
+    }
+
+    public final void c(kg6 kg6Var) {
+        if (this.h) {
+            this.i = true;
+            return;
+        }
+        this.h = true;
+        do {
+            this.i = false;
+            if (kg6Var != null) {
+                b(kg6Var);
+                kg6Var = null;
             } else {
-                i = 0;
+                l1a l1aVar = this.b;
+                j1a j1aVar = new j1a(l1aVar);
+                l1aVar.c.put(j1aVar, Boolean.FALSE);
+                while (j1aVar.hasNext()) {
+                    b((kg6) ((Map.Entry) j1aVar.next()).getValue());
+                    if (this.i) {
+                        break;
+                    }
+                }
             }
-            op0Var.setVisibility(i);
-        } else {
-            op0Var.setVisibility(0);
-            float alpha = op0Var.getAlpha();
-            if (z) {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new bq7(this, (byte) 0));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(f73.h);
-            this.f.start();
-        }
-        if (!this.h && z) {
-            z3 = false;
-        }
-        c(z3, z2);
+        } while (this.i);
+        this.h = false;
     }
 
-    public final void b(boolean z, boolean z2) {
-        boolean z3;
-        this.h = z;
-        int i = 2131232441;
-        ImageView imageView = this.c;
-        if (!z2) {
-            if (z) {
-                i = 2131232437;
+    public final void d(x96 x96Var, iz7 iz7Var) {
+        Object obj;
+        a("observe");
+        if (x96Var.m().b != o96.a) {
+            jg6 jg6Var = new jg6(this, x96Var, iz7Var);
+            l1a l1aVar = this.b;
+            i1a h = l1aVar.h(iz7Var);
+            if (h != null) {
+                obj = h.b;
+            } else {
+                i1a i1aVar = new i1a(iz7Var, jg6Var);
+                l1aVar.d++;
+                i1a i1aVar2 = l1aVar.b;
+                if (i1aVar2 == null) {
+                    l1aVar.a = i1aVar;
+                    l1aVar.b = i1aVar;
+                } else {
+                    i1aVar2.c = i1aVar;
+                    i1aVar.d = i1aVar2;
+                    l1aVar.b = i1aVar;
+                }
+                obj = null;
             }
-            bm.O3(imageView, i);
-        } else {
-            if (z) {
-                i = 2131232437;
+            kg6 kg6Var = (kg6) obj;
+            if (kg6Var != null) {
+                if (kg6Var.d(x96Var)) {
+                    return;
+                }
+                gi6.j("Cannot add the same observer with different lifecycles");
+                return;
             }
-            imageView.setImageResource(i);
+            x96Var.m().a(jg6Var);
         }
-        if (!z && this.e) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        c(z3, z2);
     }
 
-    public final void c(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
-        }
-        float f = 0.0f;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
+    public final void g(Object obj) {
+        boolean z;
+        synchronized (this.a) {
+            if (this.f == k) {
+                z = true;
+            } else {
+                z = false;
             }
-            this.n = f;
-            View view = this.b;
-            view.setAlpha(1.0f - f);
-            view.setScaleX(1.0f - this.n);
-            view.setScaleY(1.0f - this.n);
-            this.c.setColorFilter(new PorterDuffColorFilter(hp2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
+            this.f = obj;
+        }
+        if (!z) {
             return;
         }
-        float f2 = this.n;
-        if (z) {
-            f = 1.0f;
+        ws.a().b(this.j);
+    }
+
+    public void h(iz7 iz7Var) {
+        a("removeObserver");
+        kg6 kg6Var = (kg6) this.b.i(iz7Var);
+        if (kg6Var == null) {
+            return;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.r = ofFloat;
-        ofFloat.addUpdateListener(new bq7(this, (byte) 1));
-        this.r.setInterpolator(f73.h);
-        this.r.setDuration(420L);
-        this.r.start();
+        kg6Var.c();
+        kg6Var.a(false);
+    }
+
+    public final void i(Object obj) {
+        a("setValue");
+        this.g++;
+        this.e = obj;
+        c(null);
+    }
+
+    public void e() {
+    }
+
+    public void f() {
     }
 }

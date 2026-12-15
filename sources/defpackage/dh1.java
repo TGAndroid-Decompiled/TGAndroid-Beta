@@ -21,11 +21,11 @@ public final class dh1 implements im1 {
         if (j < 0) {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", -j);
-            if (ij7.s1(ih1.o0(ih1Var)).C(bundle, ih1Var, null, null)) {
+            if (lj7.s1(ih1.o0(ih1Var)).C(bundle, ih1Var, null, null)) {
                 ih1Var.presentFragment(new gw1(bundle), true);
             }
-        } else if (j != wkc.h(ih1.p0(ih1Var)).e()) {
-            Bundle k = a37.k(j, "user_id");
+        } else if (j != dlc.h(ih1.p0(ih1Var)).e()) {
+            Bundle k = d37.k(j, "user_id");
             ih1Var.K0(k, j);
             ProfileActivity profileActivity = new ProfileActivity(k, null);
             profileActivity.J3(0);
@@ -74,7 +74,7 @@ public final class dh1 implements im1 {
     @Override
     public final void s(lm1 lm1Var) {
         ih1 ih1Var = this.a.n;
-        xa7 messageObject = lm1Var.getMessageObject();
+        ab7 messageObject = lm1Var.getMessageObject();
         if (messageObject.D == 22) {
             ij1 ij1Var = new ij1(a());
             ij1Var.m0 = ih1Var;
@@ -82,9 +82,9 @@ public final class dh1 implements im1 {
             return;
         }
         PhotoViewer.r0().T1(null, ih1Var, null);
-        TLRPC.PhotoSize x = uf4.x(messageObject.p0, 640, false, null, false);
+        TLRPC.PhotoSize x = wf4.x(messageObject.p0, 640, false, null, false);
         if (x != null) {
-            PhotoViewer.r0().k1(x.location, qt5.i(x, messageObject.k.action.photo), ih1Var.D0);
+            PhotoViewer.r0().k1(x.location, st5.i(x, messageObject.k.action.photo), ih1Var.D0);
             return;
         }
         PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, ih1Var.D0);

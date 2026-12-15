@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class sq5 implements uq5 {
-    public IBinder a;
+import android.os.IInterface;
+public interface sq5 extends IInterface {
+    void g(int i);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void i(int i);
+
+    void j(mo8 mo8Var);
 }

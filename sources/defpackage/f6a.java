@@ -1,9 +1,8 @@
 package defpackage;
-public final class f6a {
-    public final byte a;
-    public byte b;
+public interface f6a {
+    void finish();
 
-    public f6a(int i) {
-        this.a = i;
-    }
+    void h(float f);
+
+    void w(ki3 ki3Var);
 }

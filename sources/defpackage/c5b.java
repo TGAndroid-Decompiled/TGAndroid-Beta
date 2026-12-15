@@ -1,41 +1,39 @@
 package defpackage;
+public final class c5b {
+    public aj7 a;
+    public yxb b;
+    public int c;
+    public int d;
+    public float e;
 
-import java.util.ArrayList;
-public final class c5b implements Runnable {
-    public final byte a;
-    public final d5b b;
-
-    public c5b(d5b d5bVar, byte b) {
-        this.a = b;
-        this.b = d5bVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        d5b d5bVar = this.b;
-        switch (b) {
-            case 0:
-                d5bVar.r = false;
-                d5bVar.invalidate();
-                d5bVar.a();
-                d5bVar.c();
-                return;
-            case 1:
-                d5bVar.invalidate();
-                return;
-            default:
-                d5bVar.setMessageCell(null);
-                ArrayList arrayList = d5bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((ab9) obj).y(true);
-                }
-                arrayList.clear();
-                return;
+    public final void a(aj7 aj7Var) {
+        int a;
+        int i;
+        this.a = aj7Var;
+        if (aj7Var == null) {
+            this.c = cyb.u0(cyb.u8, this.b);
+            this.d = cyb.u0(cyb.m8, this.b);
+            this.c = hp2.f(this.e, this.c, 603979776);
+            this.d = hp2.f(this.e, this.d, -1);
+            return;
         }
+        int c = aj7Var.c(cyb.I.o());
+        int d = aj7Var.d(cyb.I.o());
+        yxb yxbVar = this.b;
+        int f = hp2.f(0.75f, d, c);
+        if (bm.B(f) > 0.721f) {
+            a = cyb.u0(cyb.p6, yxbVar);
+        } else {
+            a = cyb.a(0.08f, -0.08f, f);
+        }
+        this.c = a;
+        if (bm.B(a) > 0.721f) {
+            i = -16777216;
+        } else {
+            i = -1;
+        }
+        this.d = i;
+        this.c = hp2.f(this.e, this.c, 603979776);
+        this.d = hp2.f(this.e, this.d, -1);
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import sun.misc.Unsafe;
-public final class gj2 extends t16 {
+public final class gj2 extends v16 {
     public final jc1 e;
 
     public gj2(jc1 jc1Var) {
@@ -17,31 +17,31 @@ public final class gj2 extends t16 {
     public final void l(Throwable th) {
         Unsafe unsafe;
         Unsafe unsafe2;
-        d26 j = j();
+        f26 j = j();
         jc1 jc1Var = this.e;
         Throwable p = jc1Var.p(j);
         if (jc1Var.w()) {
-            vr3 vr3Var = (vr3) jc1Var.d;
-            long j2 = vr3.n;
+            xr3 xr3Var = (xr3) jc1Var.d;
+            long j2 = xr3.n;
             loop0: while (true) {
-                Object objectVolatile = cy.a.getObjectVolatile(vr3Var, j2);
-                vk9 vk9Var = ohc.b;
-                if (by5.a(objectVolatile, vk9Var)) {
+                Object objectVolatile = cy.a.getObjectVolatile(xr3Var, j2);
+                yk9 yk9Var = vhc.b;
+                if (dy5.a(objectVolatile, yk9Var)) {
                     do {
                         unsafe = cy.a;
-                        if (unsafe.compareAndSwapObject(vr3Var, vr3.n, vk9Var, p)) {
+                        if (unsafe.compareAndSwapObject(xr3Var, xr3.n, yk9Var, p)) {
                             return;
                         }
-                    } while (unsafe.getObjectVolatile(vr3Var, j2) == vk9Var);
+                    } while (unsafe.getObjectVolatile(xr3Var, j2) == yk9Var);
                 } else if (objectVolatile instanceof Throwable) {
                     return;
                 } else {
                     do {
                         unsafe2 = cy.a;
-                        if (unsafe2.compareAndSwapObject(vr3Var, vr3.n, objectVolatile, (Object) null)) {
+                        if (unsafe2.compareAndSwapObject(xr3Var, xr3.n, objectVolatile, (Object) null)) {
                             break loop0;
                         }
-                    } while (unsafe2.getObjectVolatile(vr3Var, j2) == objectVolatile);
+                    } while (unsafe2.getObjectVolatile(xr3Var, j2) == objectVolatile);
                 }
             }
         }

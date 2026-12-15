@@ -7,17 +7,17 @@ import android.graphics.drawable.Drawable;
 import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.widget.ToggleButton;
-public final class as extends ToggleButton implements a3c {
-    public final oy4 a;
+public final class as extends ToggleButton implements i3c {
+    public final qy4 a;
     public final pr b;
     public iq c;
 
     public as(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 16842827);
-        c1c.a(getContext(), this);
-        oy4 oy4Var = new oy4(this);
-        this.a = oy4Var;
-        oy4Var.h(attributeSet, 16842827);
+        j1c.a(getContext(), this);
+        qy4 qy4Var = new qy4(this);
+        this.a = qy4Var;
+        qy4Var.h(attributeSet, 16842827);
         pr prVar = new pr(this);
         this.b = prVar;
         prVar.f(attributeSet, 16842827);
@@ -37,9 +37,9 @@ public final class as extends ToggleButton implements a3c {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.b();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.b();
         }
         pr prVar = this.b;
         if (prVar != null) {
@@ -48,17 +48,17 @@ public final class as extends ToggleButton implements a3c {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            return oy4Var.f();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            return qy4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            return oy4Var.g();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            return qy4Var.g();
         }
         return null;
     }
@@ -80,18 +80,18 @@ public final class as extends ToggleButton implements a3c {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.i();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.j(i);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.j(i);
         }
     }
 
@@ -119,20 +119,20 @@ public final class as extends ToggleButton implements a3c {
 
     @Override
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((zue) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((jve) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.p(colorStateList);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.q(mode);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.q(mode);
         }
     }
 

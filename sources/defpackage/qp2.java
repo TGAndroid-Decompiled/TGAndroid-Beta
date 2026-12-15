@@ -9,7 +9,7 @@ public abstract class qp2 {
     static {
         Map map;
         try {
-            Field declaredField = ko5.class.getDeclaredField("a");
+            Field declaredField = mo5.class.getDeclaredField("a");
             declaredField.setAccessible(true);
             map = (Map) declaredField.get(null);
         } catch (Throwable th) {

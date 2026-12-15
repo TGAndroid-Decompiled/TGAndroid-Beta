@@ -1,14 +1,11 @@
 package defpackage;
 public final class eyc {
-    public static final String b;
-    public final String a;
+    public String a;
+    public long b;
+    public long c = -1;
 
-    static {
-        String str = gmc.a;
-        b = "0";
-    }
-
-    public eyc(String str) {
+    public eyc(String str, long j) {
         this.a = str;
+        this.b = j;
     }
 }

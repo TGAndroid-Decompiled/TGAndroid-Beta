@@ -1,5 +1,17 @@
 package defpackage;
-public final class rve {
-    public static final rve b = new rve();
-    public final dud a = new dud(new Object());
+public final class rve implements fz7 {
+    public static final rve a = new Object();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

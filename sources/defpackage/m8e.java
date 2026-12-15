@@ -1,10 +1,15 @@
 package defpackage;
-
-import java.util.logging.Logger;
 public abstract class m8e {
-    public static final int a = 0;
+    public static final f8e a;
+    public static final f8e b;
 
     static {
-        Logger.getLogger(m8e.class.getName());
+        f8e f8eVar = null;
+        try {
+            f8eVar = (f8e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = f8eVar;
+        b = new Object();
     }
 }

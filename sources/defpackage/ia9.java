@@ -1,91 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-public final class ia9 extends View {
-    public final HashMap a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final int d;
+import android.view.animation.Interpolator;
+public final class ia9 implements Interpolator {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final Interpolator d;
 
-    public ia9(Activity activity) {
-        super(activity);
-        this.a = new HashMap();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = wkc.t0;
-    }
-
-    public static String b(yd2 yd2Var) {
-        xa7 messageObject = yd2Var.getMessageObject();
-        if (messageObject == null) {
-            return null;
-        }
-        return messageObject.x0() + "_" + messageObject.f1();
-    }
-
-    public final boolean a() {
-        for (Map.Entry entry : this.a.entrySet()) {
-            if (!((ha9) entry.getValue()).P) {
-                return true;
-            }
-        }
-        return false;
+    public ia9(boolean z, float f, float f2, Interpolator interpolator) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = interpolator;
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        super.invalidateDrawable(drawable);
-        if (drawable instanceof ha9) {
-            invalidate();
+    public final float getInterpolation(float f) {
+        boolean z = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        Interpolator interpolator = this.d;
+        float f4 = (f - f2) / (f3 - f2);
+        if (z) {
+            return 1.0f - interpolator.getInterpolation(1.0f - m4f.a(f4, 0.0f, 1.0f));
         }
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            ((ha9) entry.getValue()).e();
-        }
-        hashMap.clear();
-        this.b.clear();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        HashMap hashMap = this.a;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            ((ha9) entry.getValue()).draw(canvas);
-        }
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ha9 ha9Var = (ha9) hashMap.remove((String) obj);
-                if (ha9Var != null) {
-                    ha9Var.e();
-                }
-            }
-            arrayList.clear();
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (Map.Entry entry : this.a.entrySet()) {
-            ((ha9) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        }
+        return interpolator.getInterpolation(m4f.a(f4, 0.0f, 1.0f));
     }
 }

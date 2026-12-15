@@ -1,6 +1,12 @@
 package defpackage;
-public final class v77 implements nv3 {
-    @Override
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
+
+import org.telegram.tgnet.TLRPC;
+public final class v77 {
+    public final TLRPC.Document a;
+    public final Object b;
+
+    public v77(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
     }
 }

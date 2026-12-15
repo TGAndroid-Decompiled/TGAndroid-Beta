@@ -1,48 +1,27 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class aic extends dic {
-    public static boolean h = true;
-    public final int e;
-    public final owb f;
-
-    public aic(String str, int i, owb owbVar) {
-        super(str, (owb) null);
-        this.e = i;
-        this.f = owbVar;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public final class aic extends zhc {
+    @Override
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            prb.c(e);
+            return null;
+        }
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = vxb.Sc;
-                } else {
-                    i2 = vxb.Qc;
-                }
-                textPaint.setColor(vxb.v0(null, i2, false));
-            } else {
-                if (z) {
-                    i = vxb.Rc;
-                } else {
-                    i = vxb.Pc;
-                }
-                textPaint.setColor(vxb.v0(null, i, false));
-            }
-        }
-        owb owbVar = this.f;
-        if (owbVar != null) {
-            owbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

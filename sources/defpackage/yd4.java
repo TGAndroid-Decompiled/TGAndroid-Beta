@@ -1,29 +1,40 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class yd4 implements Runnable {
     public final byte a;
-    public final wf b;
+    public final int[] b;
+    public final int c;
 
-    public yd4(wf wfVar, byte b) {
-        this.a = b;
-        this.b = wfVar;
+    public yd4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        wf wfVar = this.b;
+        int i = this.c;
+        int[] iArr = this.b;
         switch (b) {
             case 0:
-                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                de4.j.f(i, iArr[0], 0, false);
                 return;
             case 1:
-                ((ge4) wfVar.c).a(wfVar.b, -3, (ArrayList) wfVar.d);
+                bm.f3(new yd4((byte) 2, i, iArr));
                 return;
             default:
-                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    de4.a(de4.j.f(i, i2, 0, false));
+                    return;
+                }
                 return;
         }
+    }
+
+    public yd4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

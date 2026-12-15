@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class xse {
-    public static defpackage.rr4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xse.a(android.content.Context):rr4");
+public final class xse implements fz7 {
+    public static final xse a = new Object();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

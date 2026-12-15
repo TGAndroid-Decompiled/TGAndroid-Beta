@@ -22,7 +22,7 @@ public final class sm {
     public long l;
 
     public static sm a(qm qmVar, boolean z, boolean z2) {
-        int i = wkc.t0;
+        int i = dlc.t0;
         ?? obj = new Object();
         obj.b = new Rect();
         obj.c = new ArrayList();
@@ -33,7 +33,7 @@ public final class sm {
         obj.h = i;
         obj.i = z2;
         obj.e = System.currentTimeMillis();
-        if (z2 && we6.e(4112)) {
+        if (z2 && ye6.e(4112)) {
             ImageReceiver imageReceiver = new ImageReceiver(null);
             obj.j = imageReceiver;
             if (z) {
@@ -87,20 +87,20 @@ public final class sm {
             imageReceiver.I();
             TLRPC.Document document2 = qmVar.e;
             TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
-            String V = xa7.V(document2, null, null);
-            if (V != null && (tL_availableReaction = (TLRPC.TL_availableReaction) my6.d0(i).r.get(V)) != null && (document = tL_availableReaction.around_animation) != null) {
+            String V = ab7.V(document2, null, null);
+            if (V != null && (tL_availableReaction = (TLRPC.TL_availableReaction) py6.d0(i).r.get(V)) != null && (document = tL_availableReaction.around_animation) != null) {
                 if (z3) {
                     StringBuilder sb = new StringBuilder();
                     int i2 = m;
                     m = i2 + 1;
-                    imageReceiver.w1 = ms9.k(sb, i2, " ");
-                    int f = sy3.f();
+                    imageReceiver.w1 = ps9.k(sb, i2, " ");
+                    int f = uy3.f();
                     TLRPC.Document document3 = tL_availableReaction.around_animation;
                     z = true;
-                    imageReceiver.d0(qt5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
+                    imageReceiver.d0(st5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
                 } else {
-                    qt5 b = qt5.b(document);
-                    String a = qd9.a();
+                    st5 b = st5.b(document);
+                    String a = td9.a();
                     TLRPC.Document document4 = tL_availableReaction.around_animation;
                     z = true;
                     imageReceiver.d0(b, a, null, null, document4, 0);
@@ -111,9 +111,9 @@ public final class sm {
                 z2 = false;
             }
             if (!z2) {
-                String str = wkc.h(i).e0;
-                if (str != null && (tL_messages_stickerSet = my6.d0(i).q0(str)) == null) {
-                    tL_messages_stickerSet = my6.d0(i).o0(str);
+                String str = dlc.h(i).e0;
+                if (str != null && (tL_messages_stickerSet = py6.d0(i).q0(str)) == null) {
+                    tL_messages_stickerSet = py6.d0(i).o0(str);
                 }
                 if (tL_messages_stickerSet != null) {
                     int i3 = this.k;
@@ -125,11 +125,11 @@ public final class sm {
                         StringBuilder sb2 = new StringBuilder();
                         int i4 = m;
                         m = i4 + 1;
-                        imageReceiver.w1 = ms9.k(sb2, i4, " ");
-                        int f2 = sy3.f();
-                        imageReceiver.d0(qt5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                        imageReceiver.w1 = ps9.k(sb2, i4, " ");
+                        int f2 = uy3.f();
+                        imageReceiver.d0(st5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
                     } else {
-                        imageReceiver.d0(qt5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                        imageReceiver.d0(st5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
                     }
                     z2 = z;
                 }
@@ -141,7 +141,7 @@ public final class sm {
                 imageReceiver.M(0);
                 return;
             }
-            imageReceiver.g0(new ab9(2131623995, bm.M(60.0f), bm.M(60.0f), false, null));
+            imageReceiver.g0(new db9(2131623995, bm.M(60.0f), bm.M(60.0f), false, null));
         }
     }
 }

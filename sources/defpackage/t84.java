@@ -1,30 +1,21 @@
 package defpackage;
+public final class t84 {
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-import java.io.InputStream;
-public final class t84 extends p84 {
-    public t84(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(Integer.MAX_VALUE);
-        } else {
-            ei6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
-        }
+    public t84(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public t84(byte[] bArr) {
-        super(bArr);
-        this.a.mark(Integer.MAX_VALUE);
+    public t84(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

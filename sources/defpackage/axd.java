@@ -1,4 +1,8 @@
 package defpackage;
-public interface axd {
-    int zza();
+public abstract class axd {
+    public static final int a = 0;
+
+    static {
+        axd.class.getClassLoader();
+    }
 }

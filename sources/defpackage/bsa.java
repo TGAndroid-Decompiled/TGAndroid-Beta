@@ -1,183 +1,201 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class bsa extends vf9 {
-    public final Context r;
-    public final nsa s;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class bsa extends cg9 {
+    public final Context c;
+    public final k2a d;
+    public boolean h;
+    public tpa s;
+    public final qsa y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final zea n = new zea(this, (byte) 11);
+    public final wg9 r = new wg9();
+    public final y06 w = new y06(new z20(this, (byte) 7));
+    public final HashSet x = new HashSet();
 
-    public bsa(nsa nsaVar, Context context) {
-        this.s = nsaVar;
-        this.r = context;
-    }
-
-    @Override
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override
-    public final void G(ag9 ag9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override
-    public final int M(int i) {
-        csa[] csaVarArr = this.s.w1;
-        int i2 = 1;
-        if ((csaVarArr[3].c.size() == 0 && !csaVarArr[3].g) || i >= csaVarArr[3].c.size()) {
-            return 1;
+    public bsa(qsa qsaVar, Context context) {
+        this.y = qsaVar;
+        this.c = context;
+        k2a F1 = qsaVar.y1.getMessagesController().F1();
+        this.d = F1;
+        if (qsaVar.k0()) {
+            F1.g(false);
         }
-        csa csaVar = csaVarArr[3];
-        int size = ((ArrayList) csaVar.d.get(csaVar.c.get(i))).size();
-        if (i == 0) {
-            i2 = 0;
-        }
-        return size + i2;
+        C(true);
+        F(false);
     }
 
     @Override
-    public final Object O(int i, int i2) {
-        return null;
+    public final boolean D(eh9 eh9Var) {
+        return true;
     }
 
-    @Override
-    public final int P(int i, int i2) {
-        csa[] csaVarArr = this.s.w1;
-        if (csaVarArr[3].c.size() == 0 && !csaVarArr[3].g) {
-            return 5;
-        }
-        if (i < csaVarArr[3].c.size()) {
-            if (i != 0 && i2 == 0) {
-                return 3;
-            }
-            return 4;
-        }
-        return 6;
-    }
-
-    @Override
-    public final int R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bsa.R():int");
-    }
-
-    @Override
-    public final View T(int i, View view) {
-        nsa nsaVar = this.s;
-        csa[] csaVarArr = nsaVar.w1;
-        if (view == null) {
-            view = new sb5(28, nsaVar.I1, this.r);
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < csaVarArr[3].c.size()) {
-            view.setAlpha(1.0f);
-            ((sb5) view).setText(fi6.e0(((xa7) ((ArrayList) csaVarArr[3].d.get((String) csaVarArr[3].c.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override
-    public final boolean V(int i, int i2, bh9 bh9Var) {
-        csa[] csaVarArr = this.s.w1;
-        if (csaVarArr[3].c.size() != 0 || csaVarArr[3].g) {
-            if (i != 0 && i2 == 0) {
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void W(int i, int i2, bh9 bh9Var) {
+    public final void E(View view) {
+        ArrayList arrayList;
+        j2a j2aVar;
         boolean z;
-        char c;
-        nsa nsaVar = this.s;
-        csa[] csaVarArr = nsaVar.w1;
-        int i3 = bh9Var.f;
-        View view = bh9Var.a;
-        if (i3 != 6 && i3 != 5) {
-            ArrayList arrayList = (ArrayList) csaVarArr[3].d.get((String) csaVarArr[3].c.get(i));
-            int i4 = bh9Var.f;
-            boolean z2 = false;
-            if (i4 != 3) {
-                if (i4 == 4) {
-                    if (i != 0) {
-                        i2--;
+        int i;
+        if (view instanceof ki3) {
+            ki3 ki3Var = (ki3) view;
+            long dialogId = ki3Var.getDialogId();
+            int i2 = 0;
+            int i3 = 0;
+            while (true) {
+                arrayList = this.f;
+                if (i3 < arrayList.size()) {
+                    if (((j2a) arrayList.get(i3)).a == dialogId) {
+                        j2aVar = (j2a) arrayList.get(i3);
+                        break;
                     }
-                    if ((view instanceof ioa) && i2 >= 0 && i2 < arrayList.size()) {
-                        ioa ioaVar = (ioa) view;
-                        xa7 xa7Var = (xa7) arrayList.get(i2);
-                        if (i2 == arrayList.size() - 1 && (i != csaVarArr[3].c.size() - 1 || !csaVarArr[3].g)) {
-                            z = false;
-                        } else {
-                            z = true;
-                        }
-                        ioaVar.E = z;
-                        ioaVar.e();
-                        ioaVar.c0 = xa7Var;
-                        ioaVar.requestLayout();
-                        if (nsaVar.F1) {
-                            SparseArray[] sparseArrayArr = nsaVar.c1;
-                            if (xa7.B0(xa7Var.k) == nsaVar.m1) {
-                                c = 0;
-                            } else {
-                                c = 1;
-                            }
-                            if (sparseArrayArr[c].indexOfKey(xa7Var.f1()) >= 0) {
-                                z2 = true;
-                            }
-                            ioaVar.f(z2, !nsaVar.e1);
-                            return;
-                        }
-                        ioaVar.f(false, !nsaVar.e1);
-                        return;
-                    }
-                    return;
+                    i3++;
+                } else {
+                    j2aVar = null;
+                    break;
                 }
+            }
+            if (j2aVar == null) {
                 return;
             }
-            xa7 xa7Var2 = (xa7) arrayList.get(0);
-            if (view instanceof sb5) {
-                ((sb5) view).setText(fi6.e0(xa7Var2.k.date, false));
+            Long valueOf = Long.valueOf(j2aVar.a);
+            HashSet hashSet = this.x;
+            boolean contains = hashSet.contains(valueOf);
+            long j = j2aVar.a;
+            qsa qsaVar = this.y;
+            if (contains) {
+                hashSet.remove(Long.valueOf(j));
+                if (hashSet.size() <= 0 && qsaVar.F1) {
+                    qsaVar.p1(false);
+                }
+            } else {
+                hashSet.add(Long.valueOf(j));
+                if (hashSet.size() > 0 && !qsaVar.F1) {
+                    qsaVar.p1(true);
+                    t7 t7Var = qsaVar.x0;
+                    if (t7Var != null) {
+                        t7Var.setVisibility(8);
+                    }
+                    t7 t7Var2 = qsaVar.w0;
+                    if (t7Var2 != null) {
+                        t7Var2.setVisibility(8);
+                    }
+                }
             }
+            qsaVar.n1(hashSet.size(), true);
+            if (hashSet.size() > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                long longValue = ((Long) it.next()).longValue();
+                int i4 = 0;
+                while (true) {
+                    if (i4 < arrayList.size()) {
+                        j2a j2aVar2 = (j2a) arrayList.get(i4);
+                        if (j2aVar2.a == longValue) {
+                            if (j2aVar2.b) {
+                                continue;
+                            } else {
+                                z = false;
+                                continue;
+                            }
+                        } else {
+                            i4++;
+                        }
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+            }
+            t7 t7Var3 = qsaVar.y0;
+            if (t7Var3 != null) {
+                if (z) {
+                    i = 8;
+                } else {
+                    i = 0;
+                }
+                t7Var3.setVisibility(i);
+            }
+            t7 t7Var4 = qsaVar.z0;
+            if (t7Var4 != null) {
+                if (!z) {
+                    i2 = 8;
+                }
+                t7Var4.setVisibility(i2);
+            }
+            ki3Var.c0(hashSet.contains(Long.valueOf(j2aVar.a)), true);
+        }
+    }
+
+    public final void F(boolean z) {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        ArrayList arrayList2 = this.f;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.addAll(this.d.j);
+        if (z) {
+            f();
         }
     }
 
     @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        sb5 sb5Var;
-        nsa nsaVar = this.s;
-        rxb rxbVar = nsaVar.I1;
-        Context context = this.r;
-        if (i != 3) {
-            if (i != 4) {
-                if (i != 5) {
-                    oo4 oo4Var = new oo4(context, rxbVar);
-                    oo4Var.setIsSingleCell(true);
-                    oo4Var.x = false;
-                    oo4Var.setViewType(5);
-                    sb5Var = oo4Var;
-                } else {
-                    wi H = nsa.H(3, nsaVar.m1, rxbVar, context);
-                    H.setLayoutParams(new ng9(-1, -1));
-                    return new bh9(H);
-                }
-            } else {
-                ioa ioaVar = new ioa(0, rxbVar, context);
-                ioaVar.setDelegate(nsaVar.Y1);
-                sb5Var = ioaVar;
+    public final int b() {
+        return this.f.size();
+    }
+
+    @Override
+    public final long c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                return ((j2a) arrayList.get(i)).a;
             }
-        } else {
-            sb5Var = new sb5(28, rxbVar, context);
         }
-        return a37.h(sb5Var, sb5Var, -1, -2);
+        return i;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 13;
+    }
+
+    @Override
+    public final void t(eh9 eh9Var, int i) {
+        View view = eh9Var.a;
+        if (!(view instanceof ki3)) {
+            return;
+        }
+        ki3 ki3Var = (ki3) view;
+        ArrayList arrayList = this.f;
+        j2a j2aVar = (j2a) arrayList.get(i);
+        ki3Var.d0(j2aVar.a, j2aVar.d, j2aVar.c(), false, false);
+        boolean z = true;
+        ki3Var.s0 = true;
+        ki3Var.c0(this.x.contains(Long.valueOf(j2aVar.a)), false);
+        if (i + 1 >= arrayList.size()) {
+            z = false;
+        }
+        ki3Var.s2 = z;
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        qsa qsaVar = this.y;
+        int currentAccount = qsaVar.y1.getCurrentAccount();
+        yxb yxbVar = qsaVar.I1;
+        asa asaVar = new asa(this, this.c, currentAccount, yxbVar);
+        asaVar.setDialogCellDelegate(qsaVar);
+        asaVar.r0 = true;
+        ezb.h(cyb.X5, yxbVar, asaVar);
+        return new eh9(asaVar);
     }
 }

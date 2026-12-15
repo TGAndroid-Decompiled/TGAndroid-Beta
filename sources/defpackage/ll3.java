@@ -1,158 +1,190 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import android.view.View;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ll3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final nm3 c;
+public final class ll3 implements fj5 {
+    public final de a;
+    public final om3 b;
 
-    public ll3(nm3 nm3Var, boolean z, byte b) {
-        this.a = b;
-        this.c = nm3Var;
-        this.b = z;
+    public ll3(om3 om3Var, de deVar) {
+        this.b = om3Var;
+        this.a = deVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                nm3 nm3Var = this.c;
-                nm3Var.r3.e();
-                if (nm3Var.y1 == animator) {
-                    mm3[] mm3VarArr = nm3Var.f0;
-                    if (this.b) {
-                        mm3VarArr[0].a.h1();
-                    } else {
-                        jm3 jm3Var = mm3VarArr[0].a;
-                        if (jm3Var.h1) {
-                            jm3Var.h1 = false;
-                            jm3Var.Q0(false);
-                        }
-                    }
-                    nm3Var.y1 = null;
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
+    public final void a(gj5 gj5Var, final long j) {
+        final e[] eVarArr = {gj5Var, null};
+        xmc xmcVar = new xmc(this) {
+            public final ll3 b;
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        t7 t7Var;
-        byte b = this.a;
-        int i2 = 0;
-        float f = 0.0f;
-        boolean z = this.b;
-        nm3 nm3Var = this.c;
-        switch (b) {
-            case 0:
-                nm3Var.r3.e();
-                if (nm3Var.y1 == animator) {
-                    nm3Var.V4(false, true);
-                    if (z) {
-                        nm3Var.f0[0].a.h1();
-                        cl3 cl3Var = nm3Var.F0;
-                        if (cl3Var != null) {
-                            cl3Var.setVisibility(8);
-                        }
-                        nm3Var.t3 = true;
-                        Activity parentActivity = nm3Var.getParentActivity();
-                        i = ((e) nm3Var).classGuid;
-                        bm.Y2(parentActivity, i);
-                        nm3Var.k0.setVisibility(8);
-                        fl3 fl3Var = nm3Var.H3;
-                        if (fl3Var != null) {
-                            fl3Var.setVisibility(8);
-                        }
-                    } else {
-                        nm3Var.u3 = false;
-                        ul3 ul3Var = nm3Var.D0;
-                        if (ul3Var != null) {
-                            ul3Var.setVisibility(8);
-                        }
-                        am3 am3Var = nm3Var.Y;
-                        if (am3Var != null) {
-                            am3Var.d();
-                        }
-                        ul3 ul3Var2 = nm3Var.D0;
-                        if (ul3Var2 != null) {
-                            ul3Var2.D0.clear();
-                            ul3Var2.L();
-                        }
-                        jm3 jm3Var = nm3Var.f0[0].a;
-                        if (jm3Var.h1) {
-                            jm3Var.h1 = false;
-                            jm3Var.Q0(false);
-                        }
-                        nm3Var.t3 = false;
-                        fl3 fl3Var2 = nm3Var.H3;
-                        if (fl3Var2 != null) {
-                            fl3Var2.setVisibility(0);
-                        }
-                    }
-                    View view = nm3Var.fragmentView;
-                    if (view != null) {
-                        view.requestLayout();
-                    }
-                    if (z) {
-                        f = 1.0f;
-                    }
-                    nm3Var.Y4(f);
-                    nm3Var.f0[0].a.setVerticalScrollBarEnabled(true);
-                    ul3 ul3Var3 = nm3Var.D0;
-                    if (ul3Var3 != null) {
-                        ul3Var3.setBackground(null);
-                    }
-                    nm3Var.y1 = null;
-                    return;
-                }
-                return;
-            case 1:
-                nm3Var.V3 = null;
-                if (!z && (t7Var = nm3Var.n0) != null) {
-                    t7Var.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                nm3Var.J = null;
-                nm3Var.L = z;
-                if (!z && !nm3Var.M) {
-                    nm3Var.F0.setVisibility(8);
-                }
-                if (!z) {
-                    nm3Var.X4(0.0f);
-                    nm3Var.A3 = bm.M(81.0f);
-                } else {
-                    nm3Var.A3 = -bm.M(81.0f);
-                    nm3Var.X4(-nm3Var.r3());
-                }
-                while (true) {
-                    mm3[] mm3VarArr = nm3Var.f0;
-                    if (i2 < mm3VarArr.length) {
-                        mm3 mm3Var = mm3VarArr[i2];
-                        if (mm3Var != null) {
-                            mm3Var.a.requestLayout();
-                        }
-                        i2++;
-                    } else {
-                        View view2 = nm3Var.fragmentView;
-                        if (view2 != null) {
-                            view2.requestLayout();
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                ll3 ll3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        om3 om3Var = ll3Var.b;
+                        Boolean bool = om3Var.H.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", om3Var.H.has_username.booleanValue());
+                            sj1 sj1Var = new sj1(bundle);
+                            sj1Var.u0 = new la2(runnable, (byte) 18);
+                            om3Var.presentFragment(sj1Var);
+                            eVarArr2[1] = sj1Var;
                             return;
                         }
+                        runnable.run();
                         return;
-                    }
+                    default:
+                        om3 om3Var2 = ll3Var.b;
+                        om3Var2.n5(om3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new vj3(ll3Var, eVarArr2, (byte) 3));
+                        return;
                 }
-                break;
-        }
+            }
+        };
+        xmc xmcVar2 = new xmc(this) {
+            public final ll3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                ll3 ll3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        om3 om3Var = ll3Var.b;
+                        Boolean bool = om3Var.H.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", om3Var.H.has_username.booleanValue());
+                            sj1 sj1Var = new sj1(bundle);
+                            sj1Var.u0 = new la2(runnable, (byte) 18);
+                            om3Var.presentFragment(sj1Var);
+                            eVarArr2[1] = sj1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        om3 om3Var2 = ll3Var.b;
+                        om3Var2.n5(om3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new vj3(ll3Var, eVarArr2, (byte) 3));
+                        return;
+                }
+            }
+        };
+        de deVar = this.a;
+        Utilities.u(0, xmcVar, xmcVar2, new vec(this, deVar, j, (byte) 2), new xmc(this) {
+            public final ll3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                ll3 ll3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        om3 om3Var = ll3Var.b;
+                        if (om3Var.H.bot_admin_rights != null) {
+                            TLRPC.User X1 = om3Var.getMessagesController().X1(Long.valueOf(om3Var.I));
+                            lj7 messagesController = om3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = om3Var.H;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.e5(j, X1, tL_chatAdminRights, null, false, om3Var, z2, true, null, runnable, new oe(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        om3 om3Var2 = ll3Var.b;
+                        if (om3Var2.H.user_admin_rights != null) {
+                            lj7 messagesController2 = om3Var2.getMessagesController();
+                            long j2 = j;
+                            om3Var2.getMessagesController().e5(j2, dlc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
+            }
+        }, new xmc(this) {
+            public final ll3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                ll3 ll3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        om3 om3Var = ll3Var.b;
+                        if (om3Var.H.bot_admin_rights != null) {
+                            TLRPC.User X1 = om3Var.getMessagesController().X1(Long.valueOf(om3Var.I));
+                            lj7 messagesController = om3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = om3Var.H;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.e5(j, X1, tL_chatAdminRights, null, false, om3Var, z2, true, null, runnable, new oe(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        om3 om3Var2 = ll3Var.b;
+                        if (om3Var2.H.user_admin_rights != null) {
+                            lj7 messagesController2 = om3Var2.getMessagesController();
+                            long j2 = j;
+                            om3Var2.getMessagesController().e5(j2, dlc.h(om3Var2.getAccountInstance().a).f(), xf2.q0(messagesController2.M0(Long.valueOf(j2)).admin_rights, om3Var2.H.user_admin_rights), null, false, om3Var2, false, true, null, runnable2, new oe(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
+            }
+        }, new xec(this, deVar, j, eVarArr, (byte) 3));
     }
 }

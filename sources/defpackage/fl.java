@@ -29,7 +29,7 @@ public final class fl implements ValueAnimator.AnimatorUpdateListener {
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        pub pubVar;
+        wub wubVar;
         float f = 0.2f;
         int i = 0;
         switch (this.a) {
@@ -142,13 +142,13 @@ public final class fl implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 8:
-                ((vw3) this.c).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((xw3) this.c).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 b32 b32Var2 = ((y12) this.b).h0;
                 b32Var2.l1();
                 p22 p22Var2 = b32Var2.H1;
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var2.p1;
                 if (p22Var2 == chatAttachAlertPhotoLayout) {
-                    chatAttachAlertPhotoLayout.u();
+                    chatAttachAlertPhotoLayout.v();
                     return;
                 }
                 return;
@@ -158,7 +158,7 @@ public final class fl implements ValueAnimator.AnimatorUpdateListener {
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 fb2Var.O.setAlpha(floatValue5);
                 float f6 = 1.0f - floatValue5;
-                fb2Var.O.setTranslationY(((-pubVar.getHeight()) / 2.0f) * f6);
+                fb2Var.O.setTranslationY(((-wubVar.getHeight()) / 2.0f) * f6);
                 fb2Var.O.setScaleY((floatValue5 * 0.8f) + 0.2f);
                 while (i < arrayList3.size()) {
                     ((View) arrayList3.get(i)).setTranslationY((-fb2Var.O.getHeight()) * f6);
@@ -180,91 +180,91 @@ public final class fl implements ValueAnimator.AnimatorUpdateListener {
                 z73Var.m.l0.invalidate();
                 return;
             case 12:
-                ((ve3) this.b).P((bh9) this.c);
+                ((ve3) this.b).P((eh9) this.c);
                 return;
             case 13:
-                jj3 jj3Var = (jj3) this.b;
-                sva svaVar = (sva) this.c;
+                kj3 kj3Var = (kj3) this.b;
+                vva vvaVar = (vva) this.c;
                 float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float f7 = 1.0f - floatValue7;
-                svaVar.setAlpha(f7);
-                svaVar.setTranslationY((-bm.M(5.0f)) * floatValue7);
-                jj3Var.E.setAlpha(floatValue7);
-                jj3Var.E.setTranslationY(bm.M(5.0f) * f7);
+                vvaVar.setAlpha(f7);
+                vvaVar.setTranslationY((-bm.M(5.0f)) * floatValue7);
+                kj3Var.E.setAlpha(floatValue7);
+                kj3Var.E.setTranslationY(bm.M(5.0f) * f7);
                 return;
             case 14:
-                ((ok3) this.b).M.b5((mm3) this.c, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((pk3) this.b).M.b5((nm3) this.c, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 15:
-                tl4 tl4Var = (tl4) this.b;
+                vl4 vl4Var = (vl4) this.b;
                 ((ml) this.c).b = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                while (i < ((ArrayList) tl4Var.c).size()) {
-                    if (!yo5.b) {
-                        ((View) ((ArrayList) tl4Var.c).get(i)).invalidate();
+                while (i < ((ArrayList) vl4Var.c).size()) {
+                    if (!ap5.b) {
+                        ((View) ((ArrayList) vl4Var.c).get(i)).invalidate();
                     }
                     i++;
                 }
                 return;
             case 16:
-                sd4 sd4Var = (sd4) this.b;
+                ud4 ud4Var = (ud4) this.b;
                 HashSet hashSet = (HashSet) this.c;
-                sd4Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ArrayList arrayList5 = sd4Var.d;
+                ud4Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ArrayList arrayList5 = ud4Var.d;
                 int size3 = arrayList5.size();
                 while (i < size3) {
                     Object obj3 = arrayList5.get(i);
                     i++;
-                    nd4 nd4Var = (nd4) obj3;
-                    if (!hashSet.contains(nd4Var.getTag())) {
-                        nd4Var.setAlpha(Math.min(1.0f, sd4Var.I * 1.3f));
+                    pd4 pd4Var = (pd4) obj3;
+                    if (!hashSet.contains(pd4Var.getTag())) {
+                        pd4Var.setAlpha(Math.min(1.0f, ud4Var.I * 1.3f));
                     }
                 }
-                sd4Var.requestLayout();
+                ud4Var.requestLayout();
                 return;
             case 17:
-                sd4 sd4Var2 = (sd4) this.b;
-                x24 x24Var = (x24) this.c;
+                ud4 ud4Var2 = (ud4) this.b;
+                z24 z24Var = (z24) this.c;
                 float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sd4Var2.G = floatValue8;
+                ud4Var2.G = floatValue8;
                 float B = zu2.B(floatValue8, 0.35f, 0.65f, 0.0f);
-                while (i < sd4Var2.getChildCount()) {
-                    sd4Var2.getChildAt(i).setAlpha(B);
+                while (i < ud4Var2.getChildCount()) {
+                    ud4Var2.getChildAt(i).setAlpha(B);
                     i++;
                 }
-                sd4Var2.requestLayout();
-                if (sd4Var2.G * sd4Var2.F < 1.0f) {
-                    x24Var.run();
+                ud4Var2.requestLayout();
+                if (ud4Var2.G * ud4Var2.F < 1.0f) {
+                    z24Var.run();
                     return;
                 }
                 return;
             case 18:
-                js4 js4Var = (js4) this.b;
+                ls4 ls4Var = (ls4) this.b;
                 int[] iArr = (int[]) this.c;
-                js4Var.getClass();
+                ls4Var.getClass();
                 float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 Paint paint = new Paint(1);
-                LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, new int[]{hp2.f(floatValue9, iArr[0], js4Var.h[0]), hp2.f(floatValue9, iArr[1], js4Var.h[1])}, (float[]) null, Shader.TileMode.CLAMP);
-                js4Var.b = linearGradient;
-                linearGradient.setLocalMatrix(js4Var.c);
-                paint.setShader(js4Var.b);
-                js4Var.a.r.put(0, paint);
-                js4Var.g.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[1], js4Var.h[1]), -1));
-                js4Var.f.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[0], js4Var.h[0]), -16777216));
-                js4Var.invalidateSelf();
+                LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, new int[]{hp2.f(floatValue9, iArr[0], ls4Var.h[0]), hp2.f(floatValue9, iArr[1], ls4Var.h[1])}, (float[]) null, Shader.TileMode.CLAMP);
+                ls4Var.b = linearGradient;
+                linearGradient.setLocalMatrix(ls4Var.c);
+                paint.setShader(ls4Var.b);
+                ls4Var.a.r.put(0, paint);
+                ls4Var.g.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[1], ls4Var.h[1]), -1));
+                ls4Var.f.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[0], ls4Var.h[0]), -16777216));
+                ls4Var.invalidateSelf();
                 return;
             case 19:
-                uh5 uh5Var = (uh5) this.b;
-                uh5Var.getClass();
-                ((tg5) this.c).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                uh5Var.invalidate();
+                wh5 wh5Var = (wh5) this.b;
+                wh5Var.getClass();
+                ((vg5) this.c).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                wh5Var.invalidate();
                 return;
             case 20:
-                mpc mpcVar = (mpc) this.c;
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                tpc tpcVar = (tpc) this.c;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
                 if (((MediaController) this.b).Y != 1) {
                     f = 1.0f;
                 }
-                mpcVar.A0(((Float) valueAnimator.getAnimatedValue()).floatValue() * f);
+                tpcVar.A0(((Float) valueAnimator.getAnimatedValue()).floatValue() * f);
                 return;
             case 21:
                 PhotoViewer photoViewer = (PhotoViewer) this.b;
@@ -275,21 +275,21 @@ public final class fl implements ValueAnimator.AnimatorUpdateListener {
                 if (imageView != null) {
                     imageView.invalidateOutline();
                 }
-                pl8 pl8Var = photoViewer.F2;
-                if (pl8Var != null) {
-                    pl8Var.invalidateOutline();
+                sl8 sl8Var = photoViewer.F2;
+                if (sl8Var != null) {
+                    sl8Var.invalidateOutline();
                     return;
                 }
                 return;
             case 22:
-                ((km8) this.c).r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((jm8) this.b).invalidate();
+                ((nm8) this.c).r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((mm8) this.b).invalidate();
                 return;
             case 23:
                 ((Drawable) this.c).setAlpha(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                View view = ((bu8) ((w88) this.b).c).r2;
+                View view = ((eu8) ((z88) this.b).c).r2;
                 if (view instanceof yd2) {
-                    ((yd2) view).r2();
+                    ((yd2) view).s2();
                     return;
                 } else {
                     view.invalidate();
@@ -302,9 +302,9 @@ public final class fl implements ValueAnimator.AnimatorUpdateListener {
                 float floatValue10 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (!zArr[0] && floatValue10 > 0.2f) {
                     zArr[0] = true;
-                    if (doa.o() > 0) {
+                    if (goa.o() > 0) {
                         bm.Z3(profileStoriesView);
-                        bm.g3(new f49(profileStoriesView, (byte) 1), 180L);
+                        bm.g3(new i49(profileStoriesView, (byte) 1), 180L);
                     }
                 }
                 profileStoriesView.a0 = Math.max(1.0f, floatValue10);
@@ -315,42 +315,42 @@ public final class fl implements ValueAnimator.AnimatorUpdateListener {
                 ((TextView) this.c).setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 26:
-                rc9 rc9Var = (rc9) this.b;
+                uc9 uc9Var = (uc9) this.b;
                 boolean[] zArr2 = (boolean[]) this.c;
                 float floatValue11 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (floatValue11 < 0.5f) {
                     float f8 = floatValue11 / 0.5f;
-                    rc9Var.setRotationY(90.0f * f8);
-                    rc9Var.B0 = ((1.0f - f8) * 0.3f) + 0.7f;
-                    rc9Var.invalidate();
+                    uc9Var.setRotationY(90.0f * f8);
+                    uc9Var.B0 = ((1.0f - f8) * 0.3f) + 0.7f;
+                    uc9Var.invalidate();
                     return;
                 }
                 if (!zArr2[0]) {
                     zArr2[0] = true;
-                    rc9Var.t0.b(rc9Var.A0, false);
+                    uc9Var.t0.b(uc9Var.A0, false);
                 }
                 float f9 = (floatValue11 - 0.5f) / 0.5f;
-                rc9Var.setRotationY((1.0f - f9) * (-90.0f));
-                rc9Var.B0 = (f9 * 0.3f) + 0.7f;
-                rc9Var.invalidate();
+                uc9Var.setRotationY((1.0f - f9) * (-90.0f));
+                uc9Var.B0 = (f9 * 0.3f) + 0.7f;
+                uc9Var.invalidate();
                 return;
             case 27:
                 kq kqVar = (kq) this.b;
                 int[] iArr2 = (int[]) this.c;
                 int intValue2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
                 int i3 = intValue2 - kqVar.b;
-                ((ag9) kqVar.d).scrollBy(0, i3);
+                ((dg9) kqVar.d).scrollBy(0, i3);
                 iArr2[0] = iArr2[0] + i3;
                 kqVar.b = intValue2;
                 return;
             case 28:
                 int intValue3 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
                 ((gf1) this.b).a = intValue3;
-                ((qn9) this.c).b(intValue3);
+                ((tn9) this.c).b(intValue3);
                 return;
             default:
                 View view2 = (View) this.c;
-                ((vt9) this.b).a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((yt9) this.b).a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (view2 != null) {
                     view2.invalidate();
                     return;

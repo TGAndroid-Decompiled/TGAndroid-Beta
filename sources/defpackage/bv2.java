@@ -63,7 +63,7 @@ public final class bv2 extends ou2 {
             }
             this.f = unmodifiableSet;
         } catch (ClassCastException e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
             this.f = this.d;
         }
     }

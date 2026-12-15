@@ -1,15 +1,16 @@
 package defpackage;
+public final class fx5 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-import android.app.Activity;
-import android.view.View;
-public interface fx5 {
-    void I(qu6 qu6Var, qoc qocVar, boolean z, int i, boolean z2, long j);
-
-    int getClassGuid();
-
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    boolean z();
+    public fx5(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
+    }
 }

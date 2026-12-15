@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class bp0 implements bk, lwa, ga2, v64 {
+public final class bp0 implements bk, owa, ga2, x64 {
     public final jp0 a;
 
     public bp0(jp0 jp0Var) {
@@ -40,12 +40,12 @@ public final class bp0 implements bk, lwa, ga2, v64 {
         int V0 = jp0Var.V0();
         for (int i5 = 0; i5 < tn0Var.f.getChildCount(); i5++) {
             View childAt = tn0Var.f.getChildAt(i5);
-            if (childAt instanceof oob) {
-                jo joVar = ((oob) childAt).r;
+            if (childAt instanceof vob) {
+                jo joVar = ((vob) childAt).r;
                 if (V0 <= 0) {
                     G = "";
                 } else {
-                    G = fi6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
+                    G = hi6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
                 }
                 joVar.a();
                 joVar.c(G, true, true);
@@ -61,14 +61,14 @@ public final class bp0 implements bk, lwa, ga2, v64 {
                         } else {
                             str2 = "Members";
                         }
-                        M0 = fi6.G(F, str2, new Object[0]);
+                        M0 = hi6.G(F, str2, new Object[0]);
                     } else {
                         if (V) {
                             i2 = 2131751349;
                         } else {
                             i2 = 2131754872;
                         }
-                        M0 = fi6.M0(i2, null);
+                        M0 = hi6.M0(i2, null);
                     }
                     ha2Var.setSubtitle(M0);
                 } else {
@@ -77,7 +77,7 @@ public final class bp0 implements bk, lwa, ga2, v64 {
                     } else {
                         str = "BoostingGroupWillReceiveBoost";
                     }
-                    ha2Var.setSubtitle(fi6.G(V0, str, new Object[0]));
+                    ha2Var.setSubtitle(hi6.G(V0, str, new Object[0]));
                 }
             }
         }

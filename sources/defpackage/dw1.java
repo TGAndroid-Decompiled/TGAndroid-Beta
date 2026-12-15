@@ -3,10 +3,10 @@ package defpackage;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 public final class dw1 extends AnimatorListenerAdapter {
-    public final un7 a;
+    public final xn7 a;
 
-    public dw1(un7 un7Var) {
-        this.a = un7Var;
+    public dw1(xn7 xn7Var) {
+        this.a = xn7Var;
     }
 
     @Override

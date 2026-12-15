@@ -1,106 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class br7 extends FrameLayout {
-    public final gn a;
-    public final Paint b;
-    private final Path c;
-    public float d;
-    public final dr7 e;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URLDecoder;
+import java.nio.charset.Charset;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
+public abstract class br7 {
+    public static final Logger d;
+    public volatile ServerSocket a;
+    public Thread b;
+    public jj2 c;
 
-    public br7(dr7 dr7Var, Context context) {
-        super(context);
-        this.e = dr7Var;
-        this.a = new gn(250L, this, f73.h);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(vxb.u0(vxb.b5, dr7Var.H0));
+    static {
+        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
+        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
+        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
+        d = Logger.getLogger(br7.class.getName());
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int u0;
-        float f;
-        dr7 dr7Var = this.e;
-        Integer num = dr7Var.l1;
-        if (num != null) {
-            u0 = num.intValue();
-        } else {
-            u0 = vxb.u0(vxb.b5, dr7Var.H0);
+    public static String a(String str) {
+        try {
+            return URLDecoder.decode(str, "UTF8");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+            return null;
         }
-        Paint paint = this.b;
-        paint.setColor(u0);
-        View[] viewPages = dr7Var.h1.getViewPages();
-        float f2 = 0.0f;
-        this.d = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                float i = Utilities.i(1.0f - Math.abs(view.getTranslationX() / Math.max(1, view.getMeasuredWidth())), 1.0f, 0.0f);
-                float f3 = this.d;
-                if (view instanceof cr7) {
-                    cr7 cr7Var = (cr7) view;
-                    f = Math.max(0.0f, cr7Var.getHeight() - cr7Var.a.getMeasuredHeight());
+    }
+
+    public static zq7 b(int i, String str, String str2) {
+        String str3;
+        byte[] bArr;
+        uq7 uq7Var = new uq7(str);
+        if (str2 == null) {
+            return new zq7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
+        }
+        String str4 = "US-ASCII";
+        String str5 = uq7Var.b;
+        if (str5 == null) {
+            str3 = "US-ASCII";
+        } else {
+            str3 = str5;
+        }
+        try {
+            if (!Charset.forName(str3).newEncoder().canEncode(str2) && str5 == null) {
+                uq7Var = new uq7(str + "; charset=UTF-8");
+            }
+            String str6 = uq7Var.b;
+            if (str6 != null) {
+                str4 = str6;
+            }
+            bArr = str2.getBytes(str4);
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
+            bArr = new byte[0];
+        }
+        return new zq7(i, uq7Var.a, new ByteArrayInputStream(bArr), bArr.length);
+    }
+
+    public static final void c(Object obj) {
+        if (obj != null) {
+            try {
+                if (obj instanceof Closeable) {
+                    ((Closeable) obj).close();
+                } else if (obj instanceof Socket) {
+                    ((Socket) obj).close();
+                } else if (obj instanceof ServerSocket) {
+                    ((ServerSocket) obj).close();
                 } else {
-                    f = 0.0f;
+                    throw new IllegalArgumentException("Unknown object to close");
                 }
-                this.d = (f * i) + f3;
-                view.getVisibility();
+            } catch (IOException e) {
+                d.log(Level.SEVERE, "Could not close", (Throwable) e);
             }
         }
-        if (this.d <= bm.m) {
-            f2 = 1.0f;
-        }
-        float e = this.a.e(false, f2);
-        float max = Math.max(bm.m, this.d) - (bm.m * e);
-        this.d = max;
-        RectF rectF = bm.P;
-        rectF.set(dr7Var.s0, max, getWidth() - dr7Var.s0, bm.M(8.0f) + getHeight());
-        float X1 = bm.X1(e, bm.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, X1, X1, paint);
-        if (dr7Var.E != null) {
-            dr7Var.E.setTranslationY(Math.max((dr7Var.b.getY() + this.d) + dr7Var.r0, dr7Var.E.getHeight() + (bm.M(56.0f) + bm.m)) - dr7Var.E.getBottom());
-        }
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.d) {
-            this.e.dismiss();
-            return true;
+    public static boolean f(zq7 zq7Var) {
+        String str = zq7Var.b;
+        if (str != null) {
+            if (str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json")) {
+                return true;
+            }
+            return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return false;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        dr7 dr7Var = this.e;
-        FrameLayout frameLayout = dr7Var.k1;
-        if (frameLayout != null) {
-            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0);
-            i3 = dr7Var.k1.getMeasuredHeight();
-        } else {
-            i3 = 0;
+    public abstract zq7 d(xq7 xq7Var);
+
+    public final void e() {
+        this.a = new ServerSocket();
+        this.a.setReuseAddress(true);
+        q6 q6Var = new q6(this);
+        Thread thread = new Thread(q6Var);
+        this.b = thread;
+        thread.setDaemon(true);
+        this.b.setName("NanoHttpd Main Listener");
+        this.b.start();
+        while (!q6Var.b && ((IOException) q6Var.c) == null) {
+            try {
+                Thread.sleep(10L);
+            } catch (Throwable unused) {
+            }
         }
-        dr7Var.h1.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - i3), 1073741824));
-        setMeasuredDimension(size, size2);
+        IOException iOException = (IOException) q6Var.c;
+        if (iOException == null) {
+            return;
+        }
+        throw iOException;
     }
 }

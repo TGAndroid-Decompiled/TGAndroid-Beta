@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class cb0 extends ba4 {
+public final class cb0 extends da4 {
     public final byte[] a;
     public final byte[] b;
 
@@ -14,11 +14,11 @@ public final class cb0 extends ba4 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ba4) {
-            ba4 ba4Var = (ba4) obj;
-            boolean z = ba4Var instanceof cb0;
-            if (Arrays.equals(this.a, ((cb0) ba4Var).a)) {
-                if (Arrays.equals(this.b, ((cb0) ba4Var).b)) {
+        if (obj instanceof da4) {
+            da4 da4Var = (da4) obj;
+            boolean z = da4Var instanceof cb0;
+            if (Arrays.equals(this.a, ((cb0) da4Var).a)) {
+                if (Arrays.equals(this.b, ((cb0) da4Var).b)) {
                     return true;
                 }
             }

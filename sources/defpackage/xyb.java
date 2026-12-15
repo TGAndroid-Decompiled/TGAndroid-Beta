@@ -1,585 +1,410 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextPaint;
+import android.view.PixelCopy;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import java.util.HashSet;
-import java.util.List;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.RadioButton;
-public abstract class xyb {
-    public static final wyb a = new wyb();
-    public static int b = 1;
-    public static long c = -1;
-    public static float d;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+public final class xyb extends FrameLayout implements vxb {
+    public ValueAnimator E;
+    public final Paint F;
+    public final Paint G;
+    public int H;
+    public final ThemeActivity I;
+    public final b1c a;
+    public final s7a b;
+    public final byte c;
+    public final byte d;
+    public final TextPaint e;
+    public int f;
+    public ValueAnimator h;
+    public Bitmap n;
+    public final Rect r;
+    public float s;
+    public int w;
+    public float x;
+    public int y;
 
-    public static void A(EditTextBoldCursor editTextBoldCursor, int i, rxb rxbVar) {
-        l(editTextBoldCursor, 34, i, rxbVar);
+    public xyb(ThemeActivity themeActivity, Context context) {
+        super(context);
+        fr5 fr5Var;
+        this.I = themeActivity;
+        this.c = (byte) 12;
+        this.d = (byte) 30;
+        this.r = new Rect();
+        this.w = -1;
+        this.F = new Paint(2);
+        this.G = new Paint();
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setTextSize(bm.M(16.0f));
+        s7a s7aVar = new s7a(context);
+        this.b = s7aVar;
+        s7aVar.setReportChanges(true);
+        s7aVar.setSeparatorsCount(19);
+        s7aVar.setDelegate(new iv8(this, (byte) 22));
+        s7aVar.setImportantForAccessibility(2);
+        addView(s7aVar, h3f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        fr5Var = ((e) themeActivity).parentLayout;
+        b1c b1cVar = new b1c(context, fr5Var, 0);
+        this.a = b1cVar;
+        b1cVar.setImportantForAccessibility(4);
+        addView(b1cVar, h3f.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
     }
 
-    public static void B(View view, Drawable drawable, tyb tybVar, rxb rxbVar) {
-        view.setBackground(drawable);
-        j(view, drawable, tybVar, null, rxbVar);
-    }
-
-    public static void C(TextView textView, int i, rxb rxbVar) {
-        n(textView, 3, i, -1, 0, 0.0f, rxbVar);
-    }
-
-    public static void D(TextView textView, int i, rxb rxbVar) {
-        n(textView, 1, i, -1, 0, 0.0f, rxbVar);
-    }
-
-    public static void E(EditTextBoldCursor editTextBoldCursor, int i) {
-        D(editTextBoldCursor, i, null);
-    }
-
-    public static void F(EditTextBoldCursor editTextBoldCursor, int i, int i2, int i3, rxb rxbVar) {
-        editTextBoldCursor.v(vxb.u0(i, rxbVar), vxb.u0(i2, rxbVar), vxb.u0(i3, rxbVar));
-        T(editTextBoldCursor, 31, i, rxbVar).g = editTextBoldCursor.getLineColor();
-        T(editTextBoldCursor, 32, i2, rxbVar).g = editTextBoldCursor.getActiveLineColor();
-        T(editTextBoldCursor, 33, i3, rxbVar).g = editTextBoldCursor.getErrorLineColor();
-    }
-
-    public static void G(TextView textView, int i, rxb rxbVar) {
-        n(textView, 2, i, -1, 0, 0.0f, rxbVar);
-    }
-
-    public static void H(RecyclerView recyclerView, int i, rxb rxbVar) {
-        l(recyclerView, 21, i, rxbVar);
-    }
-
-    public static void I(int i, bf5 bf5Var) {
-        l(bf5Var, 20, i, null);
-    }
-
-    public static void J(ag9 ag9Var, int i, rxb rxbVar) {
-        l(ag9Var, 20, i, rxbVar);
-    }
-
-    public static tyb K(float f, int i) {
-        return new tyb(i, -1, f, 2);
-    }
-
-    public static wyb L(boolean z, int i, HashSet hashSet) {
-        wyb wybVar = a;
-        if (wybVar.e) {
-            wybVar = new wyb();
+    public final void a(float f, ox0 ox0Var) {
+        final xyb xybVar;
+        final ox0 ox0Var2;
+        int[] iArr;
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            this.E = null;
+            valueAnimator.cancel();
         }
-        wybVar.e = true;
-        wybVar.b = z;
-        wybVar.c = i;
-        wybVar.d = hashSet;
-        wybVar.a.clear();
-        return wybVar;
-    }
-
-    public static tyb M(int i) {
-        return new tyb(i, -1, 0.0f, 0);
-    }
-
-    public static ryb N(View view, int i, int i2, int i3, int i4, float f, rxb rxbVar, int i5, PorterDuffColorFilter porterDuffColorFilter) {
-        ryb[] rybVarArr = o(view, true).a;
-        ryb rybVar = rybVarArr[i];
-        if (rybVar == null) {
-            rybVar = new ryb();
-            rybVarArr[i] = rybVar;
+        Bitmap bitmap = this.n;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.n = null;
         }
-        ryb rybVar2 = rybVar;
-        rybVar2.c(i2, i3, i4, f, rxbVar);
-        rybVar2.g = i5;
-        rybVar2.i = porterDuffColorFilter;
-        return rybVar2;
-    }
-
-    public static void O(RadioButton radioButton, int i, int i2, rxb rxbVar) {
-        radioButton.b(vxb.u0(i, rxbVar), vxb.u0(i2, rxbVar));
-        l(radioButton, 23, i, rxbVar);
-        l(radioButton, 24, i2, rxbVar);
-    }
-
-    public static int P(int i, int i2, int i3, float f, rxb rxbVar) {
-        int u0 = vxb.u0(i, rxbVar);
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 != 3) {
-                    if (i3 != 4) {
-                        if (i3 != 5) {
-                            return u0;
-                        }
-                        return nxb.b(u0);
-                    }
-                    return vxb.s(u0, vxb.u0(i2, rxbVar));
+        if (this.w >= 0) {
+            this.w = -1;
+            requestLayout();
+        }
+        invalidate();
+        ValueAnimator valueAnimator2 = this.h;
+        b1c b1cVar = this.a;
+        if (valueAnimator2 != null) {
+            this.h = null;
+            valueAnimator2.cancel();
+            if (b1cVar.G != null) {
+                b1cVar.G = null;
+                gf0 gf0Var = b1cVar.b;
+                if (gf0Var != null) {
+                    gf0Var.dispose();
+                    b1cVar.b = null;
                 }
-                return hp2.f(f, u0, vxb.u0(i2, rxbVar));
+                b1cVar.d = null;
+                b1cVar.h = false;
+                b1cVar.invalidate();
             }
-            return vxb.p1(f, u0);
+            if (this.w >= 0) {
+                this.w = -1;
+                requestLayout();
+            }
         }
-        return hp2.o(u0, (int) f);
-    }
-
-    public static void Q(View view, tv9 tv9Var, tyb tybVar, tyb tybVar2) {
-        R(view, tv9Var, tybVar, tybVar2, null);
-    }
-
-    public static void R(View view, Drawable drawable, tyb tybVar, tyb tybVar2, rxb rxbVar) {
-        view.setBackground(drawable);
-        j(view, drawable, tybVar, tybVar2, rxbVar);
-    }
-
-    public static void S(View view, ryb rybVar, int i) {
-        Drawable drawable;
-        byte b2 = rybVar.l;
-        boolean z = false;
-        switch (b2) {
-            case 1:
-            case 2:
-                if (view instanceof a) {
-                    a aVar = (a) view;
-                    if (b2 == 2) {
+        Activity parentActivity = this.I.getParentActivity();
+        int width = b1cVar.getWidth();
+        final int height = b1cVar.getHeight();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29 && isHardwareAccelerated() && width > 0 && height > 0 && goa.o() != 0 && lj7.e1().getBoolean("view_animations", true)) {
+            b1cVar.getLocationInWindow(new int[2]);
+            float f2 = f - iArr[0];
+            if (b1cVar.G != null) {
+                b1cVar.G = null;
+                gf0 gf0Var2 = b1cVar.b;
+                if (gf0Var2 != null) {
+                    gf0Var2.dispose();
+                    b1cVar.b = null;
+                }
+                b1cVar.d = null;
+                b1cVar.h = false;
+                b1cVar.invalidate();
+            }
+            if (i >= 29 && b1cVar.isHardwareAccelerated() && b1cVar.getWidth() > 0) {
+                a1c a1cVar = new a1c(b1cVar);
+                a1cVar.c = f2;
+                int i2 = 0;
+                boolean z = false;
+                while (true) {
+                    yd2[] yd2VarArr = a1cVar.m.r;
+                    if (i2 >= yd2VarArr.length) {
+                        break;
+                    }
+                    yd2 yd2Var = yd2VarArr[i2];
+                    if (yd2Var != null && yd2Var.N6 != null && yd2Var.getMessageObject() != null && yd2Var.getWidth() > 0 && yd2Var.N1(false) != null) {
+                        z0c z0cVar = new z0c(a1cVar);
+                        a1cVar.d[i2] = z0cVar;
+                        z0cVar.a(yd2Var);
+                        a1cVar.e[i2] = new z0c(a1cVar);
                         z = true;
                     }
-                    aVar.L(i, z);
+                    i2++;
+                }
+                int i3 = Build.VERSION.SDK_INT;
+                if (i3 >= 33) {
+                    a1cVar.j = gc.f();
+                    Paint paint = new Paint();
+                    a1cVar.k = paint;
+                    paint.setShader(a1cVar.j);
+                    a1cVar.k.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                    Paint paint2 = new Paint();
+                    a1cVar.l = paint2;
+                    paint2.setShader(a1cVar.j);
+                }
+                if (!z) {
+                    i = i3;
+                } else {
+                    b1cVar.G = a1cVar;
+                    this.w = height;
+                    this.x = 0.0f;
+                    ox0Var.run();
+                    b();
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.setDuration(500L);
+                    this.h.setInterpolator(nd7.M);
+                    this.h.addUpdateListener(new vyb(this, (byte) 0));
+                    this.h.addListener(new wyb(this, (byte) 1));
+                    this.h.start();
                     return;
                 }
+            }
+        }
+        if (i >= 26 && parentActivity != null && parentActivity.getWindow() != null && isAttachedToWindow() && width > 0 && height > 0 && lj7.e1().getBoolean("view_animations", true)) {
+            int[] iArr2 = new int[2];
+            b1cVar.getLocationInWindow(iArr2);
+            View decorView = parentActivity.getWindow().getDecorView();
+            int i4 = iArr2[0];
+            int i5 = iArr2[1];
+            Rect rect = new Rect(i4, i5, width + i4, i5 + height);
+            if (!rect.intersect(0, 0, decorView.getWidth(), decorView.getHeight())) {
+                ox0Var.run();
+                b();
                 return;
-            case 3:
-            case 4:
-                if (view instanceof a) {
-                    a aVar2 = (a) view;
-                    if (b2 == 4) {
-                        z = true;
-                    }
-                    aVar2.K(i, z);
-                    return;
-                }
-                return;
-            case 5:
-                if (view instanceof a) {
-                    ((a) view).setTitleColor(i);
-                    return;
-                }
-                return;
-            case 6:
-                if (view instanceof a) {
-                    ((a) view).setSubtitleColor(i);
-                    return;
-                }
-                return;
-            default:
-                switch (b2) {
-                    case 20:
-                        if (view instanceof ag9) {
-                            ((ag9) view).setSelectorDrawableColor(i);
-                            return;
-                        }
-                        return;
-                    case 21:
-                        if (view instanceof RecyclerView) {
-                            ((RecyclerView) view).setGlowColor(i);
-                            return;
-                        }
-                        return;
-                    case 22:
-                        WeakReference weakReference = rybVar.j;
-                        if (weakReference != null) {
-                            drawable = (Drawable) weakReference.get();
+            }
+            int i6 = rect.left;
+            int i7 = iArr2[0];
+            int i8 = rect.top;
+            int i9 = iArr2[1];
+            final Rect rect2 = new Rect(i6 - i7, i8 - i9, rect.right - i7, rect.bottom - i9);
+            final Bitmap createBitmap = Bitmap.createBitmap(rect.width(), rect.height(), Bitmap.Config.ARGB_8888);
+            try {
+                xybVar = this;
+                ox0Var2 = ox0Var;
+            } catch (Exception e) {
+                e = e;
+                xybVar = this;
+                ox0Var2 = ox0Var;
+            }
+            try {
+                PixelCopy.request(parentActivity.getWindow(), rect, createBitmap, new PixelCopy.OnPixelCopyFinishedListener() {
+                    @Override
+                    public final void onPixelCopyFinished(int i10) {
+                        xyb xybVar2 = xyb.this;
+                        Bitmap bitmap2 = createBitmap;
+                        Rect rect3 = rect2;
+                        int i11 = height;
+                        ox0 ox0Var3 = ox0Var2;
+                        if (i10 == 0 && xybVar2.isAttachedToWindow()) {
+                            xybVar2.n = bitmap2;
+                            xybVar2.r.set(rect3);
+                            xybVar2.y = cyb.v0(null, cyb.oa, false);
+                            xybVar2.w = i11;
+                            xybVar2.x = 0.0f;
+                            xybVar2.a.n = true;
+                            xybVar2.s = 0.0f;
+                            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                            xybVar2.E = ofFloat2;
+                            ofFloat2.setDuration(420L);
+                            xybVar2.E.setInterpolator(nd7.M);
+                            xybVar2.E.addUpdateListener(new vyb(xybVar2, (byte) 1));
+                            xybVar2.E.addListener(new wyb(xybVar2, (byte) 0));
+                            xybVar2.E.start();
                         } else {
-                            drawable = null;
+                            bitmap2.recycle();
                         }
-                        if (drawable != null && i != rybVar.g) {
-                            drawable.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-                            view.invalidate();
-                            return;
-                        }
-                        return;
-                    case 23:
-                        if (view instanceof RadioButton) {
-                            ((RadioButton) view).setBackgroundColor(i);
-                            return;
-                        }
-                        return;
-                    case 24:
-                        if (view instanceof RadioButton) {
-                            ((RadioButton) view).setCheckedColor(i);
-                            return;
-                        }
-                        return;
-                    default:
-                        if (view instanceof EditTextBoldCursor) {
-                            EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
-                            switch (b2) {
-                                case 30:
-                                    editTextBoldCursor.setCursorColor(i);
-                                    return;
-                                case 31:
-                                    editTextBoldCursor.setLineColor(i);
-                                    return;
-                                case 32:
-                                    editTextBoldCursor.setActiveLineColor(i);
-                                    return;
-                                case 33:
-                                    editTextBoldCursor.setErrorLineColor(i);
-                                    return;
-                                case 34:
-                                    editTextBoldCursor.setHintColor(i);
-                                    return;
-                                case 35:
-                                    editTextBoldCursor.setHeaderHintColor(i);
-                                    return;
-                                case 36:
-                                    editTextBoldCursor.setHandlesColor(i);
-                                    return;
-                                default:
-                                    return;
-                            }
-                        }
-                        return;
-                }
+                        ox0Var3.run();
+                        xybVar2.b();
+                    }
+                }, new Handler(Looper.getMainLooper()));
+                return;
+            } catch (Exception e2) {
+                e = e2;
+                bg4.g(e, true);
+                createBitmap.recycle();
+                ox0Var2.run();
+                xybVar.b();
+                return;
+            }
+        }
+        ox0Var.run();
+        b();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.Ej));
+    }
+
+    public final void b() {
+        yd2[] cells;
+        b1c b1cVar = this.a;
+        for (yd2 yd2Var : b1cVar.getCells()) {
+            yd2Var.getMessageObject().S1 = false;
+            yd2Var.I1();
+            yd2Var.requestLayout();
+        }
+        b1cVar.invalidate();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        if (this.n != null) {
+            b1c b1cVar = this.a;
+            float height = b1cVar.getHeight();
+            int i = (int) ((1.0f - this.s) * 255.0f);
+            if (i <= 0) {
+                return;
+            }
+            canvas.save();
+            canvas.clipRect(b1cVar.getLeft(), b1cVar.getTop(), b1cVar.getRight(), b1cVar.getTop() + height);
+            int left = b1cVar.getLeft();
+            Rect rect = this.r;
+            canvas.translate(left + rect.left, b1cVar.getTop() + rect.top);
+            Paint paint = this.F;
+            paint.setAlpha(i);
+            canvas.drawBitmap(this.n, 0.0f, 0.0f, paint);
+            int height2 = this.n.getHeight();
+            if (rect.top + height2 < height) {
+                int i2 = this.y;
+                Paint paint2 = this.G;
+                paint2.setColor(i2);
+                paint2.setAlpha((int) ((1.0f - this.s) * Color.alpha(this.y)));
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, height2, this.n.getWidth(), height - rect.top, paint2);
+            } else {
+                canvas2 = canvas;
+            }
+            canvas2.restore();
         }
     }
 
-    public static ryb T(View view, int i, int i2, rxb rxbVar) {
-        ryb w = w(i, view);
-        w.c(i2, -1, 0, 0.0f, rxbVar);
-        w.n = null;
-        w.o = null;
-        w.m = true;
-        return w;
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+        this.b.invalidate();
     }
 
-    public static void U(jo joVar, int i, rxb rxbVar) {
-        m(joVar, i, -1, 0, 0.0f, rxbVar);
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            this.h = null;
+            valueAnimator.cancel();
+            b1c b1cVar = this.a;
+            if (b1cVar.G != null) {
+                b1cVar.G = null;
+                gf0 gf0Var = b1cVar.b;
+                if (gf0Var != null) {
+                    gf0Var.dispose();
+                    b1cVar.b = null;
+                }
+                b1cVar.d = null;
+                b1cVar.h = false;
+                b1cVar.invalidate();
+            }
+            if (this.w >= 0) {
+                this.w = -1;
+                requestLayout();
+            }
+        }
+        ValueAnimator valueAnimator2 = this.E;
+        if (valueAnimator2 != null) {
+            this.E = null;
+            valueAnimator2.cancel();
+        }
+        Bitmap bitmap = this.n;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.n = null;
+        }
+        if (this.w >= 0) {
+            this.w = -1;
+            requestLayout();
+        }
+        invalidate();
     }
 
-    public static void V(sva svaVar, int i) {
-        W(svaVar, i, null);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int v0 = cyb.v0(null, cyb.C6, false);
+        TextPaint textPaint = this.e;
+        textPaint.setColor(v0);
+        canvas.drawText(String.valueOf(goa.S0), getMeasuredWidth() - bm.M(39.0f), bm.M(28.0f), textPaint);
     }
 
-    public static void W(sva svaVar, int i, rxb rxbVar) {
-        m(svaVar, i, -1, 0, 0.0f, rxbVar);
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
     }
 
-    public static void X(TextView textView, int i, rxb rxbVar) {
-        m(textView, i, -1, 0, 0.0f, rxbVar);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.f != size) {
+            int i3 = goa.S0;
+            byte b = this.c;
+            this.b.setProgress((i3 - b) / (this.d - b));
+            this.f = size;
+        }
+        if (this.w >= 0) {
+            b1c b1cVar = this.a;
+            int measuredHeight = b1cVar.getMeasuredHeight();
+            int round = Math.round(bm.X1(this.x, this.w, measuredHeight));
+            if (round != measuredHeight) {
+                b1cVar.measure(View.MeasureSpec.makeMeasureSpec(b1cVar.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(round, 1073741824));
+                setMeasuredDimension(getMeasuredWidth(), (getMeasuredHeight() - measuredHeight) + round);
+            }
+        }
     }
 
-    public static void Y(TextView textView, tyb tybVar, rxb rxbVar) {
-        m(textView, tybVar.a, tybVar.b, tybVar.c, tybVar.d, rxbVar);
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
+            return false;
+        }
+        return true;
     }
 
-    public static void Z(View view, Context context, int i, int i2) {
-        Drawable V0 = vxb.V0(context, i, vxb.u0(i2, null));
-        view.setBackground(V0);
-        if (V0 == null) {
+    @Override
+    public final void updateColors() {
+        s7a s7aVar = this.b;
+        if (s7aVar == null) {
             return;
         }
-        ryb T = T(view, 22, i2, null);
-        T.j = new WeakReference(V0);
-        T.g = vxb.v0(null, i2, false);
-    }
-
-    public static void a(a aVar, int i, rxb rxbVar, boolean z) {
-        int i2;
-        if (z) {
-            i2 = 4;
-        } else {
-            i2 = 3;
-        }
-        l(aVar, i2, i, rxbVar);
-    }
-
-    public static void a0(android.view.View r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xyb.a0(android.view.View):void");
-    }
-
-    public static void b(a aVar, int i, rxb rxbVar, boolean z) {
-        int i2;
-        if (z) {
-            i2 = 2;
-        } else {
-            i2 = 1;
-        }
-        l(aVar, i2, i, rxbVar);
-    }
-
-    public static void b0(ActionBarLayout actionBarLayout, boolean z) {
-        b++;
-        wyb L = L(z, 0, null);
         try {
-            List j = bm.j();
-            if (j == null) {
-                j = new ArrayList();
+            int v0 = cyb.v0(null, cyb.Ej, false);
+            if (v0 != this.H) {
+                this.H = v0;
+                s7aVar.setOuterColor(v0);
             }
-            for (int i = 0; i < j.size(); i++) {
-                L.b((View) j.get(i));
-            }
-            L.b(actionBarLayout);
-        } finally {
-            L.a();
+            invalidate();
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
-    }
-
-    public static void c(me5 me5Var, int i) {
-        l(me5Var, 5, i, null);
-    }
-
-    public static void c0(ViewGroup viewGroup, boolean z) {
-        wyb L = L(z, 0, null);
-        try {
-            L.b(viewGroup);
-        } finally {
-            L.a();
-        }
-    }
-
-    public static void d(a aVar, int i, rxb rxbVar) {
-        l(aVar, 5, i, rxbVar);
-    }
-
-    public static tyb e(int i) {
-        return new tyb(i, -1, 0.0f, 5);
-    }
-
-    public static void f(ryb rybVar, HashSet hashSet) {
-        hashSet.add(Integer.valueOf(rybVar.a));
-        int i = rybVar.b;
-        if (i >= 0) {
-            hashSet.add(Integer.valueOf(i));
-        }
-    }
-
-    public static tyb g(int i, int i2) {
-        return new tyb(i, -1, i2, 1);
-    }
-
-    public static void h(int i, rxb rxbVar, View view) {
-        int P = P(i, -1, 0, 0.0f, rxbVar);
-        view.setBackgroundColor(P);
-        N(view, 4, i, -1, 0, 0.0f, rxbVar, P, null);
-    }
-
-    public static void i(View view, tyb tybVar, rxb rxbVar) {
-        int i = tybVar.a;
-        int i2 = tybVar.b;
-        byte b2 = tybVar.c;
-        float f = tybVar.d;
-        int P = P(i, i2, b2, f, rxbVar);
-        view.setBackgroundColor(P);
-        N(view, 4, i, i2, b2, f, rxbVar, P, null);
-    }
-
-    public static void j(View view, Drawable drawable, tyb tybVar, tyb tybVar2, rxb rxbVar) {
-        syb o = o(view, true);
-        o.d = drawable;
-        o.e = null;
-        o.f = null;
-        if (drawable != null) {
-            if (tybVar != null) {
-                ryb rybVar = new ryb();
-                o.e = rybVar;
-                rybVar.c(tybVar.a, tybVar.b, tybVar.c, tybVar.d, rxbVar);
-                rybVar.g = t(drawable);
-            }
-            if (tybVar2 != null) {
-                ryb rybVar2 = new ryb();
-                o.f = rybVar2;
-                rybVar2.c(tybVar2.a, tybVar2.b, tybVar2.c, tybVar2.d, rxbVar);
-                rybVar2.g = rybVar2.b();
-            }
-        }
-    }
-
-    public static void k(View view, Drawable drawable, int i, int i2, int i3, float f, rxb rxbVar, PorterDuff.Mode mode) {
-        int P = P(i, i2, i3, f, rxbVar);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
-        drawable.setColorFilter(porterDuffColorFilter);
-        if (view == null) {
-            return;
-        }
-        boolean z = true;
-        syb o = o(view, true);
-        ArrayList arrayList = o.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(2);
-            o.b = arrayList;
-        }
-        ryb rybVar = null;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            ryb rybVar2 = (ryb) o.b.get(size);
-            Drawable drawable2 = (Drawable) rybVar2.j.get();
-            if (drawable2 == drawable) {
-                rybVar = rybVar2;
-            } else if (drawable2 == null || (!rybVar2.k && drawable2.getColorFilter() != rybVar2.i)) {
-                o.b.remove(size);
-            }
-        }
-        if (rybVar == null) {
-            rybVar = new ryb();
-            rybVar.j = new WeakReference(drawable);
-            o.b.add(rybVar);
-        }
-        ryb rybVar3 = rybVar;
-        rybVar3.c(i, i2, i3, f, rxbVar);
-        rybVar3.g = P;
-        rybVar3.i = porterDuffColorFilter;
-        rybVar3.h = mode;
-        if (drawable.getColorFilter() == porterDuffColorFilter) {
-            z = false;
-        }
-        rybVar3.k = z;
-    }
-
-    public static void l(View view, int i, int i2, rxb rxbVar) {
-        ryb T = T(view, i, i2, rxbVar);
-        int b2 = T.b();
-        S(view, T, b2);
-        T.g = b2;
-    }
-
-    public static void m(View view, int i, int i2, int i3, float f, rxb rxbVar) {
-        int P = P(i, i2, i3, f, rxbVar);
-        if (view instanceof TextView) {
-            ((TextView) view).setTextColor(P);
-        } else if (view instanceof sva) {
-            ((sva) view).setTextColor(P);
-        } else {
-            ((jo) view).setTextColor(P);
-        }
-        N(view, 0, i, i2, i3, f, rxbVar, P, null);
-    }
-
-    public static void n(TextView textView, int i, int i2, int i3, int i4, float f, rxb rxbVar) {
-        int P = P(i2, i3, i4, f, rxbVar);
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    textView.setHighlightColor(P);
-                }
-            } else {
-                textView.setLinkTextColor(P);
-            }
-        } else {
-            textView.setHintTextColor(P);
-        }
-        N(textView, i, i2, i3, i4, f, rxbVar, P, null);
-    }
-
-    public static syb o(View view, boolean z) {
-        Object tag = view.getTag(2131296711);
-        if (tag instanceof syb) {
-            return (syb) tag;
-        }
-        if (!z) {
-            return null;
-        }
-        syb sybVar = new syb();
-        view.setTag(2131296711, sybVar);
-        return sybVar;
-    }
-
-    public static tyb p(int i, int i2) {
-        return new tyb(i, i2, 0.0f, 4);
-    }
-
-    public static void q(View view) {
-        if (view != null) {
-            view.setTag(2131296711, null);
-        }
-    }
-
-    public static HashSet r() {
-        HashSet hashSet = new HashSet();
-        wyb L = L(true, 1, hashSet);
-        try {
-            List j = bm.j();
-            if (j == null) {
-                j = new ArrayList();
-            }
-            for (int i = 0; i < j.size(); i++) {
-                L.b((View) j.get(i));
-            }
-            return hashSet;
-        } finally {
-            L.a();
-        }
-    }
-
-    public static void s(ImageView imageView, int i, rxb rxbVar, PorterDuff.Mode mode) {
-        int P = P(i, -1, 0, 0.0f, rxbVar);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
-        imageView.setColorFilter(porterDuffColorFilter);
-        N(imageView, 5, i, -1, 0, 0.0f, rxbVar, P, porterDuffColorFilter).h = mode;
-    }
-
-    public static int t(Drawable drawable) {
-        if (drawable instanceof InsetDrawable) {
-            drawable = ((InsetDrawable) drawable).getDrawable();
-        }
-        if (drawable instanceof RippleDrawable) {
-            RippleDrawable rippleDrawable = (RippleDrawable) drawable;
-            if (rippleDrawable.getNumberOfLayers() > 0 && rippleDrawable.getId(0) != 16908334) {
-                drawable = rippleDrawable.getDrawable(0);
-            } else {
-                drawable = null;
-            }
-        }
-        if (drawable instanceof ShapeDrawable) {
-            return ((ShapeDrawable) drawable).getPaint().getColor();
-        }
-        if (!(drawable instanceof ColorDrawable)) {
-            return 0;
-        }
-        return ((ColorDrawable) drawable).getColor();
-    }
-
-    public static void u(EditTextBoldCursor editTextBoldCursor, int i) {
-        v(editTextBoldCursor, i, null);
-    }
-
-    public static void v(EditTextBoldCursor editTextBoldCursor, int i, rxb rxbVar) {
-        l(editTextBoldCursor, 30, i, rxbVar);
-    }
-
-    public static ryb w(int i, View view) {
-        syb o = o(view, true);
-        if (o.c == null) {
-            o.c = new ArrayList(2);
-        }
-        for (int i2 = 0; i2 < o.c.size(); i2++) {
-            if (((ryb) o.c.get(i2)).l == i) {
-                return (ryb) o.c.get(i2);
-            }
-        }
-        ryb rybVar = new ryb();
-        rybVar.l = i;
-        o.c.add(rybVar);
-        return rybVar;
-    }
-
-    public static void x(View view, Drawable drawable, int i, rxb rxbVar, PorterDuff.Mode mode) {
-        k(view, drawable, i, -1, 0, 0.0f, rxbVar, mode);
-    }
-
-    public static void y(EditTextBoldCursor editTextBoldCursor, int i, rxb rxbVar) {
-        l(editTextBoldCursor, 36, i, rxbVar);
-    }
-
-    public static void z(EditTextBoldCursor editTextBoldCursor, int i, rxb rxbVar) {
-        l(editTextBoldCursor, 35, i, rxbVar);
     }
 }

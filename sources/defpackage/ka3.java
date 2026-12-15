@@ -1,13 +1,13 @@
 package defpackage;
 public final class ka3 extends rz2 {
-    public wha a;
+    public zha a;
     public Object b;
-    public final wha c;
+    public final zha c;
     public int d;
 
-    public ka3(wha whaVar, rz2 rz2Var) {
+    public ka3(zha zhaVar, rz2 rz2Var) {
         super(rz2Var);
-        this.c = whaVar;
+        this.c = zhaVar;
     }
 
     @Override

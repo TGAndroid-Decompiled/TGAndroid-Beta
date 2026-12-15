@@ -1,46 +1,93 @@
 package defpackage;
-public final class hgf {
-    public final byte a;
+public abstract class hgf {
+    public static final rgf a;
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
+    static {
+        rgf rgfVar;
+        if (zff.e && zff.d && !zte.a()) {
+            rgfVar = new rgf((byte) 1);
+        } else {
+            rgfVar = new rgf((byte) 0);
+        }
+        a = rgfVar;
+    }
+
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < length && str.charAt(i2) < 128) {
+            i2++;
+        }
+        int i3 = length;
+        while (true) {
+            if (i2 >= length) {
+                break;
+            }
+            char charAt = str.charAt(i2);
+            if (charAt < 2048) {
+                i3 += (127 - charAt) >>> 31;
+                i2++;
+            } else {
+                int length2 = str.length();
+                while (i2 < length2) {
+                    char charAt2 = str.charAt(i2);
+                    if (charAt2 < 2048) {
+                        i += (127 - charAt2) >>> 31;
+                    } else {
+                        i += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i2) >= 65536) {
+                                i2++;
+                            } else {
+                                throw new pgf(i2, length2);
+                            }
+                        }
+                    }
+                    i2++;
+                }
+                i3 += i;
+            }
+        }
+        if (i3 >= length) {
+            return i3;
+        }
+        StringBuilder sb = new StringBuilder(54);
+        sb.append("UTF-8 length does not fit in int: ");
+        sb.append(i3 + 4294967296L);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static int b(int i, int i2, byte[] bArr) {
         int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = pff.a(j, bArr);
-                    byte a2 = pff.a(j + 1, bArr);
-                    hgf hgfVar = xff.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
                         return -1;
                     }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
                 } else {
-                    e95.i();
+                    g95.i();
                     return 0;
                 }
             } else {
-                byte a3 = pff.a(j, bArr);
-                hgf hgfVar2 = xff.a;
-                if (i > -12 || a3 > -65) {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
                     return -1;
                 }
-                i3 = a3 << 8;
+                i3 = i8 << 8;
             }
-            return i ^ i3;
-        }
-        hgf hgfVar3 = xff.a;
-        if (i > -12) {
+            return i4 ^ i3;
+        } else if (i4 > -12) {
             return -1;
+        } else {
+            return i4;
         }
-        return i;
-    }
-
-    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hgf.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public final boolean c(int r23, int r24, byte[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hgf.c(int, int, byte[]):boolean");
     }
 }

@@ -7,7 +7,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class tb2 extends ag9 {
+public final class tb2 extends dg9 {
     public final sb2 g3;
     public boolean h3;
     public final Paint i3;
@@ -21,9 +21,9 @@ public final class tb2 extends ag9 {
         sb2 sb2Var = new sb2(this);
         this.g3 = sb2Var;
         setAdapter(sb2Var);
-        setLayoutManager(new lb6());
+        setLayoutManager(new nb6());
         setOnItemClickListener(new rb2(this));
-        new w06(new z20(this, (byte) 4)).h(this);
+        new y06(new z20(this, (byte) 4)).h(this);
     }
 
     public final void G1(TLRPC.TL_username tL_username, boolean z, boolean z2) {
@@ -128,7 +128,7 @@ public final class tb2 extends ag9 {
             }
         }
         if (i < i2) {
-            int u0 = vxb.u0(vxb.X5, this.o2);
+            int u0 = cyb.u0(cyb.X5, this.o2);
             Paint paint = this.i3;
             paint.setColor(u0);
             canvas2 = canvas;

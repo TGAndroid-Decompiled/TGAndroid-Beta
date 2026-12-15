@@ -1,55 +1,31 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class ite extends yue {
-    public final boolean a;
-
-    public ite(boolean z) {
-        this.a = z;
+public abstract class ite {
+    public static final Object a(long j, qz2 qz2Var) {
+        if (j > 0) {
+            jc1 jc1Var = new jc1(1, d1f.a(qz2Var));
+            jc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(jc1Var.e).b(j, jc1Var);
+            }
+            Object q = jc1Var.q();
+            if (q == m03.a) {
+                return q;
+            }
+        }
+        return mjc.a;
     }
 
-    @Override
-    public final int compareTo(Object obj) {
-        int i;
-        yue yueVar = (yue) obj;
-        int zza = yueVar.zza();
-        int c = yue.c((byte) -32);
-        if (c != zza) {
-            return c - yueVar.zza();
-        }
-        ite iteVar = (ite) yueVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
+    public static final rg3 b(d03 d03Var) {
+        rg3 rg3Var;
+        b03 b03Var = d03Var.get(bm2.b);
+        if (b03Var instanceof rg3) {
+            rg3Var = (rg3) b03Var;
         } else {
-            i = 21;
+            rg3Var = null;
         }
-        if (true != iteVar.a) {
-            i2 = 20;
+        if (rg3Var == null) {
+            return xd3.a;
         }
-        return i - i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ite.class == obj.getClass() && this.a == ((ite) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(yue.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        return yue.c((byte) -32);
+        return rg3Var;
     }
 }

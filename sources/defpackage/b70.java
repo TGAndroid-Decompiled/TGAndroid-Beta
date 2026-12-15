@@ -1,14 +1,14 @@
 package defpackage;
-public final class b70 implements cz7 {
+public final class b70 implements fz7 {
     public static final b70 a = new Object();
-    public static final pe4 b = pe4.c("key");
-    public static final pe4 c = pe4.c("value");
+    public static final re4 b = re4.c("key");
+    public static final re4 c = re4.c("value");
 
     @Override
     public final void a(Object obj, Object obj2) {
         t13 t13Var = (t13) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, ((q90) t13Var).a);
-        dz7Var.a(c, ((q90) t13Var).b);
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, ((q90) t13Var).a);
+        gz7Var.a(c, ((q90) t13Var).b);
     }
 }

@@ -1,34 +1,20 @@
 package defpackage;
-public final class sx5 {
-    public final int a;
-    public final int b;
+public final class sx5 implements t36 {
+    public static final sx5 a = new Object();
+    public static final lv8 b = new lv8("kotlin.Int", kv8.d);
 
-    public sx5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final void b(k40 k40Var, Object obj) {
+        k40Var.d(((Number) obj).intValue());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && sx5.class == obj.getClass()) {
-            sx5 sx5Var = (sx5) obj;
-            if (this.a == sx5Var.a && this.b == sx5Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final Object c(yvf yvfVar) {
+        return Integer.valueOf(yvfVar.c());
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return ms9.k(sb, this.b, ")");
+    @Override
+    public final oha d() {
+        return b;
     }
 }

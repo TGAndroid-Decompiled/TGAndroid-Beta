@@ -1,26 +1,19 @@
 package defpackage;
-public final class jna implements Runnable {
-    public final byte a;
-    public final nna b;
-    public final int c;
-    public final String d;
 
-    public jna(nna nnaVar, int i, String str) {
-        this.a = (byte) 1;
-        this.b = nnaVar;
-        this.c = i;
-        this.d = str;
+import android.content.Context;
+public final class jna extends wna {
+    public final lna O;
+
+    public jna(lna lnaVar, Context context, yxb yxbVar) {
+        super(0, yxbVar, context);
+        this.O = lnaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jna.run():void");
-    }
-
-    public jna(nna nnaVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = nnaVar;
-        this.d = str;
-        this.c = i;
+    public final String a() {
+        if (this.O.f.R1) {
+            return hi6.M0(2131745824, null);
+        }
+        return hi6.M0(2131750439, null);
     }
 }

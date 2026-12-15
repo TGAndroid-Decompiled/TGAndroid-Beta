@@ -1,8 +1,10 @@
 package defpackage;
+public interface c48 {
+    void a();
 
-import android.graphics.fonts.Font;
-public final class c48 {
-    public Font a;
-    public String b;
-    public String c;
+    void s(e21 e21Var);
+
+    qf8 w();
+
+    void z();
 }

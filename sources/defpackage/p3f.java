@@ -1,30 +1,20 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
+import android.content.Context;
 public abstract class p3f {
-    public static void a(Object obj, String str, String str2) {
-        String c = c(str);
-        if (Log.isLoggable(c, 3)) {
-            Log.d(c, String.format(str2, obj));
-        }
+    public static qs2 a(String str, String str2) {
+        jb0 jb0Var = new jb0(str, str2);
+        ps2 b = qs2.b(jb0.class);
+        b.e = true;
+        b.f = new os2(jb0Var, (byte) 1);
+        return b.b();
     }
 
-    public static void b(String str, String str2, Exception exc) {
-        String c = c(str);
-        if (Log.isLoggable(c, 6)) {
-            Log.e(c, str2, exc);
-        }
-    }
-
-    public static String c(String str) {
-        if (Build.VERSION.SDK_INT < 26) {
-            String concat = "TRuntime.".concat(str);
-            if (concat.length() > 23) {
-                return concat.substring(0, 23);
-            }
-            return concat;
-        }
-        return "TRuntime.".concat(str);
+    public static qs2 b(String str, vu3 vu3Var) {
+        ps2 b = qs2.b(jb0.class);
+        b.e = true;
+        b.a(lh3.b(Context.class));
+        b.f = new u64(str, vu3Var, (byte) 17);
+        return b.b();
     }
 }

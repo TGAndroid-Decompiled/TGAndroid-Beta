@@ -1,20 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class cl3 extends kj3 {
-    public final nm3 P0;
+import android.view.View;
+public final class cl3 {
+    public final byte a;
+    public final dl3 b;
+    public final View c;
 
-    public cl3(nm3 nm3Var, Context context, nm3 nm3Var2, int i, int i2) {
-        super(context, nm3Var2, i, i2);
-        this.P0 = nm3Var;
+    public cl3(dl3 dl3Var, View view, byte b) {
+        this.a = b;
+        this.b = dl3Var;
+        this.c = view;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!nm3.q2(this.P0).C() && super.dispatchTouchEvent(motionEvent)) {
-            return true;
+    public final void a(boolean z) {
+        byte b = this.a;
+        View view = this.c;
+        dl3 dl3Var = this.b;
+        switch (b) {
+            case 0:
+                if (view instanceof kj3) {
+                    dl3Var.P0.F0.i((kj3) view, false);
+                    if (z) {
+                        bm.g3(new vc((byte) 28), 500L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (view instanceof kj3) {
+                    dl3Var.P0.F0.i((kj3) view, false);
+                    if (z) {
+                        bm.g3(new vc((byte) 28), 500L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return false;
     }
 }

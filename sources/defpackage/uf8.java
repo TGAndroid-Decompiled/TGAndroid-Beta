@@ -1,15 +1,12 @@
 package defpackage;
-public final class uf8 implements ir7, bk {
-    public final eg8 a;
-
-    public uf8(eg8 eg8Var) {
-        this.a = eg8Var;
-    }
-
-    @Override
-    public final void H(int i, int i2, boolean z) {
-        eg8 eg8Var = this.a;
-        eg8Var.A1.b(eg8Var.D1, z, i, 0L);
-        eg8Var.dismiss();
-    }
+public final class uf8 {
+    public final s68 a = new s68();
+    public final int[] b = new int[256];
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
 }

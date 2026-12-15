@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.CopyOnWriteArraySet;
-public final class jz2 implements yee {
+public final class jz2 implements ife {
     public final byte a;
     public Object b;
     public volatile Object c;
@@ -14,11 +14,11 @@ public final class jz2 implements yee {
     public final String toString() {
         switch (this.a) {
             case 2:
-                Object obj = (yee) this.c;
+                Object obj = (ife) this.c;
                 if (obj == bm2.f) {
-                    obj = go4.x("<supplier that returned ", String.valueOf(this.b), ">");
+                    obj = io4.x("<supplier that returned ", String.valueOf(this.b), ">");
                 }
-                return go4.x("Suppliers.memoize(", String.valueOf(obj), ")");
+                return io4.x("Suppliers.memoize(", String.valueOf(obj), ")");
             default:
                 return super.toString();
         }
@@ -26,12 +26,12 @@ public final class jz2 implements yee {
 
     @Override
     public final Object zza() {
-        yee yeeVar = (yee) this.c;
+        ife ifeVar = (ife) this.c;
         bm2 bm2Var = bm2.f;
-        if (yeeVar != bm2Var) {
+        if (ifeVar != bm2Var) {
             synchronized (this) {
-                if (((yee) this.c) != bm2Var) {
-                    Object zza = ((yee) this.c).zza();
+                if (((ife) this.c) != bm2Var) {
+                    Object zza = ((ife) this.c).zza();
                     this.b = zza;
                     this.c = bm2Var;
                     return zza;

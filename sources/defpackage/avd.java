@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class avd {
-    public static final rud a = new Object();
-    public static final rud b;
+public final class avd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        rud rudVar = null;
-        try {
-            rudVar = (rud) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = rudVar;
+    public avd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
+
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(d37.o(String.valueOf(obj), "=", String.valueOf(this.c), j4c.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

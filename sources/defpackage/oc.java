@@ -65,7 +65,7 @@ public final class oc {
         float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
         for (int i = 0; i < 5; i++) {
             this.L[i] = random.nextFloat() * 2.0f;
-            this.M[i] = zs8.e(random, 0.55f, 0.75f);
+            this.M[i] = ct8.e(random, 0.55f, 0.75f);
             this.N[i] = fArr[i] * bm.M(random.nextInt(5) + 9);
             this.O[i] = bm.M((random.nextFloat() * 1.4f) + 1.6f);
             this.P[i] = bm.M(random.nextInt(6) + 6);
@@ -151,7 +151,7 @@ public final class oc {
                 f2 = f6;
                 f3 = f7;
             } else {
-                float f13 = c4c.f(f10, 0.3f, f6, this.O[i2]);
+                float f13 = j4c.f(f10, 0.3f, f6, this.O[i2]);
                 float f14 = this.P[i2];
                 int i3 = 0;
                 while (i3 < 4) {

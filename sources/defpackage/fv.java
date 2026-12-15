@@ -13,6 +13,6 @@ public final class fv extends yp {
     public final int i(int i) {
         jv jvVar = this.c;
         ArrayList<TL_iv.PageBlock> arrayList = jvVar.s.items;
-        return ((pa7) jvVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
+        return ((sa7) jvVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
     }
 }

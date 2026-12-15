@@ -1,19 +1,36 @@
 package defpackage;
+
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 public final class lbb {
-    public String a;
+    public TLRPC.User a;
     public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public boolean p;
+
+    public static TLRPC.User a(ArrayList arrayList, long j) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TLRPC.User user = (TLRPC.User) obj;
+            if (user.id == j) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    public final void b(e eVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", this.a.id);
+        lj7.s1(dlc.t0).j4(this.a, false, false);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    public final void c(final org.telegram.tgnet.TLRPC.ChatFull r17, final defpackage.sbb r18, final defpackage.de[] r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lbb.c(org.telegram.tgnet.TLRPC$ChatFull, sbb, de[], boolean):void");
+    }
 }

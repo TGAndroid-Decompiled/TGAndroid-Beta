@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class ep1 implements qmc {
+public final class ep1 implements xmc {
     public final byte a;
     public final long b;
     public final long c;
@@ -29,7 +29,7 @@ public final class ep1 implements qmc {
                 Boolean bool = (Boolean) obj;
                 i = ((e) ((wr1) obj2).b).currentAccount;
                 boolean z = false;
-                a7b v = a7b.v(i, false);
+                d7b v = d7b.v(i, false);
                 if (this.d.longValue() > 0 && bool.booleanValue()) {
                     z = true;
                 }

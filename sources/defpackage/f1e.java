@@ -1,17 +1,40 @@
 package defpackage;
-public final class f1e implements cz7 {
-    public static final f1e a = new Object();
-
-    static {
-        c4c.y(c4c.n(qmd.class, new nld(1)));
+public abstract class f1e {
+    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
+        synchronized (b4Var) {
+            if (b4Var.b == w3Var) {
+                b4Var.b = w3Var2;
+                return true;
+            }
+            return false;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public boolean b(b4 b4Var, Object obj, Object obj2) {
+        synchronized (b4Var) {
+            if (b4Var.a == obj) {
+                b4Var.a = obj2;
+                return true;
+            }
+            return false;
         }
-        throw new ClassCastException();
+    }
+
+    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
+        synchronized (b4Var) {
+            if (b4Var.c == a4Var) {
+                b4Var.c = a4Var2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public void d(a4 a4Var, a4 a4Var2) {
+        a4Var.b = a4Var2;
+    }
+
+    public void e(a4 a4Var, Thread thread) {
+        a4Var.a = thread;
     }
 }

@@ -1,37 +1,41 @@
 package defpackage;
 
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-public final class mic extends OutputStream {
-    public final FileOutputStream a;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class mic extends URLSpan {
+    public final vwb a;
+    public boolean b;
 
-    public mic(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
+    public mic(String str, vwb vwbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = vwbVar;
     }
 
     @Override
-    public final void flush() {
-        this.a.flush();
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
+        }
+        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
     @Override
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-        this.a.write(bArr);
-    }
-
-    @Override
-    public final void write(int i) {
-        this.a.write(i);
-    }
-
-    @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        this.a.write(bArr, i, i2);
-    }
-
-    @Override
-    public final void close() {
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        vwb vwbVar = this.a;
+        if (vwbVar != null) {
+            vwbVar.a(textPaint);
+            if (textPaint.linkColor == color) {
+                z = true;
+            } else {
+                z = false;
+            }
+            textPaint.setUnderlineText(z);
+        }
     }
 }

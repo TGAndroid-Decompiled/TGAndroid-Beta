@@ -4,31 +4,31 @@ import android.os.Bundle;
 import android.os.ResultReceiver;
 public final class f53 {
     public static o33 a(String str, String str2) {
-        if (by5.a(str, "CREATE_CANCELED")) {
+        if (dy5.a(str, "CREATE_CANCELED")) {
             return new m33(str2);
         }
-        if (by5.a(str, "CREATE_INTERRUPTED")) {
+        if (dy5.a(str, "CREATE_INTERRUPTED")) {
             return new q33(str2);
         }
         return new n33(str2, (byte) 2);
     }
 
-    public static mz4 b(String str, String str2) {
+    public static oz4 b(String str, String str2) {
         if (str != null) {
             int hashCode = str.hashCode();
             if (hashCode != -1567968963) {
                 if (hashCode != -154594663) {
                     if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new su7(str2);
+                        return new vu7(str2);
                     }
                 } else if (str.equals("GET_INTERRUPTED")) {
-                    return new nz4(str2);
+                    return new pz4(str2);
                 }
             } else if (str.equals("GET_CANCELED_TAG")) {
-                return new jz4(str2);
+                return new lz4(str2);
             }
         }
-        return new lz4(str2, (byte) 2);
+        return new nz4(str2, (byte) 2);
     }
 
     public static void c(ResultReceiver resultReceiver, String str, String str2) {

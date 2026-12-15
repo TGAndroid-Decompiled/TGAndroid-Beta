@@ -18,7 +18,7 @@ public final class pq1 implements i80 {
     }
 
     @Override
-    public final void u(int i, int i2) {
+    public final void v(int i, int i2) {
         int i3;
         gw1 gw1Var = this.a;
         gw1Var.getMessagesController().W4(i, gw1Var.l6);
@@ -41,6 +41,6 @@ public final class pq1 implements i80 {
     }
 
     @Override
-    public final void v() {
+    public final void w() {
     }
 }

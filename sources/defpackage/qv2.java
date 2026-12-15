@@ -36,8 +36,8 @@ public final class qv2 implements Runnable {
                 ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 return;
             case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
-                ov7.f(i2).k(159, Integer.valueOf(i));
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
+                rv7.f(i2).k(159, Integer.valueOf(i));
                 return;
             default:
                 ConnectionsManager.getInstance(i2).cancelRequest(i, true);

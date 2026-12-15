@@ -1,66 +1,46 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class qw5 {
-    public volatile Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
+public final class qw5 implements rw5 {
+    public final InputContentInfo a;
 
-    public qw5(int i, Bitmap bitmap) {
-        z6f.h(bitmap);
-        this.a = bitmap;
-        this.b = bitmap.getWidth();
-        this.c = bitmap.getHeight();
-        boolean z = true;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        }
-        z6f.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
-        this.d = i;
+    public qw5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
     }
 
-    public static qw5 a(int i, Bitmap bitmap) {
-        lgf b;
-        String a;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        qw5 qw5Var = new qw5(i, bitmap);
-        int height = bitmap.getHeight();
-        int width = bitmap.getWidth();
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (ghf.class) {
-            b = ghf.b(new Object());
-        }
-        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        a1f a1fVar = a1f.INPUT_IMAGE_CONSTRUCTION;
-        Task task = b.e;
-        long elapsedRealtime3 = SystemClock.elapsedRealtime();
-        HashMap hashMap = b.i;
-        if (hashMap.get(a1fVar) != null && elapsedRealtime3 - ((Long) hashMap.get(a1fVar)).longValue() <= 30000) {
-            return qw5Var;
-        }
-        hashMap.put(a1fVar, Long.valueOf(elapsedRealtime3));
-        ?? obj = new Object();
-        obj.c = tye.BITMAP;
-        obj.b = uze.BITMAP;
-        obj.d = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
-        obj.f = Integer.valueOf(height & Integer.MAX_VALUE);
-        obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
-        obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
-        obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
-        d0f d0fVar = new d0f(obj);
-        pxd pxdVar = new pxd((byte) 10);
-        pxdVar.d = d0fVar;
-        bza bzaVar = new bza(pxdVar);
-        if (task.isSuccessful()) {
-            a = (String) task.getResult();
-        } else {
-            a = i96.c.a(b.g);
-        }
-        c4c.c(1, new b02(b, bzaVar, a));
-        return qw5Var;
+    @Override
+    public final Uri e() {
+        return this.a.getContentUri();
+    }
+
+    @Override
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    @Override
+    public final void h() {
+        this.a.requestPermission();
+    }
+
+    @Override
+    public final Uri i() {
+        return this.a.getLinkUri();
+    }
+
+    @Override
+    public final Object j() {
+        return this.a;
+    }
+
+    @Override
+    public final void n() {
+        this.a.releasePermission();
+    }
+
+    public qw5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

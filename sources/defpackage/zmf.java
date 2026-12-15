@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class zmf {
+public final class zmf extends ued {
 }

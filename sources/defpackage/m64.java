@@ -1,3 +1,4 @@
 package defpackage;
-public final class m64 extends RuntimeException {
+public interface m64 {
+    m64 a(Class cls, fz7 fz7Var);
 }

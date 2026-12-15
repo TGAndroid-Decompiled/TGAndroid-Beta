@@ -1,54 +1,33 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stars;
-public final class ub8 implements jmc {
+public final class ub8 implements xmc {
     public final byte a;
-    public final TL_stars.TL_starGiftUnique b;
-    public final long c;
-    public final kv7 d;
-    public final Object e;
-    public final Object f;
+    public final xc8 b;
 
-    public ub8(kv7 kv7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+    public ub8(xc8 xc8Var, byte b) {
         this.a = b;
-        this.d = kv7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+        this.b = xc8Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        kv7 kv7Var = this.d;
+        xc8 xc8Var = this.b;
         switch (b) {
             case 0:
-                ((uc8) kv7Var).I0((boolean[]) obj4, this.b, this.c, (rb8) obj3, (r3b) obj, (u11) obj2);
+                Integer num = (Integer) obj;
+                rs1 rs1Var = xc8Var.J;
+                if (rs1Var != null) {
+                    rs1Var.E(num.intValue());
+                    return;
+                }
                 return;
             default:
-                p4b p4bVar = (p4b) kv7Var;
-                y15 y15Var = (y15) obj3;
-                String str = (String) obj2;
-                ((u11) obj4).b();
+                xc8Var.r = false;
+                xc8Var.R.setLoading(false);
                 if (((Boolean) obj).booleanValue()) {
-                    z2b z2bVar = p4bVar.L2;
-                    if (z2bVar != null) {
-                        if (y15Var != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        z2bVar.a(this.b, this.c, z);
-                    }
-                    if (y15Var != null) {
-                        bm.f3(new r15(y15Var, (byte) 3));
-                        p4bVar.M0 = true;
-                    }
-                    p4bVar.dismiss();
+                    xc8Var.B0();
+                    xc8Var.finishFragment();
+                    xc8Var.J0();
                     return;
                 }
                 return;

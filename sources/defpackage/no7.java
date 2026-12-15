@@ -1,80 +1,49 @@
 package defpackage;
-public final class no7 implements zx3 {
-    public String e;
-    public wbc f;
-    public boolean i;
-    public int k;
-    public int l;
-    public int n;
-    public int o;
-    public int s;
-    public boolean u;
-    public byte d = 0;
-    public final p68 a = new p68(2, new byte[15]);
-    public final nf1 b = new nf1();
-    public final p68 c = new p68();
-    public final z01 p = new z01();
-    public int q = -2147483647;
-    public int r = -1;
-    public long t = -1;
-    public boolean j = true;
-    public boolean m = true;
-    public double g = -9.223372036854776E18d;
-    public double h = -9.223372036854776E18d;
+public final class no7 implements im7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    @Override
-    public final void b(defpackage.p68 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.no7.b(p68):void");
+    public no7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     @Override
-    public final void d() {
-        this.d = (byte) 0;
-        this.l = 0;
-        this.a.K(2);
-        this.n = 0;
-        this.o = 0;
-        this.q = -2147483647;
-        this.r = -1;
-        this.s = 0;
-        this.t = -1L;
-        this.u = false;
-        this.i = false;
-        this.m = true;
-        this.j = true;
-        this.g = -9.223372036854776E18d;
-        this.h = -9.223372036854776E18d;
+    public final hs4 a() {
+        return null;
     }
 
     @Override
-    public final void g(int i, long j) {
-        this.k = i;
-        if (!this.j && (this.o != 0 || !this.m)) {
-            this.i = true;
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (j != -9223372036854775807L) {
-            if (this.i) {
-                this.h = j;
-            } else {
-                this.g = j;
-            }
+        if (!(obj instanceof no7)) {
+            return false;
         }
+        no7 no7Var = (no7) obj;
+        if (this.a == no7Var.a && this.b == no7Var.b && this.c == no7Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = d4f.b(this.b);
+        return d4f.b(this.c) + ((b + ((d4f.b(this.a) + 527) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
     }
 
     @Override
-    public final void h(bb4 bb4Var, mgc mgcVar) {
-        mgcVar.a();
-        mgcVar.b();
-        this.e = mgcVar.e;
-        mgcVar.b();
-        this.f = bb4Var.m0(mgcVar.d, 1);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
+    public final void b(qz6 qz6Var) {
     }
 }

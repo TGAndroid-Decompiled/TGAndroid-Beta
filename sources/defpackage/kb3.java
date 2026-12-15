@@ -4,10 +4,10 @@ public final class kb3 {
     public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
     public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
     public static final yw2 e = new yw2((byte) 16);
-    public final pk9 a;
+    public final sk9 a;
 
-    public kb3(pk9 pk9Var) {
-        this.a = pk9Var;
+    public kb3(sk9 sk9Var) {
+        this.a = sk9Var;
     }
 
     public static String a(String str, String str2) {
@@ -22,7 +22,7 @@ public final class kb3 {
             }
             return sb.toString();
         }
-        ei6.j("Invalid input received");
+        gi6.j("Invalid input received");
         return null;
     }
 }

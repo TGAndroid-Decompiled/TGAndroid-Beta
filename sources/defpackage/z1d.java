@@ -1,25 +1,26 @@
 package defpackage;
-public final class z1d implements ov3 {
-    public final byte a;
-    public final f2d b;
 
-    public z1d(f2d f2dVar, byte b) {
-        this.a = b;
-        this.b = f2dVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class z1d extends FrameLayout {
+    public final c2d a;
+
+    public z1d(c2d c2dVar, Context context) {
+        super(context);
+        this.a = c2dVar;
     }
 
     @Override
-    public final void a(jza jzaVar, float f, float f2) {
-        byte b = this.a;
-        f2d f2dVar = this.b;
-        switch (b) {
-            case 0:
-                f2dVar.c.setScaleX(f);
-                f2dVar.c.setScaleY(f);
-                return;
-            default:
-                f2dVar.Q = f2;
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        v4d v4dVar = this.a.j;
+        v4dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (v4dVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

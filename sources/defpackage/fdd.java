@@ -1,89 +1,43 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-public class fdd extends eef {
-    public final Window a;
-    public final hx8 b;
+import android.view.WindowInsets;
+public class fdd extends edd {
+    public uw5 n;
 
-    public fdd(Window window, hx8 hx8Var) {
-        this.a = window;
-        this.b = hx8Var;
+    public fdd(ndd nddVar, WindowInsets windowInsets) {
+        super(nddVar, windowInsets);
+        this.n = null;
     }
 
     @Override
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((fv8) this.b.b).v2();
-                        }
-                    } else {
-                        h(2);
-                    }
-                } else {
-                    h(4);
-                }
-            }
+    public ndd b() {
+        return ndd.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override
+    public ndd c() {
+        return ndd.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override
+    public final uw5 i() {
+        uw5 uw5Var = this.n;
+        if (uw5Var == null) {
+            WindowInsets windowInsets = this.c;
+            uw5 b = uw5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
         }
+        return uw5Var;
     }
 
     @Override
-    public final boolean c() {
-        if ((this.a.getDecorView().getSystemUiVisibility() & 8192) != 0) {
-            return true;
-        }
-        return false;
+    public boolean n() {
+        return this.c.isConsumed();
     }
 
     @Override
-    public final void e(boolean z) {
-        if (z) {
-            Window window = this.a;
-            window.clearFlags(67108864);
-            window.addFlags(Integer.MIN_VALUE);
-            h(8192);
-            return;
-        }
-        i(8192);
-    }
-
-    @Override
-    public final void f() {
-        this.a.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
-    }
-
-    @Override
-    public final void g() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((fv8) this.b.b).P2();
-                        }
-                    } else {
-                        i(2);
-                    }
-                } else {
-                    i(4);
-                    this.a.clearFlags(1024);
-                }
-            }
-        }
-    }
-
-    public final void h(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public void s(uw5 uw5Var) {
+        this.n = uw5Var;
     }
 }

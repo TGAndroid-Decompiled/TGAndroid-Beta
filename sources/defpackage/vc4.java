@@ -1,54 +1,77 @@
 package defpackage;
 
 import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class vc4 extends yhc {
-    public static final int b = 0;
+import android.widget.HorizontalScrollView;
+public final class vc4 extends HorizontalScrollView {
+    public final byte a;
 
-    static {
-        yhc.h(new yhc());
+    public vc4(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        yc4 yc4Var;
-        cd4 cd4Var = (cd4) view;
-        cd4Var.b0 = z;
-        if (pjcVar instanceof yc4) {
-            yc4Var = (yc4) pjcVar;
-        } else {
-            yc4Var = null;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
         }
-        cd4Var.setHost(yc4Var);
-        if (cd4Var.J0 != 0.0f) {
-            cd4Var.J0 = 0.0f;
-            cd4Var.invalidate();
-        }
-        cd4Var.setScrimHidden(false);
-        cd4Var.x((xa7) zhcVar.H, (ArrayList) zhcVar.I);
-        cd4Var.invalidate();
     }
 
     @Override
-    public final boolean c(zhc zhcVar, zhc zhcVar2) {
-        if (zhcVar.H == zhcVar2.H && Objects.equals(zhcVar.I, zhcVar2.I) && zhcVar.j == zhcVar2.j) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                int mode = View.MeasureSpec.getMode(i);
+                int size = View.MeasureSpec.getSize(i);
+                if (mode == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
+                int measuredWidth = getMeasuredWidth();
+                if (mode == Integer.MIN_VALUE) {
+                    measuredWidth = Math.min(measuredWidth, size);
+                }
+                setMeasuredDimension(measuredWidth, getMeasuredHeight());
+                return;
+            case 2:
+                int mode2 = View.MeasureSpec.getMode(i);
+                int size2 = View.MeasureSpec.getSize(i);
+                if (mode2 == 1073741824) {
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
+                int measuredWidth2 = getMeasuredWidth();
+                if (mode2 == Integer.MIN_VALUE) {
+                    measuredWidth2 = Math.min(measuredWidth2, size2);
+                }
+                setMeasuredDimension(measuredWidth2, getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        return false;
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new cd4(i, rxbVar, context);
-    }
-
-    @Override
-    public final boolean e(zhc zhcVar, zhc zhcVar2) {
-        if (zhcVar.d == zhcVar2.d && zhcVar.C == zhcVar2.C) {
-            return true;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        return false;
     }
 }

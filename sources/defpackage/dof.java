@@ -1,18 +1,25 @@
 package defpackage;
-public final class dof extends buf {
+public final class dof extends luf {
     private static final dof zzb;
     private int zzd;
-    private int zze;
-    private String zzf = "";
+    private long zze;
+    private ruf zzf;
+    private ruf zzg;
 
     static {
         dof dofVar = new dof();
         zzb = dofVar;
-        buf.e(dof.class, dofVar);
+        luf.e(dof.class, dofVar);
+    }
+
+    public dof() {
+        pvf pvfVar = pvf.d;
+        this.zzf = pvfVar;
+        this.zzg = pvfVar;
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
+    public final Object h(int i, luf lufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -23,11 +30,11 @@ public final class dof extends buf {
                         }
                         return zzb;
                     }
-                    return new auf(zzb);
+                    return new kuf(zzb);
                 }
                 return new dof();
             }
-            return new yvf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new iwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
         return (byte) 1;
     }

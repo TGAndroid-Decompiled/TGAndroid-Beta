@@ -1,44 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
-public final class kw8 implements bz4, qf9, ui5 {
-    public final nw8 a;
+import org.telegram.ui.PrivacySettingsActivity;
+public final class kw8 implements Runnable {
+    public final byte a;
+    public final PrivacySettingsActivity b;
 
-    public kw8(nw8 nw8Var) {
-        this.a = nw8Var;
+    public kw8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
     @Override
-    public final void b(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            this.a.b0();
-        } else {
-            Long l = (Long) it.next();
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.S = true;
+                return;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                return;
+            default:
+                privacySettingsActivity.getClass();
+                l31 l31Var = new l31(privacySettingsActivity.getParentActivity(), null);
+                l31Var.h(2131624009, new String[0]);
+                l31Var.b.setText(hi6.M0(2131742268, null));
+                e41.g(privacySettingsActivity, l31Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                privacySettingsActivity.F0();
+                return;
         }
-    }
-
-    @Override
-    public final boolean c(int i, View view) {
-        nw8 nw8Var = this.a;
-        if (i >= nw8Var.r && i < nw8Var.s) {
-            if (nw8Var.E) {
-                nw8Var.a0(Long.valueOf(nw8Var.getMessagesController().z0.keyAt(i - nw8Var.r)), view);
-                return true;
-            }
-            throw null;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object n(Object obj) {
-        if (((Integer) obj).intValue() != this.a.x) {
-            return null;
-        }
-        return Integer.valueOf(vxb.p1(0.12f, vxb.v0(null, vxb.j7, false)));
     }
 }

@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class my9 {
+
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+public interface my9 {
+    void n(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo);
+
+    void q(MediaFormat mediaFormat);
 }

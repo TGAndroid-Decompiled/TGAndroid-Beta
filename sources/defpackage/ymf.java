@@ -1,38 +1,17 @@
 package defpackage;
-public final class ymf extends buf {
-    private static final ymf zzb;
-    private int zzd;
-    private juf zze = xvf.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
 
-    static {
-        ymf ymfVar = new ymf();
-        zzb = ymfVar;
-        buf.e(ymf.class, ymfVar);
+import com.google.android.gms.common.api.Status;
+public final class ymf implements dn9 {
+    public final Status a;
+    public final lkd b;
+
+    public ymf(Status status, lkd lkdVar) {
+        this.a = status;
+        this.b = lkdVar;
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new auf(zzb);
-                }
-                return new ymf();
-            }
-            return new yvf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", bmf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
-        }
-        return (byte) 1;
+    public final Status a() {
+        return this.a;
     }
 }

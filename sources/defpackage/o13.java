@@ -34,37 +34,37 @@ public final class o13 {
     public static final Charset s = Charset.forName("UTF-8");
     public final Context a;
     public final k93 b;
-    public final r37 c;
+    public final u37 c;
     public final it2 d;
-    public final s37 e;
-    public final gs5 f;
-    public final eh4 g;
+    public final v37 e;
+    public final is5 f;
+    public final gh4 g;
     public final ds h;
     public final vj2 i;
     public final q13 j;
     public final mk k;
     public final k13 l;
-    public final ija m;
+    public final lja m;
     public x23 n;
     public final TaskCompletionSource o = new TaskCompletionSource();
     public final TaskCompletionSource p = new TaskCompletionSource();
     public final TaskCompletionSource q = new TaskCompletionSource();
 
-    public o13(Context context, gs5 gs5Var, k93 k93Var, eh4 eh4Var, r37 r37Var, ds dsVar, it2 it2Var, vj2 vj2Var, ija ijaVar, q13 q13Var, mk mkVar, k13 k13Var, s37 s37Var) {
+    public o13(Context context, is5 is5Var, k93 k93Var, gh4 gh4Var, u37 u37Var, ds dsVar, it2 it2Var, vj2 vj2Var, lja ljaVar, q13 q13Var, mk mkVar, k13 k13Var, v37 v37Var) {
         new AtomicBoolean(false);
         this.a = context;
-        this.f = gs5Var;
+        this.f = is5Var;
         this.b = k93Var;
-        this.g = eh4Var;
-        this.c = r37Var;
+        this.g = gh4Var;
+        this.c = u37Var;
         this.h = dsVar;
         this.d = it2Var;
         this.i = vj2Var;
         this.j = q13Var;
         this.k = mkVar;
         this.l = k13Var;
-        this.m = ijaVar;
-        this.e = s37Var;
+        this.m = ljaVar;
+        this.e = v37Var;
     }
 
     public final void a(boolean r32, defpackage.ud1 r33, boolean r34) {
@@ -85,12 +85,12 @@ public final class o13 {
             Log.d("FirebaseCrashlytics", j, null);
         }
         Locale locale = Locale.US;
-        gs5 gs5Var = this.f;
+        is5 is5Var = this.f;
         ds dsVar = this.h;
-        String str6 = gs5Var.c;
+        String str6 = is5Var.c;
         String str7 = dsVar.f;
         String str8 = dsVar.g;
-        String str9 = gs5Var.c().a;
+        String str9 = is5Var.c().a;
         if (dsVar.d != null) {
             i = 4;
         } else {
@@ -133,7 +133,7 @@ public final class o13 {
                 str2 = str11;
                 str3 = str14;
                 i2 = 4;
-                ((y23) ((s37) it2Var.b).c).a(new x1b(it2Var, str, ((f46) ((AtomicMarkableReference) ((tl4) it2Var.d).b).getReference()).a(), ((tq7) it2Var.f).g(), (byte) 22));
+                ((y23) ((v37) it2Var.b).c).a(new a2b(it2Var, str, ((h46) ((AtomicMarkableReference) ((vl4) it2Var.d).b).getReference()).a(), ((wq7) it2Var.f).g(), (byte) 22));
             }
         } else {
             str2 = str11;
@@ -143,14 +143,14 @@ public final class o13 {
             i2 = 4;
         }
         vj2 vj2Var = this.i;
-        ((ag4) vj2Var.c).a();
+        ((cg4) vj2Var.c).a();
         vj2Var.c = vj2.f;
         if (str != null) {
-            vj2Var.c = new p99(((eh4) vj2Var.b).b(str, "userlog"));
+            vj2Var.c = new s99(((gh4) vj2Var.b).b(str, "userlog"));
         }
         this.l.b(str);
-        ija ijaVar = this.m;
-        t23 t23Var = ijaVar.a;
+        lja ljaVar = this.m;
+        t23 t23Var = ljaVar.a;
         Charset charset = s23.a;
         ?? obj = new Object();
         obj.a = "20.1.1";
@@ -158,12 +158,12 @@ public final class o13 {
         String str16 = dsVar2.a;
         if (str16 != null) {
             obj.b = str16;
-            gs5 gs5Var2 = t23Var.b;
-            String str17 = gs5Var2.c().a;
+            is5 is5Var2 = t23Var.b;
+            String str17 = is5Var2.c().a;
             if (str17 != null) {
                 obj.d = str17;
-                obj.e = gs5Var2.c().b;
-                obj.f = gs5Var2.c().c;
+                obj.e = is5Var2.c().b;
+                obj.f = is5Var2.c().c;
                 String str18 = dsVar2.f;
                 if (str18 != null) {
                     obj.h = str18;
@@ -181,10 +181,10 @@ public final class o13 {
                             String str20 = t23.g;
                             if (str20 != null) {
                                 obj2.a = str20;
-                                String str21 = gs5Var2.c;
+                                String str21 = is5Var2.c;
                                 if (str21 != null) {
                                     vj2 vj2Var2 = dsVar2.h;
-                                    String str22 = gs5Var2.c().a;
+                                    String str22 = is5Var2.c().a;
                                     j5 j5Var = (j5) vj2Var2.c;
                                     if (j5Var == null) {
                                         j5Var = new j5(vj2Var2);
@@ -240,7 +240,7 @@ public final class o13 {
                                                         obj2.m = (byte) (obj2.m | 4);
                                                         obj.j = obj2.a();
                                                         l90 a3 = obj.a();
-                                                        eh4 eh4Var = ijaVar.b.b;
+                                                        gh4 gh4Var = ljaVar.b.b;
                                                         w90 w90Var = a3.k;
                                                         if (w90Var == null) {
                                                             if (Log.isLoggable("FirebaseCrashlytics", 3)) {
@@ -252,8 +252,8 @@ public final class o13 {
                                                         String str26 = w90Var.b;
                                                         try {
                                                             w23.g.getClass();
-                                                            w23.g(eh4Var.b(str26, "report"), u23.a.u(a3));
-                                                            File b2 = eh4Var.b(str26, "start-time");
+                                                            w23.g(gh4Var.b(str26, "report"), u23.a.u(a3));
+                                                            File b2 = gh4Var.b(str26, "start-time");
                                                             long j2 = w90Var.d;
                                                             OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(b2), w23.e);
                                                             outputStreamWriter.write("");
@@ -269,40 +269,40 @@ public final class o13 {
                                                             return;
                                                         }
                                                     }
-                                                    oad.f("Null modelClass");
+                                                    xad.f("Null modelClass");
                                                     return;
                                                 }
-                                                oad.f("Null manufacturer");
+                                                xad.f("Null manufacturer");
                                                 return;
                                             }
-                                            oad.f("Null model");
+                                            xad.f("Null model");
                                             return;
                                         }
-                                        oad.f("Null buildVersion");
+                                        xad.f("Null buildVersion");
                                         return;
                                     }
-                                    oad.f("Null version");
+                                    xad.f("Null version");
                                     return;
                                 }
-                                oad.f("Null identifier");
+                                xad.f("Null identifier");
                                 return;
                             }
-                            oad.f("Null generator");
+                            xad.f("Null generator");
                             return;
                         }
-                        oad.f("Null identifier");
+                        xad.f("Null identifier");
                         return;
                     }
-                    oad.f("Null displayVersion");
+                    xad.f("Null displayVersion");
                     return;
                 }
-                oad.f("Null buildVersion");
+                xad.f("Null buildVersion");
                 return;
             }
-            oad.f("Null installationUuid");
+            xad.f("Null installationUuid");
             return;
         }
-        oad.f("Null gmpAppId");
+        xad.f("Null gmpAppId");
     }
 
     public final void c(String str) {
@@ -321,22 +321,22 @@ public final class o13 {
 
     public final boolean d(ud1 ud1Var) {
         boolean z;
-        s37.u();
+        v37.v();
         x23 x23Var = this.n;
         if (x23Var != null && x23Var.e.get()) {
             z = true;
         } else {
             z = false;
         }
-        kle kleVar = kle.b;
+        ule uleVar = ule.b;
         if (z) {
-            kleVar.l("Skipping session finalization because a crash has already occurred.", null);
+            uleVar.l("Skipping session finalization because a crash has already occurred.", null);
             return false;
         }
-        kleVar.k("Finalizing previously open sessions.");
+        uleVar.k("Finalizing previously open sessions.");
         try {
             a(true, ud1Var, true);
-            kleVar.k("Closed all previously open sessions.");
+            uleVar.k("Closed all previously open sessions.");
             return true;
         } catch (Exception e) {
             Log.e("FirebaseCrashlytics", "Unable to finalize previously open sessions.", e);
@@ -436,7 +436,7 @@ public final class o13 {
     public final Task h() {
         Task call;
         ArrayList arrayList = new ArrayList();
-        for (File file : eh4.g(((File) this.g.c).listFiles(r))) {
+        for (File file : gh4.g(((File) this.g.c).listFiles(r))) {
             try {
                 long parseLong = Long.parseLong(file.getName().substring(3));
                 try {
@@ -464,7 +464,7 @@ public final class o13 {
             String f = f();
             if (f != null) {
                 try {
-                    ((tl4) this.d.e).H("com.crashlytics.version-control-info", f);
+                    ((vl4) this.d.e).H("com.crashlytics.version-control-info", f);
                 } catch (IllegalArgumentException e) {
                     Context context = this.a;
                     if (context != null) {
@@ -490,31 +490,31 @@ public final class o13 {
         Task task2;
         Task c;
         TaskCompletionSource taskCompletionSource = this.o;
-        eh4 eh4Var = this.m.b.b;
-        if (eh4.g(((File) eh4Var.e).listFiles()).isEmpty() && eh4.g(((File) eh4Var.f).listFiles()).isEmpty() && eh4.g(((File) eh4Var.h).listFiles()).isEmpty()) {
+        gh4 gh4Var = this.m.b.b;
+        if (gh4.g(((File) gh4Var.e).listFiles()).isEmpty() && gh4.g(((File) gh4Var.f).listFiles()).isEmpty() && gh4.g(((File) gh4Var.h).listFiles()).isEmpty()) {
             if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                 Log.v("FirebaseCrashlytics", "No crash reports are available to be sent.", null);
             }
             taskCompletionSource.trySetResult(Boolean.FALSE);
             return;
         }
-        kle kleVar = kle.b;
-        kleVar.k("Crash reports are available to be sent.");
+        ule uleVar = ule.b;
+        uleVar.k("Crash reports are available to be sent.");
         k93 k93Var = this.b;
         if (k93Var.a()) {
-            kleVar.h("Automatic data collection is enabled. Allowing upload.");
+            uleVar.h("Automatic data collection is enabled. Allowing upload.");
             taskCompletionSource.trySetResult(Boolean.FALSE);
             c = Tasks.forResult(Boolean.TRUE);
         } else {
-            kleVar.h("Automatic data collection is disabled.");
-            kleVar.k("Notifying that unsent reports are available.");
+            uleVar.h("Automatic data collection is disabled.");
+            uleVar.k("Notifying that unsent reports are available.");
             taskCompletionSource.trySetResult(Boolean.TRUE);
             synchronized (k93Var.c) {
                 task2 = k93Var.d.getTask();
             }
-            Task onSuccessTask = task2.onSuccessTask(new en7((byte) 16));
-            kleVar.h("Waiting for send/deleteUnsentReports to be called.");
-            c = by5.c(onSuccessTask, this.p.getTask());
+            Task onSuccessTask = task2.onSuccessTask(new hn7((byte) 16));
+            uleVar.h("Waiting for send/deleteUnsentReports to be called.");
+            c = dy5.c(onSuccessTask, this.p.getTask());
         }
         c.onSuccessTask((y23) this.e.b, new vj2(this, task, false, (byte) 17));
     }

@@ -1,17 +1,25 @@
 package defpackage;
 public final class nbc {
-    public int a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public fs4 g;
-    public boolean h;
-    public qbc[] i;
-    public int j;
-    public yu5 k;
-    public yu5 l;
-    public boolean m;
-    public int n;
+    public static final nbc a;
+    public static final nbc b;
+    public static final nbc c;
+    public static final nbc[] d;
+
+    static {
+        ?? r0 = new Enum("TOP", 0);
+        a = r0;
+        ?? r1 = new Enum("LEFT", 1);
+        b = r1;
+        ?? r3 = new Enum("BOTTOM", 2);
+        c = r3;
+        d = new nbc[]{r0, r1, r3};
+    }
+
+    public static nbc valueOf(String str) {
+        return (nbc) Enum.valueOf(nbc.class, str);
+    }
+
+    public static nbc[] values() {
+        return (nbc[]) d.clone();
+    }
 }

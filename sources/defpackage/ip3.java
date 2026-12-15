@@ -1,4 +1,4 @@
 package defpackage;
 public interface ip3 {
-    void a(boolean z);
+    void a(String str, int[] iArr, boolean z);
 }

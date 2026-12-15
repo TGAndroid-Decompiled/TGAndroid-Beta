@@ -1,17 +1,12 @@
 package defpackage;
-public final class jwe implements cz7 {
-    public static final jwe a = new Object();
-
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(3)), 4)), 5)));
+public final class jwe extends vfe {
+    public final void c(cye cyeVar) {
+        b();
+        vwe.q((vwe) this.b, (vye) cyeVar.a());
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void d(l6f l6fVar) {
+        b();
+        vwe.s((vwe) this.b, (t6f) l6fVar.a());
     }
 }

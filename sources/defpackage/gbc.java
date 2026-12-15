@@ -1,25 +1,32 @@
 package defpackage;
-public final class gbc {
-    public static final gbc a;
-    public static final gbc b;
-    public static final gbc c;
-    public static final gbc[] d;
 
-    static {
-        ?? r0 = new Enum("TOP", 0);
-        a = r0;
-        ?? r1 = new Enum("LEFT", 1);
-        b = r1;
-        ?? r3 = new Enum("BOTTOM", 2);
-        c = r3;
-        d = new gbc[]{r0, r1, r3};
+import androidx.recyclerview.widget.RecyclerView;
+public final class gbc extends ug9 {
+    public final byte a;
+    public final rbc b;
+
+    public gbc(rbc rbcVar, byte b) {
+        this.a = b;
+        this.b = rbcVar;
     }
 
-    public static gbc valueOf(String str) {
-        return (gbc) Enum.valueOf(gbc.class, str);
-    }
-
-    public static gbc[] values() {
-        return (gbc[]) d.clone();
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        rbc rbcVar = this.b;
+        switch (b) {
+            case 0:
+                if (rbcVar.i()) {
+                    rbcVar.j();
+                    return;
+                }
+                return;
+            default:
+                if (rbcVar.i()) {
+                    rbcVar.j();
+                    return;
+                }
+                return;
+        }
     }
 }

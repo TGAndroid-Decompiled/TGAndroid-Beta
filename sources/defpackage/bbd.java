@@ -1,125 +1,77 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 public final class bbd {
-    public long A;
-    public boolean B;
-    public boolean C;
-    public int D;
-    public int E;
-    public int F;
-    public int G;
-    public double H;
-    public double I;
-    public double J;
-    public long K;
-    public boolean L;
-    public int M;
-    public boolean N;
-    public final Runnable O;
-    public final String a;
+    public final ByteBuffer a;
     public final int b;
-    public final long c;
+    public final boolean c;
     public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
-    public final long l;
-    public final String m;
-    public final long n;
-    public final boolean o;
-    public at0 p;
-    public String q;
-    public String r;
-    public long s;
-    public TLRPC.TL_messageMediaWidget t;
-    public String u;
-    public kbd v;
-    public gv9 w;
-    public final ArrayList x;
-    public gv9 y;
-    public int z;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
 
-    public bbd(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
-        boolean z2;
-        boolean z3;
-        this.x = new ArrayList();
-        this.O = new q2d(this, (byte) 12);
-        this.a = str;
+    public bbd(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
         this.b = i;
-        this.c = j;
+        this.c = z;
         this.d = i2;
-        this.n = j2;
-        this.e = Math.max(0, tL_messageMediaWidget.width);
-        this.f = Math.max(0, tL_messageMediaWidget.height);
-        this.g = tL_messageMediaWidget.payload;
-        this.k = z;
-        boolean z4 = true;
-        if (!z && tL_messageMediaWidget.is_copy) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.h = z2;
-        if (!z && tL_messageMediaWidget.can_query && i2 > 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        this.j = (z || !tL_messageMediaWidget.background_query || i2 <= 0) ? false : z4;
-        this.l = tL_messageMediaWidget.widget_id;
-        String str2 = null;
-        if (!z && !z2) {
-            if (ri3.D(j)) {
-                str2 = "private";
-            } else {
-                TLRPC.Chat M0 = ij7.s1(i).M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    str2 = !bf2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
+    }
+
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
+    }
+
+    public static bbd b(byte[] bArr) {
+        boolean z;
+        if (bArr.length >= 24 && (bArr.length & 3) == 0) {
+            ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+            if (order.getInt(0) == 1279547220 && order.getInt(4) == 1) {
+                int i = order.getInt(8);
+                int i2 = order.getInt(12);
+                long j = order.getInt(16) << 2;
+                if (i >= 0 && i <= 200000 && j >= 20 && 4 + j <= bArr.length) {
+                    int i3 = (int) j;
+                    int i4 = order.getInt(i3);
+                    int i5 = i3 + 4;
+                    if (i4 >= 0 && i4 <= i && i4 <= (bArr.length - i5) / 4) {
+                        int[] iArr = new int[i4];
+                        int i6 = i5;
+                        int[] iArr2 = new int[i4];
+                        for (int i7 = 0; i7 < i4; i7++) {
+                            int i8 = i6 + 4;
+                            if (i8 <= bArr.length) {
+                                int i9 = order.getInt(i6);
+                                if (i9 >= 0 && i9 <= (bArr.length - i6) - 4) {
+                                    iArr[i7] = i8;
+                                    iArr2[i7] = i9;
+                                    i6 += ((i9 + 3) & (-4)) + 4;
+                                } else {
+                                    throw a();
+                                }
+                            } else {
+                                throw a();
+                            }
+                        }
+                        if (i6 <= bArr.length) {
+                            if ((i2 & 1) != 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            return new bbd(order, i, z, i3, iArr, iArr2);
+                        }
+                        throw a();
+                    }
+                    throw a();
                 }
+                throw a();
             }
+            throw a();
         }
-        this.m = str2;
-        this.t = tL_messageMediaWidget;
-        this.q = ebd.D(tL_messageMediaWidget.chat_data);
-        this.r = ebd.D(tL_messageMediaWidget.public_data);
-        this.s = tL_messageMediaWidget.public_data_hash;
-        this.o = false;
-    }
-
-    public final String a() {
-        long j = this.c;
-        return ebd.C(this.b, this.d, j);
-    }
-
-    public bbd(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        this.x = new ArrayList();
-        this.O = new q2d(this, (byte) 12);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = 0;
-        this.n = j;
-        this.e = 0;
-        this.f = 0;
-        this.g = tL_botProfileWidget.payload;
-        this.k = false;
-        this.h = false;
-        this.i = tL_botProfileWidget.can_query;
-        this.j = tL_botProfileWidget.background_query;
-        this.l = 0L;
-        this.m = null;
-        this.t = null;
-        this.q = ebd.D(tL_botProfileWidget.chat_data);
-        this.r = ebd.D(tL_botProfileWidget.public_data);
-        this.s = tL_botProfileWidget.public_data_hash;
-        this.o = true;
+        throw a();
     }
 }

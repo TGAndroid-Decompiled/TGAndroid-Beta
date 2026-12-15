@@ -1,161 +1,52 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import java.util.ArrayList;
-public final class bxb {
-    public final int[] A;
-    public final int[] B;
-    public Bitmap C;
-    public final boolean D;
-    public final cxb E;
-    public final ArrayList a;
-    public long b;
-    public float c;
-    public boolean d;
-    public final Runnable e;
-    public Runnable f;
-    public float g;
-    public float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final float l;
-    public final float m;
-    public boolean n;
-    public final boolean o;
-    public final float[] p;
-    public final float[] q;
-    public final Matrix r;
-    public int s;
-    public final int t;
-    public final int u;
-    public int v;
-    public int w;
-    public float x;
-    public final float y;
-    public int z;
+import android.widget.TextView;
+public abstract class bxb extends TextView {
+    public boolean a;
+    public final gn b;
+    public final nk2 c;
 
-    public bxb(defpackage.cxb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bxb.<init>(cxb, java.util.ArrayList, java.lang.Runnable):void");
+    public bxb(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new gn(320L, this, f73.h);
+        this.c = new nk2(-1);
     }
 
-    public static void b(Canvas canvas, yd2 yd2Var, int i, float f, float f2) {
-        float f3;
-        canvas.save();
-        if (yd2Var.a()) {
-            f3 = yd2Var.getAlpha();
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d < 1.0f) {
+            if (d <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            }
+            canvas2.translate(0.0f, bm.M(6.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
         } else {
-            f3 = 1.0f;
+            canvas2 = canvas;
         }
-        canvas.translate(f, f2);
-        boolean z = true;
-        yd2Var.setInvalidatesParent(true);
-        if (i == 0) {
-            yd2Var.y1(f3, canvas, true);
-        } else if (i == 1) {
-            yd2Var.g1(canvas, f3);
-        } else if (i == 2) {
-            if (yd2Var.getCurrentPosition() == null || (yd2Var.getCurrentPosition().l & 1) != 0) {
-                z = false;
-            }
-            yd2Var.P0(f3, canvas, z);
-        } else if (yd2Var.getCurrentPosition() == null || (yd2Var.getCurrentPosition().l & 1) != 0) {
-            yd2Var.p1(canvas, f3, null);
-            yd2Var.U0(canvas, f3);
-        }
-        yd2Var.setInvalidatesParent(false);
-        canvas.restore();
-    }
-
-    public final void a() {
-        try {
-            GLES20.glDeleteBuffers(2, this.B, 0);
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-        cxb cxbVar = this.E;
-        int i = cxbVar.x;
-        if (i != 0) {
-            try {
-                GLES20.glDeleteProgram(i);
-            } catch (Exception e2) {
-                zf4.g(e2, true);
-            }
-            cxbVar.x = 0;
-        }
-        try {
-            GLES20.glDeleteTextures(1, this.A, 0);
-        } catch (Exception e3) {
-            zf4.g(e3, true);
-        }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            exb.b(runnable);
-            this.f = null;
+        if (d > 0.0f) {
+            int height = getHeight() / 2;
+            int width = (getWidth() / 2) - ((int) ((1.0f - d) * bm.M(6.0f)));
+            nk2 nk2Var = this.c;
+            nk2Var.setAlpha((int) (d * 255.0f));
+            nk2Var.setBounds(width - (nk2Var.getIntrinsicWidth() / 2), height - (nk2Var.getIntrinsicWidth() / 2), (nk2Var.getIntrinsicWidth() / 2) + width, (nk2Var.getIntrinsicHeight() / 2) + height);
+            nk2Var.draw(canvas2);
+            invalidate();
         }
     }
 
-    public final void c() {
-        Matrix matrix = this.r;
-        float[] fArr = this.q;
-        matrix.getValues(fArr);
-        float f = fArr[0];
-        float[] fArr2 = this.p;
-        fArr2[0] = f;
-        fArr2[1] = fArr[3];
-        fArr2[2] = fArr[6];
-        fArr2[3] = fArr[1];
-        fArr2[4] = fArr[4];
-        fArr2[5] = fArr[7];
-        fArr2[6] = fArr[2];
-        fArr2[7] = fArr[5];
-        fArr2[8] = fArr[8];
-        this.n = false;
-    }
-
-    public bxb(cxb cxbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.E = cxbVar;
-        this.a = new ArrayList();
-        this.b = -1L;
-        this.c = 0.0f;
-        this.d = true;
-        this.g = 0.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = 0.0f;
-        this.k = bm.p;
-        this.l = 1.5f;
-        this.m = 1.15f;
-        this.n = true;
-        this.o = false;
-        this.p = new float[9];
-        this.q = new float[9];
-        Matrix matrix2 = new Matrix();
-        this.r = matrix2;
-        this.y = (float) (Math.random() * 2.0d);
-        this.A = new int[1];
-        this.B = new int[2];
-        this.D = true;
-        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
-        matrix.mapPoints(fArr);
-        this.i = fArr[0];
-        this.j = fArr[1];
-        this.t = (int) b4f.a(fArr[2], fArr[3], fArr[6], fArr[7]);
-        this.u = (int) b4f.a(fArr[4], fArr[5], fArr[6], fArr[7]);
-        this.o = true;
-        matrix2.set(matrix);
-        c();
-        this.e = runnable;
-        this.f = runnable2;
-        this.l = 4.0f;
-        this.c = -0.1f;
-        this.C = bitmap;
-    }
-
-    public bxb(defpackage.cxb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bxb.<init>(cxb, android.view.View, float, java.lang.Runnable):void");
+    @Override
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

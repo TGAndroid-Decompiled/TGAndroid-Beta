@@ -1,104 +1,71 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class f9a extends k9a {
-    public final int o3;
-    public final jaa p3;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class f9a extends FrameLayout {
+    private final Path a;
+    public final Paint b;
+    public final boolean c;
+    public final boolean d;
+    public final yxb e;
+    public final Integer f;
+    public final maa h;
 
-    public f9a(jaa jaaVar, Context context, int i) {
-        super(jaaVar, context);
-        this.p3 = jaaVar;
-        this.o3 = i;
+    public f9a(maa maaVar, Context context, boolean z, boolean z2, yxb yxbVar, Integer num) {
+        super(context);
+        this.h = maaVar;
+        this.c = z;
+        this.d = z2;
+        this.e = yxbVar;
+        this.f = num;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
     @Override
-    public final void o0(int i) {
-        int i2;
-        jaa jaaVar = this.p3;
-        z8a z8aVar = jaaVar.g0;
-        if (i == 0) {
-            jaaVar.y1 = false;
-            if (jaaVar.a != -1 && z8aVar.getVisibility() == 0 && z8aVar.getTranslationY() > (-bm.M(51.0f))) {
-                if (z8aVar.getTranslationY() > (-bm.M(16.0f))) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                jaaVar.u(i2, 0);
+    public final void dispatchDraw(Canvas canvas) {
+        float intValue;
+        RectF rectF;
+        maa maaVar = this.h;
+        if (!maaVar.R0) {
+            super.dispatchDraw(canvas);
+        } else if (this.c) {
+            canvas.save();
+            boolean z = this.d;
+            Paint paint = this.b;
+            if (z) {
+                cyb.m(paint);
             }
-        }
-    }
-
-    @Override
-    public final void p0(int i) {
-        int i2;
-        a44 a44Var;
-        int min;
-        int i3;
-        int i4;
-        jaa jaaVar = this.p3;
-        jaaVar.f();
-        boolean z = false;
-        if (!jaaVar.y1) {
-            int H0 = jaaVar.s0.H0();
-            ArrayList arrayList = jaaVar.E0;
-            SparseIntArray sparseIntArray = jaaVar.x0;
-            if (H0 != -1) {
-                int i5 = 40;
-                if (arrayList.size() <= 40 || jaaVar.D0) {
-                    i5 = arrayList.size() + (jaaVar.O0 ? 1 : 0);
-                }
-                if (H0 > i5 && H0 > jaaVar.J0.size()) {
-                    int i6 = 0;
-                    while (true) {
-                        if (i6 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i6);
-                        int valueAt = sparseIntArray.valueAt(i6);
-                        if (valueAt >= 0) {
-                            a44Var = (a44) jaaVar.N0.get(valueAt);
-                        } else {
-                            a44Var = null;
-                        }
-                        if (a44Var != null) {
-                            boolean z2 = a44Var.h;
-                            ArrayList arrayList2 = a44Var.c;
-                            if (z2) {
-                                min = arrayList2.size();
-                            } else {
-                                min = Math.min(24, arrayList2.size());
-                            }
-                            if (H0 > keyAt && H0 <= keyAt + 1 + min) {
-                                v14 v14Var = jaaVar.e0;
-                                if (v14Var.y != null) {
-                                    i3 = 1;
-                                } else {
-                                    i3 = 0;
-                                }
-                                if (v14Var.E != null && v14Var.b0) {
-                                    i4 = 1;
-                                } else {
-                                    i4 = 0;
-                                }
-                                v14Var.j(i4 + i3 + valueAt, true);
-                            }
-                        }
-                        i6++;
-                    }
-                } else {
-                    jaaVar.e0.j(0, true);
-                }
+            paint.setColor(cyb.u0(cyb.A8, this.e));
+            paint.setAlpha((int) (getAlpha() * 255.0f));
+            Integer num = this.f;
+            if (num == null) {
+                intValue = getWidth() / 2.0f;
+            } else {
+                intValue = num.intValue();
             }
+            float M = intValue + bm.M(20.0f);
+            float width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+            float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
+            if (maaVar.m()) {
+                rectF = bm.P;
+                rectF.set((M - (maaVar.b1 * M)) + getPaddingLeft(), io4.z(1.0f, maaVar.c1, height, getPaddingTop()), ((width - M) * maaVar.b1) + getPaddingLeft() + M, getPaddingTop() + height);
+            } else {
+                rectF = bm.P;
+                rectF.set((M - (maaVar.b1 * M)) + getPaddingLeft(), getPaddingTop(), ((width - M) * maaVar.b1) + getPaddingLeft() + M, (height * maaVar.c1) + getPaddingTop());
+            }
+            this.a.rewind();
+            this.a.addRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
+            canvas.drawPath(this.a, paint);
+            canvas.clipPath(this.a);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+        } else {
+            super.dispatchDraw(canvas);
         }
-        jaaVar.C();
-        a9a a9aVar = jaaVar.f0;
-        if (jaaVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.o3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6) {
-            z = true;
-        }
-        bm.W3(a9aVar, z, 1.0f, true, true);
-        jaaVar.l();
     }
 }

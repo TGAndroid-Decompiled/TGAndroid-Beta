@@ -1,22 +1,14 @@
 package defpackage;
+public interface ar3 {
+    void a(String str, String str2);
 
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class ar3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
+    void d(String[] strArr, float[] fArr, int i);
 
-    public final float a(long j) {
-        long j2 = this.a;
-        if (j2 == 0) {
-            return 0.5f;
-        }
-        return (er3.b(Math.max(0.0f, Math.min(1.0f, ((float) (j - j2)) / 300.0f))) * 0.5f) + 0.5f;
-    }
+    void e(float f);
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
-    }
+    void h(String str);
+
+    void k(int i, String str);
+
+    void l(String str);
 }

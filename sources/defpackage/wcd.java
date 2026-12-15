@@ -1,43 +1,44 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class wcd extends vcd {
-    public sw5 n;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
+public final class wcd extends xcd {
+    public final WindowInsetsAnimation e;
 
-    public wcd(edd eddVar, WindowInsets windowInsets) {
-        super(eddVar, windowInsets);
-        this.n = null;
+    public wcd(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
+    }
+
+    public static uw5 e(WindowInsetsAnimation.Bounds bounds) {
+        return uw5.c(bounds.getUpperBound());
+    }
+
+    public static uw5 f(WindowInsetsAnimation.Bounds bounds) {
+        return uw5.c(bounds.getLowerBound());
+    }
+
+    public static void g(FrameLayout frameLayout, lcd lcdVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new vcd(lcdVar));
     }
 
     @Override
-    public edd b() {
-        return edd.h(null, this.c.consumeStableInsets());
+    public final long a() {
+        return this.e.getDurationMillis();
     }
 
     @Override
-    public edd c() {
-        return edd.h(null, this.c.consumeSystemWindowInsets());
+    public final float b() {
+        return this.e.getInterpolatedFraction();
     }
 
     @Override
-    public final sw5 i() {
-        sw5 sw5Var = this.n;
-        if (sw5Var == null) {
-            WindowInsets windowInsets = this.c;
-            sw5 b = sw5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-            this.n = b;
-            return b;
-        }
-        return sw5Var;
+    public final int c() {
+        return this.e.getTypeMask();
     }
 
     @Override
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override
-    public void s(sw5 sw5Var) {
-        this.n = sw5Var;
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

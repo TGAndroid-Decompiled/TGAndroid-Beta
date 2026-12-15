@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class h21 implements ryc {
+public final class h21 implements azc {
     public Object a = k21.p;
     public jc1 b;
     public final i21 c;
@@ -11,14 +11,14 @@ public final class h21 implements ryc {
     }
 
     @Override
-    public final void a(c8a c8aVar, int i) {
+    public final void a(f8a f8aVar, int i) {
         jc1 jc1Var = this.b;
         if (jc1Var != null) {
-            jc1Var.a(c8aVar, i);
+            jc1Var.a(f8aVar, i);
         }
     }
 
-    public final Object b(jq4 jq4Var) {
+    public final Object b(lq4 lq4Var) {
         cl1 cl1Var;
         cl1 cl1Var2;
         Object obj = this.a;
@@ -34,7 +34,7 @@ public final class h21 implements ryc {
                     if (k == null) {
                         z = false;
                     } else {
-                        int i = zza.a;
+                        int i = c0b.a;
                         throw k;
                     }
                 } else {
@@ -53,23 +53,23 @@ public final class h21 implements ryc {
                         cl1Var = cl1Var3;
                     }
                     Object C = i21Var.C(cl1Var, i2, andIncrement, null);
-                    vk9 vk9Var = k21.m;
-                    if (C != vk9Var) {
-                        vk9 vk9Var2 = k21.o;
-                        if (C == vk9Var2) {
+                    yk9 yk9Var = k21.m;
+                    if (C != yk9Var) {
+                        yk9 yk9Var2 = k21.o;
+                        if (C == yk9Var2) {
                             if (andIncrement < i21Var.o()) {
                                 cl1Var.b();
                             }
                             cl1Var3 = cl1Var;
                         } else if (C == k21.n) {
-                            jc1 a = z5e.a(t0f.a(jq4Var));
+                            jc1 a = j6e.a(d1f.a(lq4Var));
                             try {
                                 this.b = a;
                                 Object C2 = i21Var.C(cl1Var, i2, andIncrement, this);
-                                if (C2 == vk9Var) {
+                                if (C2 == yk9Var) {
                                     a(cl1Var, i2);
                                 } else {
-                                    if (C2 == vk9Var2) {
+                                    if (C2 == yk9Var2) {
                                         if (andIncrement < i21Var.o()) {
                                             cl1Var.b();
                                         }
@@ -84,7 +84,7 @@ public final class h21 implements ryc {
                                                 if (k2 == null) {
                                                     jc1Var.resumeWith(Boolean.FALSE);
                                                 } else {
-                                                    jc1Var.resumeWith(new xm9(k2));
+                                                    jc1Var.resumeWith(new an9(k2));
                                                 }
                                             } else {
                                                 long andIncrement2 = i21.c.getAndIncrement(i21Var);
@@ -102,17 +102,17 @@ public final class h21 implements ryc {
                                                     cl1Var2 = cl1Var4;
                                                 }
                                                 C2 = i21Var.C(cl1Var2, i3, andIncrement2, this);
-                                                c8a c8aVar = cl1Var2;
+                                                f8a f8aVar = cl1Var2;
                                                 if (C2 == k21.m) {
-                                                    a(c8aVar, i3);
+                                                    a(f8aVar, i3);
                                                     break;
                                                 } else if (C2 == k21.o) {
                                                     if (andIncrement2 < i21Var.o()) {
-                                                        c8aVar.b();
+                                                        f8aVar.b();
                                                     }
-                                                    cl1Var4 = c8aVar;
+                                                    cl1Var4 = f8aVar;
                                                 } else if (C2 != k21.n) {
-                                                    c8aVar.b();
+                                                    f8aVar.b();
                                                 } else {
                                                     throw new IllegalStateException("unexpected");
                                                 }
@@ -135,7 +135,7 @@ public final class h21 implements ryc {
                             this.a = C;
                         }
                     } else {
-                        irb.b("unreachable");
+                        prb.b("unreachable");
                         return null;
                     }
                 }

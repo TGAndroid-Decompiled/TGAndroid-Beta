@@ -1,25 +1,25 @@
 package defpackage;
 public final class mv8 {
-    public final vt4 a;
-    public final long b;
+    public static final mv8 a;
+    public static final mv8 b;
+    public static final mv8 c;
+    public static final mv8[] d;
 
-    public mv8(ov8 ov8Var, vt4 vt4Var) {
-        long length;
-        long j;
-        this.a = vt4Var;
-        long length2 = ((ov8Var.b.length() + ov8Var.a.length()) << 1) + 128;
-        w86 w86Var = (w86) vt4Var.b;
-        if (w86Var == null) {
-            j = 1024;
-        } else {
-            long length3 = (((int[]) w86Var.b).length << 2) + 64;
-            if (((int[]) w86Var.c) == null) {
-                length = 0;
-            } else {
-                length = ((int[]) w86Var.c).length << 2;
-            }
-            j = length + length3;
-        }
-        this.b = length2 + j;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("VERY_LOW", 1);
+        b = r1;
+        ?? r3 = new Enum("HIGHEST", 2);
+        c = r3;
+        d = new mv8[]{r0, r1, r3};
+    }
+
+    public static mv8 valueOf(String str) {
+        return (mv8) Enum.valueOf(mv8.class, str);
+    }
+
+    public static mv8[] values() {
+        return (mv8[]) d.clone();
     }
 }

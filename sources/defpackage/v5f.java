@@ -1,164 +1,61 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public final class v5f extends ute implements k6f, RandomAccess {
-    public final ArrayList b;
-
-    static {
-        new v5f(10).a = false;
-    }
-
-    public v5f(int i) {
-        this(new ArrayList(i));
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        h();
-        if (collection instanceof k6f) {
-            collection = ((k6f) collection).zzd();
-        }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override
-    public final void clear() {
-        h();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final Object d(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final void e(yxe yxeVar) {
-        h();
-        this.b.add(yxeVar);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final Object get(int i) {
-        String str;
-        ArrayList arrayList = this.b;
-        Object obj = arrayList.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
-        }
-        if (obj instanceof yxe) {
-            yxe yxeVar = (yxe) obj;
-            Charset charset = m3f.a;
-            if (yxeVar.i() == 0) {
-                str = "";
-            } else {
-                str = new String(yxeVar.b, yxeVar.m(), yxeVar.i(), charset);
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.NinePatchDrawable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import org.telegram.messenger.a;
+public abstract class v5f {
+    public static NinePatchDrawable a(Bitmap bitmap, Rect rect, int i, int i2) {
+        if (bitmap != null) {
+            if (!bitmap.isRecycled()) {
+                if (i >= 0 && i < bitmap.getWidth() && i2 >= 0 && i2 < bitmap.getHeight()) {
+                    return new NinePatchDrawable(a.b.getResources(), bitmap, c(i, i + 1, i2, i2 + 1, rect.left, rect.top, rect.right, rect.bottom, bitmap.getPixel(i, i2)).array(), rect, null);
+                }
+                StringBuilder n = zu2.n("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
+                n.append(bitmap.getWidth());
+                n.append("x");
+                xad.e(bitmap.getHeight(), n);
+                return null;
             }
-            int m = yxeVar.m();
-            byte[] bArr = yxeVar.b;
-            if (xff.a.c(m, yxeVar.i() + m, bArr)) {
-                arrayList.set(i, str);
-            }
-            return str;
+            gi6.j("bitmap is recycled");
+            return null;
         }
-        byte[] bArr2 = (byte[]) obj;
-        String str2 = new String(bArr2, m3f.a);
-        if (xff.a.c(0, bArr2.length, bArr2)) {
-            arrayList.set(i, str2);
-        }
-        return str2;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
-        }
-        if (remove instanceof yxe) {
-            yxe yxeVar = (yxe) remove;
-            Charset charset = m3f.a;
-            if (yxeVar.i() == 0) {
-                return "";
-            }
-            return new String(yxeVar.b, yxeVar.m(), yxeVar.i(), charset);
-        }
-        return new String((byte[]) remove, m3f.a);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (obj2 instanceof yxe) {
-            yxe yxeVar = (yxe) obj2;
-            Charset charset = m3f.a;
-            if (yxeVar.i() == 0) {
-                return "";
-            }
-            return new String(yxeVar.b, yxeVar.m(), yxeVar.i(), charset);
-        }
-        return new String((byte[]) obj2, m3f.a);
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
-    }
-
-    @Override
-    public final q4f zza(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new v5f(arrayList2);
-        }
-        fd8.h();
+        gi6.j("bitmap == null");
         return null;
     }
 
-    @Override
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.b);
+    public static android.graphics.drawable.NinePatchDrawable b(android.graphics.Bitmap[] r40, int r41, float[] r42, float r43, int r44, float r45, float r46, int r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v5f.b(android.graphics.Bitmap[], int, float[], float, int, float, float, int):android.graphics.drawable.NinePatchDrawable");
     }
 
-    @Override
-    public final k6f zze() {
-        if (this.a) {
-            return new aff(this);
-        }
-        return this;
-    }
-
-    public v5f(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+    public static ByteBuffer c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
+        ByteBuffer order = ByteBuffer.allocate(84).order(ByteOrder.nativeOrder());
+        order.put((byte) 1);
+        order.put((byte) 2);
+        order.put((byte) 2);
+        order.put((byte) 9);
+        order.putInt(0);
+        order.putInt(0);
+        order.putInt(i5);
+        order.putInt(i7);
+        order.putInt(i6);
+        order.putInt(i8);
+        order.putInt(0);
+        order.putInt(i);
+        order.putInt(i2);
+        order.putInt(i3);
+        order.putInt(i4);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(i9);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        order.putInt(1);
+        return order;
     }
 }

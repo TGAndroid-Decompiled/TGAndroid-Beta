@@ -1,18 +1,46 @@
 package defpackage;
-public final class gn9 extends t16 {
-    public final jc1 e;
 
-    public gn9(jc1 jc1Var) {
-        this.e = jc1Var;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gn9 extends Binder implements lr5 {
+    public static final int b = 0;
+    public final hn9 a;
+
+    public gn9(hn9 hn9Var) {
+        this.a = hn9Var;
+        attachInterface(this, lr5.h);
     }
 
     @Override
-    public final boolean k() {
-        return false;
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        Object obj;
+        String str = lr5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
+        }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        } else if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        } else {
+            int readInt = parcel.readInt();
+            Parcelable.Creator creator = Bundle.CREATOR;
+            if (parcel.readInt() != 0) {
+                obj = creator.createFromParcel(parcel);
+            } else {
+                obj = null;
+            }
+            this.a.a(readInt, (Bundle) obj);
+            return true;
+        }
     }
 
     @Override
-    public final void l(Throwable th) {
-        this.e.resumeWith(fjc.a);
+    public final IBinder asBinder() {
+        return this;
     }
 }

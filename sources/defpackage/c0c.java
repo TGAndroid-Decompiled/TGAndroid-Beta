@@ -1,26 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class c0c extends qna {
-    public final e0c Q2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class c0c extends AnimatorListenerAdapter {
+    public final w0c a;
 
-    public c0c(e0c e0cVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = e0cVar;
+    public c0c(w0c w0cVar) {
+        this.a = w0cVar;
     }
 
     @Override
-    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        int m = ro6Var.m();
-        p0c p0cVar = this.Q2.a;
-        if (m == 1) {
-            p0cVar.n0.m(((TLRPC.Dialog) ro6Var.n(0)).id, Integer.valueOf(i), 61);
+    public final void onAnimationEnd(Animator animator) {
+        char c;
+        w0c w0cVar = this.a;
+        c6d[] c6dVarArr = w0cVar.L0;
+        if (w0cVar.Y0 != null) {
+            c = 0;
         } else {
-            p0cVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(ro6Var.m()), null, null);
+            c = 2;
         }
+        c6dVarArr[c].setVisibility(4);
     }
 }

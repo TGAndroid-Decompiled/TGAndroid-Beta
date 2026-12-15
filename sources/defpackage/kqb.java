@@ -1,78 +1,24 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class kqb extends BroadcastReceiver {
-    public final byte a = 0;
-    public Context b;
-    public Object c;
+import org.telegram.messenger.a;
+public final class kqb implements ky7, my7 {
+    public final mqb a;
 
-    public kqb(qef qefVar) {
-        this.c = qefVar;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        xs0 xs0Var = (xs0) this.c;
-        if (xs0Var != null) {
-            Context context = ((FirebaseMessaging) xs0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
-        }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
-        }
-        this.b = null;
+    @Override
+    public final String c(int i) {
+        return this.a.n[i];
     }
 
     @Override
-    public final void onReceive(Context context, Intent intent) {
-        String str = null;
-        switch (this.a) {
-            case 0:
-                xs0 xs0Var = (xs0) this.c;
-                if (xs0Var != null && xs0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    xs0 xs0Var2 = (xs0) this.c;
-                    Object obj = xs0Var2.d;
-                    FirebaseMessaging.b(xs0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    return;
-                }
-                return;
-            default:
-                Uri data = intent.getData();
-                if (data != null) {
-                    str = data.getSchemeSpecificPart();
-                }
-                if ("com.google.android.gms".equals(str)) {
-                    ((qef) this.c).a();
-                    b();
-                    return;
-                }
-                return;
+    public final void k(oy7 oy7Var, int i) {
+        mqb mqbVar = this.a;
+        mqbVar.b();
+        goa.n1 = i;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", goa.n1).apply();
+        mqbVar.invalidate();
+        try {
+            oy7Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
-    }
-
-    public kqb() {
     }
 }

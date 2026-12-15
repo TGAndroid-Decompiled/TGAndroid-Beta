@@ -1,25 +1,32 @@
 package defpackage;
-public final class fn9 extends t16 {
-    public final u16 e;
+public abstract class fn9 {
+    public final float a;
+    public final float b;
 
-    public fn9(u16 u16Var) {
-        this.e = u16Var;
+    public fn9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override
-    public final boolean k() {
+    public static float a(fn9 fn9Var, fn9 fn9Var2) {
+        return l4f.a(fn9Var.a, fn9Var.b, fn9Var2.a, fn9Var2.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof fn9) {
+            fn9 fn9Var = (fn9) obj;
+            if (this.a == fn9Var.a && this.b == fn9Var.b) {
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof js2;
-        u16 u16Var = this.e;
-        if (z) {
-            u16Var.resumeWith(q8f.a(((js2) v).a));
-        } else {
-            u16Var.resumeWith(upd.a(v));
-        }
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

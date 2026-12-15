@@ -1,5 +1,5 @@
 package defpackage;
-public final class tb0 extends uv9 {
+public final class tb0 extends xv9 {
     public final String b;
     public final String c;
     public final String d;
@@ -17,20 +17,20 @@ public final class tb0 extends uv9 {
                     this.f = j;
                     return;
                 }
-                oad.f("Null variantId");
+                xad.f("Null variantId");
                 throw null;
             }
-            oad.f("Null parameterKey");
+            xad.f("Null parameterKey");
             throw null;
         }
-        oad.f("Null rolloutId");
+        xad.f("Null rolloutId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof uv9) {
-                tb0 tb0Var = (tb0) ((uv9) obj);
+            if (obj instanceof xv9) {
+                tb0 tb0Var = (tb0) ((xv9) obj);
                 if (this.b.equals(tb0Var.b) && this.c.equals(tb0Var.c) && this.d.equals(tb0Var.d) && this.e.equals(tb0Var.e) && this.f == tb0Var.f) {
                     return true;
                 }
@@ -56,6 +56,6 @@ public final class tb0 extends uv9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return a37.p(sb, this.f, "}");
+        return d37.p(sb, this.f, "}");
     }
 }

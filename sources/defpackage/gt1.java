@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.widget.FrameLayout;
-public final class gt1 extends sy3 {
+public final class gt1 extends uy3 {
     public final gw1 O;
 
     public gt1(gw1 gw1Var, gw1 gw1Var2, FrameLayout frameLayout, es1 es1Var, int i, long j, long j2) {

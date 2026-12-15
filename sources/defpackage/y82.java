@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class y82 extends zf9 {
+public final class y82 extends cg9 {
     public final Context c;
     public final ArrayList d = new ArrayList();
     public String e;
@@ -16,8 +16,8 @@ public final class y82 extends zf9 {
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        if (bh9Var.f == 0) {
+    public final boolean D(eh9 eh9Var) {
+        if (eh9Var.f == 0) {
             return true;
         }
         return false;
@@ -46,26 +46,26 @@ public final class y82 extends zf9 {
     }
 
     @Override
-    public final void t(defpackage.bh9 r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y82.t(bh9, int):void");
+    public final void t(defpackage.eh9 r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y82.t(eh9, int):void");
     }
 
     @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        View v99Var;
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        View y99Var;
         Context context = this.c;
         if (i != 0) {
             if (i != 1) {
-                v99Var = new View(context);
-                v99Var.setTag(-33024);
+                y99Var = new View(context);
+                y99Var.setTag(-33024);
             } else {
-                v99Var = new View(context);
-                v99Var.setLayoutParams(new ng9(-1, bm.M(56.0f)));
-                v99Var.setTag(-33024);
+                y99Var = new View(context);
+                y99Var.setLayoutParams(new qg9(-1, bm.M(56.0f)));
+                y99Var.setTag(-33024);
             }
         } else {
-            v99Var = new v99(this.f.c, context, false);
+            y99Var = new y99(this.f.c, context, false);
         }
-        return new bh9(v99Var);
+        return new eh9(y99Var);
     }
 }

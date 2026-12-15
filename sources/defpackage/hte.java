@@ -1,17 +1,6 @@
 package defpackage;
-public final class hte implements cz7 {
-    public static final hte a = new Object();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class hte {
+    public static defpackage.tr4 a(android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hte.a(android.content.Context):tr4");
     }
 }

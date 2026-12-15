@@ -9,7 +9,7 @@ public final class Size {
     }
 
     private static NumberFormatException invalidSize(String str) {
-        throw new NumberFormatException(go4.x("Invalid Size: \"", str, "\""));
+        throw new NumberFormatException(io4.x("Invalid Size: \"", str, "\""));
     }
 
     public static Size parseSize(String str) {

@@ -1,24 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-public final class fub extends c4 {
-    public static final Parcelable.Creator<fub> CREATOR = new igd((byte) 0);
-    public final int a;
-    public List b;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class fub implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public fub(int i, List list) {
-        this.a = i;
-        this.b = list;
+    public fub(VoIPService voIPService, TLRPC.TL_error tL_error, String str) {
+        this.a = (byte) 26;
+        this.b = voIPService;
+        this.d = tL_error;
+        this.c = str;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        c9f.p(parcel, 2, this.b);
-        c9f.s(parcel, r);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fub.run():void");
+    }
+
+    public fub(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

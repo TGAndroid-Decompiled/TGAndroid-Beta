@@ -5,46 +5,46 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class r92 extends p22 {
-    public final z54 J;
-    public final ag9 K;
+    public final b64 J;
+    public final dg9 K;
     public final byte L;
     public final js M;
     public int N;
 
-    public r92(int i, b32 b32Var, rxb rxbVar, Context context) {
-        super(b32Var, rxbVar, context);
+    public r92(int i, b32 b32Var, yxb yxbVar, Context context) {
+        super(b32Var, yxbVar, context);
         this.L = i;
-        z54 z54Var = new z54(context, rxbVar);
-        this.J = z54Var;
-        z54Var.setText(fi6.M0(2131747826, null));
-        z54Var.setOnTouchListener(null);
-        z54Var.setTextSize(16);
-        addView(z54Var, x2f.c(-2.0f, -1));
-        z54Var.a(2131624089, 150, 150);
+        b64 b64Var = new b64(context, yxbVar);
+        this.J = b64Var;
+        b64Var.setText(hi6.M0(2131747826, null));
+        b64Var.setOnTouchListener(null);
+        b64Var.setTextSize(16);
+        addView(b64Var, h3f.c(-2.0f, -1));
+        b64Var.a(2131624089, 150, 150);
         TLRPC.Chat h0 = this.d.h0();
         if (i == 1) {
-            z54Var.setText(bf2.L(7, h0));
+            b64Var.setText(bf2.L(7, h0));
         } else if (i == 3) {
-            z54Var.setText(bf2.L(18, h0));
+            b64Var.setText(bf2.L(18, h0));
         } else if (i == 4) {
-            z54Var.setText(bf2.L(19, h0));
+            b64Var.setText(bf2.L(19, h0));
         } else {
-            z54Var.setText(bf2.L(22, h0));
+            b64Var.setText(bf2.L(22, h0));
         }
-        z54Var.c();
-        ag9 ag9Var = new ag9(context, rxbVar);
-        this.K = ag9Var;
-        ag9Var.setSectionsType(2);
-        ag9Var.setVerticalScrollBarEnabled(false);
-        ag9Var.setLayoutManager(new lb6());
-        ag9Var.setClipToPadding(false);
+        b64Var.c();
+        dg9 dg9Var = new dg9(context, yxbVar);
+        this.K = dg9Var;
+        dg9Var.setSectionsType(2);
+        dg9Var.setVerticalScrollBarEnabled(false);
+        dg9Var.setLayoutManager(new nb6());
+        dg9Var.setClipToPadding(false);
         js jsVar = new js(this, (byte) 4);
         this.M = jsVar;
-        ag9Var.setAdapter(jsVar);
-        ag9Var.setPadding(0, 0, 0, bm.M(48.0f));
-        ag9Var.setOnScrollListener(new y(this, (byte) 24));
-        addView(ag9Var, x2f.c(-1.0f, -1));
-        a(ag9Var);
+        dg9Var.setAdapter(jsVar);
+        dg9Var.setPadding(0, 0, 0, bm.M(48.0f));
+        dg9Var.setOnScrollListener(new y(this, (byte) 24));
+        addView(dg9Var, h3f.c(-1.0f, -1));
+        a(dg9Var);
     }
 
     @Override
@@ -66,30 +66,30 @@ public final class r92 extends p22 {
         if (M >= 0) {
             i4 = M;
         }
-        ag9 ag9Var = this.K;
-        if (ag9Var.getPaddingTop() != i4) {
-            ag9Var.setPadding(bm.M(6.0f), i4, bm.M(6.0f), bm.M(48.0f));
+        dg9 dg9Var = this.K;
+        if (dg9Var.getPaddingTop() != i4) {
+            dg9Var.setPadding(bm.M(6.0f), i4, bm.M(6.0f), bm.M(48.0f));
         }
     }
 
     @Override
     public int getCurrentItemTop() {
-        ag9 ag9Var = this.K;
-        if (ag9Var.getChildCount() <= 0) {
+        dg9 dg9Var = this.K;
+        if (dg9Var.getChildCount() <= 0) {
             return Integer.MAX_VALUE;
         }
         int i = 0;
-        View childAt = ag9Var.getChildAt(0);
-        kf9 kf9Var = (kf9) ag9Var.I(childAt);
+        View childAt = dg9Var.getChildAt(0);
+        nf9 nf9Var = (nf9) dg9Var.I(childAt);
         int top = childAt.getTop() - bm.M(8.0f);
-        if (top > 0 && kf9Var != null && kf9Var.b() == 0) {
+        if (top > 0 && nf9Var != null && nf9Var.b() == 0) {
             i = top;
         }
-        if (top < 0 || kf9Var == null || kf9Var.b() != 0) {
+        if (top < 0 || nf9Var == null || nf9Var.b() != 0) {
             top = i;
         }
-        z54 z54Var = this.J;
-        z54Var.setTranslationY(((((getMeasuredHeight() - top) - bm.M(50.0f)) - z54Var.getMeasuredHeight()) / 2) + top);
+        b64 b64Var = this.J;
+        b64Var.setTranslationY(((((getMeasuredHeight() - top) - bm.M(50.0f)) - b64Var.getMeasuredHeight()) / 2) + top);
         return bm.M(12.0f) + top;
     }
 

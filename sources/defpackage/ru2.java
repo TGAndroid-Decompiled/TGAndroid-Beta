@@ -14,10 +14,10 @@ public final class ru2 extends lu2 {
 
     public final su2 v(yu2 yu2Var) {
         boolean z;
-        jz9 jz9Var;
+        mz9 mz9Var;
         IntSupplier intSupplier = this.e;
         if (intSupplier != null) {
-            jz9Var = intSupplier;
+            mz9Var = intSupplier;
         } else {
             int i = this.d;
             if (i >= this.f && i <= this.g) {
@@ -26,9 +26,9 @@ public final class ru2 extends lu2 {
                 z = false;
             }
             r(z, Integer.valueOf(i));
-            jz9Var = new jz9(this.d);
+            mz9Var = new mz9(this.d);
         }
-        su2 su2Var = new su2(s(), jz9Var, this.f, this.g, this.h, this.a);
+        su2 su2Var = new su2(s(), mz9Var, this.f, this.g, this.h, this.a);
         q(yu2Var, su2Var);
         return su2Var;
     }
@@ -44,6 +44,6 @@ public final class ru2 extends lu2 {
             this.g = i2;
             return;
         }
-        ei6.j(o40.i(i, i2, "range ", ".."));
+        gi6.j(o40.i(i, i2, "range ", ".."));
     }
 }

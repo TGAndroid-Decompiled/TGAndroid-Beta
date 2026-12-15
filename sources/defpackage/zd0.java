@@ -1,19 +1,19 @@
 package defpackage;
-public class zd0 implements u7a {
+public class zd0 implements x7a {
     public final byte a;
     public final long b;
     public final Object c;
 
     public zd0(long j, long j2) {
-        w7a w7aVar;
+        z7a z7aVar;
         this.a = (byte) 2;
         this.b = j;
         if (j2 == 0) {
-            w7aVar = w7a.c;
+            z7aVar = z7a.c;
         } else {
-            w7aVar = new w7a(0L, j2);
+            z7aVar = new z7a(0L, j2);
         }
-        this.c = new t7a(w7aVar, w7aVar);
+        this.c = new w7a(z7aVar, z7aVar);
     }
 
     @Override
@@ -34,7 +34,7 @@ public class zd0 implements u7a {
     }
 
     @Override
-    public final t7a f(long j) {
+    public final w7a f(long j) {
         long j2;
         long j3;
         byte b = this.a;
@@ -43,11 +43,11 @@ public class zd0 implements u7a {
         switch (b) {
             case 0:
                 be0 be0Var = (be0) obj;
-                t7a b2 = be0Var.i[0].b(j);
+                w7a b2 = be0Var.i[0].b(j);
                 while (true) {
                     ek2[] ek2VarArr = be0Var.i;
                     if (i < ek2VarArr.length) {
-                        t7a b3 = ek2VarArr[i].b(j);
+                        w7a b3 = ek2VarArr[i].b(j);
                         if (b3.a.b < b2.a.b) {
                             b2 = b3;
                         }
@@ -57,12 +57,12 @@ public class zd0 implements u7a {
                     }
                 }
             case 1:
-                bo4 bo4Var = (bo4) obj;
-                bo4Var.k.getClass();
-                r37 r37Var = bo4Var.k;
-                long[] jArr = (long[]) r37Var.b;
-                long[] jArr2 = (long[]) r37Var.c;
-                int f = gmc.f(jArr, gmc.j((bo4Var.e * j) / 1000000, 0L, bo4Var.j - 1), false);
+                do4 do4Var = (do4) obj;
+                do4Var.k.getClass();
+                u37 u37Var = do4Var.k;
+                long[] jArr = (long[]) u37Var.b;
+                long[] jArr2 = (long[]) u37Var.c;
+                int f = nmc.f(jArr, nmc.j((do4Var.e * j) / 1000000, 0L, do4Var.j - 1), false);
                 if (f == -1) {
                     j3 = 0;
                     j2 = 0;
@@ -70,17 +70,17 @@ public class zd0 implements u7a {
                     j2 = jArr[f];
                     j3 = jArr2[f];
                 }
-                int i2 = bo4Var.e;
+                int i2 = do4Var.e;
                 long j4 = (j2 * 1000000) / i2;
                 long j5 = this.b;
-                w7a w7aVar = new w7a(j4, j3 + j5);
+                z7a z7aVar = new z7a(j4, j3 + j5);
                 if (j4 != j && f != jArr.length - 1) {
                     int i3 = f + 1;
-                    return new t7a(w7aVar, new w7a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                    return new w7a(z7aVar, new z7a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
                 }
-                return new t7a(w7aVar, w7aVar);
+                return new w7a(z7aVar, z7aVar);
             default:
-                return (t7a) obj;
+                return (w7a) obj;
         }
     }
 
@@ -90,7 +90,7 @@ public class zd0 implements u7a {
             case 0:
                 return this.b;
             case 1:
-                return ((bo4) this.c).b();
+                return ((do4) this.c).b();
             default:
                 return this.b;
         }

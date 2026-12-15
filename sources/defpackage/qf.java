@@ -1,12 +1,12 @@
 package defpackage;
 public final class qf implements Runnable {
     public final byte a;
-    public final qmc b;
+    public final xmc b;
     public final long c;
 
-    public qf(qmc qmcVar, long j, byte b) {
+    public qf(xmc xmcVar, long j, byte b) {
         this.a = b;
-        this.b = qmcVar;
+        this.b = xmcVar;
         this.c = j;
     }
 
@@ -14,13 +14,13 @@ public final class qf implements Runnable {
     public final void run() {
         byte b = this.a;
         long j = this.c;
-        qmc qmcVar = this.b;
+        xmc xmcVar = this.b;
         switch (b) {
             case 0:
-                qmcVar.a(Long.valueOf(j));
+                xmcVar.a(Long.valueOf(j));
                 return;
             default:
-                qmcVar.a(Long.valueOf(j));
+                xmcVar.a(Long.valueOf(j));
                 return;
         }
     }

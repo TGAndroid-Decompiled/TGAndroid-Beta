@@ -1,3 +1,14 @@
 package defpackage;
-public final class yn7 extends b2 {
+public final class yn7 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
+
+    public yn7(String str, String str2, long j, long j2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
+    }
 }

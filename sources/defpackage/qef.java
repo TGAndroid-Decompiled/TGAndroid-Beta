@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class qef {
-    public void a() {
-        throw null;
+public final class qef implements fz7 {
+    public static final qef a = new Object();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

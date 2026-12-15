@@ -1,85 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class dr4 extends zf9 {
-    public final kr4 c;
+import java.util.List;
+public final class dr4 implements bb4 {
+    public final s68 a = new s68(4);
+    public final s68 b = new s68(9);
+    public final s68 c = new s68(11);
+    public final s68 d = new s68();
+    public final k3a e;
+    public db4 f;
+    public byte g;
+    public boolean h;
+    public long i;
+    public int j;
+    public short k;
+    public int l;
+    public long m;
+    public boolean n;
+    public i50 o;
+    public rqc p;
 
-    public dr4(kr4 kr4Var) {
-        this.c = kr4Var;
+    public dr4() {
+        ?? x43Var = new x43(new or3());
+        x43Var.b = -9223372036854775807L;
+        x43Var.c = new long[0];
+        x43Var.d = new long[0];
+        this.e = x43Var;
+        this.g = (byte) 1;
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        if (bh9Var.f == 2) {
-            int b = bh9Var.b();
-            kr4 kr4Var = this.c;
-            if (b >= kr4Var.i2 && bh9Var.b() <= kr4Var.j2) {
-                return true;
+    public final int b(defpackage.cb4 r34, defpackage.e31 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dr4.b(cb4, e31):int");
+    }
+
+    @Override
+    public final boolean c(cb4 cb4Var) {
+        s68 s68Var = this.a;
+        yd3 yd3Var = (yd3) cb4Var;
+        yd3Var.f(s68Var.a, 0, 3, false);
+        s68Var.N(0);
+        if (s68Var.D() == 4607062) {
+            yd3Var.f(s68Var.a, 0, 2, false);
+            s68Var.N(0);
+            if ((s68Var.H() & 250) == 0) {
+                yd3Var.f(s68Var.a, 0, 4, false);
+                s68Var.N(0);
+                int m = s68Var.m();
+                yd3Var.f = 0;
+                yd3Var.a(m, false);
+                yd3Var.f(s68Var.a, 0, 4, false);
+                s68Var.N(0);
+                if (s68Var.m() == 0) {
+                    return true;
+                }
             }
-            return false;
         }
         return false;
     }
 
     @Override
-    public final int b() {
-        return this.c.f2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        kr4 kr4Var = this.c;
-        if (i != kr4Var.g2 && i != kr4Var.k2 && i != kr4Var.o2) {
-            if (i != kr4Var.h2 && i != kr4Var.l2) {
-                return 2;
-            }
-            return 3;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(defpackage.bh9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dr4.t(bh9, int):void");
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        jr4 jr4Var;
-        jr4 jr4Var2;
-        boolean z;
-        kr4 kr4Var = this.c;
-        if (i == 0) {
-            Context context = kr4Var.getContext();
-            if (!(kr4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) && kr4Var.R1 == null) {
-                z = false;
-            } else {
-                z = true;
-            }
-            jr4Var = new jr4(kr4Var, context, z, kr4Var.W1, kr4Var.U1, kr4Var.V1);
-            kr4Var.e2 = jr4Var;
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.g = (byte) 1;
+            this.h = false;
         } else {
-            jr4Var = null;
-            if (i == 1) {
-                ?? fvbVar = new fvb(kr4Var.getContext());
-                xyb.h(vxb.U6, null, fvbVar);
-                jr4Var2 = fvbVar;
-            } else if (i == 2) {
-                ?? hj5Var = new hj5(kr4Var.getContext(), 1, 0, false);
-                xyb.h(vxb.X5, null, hj5Var);
-                jr4Var2 = hj5Var;
-            } else if (i == 3) {
-                ?? hr4Var = new hr4(kr4Var.getContext());
-                xyb.h(vxb.X5, null, hr4Var);
-                jr4Var2 = hr4Var;
-            }
-            jr4Var = jr4Var2;
+            this.g = (byte) 3;
         }
-        return new bh9(jr4Var);
+        this.j = 0;
+    }
+
+    @Override
+    public final List e() {
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
+    }
+
+    @Override
+    public final void f(db4 db4Var) {
+        this.f = db4Var;
+    }
+
+    public final s68 g(yd3 yd3Var) {
+        int i = this.l;
+        s68 s68Var = this.d;
+        byte[] bArr = s68Var.a;
+        if (i > bArr.length) {
+            s68Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
+        } else {
+            s68Var.N(0);
+        }
+        s68Var.M(this.l);
+        yd3Var.d(s68Var.a, 0, this.l, false);
+        return s68Var;
+    }
+
+    @Override
+    public final bb4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

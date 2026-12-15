@@ -32,7 +32,7 @@ public final class kd2 {
                 int widthForButtons = yd2Var.getWidthForButtons();
                 if (yd2Var.T5.Q3()) {
                     M = (yd2Var.getMeasuredWidth() - widthForButtons) - bm.M(10.0f);
-                } else if (yd2Var.u2()) {
+                } else if (yd2Var.v2()) {
                     M = yd2Var.getCompactLeft();
                 } else {
                     int i2 = yd2Var.S6;
@@ -51,14 +51,14 @@ public final class kd2 {
                     float f4 = (fq0Var.c * f3) + M;
                     if (f2 >= f4 && f2 <= (fq0Var.e * f3) + f4 && O1 >= M2 && O1 <= fq0Var.f + M2) {
                         yd2Var.Q5 = i3;
-                        yd2Var.r2();
+                        yd2Var.s2();
                         if (fq0Var.s == null) {
-                            tv9 V = vxb.V(vxb.u0(vxb.Yc, yd2Var.ic), 6, 6);
+                            wv9 V = cyb.V(cyb.u0(cyb.Yc, yd2Var.ic), 6, 6);
                             fq0Var.s = V;
                             V.setCallback(yd2Var);
-                            tv9 tv9Var = fq0Var.s;
+                            wv9 wv9Var = fq0Var.s;
                             int i4 = ((int) (fq0Var.c * f3)) + M;
-                            tv9Var.setBounds(i4, M2, ((int) (fq0Var.e * f3)) + i4, fq0Var.f + M2);
+                            wv9Var.setBounds(i4, M2, ((int) (fq0Var.e * f3)) + i4, fq0Var.f + M2);
                         }
                         fq0Var.s.setHotspot(f2, O1);
                         fq0Var.s.setState(yd2Var.N2);
@@ -71,13 +71,13 @@ public final class kd2 {
                 if (yd2Var.Q5 != -1) {
                     yd2Var.playSoundEffect(0);
                     fq0 fq0Var2 = (fq0) arrayList.get(yd2Var.Q5);
-                    tv9 tv9Var2 = fq0Var2.s;
-                    if (tv9Var2 != null) {
-                        tv9Var2.setState(StateSet.NOTHING);
+                    wv9 wv9Var2 = fq0Var2.s;
+                    if (wv9Var2 != null) {
+                        wv9Var2.setState(StateSet.NOTHING);
                     }
                     fq0Var2.c(false);
                     if (yd2Var.T5.r1) {
-                        Toast.makeText(yd2Var.getContext(), fi6.M0(2131748248, null), 1).show();
+                        Toast.makeText(yd2Var.getContext(), hi6.M0(2131748248, null), 1).show();
                     } else {
                         sd2 sd2Var = yd2Var.kb;
                         if (sd2Var != null && !fq0Var2.m) {
@@ -93,18 +93,18 @@ public final class kd2 {
                         }
                     }
                     yd2Var.Q5 = -1;
-                    yd2Var.r2();
+                    yd2Var.s2();
                     return false;
                 }
             } else if (motionEvent.getAction() == 3 && (i = yd2Var.Q5) != -1) {
                 fq0 fq0Var3 = (fq0) arrayList.get(i);
-                tv9 tv9Var3 = fq0Var3.s;
-                if (tv9Var3 != null) {
-                    tv9Var3.setState(StateSet.NOTHING);
+                wv9 wv9Var3 = fq0Var3.s;
+                if (wv9Var3 != null) {
+                    wv9Var3.setState(StateSet.NOTHING);
                 }
                 fq0Var3.c(false);
                 yd2Var.Q5 = -1;
-                yd2Var.r2();
+                yd2Var.s2();
             }
         }
         return false;
@@ -114,7 +114,7 @@ public final class kd2 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.b(android.graphics.Canvas, java.util.ArrayList, int):void");
     }
 
-    public final void c(defpackage.xa7 r32, defpackage.qd r33, int r34, boolean r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.c(xa7, qd, int, boolean):void");
+    public final void c(defpackage.ab7 r32, defpackage.qd r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.c(ab7, qd, int, boolean):void");
     }
 }

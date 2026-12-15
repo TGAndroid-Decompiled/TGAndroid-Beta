@@ -1,6 +1,4 @@
 package defpackage;
 public interface sj9 {
-    void d(tj9 tj9Var);
-
-    void e();
+    void u(long j, s68 s68Var);
 }

@@ -1,71 +1,14 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-public final class mcd extends WindowInsetsAnimation$Callback {
-    public final ccd a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
-
-    public mcd(ccd ccdVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = ccdVar;
+import android.view.ActionMode;
+import android.view.SearchEvent;
+import android.view.Window;
+public abstract class mcd {
+    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
+        return callback.onSearchRequested(searchEvent);
     }
 
-    public final pcd a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        pcd pcdVar = (pcd) hashMap.get(windowInsetsAnimation);
-        if (pcdVar == null) {
-            pcdVar = new pcd(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                pcdVar.a = new ncd(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, pcdVar);
-        }
-        return pcdVar;
-    }
-
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
-        }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            pcd a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        edd h = edd.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        jgc e = this.a.e(a(windowInsetsAnimation), new jgc(bounds));
-        e.getClass();
-        pf3.d();
-        return pf3.a(((sw5) e.b).d(), ((sw5) e.c).d());
+    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
+        return callback.onWindowStartingActionMode(callback2, i);
     }
 }

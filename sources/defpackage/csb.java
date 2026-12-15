@@ -1,25 +1,129 @@
 package defpackage;
-public final class csb {
-    public static final csb a;
-    public static final csb b;
-    public static final csb c;
-    public static final csb[] d;
 
-    static {
-        ?? r0 = new Enum("LEFT", 0);
-        a = r0;
-        ?? r1 = new Enum("CENTER", 1);
-        b = r1;
-        ?? r3 = new Enum("RIGHT", 2);
-        c = r3;
-        d = new csb[]{r0, r1, r3};
+import java.util.ArrayList;
+public final class csb extends y1 {
+    public final ArrayList c;
+    public final ArrayList d;
+    public final bsb a = new rp6();
+    public final ArrayList b = new ArrayList();
+    public boolean e = true;
+
+    public csb(ArrayList arrayList, ArrayList arrayList2) {
+        this.c = arrayList;
+        this.d = arrayList2;
     }
 
-    public static csb valueOf(String str) {
-        return (csb) Enum.valueOf(csb.class, str);
+    public static ArrayList i(CharSequence charSequence) {
+        String trim = charSequence.toString().trim();
+        if (trim.startsWith("|")) {
+            trim = trim.substring(1);
+        }
+        ArrayList arrayList = new ArrayList();
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < trim.length()) {
+            char charAt = trim.charAt(i);
+            if (charAt != '\\') {
+                if (charAt != '|') {
+                    sb.append(charAt);
+                } else {
+                    arrayList.add(sb.toString());
+                    sb.setLength(0);
+                }
+            } else {
+                int i2 = i + 1;
+                if (i2 < trim.length() && trim.charAt(i2) == '|') {
+                    sb.append('|');
+                    i = i2;
+                } else {
+                    sb.append('\\');
+                }
+            }
+            i++;
+        }
+        if (sb.length() > 0) {
+            arrayList.add(sb.toString());
+        }
+        return arrayList;
     }
 
-    public static csb[] values() {
-        return (csb[]) d.clone();
+    @Override
+    public final void a(CharSequence charSequence) {
+        if (this.e) {
+            this.e = false;
+        } else {
+            this.b.add(charSequence);
+        }
+    }
+
+    @Override
+    public final rl0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final void g(cw5 cw5Var) {
+        ArrayList arrayList;
+        String str;
+        ArrayList arrayList2 = this.d;
+        int size = arrayList2.size();
+        ?? rp6Var = new rp6();
+        ?? r3 = this.a;
+        r3.b(rp6Var);
+        ?? rp6Var2 = new rp6();
+        rp6Var.b(rp6Var2);
+        int i = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i >= size) {
+                break;
+            }
+            String str2 = (String) arrayList2.get(i);
+            ?? rp6Var3 = new rp6();
+            if (i < arrayList.size()) {
+                rp6Var3.h = (jsb) arrayList.get(i);
+            }
+            cw5Var.a(str2.trim(), rp6Var3);
+            rp6Var3.g = true;
+            rp6Var2.b(rp6Var3);
+            i++;
+        }
+        ArrayList arrayList3 = this.b;
+        int size2 = arrayList3.size();
+        ?? r4 = 0;
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList3.get(i2);
+            i2++;
+            ArrayList i3 = i((CharSequence) obj);
+            ?? rp6Var4 = new rp6();
+            for (int i4 = 0; i4 < size; i4++) {
+                if (i4 < i3.size()) {
+                    str = (String) i3.get(i4);
+                } else {
+                    str = "";
+                }
+                ?? rp6Var5 = new rp6();
+                if (i4 < arrayList.size()) {
+                    rp6Var5.h = (jsb) arrayList.get(i4);
+                }
+                cw5Var.a(str.trim(), rp6Var5);
+                rp6Var4.b(rp6Var5);
+            }
+            if (r4 == 0) {
+                r4 = new rp6();
+                r3.b(r4);
+            }
+            r4.b(rp6Var4);
+            r4 = r4;
+        }
+    }
+
+    @Override
+    public final cn2 h(ls3 ls3Var) {
+        if (ls3Var.a.toString().contains("|")) {
+            return cn2.a(ls3Var.b);
+        }
+        return null;
     }
 }

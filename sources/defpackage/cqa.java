@@ -1,17 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-public final class cqa extends tcb {
-    public final nsa L;
+import org.telegram.ui.Components.ClippingImageView;
+public final class cqa extends ClippingImageView {
+    public final tpa S;
 
-    public cqa(nsa nsaVar, Context context, aqa aqaVar, rxb rxbVar) {
-        super(context, aqaVar, 1, rxbVar);
-        this.L = nsaVar;
+    public cqa(Context context, tpa tpaVar) {
+        super(context);
+        this.S = tpaVar;
     }
 
     @Override
-    public final void a() {
-        invalidate();
-        this.L.O0();
+    public final void invalidate() {
+        super.invalidate();
+        this.S.invalidate();
     }
 }

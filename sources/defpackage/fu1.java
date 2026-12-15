@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class fu1 extends sm5 {
+public final class fu1 extends um5 {
     public final gw1 l1;
 
     public fu1(gw1 gw1Var, Activity activity) {

@@ -11,27 +11,27 @@ public final class r22 extends s22 {
         this.c = b32Var;
         setWillNotDraw(false);
         setFocusable(true);
-        rxb rxbVar = b32Var.a;
-        n55 n55Var = new n55(context);
-        n55Var.d = rxbVar;
-        n55Var.R = true;
-        n55Var.U = true;
-        TextView textView = n55Var.a;
+        yxb yxbVar = b32Var.a;
+        p55 p55Var = new p55(context);
+        p55Var.d = yxbVar;
+        p55Var.R = true;
+        p55Var.U = true;
+        TextView textView = p55Var.a;
         textView.setTextSize(1, 11.0f);
         textView.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-        n55Var.b(false);
-        n55Var.b.setLayoutParams(x2f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        n55Var.x = vxb.u0(vxb.Ll, rxbVar);
-        n55Var.s = vxb.u0(vxb.Jl, rxbVar);
-        n55Var.w = vxb.u0(vxb.Kl, rxbVar);
-        n55Var.a();
-        this.a = n55Var;
-        addView(n55Var, x2f.c(-1.0f, -1));
+        p55Var.b(false);
+        p55Var.b.setLayoutParams(h3f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        p55Var.x = cyb.u0(cyb.Ll, yxbVar);
+        p55Var.s = cyb.u0(cyb.Jl, yxbVar);
+        p55Var.w = cyb.u0(cyb.Kl, yxbVar);
+        p55Var.a();
+        this.a = p55Var;
+        addView(p55Var, h3f.c(-1.0f, -1));
     }
 
-    public final void a(int i, String str, m55 m55Var) {
+    public final void a(int i, String str, o55 o55Var) {
         this.a.setText(str);
-        this.a.setTabAnimation(m55Var);
+        this.a.setTabAnimation(o55Var);
         this.b = i;
     }
 

@@ -1,5 +1,5 @@
 package defpackage;
-public final class eb0 extends ya4 {
+public final class eb0 extends ab4 {
     public final db0 a;
 
     public eb0(db0 db0Var) {
@@ -10,8 +10,8 @@ public final class eb0 extends ya4 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ya4) {
-            return this.a.equals(((eb0) ((ya4) obj)).a);
+        if (obj instanceof ab4) {
+            return this.a.equals(((eb0) ((ab4) obj)).a);
         }
         return false;
     }

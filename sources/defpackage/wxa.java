@@ -1,72 +1,204 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class wxa extends SpannableStringBuilder {
-    public final Class a;
-    public final ArrayList b;
+import java.math.RoundingMode;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class wxa implements w30 {
+    public float b;
+    public float c;
+    public s30 d;
+    public s30 e;
+    public s30 f;
+    public s30 g;
+    public boolean h;
+    public vxa i;
+    public ByteBuffer j;
+    public ByteBuffer k;
+    public long l;
+    public long m;
+    public boolean n;
 
-    public wxa(Class cls, CharSequence charSequence) {
-        super(charSequence);
-        this.b = new ArrayList();
-        n7f.a(cls, "watcherClass cannot be null");
-        this.a = cls;
-    }
-
-    public final void a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((vxa) arrayList.get(i)).b.incrementAndGet();
-                i++;
-            } else {
-                return;
+    @Override
+    public final boolean a() {
+        boolean z;
+        if (this.n) {
+            vxa vxaVar = this.i;
+            if (vxaVar != null) {
+                if (vxaVar.k >= 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                k7f.p(z);
+                if (vxaVar.i.o() * vxaVar.k * vxaVar.b == 0) {
+                }
             }
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final Editable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    public final void b() {
-        e();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((vxa) arrayList.get(i)).onTextChanged(this, 0, length(), length());
-                i++;
+    public final ByteBuffer b() {
+        boolean z;
+        vxa vxaVar = this.i;
+        if (vxaVar != null) {
+            txa txaVar = vxaVar.i;
+            int i = vxaVar.b;
+            boolean z2 = true;
+            if (vxaVar.k >= 0) {
+                z = true;
             } else {
-                return;
+                z = false;
             }
-        }
-    }
-
-    public final vxa c(Object obj) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                vxa vxaVar = (vxa) arrayList.get(i);
-                if (vxaVar.a == obj) {
-                    return vxaVar;
+            k7f.p(z);
+            int o = txaVar.o() * vxaVar.k * i;
+            if (o > 0) {
+                if (this.j.capacity() < o) {
+                    this.j = ByteBuffer.allocateDirect(o).order(ByteOrder.nativeOrder());
+                } else {
+                    this.j.clear();
                 }
-                i++;
-            } else {
-                return null;
+                ByteBuffer byteBuffer = this.j;
+                if (vxaVar.k < 0) {
+                    z2 = false;
+                }
+                k7f.p(z2);
+                int min = Math.min(byteBuffer.remaining() / (txaVar.o() * i), vxaVar.k);
+                txaVar.b(min, byteBuffer);
+                vxaVar.k -= min;
+                System.arraycopy(txaVar.h(), min * i, txaVar.h(), 0, vxaVar.k * i);
+                this.j.flip();
+                this.m += o;
+                this.k = this.j;
             }
         }
+        ByteBuffer byteBuffer2 = this.k;
+        this.k = w30.a;
+        return byteBuffer2;
     }
 
-    public final boolean d(Object obj) {
-        if (obj != null) {
-            if (this.a == obj.getClass()) {
+    @Override
+    public final void c(u30 u30Var) {
+        boolean z;
+        if (isActive()) {
+            s30 s30Var = this.d;
+            this.f = s30Var;
+            s30 s30Var2 = this.e;
+            this.g = s30Var2;
+            if (this.h) {
+                int i = s30Var.a;
+                int i2 = s30Var.b;
+                float f = this.b;
+                float f2 = this.c;
+                int i3 = s30Var2.a;
+                if (s30Var.c == 4) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                this.i = new vxa(i, i2, f, f2, i3, z);
+            } else {
+                vxa vxaVar = this.i;
+                if (vxaVar != null) {
+                    vxaVar.j = 0;
+                    vxaVar.k = 0;
+                    vxaVar.l = 0;
+                    vxaVar.m = 0;
+                    vxaVar.n = 0;
+                    vxaVar.o = 0;
+                    vxaVar.p = 0;
+                    vxaVar.q = 0.0d;
+                    vxaVar.i.flush();
+                }
+            }
+        }
+        this.k = w30.a;
+        this.l = 0L;
+        this.m = 0L;
+        this.n = false;
+    }
+
+    @Override
+    public final void d(ByteBuffer byteBuffer) {
+        if (!byteBuffer.hasRemaining()) {
+            return;
+        }
+        vxa vxaVar = this.i;
+        vxaVar.getClass();
+        this.l += byteBuffer.remaining();
+        int remaining = byteBuffer.remaining();
+        int i = vxaVar.b;
+        txa txaVar = vxaVar.i;
+        int o = remaining / (txaVar.o() * i);
+        txaVar.p(o);
+        txaVar.a(remaining, byteBuffer);
+        vxaVar.j += o;
+        vxaVar.b();
+    }
+
+    @Override
+    public final s30 e(s30 s30Var) {
+        int i = s30Var.c;
+        if (i != 2 && i != 4) {
+            throw new v30(s30Var);
+        }
+        int i2 = s30Var.a;
+        this.d = s30Var;
+        s30 s30Var2 = new s30(i2, s30Var.b, i);
+        this.e = s30Var2;
+        this.h = true;
+        return s30Var2;
+    }
+
+    @Override
+    public final void f() {
+        int i;
+        vxa vxaVar = this.i;
+        if (vxaVar != null) {
+            int i2 = vxaVar.j;
+            float f = vxaVar.c;
+            float f2 = vxaVar.d;
+            int i3 = vxaVar.k + ((int) (((((((i2 - i) / (f / f2)) + vxaVar.o) + vxaVar.q) + vxaVar.l) / (vxaVar.e * f2)) + 0.5d));
+            vxaVar.q = 0.0d;
+            txa txaVar = vxaVar.i;
+            int i4 = vxaVar.h << 1;
+            txaVar.p(i2 + i4);
+            txaVar.c(i2 * vxaVar.b, i4);
+            vxaVar.j += i4;
+            vxaVar.b();
+            if (vxaVar.k > i3) {
+                vxaVar.k = Math.max(i3, 0);
+            }
+            vxaVar.j = 0;
+            vxaVar.o = 0;
+            vxaVar.l = 0;
+        }
+        this.n = true;
+    }
+
+    @Override
+    public final long g(long j) {
+        if (this.m >= 1024) {
+            long j2 = this.l;
+            vxa vxaVar = this.i;
+            vxaVar.getClass();
+            long o = j2 - (vxaVar.i.o() * (vxaVar.j * vxaVar.b));
+            int i = this.g.a;
+            int i2 = this.f.a;
+            long j3 = this.m;
+            if (i == i2) {
+                return nmc.b0(j, j3, o, RoundingMode.DOWN);
+            }
+            return nmc.b0(j, j3 * i2, o * i, RoundingMode.DOWN);
+        }
+        return (long) (j / this.b);
+    }
+
+    @Override
+    public final boolean isActive() {
+        if (this.e.a != -1) {
+            if (Math.abs(this.b - 1.0f) >= 1.0E-4f || Math.abs(this.c - 1.0f) >= 1.0E-4f || this.e.a != this.d.a) {
                 return true;
             }
             return false;
@@ -75,217 +207,21 @@ public final class wxa extends SpannableStringBuilder {
     }
 
     @Override
-    public final Editable delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    public final void e() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((vxa) arrayList.get(i)).b.decrementAndGet();
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        vxa c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        vxa c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        vxa c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        if (this.a == cls) {
-            vxa[] vxaVarArr = (vxa[]) super.getSpans(i, i2, vxa.class);
-            Object[] objArr = (Object[]) Array.newInstance(cls, vxaVarArr.length);
-            for (int i3 = 0; i3 < vxaVarArr.length; i3++) {
-                objArr[i3] = vxaVarArr[i3].a;
-            }
-            return objArr;
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final Editable insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? vxa.class : vxa.class);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        vxa vxaVar;
-        if (d(obj)) {
-            vxaVar = c(obj);
-            if (vxaVar != null) {
-                obj = vxaVar;
-            }
-        } else {
-            vxaVar = null;
-        }
-        super.removeSpan(obj);
-        if (vxaVar != null) {
-            this.b.remove(vxaVar);
-        }
-    }
-
-    @Override
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
-        a();
-        super.replace(i, i2, charSequence);
-        e();
-        return this;
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        if (d(obj)) {
-            vxa vxaVar = new vxa(obj);
-            this.b.add(vxaVar);
-            obj = vxaVar;
-        }
-        super.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return new wxa(this.a, this, i, i2);
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    @Override
-    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override
-    public final Editable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final Editable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        replace(i, i2, charSequence, i3, i4);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final Editable replace(int i, int i2, CharSequence charSequence) {
-        replace(i, i2, charSequence);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
-        super.append(charSequence, obj, i);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        a();
-        super.replace(i, i2, charSequence, i3, i4);
-        e();
-        return this;
-    }
-
-    public wxa(Class cls, wxa wxaVar, int i, int i2) {
-        super(wxaVar, i, i2);
-        this.b = new ArrayList();
-        n7f.a(cls, "watcherClass cannot be null");
-        this.a = cls;
+    public final void reset() {
+        this.b = 1.0f;
+        this.c = 1.0f;
+        s30 s30Var = s30.e;
+        this.d = s30Var;
+        this.e = s30Var;
+        this.f = s30Var;
+        this.g = s30Var;
+        ByteBuffer byteBuffer = w30.a;
+        this.j = byteBuffer;
+        this.k = byteBuffer;
+        this.h = false;
+        this.i = null;
+        this.l = 0L;
+        this.m = 0L;
+        this.n = false;
     }
 }

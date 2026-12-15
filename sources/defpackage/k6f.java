@@ -1,12 +1,17 @@
 package defpackage;
+public final class k6f implements fz7 {
+    public static final k6f a = new Object();
 
-import java.util.List;
-public interface k6f extends List {
-    Object d(int i);
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
+    }
 
-    void e(yxe yxeVar);
-
-    List zzd();
-
-    k6f zze();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,46 +1,52 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class a2a extends na {
-    public final c2a c;
-    public final String d;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+public final class a2a extends h2 {
+    public static final xl4 f;
+    public static final xl4 h;
+    public static final xl4 n;
+    public List e;
 
-    public a2a(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    static {
+        rb4 rb4Var = new rb4(a2a.class, "SampleToChunkBox.java");
+        f = rb4Var.e(rb4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = rb4Var.e(rb4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = rb4Var.e(rb4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        rb4Var.e(rb4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
-    public final boolean equals(Object obj) {
-        c2a c2aVar;
-        if (this == obj) {
-            return true;
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = n6e.a(g1f.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new z1a(g1f.g(byteBuffer), g1f.g(byteBuffer), g1f.g(byteBuffer)));
         }
-        if (obj == null || a2a.class != obj.getClass()) {
-            return false;
-        }
-        a2a a2aVar = (a2a) obj;
-        if (this.a != a2aVar.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, a2aVar.d);
-        }
-        c2a c2aVar2 = this.c;
-        if (c2aVar2 == null || (c2aVar = a2aVar.c) == null || c2aVar2.d == c2aVar.d) {
-            return true;
-        }
-        return false;
     }
 
-    public a2a(c2a c2aVar) {
-        super(2, false);
-        this.c = c2aVar;
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (z1a z1aVar : this.e) {
+            byteBuffer.putInt((int) z1aVar.a);
+            byteBuffer.putInt((int) z1aVar.b);
+            byteBuffer.putInt((int) z1aVar.c);
+        }
     }
 
-    public a2a(int i) {
-        super(i, false);
-        this.c = null;
+    @Override
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
+    }
+
+    public final String toString() {
+        zha b = rb4.b(n, this, this);
+        bl9.a().getClass();
+        bl9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

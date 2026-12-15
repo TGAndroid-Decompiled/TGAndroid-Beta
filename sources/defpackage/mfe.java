@@ -1,37 +1,17 @@
 package defpackage;
-
-import java.io.PrintStream;
-public abstract class mfe {
-    public static final ihf a;
+public final class mfe implements fz7 {
+    public static final mfe a = new Object();
 
     static {
-        ihf gfeVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            if (num != null && num.intValue() >= 19) {
-                gfeVar = new gfe((byte) 1);
-            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
-                gfeVar = new cge();
-            } else {
-                gfeVar = new gfe((byte) 0);
-            }
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = gfe.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + 133);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            gfeVar = new gfe((byte) 0);
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        a = gfeVar;
+        throw new ClassCastException();
     }
 }

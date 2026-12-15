@@ -1,4 +1,11 @@
 package defpackage;
-public abstract class e7f extends ked implements obf {
-    public static final int b = 0;
+
+import android.os.Build;
+public abstract class e7f {
+    public static boolean a() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -1,145 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class tb7 extends Drawable {
-    public final byte a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
+import android.view.View;
+public final class tb7 implements rf9 {
+    public final wb7 a;
 
-    public tb7(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = new Paint(1);
-                Paint paint = new Paint(1);
-                this.d = paint;
-                this.e = new Matrix();
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void b(int i, int i2) {
-        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    public tb7(wb7 wb7Var) {
+        this.a = wb7Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        ab9 ab9Var;
-        switch (this.a) {
-            case 0:
-                ab9 ab9Var2 = (ab9) this.d;
-                ab9 ab9Var3 = (ab9) this.c;
-                Rect rect = bm.Q;
-                rect.set(getBounds().centerX() - bm.M(12.0f), getBounds().centerY() - bm.M(12.0f), bm.M(12.0f) + getBounds().centerX(), bm.M(12.0f) + getBounds().centerY());
-                if (((ab9) this.e).w()) {
-                    ab9 ab9Var4 = (ab9) this.e;
-                    boolean z = this.b;
-                    if (z) {
-                        ab9Var = ab9Var3;
-                    } else {
-                        ab9Var = ab9Var2;
-                    }
-                    if (ab9Var4 != ab9Var) {
-                        if (z) {
-                            ab9Var2 = ab9Var3;
-                        }
-                        this.e = ab9Var2;
-                        ab9Var2.I(ab9Var2.e[0] - 1);
-                    }
+    public final void c(int i, View view) {
+        wb7 wb7Var = this.a;
+        if (wb7Var.a == 1 && wb7Var.r.f.size() > 1) {
+            int f1 = ((ab7) wb7Var.r.f.get(i)).f1();
+            boolean z = wb7Var.r.g.get(f1, false);
+            boolean z2 = !z;
+            if (wb7Var.r.g.size() != 1 || !z) {
+                cb7 cb7Var = wb7Var.r;
+                if (z) {
+                    cb7Var.g.delete(f1);
+                } else {
+                    cb7Var.g.put(f1, z2);
                 }
-                ((ab9) this.e).setBounds(rect);
-                ((ab9) this.e).draw(canvas);
-                return;
-            default:
-                Paint paint = (Paint) this.d;
-                float M = bm.M(10.0f);
-                RectF rectF = bm.P;
-                rectF.set(getBounds());
-                Matrix matrix = (Matrix) this.e;
-                matrix.reset();
-                matrix.postTranslate(rectF.left, rectF.top);
-                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
-                if (this.b) {
-                    float M2 = bm.M(1.0f);
-                    paint.setStrokeWidth(M2);
-                    matrix.reset();
-                    matrix.postTranslate(rectF.left, rectF.top);
-                    float f = M2 / 2.0f;
-                    rectF.inset(f, f);
-                    canvas.drawRoundRect(rectF, M, M, paint);
-                    return;
+                if (view instanceof yd2) {
+                    ((yd2) view).q3(z2, z2, true);
                 }
-                return;
+                wb7Var.l(true);
+            }
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return bm.M(24.0f);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return bm.M(24.0f);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((ab9) this.c).setAlpha(i);
-                ((ab9) this.d).setAlpha(i);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((ab9) this.c).setColorFilter(colorFilter);
-                ((ab9) this.d).setColorFilter(colorFilter);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
     }
 }

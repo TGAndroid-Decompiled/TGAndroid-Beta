@@ -1,30 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class tz9 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final zz9 b;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+import org.telegram.messenger.voip.VoIPService;
+public final class tz9 implements TextureView.SurfaceTextureListener {
+    public final c0a a;
 
-    public tz9(zz9 zz9Var, byte b) {
-        this.a = b;
-        this.b = zz9Var;
+    public tz9(c0a c0aVar) {
+        this.a = c0aVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zz9 zz9Var = this.b;
-        switch (b) {
-            case 0:
-                zz9Var.Y = null;
-                return;
-            case 1:
-                zz9Var.V = null;
-                return;
-            default:
-                zz9Var.p0 = null;
-                return;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        Surface surface = new Surface(surfaceTexture);
+        c0a c0aVar = this.a;
+        c0aVar.r0 = surface;
+        c0aVar.v();
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        c0a c0aVar = this.a;
+        Surface surface = c0aVar.r0;
+        c0aVar.r0 = null;
+        ug6 ug6Var = new ug6(surface, surfaceTexture, (byte) 3);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (c0aVar.s0 && sharedInstance != null) {
+            c0aVar.s0 = false;
+            sharedInstance.setRtmpStreamVideoOutput(null, ug6Var);
+        } else {
+            c0aVar.s0 = false;
+            ug6Var.run();
         }
+        return false;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        c0a c0aVar = this.a;
+        if (!c0aVar.u0) {
+            c0aVar.u0 = true;
+            bm.r(c0aVar.M0);
+            c0aVar.w.setVisibility(8);
+            c0aVar.x.setVisibility(8);
+            c0aVar.p();
+            c0aVar.j();
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

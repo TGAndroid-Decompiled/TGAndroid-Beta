@@ -1,267 +1,157 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public class ol8 implements ul8 {
-    @Override
-    public CharSequence B(int i) {
-        return null;
+public final class ol8 extends kza {
+    public final owb V;
+    public ArrayList W;
+    public boolean a0;
+    public Layout b0;
+    public xm c0;
+    public boolean d0;
+    public nh6 e0;
+    public Layout f0;
+    private Path g0;
+
+    public ol8(Context context, ml8 ml8Var, owb owbVar, final qmc qmcVar, final smc smcVar) {
+        super(context);
+        setClearLinkOnLongPress(false);
+        setDisablePaddingsOffsetY(false);
+        this.G = new ed6(this) {
+            public final ol8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = qmcVar;
+                ol8 ol8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((qmc) obj).a(clickableSpan, ol8Var);
+                        return;
+                    default:
+                        ((smc) obj).a(clickableSpan, ol8Var, new gl8(ol8Var, (byte) 1));
+                        return;
+                }
+            }
+        };
+        this.H = new ed6(this) {
+            public final ol8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = smcVar;
+                ol8 ol8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((qmc) obj).a(clickableSpan, ol8Var);
+                        return;
+                    default:
+                        ((smc) obj).a(clickableSpan, ol8Var, new gl8(ol8Var, (byte) 1));
+                        return;
+                }
+            }
+        };
+        this.V = owbVar;
+        wdf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
+        setLinkTextColor(-8796932);
+        setTextColor(-1);
+        setHighlightColor(872415231);
+        setGravity(h3f.y() | 16);
+        setTextSize(1, 16.0f);
+        setOnClickListener(new dc7(ml8Var, (byte) 19));
     }
 
     @Override
-    public int D(int i, qoc qocVar) {
-        return -1;
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ol8.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public int G() {
-        return 0;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bn.release(this, this.c0);
+        this.W = ta9.g(null, this.W);
     }
 
     @Override
-    public boolean H() {
+    public final void onDraw(Canvas canvas) {
+        owb owbVar = this.V;
+        if (owbVar != null && owbVar.w()) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), getPaddingTop());
+            if (getStaticTextLayout() != null && owbVar.p0 == this) {
+                owbVar.V(canvas);
+            }
+            canvas.restore();
+        }
+        super.onDraw(canvas);
+        if (this.b0 != getLayout()) {
+            boolean z = true;
+            int i = 0;
+            this.c0 = bn.update(0, this, this.c0, getLayout());
+            this.W = ta9.g(getLayout(), this.W);
+            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((sa9[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), sa9.class)).length <= 0) {
+                z = false;
+            }
+            this.a0 = z;
+            if (z) {
+                i = 32;
+            }
+            wdf.a(this, 16.0f, 8.0f, i + 16, 8.0f);
+            this.b0 = getLayout();
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.c0 = bn.update(0, this, this.c0, getLayout());
+        this.W = ta9.g(getLayout(), this.W);
+    }
+
+    public void setLoading(boolean z) {
+        if (this.d0 == z) {
+            return;
+        }
+        this.d0 = z;
+        invalidate();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        boolean z2;
+        if (z != isPressed()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        super.setPressed(z);
+        if (z2) {
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
         return true;
-    }
-
-    @Override
-    public boolean J() {
-        return false;
-    }
-
-    @Override
-    public boolean K() {
-        return this instanceof gu1;
-    }
-
-    @Override
-    public vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override
-    public boolean N() {
-        return true;
-    }
-
-    @Override
-    public boolean O() {
-        return false;
-    }
-
-    @Override
-    public boolean P() {
-        return false;
-    }
-
-    @Override
-    public boolean Q() {
-        return this instanceof ceb;
-    }
-
-    @Override
-    public int R(Object obj) {
-        return -1;
-    }
-
-    @Override
-    public int S(int i) {
-        return -1;
-    }
-
-    @Override
-    public boolean T() {
-        return !(this instanceof bu1);
-    }
-
-    @Override
-    public final boolean U() {
-        return !(this instanceof du1);
-    }
-
-    @Override
-    public xa7 V() {
-        return null;
-    }
-
-    @Override
-    public long a() {
-        return 0L;
-    }
-
-    @Override
-    public boolean a0() {
-        return false;
-    }
-
-    @Override
-    public boolean b() {
-        return false;
-    }
-
-    @Override
-    public String c0() {
-        return null;
-    }
-
-    @Override
-    public ArrayList d() {
-        return null;
-    }
-
-    @Override
-    public CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override
-    public boolean h() {
-        return !(this instanceof bu1);
-    }
-
-    @Override
-    public boolean i() {
-        return false;
-    }
-
-    @Override
-    public tt5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public boolean l() {
-        return false;
-    }
-
-    @Override
-    public boolean o() {
-        return false;
-    }
-
-    @Override
-    public boolean p() {
-        return false;
-    }
-
-    @Override
-    public boolean q() {
-        return false;
-    }
-
-    @Override
-    public boolean s() {
-        return !(this instanceof bb2);
-    }
-
-    @Override
-    public boolean t() {
-        return !(this instanceof a72);
-    }
-
-    @Override
-    public HashMap u() {
-        return null;
-    }
-
-    @Override
-    public boolean v() {
-        return false;
-    }
-
-    @Override
-    public boolean w(int i) {
-        return false;
-    }
-
-    @Override
-    public int x() {
-        return -1;
-    }
-
-    @Override
-    public boolean y() {
-        return !(this instanceof s12);
-    }
-
-    @Override
-    public boolean z() {
-        return false;
-    }
-
-    @Override
-    public void A(int i) {
-    }
-
-    @Override
-    public void C() {
-    }
-
-    @Override
-    public void E(boolean z) {
-    }
-
-    @Override
-    public void F() {
-    }
-
-    @Override
-    public void I() {
-    }
-
-    @Override
-    public void W() {
-    }
-
-    @Override
-    public void X(int i) {
-    }
-
-    @Override
-    public void Y(gw1 gw1Var) {
-    }
-
-    @Override
-    public void Z(int i) {
-    }
-
-    @Override
-    public void b0(int i) {
-    }
-
-    @Override
-    public void c(qoc qocVar) {
-    }
-
-    @Override
-    public void e() {
-    }
-
-    @Override
-    public void f(CharSequence charSequence) {
-    }
-
-    @Override
-    public void j() {
-    }
-
-    @Override
-    public void m() {
-    }
-
-    @Override
-    public void n() {
-    }
-
-    @Override
-    public void r() {
-    }
-
-    @Override
-    public void g(String str, String str2, boolean z) {
-    }
-
-    @Override
-    public void L(int i, qoc qocVar, boolean z, int i2, int i3, boolean z2) {
     }
 }

@@ -1,32 +1,25 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class g14 implements Runnable {
-    public final byte a;
-    public final h14 b;
+import android.view.View;
+import java.util.regex.Pattern;
+public final class g14 extends kic {
+    public final h14 e;
 
-    public g14(h14 h14Var, byte b) {
-        this.a = b;
-        this.b = h14Var;
+    public g14(h14 h14Var, String str) {
+        super(str, (vwb) null);
+        this.e = h14Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        h14 h14Var = this.b;
-        switch (b) {
-            case 0:
-                h14Var.f.dismiss();
-                return;
-            default:
-                j14 j14Var = h14Var.f;
-                j14Var.dismiss();
-                e eVar = j14Var.i1;
-                if (eVar != null && eVar.getParentActivity() != null) {
-                    c4c.x(null, 2131754428, m41.b0(eVar), null);
-                    return;
-                }
-                return;
-        }
+    public final void onClick(View view) {
+        h14 h14Var = this.e;
+        l14 l14Var = h14Var.y;
+        Pattern pattern = l14.L1;
+        lj7 s1 = lj7.s1(l14Var.a);
+        String url = getURL();
+        l14 l14Var2 = h14Var.y;
+        s1.I3(url, l14Var2.i1, 1, null);
+        l14Var2.B0();
+        l14Var2.dismiss();
     }
 }

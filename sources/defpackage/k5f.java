@@ -1,160 +1,17 @@
 package defpackage;
+public final class k5f implements fz7 {
+    public static final k5f a = new Object();
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class k5f {
-    public static void a(q06 q06Var, LinearLayout linearLayout, rxb rxbVar, String str, String str2, boolean z, HashSet hashSet, String str3, eu7 eu7Var) {
-        int i = vxb.y8;
-        c8 c8Var = new c8(0, rxbVar, linearLayout.getContext(), false, false);
-        c8Var.setPadding(bm.M(16.0f), 0, bm.M(15.0f), 0);
-        c8Var.setText(str2);
-        c8Var.getTextView().setTextSize(1, 16.0f);
-        int i2 = vxb.A6;
-        c8Var.d(vxb.u0(i2, rxbVar), vxb.u0(i2, rxbVar));
-        c8Var.setSelectorColor(vxb.p1(0.12f, vxb.u0(i, rxbVar)));
-        ufa ufaVar = new ufa(str, str3, z, hashSet, c8Var, rxbVar);
-        ufaVar.run();
-        if (z) {
-            c8Var.setOnClickListener(new wg(str, str3, hashSet, ufaVar, (byte) 13));
-        } else {
-            c8Var.setOnClickListener(new z93(q06Var, TextUtils.equals(str, str3), eu7Var, str));
-        }
-        linearLayout.addView(c8Var, x2f.o(-1, -2));
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 4)), 5)), 6)));
     }
 
-    public static void b(e eVar, View view, String str, HashSet hashSet, eu7 eu7Var, qmc qmcVar) {
-        boolean z;
-        int i;
-        boolean z2;
-        float f;
-        int width;
-        Context context = eVar.getContext();
-        if (context == null) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        rxb resourceProvider = eVar.getResourceProvider();
-        if (hashSet != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        q06 K = q06.K(eVar, view);
-        K.u = false;
-        K.v = true;
-        K.C = bm.M(16.0f);
-        if (z) {
-            int[] iArr = new int[2];
-            view.getLocationOnScreen(iArr);
-            Rect rect = new Rect();
-            view.getWindowVisibleDisplayFrame(rect);
-            i = zs8.C(6.0f, view.getHeight() + iArr[1], rect.bottom - bm.M(8.0f));
-        } else {
-            i = 0;
-        }
-        if (z && i >= bm.M(192.0f) + bm.M(48.0f) + 1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z) {
-            K.Y(5);
-            int[] iArr2 = new int[2];
-            view.getLocationOnScreen(iArr2);
-            int min = Math.min(view.getRootView().getWidth() - bm.M(12.0f), Math.max(bm.M(220.0f) + bm.M(12.0f), view.getWidth() + iArr2[0]));
-            if (z2) {
-                K.n0 = true;
-                K.d0(min - width, bm.M(6.0f) + view.getHeight());
-            } else {
-                K.l0 = true;
-                K.d0(min - width, bm.M(8.0f) + (-bm.M(6.0f)));
-            }
-            f = 8.0f;
-        } else {
-            K.n0 = true;
-            K.i = (byte) 3;
-            int M = bm.M(1.0f);
-            K.d0(-bm.M(16.0f), bm.M(6.0f) + view.getHeight() + M);
-            f = 8.0f;
-            K.G.set(-bm.M(2.0f), M, -bm.M(3.0f), M);
-            K.Z(vxb.Y(bm.M(10.0f), vxb.u0(vxb.X5, resourceProvider)));
-        }
-        K.t = !z;
-        K.q0 = true;
-        K.s = (short) 51;
-        LinearLayout i2 = ms9.i(context, 1);
-        int u0 = vxb.u0(vxb.y8, resourceProvider);
-        vxb.u0(vxb.z8, resourceProvider);
-        K.i0 = true;
-        FrameLayout frameLayout = new FrameLayout(context);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImageResource(2131232531);
-        int p1 = vxb.p1(0.6f, vxb.u0(vxb.A6, resourceProvider));
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        imageView.setColorFilter(p1, mode);
-        frameLayout.addView(imageView, x2f.d(24, 24.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
-        int i3 = i;
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setTextColor(u0);
-        editTextBoldCursor.setHintText(fi6.M0(2131745476, null));
-        editTextBoldCursor.setHintColor(vxb.u0(vxb.s6, resourceProvider));
-        editTextBoldCursor.setCursorColor(vxb.u0(vxb.xi, resourceProvider));
-        editTextBoldCursor.setCursorSize(bm.M(18.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setInputType(524289);
-        editTextBoldCursor.setImeOptions(268435459);
-        editTextBoldCursor.setGravity(19);
-        editTextBoldCursor.setOnEditorActionListener(new j(editTextBoldCursor, (byte) 1));
-        frameLayout.addView(editTextBoldCursor, x2f.d(-1, -1.0f, 119, 52.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(2131231992);
-        imageView2.setColorFilter(p1, mode);
-        imageView2.setBackground(vxb.c0(vxb.p1(0.12f, u0), 1, -1));
-        imageView2.setContentDescription(fi6.M0(2131752058, null));
-        imageView2.setVisibility(8);
-        imageView2.setOnClickListener(new k(editTextBoldCursor, (byte) 2));
-        frameLayout.addView(imageView2, x2f.d(32, 32.0f, 21, 0.0f, 0.0f, 8.0f, 0.0f));
-        i2.addView(frameLayout, x2f.o(-1, 48));
-        View view2 = new View(context);
-        view2.setBackgroundColor(vxb.u0(vxb.X6, resourceProvider));
-        i2.addView(view2, new LinearLayout.LayoutParams(-1, 1));
-        nl3 nl3Var = new nl3(context, (byte) 4);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        nl3Var.addView(linearLayout);
-        i2.addView(nl3Var, x2f.l(1.0f, -1, 0));
-        qw6 qw6Var = new qw6(linearLayout, editTextBoldCursor, str, z, hashSet, K, resourceProvider, eu7Var, (byte) 5);
-        qw6Var.run();
-        editTextBoldCursor.addTextChangedListener(new dp2(imageView2, qw6Var, nl3Var));
-        K.p = new ki7(editTextBoldCursor, z, qmcVar, hashSet);
-        int M2 = bm.M(384.0f);
-        if (z2) {
-            M2 = Math.min(M2, i3);
-        } else if (!z) {
-            int[] iArr3 = new int[2];
-            view.getLocationOnScreen(iArr3);
-            Rect rect2 = new Rect();
-            view.getWindowVisibleDisplayFrame(rect2);
-            M2 = Math.max(bm.M(144.0f), Math.min(M2, (rect2.bottom - bm.M(f)) - (bm.M(6.0f) + (bm.M(2.0f) + (view.getHeight() + iArr3[1])))));
-        }
-        K.r(i2, new LinearLayout.LayoutParams(bm.M(220.0f), M2));
-        K.c0();
-        i2.getViewTreeObserver().addOnGlobalLayoutListener(new rt7(i2, new int[]{Integer.MIN_VALUE, 0}, M2, Math.min(M2, bm.M(216.0f) + bm.M(48.0f) + 1), new ValueAnimator[1], new float[]{0.0f, M2}, K));
+        throw new ClassCastException();
     }
 }

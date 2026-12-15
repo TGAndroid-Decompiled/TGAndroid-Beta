@@ -13,7 +13,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public qna a;
+    public tna a;
 
     @Override
     public final void onCreate(Bundle bundle) {
@@ -46,17 +46,17 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                xa7 xa7Var = new xa7(wkc.t0, TLdeserialize, false, true);
-                xa7Var.k.with_my_score = true;
+                ab7 ab7Var = new ab7(dlc.t0, TLdeserialize, false, true);
+                ab7Var.k.with_my_score = true;
                 try {
-                    qna B0 = qna.B0(this, xa7Var, null, false, string2);
+                    tna B0 = tna.B0(this, ab7Var, null, false, string2);
                     this.a = B0;
                     B0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new vi8(this, (byte) 8));
+                    this.a.setOnDismissListener(new yi8(this, (byte) 8));
                     this.a.show();
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     finish();
                     return;
                 }
@@ -71,13 +71,13 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            qna qnaVar = this.a;
-            if (qnaVar != null && qnaVar.isShowing()) {
+            tna tnaVar = this.a;
+            if (tnaVar != null && tnaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 }

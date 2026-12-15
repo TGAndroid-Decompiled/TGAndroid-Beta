@@ -1,9 +1,7 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class qra extends xa7 {
-    @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
-    }
+public final class qra {
+    public String a;
+    public int b;
+    public int c;
+    public int d;
 }

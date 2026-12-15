@@ -1,4 +1,3 @@
 package defpackage;
-public interface eo4 {
-    boolean run();
+public final class eo4 extends fo4 {
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Calendar;
-public final class yn0 implements hy7 {
+public final class yn0 implements ky7 {
     public final byte a;
     public final long b;
     public final Calendar c;
@@ -23,24 +23,24 @@ public final class yn0 implements hy7 {
         switch (b) {
             case 0:
                 if (i == 0) {
-                    return fi6.M0(2131748249, "MessageScheduleToday");
+                    return hi6.M0(2131748249, "MessageScheduleToday");
                 }
                 long j2 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j2);
                 if (calendar.get(1) == i2) {
-                    return fi6.D0().v0().format(j2);
+                    return hi6.D0().v0().format(j2);
                 }
-                return fi6.D0().x0().format(j2);
+                return hi6.D0().x0().format(j2);
             default:
                 if (i == 0) {
-                    return fi6.M0(2131748249, null);
+                    return hi6.M0(2131748249, null);
                 }
                 long j3 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j3);
                 if (calendar.get(1) == i2) {
-                    return fi6.D0().z0().format(j3) + " " + fi6.D0().v0().format(j3);
+                    return hi6.D0().z0().format(j3) + " " + hi6.D0().v0().format(j3);
                 }
-                return fi6.D0().x0().format(j3);
+                return hi6.D0().x0().format(j3);
         }
     }
 }

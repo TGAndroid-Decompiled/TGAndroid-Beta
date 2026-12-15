@@ -1,14 +1,44 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class i2f {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class i2f extends ted {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public static boolean a(defpackage.z36 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i2f.a(z36, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    public i2f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
+    }
+
+    @Override
+    public final void P(Status status, zv5 zv5Var) {
+        switch (this.b) {
+            case 0:
+                return;
+            default:
+                status.getClass();
+                dbf.a(status, zv5Var, this.c);
+                return;
+        }
+    }
+
+    @Override
+    public final void f(Status status, l84 l84Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                dbf.a(status, l84Var, this.c);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void T(Status status, l84 l84Var) {
+    }
+
+    private final void U(Status status, zv5 zv5Var) {
     }
 }

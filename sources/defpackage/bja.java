@@ -1,41 +1,33 @@
 package defpackage;
+public final class bja extends zpb implements gw4 {
+    public ww5 a;
+    public dja b;
+    public aja c;
+    public im4 d;
+    public xia e;
+    public hka f;
+    public byte h;
+    public final dja n;
+    public final xia r;
 
-import java.util.Locale;
-import java.util.UUID;
-public final class bja {
-    public final s1c a;
-    public final wmc b;
-
-    public bja(s1c s1cVar, wmc wmcVar) {
-        s1cVar.getClass();
-        wmcVar.getClass();
-        this.a = s1cVar;
-        this.b = wmcVar;
+    public bja(dja djaVar, xia xiaVar, qz2 qz2Var) {
+        super(2, qz2Var);
+        this.n = djaVar;
+        this.r = xiaVar;
     }
 
-    public final uia a(uia uiaVar) {
-        String str;
-        int i;
-        String str2;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = gnb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        if (uiaVar != null && (str2 = uiaVar.b) != null) {
-            str = str2;
-        } else {
-            str = lowerCase;
-        }
-        if (uiaVar != null) {
-            i = uiaVar.c + 1;
-        } else {
-            i = 0;
-        }
-        int i2 = i;
-        this.a.getClass();
-        return new uia(lowerCase, str, i2, s1c.a().b);
+    @Override
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        return new bja(this.n, this.r, qz2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((bja) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bja.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

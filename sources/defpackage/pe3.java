@@ -36,16 +36,16 @@ public final class pe3 implements Runnable {
             default:
                 int i2 = Integer.MAX_VALUE;
                 for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((bh9) arrayList.get(size2)).b());
+                    i2 = Math.min(i2, ((eh9) arrayList.get(size2)).b());
                 }
                 for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    bh9 bh9Var = (bh9) arrayList.get(size3);
-                    View view = bh9Var.a;
+                    eh9 eh9Var = (eh9) arrayList.get(size3);
+                    View view = eh9Var.a;
                     ViewPropertyAnimator animate = view.animate();
-                    ve3Var.y.add(bh9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(ve3Var.h()).setStartDelay((bh9Var.b() - i2) * ve3Var.D).setInterpolator(ve3Var.h);
-                    animate.setUpdateListener(new ne3(ve3Var, bh9Var, (byte) 1));
-                    animate.setListener(new qe3(ve3Var, bh9Var, view, animate)).start();
+                    ve3Var.y.add(eh9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(ve3Var.h()).setStartDelay((eh9Var.b() - i2) * ve3Var.D).setInterpolator(ve3Var.h);
+                    animate.setUpdateListener(new ne3(ve3Var, eh9Var, (byte) 1));
+                    animate.setListener(new qe3(ve3Var, eh9Var, view, animate)).start();
                 }
                 arrayList.clear();
                 ve3Var.t.remove(arrayList);

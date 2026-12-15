@@ -1,10 +1,10 @@
 package defpackage;
 public final class p93 extends h2 {
-    public static final vl4 e;
+    public static final xl4 e;
 
     static {
-        pb4 pb4Var = new pb4(p93.class, "DataEntryUrlBox.java");
-        e = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+        rb4 rb4Var = new rb4(p93.class, "DataEntryUrlBox.java");
+        e = rb4Var.e(rb4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
     @Override
@@ -13,7 +13,7 @@ public final class p93 extends h2 {
     }
 
     public final String toString() {
-        ds1.s(pb4.b(e, this, this));
+        ds1.s(rb4.b(e, this, this));
         return "DataEntryUrlBox[]";
     }
 }

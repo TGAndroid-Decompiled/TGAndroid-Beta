@@ -1,8 +1,23 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public abstract class nid extends p96 implements DialogInterface.OnCancelListener {
-    public abstract void a(mv2 mv2Var, int i);
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+public abstract class nid {
+    public final byte a;
 
-    public abstract void b();
+    public nid(int i) {
+        this.a = i;
+    }
+
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(qgc qgcVar, boolean z);
+
+    public abstract void d(khd khdVar);
 }

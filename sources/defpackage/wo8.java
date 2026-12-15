@@ -1,92 +1,166 @@
 package defpackage;
 
-import android.os.Handler;
-public final class wo8 implements wbc {
-    public final s1a a;
-    public final oq4 b = new oq4((byte) 2);
-    public final jm7 c = new jm7();
-    public long d = -9223372036854775807L;
-    public final xo8 e;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class wo8 {
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final kz6 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
 
-    public wo8(xo8 xo8Var, s37 s37Var) {
-        this.e = xo8Var;
-        this.a = new s1a(s37Var, null, null);
+    static {
+        String str = nmc.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    @Override
-    public final void a(long j, int i, int i2, int i3, vbc vbcVar) {
+    public wo8(Object obj, int i, kz6 kz6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
+        boolean z;
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        k7f.f(z);
+        k7f.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = kz6Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
+    }
+
+    public final boolean a(wo8 wo8Var) {
+        if (this.b == wo8Var.b && this.e == wo8Var.e && this.f == wo8Var.f && this.g == wo8Var.g && this.h == wo8Var.h && this.i == wo8Var.i && Objects.equals(this.c, wo8Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final wo8 b(boolean z, boolean z2) {
+        int i;
+        kz6 kz6Var;
         long j2;
         long j3;
-        this.a.a(j, i, i2, i3, vbcVar);
-        while (this.a.A(false)) {
-            jm7 jm7Var = this.c;
-            jm7Var.clear();
-            if (this.a.F(this.b, jm7Var, 0, false) == -4) {
-                jm7Var.e();
-            } else {
-                jm7Var = null;
-            }
-            if (jm7Var != null) {
-                long j4 = jm7Var.e;
-                hm7 a = this.e.c.a(jm7Var);
-                if (a != null) {
-                    b84 b84Var = (b84) a.a[0];
-                    String str = b84Var.a;
-                    String str2 = b84Var.b;
-                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
-                        try {
-                            j3 = gmc.W(gmc.r(b84Var.e));
-                        } catch (s68 unused) {
-                            j3 = -9223372036854775807L;
-                        }
-                        if (j3 != -9223372036854775807L) {
-                            vo8 vo8Var = new vo8(j4, j3);
-                            Handler handler = this.e.d;
-                            handler.sendMessage(handler.obtainMessage(1, vo8Var));
-                        }
-                    }
-                }
+        int i2;
+        int i3;
+        if (z && z2) {
+            return this;
+        }
+        int i4 = 0;
+        if (z2) {
+            i = this.b;
+        } else {
+            i = 0;
+        }
+        if (z) {
+            kz6Var = this.c;
+        } else {
+            kz6Var = null;
+        }
+        if (z2) {
+            i4 = this.e;
+        }
+        int i5 = i4;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i2 = this.h;
+            i3 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i2 = -1;
+            i3 = -1;
+        }
+        return new wo8(this.a, i, kz6Var, this.d, i5, j2, j3, i2, i3);
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        kz6 kz6Var = this.c;
+        if (kz6Var != null) {
+            bundle.putBundle(k, kz6Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && wo8.class == obj.getClass()) {
+            wo8 wo8Var = (wo8) obj;
+            if (a(wo8Var) && Objects.equals(this.a, wo8Var.a) && Objects.equals(this.d, wo8Var.d)) {
+                return true;
             }
         }
-        s1a s1aVar = this.a;
-        o1a o1aVar = s1aVar.a;
-        synchronized (s1aVar) {
-            int i4 = s1aVar.s;
-            if (i4 == 0) {
-                j2 = -1;
-            } else {
-                j2 = s1aVar.j(i4);
-            }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+    }
+
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
         }
-        o1aVar.b(j2);
-    }
-
-    @Override
-    public final void b(p68 p68Var, int i, int i2) {
-        this.a.b(p68Var, i, 0);
-    }
-
-    @Override
-    public final int c(u93 u93Var, int i, boolean z) {
-        return this.a.c(u93Var, i, z);
-    }
-
-    @Override
-    public final void e(int i, p68 p68Var) {
-        b(p68Var, i, 0);
-    }
-
-    @Override
-    public final int f(u93 u93Var, int i, boolean z) {
-        return c(u93Var, i, z);
-    }
-
-    @Override
-    public final void g(fs4 fs4Var) {
-        this.a.g(fs4Var);
-    }
-
-    @Override
-    public final void d(long j) {
+        StringBuilder m2 = o40.m(str, ", contentPos=");
+        m2.append(this.g);
+        m2.append(", adGroup=");
+        m2.append(i);
+        m2.append(", ad=");
+        m2.append(this.i);
+        return m2.toString();
     }
 }

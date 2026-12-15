@@ -1,27 +1,45 @@
 package defpackage;
+public final class pla implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class pla extends e {
-    @Override
-    public final Context getContext() {
-        return bm.X(LaunchActivity.I1);
+    public pla(int i, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
     }
 
     @Override
-    public final int getCurrentAccount() {
-        return this.currentAccount;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pla.run():void");
     }
 
-    @Override
-    public final Activity getParentActivity() {
-        Activity X = bm.X(a.b);
-        if (X == null) {
-            return LaunchActivity.I1;
-        }
-        return X;
+    public pla(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public pla(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public pla(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
     }
 }

@@ -14,20 +14,20 @@ public abstract class ea2 extends fa2 {
     public h61 F0;
     public final ImageReceiver G0;
     public final ad0 H0;
-    public final lgb I0;
+    public final ogb I0;
 
-    public ea2(rxb rxbVar, Context context, boolean z) {
-        super(rxbVar, context, z);
+    public ea2(yxb yxbVar, Context context, boolean z) {
+        super(yxbVar, context, z);
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.G0 = imageReceiver;
-        this.H0 = new ad0((rxb) null);
-        lgb lgbVar = new lgb(null, false);
-        this.I0 = lgbVar;
+        this.H0 = new ad0((yxb) null);
+        ogb ogbVar = new ogb(null, false);
+        this.I0 = ogbVar;
         imageReceiver.q0(bm.u / 2);
-        lgbVar.a = false;
+        ogbVar.a = false;
         View view = new View(context);
         this.E0 = view;
-        view.setBackground(vxb.c0(vxb.p1(0.1f, -16777216), 7, bm.M(16.0f)));
+        view.setBackground(cyb.c0(cyb.p1(0.1f, -16777216), 7, bm.M(16.0f)));
         view.setVisibility(8);
         addView(view);
     }
@@ -76,7 +76,7 @@ public abstract class ea2 extends fa2 {
         float M;
         h61 m0 = m0();
         if (m0 != null) {
-            xa7 xa7Var = m0.i;
+            ab7 ab7Var = m0.i;
             if (bm.R1()) {
                 M = bm.R0() * 0.6f;
             } else {
@@ -84,10 +84,10 @@ public abstract class ea2 extends fa2 {
             }
             int z = o40.z(64.0f, (bm.q.y - a.getCurrentActionBarHeight()) - bm.m, (int) M);
             m0.n = z;
-            int w = (int) (m0.w(xa7Var) * z);
+            int w = (int) (m0.w(ab7Var) * z);
             m0.n = w;
             m0.o = w - bm.M(106.0f);
-            m0.T(xa7Var);
+            m0.T(ab7Var);
             m0.e.q0(m0.u());
         }
     }
@@ -120,7 +120,7 @@ public abstract class ea2 extends fa2 {
     }
 
     @Override
-    public pa7 getCurrentPosition() {
+    public sa7 getCurrentPosition() {
         return null;
     }
 
@@ -156,7 +156,7 @@ public abstract class ea2 extends fa2 {
     }
 
     @Override
-    public final q8 j0(xa7 xa7Var, boolean z) {
+    public final q8 j0(ab7 ab7Var, boolean z) {
         h61 h61Var = this.F0;
         if (h61Var == null) {
             h61 l0 = l0();
@@ -213,12 +213,21 @@ public abstract class ea2 extends fa2 {
     }
 
     @Override
-    public final void v(xa7 xa7Var, boolean z, boolean z2) {
+    public final boolean verifyDrawable(Drawable drawable) {
+        h61 h61Var = this.F0;
+        if ((h61Var != null && h61Var.U(drawable)) || super.verifyDrawable(drawable)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void w(ab7 ab7Var, boolean z, boolean z2) {
         int i;
         ImageReceiver imageReceiver = this.G0;
         imageReceiver.N(0);
         imageReceiver.e();
-        super.v(xa7Var, z, z2);
+        super.w(ab7Var, z, z2);
         h61 m0 = m0();
         if (m0 != null) {
             i = 0;
@@ -227,11 +236,11 @@ public abstract class ea2 extends fa2 {
         }
         this.E0.setVisibility(i);
         if (m0 != null) {
-            if (m0.i != xa7Var) {
+            if (m0.i != ab7Var) {
                 m0.a0 = null;
             }
-            m0.i = xa7Var;
-            m0.j = m0.F(xa7Var);
+            m0.i = ab7Var;
+            m0.j = m0.F(ab7Var);
             m0.f0 = false;
             g61 g61Var = m0.H;
             if (g61Var != null && z2) {
@@ -239,21 +248,12 @@ public abstract class ea2 extends fa2 {
                 m0.H = null;
                 m0.C = false;
             }
-            m0.P(xa7Var, z2);
+            m0.P(ab7Var, z2);
             return;
         }
         imageReceiver.v0 = true;
         imageReceiver.h1 = null;
         imageReceiver.g0(null);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        h61 h61Var = this.F0;
-        if ((h61Var != null && h61Var.U(drawable)) || super.verifyDrawable(drawable)) {
-            return true;
-        }
-        return false;
     }
 
     @Override

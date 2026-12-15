@@ -27,7 +27,7 @@ public final class az2 implements View.OnClickListener {
                         gz2Var.P(iz2Var.a0, iz2Var.i);
                     }
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                    my6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                    py6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
                     TLRPC.Document document = iz2Var.W;
                     Object obj = iz2Var.b0;
@@ -38,11 +38,11 @@ public final class az2 implements View.OnClickListener {
                     }
                     dk.J(iz2Var.w, gz2Var2.a(), new mu((Object) gz2Var2, (Object) document, obj, str, (byte) 8));
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                    my6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
+                    py6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
                     iz2Var.l.J(iz2Var.X);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                    iz2Var.l.m(iz2Var.W);
+                    iz2Var.l.n(iz2Var.W);
                 } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
                     iz2Var.l.C(iz2Var.W);
                 }
@@ -56,7 +56,7 @@ public final class az2 implements View.OnClickListener {
                     if (((Integer) arrayList.get(intValue)).intValue() != 0) {
                         z = false;
                     }
-                    gz2Var3.k(document2, str2, obj2, z, 0, 0);
+                    gz2Var3.l(document2, str2, obj2, z, 0, 0);
                 }
             }
             iz2Var.d();

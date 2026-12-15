@@ -8,7 +8,7 @@ import java.util.Set;
 import org.scilab.forge.jlatexmath.XMLResourceParseException;
 import org.webrtc.DtmfSender;
 import org.webrtc.NativeLifecycleLock;
-public final class yc3 implements pe6, et2, vd, uyb, vyb, lu3, NativeLifecycleLock.NativePointerCallable {
+public final class yc3 implements re6, et2, vd, bzb, czb, nu3, NativeLifecycleLock.NativePointerCallable {
     public final byte a;
 
     public static void b(String str, String str2, String str3, String str4) {
@@ -18,17 +18,17 @@ public final class yc3 implements pe6, et2, vd, uyb, vyb, lu3, NativeLifecycleLo
     @Override
     public final Object H(mo2 mo2Var) {
         Set H = mo2Var.H(jb0.class);
-        p55 p55Var = p55.b;
-        if (p55Var == null) {
-            synchronized (p55.class) {
-                p55Var = p55.b;
-                if (p55Var == null) {
-                    p55Var = new p55((byte) 0);
-                    p55.b = p55Var;
+        r55 r55Var = r55.b;
+        if (r55Var == null) {
+            synchronized (r55.class) {
+                r55Var = r55.b;
+                if (r55Var == null) {
+                    r55Var = new r55((byte) 0);
+                    r55.b = r55Var;
                 }
             }
         }
-        return new ig3(H, p55Var);
+        return new ig3(H, r55Var);
     }
 
     public final Constructor a() {
@@ -37,9 +37,9 @@ public final class yc3 implements pe6, et2, vd, uyb, vyb, lu3, NativeLifecycleLo
                 if (!Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
                     return null;
                 }
-                return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(za4.class).getConstructor(Integer.TYPE);
+                return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(bb4.class).getConstructor(Integer.TYPE);
             default:
-                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(za4.class).getConstructor(null);
+                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(bb4.class).getConstructor(null);
         }
     }
 
@@ -133,10 +133,10 @@ public final class yc3 implements pe6, et2, vd, uyb, vyb, lu3, NativeLifecycleLo
     public final void o(de deVar, int i) {
         switch (this.a) {
             case 17:
-                ij7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
+                lj7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
                 return;
             default:
-                ij7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
+                lj7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
                 return;
         }
     }

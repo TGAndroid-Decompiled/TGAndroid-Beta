@@ -1,27 +1,44 @@
 package defpackage;
-public final class sn7 implements Runnable {
-    public final byte a;
-    public final un7 b;
 
-    public sn7(un7 un7Var, byte b) {
-        this.a = b;
-        this.b = un7Var;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class sn7 extends pn7 implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
+
+    public sn7(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        un7 un7Var = this.b;
-        switch (b) {
-            case 0:
-                un7Var.A();
-                return;
-            case 1:
-                un7Var.a();
-                return;
-            default:
-                un7Var.p(true);
-                return;
-        }
+    public final void close() {
+        a3.g(this);
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        pgc pgcVar = new pgc(Executors.callable(runnable, null));
+        return new qn7(pgcVar, this.b.schedule(pgcVar, j, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        rn7 rn7Var = new rn7(runnable);
+        return new qn7(rn7Var, this.b.scheduleAtFixedRate(rn7Var, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        rn7 rn7Var = new rn7(runnable);
+        return new qn7(rn7Var, this.b.scheduleWithFixedDelay(rn7Var, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        pgc pgcVar = new pgc(callable);
+        return new qn7(pgcVar, this.b.schedule(pgcVar, j, timeUnit));
     }
 }

@@ -26,11 +26,11 @@ public final class jp1 implements DialogInterface.OnCancelListener {
                 zArr[0] = true;
                 return;
             case 2:
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
                 zArr[0] = true;
                 return;
             case 3:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.J1;
+                ConcurrentHashMap concurrentHashMap2 = MediaController.K1;
                 zArr[0] = true;
                 return;
             default:

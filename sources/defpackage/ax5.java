@@ -1,37 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.os.SystemClock;
 import org.telegram.ui.Components.r;
-public final class ax5 extends mf0 {
-    public final tf1 H;
-    public final Paint I;
-    public final r J;
+public final class ax5 implements Runnable {
+    public final byte a;
+    public final r b;
 
-    public ax5(r rVar, Context context, Paint paint) {
-        super(context);
-        this.J = rVar;
-        this.I = paint;
-        this.H = new tf1();
+    public ax5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (!this.J.o0) {
-            return;
+    public final void run() {
+        ey9 ey9Var;
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                ey9 ey9Var2 = rVar.S;
+                if (ey9Var2 != null && ey9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                int i = r.N0;
+                rVar.k();
+                return;
+            default:
+                int i2 = r.N0;
+                fy9 fy9Var = rVar.Q;
+                if (fy9Var != null && (ey9Var = rVar.S) != null) {
+                    if (ey9Var.a == 3) {
+                        rVar.r();
+                        return;
+                    } else if (ey9Var.e) {
+                        fy9Var.p();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
         }
-        float min = Math.min(getWidth(), getHeight()) * 0.5f;
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, min, min, this.I);
-        rectF.inset(bm.M(1.0f), bm.M(1.0f));
-        int width = getWidth();
-        tf1 tf1Var = this.H;
-        tf1Var.f = width;
-        tf1Var.a(min, canvas, rectF, null);
-        invalidate();
     }
 }

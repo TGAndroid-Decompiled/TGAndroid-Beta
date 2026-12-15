@@ -1,18 +1,47 @@
 package defpackage;
-public final class p0a {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
 
-    static {
-        String str = gmc.a;
-        c = "0";
-        d = "1";
+import android.view.Surface;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+public final class p0a implements n0a {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
+
+    public p0a() {
+        EglBase.Context context;
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        if (eglBase != null) {
+            context = eglBase.getEglBaseContext();
+        } else {
+            context = null;
+        }
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new l11(this, (byte) 1));
+        }
     }
 
-    public p0a(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
+        }
+    }
+
+    @Override
+    public final boolean b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p0a.b():boolean");
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.c;
     }
 }

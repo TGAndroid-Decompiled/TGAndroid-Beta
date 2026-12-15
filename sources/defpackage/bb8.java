@@ -1,7 +1,9 @@
 package defpackage;
 
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
-public final class bb8 extends d6 {
+public final class bb8 implements pb8 {
     public final p a;
 
     public bb8(p pVar) {
@@ -9,50 +11,22 @@ public final class bb8 extends d6 {
     }
 
     @Override
-    public final void b(int i) {
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
+    }
+
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
         p pVar = this.a;
-        if (i == -1) {
-            if (!pVar.Q0) {
-                pVar.finishFragment();
-            }
-        } else if (i == 1 && !pVar.Q0) {
-            if (pVar.v0 != 3) {
-                bm.w1(pVar.getParentActivity().getCurrentFocus());
-            }
-            byte b = pVar.v0;
-            if (b != 0) {
-                int i2 = 0;
-                if (b != 1) {
-                    if (b != 2) {
-                        if (b != 3) {
-                            if (b == 6) {
-                                pVar.H0(false);
-                                return;
-                            }
-                            return;
-                        }
-                        pVar.b0();
-                        return;
-                    }
-                    pVar.E0();
-                    return;
-                }
-                while (true) {
-                    hb9[] hb9VarArr = pVar.h;
-                    if (i2 >= hb9VarArr.length) {
-                        break;
-                    } else if (hb9VarArr[i2].b.f) {
-                        pVar.H0 = pVar.F0.shipping_options.get(i2);
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                pVar.j0();
-                return;
-            }
-            pVar.K0(true);
-            pVar.G0();
-        }
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.I0(tL_payments_validateRequestedInfo.info);
+    }
+
+    @Override
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override
+    public final void b() {
     }
 }

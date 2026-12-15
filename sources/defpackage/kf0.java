@@ -1,12 +1,12 @@
 package defpackage;
 
 import java.util.regex.Pattern;
-public final class kf0 extends dw5 {
+public final class kf0 extends fw5 {
     public static final Pattern e = Pattern.compile("`+");
     public static final Pattern f = Pattern.compile("^`+");
 
     @Override
-    public final pp6 b() {
+    public final rp6 b() {
         String a;
         String a2 = a(f);
         if (a2 == null) {
@@ -24,7 +24,7 @@ public final class kf0 extends dw5 {
         String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
         if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
             int length = replace.length();
-            if (h6f.b(' ', replace, 0, length) != length) {
+            if (r6f.b(' ', replace, 0, length) != length) {
                 replace = zu2.l(1, 1, replace);
             }
         }

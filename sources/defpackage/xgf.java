@@ -1,47 +1,104 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 public abstract class xgf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                ei6.j(ms9.j(i2, "negative size: "));
-                return;
+    public static Context a;
+    public static z8e b;
+
+    public static z8e a(Context context) {
+        Class cls;
+        Class cls2;
+        z8e z8eVar;
+        j7f.h(context);
+        Log.d("xgf", "preferredRenderer: null");
+        z8e z8eVar2 = b;
+        if (z8eVar2 == null) {
+            int i = x65.e;
+            int c = x65.c(context, 13400000);
+            if (c == 0) {
+                Log.i("xgf", "Making Creator dynamically");
+                ClassLoader classLoader = b(context).getClassLoader();
+                try {
+                    j7f.h(classLoader);
+                    try {
+                        try {
+                            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl").newInstance();
+                            if (iBinder == null) {
+                                z8eVar = 0;
+                            } else {
+                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
+                                if (queryLocalInterface instanceof z8e) {
+                                    z8eVar = (z8e) queryLocalInterface;
+                                } else {
+                                    z8eVar = new ued(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
+                                }
+                            }
+                            b = z8eVar;
+                            try {
+                                Context b2 = b(context);
+                                b2.getClass();
+                                hz7 hz7Var = new hz7(b2.getResources());
+                                Parcel R = z8eVar.R();
+                                jwd.c(R, hz7Var);
+                                R.writeInt(12451000);
+                                z8eVar.V(R, 6);
+                                return b;
+                            } catch (RemoteException e) {
+                                xad.g(e);
+                                return null;
+                            }
+                        } catch (InstantiationException unused) {
+                            throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(cls2.getName()));
+                        }
+                    } catch (IllegalAccessException unused2) {
+                        throw new IllegalStateException("Unable to call the default constructor of ".concat(cls.getName()));
+                    }
+                } catch (ClassNotFoundException unused3) {
+                    prb.b("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
+                    return null;
+                }
             }
-            a = ygf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = ygf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            throw new w65(c);
         }
-        throw new IndexOutOfBoundsException(a);
+        return z8eVar2;
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = ygf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
+    public static Context b(Context context) {
+        Context context2;
+        Context context3 = a;
+        if (context3 == null) {
+            context.getApplicationContext();
+            try {
+                context2 = vv3.c(context, vv3.b, "com.google.android.gms.maps_dynamite").a;
+            } catch (Exception e) {
+                try {
+                    if (!"com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
+                        try {
+                            Log.d("xgf", "Attempting to load maps_dynamite again.");
+                            context2 = vv3.c(context, vv3.b, "com.google.android.gms.maps_dynamite").a;
+                        } catch (Exception e2) {
+                            Log.e("xgf", "Failed to load maps module, use pre-Chimera", e2);
+                            int i = x65.e;
+                            context2 = context.createPackageContext("com.google.android.gms", 3);
+                        }
+                    } else {
+                        Log.e("xgf", "Failed to load maps module, use pre-Chimera", e);
+                        int i2 = x65.e;
+                        context2 = context.createPackageContext("com.google.android.gms", 3);
+                    }
+                } catch (PackageManager.NameNotFoundException unused) {
+                    context2 = null;
+                }
             }
-        } else {
-            c = c(i, i3, "start index");
+            a = context2;
+            return context2;
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return ygf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return ygf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ei6.j(ms9.j(i2, "negative size: "));
-        return null;
+        return context3;
     }
 }

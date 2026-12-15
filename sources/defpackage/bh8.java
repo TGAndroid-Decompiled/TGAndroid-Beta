@@ -1,121 +1,88 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-public final class bh8 extends View {
-    public Paint a;
-    public Paint b;
-    public int c;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class bh8 extends FrameLayout {
+    public final TextView a;
+    public final LinearLayout b;
+    public View.OnClickListener c;
     public int d;
-    public float e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public ah8 r;
+    public final int[] e;
 
-    public final void a(int i, boolean z) {
-        ah8 ah8Var;
-        int i2 = this.h;
-        if (i < i2) {
-            i = i2;
-        } else {
-            byte b = this.n;
-            if (i > b) {
-                i = b;
-            }
+    public bh8(Context context) {
+        super(context);
+        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setGravity(5);
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, h3f.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        for (int i = 0; i < this.e.length; i++) {
+            RadioButton radioButton = new RadioButton(context);
+            radioButton.setSize(bm.M(20.0f));
+            radioButton.setTag(Integer.valueOf(i));
+            this.b.addView(radioButton, h3f.l(1.0f / this.e.length, 0, -1));
+            radioButton.setOnClickListener(new dc7(this, (byte) 15));
         }
-        this.e = (i - i2) / (this.n - i2);
-        invalidate();
-        if (z && (ah8Var = this.r) != null) {
-            ah8Var.i(((Integer) getTag()).intValue(), getProgress());
-        }
+        addView(this.b, h3f.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
     }
 
-    public int getProgress() {
-        int i = this.h;
-        return (int) ((this.e * (this.n - i)) + i);
+    public final void a(int i, String str) {
+        this.d = i;
+        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        b(false);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
+    public final void b(boolean z) {
+        boolean z2;
         int i;
-        float f;
-        Paint paint = this.b;
-        int measuredHeight = getMeasuredHeight();
-        int i2 = this.c;
-        int i3 = (measuredHeight - i2) / 2;
-        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
-        float f2 = i2 / 2;
-        canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() - i, bm.M(1.0f) + (getMeasuredHeight() / 2), this.a);
-        if (this.h == 0) {
-            canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            f = f2;
-        } else {
-            f = f2;
-            if (this.e > 0.5f) {
-                canvas.drawRect((getMeasuredWidth() / 2) - bm.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            } else {
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, bm.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() / 2, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+        LinearLayout linearLayout = this.b;
+        int childCount = linearLayout.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = linearLayout.getChildAt(i2);
+            if (childAt instanceof RadioButton) {
+                RadioButton radioButton = (RadioButton) childAt;
+                int intValue = ((Integer) radioButton.getTag()).intValue();
+                int[] iArr = this.e;
+                if (this.d == iArr[intValue]) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                radioButton.a(z2, z);
+                if (intValue == 0) {
+                    i = -1;
+                } else {
+                    i = iArr[intValue];
+                }
+                radioButton.b(i, i);
             }
         }
-        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
+    }
+
+    public int getCurrentColor() {
+        return this.d;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = this.c;
-        if (motionEvent != null) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-            float f = 0.0f;
-            if (motionEvent.getAction() == 0) {
-                float measuredHeight = (getMeasuredHeight() - i) / 2;
-                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
-                    this.f = true;
-                    this.d = (int) (x - measuredWidth);
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-                if (motionEvent.getAction() == 2 && this.f) {
-                    float f2 = (int) (x - this.d);
-                    if (f2 >= 0.0f) {
-                        if (f2 > getMeasuredWidth() - i) {
-                            f = getMeasuredWidth() - i;
-                        } else {
-                            f = f2;
-                        }
-                    }
-                    this.e = f / (getMeasuredWidth() - i);
-                    ah8 ah8Var = this.r;
-                    if (ah8Var != null) {
-                        ah8Var.i(((Integer) getTag()).intValue(), getProgress());
-                    }
-                    invalidate();
-                    return true;
-                }
-            } else if (this.f) {
-                this.f = false;
-                invalidate();
-                return true;
-            }
-        }
-        return false;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), 1073741824));
     }
 
-    public void setDelegate(ah8 ah8Var) {
-        this.r = ah8Var;
-    }
-
-    public void setProgress(int i) {
-        a(i, true);
+    @Override
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.c = onClickListener;
     }
 }

@@ -1,24 +1,19 @@
 package defpackage;
-public final class xq4 implements iq4 {
-    public final byte a;
-    public final lh9 b;
+public final class xq4 extends rz2 {
+    public Object a;
+    public int b;
+    public final u37 c;
+    public uq4 d;
 
-    public xq4(lh9 lh9Var, byte b) {
-        this.a = b;
-        this.b = lh9Var;
+    public xq4(u37 u37Var, qz2 qz2Var) {
+        super(qz2Var);
+        this.c = u37Var;
     }
 
     @Override
-    public final Object c(Object obj, qz2 qz2Var) {
-        byte b = this.a;
-        lh9 lh9Var = this.b;
-        switch (b) {
-            case 0:
-                lh9Var.a = obj;
-                throw new j1(this);
-            default:
-                lh9Var.a = obj;
-                throw new j1(this);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.g(null, this);
     }
 }

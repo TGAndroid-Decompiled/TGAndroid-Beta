@@ -44,7 +44,7 @@ public final class w02 {
                 e eVar = this.a;
                 TLRPC.Chat chat = this.b;
                 if (i == -1 && chat != null) {
-                    ij7 messagesController = eVar.getMessagesController();
+                    lj7 messagesController = eVar.getMessagesController();
                     long j = chat.id;
                     i = messagesController.a4.getInt("chatPendingRequests" + j, 0);
                     this.l = i;
@@ -69,7 +69,7 @@ public final class w02 {
             e eVar = this.a;
             FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
             this.d = frameLayout;
-            frameLayout.setBackground(vxb.K0(false));
+            frameLayout.setBackground(cyb.K0(false));
             this.d.setOnClickListener(new View.OnClickListener(this) {
                 public final w02 b;
 
@@ -102,7 +102,7 @@ public final class w02 {
             LinearLayout linearLayout = new LinearLayout(eVar.getParentActivity());
             this.f = linearLayout;
             linearLayout.setOrientation(0);
-            this.d.addView(this.f, x2f.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
+            this.d.addView(this.f, h3f.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
             t02 t02Var = new t02((byte) 0, eVar.getParentActivity(), false);
             this.e = t02Var;
             t02Var.setAvatarsTextSize(bm.M(18.0f));
@@ -110,29 +110,29 @@ public final class w02 {
             for (int i = 0; i < rd0Var.c.length; i++) {
                 rd0Var.j(0, 0, null);
             }
-            this.f.addView(this.e, x2f.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
+            this.f.addView(this.e, h3f.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
             TextView textView = new TextView(eVar.getParentActivity());
             this.g = textView;
             textView.setEllipsize(TextUtils.TruncateAt.END);
             this.g.setGravity(16);
             this.g.setSingleLine();
             this.g.setText((CharSequence) null);
-            xyb.X(this.g, vxb.Qe, eVar.getResourceProvider());
+            ezb.X(this.g, cyb.Qe, eVar.getResourceProvider());
             this.g.setTypeface(bm.o());
-            this.f.addView(this.g, x2f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.f.addView(this.g, h3f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
             this.h = new ImageView(eVar.getParentActivity());
-            int i2 = vxb.r7;
+            int i2 = cyb.r7;
             int themedColor = eVar.getThemedColor(i2);
-            tv9 c0 = vxb.c0(436207615 & themedColor, 1, bm.M(14.0f));
+            wv9 c0 = cyb.c0(436207615 & themedColor, 1, bm.M(14.0f));
             int i3 = themedColor >>> 24;
             ImageView imageView = this.h;
             if (i3 == 255) {
-                xyb.R(imageView, c0, null, xyb.g(i2, 25), eVar.getResourceProvider());
+                ezb.R(imageView, c0, null, ezb.g(i2, 25), eVar.getResourceProvider());
             } else {
                 imageView.setBackground(c0);
             }
-            xyb.s(this.h, vxb.Oe, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-            this.h.setContentDescription(fi6.M0(2131752000, null));
+            ezb.s(this.h, cyb.Oe, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+            this.h.setContentDescription(hi6.M0(2131752000, null));
             this.h.setImageResource(2131231992);
             this.h.setScaleType(ImageView.ScaleType.CENTER);
             this.h.setOnClickListener(new View.OnClickListener(this) {
@@ -164,7 +164,7 @@ public final class w02 {
                     }
                 }
             });
-            this.d.addView(this.h, x2f.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
+            this.d.addView(this.h, h3f.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
             TLRPC.ChatFull chatFull = this.j;
             if (chatFull != null) {
                 c(chatFull.requests_pending, chatFull.recent_requesters, false);
@@ -186,7 +186,7 @@ public final class w02 {
                 this.k = 0;
             } else if (this.k != i) {
                 this.k = i;
-                this.g.setText(fi6.G(i, "JoinUsersRequests", new Object[0]));
+                this.g.setText(hi6.G(i, "JoinUsersRequests", new Object[0]));
                 a(true, z);
                 if (list != null && !list.isEmpty()) {
                     int min = Math.min(3, list.size());

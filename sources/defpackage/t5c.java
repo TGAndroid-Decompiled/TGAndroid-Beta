@@ -1,35 +1,34 @@
 package defpackage;
-public enum t5c extends t6c {
+public enum t5c extends a7c {
     public t5c() {
-        super("CommentEndDash", 47);
+        super("AfterAttributeValue_quoted", 40);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        s3c s3cVar = d4cVar.n;
+    public final void c(k4c k4cVar, ul1 ul1Var) {
         char d = ul1Var.d();
-        s5c s5cVar = t6c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != 65535) {
-                    StringBuilder sb = s3cVar.e;
-                    sb.append('-');
-                    sb.append(d);
-                    d4cVar.c = s5cVar;
+        l5c l5cVar = a7c.X;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                v4c v4cVar = a7c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        k4cVar.m(this);
+                        ul1Var.q();
+                        k4cVar.c = l5cVar;
+                        return;
+                    }
+                    k4cVar.l(this);
+                    k4cVar.c = v4cVar;
                     return;
                 }
-                d4cVar.l(this);
-                d4cVar.i();
-                d4cVar.c = t6c.a;
+                k4cVar.k();
+                k4cVar.c = v4cVar;
                 return;
             }
-            d4cVar.c = t6c.m0;
+            k4cVar.c = a7c.f0;
             return;
         }
-        d4cVar.m(this);
-        StringBuilder sb2 = s3cVar.e;
-        sb2.append('-');
-        sb2.append((char) 65533);
-        d4cVar.c = s5cVar;
+        k4cVar.c = l5cVar;
     }
 }

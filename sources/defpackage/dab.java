@@ -1,121 +1,125 @@
 package defpackage;
+public final class dab {
+    public static final dab f = new dab(f4c.b, 0, 0, 0);
+    public final int a;
+    public final f4c b;
+    public final int c;
+    public final int d;
+    public final byte e;
 
-import java.util.concurrent.atomic.AtomicReference;
-import sun.misc.Unsafe;
-public final class dab implements hq4, rw4, iq4 {
-    public static final long e = cy.a.objectFieldOffset(dab.class.getDeclaredField("_state$volatile"));
-    private volatile Object _state$volatile;
-    public eab[] a;
-    public int b;
-    public int c;
-    public int d;
-
-    public dab(Object obj) {
-        this._state$volatile = obj;
-    }
-
-    public final void a(eab eabVar) {
-        synchronized (this) {
-            int i = this.b - 1;
-            this.b = i;
-            if (i == 0) {
-                this.c = 0;
-            }
-            eabVar.getClass();
-            eabVar.a.set(null);
+    public dab(f4c f4cVar, int i, int i2, int i3) {
+        byte b;
+        this.b = f4cVar;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
+        if (i2 > 62) {
+            b = 21;
+        } else if (i2 > 31) {
+            b = 20;
+        } else if (i2 > 0) {
+            b = 10;
+        } else {
+            b = 0;
         }
+        this.e = b;
     }
 
-    public final void b(Object obj) {
-        if (obj == null) {
-            obj = brd.a;
+    public final dab a(int i) {
+        int i2;
+        f4c f4cVar = this.b;
+        int i3 = this.a;
+        int i4 = this.d;
+        if (i3 == 4 || i3 == 2) {
+            int[] iArr = km5.b[i3];
+            i3 = 0;
+            int i5 = iArr[0];
+            int i6 = 65535 & i5;
+            int i7 = i5 >> 16;
+            f4cVar.getClass();
+            i4 += i7;
+            f4cVar = new wva(f4cVar, i6, i7);
         }
-        d(null, obj);
-    }
-
-    @Override
-    public final Object c(Object obj, qz2 qz2Var) {
-        b(obj);
-        return fjc.a;
-    }
-
-    public final boolean d(Object obj, Object obj2) {
-        int i;
-        eab[] eabVarArr;
-        vk9 vk9Var;
-        synchronized (this) {
-            Unsafe unsafe = cy.a;
-            long j = e;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (obj != null && !by5.a(objectVolatile, obj)) {
-                return false;
-            }
-            if (by5.a(objectVolatile, obj2)) {
-                return true;
-            }
-            unsafe.putObjectVolatile(this, j, obj2);
-            int i2 = this.d;
-            if ((i2 & 1) == 0) {
-                int i3 = i2 + 1;
-                this.d = i3;
-                eab[] eabVarArr2 = this.a;
-                while (true) {
-                    if (eabVarArr2 != null) {
-                        for (eab eabVar : eabVarArr2) {
-                            if (eabVar != null) {
-                                AtomicReference atomicReference = eabVar.a;
-                                while (true) {
-                                    Object obj3 = atomicReference.get();
-                                    if (obj3 != null && obj3 != (vk9Var = tsd.b)) {
-                                        vk9 vk9Var2 = tsd.a;
-                                        if (obj3 == vk9Var2) {
-                                            while (!atomicReference.compareAndSet(obj3, vk9Var)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            while (!atomicReference.compareAndSet(obj3, vk9Var2)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                            ((jc1) obj3).resumeWith(fjc.a);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    synchronized (this) {
-                        i = this.d;
-                        if (i == i3) {
-                            this.d = i3 + 1;
-                            return true;
-                        }
-                        eabVarArr = this.a;
-                    }
-                    eabVarArr2 = eabVarArr;
-                    i3 = i;
-                }
+        int i8 = this.c;
+        if (i8 != 0 && i8 != 31) {
+            if (i8 == 62) {
+                i2 = 9;
             } else {
-                this.d = i2 + 2;
-                return true;
+                i2 = 8;
             }
+        } else {
+            i2 = 18;
         }
+        int i9 = i8 + 1;
+        dab dabVar = new dab(f4cVar, i3, i9, i4 + i2);
+        if (i9 == 2078) {
+            return dabVar.b(i + 1);
+        }
+        return dabVar;
     }
 
-    @Override
-    public final java.lang.Object g(defpackage.iq4 r14, defpackage.qz2 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dab.g(iq4, qz2):java.lang.Object");
-    }
-
-    @Override
-    public final hq4 m(int i, g21 g21Var) {
-        if ((((i >= 0 && i < 2) || i == -2) && g21Var == g21.b) || ((i == 0 || i == -3) && g21Var == g21.a)) {
+    public final dab b(int i) {
+        int i2 = this.c;
+        if (i2 == 0) {
             return this;
         }
-        return new vj1(this, s54.a, i, g21Var, (byte) 1);
+        f4c f4cVar = this.b;
+        f4cVar.getClass();
+        return new dab(new zj0(f4cVar, i - i2, i2), this.a, 0, this.d);
+    }
+
+    public final boolean c(dab dabVar) {
+        int i = this.d + (km5.b[this.a][dabVar.a] >> 16);
+        int i2 = dabVar.c;
+        int i3 = this.c;
+        if (i3 < i2) {
+            i += dabVar.e - this.e;
+        } else if (i3 > i2 && i2 > 0) {
+            i += 10;
+        }
+        if (i <= dabVar.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final dab d(int i, int i2) {
+        int i3;
+        int i4 = this.d;
+        f4c f4cVar = this.b;
+        int i5 = this.a;
+        if (i != i5) {
+            int i6 = km5.b[i5][i];
+            int i7 = 65535 & i6;
+            int i8 = i6 >> 16;
+            f4cVar.getClass();
+            i4 += i8;
+            f4cVar = new wva(f4cVar, i7, i8);
+        }
+        if (i == 2) {
+            i3 = 4;
+        } else {
+            i3 = 5;
+        }
+        f4cVar.getClass();
+        return new dab(new wva(f4cVar, i2, i3), i, 0, i4 + i3);
+    }
+
+    public final dab e(int i, int i2) {
+        int i3;
+        int i4 = this.a;
+        if (i4 == 2) {
+            i3 = 4;
+        } else {
+            i3 = 5;
+        }
+        int i5 = km5.d[i4][i];
+        f4c f4cVar = this.b;
+        f4cVar.getClass();
+        return new dab(new wva(new wva(f4cVar, i5, i3), i2, 5), i4, 0, this.d + i3 + 5);
+    }
+
+    public final String toString() {
+        return String.format("%s bits=%d bytes=%d", km5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
     }
 }

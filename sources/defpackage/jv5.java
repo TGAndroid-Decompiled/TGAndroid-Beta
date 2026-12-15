@@ -1,22 +1,34 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jv5 extends c4 {
-    public static final Parcelable.Creator<jv5> CREATOR = new p41((byte) 22);
-    public final Bundle a;
-
-    public jv5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+import j$.util.Objects;
+public final class jv5 extends qu5 {
+    @Override
+    public final ru5 a(Object obj) {
+        f(obj);
+        return this;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = c9f.r(parcel, 20293);
-        c9f.b(parcel, 1, this.a);
-        c9f.s(parcel, r);
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
+    }
+
+    public final kv5 g() {
+        int i = this.b;
+        if (i != 0) {
+            Object[] objArr = this.a;
+            if (i != 1) {
+                kv5 p = kv5.p(i, objArr);
+                this.b = p.size();
+                this.c = true;
+                return p;
+            }
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            int i2 = kv5.c;
+            return new fwa(obj);
+        }
+        int i3 = kv5.c;
+        return pi9.s;
     }
 }

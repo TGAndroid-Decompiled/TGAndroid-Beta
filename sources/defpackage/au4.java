@@ -1,13 +1,8 @@
 package defpackage;
-public final class au4 implements ju4 {
-    public final bt4 a;
+public final class au4 {
+    public final hu4 a;
 
-    public au4(bt4 bt4Var) {
-        this.a = bt4Var;
-    }
-
-    @Override
-    public final void a() {
-        this.a.getClass();
+    public au4(hu4 hu4Var) {
+        this.a = hu4Var;
     }
 }

@@ -1,21 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class efd extends c4 {
-    public static final Parcelable.Creator<efd> CREATOR = new n37((byte) 21);
-    public final String a;
+import j$.util.Objects;
+public final class efd extends dfd {
+    public static final efd s = new efd(new Object[0]);
+    public final transient Object[] r;
 
-    public efd(String str) {
-        str.getClass();
-        this.a = str;
+    public efd(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.s(parcel, r);
+    public final Object get(int i) {
+        uef.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

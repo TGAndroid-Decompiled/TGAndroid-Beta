@@ -1,9 +1,9 @@
 package defpackage;
 public enum ay9 {
-    P480(480),
-    P360(360);
+    FPS_30(30),
+    FPS_60(60);
     
-    public final short a;
+    public final byte a;
 
     ay9(int i) {
         this.a = i;

@@ -1,29 +1,29 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-public final class fc6 extends EditText {
+public final class fc6 implements Runnable {
     public final byte a;
+    public final mc6 b;
 
-    public fc6(Context context, byte b) {
-        super(context);
+    public fc6(mc6 mc6Var, byte b) {
         this.a = b;
+        this.b = mc6Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        mc6 mc6Var = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                v11.u(mc6Var.getParentActivity(), hi6.M0(2131745796, null));
+                return;
+            case 1:
+                mc6Var.r.d.requestFocus();
+                bm.H3(mc6Var.r.d);
+                return;
             default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                mc6Var.r.d.clearFocus();
+                bm.w1(mc6Var.r.d);
+                return;
         }
     }
 }

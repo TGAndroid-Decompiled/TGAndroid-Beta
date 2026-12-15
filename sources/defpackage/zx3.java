@@ -1,14 +1,26 @@
 package defpackage;
-public interface zx3 {
-    void b(p68 p68Var);
 
-    void d();
+import org.webrtc.EglThread;
+public final class zx3 implements Runnable {
+    public final byte a;
+    public final EglThread b;
 
-    void e();
+    public zx3(EglThread eglThread, byte b) {
+        this.a = b;
+        this.b = eglThread;
+    }
 
-    void f();
-
-    void g(int i, long j);
-
-    void h(bb4 bb4Var, mgc mgcVar);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        EglThread eglThread = this.b;
+        switch (b) {
+            case 0:
+                EglThread.c(eglThread);
+                return;
+            default:
+                EglThread.d(eglThread);
+                return;
+        }
+    }
 }

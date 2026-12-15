@@ -111,7 +111,7 @@ public abstract class bf2 {
     public static TLRPC.Chat E(int i, TLRPC.Chat chat) {
         if (chat != null && chat.linked_monoforum_id != 0) {
             if (chat.monoforum) {
-                return ij7.s1(i).M0(Long.valueOf(chat.linked_monoforum_id));
+                return lj7.s1(i).M0(Long.valueOf(chat.linked_monoforum_id));
             }
             return chat;
         }
@@ -202,83 +202,83 @@ public abstract class bf2 {
         if (i == 23) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachGifRestrictedForever", null, 2131753954, new Object[0]);
+                    return hi6.a0("AttachGifRestrictedForever", null, 2131753954, new Object[0]);
                 }
-                return fi6.a0("AttachGifRestricted", null, 2131753955, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachGifRestricted", null, 2131753955, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749283, null);
+            return hi6.M0(2131749283, null);
         } else if (i == 8) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachStickersRestrictedForever", null, 2131753919, new Object[0]);
+                    return hi6.a0("AttachStickersRestrictedForever", null, 2131753919, new Object[0]);
                 }
-                return fi6.a0("AttachStickersRestricted", null, 2131753920, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachStickersRestricted", null, 2131753920, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749277, null);
+            return hi6.M0(2131749277, null);
         } else if (i == 16) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachPhotoRestrictedForever", null, 2131753930, new Object[0]);
+                    return hi6.a0("AttachPhotoRestrictedForever", null, 2131753930, new Object[0]);
                 }
-                return fi6.a0("AttachPhotoRestricted", null, 2131753931, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachPhotoRestricted", null, 2131753931, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749280, null);
+            return hi6.M0(2131749280, null);
         } else if (i == 17) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachVideoRestrictedForever", null, 2131753915, new Object[0]);
+                    return hi6.a0("AttachVideoRestrictedForever", null, 2131753915, new Object[0]);
                 }
-                return fi6.a0("AttachVideoRestricted", null, 2131753916, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachVideoRestricted", null, 2131753916, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749276, null);
+            return hi6.M0(2131749276, null);
         } else if (i == 19) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachDocumentsRestrictedForever", null, 2131753958, new Object[0]);
+                    return hi6.a0("AttachDocumentsRestrictedForever", null, 2131753958, new Object[0]);
                 }
-                return fi6.a0("AttachDocumentsRestricted", null, 2131753959, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachDocumentsRestricted", null, 2131753959, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749285, null);
+            return hi6.M0(2131749285, null);
         } else if (i == 7) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachMediaRestrictedForever", null, 2131753940, new Object[0]);
+                    return hi6.a0("AttachMediaRestrictedForever", null, 2131753940, new Object[0]);
                 }
-                return fi6.a0("AttachMediaRestricted", null, 2131753941, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachMediaRestricted", null, 2131753941, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749281, null);
+            return hi6.M0(2131749281, null);
         } else if (i == 18) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachAudioRestrictedForever", null, 2131753965, new Object[0]);
+                    return hi6.a0("AttachAudioRestrictedForever", null, 2131753965, new Object[0]);
                 }
-                return fi6.a0("AttachAudioRestricted", null, 2131753966, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachAudioRestricted", null, 2131753966, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749286, null);
+            return hi6.M0(2131749286, null);
         } else if (i == 22) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachPlainRestrictedForever", null, 2131753928, new Object[0]);
+                    return hi6.a0("AttachPlainRestrictedForever", null, 2131753928, new Object[0]);
                 }
-                return fi6.a0("AttachPlainRestricted", null, 2131753929, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachPlainRestricted", null, 2131753929, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749279, null);
+            return hi6.M0(2131749279, null);
         } else if (i == 21) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachRoundRestrictedForever", null, 2131753923, new Object[0]);
+                    return hi6.a0("AttachRoundRestrictedForever", null, 2131753923, new Object[0]);
                 }
-                return fi6.a0("AttachRoundRestricted", null, 2131753924, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachRoundRestricted", null, 2131753924, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749278, null);
+            return hi6.M0(2131749278, null);
         } else if (i == 20) {
             if (chat != null && !P(i, chat)) {
                 if (bm.E1(chat.banned_rights)) {
-                    return fi6.a0("AttachVoiceRestrictedForever", null, 2131753912, new Object[0]);
+                    return hi6.a0("AttachVoiceRestrictedForever", null, 2131753912, new Object[0]);
                 }
-                return fi6.a0("AttachVoiceRestricted", null, 2131753913, fi6.v(chat.banned_rights.until_date));
+                return hi6.a0("AttachVoiceRestricted", null, 2131753913, hi6.v(chat.banned_rights.until_date));
             }
-            return fi6.M0(2131749275, null);
+            return hi6.M0(2131749275, null);
         } else {
             return "";
         }
@@ -308,7 +308,7 @@ public abstract class bf2 {
                 return j;
             }
         } else {
-            return wkc.h(wkc.t0).e();
+            return dlc.h(dlc.t0).e();
         }
         return -j;
     }
@@ -370,7 +370,7 @@ public abstract class bf2 {
     }
 
     public static boolean S(int i, long j) {
-        return T(ij7.s1(i).M0(Long.valueOf(j)));
+        return T(lj7.s1(i).M0(Long.valueOf(j)));
     }
 
     public static boolean T(TLRPC.Chat chat) {
@@ -381,7 +381,7 @@ public abstract class bf2 {
     }
 
     public static boolean U(int i, long j) {
-        return V(ij7.s1(i).M0(Long.valueOf(j)));
+        return V(lj7.s1(i).M0(Long.valueOf(j)));
     }
 
     public static boolean V(TLRPC.Chat chat) {
@@ -403,7 +403,7 @@ public abstract class bf2 {
 
     public static boolean X(int i, TLRPC.Chat chat) {
         TLRPC.Chat M0;
-        if (chat == null || chat.linked_community_id == 0 || (M0 = ij7.s1(i).M0(Long.valueOf(chat.linked_community_id))) == null || !M0.collapsed_in_dialogs) {
+        if (chat == null || chat.linked_community_id == 0 || (M0 = lj7.s1(i).M0(Long.valueOf(chat.linked_community_id))) == null || !M0.collapsed_in_dialogs) {
             return false;
         }
         return true;
@@ -417,7 +417,7 @@ public abstract class bf2 {
     }
 
     public static boolean Z(int i, long j) {
-        ij7 s1 = ij7.s1(i);
+        lj7 s1 = lj7.s1(i);
         TLRPC.Chat M0 = s1.M0(Long.valueOf(j));
         TLRPC.ChatFull N0 = s1.N0(j);
         if (n0(M0) && N0 != null && N0.linked_chat_id != 0) {
@@ -427,7 +427,7 @@ public abstract class bf2 {
     }
 
     public static boolean a(TLRPC.Chat chat) {
-        if (!doa.m) {
+        if (!goa.m) {
             if (chat == null || !chat.forum_tabs) {
                 return false;
             }
@@ -461,7 +461,7 @@ public abstract class bf2 {
     }
 
     public static boolean b0(int i, long j) {
-        TLRPC.Chat M0 = ij7.s1(i).M0(Long.valueOf(-j));
+        TLRPC.Chat M0 = lj7.s1(i).M0(Long.valueOf(-j));
         if (M0 != null) {
             return M0.forum;
         }
@@ -485,9 +485,9 @@ public abstract class bf2 {
 
     public static boolean d0(int i, long j) {
         if (j > 0) {
-            return f0(i, ij7.s1(i).X1(Long.valueOf(j)));
+            return f0(i, lj7.s1(i).X1(Long.valueOf(j)));
         }
-        return e0(i, ij7.s1(i).M0(Long.valueOf(-j)));
+        return e0(i, lj7.s1(i).M0(Long.valueOf(-j)));
     }
 
     public static boolean e(int i, TLRPC.Chat chat, TLRPC.TL_forumTopic tL_forumTopic) {
@@ -498,13 +498,13 @@ public abstract class bf2 {
             if (!w(13, chat)) {
                 if (q0(i, tL_forumTopic) && (message = tL_forumTopic.topMessage) != null && (message2 = tL_forumTopic.topicStartMessage) != null) {
                     int i2 = message.id - message2.id;
-                    ArrayList<xa7> arrayList = tL_forumTopic.groupedMessages;
+                    ArrayList<ab7> arrayList = tL_forumTopic.groupedMessages;
                     if (arrayList == null) {
                         size = 0;
                     } else {
                         size = arrayList.size();
                     }
-                    if (i2 > Math.max(1, size) || !xa7.z5(tL_forumTopic.from_id, tL_forumTopic.topMessage.from_id)) {
+                    if (i2 > Math.max(1, size) || !ab7.z5(tL_forumTopic.from_id, tL_forumTopic.topMessage.from_id)) {
                     }
                 }
             }
@@ -538,14 +538,14 @@ public abstract class bf2 {
     public static boolean g0(long j, int i, long j2) {
         TLRPC.ChatFull N0;
         ArrayList<TL_communities.CommunityPeer> arrayList;
-        if (j != 0 && j2 != 0 && (N0 = ij7.s1(i).N0(j)) != null && (arrayList = N0.linked_peers) != null) {
+        if (j != 0 && j2 != 0 && (N0 = lj7.s1(i).N0(j)) != null && (arrayList = N0.linked_peers) != null) {
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
                 TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
                 i2++;
                 TL_communities.CommunityPeer communityPeer2 = communityPeer;
-                if (ri3.n(communityPeer2.peer) == j2 && z3e.a(communityPeer2.flags, 1) && !communityPeer2.visible) {
+                if (si3.n(communityPeer2.peer) == j2 && j4e.a(communityPeer2.flags, 1) && !communityPeer2.visible) {
                     return true;
                 }
             }
@@ -576,7 +576,7 @@ public abstract class bf2 {
 
     public static boolean h0(TLRPC.Chat chat) {
         if (chat != null) {
-            return i0(ij7.s1(wkc.t0).N0(chat.id));
+            return i0(lj7.s1(dlc.t0).N0(chat.id));
         }
         return false;
     }
@@ -663,7 +663,7 @@ public abstract class bf2 {
     }
 
     public static boolean m0(int i, long j) {
-        TLRPC.Chat M0 = ij7.s1(i).M0(Long.valueOf(j));
+        TLRPC.Chat M0 = lj7.s1(i).M0(Long.valueOf(j));
         if (T(M0) && M0.megagroup) {
             return true;
         }
@@ -695,7 +695,7 @@ public abstract class bf2 {
     }
 
     public static boolean o0(int i, long j) {
-        TLRPC.Chat M0 = ij7.s1(i).M0(Long.valueOf(-j));
+        TLRPC.Chat M0 = lj7.s1(i).M0(Long.valueOf(-j));
         if (M0 != null) {
             return M0.monoforum;
         }
@@ -727,7 +727,7 @@ public abstract class bf2 {
         if (tL_forumTopic != null) {
             if (!tL_forumTopic.my) {
                 TLRPC.Peer peer = tL_forumTopic.from_id;
-                if ((peer instanceof TLRPC.TL_peerUser) && peer.user_id == wkc.h(i).n) {
+                if ((peer instanceof TLRPC.TL_peerUser) && peer.user_id == dlc.h(i).n) {
                     return true;
                 }
                 return false;
@@ -763,7 +763,7 @@ public abstract class bf2 {
 
     public static boolean s0(TLRPC.Chat chat) {
         TLRPC.ChatFull N0;
-        if (chat == null || (N0 = ij7.s1(wkc.t0).N0(chat.id)) == null || N0.boosts_unrestrict <= 0) {
+        if (chat == null || (N0 = lj7.s1(dlc.t0).N0(chat.id)) == null || N0.boosts_unrestrict <= 0) {
             return false;
         }
         return true;
@@ -806,7 +806,7 @@ public abstract class bf2 {
 
     public static boolean v0(int i, TLRPC.User user) {
         TLRPC.Chat M0;
-        if (user == null || user.linked_community_id == 0 || (M0 = ij7.s1(i).M0(Long.valueOf(user.linked_community_id))) == null || !M0.collapsed_in_dialogs) {
+        if (user == null || user.linked_community_id == 0 || (M0 = lj7.s1(i).M0(Long.valueOf(user.linked_community_id))) == null || !M0.collapsed_in_dialogs) {
             return false;
         }
         return true;
@@ -942,6 +942,6 @@ public abstract class bf2 {
     }
 
     public static boolean z(int i, int i2, long j) {
-        return y(i2, E(i, ij7.s1(i).M0(Long.valueOf(-j))));
+        return y(i2, E(i, lj7.s1(i).M0(Long.valueOf(-j))));
     }
 }

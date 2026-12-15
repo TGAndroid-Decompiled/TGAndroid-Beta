@@ -1,47 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-public final class vx4 extends View {
-    public int a;
-    public final yx4 b;
+import android.graphics.Bitmap;
+import android.util.LruCache;
+public final class vx4 extends LruCache {
+    public final byte a;
 
-    public vx4(yx4 yx4Var, Context context) {
-        super(context);
-        this.b = yx4Var;
+    public vx4(int i, byte b) {
+        super(i);
+        this.a = b;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        yx4 yx4Var = this.b;
-        js0 js0Var = yx4Var.e;
-        ArrayList arrayList = yx4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i5 = this.a;
-        if (i5 == -1) {
-            if (yx4Var.f0 == yx4.m0) {
-                i3 = arrayList.size();
-            } else {
-                List list = yx4Var.g0;
-                if (list != null) {
-                    int size2 = list.size() + (yx4Var.d0 ? 1 : 0);
-                    if (yx4Var.e0) {
-                        i4 = arrayList.size();
-                    } else {
-                        i4 = 0;
-                    }
-                    i3 = i4 + size2;
-                } else {
-                    i3 = 0;
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                Bitmap bitmap2 = (Bitmap) obj3;
+                if (!bitmap.isRecycled() && !wx4.f0.containsKey(str)) {
+                    bitmap.recycle();
+                    return;
                 }
-            }
-            setMeasuredDimension(size, Math.max(0, (bm.q.y - bm.M(62.0f)) - (((int) (((int) (size / js0Var.J)) * yx4Var.P)) * ((int) Math.ceil(i3 / js0Var.J)))));
-            return;
+                return;
+            default:
+                super.entryRemoved(z, obj, obj2, obj3);
+                return;
         }
-        setMeasuredDimension(size, i5);
+    }
+
+    @Override
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                Long l = (Long) obj;
+                return ((z45) obj2).d;
+            case 2:
+                Long l2 = (Long) obj;
+                kn8 kn8Var = (kn8) obj2;
+                return Math.max(1, pn8.a(kn8Var.q) + pn8.a(kn8Var.o) + pn8.a(kn8Var.n) + pn8.a(kn8Var.m) + pn8.a(kn8Var.l) + pn8.a(kn8Var.k) + pn8.a(kn8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
+        }
     }
 }

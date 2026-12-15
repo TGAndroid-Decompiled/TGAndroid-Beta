@@ -1,200 +1,155 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Random;
+import org.telegram.messenger.a;
 public final class ie4 {
-    public static final Random g = new Random();
-    public final String a;
-    public final ae4 b;
+    public final be4 a;
     public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int k;
+    public ge4 l;
+    public final ArrayList b = new ArrayList();
     public final HashMap c = new HashMap();
-    public ArrayList d = new ArrayList();
-    public long f = SystemClock.uptimeMillis();
+    public final vy3 d = new vy3(this, (byte) 18);
+    public int j = 100;
 
-    public ie4(tu3 tu3Var, String str, ae4 ae4Var) {
-        this.a = str;
-        this.b = ae4Var;
+    public ie4(be4 be4Var) {
+        this.a = be4Var;
     }
 
-    public final void a(he4 he4Var, long j) {
-        he4Var.a(j);
-        he4Var.f = -1L;
-        de4 de4Var = he4Var.a;
-        this.c.remove(de4Var.a());
-        fe4 fe4Var = null;
-        if (!he4Var.h && he4Var.d >= 300) {
-            ArrayList arrayList = new ArrayList(he4Var.i);
-            arrayList.add(new float[]{he4Var.l, he4Var.m});
-            float f = he4Var.j;
-            Collections.sort(arrayList, new v23((byte) 16));
+    public final void a(int i, int i2, ArrayList arrayList) {
+        int intValue;
+        if (i == this.k && this.f) {
+            boolean z = false;
+            this.f = false;
             int size = arrayList.size();
-            float f2 = 0.0f;
-            int i = 0;
-            float f3 = 0.0f;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                float[] fArr = (float[]) obj;
-                float max = Math.max(fArr[0], f3);
-                float min = Math.min(fArr[1], f);
-                if (min > max) {
-                    f2 = (min - max) + f2;
+            HashMap hashMap = this.c;
+            ArrayList arrayList2 = this.b;
+            if (i2 != -1 && i2 != -2) {
+                long j = 2000;
+                if (i2 >= 0) {
+                    d(Math.max(i2 * 1000, 2000L));
+                    return;
                 }
-                f3 = Math.max(f3, min);
-            }
-            fe4 fe4Var2 = new fe4(de4Var.c, de4Var.e, he4Var.b, (int) Math.min(he4Var.d, 300000L), (int) Math.min(he4Var.e, 300000L), Math.round((he4Var.j / he4Var.k) * 1000.0f), Math.round((f2 / he4Var.j) * 1000.0f), de4Var.j, he4Var.q.a);
-            fe4Var2.a = de4Var.a;
-            fe4Var2.b = de4Var.b;
-            fe4Var = fe4Var2;
-        }
-        if (fe4Var != null) {
-            ae4 ae4Var = this.b;
-            fe4Var.l = be4.g(ae4Var.b);
-            ArrayList arrayList2 = ae4Var.d;
-            if (arrayList2.isEmpty()) {
-                bm.g3(ae4Var.e, 1000L);
-            }
-            arrayList2.add(fe4Var);
-        }
-    }
-
-    public final void b(boolean z) {
-        if (this.e != z) {
-            this.e = z;
-            if (!z) {
-                long uptimeMillis = SystemClock.uptimeMillis();
-                ArrayList arrayList = new ArrayList(this.c.values());
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    a((he4) obj, uptimeMillis);
+                if (i2 == -3) {
+                    if (size > 1) {
+                        this.j = size / 2;
+                        d(0L);
+                        return;
+                    }
+                    ge4 ge4Var = (ge4) arrayList2.remove(0);
+                    Integer num = (Integer) hashMap.remove(Long.valueOf(ge4Var.c));
+                    if (num == null) {
+                        intValue = 1;
+                    } else {
+                        intValue = num.intValue() + 1;
+                    }
+                    if (intValue < 3) {
+                        arrayList2.add(ge4Var);
+                        hashMap.put(Long.valueOf(ge4Var.c), Integer.valueOf(intValue));
+                    }
+                    c();
+                    this.j = 100;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj = arrayList2.get(i3);
+                        i3++;
+                        if (!hashMap.containsKey(Long.valueOf(((ge4) obj).c))) {
+                            d(0L);
+                            return;
+                        }
+                    }
                 }
+                if (i2 != -5) {
+                    this.i = Math.min(this.i + 1, 8);
+                }
+                if (i2 == -3) {
+                    z = true;
+                }
+                this.h = z;
+                if (i2 != -5) {
+                    j = 2000 << (this.i - 1);
+                }
+                d(j);
                 return;
             }
-            this.f = SystemClock.uptimeMillis();
-            d(this.d);
+            arrayList2.subList(0, size).clear();
+            int size3 = arrayList.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj2 = arrayList.get(i4);
+                i4++;
+                hashMap.remove(Long.valueOf(((ge4) obj2).c));
+            }
+            c();
+            this.j = 100;
+            this.i = 0;
+            if (!arrayList2.isEmpty()) {
+                d(0L);
+            }
+        }
+    }
+
+    public final void b() {
+        be4 be4Var = this.a;
+        if (!this.e) {
+            this.e = true;
+            ArrayList arrayList = new ArrayList();
+            String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + be4Var.a, "").split("\n");
+            int length = split.length;
+            boolean z = false;
+            for (int i = 0; i < length; i++) {
+                String trim = split[i].trim();
+                if (!trim.isEmpty()) {
+                    try {
+                        boolean startsWith = trim.startsWith("~");
+                        if (startsWith) {
+                            trim = trim.substring(1);
+                        }
+                        arrayList.add(ge4.a(trim));
+                        z |= startsWith;
+                    } catch (RuntimeException unused) {
+                        z = true;
+                    }
+                }
+            }
+            this.b.addAll(0, arrayList);
+            if (z) {
+                c();
+            }
         }
     }
 
     public final void c() {
-        boolean z;
-        boolean z2;
-        he4 he4Var;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        HashMap hashMap = this.c;
-        ArrayList arrayList = new ArrayList(hashMap.values());
+        StringBuilder sb = new StringBuilder();
+        ArrayList arrayList = this.b;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            he4 he4Var2 = (he4) obj;
-            if (!he4Var2.h && he4Var2.f >= 0 && uptimeMillis - he4Var2.c >= 300000) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z || (he4Var2.f < 0 && uptimeMillis - he4Var2.g >= 300)) {
-                a(he4Var2, uptimeMillis);
-            }
-            if (z) {
-                ArrayList arrayList2 = this.d;
-                int size2 = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList2.get(i2);
-                    i2++;
-                    de4 de4Var = (de4) obj2;
-                    if (de4Var.a().equals(he4Var2.a.a())) {
-                        if (uptimeMillis - this.f > 15000) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        he4Var2.h = z2;
-                        he4Var2.f = uptimeMillis;
-                        String a = de4Var.a();
-                        if (he4Var2.h) {
-                            he4Var = he4Var2;
-                        } else {
-                            he4Var = new he4(this, de4Var, uptimeMillis);
-                        }
-                        hashMap.put(a, he4Var);
-                    }
-                }
-            }
+            sb.append(((ge4) obj).b());
+            sb.append('\n');
         }
+        if (this.l != null) {
+            sb.append('~');
+            sb.append(this.l.b());
+            sb.append('\n');
+        }
+        be4 be4Var = this.a;
+        String sb2 = sb.toString();
+        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + be4Var.a, sb2).apply();
     }
 
-    public final void d(ArrayList arrayList) {
-        this.d = arrayList;
-        if (this.e) {
-            long uptimeMillis = SystemClock.uptimeMillis();
-            HashSet hashSet = new HashSet();
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                hashSet.add(((de4) obj).a());
-            }
-            HashMap hashMap = this.c;
-            for (he4 he4Var : hashMap.values()) {
-                if (he4Var.f >= 0 && !hashSet.contains(he4Var.a.a())) {
-                    he4Var.a(uptimeMillis);
-                    he4Var.f = -1L;
-                    he4Var.g = uptimeMillis;
-                }
-            }
-            int size2 = arrayList.size();
-            while (i < size2) {
-                Object obj2 = arrayList.get(i);
-                i++;
-                de4 de4Var = (de4) obj2;
-                he4 he4Var2 = (he4) hashMap.get(de4Var.a());
-                if (he4Var2 != null && !Objects.equals(he4Var2.a.j, de4Var.j)) {
-                    a(he4Var2, uptimeMillis);
-                    he4Var2 = null;
-                }
-                if (he4Var2 == null) {
-                    hashMap.put(de4Var.a(), new he4(this, de4Var, uptimeMillis));
-                } else {
-                    if (he4Var2.f < 0) {
-                        he4Var2.f = uptimeMillis;
-                    }
-                    he4Var2.b(de4Var, uptimeMillis);
-                }
-            }
-        }
-    }
-
-    public final void e() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        HashMap hashMap = this.c;
-        for (he4 he4Var : hashMap.values()) {
-            he4Var.a(uptimeMillis);
-        }
-        this.f = uptimeMillis;
-        if (this.e) {
-            ArrayList arrayList = this.d;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                de4 de4Var = (de4) obj;
-                if (hashMap.get(de4Var.a()) != null && ((he4) hashMap.get(de4Var.a())).h) {
-                    hashMap.put(de4Var.a(), new he4(this, de4Var, uptimeMillis));
-                }
-            }
+    public final void d(long j) {
+        if (!this.g && !this.f) {
+            this.g = true;
+            de4.e.postRunnable(this.d, j);
         }
     }
 }

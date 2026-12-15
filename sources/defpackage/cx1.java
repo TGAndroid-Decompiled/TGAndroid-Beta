@@ -14,8 +14,8 @@ public final class cx1 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public cx1(wl7 wl7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = wl7Var;
+    public cx1(zl7 zl7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = zl7Var;
         this.b = j;
         this.h = arrayList;
         this.c = z;
@@ -47,7 +47,7 @@ public final class cx1 implements Runnable {
                 }
                 return;
             case 1:
-                ((wl7) obj2).S0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                ((zl7) obj2).T0(this.d, this.e, this.b, (ArrayList) obj, this.c);
                 return;
             default:
                 TLObject tLObject = (TLObject) obj2;
@@ -56,8 +56,8 @@ public final class cx1 implements Runnable {
                 int i2 = this.d;
                 if (z) {
                     TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    ij7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
-                    ij7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
+                    lj7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
+                    lj7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
                     TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                         tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
@@ -65,9 +65,9 @@ public final class cx1 implements Runnable {
                 }
                 boolean z2 = this.c;
                 long j = this.b;
-                if (tL_starGiftUnique == null || s18.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(jk.b).b != j)) {
+                if (tL_starGiftUnique == null || v18.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(jk.b).b != j)) {
                     int i3 = this.e + 1;
-                    int[] iArr = s18.b;
+                    int[] iArr = v18.b;
                     if (i3 < iArr.length) {
                         bm.g3(new bx1(i2, i3, j, str, z2), iArr[i3]);
                         return;
@@ -75,8 +75,8 @@ public final class cx1 implements Runnable {
                 }
                 if (tL_starGiftUnique != null) {
                     c.D(i2).B().i(tL_starGiftUnique);
-                    a7b.v(i2, false).b0(tL_starGiftUnique);
-                    em9.p0(i2, tL_starGiftUnique);
+                    d7b.v(i2, false).b0(tL_starGiftUnique);
+                    hm9.p0(i2, tL_starGiftUnique);
                     return;
                 }
                 return;

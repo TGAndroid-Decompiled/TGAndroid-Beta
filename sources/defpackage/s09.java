@@ -1,61 +1,12 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class s09 extends View {
-    public int a;
-    public int b;
-    public final v09 c;
+import org.telegram.ui.ActionBar.e;
+public final class s09 extends t1 {
+    public final y09 l0;
 
-    public s09(v09 v09Var, Context context) {
-        super(context);
-        this.c = v09Var;
-        this.a = 0;
-        this.b = 0;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int measuredHeight;
-        int i3 = this.b;
-        ProfileActivity profileActivity = this.c.f;
-        int i4 = 0;
-        if (i3 != profileActivity.a.getMeasuredHeight()) {
-            this.a = 0;
-        }
-        this.b = profileActivity.a.getMeasuredHeight();
-        int childCount = profileActivity.a.getChildCount();
-        if (childCount == profileActivity.d.f.O2) {
-            int i5 = 0;
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = profileActivity.a.getChildAt(i6);
-                profileActivity.a.getClass();
-                int T = RecyclerView.T(childAt);
-                if (T >= 0 && T != profileActivity.D3) {
-                    i5 += profileActivity.a.getChildAt(i6).getMeasuredHeight();
-                }
-            }
-            View view = profileActivity.fragmentView;
-            if (view == null) {
-                measuredHeight = 0;
-            } else {
-                measuredHeight = view.getMeasuredHeight();
-            }
-            int currentActionBarHeight = ((measuredHeight - a.getCurrentActionBarHeight()) - bm.m) - i5;
-            if (currentActionBarHeight > profileActivity.o2()) {
-                currentActionBarHeight = 0;
-            }
-            if (currentActionBarHeight > 0) {
-                i4 = currentActionBarHeight;
-            }
-            int measuredWidth = profileActivity.a.getMeasuredWidth();
-            this.a = i4;
-            setMeasuredDimension(measuredWidth, i4);
-            return;
-        }
-        setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
+    public s09(y09 y09Var, Context context, e eVar, k09 k09Var) {
+        super(context, eVar, k09Var);
+        this.l0 = y09Var;
     }
 }

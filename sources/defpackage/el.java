@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class el implements nv3 {
+public final class el implements pv3 {
     public final byte a = 0;
     public final float b;
     public final Object c;
@@ -14,7 +14,7 @@ public final class el implements nv3 {
     }
 
     @Override
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
+    public final void a(mza mzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -31,16 +31,16 @@ public final class el implements nv3 {
                 view.setTag(2131296666, null);
                 return;
             default:
-                gy4 gy4Var = (gy4) obj2;
-                dy4 dy4Var = (dy4) obj;
-                fy4 fy4Var = gy4Var.h1;
+                iy4 iy4Var = (iy4) obj2;
+                fy4 fy4Var = (fy4) obj;
+                hy4 hy4Var = iy4Var.h1;
                 if (!z) {
-                    fy4Var.setTranslationY(f3);
-                    fy4Var.L = false;
-                    gy4Var.j1 = null;
-                    gy4Var.k1 = null;
-                    if (dy4Var != null) {
-                        dy4Var.run();
+                    hy4Var.setTranslationY(f3);
+                    hy4Var.L = false;
+                    iy4Var.j1 = null;
+                    iy4Var.k1 = null;
+                    if (fy4Var != null) {
+                        fy4Var.run();
                         return;
                     }
                     return;
@@ -49,9 +49,9 @@ public final class el implements nv3 {
         }
     }
 
-    public el(gy4 gy4Var, float f, dy4 dy4Var) {
-        this.c = gy4Var;
+    public el(iy4 iy4Var, float f, fy4 fy4Var) {
+        this.c = iy4Var;
         this.b = f;
-        this.d = dy4Var;
+        this.d = fy4Var;
     }
 }

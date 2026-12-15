@@ -1,6 +1,6 @@
 package defpackage;
-public interface wi7 {
-    void a();
 
-    void m(boolean z);
+import org.telegram.tgnet.TLRPC;
+public interface wi7 {
+    boolean b(TLRPC.TL_error tL_error);
 }

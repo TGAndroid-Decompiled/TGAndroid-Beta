@@ -1,9 +1,6 @@
 package defpackage;
-
-import android.media.MediaExtractor;
-import java.io.Closeable;
-public interface jhb {
-    String f();
-
-    Closeable n(MediaExtractor mediaExtractor);
+public final class jhb {
+    public String a;
+    public int[] b;
+    public boolean c;
 }

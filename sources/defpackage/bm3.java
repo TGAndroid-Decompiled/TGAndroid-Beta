@@ -2,32 +2,27 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class bm3 extends dk4 {
-    public final nm3 I0;
+public final class bm3 extends ou4 {
+    public final byte L;
 
-    public bm3(nm3 nm3Var, Context context, rxb rxbVar) {
-        super(context, rxbVar);
-        this.I0 = nm3Var;
+    public bm3(Context context, yxb yxbVar, byte b) {
+        super(context, yxbVar);
+        this.L = b;
     }
 
     @Override
-    public final void g() {
-        nm3 nm3Var = this.I0;
-        if (!nm3Var.getMessagesController().N3()) {
-            try {
-                performHapticFeedback(3, 1);
-            } catch (Exception unused) {
-            }
-            e41 J = m41.b0(nm3Var).J(2131624018, bm.V2(fi6.a0(null, null, 2131748662, fi6.M0(2131750766, null))), fi6.M0(2131746677, null), 5000, false, new xf3(this, (byte) 9));
-            J.k(true);
-            nm3Var.q3 = J;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L) {
+            case 0:
+                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        this.I0.p3 = false;
-        return super.onInterceptTouchEvent(motionEvent);
     }
 }

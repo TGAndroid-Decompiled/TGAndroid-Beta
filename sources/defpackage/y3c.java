@@ -1,11 +1,15 @@
 package defpackage;
-public abstract class y3c {
-    public static final tva b = new tva(null, 0, 0);
-    public final y3c a;
+public class y3c extends v06 {
+    public String e;
 
-    public y3c(y3c y3cVar) {
-        this.a = y3cVar;
+    @Override
+    public final v06 s() {
+        this.e = null;
+        return this;
     }
 
-    public abstract void a(al0 al0Var, byte[] bArr);
+    @Override
+    public String toString() {
+        return this.e;
+    }
 }

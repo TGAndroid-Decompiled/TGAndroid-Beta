@@ -1,10 +1,18 @@
 package defpackage;
 public final class xtb {
-    public final String a;
-    public final rs6 b;
+    public ri9 a;
+    public boolean b;
+    public xb4[] c;
+    public char d;
 
-    public xtb(String str, rs6 rs6Var) {
-        this.a = str;
-        this.b = rs6Var;
+    public final zhd a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        j7f.a("execute parameter required", z);
+        return new zhd(this, this.c, this.b, this.d);
     }
 }

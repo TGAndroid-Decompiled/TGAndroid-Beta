@@ -1,100 +1,105 @@
 package defpackage;
 
-import android.view.View;
-import java.util.HashMap;
-public final class fba extends wz0 implements kv7 {
-    public final ma4 O1;
-    public final o61 P1;
-    public final rfb Q1;
-    public final HashMap R1;
-    public final int S1;
-    public int T1;
-    public kjc U1;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class fba extends wz0 implements nv7 {
+    public final int O1;
+    public final u6b P1;
+    public final HashSet Q1;
+    public final oa4 R1;
+    public final FrameLayout S1;
+    public final o61 T1;
+    public s06 U1;
+    public final i55 V1;
+    public final i55 W1;
+    public rjc X1;
+    public uw5 Y1;
+    public boolean Z1;
+    public int a2;
 
-    public fba(org.telegram.ui.ActionBar.e r17, long r18, int r20, defpackage.nt7 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fba.<init>(org.telegram.ui.ActionBar.e, long, int, nt7):void");
+    public fba(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.u71 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fba.<init>(org.telegram.ui.ActionBar.e, long, int, u71):void");
     }
 
     @Override
-    public final zf9 B0(ag9 ag9Var) {
-        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, false, new cr8(this, (byte) 21), this.H0);
-        this.U1 = kjcVar;
-        kjcVar.r = false;
-        return kjcVar;
+    public final cg9 B0(dg9 dg9Var) {
+        rjc rjcVar = new rjc(dg9Var, getContext(), this.a, 0, false, new fr8(this, (byte) 20), this.H0);
+        this.X1 = rjcVar;
+        rjcVar.r = false;
+        return rjcVar;
     }
 
     @Override
     public final CharSequence E0() {
-        return fi6.M0(2131744358, null);
+        return hi6.M0(2131750198, null);
     }
 
     public final void T0() {
-        int abs;
-        ma4 ma4Var = this.O1;
-        int K0 = ma4Var.K0();
-        if (K0 == -1) {
-            abs = 0;
-        } else {
-            abs = Math.abs(ma4Var.M0() - K0) + 1;
-        }
-        rfb rfbVar = this.Q1;
-        if (rfbVar != null) {
-            int i = K0 + abs;
-            int i2 = rfbVar.i();
-            int i3 = this.S1;
-            if (i > i2 - i3) {
-                rfbVar.p(Math.min(100, Math.max(1, i3 / 2) * i3 * i3), false);
-            }
-        }
+        this.j1.setPadding(bm.M(9.0f) + this.Y1.a + this.s0, 0, bm.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
+        uw5 uw5Var = this.Y1;
+        int i = uw5Var.a;
+        int i2 = this.s0;
+        int i3 = uw5Var.d;
+        this.S1.setPadding(i + i2, 0, uw5Var.c + i2, i3);
     }
 
-    public final boolean U0(int i, View view) {
-        zhc G;
-        kjc kjcVar = this.U1;
-        if (kjcVar == null || i == 0 || (G = kjcVar.G(i - 1)) == null) {
-            return false;
-        }
-        Object obj = G.H;
-        if (obj instanceof xa7) {
-            xa7 xa7Var = (xa7) obj;
-            int f1 = xa7Var.f1();
-            Integer valueOf = Integer.valueOf(f1);
-            HashMap hashMap = this.R1;
-            if (hashMap.containsKey(valueOf)) {
-                hashMap.remove(Integer.valueOf(f1));
-                G.e = false;
-                ((qsa) view).i(false, true);
-            } else {
-                hashMap.put(Integer.valueOf(f1), xa7Var.l);
-                G.e = true;
-                ((qsa) view).i(true, true);
+    public final boolean U0() {
+        dg9 dg9Var = this.j1;
+        if (dg9Var != null && dg9Var.H) {
+            for (int i = 0; i < dg9Var.getChildCount(); i++) {
+                if (dg9Var.getChildAt(i) instanceof qo4) {
+                    return true;
+                }
             }
-            o61 o61Var = this.P1;
-            o61Var.setEnabled(!hashMap.isEmpty());
-            o61Var.c(hashMap.size(), true);
         }
-        return true;
+        return false;
+    }
+
+    @Override
+    public final ndd V(ndd nddVar) {
+        this.Y1 = bm.I0(nddVar, false);
+        T0();
+        return ndd.b;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ov7.C5 && ((rfb) objArr[0]) == this.Q1) {
-            this.U1.O(false);
-            T0();
+        rjc rjcVar;
+        if (i == rv7.J3 && (rjcVar = this.X1) != null) {
+            rjcVar.O(true);
+            if (U0()) {
+                this.P1.a();
+            }
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T1 = this.Q1.o();
-        ov7.f(this.a).b(this, ov7.C5);
+    public final void dismiss() {
+        rv7.f(this.a).n(this, rv7.J3);
+        super.dismiss();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.Q1.z(this.T1);
-        ov7.f(this.a).n(this, ov7.C5);
+    public final void l0() {
+        super.l0();
+        try {
+            i55 i55Var = this.V1;
+            if (i55Var != null) {
+                i55Var.a(cyb.u0(cyb.X5, this.H0));
+            }
+            i55 i55Var2 = this.W1;
+            if (i55Var2 != null) {
+                i55Var2.a(cyb.u0(cyb.U6, this.H0));
+            }
+            int u0 = cyb.u0(cyb.U6, this.H0);
+            if (this.Z1 && u0 == this.a2) {
+                return;
+            }
+            this.Z1 = true;
+            this.a2 = u0;
+            o0(u0);
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
     }
 }

@@ -1,28 +1,70 @@
 package defpackage;
 public abstract class t3f {
-    public static long[] a(long[]... jArr) {
-        boolean z;
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
-        }
-        int i = (int) j;
-        if (j == i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        a7f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
+    public static int a(int r7, java.lang.CharSequence r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t3f.a(int, java.lang.CharSequence):int");
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    public static int b(int i, CharSequence charSequence) {
+        while (i < charSequence.length()) {
+            switch (charSequence.charAt(i)) {
+                case '[':
+                    return -1;
+                case '\\':
+                    int i2 = i + 1;
+                    if (!r6f.a(i2, charSequence)) {
+                        break;
+                    } else {
+                        i = i2;
+                        break;
+                    }
+                case ']':
+                    return i;
+            }
+            i++;
+        }
+        return charSequence.length();
+    }
+
+    public static int c(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return -1;
+        }
+        char charAt = charSequence.charAt(i);
+        char c = '\"';
+        if (charAt != '\"') {
+            c = '\'';
+            if (charAt != '\'') {
+                if (charAt != '(') {
+                    return -1;
+                }
+                c = ')';
+            }
+        }
+        int d = d(charSequence, i + 1, c);
+        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
+            return -1;
+        }
+        return d + 1;
+    }
+
+    public static int d(CharSequence charSequence, int i, char c) {
+        while (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (r6f.a(i2, charSequence)) {
+                    i = i2;
+                    i++;
+                }
+            }
+            if (charAt == c) {
+                return i;
+            }
+            if (c == ')' && charAt == '(') {
+                return -1;
+            }
+            i++;
+        }
+        return charSequence.length();
     }
 }

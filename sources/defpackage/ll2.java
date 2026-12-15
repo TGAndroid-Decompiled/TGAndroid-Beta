@@ -4,24 +4,24 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.util.Log;
 public final class ll2 {
-    public static final ap j = new ap("ClearcutLogger.API", new yx5((byte) 10), new Object());
+    public static final ap j = new ap("ClearcutLogger.API", new ay5((byte) 10), new Object());
     public final Context a;
     public final String b;
     public final int c;
     public final String d;
     public final int e;
-    public final nme f;
-    public final ne4 g;
-    public final kle h;
-    public final umf i;
+    public final xme f;
+    public final pe4 g;
+    public final ule h;
+    public final enf i;
 
     public ll2(Context context) {
-        ?? a65Var = new a65(context, j, (xo) null, new ktf((byte) 13));
-        kle kleVar = kle.a;
-        umf umfVar = new umf(context);
+        ?? c65Var = new c65(context, j, (xo) null, new utf((byte) 13));
+        ule uleVar = ule.a;
+        enf enfVar = new enf(context);
         this.e = -1;
-        nme nmeVar = nme.DEFAULT;
-        this.f = nmeVar;
+        xme xmeVar = xme.DEFAULT;
+        this.f = xmeVar;
         this.a = context;
         this.b = context.getPackageName();
         int i = 0;
@@ -33,9 +33,9 @@ public final class ll2 {
         this.c = i;
         this.e = -1;
         this.d = "VISION";
-        this.g = a65Var;
-        this.h = kleVar;
-        this.f = nmeVar;
-        this.i = umfVar;
+        this.g = c65Var;
+        this.h = uleVar;
+        this.f = xmeVar;
+        this.i = enfVar;
     }
 }

@@ -1,151 +1,75 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class aec extends wz0 {
-    public ImageView O1;
-    public FrameLayout P1;
-    public o61 Q1;
-    public CharSequence R1;
-    public boolean S1;
-    public CharSequence T1;
-    public qw3 U1;
-    public String V1;
-    public String W1;
-    public int X1;
-    public String[] Y1;
-    public String[] Z1;
-    public kjc a2;
-    public boolean b2;
-    public int c2;
-    public int d2;
-    public int e2;
+public final class aec implements qmc {
+    public final byte a;
+    public final hec b;
 
-    @Override
-    public final zf9 B0(ag9 ag9Var) {
-        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, true, new tdc(this, (byte) 0), this.H0);
-        this.a2 = kjcVar;
-        kjcVar.r = false;
-        return kjcVar;
+    public aec(hec hecVar, byte b) {
+        this.a = b;
+        this.b = hecVar;
     }
 
     @Override
-    public final CharSequence E0() {
-        return "Translate";
-    }
-
-    @Override
-    public final void G0(float f) {
-        ImageView imageView = this.O1;
-        float f2 = 1.0f - f;
-        imageView.setAlpha(f2);
-        imageView.setScaleX(bm.U1(0.6f, 1.0f, f2));
-        imageView.setScaleY(bm.U1(0.6f, 1.0f, f2));
-    }
-
-    public final void T0(q06 q06Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
-        int i = vxb.y8;
-        int i2 = vxb.z8;
-        c8 c8Var = new c8(1, this.H0, getContext(), false, false);
-        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        c8Var.setText(str);
-        c8Var.setChecked(z);
-        c8Var.d(vxb.u0(i, this.H0), vxb.u0(i2, this.H0));
-        c8Var.setSelectorColor(vxb.p1(0.12f, vxb.u0(i, this.H0)));
-        c8Var.setOnClickListener(new q(q06Var, z, runnable, (byte) 1));
-        linearLayout.addView(c8Var, x2f.o(-1, -2));
-    }
-
-    public final void U0() {
-        if (this.c2 >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
-            this.c2 = -1;
-        }
-    }
-
-    public final void V0() {
-        String charSequence;
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {this.R1};
-        tL_textWithEntities.entities = my6.d0(this.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence2 = charSequenceArr[0];
-        if (charSequence2 == null) {
-            charSequence = "";
-        } else {
-            charSequence = charSequence2.toString();
-        }
-        tL_textWithEntities.text = charSequence;
-        if (this.U1 != null) {
-            this.Q1.setLoading(true);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) fi6.M0(2131748497, null));
-        spannableStringBuilder.setSpan(new oh6(null, bm.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
-        this.T1 = spannableStringBuilder;
-        this.S1 = true;
-        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-        tL_messages_translateText.to_lang = this.W1;
-        tL_messages_translateText.flags |= 2;
-        tL_messages_translateText.text.add(tL_textWithEntities);
-        int i = this.X1;
-        if (i != 1) {
-            tL_messages_translateText.flags |= 4;
-            tL_messages_translateText.tone = this.Y1[i];
-        }
-        this.c2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_translateText, new tc((byte) 0), new tdc(this, (byte) 1));
-        this.a2.O(true);
-    }
-
-    @Override
-    public final void b0() {
-        super.b0();
-        ValueAnimator valueAnimator = this.N0;
-        FrameLayout frameLayout = this.P1;
-        if (valueAnimator != null) {
-            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
-        } else {
-            frameLayout.setTranslationY(0.0f);
-        }
-    }
-
-    @Override
-    public final void l0() {
-        FrameLayout frameLayout = this.P1;
-        try {
-            super.l0();
-            int u0 = vxb.u0(vxb.U6, this.H0);
-            if (u0 != this.e2) {
-                this.e2 = u0;
-                o0(u0);
-            }
-            if (frameLayout != null && (frameLayout.getBackground() instanceof GradientDrawable) && u0 != this.d2) {
-                this.d2 = u0;
-                ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{vxb.p1(0.0f, u0), u0, u0});
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void show() {
-        o61 o61Var = this.Q1;
-        super.show();
-        sz0 sz0Var = this.k1;
-        if (sz0Var != null) {
-            sz0Var.setTitle("Translate");
-        }
-        this.a2.O(false);
-        V0();
-        if (this.U1 != null) {
-            o61Var.setText("Use This Translation");
-            o61Var.setOnClickListener(new sdc(this, (byte) 3));
+    public final void a(Object obj, Object obj2) {
+        String M0;
+        String str;
+        byte b = this.a;
+        hec hecVar = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                rjc rjcVar = (rjc) obj2;
+                String[] strArr = hecVar.Z1;
+                arrayList.add(gic.E(null));
+                rjcVar.G = true;
+                rjcVar.V();
+                String str2 = hecVar.V1;
+                if (str2 != null) {
+                    M0 = xdc.A0(xdc.F0(str2, null, null, false));
+                } else {
+                    M0 = hi6.M0(2131754983, null);
+                }
+                arrayList.add(bec.i(3, "", M0, null, null));
+                arrayList.add(fec.i(4, hecVar.R1, hecVar.b2, new fsb(hecVar, rjcVar, (byte) 6), new yt8(hecVar, (byte) 1), null));
+                StringBuilder sb = new StringBuilder();
+                sb.append(xdc.F0(hecVar.W1, null, null, false));
+                if (hecVar.X1 == 1 || strArr == null) {
+                    str = "";
+                } else {
+                    str = o40.l(new StringBuilder(" ("), strArr[hecVar.X1], ")");
+                }
+                sb.append(str);
+                arrayList.add(bec.i(5, "", xdc.A0(sb.toString()), null, new zdc(hecVar, (byte) 4)));
+                arrayList.add(fec.i(6, hecVar.T1, false, null, new yt8(hecVar, (byte) 1), null));
+                rjcVar.U();
+                arrayList.add(gic.E(null));
+                rjcVar.V();
+                arrayList.add(gic.c(1, 2131232113, hi6.M0(2131743516, null)));
+                rjcVar.U();
+                return;
+            default:
+                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                hecVar.c2 = -1;
+                o61 o61Var = hecVar.Q1;
+                o61Var.setLoading(false);
+                if (tL_error != null) {
+                    ct8.v(hecVar.E, hecVar.H0, tL_error, false);
+                    o61Var.setText(hi6.M0(2131747473, null));
+                    o61Var.setOnClickListener(new zdc(hecVar, (byte) 0));
+                    return;
+                } else if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
+                    hecVar.T1 = ab7.h0(tL_messages_translateResult.result.get(0), false);
+                    hecVar.S1 = false;
+                    hecVar.a2.O(true);
+                    return;
+                } else {
+                    o61Var.setText(hi6.M0(2131747473, null));
+                    o61Var.setOnClickListener(new zdc(hecVar, (byte) 1));
+                    return;
+                }
         }
     }
 }

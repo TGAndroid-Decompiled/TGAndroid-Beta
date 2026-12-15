@@ -1,45 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.ProfileActivity;
-public final class vy8 extends ve3 {
-    public int F = -1;
-    public final ProfileActivity G;
+public final class vy8 implements llb {
+    public final ProfileActivity a;
 
     public vy8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
+        this.a = profileActivity;
     }
 
     @Override
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override
-    public final void N() {
-        bm.f3(new dl8(this, (byte) 21));
-    }
-
-    @Override
-    public final void P(bh9 bh9Var) {
-        RectF rectF = ProfileActivity.s7;
-        this.G.U3();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new qf6(this, (byte) 27));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    public final plb a(long j) {
+        float f;
+        ProfileActivity profileActivity = this.a;
+        if (j == profileActivity.a()) {
+            profileActivity.f0.setRoundRadiusForExpand((int) bm.U1(profileActivity.w2(), 0.0f, profileActivity.l2));
+            hz8 hz8Var = profileActivity.f0;
+            boolean c0 = bf2.c0(profileActivity.F2);
+            if (hz8Var != null && hz8Var.getRootView() != null) {
+                float scaleX = ((View) hz8Var.getParent()).getScaleX();
+                float f2 = hz8Var.getImageReceiver().N0 * scaleX;
+                if (c0) {
+                    f = 0.32f * f2;
+                } else {
+                    f = f2;
+                }
+                nlb nlbVar = new nlb(hz8Var, (byte) 0);
+                int[] iArr = new int[2];
+                float[] fArr = new float[2];
+                hz8Var.getRootView().getLocationOnScreen(iArr);
+                bm.s1(hz8Var, (ViewGroup) hz8Var.getRootView(), fArr);
+                float f3 = (hz8Var.getImageReceiver().L0 * scaleX) + iArr[0] + fArr[0];
+                float f4 = (hz8Var.getImageReceiver().M0 * scaleX) + iArr[1] + fArr[1];
+                nlbVar.c.set(f3, f4, f3 + f2, f2 + f4);
+                nlbVar.e = hz8Var.getImageReceiver();
+                nlbVar.b = f;
+                return nlbVar;
+            }
+            return null;
         }
-        super.m();
+        return null;
+    }
+
+    @Override
+    public final void b(long j, g0b g0bVar) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.f0.setHasStories(profileActivity.Y2());
+        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
+            profileActivity.c.g1(0, profileActivity.o2() - profileActivity.a.getPaddingTop());
+            profileActivity.a.post(new pc6(profileActivity, (byte) 16));
+        }
+        bm.g3(g0bVar, 30L);
     }
 }

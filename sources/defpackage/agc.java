@@ -1,38 +1,52 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
-public abstract class agc {
-    public String[] a = new String[0];
+public final class agc extends dg9 {
+    public final hgc g3;
+    public final kgc h3;
 
-    public boolean a() {
+    public agc(kgc kgcVar, Context context, hgc hgcVar) {
+        super(context, null);
+        this.h3 = kgcVar;
+        this.g3 = hgcVar;
+    }
+
+    @Override
+    public final boolean K0(float f) {
+        if (f >= bm.M(58.0f) + this.h3.F) {
+            return true;
+        }
         return false;
     }
 
-    public String[] b() {
-        return this.a;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.h3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public boolean c() {
-        return false;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        boolean d = this.g3.d(this, motionEvent);
+        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
+            return false;
+        }
+        return true;
     }
 
-    public boolean d(tfc tfcVar, MotionEvent motionEvent) {
-        return false;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.h3.M != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    public boolean e(tfc tfcVar, dc9 dc9Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override
+    public final void requestLayout() {
+        if (!this.h3.I) {
+            super.requestLayout();
+        }
     }
 }

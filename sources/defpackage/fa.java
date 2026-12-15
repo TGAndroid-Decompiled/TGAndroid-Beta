@@ -17,14 +17,14 @@ public final class fa {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final hz6[] c;
+    public final kz6[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final ga[] g;
 
     static {
-        String str = gmc.a;
+        String str = nmc.a;
         h = "0";
         i = "1";
         j = "2";
@@ -39,32 +39,32 @@ public final class fa {
         s = "b";
     }
 
-    public fa(int i2, int[] iArr, hz6[] hz6VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
+    public fa(int i2, int[] iArr, kz6[] kz6VarArr, long[] jArr, String[] strArr, ga[] gaVarArr) {
         boolean z;
         Uri uri;
         int i3 = 0;
-        if (iArr.length == hz6VarArr.length) {
+        if (iArr.length == kz6VarArr.length) {
             z = true;
         } else {
             z = false;
         }
-        a7f.f(z);
-        a7f.f(iArr.length == gaVarArr.length);
+        k7f.f(z);
+        k7f.f(iArr.length == gaVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = hz6VarArr;
+        this.c = kz6VarArr;
         this.e = jArr;
-        this.b = new Uri[hz6VarArr.length];
+        this.b = new Uri[kz6VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 < uriArr.length) {
-                hz6 hz6Var = hz6VarArr[i3];
-                if (hz6Var == null) {
+                kz6 kz6Var = kz6VarArr[i3];
+                if (kz6Var == null) {
                     uri = null;
                 } else {
-                    cz6 cz6Var = hz6Var.b;
-                    cz6Var.getClass();
-                    uri = cz6Var.a;
+                    fz6 fz6Var = kz6Var.b;
+                    fz6Var.getClass();
+                    uri = fz6Var.a;
                 }
                 uriArr[i3] = uri;
                 i3++;

@@ -1,17 +1,18 @@
 package defpackage;
-public final class j5f implements cz7 {
-    public static final j5f a = new Object();
+public final class j5f {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public j5f(x4f x4fVar) {
+        this.a = x4fVar.a;
+        this.b = x4fVar.b;
+        this.c = x4fVar.c;
+        this.d = x4fVar.d;
+        this.e = x4fVar.e;
+        this.f = x4fVar.f;
     }
 }

@@ -3,20 +3,20 @@ package defpackage;
 import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
-public final class qk1 extends nsc {
+public final class qk1 extends vsc {
     public final Activity a;
     public final int b;
     public final int c;
-    public final rxb d;
+    public final yxb d;
     public final ArrayList e = new ArrayList();
     public final rk1 f;
 
-    public qk1(rk1 rk1Var, Activity activity, int i, long j, int i2, rxb rxbVar) {
+    public qk1(rk1 rk1Var, Activity activity, int i, long j, int i2, yxb yxbVar) {
         this.f = rk1Var;
         this.a = activity;
         this.b = i;
         this.c = i2;
-        this.d = rxbVar;
+        this.d = yxbVar;
         i();
     }
 
@@ -42,9 +42,9 @@ public final class qk1 extends nsc {
             if (h != 1) {
                 return "";
             }
-            return fi6.M0(2131748063, null);
+            return hi6.M0(2131748063, null);
         }
-        return fi6.M0(2131748064, null);
+        return hi6.M0(2131748064, null);
     }
 
     @Override
@@ -52,7 +52,7 @@ public final class qk1 extends nsc {
         if (i >= 0) {
             ArrayList arrayList = this.e;
             if (i < arrayList.size()) {
-                return ((zhc) arrayList.get(i)).A;
+                return ((gic) arrayList.get(i)).A;
             }
             return 1;
         }
@@ -64,10 +64,10 @@ public final class qk1 extends nsc {
         arrayList.clear();
         rk1 rk1Var = this.f;
         if (!rk1Var.r.isEmpty()) {
-            arrayList.add(zhc.F(1));
+            arrayList.add(gic.F(1));
         }
         if (!rk1Var.s.isEmpty()) {
-            arrayList.add(zhc.F(0));
+            arrayList.add(gic.F(0));
         }
     }
 }

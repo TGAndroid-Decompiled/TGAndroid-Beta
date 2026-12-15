@@ -1,182 +1,125 @@
 package defpackage;
 
-import j$.util.List;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import java.security.SecureRandom;
 import java.util.ArrayList;
-import java.util.zip.CRC32;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public abstract class b3c {
-    public static void a(TLRPC.GroupCall groupCall, TLRPC.GroupCall groupCall2) {
-        if ((groupCall2 instanceof TLRPC.TL_groupCall) && (groupCall instanceof TLRPC.TL_groupCall)) {
-            TLRPC.TL_groupCall tL_groupCall = (TLRPC.TL_groupCall) groupCall2;
-            TLRPC.TL_groupCall tL_groupCall2 = (TLRPC.TL_groupCall) groupCall;
-            int i = tL_groupCall.flags;
-            if ((i & 16) == 0 && (tL_groupCall2.flags & 16) != 0 && tL_groupCall.id == tL_groupCall2.id) {
-                tL_groupCall.stream_dc_id = tL_groupCall2.stream_dc_id;
-                tL_groupCall.flags = i | 16;
-            }
-            if (tL_groupCall.min) {
-                tL_groupCall.can_change_join_muted = tL_groupCall2.can_change_join_muted;
-                tL_groupCall.can_start_video = tL_groupCall2.can_start_video;
-                tL_groupCall.creator = tL_groupCall2.creator;
-                tL_groupCall.can_change_messages_enabled = tL_groupCall2.can_change_messages_enabled;
-            }
+import org.telegram.messenger.Utilities;
+public final class b3c {
+    public long a;
+    public boolean b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final byte e;
+    public boolean f;
+    public float g;
+    public float h;
+
+    public b3c(int i) {
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = i;
+        for (int i2 = 0; i2 < i; i2++) {
+            this.d.add(new Object());
         }
     }
 
-    public static void b(TLRPC.Poll poll, long j) {
-        if (poll != null) {
-            int size = poll.answers.size();
-            for (int i = 0; i < size; i++) {
-                poll.answers.get(i).unshuffled_index = i;
-            }
-            if (!poll.creator && poll.shuffle_answers) {
-                CRC32 crc32 = new CRC32();
-                int size2 = poll.answers.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    TLRPC.PollAnswer pollAnswer = poll.answers.get(i2);
-                    if (pollAnswer.option != null) {
-                        crc32.reset();
-                        String l = Long.toString(j);
-                        Charset charset = StandardCharsets.UTF_8;
-                        crc32.update(l.getBytes(charset));
-                        crc32.update(pollAnswer.option);
-                        crc32.update(Long.toString(poll.id).getBytes(charset));
-                        pollAnswer.shuffle_hash = crc32.getValue();
-                    }
-                }
-                ArrayList<TLRPC.PollAnswer> arrayList = new ArrayList<>(poll.answers);
-                poll.shuffled_answers = arrayList;
-                List.EL.sort(arrayList, new kna((byte) 14));
-            }
+    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        a3c a3cVar;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            a3c a3cVar2 = (a3c) arrayList.get(i2);
+            paint.setAlpha((int) (a3cVar2.f * 255.0f * f2));
+            canvas.drawPoint(a3cVar2.a, a3cVar2.b, paint);
         }
-    }
-
-    public static ArrayList c(Class cls, java.util.List list) {
-        ArrayList arrayList = new ArrayList();
-        if (list != null) {
-            for (Object obj : list) {
-                if (cls.isInstance(obj)) {
-                    arrayList.add(cls.cast(obj));
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public static Object d(ArrayList arrayList, Class cls) {
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (cls.isInstance(obj)) {
-                    return cls.cast(obj);
-                }
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static TLRPC.Document e(TL_stars.StarGift starGift) {
-        TLRPC.Document document = starGift.sticker;
-        ArrayList<TL_stars.StarGiftAttribute> arrayList = starGift.attributes;
-        if (arrayList != null && document == null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                TL_stars.StarGiftAttribute starGiftAttribute = arrayList.get(i);
-                i++;
-                TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
-                if (starGiftAttribute2 instanceof TL_stars.starGiftAttributeModel) {
-                    return ((TL_stars.starGiftAttributeModel) starGiftAttribute2).document;
-                }
-            }
-        }
-        return document;
-    }
-
-    public static String f(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return ((TLRPC.TL_chatTheme) chatTheme).emoticon;
-        }
-        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-            return ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.title;
-        }
-        return null;
-    }
-
-    public static boolean g(Object obj, Class... clsArr) {
-        if (obj != null) {
-            for (Class cls : clsArr) {
-                if (cls.isInstance(obj)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static TLRPC.InputMedia h(TLRPC.MessageMedia messageMedia) {
-        TLRPC.InputMedia tL_inputMediaGeoPoint;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaVenue();
-            tL_inputMediaGeoPoint.address = messageMedia.address;
-            tL_inputMediaGeoPoint.title = messageMedia.title;
-            tL_inputMediaGeoPoint.provider = messageMedia.provider;
-            tL_inputMediaGeoPoint.venue_id = messageMedia.venue_id;
-            tL_inputMediaGeoPoint.venue_type = "";
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaGeoLive) {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoLive();
-            tL_inputMediaGeoPoint.period = messageMedia.period;
-            int i = tL_inputMediaGeoPoint.flags;
-            int i2 = i | 2;
-            tL_inputMediaGeoPoint.flags = i2;
-            int i3 = messageMedia.heading;
-            if (i3 != 0) {
-                tL_inputMediaGeoPoint.heading = i3;
-                i2 = i | 6;
-                tL_inputMediaGeoPoint.flags = i2;
-            }
-            int i4 = messageMedia.proximity_notification_radius;
-            if (i4 != 0) {
-                tL_inputMediaGeoPoint.proximity_notification_radius = i4;
-                tL_inputMediaGeoPoint.flags = i2 | 8;
-            }
-        } else {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoPoint();
-        }
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_inputMediaGeoPoint.geo_point = tL_inputGeoPoint;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        tL_inputGeoPoint.lat = geoPoint.lat;
-        tL_inputGeoPoint._long = geoPoint._long;
-        return tL_inputMediaGeoPoint;
-    }
-
-    public static void i(String str, ArrayList arrayList) {
-        int i;
-        int i2;
-        int i3;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            a.l();
-            if (str != null) {
-                i = str.length();
+        double d = (f - 90.0f) * 0.017453292519943295d;
+        double sin = Math.sin(d);
+        double d2 = -Math.cos(d);
+        double width = rectF.width() / 2.0f;
+        float centerX = (float) (((-d2) * width) + rectF.centerX());
+        float centerY = (float) ((width * sin) + rectF.centerY());
+        ArrayList arrayList2 = this.d;
+        boolean z = true;
+        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
+        int i3 = 0;
+        while (i3 < j) {
+            if (!arrayList2.isEmpty()) {
+                arrayList2.remove(i);
+                a3cVar = (a3c) arrayList2.get(i);
             } else {
-                i = 0;
+                a3cVar = new Object();
             }
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.MessageEntity messageEntity = (TLRPC.MessageEntity) arrayList.get(i4);
-                if (messageEntity == null || (i2 = messageEntity.offset) < 0 || i2 > i || (i3 = messageEntity.length) <= 0 || i3 > i - i2) {
-                    arrayList.clear();
-                    return;
-                }
+            if (this.b && this.f) {
+                float f3 = (i3 + 1) / j;
+                a3cVar.a = bm.U1(this.g, centerX, f3);
+                a3cVar.b = bm.U1(this.h, centerY, f3);
+            } else {
+                a3cVar.a = centerX;
+                a3cVar.b = centerY;
             }
+            SecureRandom secureRandom = Utilities.b;
+            double d3 = sin;
+            double nextInt = (secureRandom.nextInt(140) - 70) * 0.017453292519943295d;
+            if (nextInt < 0.0d) {
+                nextInt += 6.283185307179586d;
+            }
+            a3cVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
+            double d4 = nextInt;
+            a3c a3cVar3 = a3cVar;
+            a3cVar3.d = (float) ct8.d(d4, d2, Math.sin(nextInt) * d3);
+            a3cVar3.f = 1.0f;
+            a3cVar3.h = 0.0f;
+            if (this.b) {
+                a3cVar3.g = secureRandom.nextInt(200) + 600;
+                a3cVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
+            } else {
+                a3cVar3.g = secureRandom.nextInt(100) + 400;
+                a3cVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
+            }
+            arrayList.add(a3cVar3);
+            i3++;
+            sin = d3;
+            i = 0;
+            z = true;
         }
+        this.f = z;
+        this.g = centerX;
+        this.h = centerY;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long min = Math.min(20L, elapsedRealtime - this.a);
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            a3c a3cVar4 = (a3c) arrayList.get(i4);
+            float f4 = a3cVar4.h;
+            float f5 = a3cVar4.g;
+            if (f4 >= f5) {
+                if (arrayList2.size() < this.e) {
+                    arrayList2.add(a3cVar4);
+                }
+                arrayList.remove(i4);
+                i4--;
+                size2--;
+            } else {
+                a3cVar4.f = 1.0f - bm.F.getInterpolation(f4 / f5);
+                float f6 = a3cVar4.a;
+                float f7 = a3cVar4.c;
+                float f8 = a3cVar4.e;
+                float f9 = (float) min;
+                a3cVar4.a = io4.A(f7 * f8, f9, 200.0f, f6);
+                a3cVar4.b = (((a3cVar4.d * f8) * f9) / 200.0f) + a3cVar4.b;
+                a3cVar4.h += f9;
+            }
+            i4++;
+        }
+        this.a = elapsedRealtime;
+    }
+
+    public b3c() {
+        this(40);
     }
 }

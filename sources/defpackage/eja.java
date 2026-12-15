@@ -1,20 +1,41 @@
 package defpackage;
-public interface eja {
-    void C(xha xhaVar, String str);
 
-    void D(xha xhaVar, String str);
+import java.util.Locale;
+import java.util.UUID;
+public final class eja {
+    public final z1c a;
+    public final dnc b;
 
-    void f(xha xhaVar, int i);
+    public eja(z1c z1cVar, dnc dncVar) {
+        z1cVar.getClass();
+        dncVar.getClass();
+        this.a = z1cVar;
+        this.b = dncVar;
+    }
 
-    void j(xha xhaVar);
-
-    void l(xha xhaVar, int i);
-
-    void r(xha xhaVar);
-
-    void u(xha xhaVar, boolean z);
-
-    void w(xha xhaVar, int i);
-
-    void y(xha xhaVar, int i);
+    public final xia a(xia xiaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = nnb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (xiaVar != null && (str2 = xiaVar.b) != null) {
+            str = str2;
+        } else {
+            str = lowerCase;
+        }
+        if (xiaVar != null) {
+            i = xiaVar.c + 1;
+        } else {
+            i = 0;
+        }
+        int i2 = i;
+        this.a.getClass();
+        return new xia(lowerCase, str, i2, z1c.a().b);
+    }
 }

@@ -1,31 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
-public final class xy8 implements RequestDelegate {
-    public final byte a;
-    public final zy8 b;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
+public final class xy8 implements q7, i80 {
+    public final ProfileActivity a;
 
-    public xy8(zy8 zy8Var, byte b) {
-        this.a = b;
-        this.b = zy8Var;
+    public xy8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        zy8 zy8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                zy8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new xy8(zy8Var, (byte) 1));
-                return;
-            default:
-                zy8Var.c.getMessagesController().a3(true);
-                return;
+    public final void B() {
+        RectF rectF = ProfileActivity.s7;
+        j3a.d(new fr8(this.a, (byte) 5));
+    }
+
+    @Override
+    public final void dismiss() {
+        this.a.T0.U(null, null);
+    }
+
+    @Override
+    public final void v(int i, int i2) {
+        int i3;
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().W4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
+            return;
         }
+        UndoView undoView = profileActivity.M;
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        if (userFull != null) {
+            i3 = userFull.ttl_period;
+        } else {
+            i3 = profileActivity.v2.ttl_period;
+        }
+        undoView.k(a, i2, X1, Integer.valueOf(i3), null, null);
+    }
+
+    @Override
+    public final void w() {
+        this.a.presentFragment(new f80());
+        dismiss();
+    }
+
+    @Override
+    public final void m() {
     }
 }

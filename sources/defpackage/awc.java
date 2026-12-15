@@ -1,27 +1,38 @@
 package defpackage;
 
-import android.media.AudioManager;
+import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
 public final class awc implements Runnable {
     public final byte a;
-    public final AudioManager b;
+    public final VoIPService b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final String f;
 
-    public awc(AudioManager audioManager, byte b) {
+    public awc(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
         this.a = b;
-        this.b = audioManager;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        AudioManager audioManager = this.b;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.E(audioManager);
+                VoIPService.x1(voIPService, arrayList3, arrayList2, arrayList, str);
                 return;
             default:
-                VoipAudioManager.a(audioManager);
+                VoIPService.D0(voIPService, arrayList3, arrayList2, arrayList, str);
                 return;
         }
     }

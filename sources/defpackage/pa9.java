@@ -1,75 +1,225 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spanned;
 import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class pa9 extends MetricAffectingSpan implements LineHeightSpan {
-    public qa9 a;
+public final class pa9 {
+    public final bx3 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final ta9 e;
+    public final TextPaint f;
+    public RectF g;
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+    public pa9(bx3 bx3Var, Layout layout, Spanned spanned, ta9 ta9Var) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i;
+        int i2;
+        int i3;
+        int i4;
         int i5;
         int i6;
-        qa9 qa9Var = this.a;
-        if (qa9Var.b) {
-            int i7 = 2;
-            if (qa9Var.f) {
-                i5 = 7;
+        this.a = bx3Var;
+        this.e = ta9Var;
+        this.f = layout.getPaint();
+        ta9Var.c = spanned.getSpanStart(ta9Var);
+        boolean z4 = ta9Var.a;
+        int spanEnd = spanned.getSpanEnd(ta9Var);
+        ta9Var.d = spanEnd;
+        if (spanEnd - 1 >= 0 && spanEnd < spanned.length() && spanned.charAt(ta9Var.d) != '\n' && spanned.charAt(ta9Var.d - 1) == '\n') {
+            ta9Var.d--;
+        }
+        int lineForOffset = layout.getLineForOffset(ta9Var.c);
+        int lineForOffset2 = layout.getLineForOffset(ta9Var.d);
+        if (lineForOffset2 - lineForOffset < 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ta9Var.f = z;
+        if (lineForOffset <= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        ta9Var.h = z2;
+        if (lineForOffset2 + 1 >= layout.getLineCount()) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        ta9Var.n = z3;
+        if (z4) {
+            int lineTop = layout.getLineTop(lineForOffset);
+            if (ta9Var.f) {
+                i4 = 0;
             } else {
-                i5 = 2;
-            }
-            if (i <= qa9Var.c) {
-                int i8 = fontMetricsInt.ascent;
-                if (qa9Var.n) {
-                    i6 = 2;
+                if (ta9Var.h) {
+                    i3 = 2;
                 } else {
-                    i6 = 0;
+                    i3 = 0;
                 }
-                fontMetricsInt.ascent = i8 - bm.M(i6 + i5);
-                int i9 = fontMetricsInt.top;
-                if (!this.a.n) {
-                    i7 = 0;
+                i4 = i3 + 3;
+            }
+            this.b = bm.M(3 - i4) + lineTop;
+            int lineBottom = layout.getLineBottom(lineForOffset2);
+            if (ta9Var.f) {
+                i6 = 0;
+            } else {
+                if (ta9Var.n) {
+                    i5 = 2;
+                } else {
+                    i5 = 0;
                 }
-                fontMetricsInt.top = i9 - bm.M(i7 + i5);
+                i6 = i5 + 3;
             }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = bm.M(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = bm.M(f) + fontMetricsInt.bottom;
+            this.c = lineBottom - bm.M(2 - i6);
+        } else {
+            int lineTop2 = layout.getLineTop(lineForOffset);
+            if (ta9Var.f) {
+                i = 1;
+            } else {
+                i = 2;
             }
+            this.b = bm.M(3 - i) + lineTop2;
+            int lineBottom2 = layout.getLineBottom(lineForOffset2);
+            if (ta9Var.f) {
+                i2 = 1;
+            } else {
+                i2 = 2;
+            }
+            this.c = lineBottom2 - bm.M(2 - i2);
+        }
+        ta9Var.r = false;
+        float f = 0.0f;
+        while (lineForOffset <= lineForOffset2) {
+            f = Math.max(f, layout.getLineRight(lineForOffset));
+            if (layout.getLineLeft(lineForOffset) > 0.0f) {
+                ta9Var.r = true;
+            }
+            lineForOffset++;
+        }
+        this.d = (int) Math.ceil(f);
+        if (z4 && bx3Var != null && ta9Var.K == null) {
+            ta9Var.K = new yf4(bx3Var);
         }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    public final void a(Canvas canvas, int i, int i2) {
+        int M;
+        int i3;
+        Path path;
+        Path path2;
+        Path path3;
+        int i4;
         float f;
-        if (textPaint == null) {
-            return;
+        Path path4;
+        Path path5;
+        Path path6;
+        ta9 ta9Var = this.e;
+        int i5 = ta9Var.J;
+        float[] fArr = ta9Var.E;
+        boolean z = ta9Var.a;
+        Paint paint = ta9Var.y;
+        Paint paint2 = ta9Var.G;
+        float[] fArr2 = ta9Var.H;
+        Drawable drawable = ta9Var.x;
+        if (i5 != i2) {
+            ta9Var.J = i2;
+            drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+            paint2.setColor(i2);
+            paint.setColor(hp2.o(i2, 30));
         }
-        if (this.a.a) {
-            f = 16.0f;
+        if (z) {
+            M = i;
         } else {
-            f = doa.S0 - 2;
+            M = bm.M(32.0f) + this.d;
         }
-        textPaint.setTextSize(bm.M(f));
+        if (M >= i * 0.95d) {
+            i3 = i;
+        } else {
+            i3 = M;
+        }
+        canvas.save();
+        canvas.translate(0.0f, 0.0f);
+        RectF rectF = bm.P;
+        int i6 = this.b;
+        float f2 = i6;
+        float f3 = i3;
+        int i7 = i3;
+        int i8 = this.c;
+        float f4 = i8;
+        rectF.set(0.0f, f2, f3, f4);
+        fArr[7] = 0.0f;
+        fArr[6] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M2 = bm.M(4.0f);
+        fArr[5] = M2;
+        fArr[4] = M2;
+        fArr[3] = M2;
+        fArr[2] = M2;
+        path = ta9Var.F;
+        path.rewind();
+        path2 = ta9Var.F;
+        Path.Direction direction = Path.Direction.CW;
+        path2.addRoundRect(rectF, fArr, direction);
+        path3 = ta9Var.F;
+        canvas.drawPath(path3, paint);
+        if (z && this.a != null && ta9Var.K != null) {
+            if (this.g == null) {
+                this.g = new RectF();
+            }
+            int M3 = bm.M(3.333f);
+            i4 = i8;
+            f = f2;
+            ta9Var.K.c(canvas, this.g, i7 - M3, i8 - M3, i2, ta9Var.e, b());
+        } else {
+            i4 = i8;
+            f = f2;
+        }
+        rectF.set(-bm.M(3.0f), f, 0.0f, f4);
+        float M4 = bm.M(4.0f);
+        fArr2[7] = M4;
+        fArr2[6] = M4;
+        fArr2[1] = M4;
+        fArr2[0] = M4;
+        fArr2[5] = 0.0f;
+        fArr2[4] = 0.0f;
+        fArr2[3] = 0.0f;
+        fArr2[2] = 0.0f;
+        path4 = ta9Var.I;
+        path4.rewind();
+        path5 = ta9Var.I;
+        path5.addRoundRect(rectF, fArr2, direction);
+        path6 = ta9Var.I;
+        canvas.drawPath(path6, paint2);
+        if (!ta9Var.r) {
+            int intrinsicHeight = (int) (((i6 + i4) - drawable.getIntrinsicHeight()) / 2.0f);
+            if (intrinsicHeight > bm.M(8.0f) + i6) {
+                intrinsicHeight = bm.M(4.0f) + i6;
+            }
+            drawable.setBounds((i7 - drawable.getIntrinsicWidth()) - bm.M(4.0f), intrinsicHeight, i7 - bm.M(4.0f), drawable.getIntrinsicHeight() + intrinsicHeight);
+            drawable.setAlpha(255);
+            drawable.draw(canvas);
+        }
+        canvas.restore();
     }
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        float f;
-        float f2;
-        if (this.a.a) {
-            f = 16.0f;
-        } else {
-            f = doa.S0 - 2;
+    public final boolean b() {
+        if (this.e.a && this.c - this.b > this.f.getTextSize() * 1.3f * 3.0f) {
+            return true;
         }
-        textPaint.setTextSize(bm.M(f));
-        if (this.a.a) {
-            f2 = 1.1f;
-        } else {
-            f2 = 1.0f;
-        }
-        textPaint.setTextScaleX(f2);
+        return false;
     }
 }

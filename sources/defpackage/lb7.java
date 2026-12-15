@@ -1,40 +1,15 @@
 package defpackage;
+public final class lb7 implements xmc {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class lb7 extends c8 {
-    public final byte b0;
-
-    public lb7(Context context, int i, boolean z, boolean z2, rxb rxbVar, byte b) {
-        super(i, rxbVar, context, z, z2);
-        this.b0 = b;
+    public lb7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void m() {
-        switch (this.b0) {
-            case 0:
-                setBackground(null);
-                return;
-            default:
-                setBackground(null);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.b0) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                return false;
-            default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                return false;
-        }
+    public final void a(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb7.a(java.lang.Object):void");
     }
 }

@@ -1,45 +1,13 @@
 package defpackage;
+public final class b3e {
+    public final b9e a;
+    public final o84 b;
+    public final qjf c;
 
-import android.os.Build;
-public abstract class b3e {
-    public static int a(sk0 sk0Var, rk0 rk0Var) {
-        byte b = sk0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (rk0Var != null) {
-            return 15;
-        }
-        return 255;
-    }
-
-    public static boolean b(int i) {
-        if ((i & 32768) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean c(int i) {
-        if (i != 15 && i != 255) {
-            if (i != 32768) {
-                if (i != 32783) {
-                    if (i != 33023 && i != 0) {
-                        return false;
-                    }
-                    return true;
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 <= 29) {
-                    return false;
-                }
-                return true;
-            } else if (Build.VERSION.SDK_INT < 30) {
-                return false;
-            } else {
-                return true;
-            }
-        }
-        return true;
+    public b3e(b9e b9eVar, o84 o84Var) {
+        qjf c = blf.c();
+        this.a = b9eVar;
+        this.b = o84Var;
+        this.c = c;
     }
 }

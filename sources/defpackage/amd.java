@@ -1,58 +1,83 @@
 package defpackage;
-public final class amd extends kmd {
-    public final transient kmd r;
 
-    public amd(kmd kmdVar) {
-        super((byte) 3);
-        this.r = kmdVar;
-    }
+import java.util.ListIterator;
+public final class amd extends bkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final tmd d;
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        kmd kmdVar = this.r;
-        xjf.a(i, kmdVar.size());
-        return kmdVar.get((kmdVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        kmd kmdVar = this.r;
-        int lastIndexOf = kmdVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public amd(tmd tmdVar, int i) {
+        super((byte) 5);
+        int size = tmdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = tmdVar;
+            return;
         }
-        return (kmdVar.size() - 1) - lastIndexOf;
+        vu3.g(hkf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final int lastIndexOf(Object obj) {
-        kmd kmdVar = this.r;
-        int indexOf = kmdVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        return (kmdVar.size() - 1) - indexOf;
+        return false;
     }
 
     @Override
-    public final int size() {
-        return this.r.size();
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final kmd y() {
-        return this.r;
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        g95.p();
+        return null;
     }
 
     @Override
-    public final kmd subList(int i, int i2) {
-        kmd kmdVar = this.r;
-        xjf.b(i, i2, kmdVar.size());
-        return kmdVar.subList(kmdVar.size() - i2, kmdVar.size() - i).y();
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        g95.p();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

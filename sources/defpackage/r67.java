@@ -1,42 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class r67 {
-    public byte a = 0;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public float f;
-    public TLRPC.Photo g;
-    public TLRPC.Document h;
-    public TLRPC.Document i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public boolean n;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+public final class r67 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final AudioTrack c;
 
-    public final boolean a() {
-        if (this.a == 1) {
-            return true;
-        }
-        return false;
+    public r67(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
-    public final boolean b() {
-        if (this.a == 2) {
-            if (!this.b && !this.c && !this.d) {
-                if (this.g != null) {
-                    return true;
-                }
-                return false;
-            } else if (this.h != null) {
-                return true;
-            } else {
-                return false;
-            }
+    @Override
+    public final Object call(long j) {
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                return MediaStream.d(mediaStream, audioTrack, j);
+            default:
+                return MediaStream.g(mediaStream, audioTrack, j);
         }
-        return false;
     }
 }

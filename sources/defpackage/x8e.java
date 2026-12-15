@@ -1,17 +1,29 @@
 package defpackage;
-public final class x8e implements cz7 {
-    public static final x8e a = new Object();
 
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class x8e extends ued implements ple {
+    public final u2e Z(hz7 hz7Var, g2f g2fVar) {
+        u2e uedVar;
+        Parcel R = R();
+        int i = mwd.a;
+        R.writeStrongBinder(hz7Var);
+        R.writeInt(1);
+        g2fVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            uedVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            if (queryLocalInterface instanceof u2e) {
+                uedVar = (u2e) queryLocalInterface;
+            } else {
+                uedVar = new ued(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
+            }
         }
-        throw new ClassCastException();
+        T.recycle();
+        return uedVar;
     }
 }

@@ -1,48 +1,50 @@
 package defpackage;
-public final class fwa {
-    public static final fwa c = new fwa(-1, -1);
-    public final int a;
-    public final int b;
+public final class fwa extends kv5 {
+    public final transient Object d;
 
-    static {
-        new fwa(0, 0);
-        String str = gmc.a;
+    public fwa(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    public fwa(int i, int i2) {
-        boolean z;
-        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        a7f.f(z);
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof fwa) {
-            fwa fwaVar = (fwa) obj;
-            if (this.a == fwaVar.a && this.b == fwaVar.b) {
-                return true;
-            }
-        }
+    @Override
+    public final yu5 h() {
+        return yu5.u(this.d);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override
+    public final boolean m() {
         return false;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
+    @Override
+    public final bkc iterator() {
+        return new d16(this.d);
     }
 
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
     public final String toString() {
-        return this.a + "x" + this.b;
+        return "[" + this.d.toString() + ']';
     }
 }

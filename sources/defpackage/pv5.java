@@ -1,8 +1,18 @@
 package defpackage;
-public final class pv5 {
-    public final ov5 a;
+public final class pv5 implements qv5 {
+    public final xu7 a;
 
-    public pv5(ov5 ov5Var) {
-        this.a = ov5Var;
+    public pv5(xu7 xu7Var) {
+        this.a = xu7Var;
+    }
+
+    @Override
+    public final xu7 b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isActive() {
+        return false;
     }
 }

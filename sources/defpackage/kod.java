@@ -1,28 +1,26 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class kod extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
-
-    public kod(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+import android.content.Context;
+public final class kod implements et2, uv3 {
+    @Override
+    public final Object H(mo2 mo2Var) {
+        return new o84(mo2Var.e(bn7.class));
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final ae0 a(Context context, String str, tv3 tv3Var) {
+        ae0 ae0Var = new ae0();
+        int a = tv3Var.a(context, str, true);
+        ae0Var.b = a;
+        if (a != 0) {
+            ae0Var.c = 1;
+            return ae0Var;
+        }
+        int b = tv3Var.b(context, str);
+        ae0Var.a = b;
+        if (b != 0) {
+            ae0Var.c = -1;
+        }
+        return ae0Var;
     }
 }

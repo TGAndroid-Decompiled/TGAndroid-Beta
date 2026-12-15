@@ -30,7 +30,7 @@ public final class pz implements Iterable, Cloneable {
             this.c = strArr4;
             return pzVar;
         } catch (CloneNotSupportedException e) {
-            irb.c(e);
+            prb.c(e);
             return null;
         }
     }
@@ -58,7 +58,7 @@ public final class pz implements Iterable, Cloneable {
             }
             return -1;
         }
-        ei6.j("Object must not be null");
+        gi6.j("Object must not be null");
         return 0;
     }
 

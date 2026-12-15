@@ -1,48 +1,55 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class d5a implements TextView.OnEditorActionListener {
-    public final c5a a;
-    public final int b;
-    public final TLRPC.Reaction c;
-    public final de[] d;
-    public final View e;
+public final class d5a extends TextView {
+    private final Path a;
+    public final RectF b;
+    public final Paint c;
+    public final l5a d;
 
-    public d5a(c5a c5aVar, int i, TLRPC.Reaction reaction, de[] deVarArr, View view) {
-        this.a = c5aVar;
-        this.b = i;
-        this.c = reaction;
-        this.d = deVarArr;
-        this.e = view;
+    public d5a(l5a l5aVar, Context context) {
+        super(context);
+        this.d = l5aVar;
+        this.a = new Path();
+        this.b = new RectF();
+        this.c = new Paint();
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public final void dispatchDraw(Canvas canvas) {
+        int p1 = cyb.p1(0.15f, cyb.u0(cyb.i6, this.d.c));
+        Paint paint = this.c;
+        paint.setColor(p1);
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        Path path = this.a;
+        Paint paint2 = yd9.T;
+        yd9.h(rectF, bm.P, path);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth();
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            l5a l5aVar = this.d;
+            if (i5 < l5aVar.getChildCount()) {
+                width = Math.min(width, l5aVar.getChildAt(i5).getLeft());
+                i6 = Math.max(i6, l5aVar.getChildAt(i5).getRight());
+                i5++;
+            } else {
+                setPivotX((width + i6) / 2.0f);
+                return;
+            }
         }
-        c5a c5aVar = this.a;
-        String obj = c5aVar.getText().toString();
-        if (obj.length() > 12) {
-            bm.C3(c5aVar);
-            return true;
-        }
-        ij7.s1(this.b).x4(ud9.d(this.c), obj);
-        de[] deVarArr = this.d;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
-        }
-        if (deVarArr[0] == i5a.I) {
-            i5a.I = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
     }
 }

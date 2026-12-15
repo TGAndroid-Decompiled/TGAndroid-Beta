@@ -7,7 +7,7 @@ import java.util.HashMap;
 import org.telegram.messenger.a;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
-public final class nv implements y8d {
+public final class nv implements h9d {
     public final j a;
 
     public nv(j jVar) {
@@ -19,11 +19,11 @@ public final class nv implements y8d {
         j jVar = this.a;
         o oVar = jVar.y;
         if (z) {
-            oVar.S.addView(oVar.R, x2f.c(-1.0f, -1));
+            oVar.S.addView(oVar.R, h3f.c(-1.0f, -1));
             oVar.S.setVisibility(0);
             oVar.S.a(f, i);
             oVar.G0 = jVar.b;
-            oVar.Q.addView(view, x2f.c(-1.0f, -1));
+            oVar.Q.addView(view, h3f.c(-1.0f, -1));
             oVar.Q.setVisibility(0);
         } else {
             oVar.S.removeView(oVar.R);
@@ -56,31 +56,31 @@ public final class nv implements y8d {
     }
 
     @Override
-    public final void g(b9d b9dVar, boolean z) {
+    public final void g(k9d k9dVar, boolean z) {
         o oVar = this.a.y;
         if (z) {
-            b9d b9dVar2 = oVar.F0;
-            if (b9dVar2 != null && b9dVar2 != b9dVar) {
-                b9dVar2.a.f0();
-                b9dVar2.n();
-                b9dVar2.g0.d(true, true);
+            k9d k9dVar2 = oVar.F0;
+            if (k9dVar2 != null && k9dVar2 != k9dVar) {
+                k9dVar2.a.f0();
+                k9dVar2.n();
+                k9dVar2.g0.d(true, true);
             }
-            oVar.F0 = b9dVar;
+            oVar.F0 = k9dVar;
             try {
                 oVar.M.getWindow().addFlags(128);
                 return;
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
                 return;
             }
         }
-        if (oVar.F0 == b9dVar) {
+        if (oVar.F0 == k9dVar) {
             oVar.F0 = null;
         }
         try {
             oVar.M.getWindow().clearFlags(128);
         } catch (Exception e2) {
-            zf4.g(e2, true);
+            bg4.g(e2, true);
         }
     }
 
@@ -99,6 +99,6 @@ public final class nv implements y8d {
     }
 
     @Override
-    public final void a(boolean z, u8d u8dVar, float f, boolean z2) {
+    public final void a(boolean z, d9d d9dVar, float f, boolean z2) {
     }
 }

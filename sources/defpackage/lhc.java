@@ -1,125 +1,81 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
-public final class lhc implements TextWatcher {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class lhc implements Runnable {
     public final byte a;
-    public final mhc b;
+    public final thc b;
 
-    public lhc(mhc mhcVar, byte b) {
+    public lhc(thc thcVar, byte b) {
         this.a = b;
-        this.b = mhcVar;
+        this.b = thcVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        ab9 ab9Var;
+    public final void run() {
         byte b = this.a;
-        mhc mhcVar = this.b;
+        int i = 0;
+        thc thcVar = this.b;
         switch (b) {
             case 0:
-                if (mhcVar.I) {
-                    if (mhcVar.H.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        bm.W3(mhcVar.H, true, 0.1f, true, true);
-                    } else if (mhcVar.H.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        bm.W3(mhcVar.H, false, 0.1f, true, true);
+                EditTextBoldCursor editTextBoldCursor = thcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() != 0) {
+                        thcVar.c0[2].L(49);
+                        thcVar.c0[2].P(false, 0.0f);
+                        thcVar.a.d();
+                        return;
                     }
-                }
-                bva bvaVar = mhcVar.E;
-                if (bvaVar != null && mhcVar.O != 2) {
-                    bvaVar.a(!TextUtils.isEmpty(editable), true);
+                    thcVar.G0(true);
                     return;
                 }
                 return;
-            default:
-                if (!mhcVar.M) {
-                    byte b2 = mhcVar.O;
-                    if (b2 == 0) {
-                        ab9 animatedDrawable = mhcVar.a.getAnimatedDrawable();
-                        if (mhcVar.n.length() > 0) {
-                            TransformationMethod transformationMethod = mhcVar.n.getTransformationMethod();
-                            ab9[] ab9VarArr = mhcVar.c0;
-                            if (transformationMethod == null) {
-                                if (animatedDrawable != ab9VarArr[3] && animatedDrawable != (ab9Var = ab9VarArr[5])) {
-                                    mhcVar.a.setAnimation(ab9Var);
-                                    mhcVar.c0[5].P(false, 0.0f);
-                                    mhcVar.a.d();
-                                    return;
-                                }
-                                return;
-                            } else if (animatedDrawable != ab9VarArr[3]) {
-                                ab9 ab9Var2 = ab9VarArr[2];
-                                if (animatedDrawable != ab9Var2) {
-                                    mhcVar.a.setAnimation(ab9Var2);
-                                    mhcVar.c0[2].L(49);
-                                    mhcVar.c0[2].P(false, 0.0f);
-                                    mhcVar.a.d();
-                                    return;
-                                } else if (ab9Var2.b0 < 49) {
-                                    ab9Var2.L(49);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        }
-                        if (animatedDrawable != mhcVar.c0[3] || mhcVar.n.getTransformationMethod() != null) {
-                            ab9[] ab9VarArr2 = mhcVar.c0;
-                            if (animatedDrawable != ab9VarArr2[5]) {
-                                ab9VarArr2[2].L(-1);
-                                ab9 ab9Var3 = mhcVar.c0[2];
-                                if (animatedDrawable != ab9Var3) {
-                                    mhcVar.a.setAnimation(ab9Var3);
-                                    mhcVar.c0[2].J(49, false, false);
-                                }
-                                mhcVar.a.d();
-                                return;
-                            }
-                        }
-                        mhcVar.a.setAnimation(mhcVar.c0[4]);
-                        mhcVar.c0[4].P(false, 0.0f);
-                        mhcVar.a.d();
-                        return;
-                    } else if (b2 == 1) {
-                        try {
-                            mhcVar.c0[6].L((int) ((Math.min(1.0f, mhcVar.n.getLayout().getLineWidth(0) / mhcVar.n.getWidth()) * 142.0f) + 18.0f));
-                            mhcVar.a.d();
-                            return;
-                        } catch (Exception e) {
-                            zf4.g(e, true);
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
+            case 1:
+                EditTextBoldCursor editTextBoldCursor2 = thcVar.n;
+                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
+                    thcVar.n.requestFocus();
+                    bm.H3(thcVar.n);
+                    return;
+                }
+                return;
+            case 2:
+                vl6 vl6Var = thcVar.s;
+                if (vl6Var != null && vl6Var.getVisibility() == 0) {
+                    thcVar.s.f[0].requestFocus();
+                    return;
+                }
+                return;
+            case 3:
+                if (thcVar.d0 != null) {
+                    thcVar.G0(false);
+                    return;
+                }
+                return;
+            case 4:
+                thcVar.q0();
+                return;
+            case 5:
+                bm.g3(new lhc(thcVar, (byte) 7), 150L);
+                return;
+            case 6:
+                thcVar.J0();
+                return;
+            case 7:
+                zm2[] zm2VarArr = thcVar.s.f;
+                int length = zm2VarArr.length;
+                while (i < length) {
+                    zm2VarArr[i].B(0.0f);
+                    i++;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+        while (true) {
+            zm2[] zm2VarArr2 = thcVar.s.f;
+            if (i < zm2VarArr2.length) {
+                zm2VarArr2[i].B(0.0f);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

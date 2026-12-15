@@ -1,37 +1,78 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class lub extends FrameLayout {
-    public TextView a;
-    public kub b;
-    public TLRPC.TL_help_termsOfService c;
-    public int d;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class lub implements cy9, nv7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
+    public boolean d;
 
-    public final void a() {
-        kub kubVar = this.b;
-        int i = this.d;
-        e86 e86Var = (e86) kubVar;
-        e86Var.getClass();
-        wkc.h(i).a0 = null;
-        wkc.h(i).u(false);
-        LaunchActivity launchActivity = e86Var.a;
-        ArrayList arrayList = launchActivity.e0;
-        if (!arrayList.isEmpty()) {
-            ((e) o40.h(1, arrayList)).onResume();
-        }
-        launchActivity.B0.animate().alpha(0.0f).setDuration(150L).setInterpolator(bm.G).withEndAction(new d86(e86Var, (byte) 0)).start();
-        TLRPC.TL_help_acceptTermsOfService tL_help_acceptTermsOfService = new TLRPC.TL_help_acceptTermsOfService();
-        tL_help_acceptTermsOfService.id = this.c.id;
-        ConnectionsManager.getInstance(this.d).sendRequest(tL_help_acceptTermsOfService, new eh2((byte) 0));
+    public lub(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        rv7.f(i).a(this, rv7.W1);
     }
 
-    public void setDelegate(kub kubVar) {
-        this.b = kubVar;
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        jub jubVar = (jub) this.c.get(Long.valueOf(j));
+        if (!this.d && jubVar != null && !jubVar.e) {
+            e(jubVar);
+            jubVar.b = Math.max(jubVar.b, j2 + j3);
+            wf4.H(this.a).o(file.getAbsolutePath(), this.b, jubVar.b, 0L, null);
+        }
+    }
+
+    public final synchronized void b(long j, long j2, File file) {
+        jub jubVar = (jub) this.c.get(Long.valueOf(j));
+        if (!this.d && jubVar != null && !jubVar.e) {
+            e(jubVar);
+            jubVar.b = Math.max(jubVar.b, j2);
+            jubVar.c = j2;
+            wf4.H(this.a).o(file.getAbsolutePath(), this.b, jubVar.b, j2, null);
+        }
+    }
+
+    public final synchronized void c(long j) {
+        jub jubVar = (jub) this.c.remove(Long.valueOf(j));
+        if (jubVar == null) {
+            return;
+        }
+        jubVar.e = true;
+        if (jubVar.d) {
+            wf4.H(this.a).b(jubVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        rv7.f(this.a).n(this, rv7.W1);
+        if (z) {
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                jub jubVar = (jub) it.next();
+                if (jubVar.d && !jubVar.e) {
+                    wf4.H(this.a).b(jubVar.a.getAbsolutePath(), this.b);
+                }
+                it.remove();
+            }
+        }
+    }
+
+    @Override
+    public final synchronized void didReceivedNotification(int r4, int r5, java.lang.Object... r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lub.didReceivedNotification(int, int, java.lang.Object[]):void");
+    }
+
+    public final void e(jub jubVar) {
+        if (jubVar.d) {
+            return;
+        }
+        jubVar.d = true;
+        wf4.H(this.a).i0(jubVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

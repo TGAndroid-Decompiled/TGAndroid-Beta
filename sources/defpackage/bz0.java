@@ -19,18 +19,18 @@ public final class bz0 extends Dialog {
     public boolean e;
 
     public bz0(mz0 mz0Var) {
-        super(mz0Var.mo22d().getContext(), 2131755352);
+        super(mz0Var.mo23d().getContext(), 2131755352);
         Paint paint = new Paint(1);
         this.d = paint;
         this.a = mz0Var;
-        nz0 mo22d = mz0Var.mo22d();
+        nz0 mo23d = mz0Var.mo23d();
         zy0 zy0Var = new zy0(this, getContext());
         this.c = zy0Var;
-        paint.setColor(vxb.v0(null, vxb.U6, false));
-        az0 az0Var = new az0(mo22d);
+        paint.setColor(cyb.v0(null, cyb.U6, false));
+        az0 az0Var = new az0(mo23d);
         this.b = az0Var;
         setContentView(az0Var, new ViewGroup.LayoutParams(-1, -1));
-        az0Var.addView(zy0Var, x2f.e(-1, -2, 80));
+        az0Var.addView(zy0Var, h3f.e(-1, -2, 80));
         az0Var.setClipToPadding(false);
     }
 
@@ -43,7 +43,7 @@ public final class bz0 extends Dialog {
                     az0 az0Var = bz0Var.b;
                     View view = (View) az0Var.a;
                     bm.E2(view);
-                    az0Var.addView(view, x2f.e(-1, -1, 119));
+                    az0Var.addView(view, h3f.e(-1, -1, 119));
                 }
             }
         }
@@ -68,7 +68,7 @@ public final class bz0 extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 

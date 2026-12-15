@@ -1,17 +1,10 @@
 package defpackage;
-public final class w9e implements cz7 {
-    public static final w9e a = new Object();
+public final class w9e {
+    public final nyd a;
+    public final x9e b;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public w9e(nyd nydVar, String str, Object[] objArr) {
+        this.a = nydVar;
+        this.b = new x9e(nydVar.getClass(), str, objArr);
     }
 }

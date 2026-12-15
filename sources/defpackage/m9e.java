@@ -1,10 +1,17 @@
 package defpackage;
-public final class m9e {
-    public final dyd a;
-    public final n9e b;
+public final class m9e implements fz7 {
+    public static final m9e a = new Object();
 
-    public m9e(dyd dydVar, String str, Object[] objArr) {
-        this.a = dydVar;
-        this.b = new n9e(dydVar.getClass(), str, objArr);
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

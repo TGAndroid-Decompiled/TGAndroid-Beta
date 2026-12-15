@@ -1,108 +1,148 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
+import android.view.KeyEvent;
 import android.view.View;
-public final class p3c extends View implements lo4 {
-    public final Drawable a;
-    public final int b;
-    public Bitmap c;
-    public final Paint d;
-    public final Paint e;
-    public float f;
-    public final gn h;
-    private final Path n;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class p3c extends FrameLayout {
+    public final byte a;
+    public final s3c b;
 
-    public p3c(Activity activity) {
+    public p3c(s3c s3cVar, Activity activity, byte b) {
         super(activity);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(3);
-        this.e = paint2;
-        this.h = new gn(this, 0L, 350L, f73.h);
-        this.n = new Path();
-        this.a = activity.getResources().getDrawable(2131231749).mutate();
-        this.b = 2131231748;
-        paint.setColor(-1);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        this.a = b;
+        this.b = s3cVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.c == null) {
-            this.c = BitmapFactory.decodeResource(getResources(), this.b);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Bitmap bitmap = this.c;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.c = null;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.h.e(false, this.f);
-        Drawable drawable = this.a;
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        Rect rect = bm.Q;
-        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
-        if (e <= 0.0f) {
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-        } else if (e < 1.0f) {
-            canvas.save();
-            this.n.rewind();
-            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, bm.M(16.0f) * e, Path.Direction.CW);
-            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-            canvas.restore();
-        }
-        if (e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, bm.M(16.0f) * e, this.d);
-            canvas.save();
-            Bitmap bitmap = this.c;
-            if (bitmap != null) {
-                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
-            }
-            canvas.restore();
-            canvas.restore();
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        yd2 yd2Var;
+        switch (this.a) {
+            case 0:
+                s3c s3cVar = this.b;
+                if (s3cVar.y > 0.0f && s3cVar.w != null) {
+                    s3cVar.x.reset();
+                    float width = getWidth() / s3cVar.r.getWidth();
+                    s3cVar.x.postScale(width, width);
+                    s3cVar.s.setLocalMatrix(s3cVar.x);
+                    s3cVar.w.setAlpha((int) (s3cVar.y * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), s3cVar.w);
+                } else {
+                    canvas2 = canvas;
+                }
+                if (s3cVar.O && (yd2Var = s3cVar.L) != null) {
+                    yd2Var.f6 = s3cVar.P;
+                    yd2Var.invalidate();
+                    s3cVar.O = false;
+                }
+                super.dispatchDraw(canvas2);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public void setInvert(float f) {
-        this.a.setColorFilter(new PorterDuffColorFilter(hp2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        this.d.setColor(hp2.f(f, -1, -16777216));
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
+                    this.b.b(true);
+                    return true;
+                }
+                return super.dispatchKeyEventPreIme(keyEvent);
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
+        }
     }
 
-    public void setValue(boolean z) {
-        float f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 1:
+                s3c s3cVar = this.b;
+                if (view != s3cVar.K && view != s3cVar.J) {
+                    return super.drawChild(canvas, view, j);
+                }
+                canvas.save();
+                canvas.clipRect(0.0f, bm.U1(s3cVar.M, 0.0f, s3cVar.y), getWidth(), bm.U1(s3cVar.N, getHeight(), s3cVar.y));
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        this.f = f;
-        invalidate();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                this.b.d();
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 2:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                s3c s3cVar = this.b;
+                s3cVar.e();
+                for (int i3 = 0; i3 < getChildCount(); i3++) {
+                    View childAt = getChildAt(i3);
+                    ViewGroup viewGroup = s3cVar.T;
+                    if (childAt == viewGroup) {
+                        float f = s3cVar.U;
+                        if (f > 0.0f) {
+                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                        }
+                    }
+                    ViewGroup viewGroup2 = s3cVar.R;
+                    if (childAt == viewGroup2) {
+                        float f2 = s3cVar.S;
+                        if (f2 > 0.0f) {
+                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                        }
+                    }
+                    jd9 jd9Var = s3cVar.Q;
+                    if (childAt == jd9Var) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(jd9Var.getTotalWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+                    }
+                }
+                setMeasuredDimension(size, size2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                s3c s3cVar = this.b;
+                em0.d(s3cVar.F, s3cVar.b);
+                s3cVar.G.d();
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
     }
 }

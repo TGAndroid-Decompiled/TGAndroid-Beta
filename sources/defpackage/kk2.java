@@ -28,13 +28,13 @@ public final class kk2 implements ValueAnimator.AnimatorUpdateListener {
                 ok2Var.invalidateSelf();
                 return;
             case 1:
-                pdb pdbVar = (pdb) obj2;
-                pdbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pdbVar.invalidate();
-                ((r3a) obj).invalidate();
+                sdb sdbVar = (sdb) obj2;
+                sdbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sdbVar.invalidate();
+                ((u3a) obj).invalidate();
                 return;
             default:
-                ((vsc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((dtc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

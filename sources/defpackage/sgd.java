@@ -1,19 +1,29 @@
 package defpackage;
+public final class sgd extends ghd {
+    public final byte b = 0;
+    public final Object c;
 
-import java.lang.ref.WeakReference;
-public final class sgd extends qef {
-    public final WeakReference a;
-
-    public sgd(tgd tgdVar) {
-        this.a = new WeakReference(tgdVar);
+    public sgd(tgd tgdVar, tgd tgdVar2) {
+        super(tgdVar2);
+        this.c = tgdVar;
     }
 
     @Override
     public final void a() {
-        tgd tgdVar = (tgd) this.a.get();
-        if (tgdVar == null) {
-            return;
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((tgd) obj).J0(1);
+                return;
+            default:
+                ((ph0) obj).a(new mv2(16, null, null));
+                return;
         }
-        tgdVar.j();
+    }
+
+    public sgd(wgd wgdVar, fhd fhdVar, ph0 ph0Var) {
+        super(fhdVar);
+        this.c = ph0Var;
     }
 }

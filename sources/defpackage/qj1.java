@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
-public final class qj1 extends jx3 {
+public final class qj1 extends lx3 {
     public final byte d0;
 
-    public qj1(Context context, jwa jwaVar, e eVar, int i, boolean z, rxb rxbVar, byte b) {
-        super(context, jwaVar, eVar, i, z, rxbVar);
+    public qj1(Context context, mwa mwaVar, e eVar, int i, boolean z, yxb yxbVar, byte b) {
+        super(context, mwaVar, eVar, i, z, yxbVar);
         this.d0 = b;
     }
 

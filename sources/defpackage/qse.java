@@ -1,17 +1,13 @@
 package defpackage;
-public final class qse implements cz7 {
-    public static final qse a = new Object();
 
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class qse {
+    public static void a(ca3 ca3Var) {
+        if (ca3Var != null) {
+            try {
+                ca3Var.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -23,13 +23,13 @@ public final class ox0 implements Runnable {
     public final void run() {
         File Q0;
         boolean z;
-        kbd kbdVar;
+        tbd tbdVar;
         byte b = this.a;
         boolean z2 = true;
         int i = this.b;
         switch (b) {
             case 0:
-                my6.d0(i).H0(false, true, null);
+                py6.d0(i).H0(false, true, null);
                 return;
             case 1:
                 ConnectionsManager.lambda$onUpdate$13(i);
@@ -42,10 +42,10 @@ public final class ox0 implements Runnable {
                 return;
             case 4:
                 try {
-                    wl7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
+                    zl7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 5:
@@ -53,16 +53,16 @@ public final class ox0 implements Runnable {
                 a.F = true;
                 a.H = 0L;
                 if (VoIPService.getSharedInstance() == null) {
-                    ij7.s1(i).c4 = false;
+                    lj7.s1(i).c4 = false;
                     return;
                 }
                 return;
             case 6:
-                ov7.f(i).k(29, new Object[0]);
+                rv7.f(i).k(29, new Object[0]);
                 return;
             case 7:
                 int i2 = NotificationRepeat.a;
-                mx7.l0.b(new ax7(mx7.n(i), (byte) 1));
+                px7.l0.b(new dx7(px7.n(i), (byte) 1));
                 return;
             case 8:
                 OpusDred.lambda$prefetch$5(i);
@@ -87,50 +87,50 @@ public final class ox0 implements Runnable {
                 try {
                     Q0 = bm.Q0();
                 } catch (Throwable th) {
-                    zf4.g(th, true);
+                    bg4.g(th, true);
                 }
                 if (Q0 != null) {
                     Utilities.clearDir(Q0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = ij7.e1().edit();
-                    edit.putInt("lastLogsCheckTime", doa.H);
+                    SharedPreferences.Editor edit = lj7.e1().edit();
+                    edit.putInt("lastLogsCheckTime", goa.H);
                     edit.apply();
                     return;
                 }
                 return;
             case 15:
-                my6.d0(i).D(5);
+                py6.d0(i).D(5);
                 return;
             case 16:
-                boolean z3 = doa.a;
+                boolean z3 = goa.a;
                 if (i == 1) {
                     z = true;
                 } else {
                     z = false;
                 }
-                doa.C0 = z;
+                goa.C0 = z;
                 if (i != 2) {
                     z2 = false;
                 }
-                doa.D0 = z2;
-                ij7.e1().edit().putBoolean("compactMode", doa.C0).putBoolean("agentBubbles", doa.D0).apply();
-                vxb.j(false, false);
-                ov7.e().k(282, new Object[0]);
+                goa.D0 = z2;
+                lj7.e1().edit().putBoolean("compactMode", goa.C0).putBoolean("agentBubbles", goa.D0).apply();
+                cyb.j(false, false);
+                rv7.e().k(282, new Object[0]);
                 return;
             case 17:
                 String q = ds1.q(i, "/");
-                ebd.y(q, ebd.b.keySet());
-                ebd.y(q, ebd.c.keySet());
-                ebd.y(q, ebd.d.keySet());
+                nbd.y(q, nbd.b.keySet());
+                nbd.y(q, nbd.c.keySet());
+                nbd.y(q, nbd.d.keySet());
                 return;
             default:
-                ebd.y(i + "/", ebd.b.keySet());
-                for (bbd bbdVar : ebd.a.values()) {
-                    if (bbdVar.b == i && bbdVar.x.isEmpty() && (kbdVar = bbdVar.v) != null) {
-                        kbdVar.n();
-                        kbdVar.f = null;
-                        kbdVar.h = 0;
-                        kbdVar.j = 0;
-                        kbdVar.k = false;
+                nbd.y(i + "/", nbd.b.keySet());
+                for (kbd kbdVar : nbd.a.values()) {
+                    if (kbdVar.b == i && kbdVar.x.isEmpty() && (tbdVar = kbdVar.v) != null) {
+                        tbdVar.n();
+                        tbdVar.f = null;
+                        tbdVar.h = 0;
+                        tbdVar.j = 0;
+                        tbdVar.k = false;
                     }
                 }
                 return;

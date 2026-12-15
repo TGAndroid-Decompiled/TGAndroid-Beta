@@ -3,12 +3,12 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-public final class do2 extends oo4 {
+public final class do2 extends qo4 {
     public static int W;
     public final byte V;
 
-    public do2(Context context, rxb rxbVar, byte b) {
-        super(context, rxbVar);
+    public do2(Context context, yxb yxbVar, byte b) {
+        super(context, yxbVar);
         this.V = b;
     }
 
@@ -44,7 +44,7 @@ public final class do2 extends oo4 {
                     int i4 = 0;
                     while (i3 < viewGroup.getChildCount()) {
                         View childAt = viewGroup.getChildAt(i3);
-                        if ((childAt instanceof s2d) && childAt.getMeasuredHeight() > 0) {
+                        if ((childAt instanceof b3d) && childAt.getMeasuredHeight() > 0) {
                             i4 = Math.max(i4, childAt.getMeasuredHeight());
                         }
                         i3++;

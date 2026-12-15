@@ -1,39 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
-public class p74 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
+public enum p74 implements Parcelable {
+    NOT_SUPPORTED_ERR(9),
+    INVALID_STATE_ERR(11),
+    SECURITY_ERR(18),
+    NETWORK_ERR(19),
+    ABORT_ERR(20),
+    TIMEOUT_ERR(23),
+    ENCODING_ERR(27),
+    UNKNOWN_ERR(28),
+    CONSTRAINT_ERR(29),
+    DATA_ERR(30),
+    NOT_ALLOWED_ERR(35),
+    ATTESTATION_NOT_PRIVATE_ERR(36);
+    
+    public static final Parcelable.Creator<p74> CREATOR = new nvf((byte) 7);
+    public final byte a;
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    p74(int i) {
+        this.a = i;
+    }
+
+    public static p74 a(int i) {
+        p74[] values;
+        for (p74 p74Var : values()) {
+            if (i == p74Var.a) {
+                return p74Var;
+            }
         }
+        Locale locale = Locale.US;
+        throw new Exception(io4.n(i, "Error code ", " is not supported"));
     }
 
     @Override
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog == null) {
-            setShowsDialog(false);
-            AlertDialog alertDialog2 = this.c;
-            if (alertDialog2 == null) {
-                Activity activity = getActivity();
-                z6f.h(activity);
-                AlertDialog create = new AlertDialog.Builder(activity).create();
-                this.c = create;
-                return create;
-            }
-            return alertDialog2;
-        }
-        return alertDialog;
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

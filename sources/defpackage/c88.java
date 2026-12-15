@@ -1,108 +1,85 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class c88 implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final o98 b;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class c88 implements a53 {
+    public final do6 a;
+    public final Context b;
+    public final int c;
 
-    public c88(o98 o98Var, byte b) {
-        this.a = b;
-        this.b = o98Var;
+    public c88(do6 do6Var, Context context, int i) {
+        this.a = do6Var;
+        this.b = context;
+        this.c = i;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        o98 o98Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 5) {
-                    o98Var.Z[2].requestFocus();
-                    return true;
-                } else if (i != 6) {
-                    return false;
-                } else {
-                    o98Var.M.callOnClick();
-                    return true;
+    public final void M(Object obj) {
+        oz4 oz4Var = (oz4) obj;
+        boolean z = oz4Var instanceof vu7;
+        do6 do6Var = this.a;
+        if (z) {
+            do6Var.a(0L, null, "EMPTY");
+        } else if (oz4Var instanceof lz4) {
+            do6Var.a(0L, null, "CANCELLED");
+        } else if (oz4Var instanceof pz4) {
+            do6Var.a(0L, null, "CANCELLED");
+        } else if (oz4Var != null) {
+            do6Var.a(0L, null, oz4Var.getMessage());
+        }
+    }
+
+    @Override
+    public final void onResult(Object obj) {
+        final do6 do6Var = this.a;
+        x43 x43Var = ((rz4) obj).a;
+        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
+        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
+        try {
+            JSONObject jSONObject = new JSONObject(((Bundle) x43Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
+            finishpasskeylogin.credential.id = jSONObject.getString("id");
+            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
+            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
+            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
+            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+            inputpasskeyresponselogin.client_data = tL_dataJSON;
+            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
+            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
+            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
+            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
+            inputpasskeyresponselogin.user_handle = str;
+            int parseInt = Integer.parseInt(str.split(":")[0]);
+            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
+            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
+            de deVar = new de(3, null, this.b);
+            deVar.r(500L);
+            int i = this.c;
+            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
+                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
+                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
+                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
+                finishpasskeylogin.flags |= 1;
+                finishpasskeylogin.from_dc_id = currentDatacenterId;
+                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+            }
+            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new tc((byte) 0), new yz4(deVar, do6Var, parseLong, (byte) 4), parseInt, 72);
+            final int i2 = this.c;
+            deVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public final void onCancel(DialogInterface dialogInterface) {
+                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
+                    do6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
                 }
-            case 1:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr = o98Var.Z;
-                if (intValue >= editTextBoldCursorArr.length) {
-                    return true;
-                }
-                boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr2 = o98Var.Z;
-                if (isFocusable) {
-                    editTextBoldCursorArr2[intValue].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                bm.w1(textView);
-                return true;
-            case 2:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr3 = o98Var.b0;
-                if (intValue2 >= editTextBoldCursorArr3.length) {
-                    return true;
-                }
-                boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr4 = o98Var.b0;
-                if (isFocusable2) {
-                    editTextBoldCursorArr4[intValue2].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                bm.w1(textView);
-                return true;
-            case 3:
-                if (i != 6 && i != 5) {
-                    return false;
-                }
-                o98Var.M.callOnClick();
-                return true;
-            case 4:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr5 = o98Var.Z;
-                if (intValue3 >= editTextBoldCursorArr5.length) {
-                    return true;
-                }
-                boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr6 = o98Var.Z;
-                if (isFocusable3) {
-                    editTextBoldCursorArr6[intValue3].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                bm.w1(textView);
-                return true;
-            case 5:
-                if (i != 5 && i != 6) {
-                    return false;
-                }
-                o98Var.M.callOnClick();
-                return true;
-            default:
-                if (i != 6 && i != 5) {
-                    return false;
-                }
-                o98Var.M.callOnClick();
-                return true;
+            });
+        } catch (Exception e) {
+            bg4.g(e, true);
+            do6Var.a(0L, null, e.getMessage());
         }
     }
 }

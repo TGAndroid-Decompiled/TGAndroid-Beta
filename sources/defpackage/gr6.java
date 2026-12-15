@@ -1,19 +1,15 @@
 package defpackage;
+public final class gr6 implements cw4 {
+    public final wl4 a;
+    public final Object b;
 
-import java.util.Map;
-public final class gr6 implements aw4 {
-    public final ir6 a;
-
-    public gr6(ir6 ir6Var) {
-        this.a = ir6Var;
+    public gr6(wl4 wl4Var, Object obj) {
+        this.a = wl4Var;
+        this.b = obj;
     }
 
     @Override
     public final Object apply(Object obj) {
-        Map.Entry entry = (Map.Entry) obj;
-        ir6 ir6Var = this.a;
-        ir6Var.getClass();
-        entry.getClass();
-        return new fr6(entry, ir6Var);
+        return ((cw4) this.a.b).apply(obj);
     }
 }

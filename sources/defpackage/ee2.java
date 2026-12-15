@@ -34,10 +34,10 @@ public final class ee2 {
     public Drawable h;
     public int i;
     public s03 j;
-    public rq8 k;
-    public np8 l;
-    public dq8 m;
-    public dq8 n;
+    public uq8 k;
+    public qp8 l;
+    public gq8 m;
+    public gq8 n;
     public int o;
     public int p;
     public int q;
@@ -79,9 +79,9 @@ public final class ee2 {
         boolean z3;
         boolean z4;
         yd2 yd2Var = this.a;
-        xa7 xa7Var = yd2Var.T5;
-        if (xa7Var != null) {
-            TLRPC.MessageMedia n1 = xa7.n1(xa7Var);
+        ab7 ab7Var = yd2Var.T5;
+        if (ab7Var != null) {
+            TLRPC.MessageMedia n1 = ab7.n1(ab7Var);
             if (n1 instanceof TLRPC.TL_messageMediaPoll) {
                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) n1;
                 byte b = 0;
@@ -113,35 +113,35 @@ public final class ee2 {
                 boolean z6 = poll.public_voters;
                 CharSequence charSequence = null;
                 if (this.t) {
-                    charSequence = fi6.M0(2131746819, null);
+                    charSequence = hi6.M0(2131746819, null);
                     b = 84;
                 } else if (z3 && (!poll.multiple_choice || !z4 || !z2)) {
                     if (!z6) {
-                        if (xa7Var.M0) {
-                            charSequence = bm.I2(fi6.M0(2131746753, null), false, -bm.M(2.6666667f), 0.0f, 1.0f, 2131232251);
+                        if (ab7Var.M0) {
+                            charSequence = bm.I2(hi6.M0(2131746753, null), false, -bm.M(2.6666667f), 0.0f, 1.0f, 2131232251);
                             b = 82;
                         } else {
-                            charSequence = bm.G2(fi6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
+                            charSequence = bm.G2(hi6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
                             b = 81;
                         }
                     } else {
-                        charSequence = fi6.a0(null, null, 2131746747, Integer.valueOf(pollResults.total_voters));
+                        charSequence = hi6.a0(null, null, 2131746747, Integer.valueOf(pollResults.total_voters));
                         b = 80;
                     }
                 } else if (poll.multiple_choice && z4) {
-                    charSequence = fi6.M0(2131746798, null);
+                    charSequence = hi6.M0(2131746798, null);
                     b = 83;
                 } else if (!yd2Var.m6 && z6 && ((z5 && (!this.v || this.w)) || (yd2Var.a5 && pollResults.total_voters != 0))) {
-                    charSequence = fi6.a0(null, null, 2131746747, Integer.valueOf(pollResults.total_voters));
+                    charSequence = hi6.a0(null, null, 2131746747, Integer.valueOf(pollResults.total_voters));
                     b = 80;
                 }
                 if (b != 0) {
                     if (this.k == null) {
-                        rq8 rq8Var = new rq8(yd2Var, yd2Var.ic);
-                        this.k = rq8Var;
-                        rq8Var.setCallback(yd2Var);
-                        rq8Var.a.setCallback(yd2Var);
-                        rq8Var.d.setCallback(yd2Var);
+                        uq8 uq8Var = new uq8(yd2Var, yd2Var.ic);
+                        this.k = uq8Var;
+                        uq8Var.setCallback(yd2Var);
+                        uq8Var.a.setCallback(yd2Var);
+                        uq8Var.d.setCallback(yd2Var);
                     }
                     yd2Var.z2 = charSequence;
                     this.k.d.t(charSequence, z, true);
@@ -159,17 +159,17 @@ public final class ee2 {
     }
 
     public final boolean d(MotionEvent motionEvent) {
-        dq8 dq8Var;
-        dq8 dq8Var2;
+        gq8 gq8Var;
+        gq8 gq8Var2;
         yd2 yd2Var = this.a;
-        xa7 xa7Var = yd2Var.T5;
-        if (xa7Var != null && xa7Var.D == 17 && !xa7Var.p4()) {
+        ab7 ab7Var = yd2Var.T5;
+        if (ab7Var != null && ab7Var.D == 17 && !ab7Var.p4()) {
             int action = motionEvent.getAction();
             int x = (int) motionEvent.getX();
             int O1 = (int) yd2Var.O1(motionEvent);
-            dq8 dq8Var3 = this.m;
-            if (dq8Var3 != null) {
-                if (dq8Var3.Y && dq8Var3.a.f && dq8Var3.L.e(x - dq8Var3.M, O1 - dq8Var3.N, action)) {
+            gq8 gq8Var3 = this.m;
+            if (gq8Var3 != null) {
+                if (gq8Var3.Y && gq8Var3.a.f && gq8Var3.L.e(x - gq8Var3.M, O1 - gq8Var3.N, action)) {
                     if (action == 0) {
                         yd2Var.getParent().requestDisallowInterceptTouchEvent(true);
                     }
@@ -177,15 +177,15 @@ public final class ee2 {
                     yd2Var.invalidate();
                     return true;
                 }
-                dq8 dq8Var4 = this.m;
-                if ((dq8Var4.Y || dq8Var4.X) && dq8Var4.k(x, O1, action)) {
+                gq8 gq8Var4 = this.m;
+                if ((gq8Var4.Y || gq8Var4.X) && gq8Var4.k(x, O1, action)) {
                     yd2Var.g1 = true;
                     yd2Var.invalidate();
                     return true;
                 }
             }
-            if (yd2Var.T5.L0 && (dq8Var2 = this.n) != null) {
-                if (dq8Var2.Y && dq8Var2.a.f && dq8Var2.L.e(x - dq8Var2.M, O1 - dq8Var2.N, action)) {
+            if (yd2Var.T5.L0 && (gq8Var2 = this.n) != null) {
+                if (gq8Var2.Y && gq8Var2.a.f && gq8Var2.L.e(x - gq8Var2.M, O1 - gq8Var2.N, action)) {
                     if (action == 0) {
                         yd2Var.getParent().requestDisallowInterceptTouchEvent(true);
                     }
@@ -193,8 +193,8 @@ public final class ee2 {
                     yd2Var.invalidate();
                     return true;
                 }
-                dq8 dq8Var5 = this.n;
-                if ((dq8Var5.Y || dq8Var5.X) && dq8Var5.k(x, O1, action)) {
+                gq8 gq8Var5 = this.n;
+                if ((gq8Var5.Y || gq8Var5.X) && gq8Var5.k(x, O1, action)) {
                     yd2Var.g1 = true;
                     yd2Var.invalidate();
                     return true;
@@ -202,12 +202,12 @@ public final class ee2 {
             }
             if (action == 0) {
                 this.G = (byte) -1;
-                dq8 dq8Var6 = this.m;
-                if (dq8Var6 != null && dq8Var6.T && dq8Var6.getBounds().contains(x, O1)) {
+                gq8 gq8Var6 = this.m;
+                if (gq8Var6 != null && gq8Var6.T && gq8Var6.getBounds().contains(x, O1)) {
                     this.G = (byte) -2;
                     yd2Var.invalidate();
                     return true;
-                } else if (yd2Var.T5.L0 && (dq8Var = this.n) != null && dq8Var.T && dq8Var.getBounds().contains(x, O1)) {
+                } else if (yd2Var.T5.L0 && (gq8Var = this.n) != null && gq8Var.T && gq8Var.getBounds().contains(x, O1)) {
                     this.G = (byte) -3;
                     yd2Var.invalidate();
                     return true;
@@ -220,17 +220,17 @@ public final class ee2 {
                 yd2Var.playSoundEffect(0);
                 byte b = this.G;
                 if (b == -2) {
-                    dq8 dq8Var7 = this.m;
-                    ImageReceiver imageReceiver = dq8Var7.b;
-                    TLRPC.MessageMedia messageMedia = dq8Var7.U;
+                    gq8 gq8Var7 = this.m;
+                    ImageReceiver imageReceiver = gq8Var7.b;
+                    TLRPC.MessageMedia messageMedia = gq8Var7.U;
                     sd2 sd2Var = yd2Var.kb;
                     if (sd2Var != null) {
                         sd2Var.t(yd2Var, null, messageMedia, -2);
                     }
                 } else if (b == -3) {
-                    dq8 dq8Var8 = this.n;
-                    ImageReceiver imageReceiver2 = dq8Var8.b;
-                    TLRPC.MessageMedia messageMedia2 = dq8Var8.U;
+                    gq8 gq8Var8 = this.n;
+                    ImageReceiver imageReceiver2 = gq8Var8.b;
+                    TLRPC.MessageMedia messageMedia2 = gq8Var8.U;
                     sd2 sd2Var2 = yd2Var.kb;
                     if (sd2Var2 != null) {
                         sd2Var2.t(yd2Var, null, messageMedia2, -3);
@@ -259,19 +259,19 @@ public final class ee2 {
                 ((xd2) arrayList.get(i)).w.setState(StateSet.NOTHING);
             }
         }
-        np8 np8Var = this.l;
-        if (np8Var != null) {
-            np8Var.a.setState(StateSet.NOTHING);
+        qp8 qp8Var = this.l;
+        if (qp8Var != null) {
+            qp8Var.a.setState(StateSet.NOTHING);
         }
     }
 
-    public final void i(defpackage.xa7 r59, boolean r60) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ee2.i(xa7, boolean):void");
+    public final void i(defpackage.ab7 r59, boolean r60) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ee2.i(ab7, boolean):void");
     }
 
     public final void j(long j) {
         ud0 ud0Var;
-        xa7 xa7Var;
+        ab7 ab7Var;
         float f;
         yd2 yd2Var = this.a;
         ArrayList arrayList = yd2Var.T4;
@@ -306,7 +306,7 @@ public final class ee2 {
             }
             yd2Var.invalidate();
         }
-        if (yd2Var.u5 && ((xa7Var = yd2Var.T5) == null || !xa7Var.L0)) {
+        if (yd2Var.u5 && ((ab7Var = yd2Var.T5) == null || !ab7Var.L0)) {
             float f3 = yd2Var.v5;
             if (f3 < 1.0f) {
                 float f4 = (((float) j) / 180.0f) + f3;

@@ -1,41 +1,54 @@
 package defpackage;
-public final class bmf extends buf {
-    private static final fuf zzb = new Object();
-    private static final bmf zzd;
-    private int zze;
-    private boolean zzg;
-    private boolean zzh;
-    private oqf zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zzf = "";
-    private euf zzk = cuf.d;
 
-    static {
-        bmf bmfVar = new bmf();
-        zzd = bmfVar;
-        buf.e(bmf.class, bmfVar);
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class bmf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int indexOf;
+        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i2, indexOf);
+            sb.append(b(objArr[i]));
+            i2 = indexOf + 2;
+            i++;
+        }
+        sb.append((CharSequence) str, i2, str.length());
+        if (i < length) {
+            String str2 = " [";
+            while (i < objArr.length) {
+                sb.append(str2);
+                sb.append(b(objArr[i]));
+                i++;
+                str2 = ", ";
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new auf(zzd);
-                }
-                return new bmf();
-            }
-            return new yvf(zzd, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဉ\u0003\u0004ဇ\u0004\u0005ࠬ\u0006ဇ\u0002\u0007ဂ\u0005\bဂ\u0006", new Object[]{"zze", "zzf", "zzg", "zzi", "zzj", "zzk", en7.y, "zzh", "zzl", "zzm"});
+    public static String b(Object obj) {
+        if (obj == null) {
+            return "null";
         }
-        return (byte) 1;
+        try {
+            return obj.toString();
+        } catch (Exception e) {
+            String name = obj.getClass().getName();
+            String hexString = Integer.toHexString(System.identityHashCode(obj));
+            String o = d37.o(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
+            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
+            String name2 = e.getClass().getName();
+            StringBuilder sb = new StringBuilder(o.length() + 8 + name2.length() + 1);
+            d37.u(sb, "<", o, " threw ", name2);
+            sb.append(">");
+            return sb.toString();
+        }
     }
 }

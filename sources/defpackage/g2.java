@@ -1,13 +1,13 @@
 package defpackage;
 public final class g2 extends rz2 {
-    public a1a a;
+    public d1a a;
     public Object b;
-    public final uz8 c;
+    public final zz8 c;
     public int d;
 
-    public g2(uz8 uz8Var, qz2 qz2Var) {
+    public g2(zz8 zz8Var, qz2 qz2Var) {
         super(qz2Var);
-        this.c = uz8Var;
+        this.c = zz8Var;
     }
 
     @Override

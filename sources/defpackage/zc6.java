@@ -1,27 +1,39 @@
 package defpackage;
-public final class zc6 implements Runnable {
-    public final byte a;
-    public final ad6 b;
-    public final ed6 c;
 
-    public zc6(ad6 ad6Var, ed6 ed6Var, byte b) {
-        this.a = b;
-        this.b = ad6Var;
-        this.c = ed6Var;
-    }
+import java.util.ArrayList;
+public final class zc6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ed6 ed6Var = this.c;
-        ad6 ad6Var = this.b;
-        switch (b) {
-            case 0:
-                ad6Var.l(ed6Var, false);
-                return;
-            default:
-                ad6Var.l(ed6Var, false);
-                return;
+    public final void a() {
+        String str;
+        if (!this.i) {
+            return;
         }
+        String a = t74.a(this.f);
+        StringBuilder sb = this.h;
+        if (sb != null) {
+            str = t74.a(sb.toString());
+        } else {
+            str = null;
+        }
+        String str2 = this.e;
+        ?? rp6Var = new rp6();
+        rp6Var.g = str2;
+        rp6Var.h = a;
+        rp6Var.i = str;
+        this.c.add(rp6Var);
+        this.d = null;
+        this.i = false;
+        this.e = null;
+        this.f = null;
+        this.h = null;
     }
 }

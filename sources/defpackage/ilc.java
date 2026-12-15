@@ -1,9 +1,14 @@
 package defpackage;
-public final class ilc {
-    public final long a;
-    public final long b = System.currentTimeMillis();
 
-    public ilc(long j) {
-        this.a = j;
+import java.util.ArrayList;
+public final class ilc {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+
+    public ilc(int i) {
+        this.a = i;
     }
 }

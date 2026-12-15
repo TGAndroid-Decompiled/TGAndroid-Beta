@@ -1,8 +1,14 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Matrix;
-public interface e55 {
-    long e();
+public final class e55 extends BitmapShader {
+    public final Bitmap a;
+    public final f55 b;
+    public final Matrix c;
 
-    void m(int i, int i2, float f, float f2, Matrix matrix);
+    public e55(android.graphics.Bitmap r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e55.<init>(android.graphics.Bitmap):void");
+    }
 }

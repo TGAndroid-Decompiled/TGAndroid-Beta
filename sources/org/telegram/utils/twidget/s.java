@@ -1,7 +1,7 @@
 package org.telegram.utils.twidget;
 
 import android.os.SystemClock;
-public final class s implements gbd {
+public final class s implements pbd {
     public final byte a;
     public final w b;
     public final byte[] c;
@@ -32,11 +32,11 @@ public final class s implements gbd {
                             wVar.f = min - 1.0d;
                             wVar.b.signal(i, b);
                         } else {
-                            irb.b("Widget engine: too many signals");
+                            prb.b("Widget engine: too many signals");
                         }
                     }
                 } else {
-                    ei6.j("Signal too long");
+                    gi6.j("Signal too long");
                 }
                 return null;
             default:
@@ -46,7 +46,7 @@ public final class s implements gbd {
                 if (bArr2 != null && bArr2.length <= 262144) {
                     return Float.valueOf(wVar2.b.textWidth(i2, bArr2));
                 }
-                ei6.j("Text too long");
+                gi6.j("Text too long");
                 return null;
         }
     }

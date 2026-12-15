@@ -1,78 +1,162 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class cra implements l4a, bq6 {
-    public final era a;
+import org.telegram.ui.ActionBar.e;
+public final class cra extends cg9 {
+    public final Context c;
+    public TLRPC.ChatFull d;
+    public ArrayList e;
+    public final qsa f;
 
-    public cra(era eraVar) {
-        this.a = eraVar;
+    public cra(qsa qsaVar, Context context) {
+        this.f = qsaVar;
+        this.c = context;
     }
 
     @Override
-    public final ro6 S0() {
-        return null;
-    }
-
-    @Override
-    public final boolean T1(int i) {
+    public final boolean D(eh9 eh9Var) {
         return true;
     }
 
     @Override
-    public final boolean d(cq6 cq6Var, boolean z) {
-        int intValue = ((Integer) cq6Var.getTag()).intValue();
-        era eraVar = this.a;
-        TLObject E = eraVar.E(intValue);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-            TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-            tL_chatChannelParticipant.channelParticipant = channelParticipant;
-            tL_chatChannelParticipant.user_id = xa7.C1(channelParticipant.peer);
-            tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-            tL_chatChannelParticipant.date = channelParticipant.date;
-            return eraVar.s.G1.g(tL_chatChannelParticipant, true, !z, cq6Var);
+    public final int b() {
+        TLRPC.ChatFull chatFull = this.d;
+        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
+            return 1;
         }
-        return false;
+        TLRPC.ChatFull chatFull2 = this.d;
+        if (chatFull2 != null) {
+            return chatFull2.participants.participants.size();
+        }
+        return 0;
     }
 
     @Override
-    public final void s(int i) {
-        era eraVar = this.a;
-        eraVar.f();
-        if (i == 1) {
-            int i2 = eraVar.r - 1;
-            eraVar.r = i2;
-            if (i2 == 0) {
-                int i3 = 0;
-                while (true) {
-                    nsa nsaVar = eraVar.s;
-                    gra[] graVarArr = nsaVar.n0;
-                    if (i3 < graVarArr.length) {
-                        gra graVar = graVarArr[i3];
-                        if (graVar.F == 7) {
-                            if (eraVar.h == 0) {
-                                graVar.w.e(false, true);
-                            } else {
-                                nsaVar.j(graVar.h, 0, null);
-                            }
+    public final int d(int i) {
+        TLRPC.ChatFull chatFull = this.d;
+        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
+            return 20;
+        }
+        return 21;
+    }
+
+    @Override
+    public final void t(eh9 eh9Var, int i) {
+        TLRPC.ChatParticipant chatParticipant;
+        String str;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        qsa qsaVar = this.f;
+        e eVar = qsaVar.y1;
+        View view = eh9Var.a;
+        if (view instanceof alc) {
+            alc alcVar = (alc) view;
+            boolean isEmpty = this.e.isEmpty();
+            TLRPC.ChatFull chatFull = this.d;
+            if (!isEmpty) {
+                chatParticipant = chatFull.participants.participants.get(((Integer) this.e.get(i)).intValue());
+            } else {
+                chatParticipant = chatFull.participants.participants.get(i);
+            }
+            if (chatParticipant != null) {
+                boolean z9 = true;
+                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
+                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
+                    String str2 = channelParticipant.rank;
+                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
+                        if (TextUtils.isEmpty(str2)) {
+                            str2 = hi6.M0(2131752391, "ChannelCreator");
                         }
-                        i3++;
+                        z7 = true;
+                        z8 = true;
+                        z6 = false;
+                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
+                        if (TextUtils.isEmpty(str2)) {
+                            str2 = hi6.M0(2131752489, "ChannelAdmin");
+                        }
+                        if (channelParticipant.promoted_by == eVar.getUserConfig().e()) {
+                            z6 = true;
+                        } else {
+                            z6 = false;
+                        }
+                        z7 = true;
+                        z8 = false;
                     } else {
-                        return;
+                        z6 = false;
+                        z7 = false;
+                        z8 = false;
+                    }
+                    boolean z10 = z8;
+                    z3 = z6;
+                    z = z7;
+                    z2 = z10;
+                    str = str2;
+                } else {
+                    String str3 = chatParticipant.rank;
+                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
+                        if (TextUtils.isEmpty(str3)) {
+                            str3 = hi6.M0(2131752391, "ChannelCreator");
+                        }
+                        str = str3;
+                        z = true;
+                        z2 = true;
+                        z3 = false;
+                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
+                        if (TextUtils.isEmpty(str3)) {
+                            str3 = hi6.M0(2131752489, "ChannelAdmin");
+                        }
+                        if (chatParticipant.inviter_id == eVar.getUserConfig().e()) {
+                            z4 = true;
+                        } else {
+                            z4 = false;
+                        }
+                        z3 = z4;
+                        str = str3;
+                        z = true;
+                        z2 = false;
+                    } else {
+                        str = str3;
+                        z = false;
+                        z2 = false;
+                        z3 = false;
                     }
                 }
+                TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(chatParticipant.user_id));
+                if (rlc.D(X1) && bf2.h(eVar.getMessagesController().M0(Long.valueOf(-qsaVar.m1)))) {
+                    z5 = true;
+                } else {
+                    z5 = false;
+                }
+                alcVar.a(str, z, z2, z5, new bz5(this, X1, str, z, z2, z3, (byte) 2));
+                if (i == this.d.participants.participants.size() - 1) {
+                    z9 = false;
+                }
+                alcVar.d(X1, null, null, z9);
             }
         }
     }
 
     @Override
-    public final ro6 u1() {
-        return null;
-    }
-
-    @Override
-    public final void l2(ArrayList arrayList) {
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        qsa qsaVar = this.f;
+        if (i == 20) {
+            wi H = qsa.H(7, qsaVar.m1, qsaVar.I1, this.c);
+            H.setLayoutParams(new qg9(-1, -1));
+            return new eh9(H);
+        }
+        alc alcVar = new alc(9, 0, qsaVar.I1, this.c, true, false);
+        alcVar.setLayoutParams(new qg9(-1, -2));
+        return new eh9(alcVar);
     }
 }

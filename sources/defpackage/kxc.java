@@ -1,24 +1,35 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class kxc extends CharacterStyle implements UpdateAppearance {
+import android.animation.ValueAnimator;
+public final class kxc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
+    public final nxc b;
+
+    public kxc(nxc nxcVar, byte b) {
+        this.a = b;
+        this.b = nxcVar;
+    }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nxc nxcVar = this.b;
+        switch (b) {
             case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(nxc.P3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
+                nxcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nxcVar.invalidate();
+                return;
+            case 1:
+                nxcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                nxcVar.invalidate();
+                return;
+            case 2:
+                nxcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                nxcVar.invalidate();
                 return;
             default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(zxc.b2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
+                nxcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                nxcVar.invalidate();
                 return;
         }
     }

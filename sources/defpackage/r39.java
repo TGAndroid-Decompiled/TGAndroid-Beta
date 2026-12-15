@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class r39 extends bh0 {
+
+import java.io.Serializable;
+public interface r39 {
+    void C();
+
+    void i(int i, Serializable serializable);
 }

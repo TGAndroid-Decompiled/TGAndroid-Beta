@@ -1,40 +1,20 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class pdc extends fg9 {
-    public Context c;
-    public View d;
-    public int e;
+public final class pdc extends xdc {
+    public final cub P1;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
+    public pdc(Context context, String str, String str2, CharSequence charSequence, cub cubVar) {
+        super(context, str, str2, charSequence, null, 0, false, null);
+        this.P1 = cubVar;
     }
 
     @Override
-    public final int b() {
-        return 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    public final void dismiss() {
+        super.dismiss();
+        cub cubVar = this.P1;
+        if (cubVar != null) {
+            cubVar.run();
         }
-        return this.e;
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            return new bh9(new odc(this.c, (byte) 0));
-        }
-        return new bh9(this.d);
     }
 }

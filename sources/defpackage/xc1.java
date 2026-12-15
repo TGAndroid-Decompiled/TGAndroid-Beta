@@ -14,17 +14,17 @@ import android.view.View;
 import android.view.ViewParent;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
-public final class xc1 extends jx3 {
+public final class xc1 extends lx3 {
     public gn0 d0;
     public rm0 e0;
-    public final rxb f0;
+    public final yxb f0;
     public final cn0 g0;
     public final dd1 h0;
 
-    public xc1(dd1 dd1Var, Context context, jwa jwaVar, int i, s83 s83Var, rxb rxbVar, cn0 cn0Var) {
-        super(context, jwaVar, null, i, true, s83Var);
+    public xc1(dd1 dd1Var, Context context, mwa mwaVar, int i, s83 s83Var, yxb yxbVar, cn0 cn0Var) {
+        super(context, mwaVar, null, i, true, s83Var);
         this.h0 = dd1Var;
-        this.f0 = rxbVar;
+        this.f0 = yxbVar;
         this.g0 = cn0Var;
     }
 
@@ -50,7 +50,7 @@ public final class xc1 extends jx3 {
     @Override
     public final void g() {
         super.g();
-        m54 emojiView = getEmojiView();
+        o54 emojiView = getEmojiView();
         if (emojiView != null) {
             dd1 dd1Var = this.h0;
             if (dd1Var.getEditTextStyle() == 2 || dd1Var.getEditTextStyle() == 3) {
@@ -72,18 +72,18 @@ public final class xc1 extends jx3 {
     }
 
     @Override
-    public final void h(Canvas canvas, dx3 dx3Var) {
+    public final void h(Canvas canvas, fx3 fx3Var) {
         float X1;
         Bitmap bitmap;
         ?? r1;
         int i;
         int i2;
         WindowInsets rootWindowInsets;
-        dx3 dx3Var2 = dx3Var;
+        fx3 fx3Var2 = fx3Var;
         dd1 dd1Var = this.h0;
-        nnb nnbVar = dd1Var.d;
+        unb unbVar = dd1Var.d;
         RectF rectF = dd1Var.z0;
-        rectF.set(0.0f, 0.0f, dx3Var2.getWidth(), bm.M(29.0f) + dx3Var2.getHeight());
+        rectF.set(0.0f, 0.0f, fx3Var2.getWidth(), bm.M(29.0f) + fx3Var2.getHeight());
         int i3 = 0;
         if (dd1Var.h0 != null) {
             if (this.e0 == null) {
@@ -104,8 +104,8 @@ public final class xc1 extends jx3 {
                     i = 0;
                     i2 = 0;
                 }
-                rm0 c = dd1Var.h0.c(dx3Var2, null, false);
-                c.q(g4e.i(this.f0));
+                rm0 c = dd1Var.h0.c(fx3Var2, null, false);
+                c.q(q4e.i(this.f0));
                 this.e0 = c;
                 c.u(bm.M(29.0f), bm.M(29.0f), i, i2, true);
                 rm0 rm0Var = this.e0;
@@ -122,13 +122,13 @@ public final class xc1 extends jx3 {
         } else if (dd1Var.g()) {
             gn0 gn0Var = this.d0;
             if (gn0Var == null) {
-                gn0Var = new gn0(this.g0, dx3Var2, 7, false);
+                gn0Var = new gn0(this.g0, fx3Var2, 7, false);
                 this.d0 = gn0Var;
             }
-            dd1Var.h(gn0Var, canvas, dd1Var.z0, bm.M(29.0f), false, 0.0f, -dx3Var2.getY(), false);
-            nnbVar.m = bm.M(29.0f);
-            nnbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, bm.M(29.0f) + ((int) rectF.bottom));
-            nnbVar.draw(canvas);
+            dd1Var.h(gn0Var, canvas, dd1Var.z0, bm.M(29.0f), false, 0.0f, -fx3Var2.getY(), false);
+            unbVar.m = bm.M(29.0f);
+            unbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, bm.M(29.0f) + ((int) rectF.bottom));
+            unbVar.draw(canvas);
         } else {
             Paint paint = dd1Var.e;
             FrameLayout frameLayout = dd1Var.K;
@@ -137,18 +137,18 @@ public final class xc1 extends jx3 {
                 dd1Var.t0.postScale(frameLayout.getWidth() / dd1Var.r0.getWidth(), frameLayout.getHeight() / dd1Var.r0.getHeight());
                 float f = 0.0f;
                 float f2 = 0.0f;
-                dx3 dx3Var3 = dx3Var2;
-                while (i3 < 8 && dx3Var3 != null) {
-                    f += dx3Var3.getX();
-                    f2 += dx3Var3.getY();
-                    ViewParent parent = dx3Var3.getParent();
+                fx3 fx3Var3 = fx3Var2;
+                while (i3 < 8 && fx3Var3 != null) {
+                    f += fx3Var3.getX();
+                    f2 += fx3Var3.getY();
+                    ViewParent parent = fx3Var3.getParent();
                     if (parent instanceof View) {
                         r1 = (View) parent;
                     } else {
                         r1 = 0;
                     }
                     i3++;
-                    dx3Var3 = r1;
+                    fx3Var3 = r1;
                 }
                 dd1Var.t0.postTranslate(-f, -f2);
                 dd1Var.s0.setLocalMatrix(dd1Var.t0);
@@ -194,7 +194,7 @@ public final class xc1 extends jx3 {
                         objectAnimator3.cancel();
                     }
                     xc1Var.getEditText().setScrollY(dd1Var.b0);
-                    vw3 editText = xc1Var.getEditText();
+                    xw3 editText = xc1Var.getEditText();
                     int i2 = dd1Var.b0;
                     dd1Var.c0 = i;
                     ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", i2, i);

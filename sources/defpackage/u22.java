@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class u22 extends zf9 {
+public final class u22 extends cg9 {
     public int E;
     public int F;
     public int G;
@@ -40,7 +40,7 @@ public final class u22 extends zf9 {
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
+    public final boolean D(eh9 eh9Var) {
         return false;
     }
 
@@ -64,7 +64,7 @@ public final class u22 extends zf9 {
         int i = this.K;
         b32 b32Var = this.Q;
         if (b32Var.L2 == null && (b32Var.k1 instanceof gw1) && !b32Var.I0) {
-            return my6.d0(b32Var.N2).k1.size() + i;
+            return py6.d0(b32Var.N2).k1.size() + i;
         }
         return i;
     }
@@ -106,37 +106,37 @@ public final class u22 extends zf9 {
             this.K = 1;
             this.d = 0;
             int i2 = b32Var.J0;
-            if (i2 == 0 || z3e.a(i2, 16)) {
+            if (i2 == 0 || j4e.a(i2, 16)) {
                 int i3 = this.K;
                 this.K = i3 + 1;
                 this.n = i3;
             }
             int i4 = this.Q.J0;
-            if (i4 == 0 || z3e.a(i4, 8192)) {
+            if (i4 == 0 || j4e.a(i4, 8192)) {
                 int i5 = this.K;
                 this.K = i5 + 1;
                 this.G = i5;
             }
             int i6 = this.Q.J0;
-            if (i6 == 0 || z3e.a(i6, 16384)) {
+            if (i6 == 0 || j4e.a(i6, 16384)) {
                 int i7 = this.K;
                 this.K = i7 + 1;
                 this.H = i7;
             }
             int i8 = this.Q.J0;
-            if (i8 == 0 || z3e.a(i8, 8)) {
+            if (i8 == 0 || j4e.a(i8, 8)) {
                 int i9 = this.K;
                 this.K = i9 + 1;
                 this.s = i9;
             }
             int i10 = this.Q.J0;
-            if (i10 == 0 || z3e.a(i10, 64)) {
+            if (i10 == 0 || j4e.a(i10, 64)) {
                 int i11 = this.K;
                 this.K = i11 + 1;
                 this.F = i11;
             }
             int i12 = this.Q.J0;
-            if (i12 == 0 || z3e.a(i12, 32768)) {
+            if (i12 == 0 || j4e.a(i12, 32768)) {
                 int i13 = this.K;
                 this.K = i13 + 1;
                 this.I = i13;
@@ -190,7 +190,7 @@ public final class u22 extends zf9 {
                 this.d = i16;
                 this.K = i16 + 2;
                 this.n = i16 + 1;
-                if (ij7.s1(this.Q.N2).n4.w0.f && ((gw1) this.Q.k1).g4 == 0 && b32.z0(h)) {
+                if (lj7.s1(this.Q.N2).n4.w0.f && ((gw1) this.Q.k1).g4 == 0 && b32.z0(h)) {
                     int i17 = this.K;
                     this.K = i17 + 1;
                     this.r = i17;
@@ -200,7 +200,7 @@ public final class u22 extends zf9 {
                     int i18 = this.K;
                     this.K = i18 + 1;
                     this.F = i18;
-                    ij7.s1(b32Var2.N2);
+                    lj7.s1(b32Var2.N2);
                     boolean z2 = o21.a;
                     int i19 = this.K;
                     this.K = i19 + 1;
@@ -226,7 +226,7 @@ public final class u22 extends zf9 {
                     this.x = i23;
                 }
                 e eVar3 = b32Var3.k1;
-                if ((eVar3 instanceof gw1) && ((gw1) eVar3).g4 == 0 && h != null && !z && !h.bot && !aa9.f(b32Var3.N2).b.isEmpty()) {
+                if ((eVar3 instanceof gw1) && ((gw1) eVar3).g4 == 0 && h != null && !z && !h.bot && !da9.f(b32Var3.N2).b.isEmpty()) {
                     int i24 = this.K;
                     this.K = i24 + 1;
                     this.E = i24;
@@ -239,7 +239,7 @@ public final class u22 extends zf9 {
                         if (gw1Var.g4 != 5) {
                             this.e = this.K;
                             this.h.clear();
-                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = my6.d0(this.Q.N2).b.bots;
+                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = py6.d0(this.Q.N2).b.bots;
                             int size = arrayList.size();
                             while (i < size) {
                                 TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i);
@@ -250,7 +250,7 @@ public final class u22 extends zf9 {
                                     if (tLObject == null) {
                                         tLObject = gw1Var.h();
                                     }
-                                    if (my6.v(tL_attachMenuBot2, tLObject)) {
+                                    if (py6.v(tL_attachMenuBot2, tLObject)) {
                                         this.h.add(tL_attachMenuBot2);
                                     }
                                 }
@@ -268,12 +268,12 @@ public final class u22 extends zf9 {
     }
 
     @Override
-    public final void t(defpackage.bh9 r20, int r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u22.t(bh9, int):void");
+    public final void t(defpackage.eh9 r20, int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u22.t(eh9, int):void");
     }
 
     @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
+    public final eh9 x(ViewGroup viewGroup, int i) {
         View r22Var;
         Context context = this.c;
         b32 b32Var = this.Q;
@@ -284,11 +284,11 @@ public final class u22 extends zf9 {
         }
         r22Var.setImportantForAccessibility(1);
         r22Var.setFocusable(true);
-        r22Var.setLayoutParams(new ng9(-2, -1));
-        return new bh9(r22Var);
+        r22Var.setLayoutParams(new qg9(-2, -1));
+        return new eh9(r22Var);
     }
 
     @Override
-    public final void y(bh9 bh9Var) {
+    public final void y(eh9 eh9Var) {
     }
 }

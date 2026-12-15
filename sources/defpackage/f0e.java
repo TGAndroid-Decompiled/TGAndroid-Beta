@@ -1,17 +1,19 @@
 package defpackage;
-public final class f0e implements cz7 {
-    public static final f0e a = new Object();
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)), 5)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class f0e extends q2f {
+    public final TaskCompletionSource b;
+
+    public f0e(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(nle nleVar) {
+        dbf.a(nleVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

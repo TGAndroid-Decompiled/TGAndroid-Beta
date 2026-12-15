@@ -1,17 +1,25 @@
 package defpackage;
-public final class e4f implements cz7 {
-    public static final e4f a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
+import java.util.Map;
+public abstract class e4f {
+    public static int a(int i) {
+        if (i < 3) {
+            s7e.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

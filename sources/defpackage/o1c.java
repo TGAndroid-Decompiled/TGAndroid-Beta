@@ -1,48 +1,15 @@
 package defpackage;
-public final class o1c {
-    public static final n1c Companion = new Object();
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public o1c(int i, long j, long j2, long j3) {
-        if (1 == (i & 1)) {
-            this.a = j;
-            this.b = (i & 2) == 0 ? j * 1000 : j2;
-            if ((i & 4) == 0) {
-                this.c = j / 1000;
-                return;
-            } else {
-                this.c = j3;
-                return;
-            }
+import android.os.Handler;
+import android.os.Looper;
+public abstract class o1c {
+    public static final Handler a = new Handler(Looper.getMainLooper());
+
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
         }
-        v6f.a(i, 1, m1c.a.d());
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof o1c) && this.a == ((o1c) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public o1c(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class of2 implements vd, ti7, ql7 {
+public final class of2 implements vd, wi7, tl7 {
     public final byte a;
     public final xf2 b;
 
@@ -44,7 +44,7 @@ public final class of2 implements vd, ti7, ql7 {
                     xf2Var2.getMessagesController().k(xf2Var2.x.id, xf2Var2.w, xf2Var2.Z0, xf2Var2, true, qf2Var, new of2(xf2Var2, (byte) 3));
                     return;
                 }
-                ij7 messagesController = xf2Var2.getMessagesController();
+                lj7 messagesController = xf2Var2.getMessagesController();
                 long j = xf2Var2.x.id;
                 TLRPC.User user = xf2Var2.w;
                 if (xf2Var2.L) {
@@ -58,7 +58,7 @@ public final class of2 implements vd, ti7, ql7 {
             case 3:
             default:
                 xf2Var.getClass();
-                xf2Var.presentFragment(new mhc(6, null));
+                xf2Var.presentFragment(new thc(6, null));
                 return;
             case 4:
                 xf2Var.finishFragment();

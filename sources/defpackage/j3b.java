@@ -1,125 +1,164 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.view.View;
-public final class j3b extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RadialGradient[] d;
-    public final Matrix e;
-    public final gn f;
-    public final RadialGradient h;
-    private final Path n;
-    public int r;
-    public int s;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.opengl.Matrix;
+import java.util.ArrayList;
+public final class j3b {
+    public final k3b a;
+    public a2b d;
+    public int f;
+    public byte g;
+    public float j;
+    public float k;
+    public final ArrayList b = new ArrayList();
+    public int c = 0;
+    public boolean e = false;
+    public final float[] h = new float[16];
+    public float[] i = new float[16];
+    public boolean l = false;
 
-    public j3b(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RadialGradient[2];
-        this.e = new Matrix();
-        this.f = new gn(1.0f, this, 0L, 420L, f73.h);
-        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
-        this.n = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    public j3b(k3b k3bVar) {
+        this.a = k3bVar;
     }
 
-    public final void a(int i, int i2) {
-        if (this.r == i && this.s == i2) {
-            return;
-        }
-        RadialGradient[] radialGradientArr = this.d;
-        radialGradientArr[0] = radialGradientArr[1];
-        this.r = i;
-        this.s = i2;
-        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.f.e(true, 0.0f);
-        invalidate();
+    public final void a(int i) {
+        this.b.add(new i3b(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2 = 1.0f;
-        float e = this.f.e(false, 1.0f);
-        float currentTimeMillis = (((float) (System.currentTimeMillis() % 15000)) / 15000.0f) * 360.0f;
-        if (getAlpha() > 0.0f) {
-            invalidate();
-        }
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeWidth(bm.M(2.0f));
-        this.n.rewind();
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float min = Math.min(getWidth(), getHeight()) / 2.0f;
-        for (int i = 0; i < 6; i++) {
-            float f3 = zu2.f(i, 60.0f, 12.5f, currentTimeMillis);
-            this.n.moveTo(width, height);
-            double d = ((f3 - 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
-            double d2 = ((f3 + 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
-            this.n.lineTo(width, height);
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        int i2 = 0;
-        while (true) {
-            RadialGradient[] radialGradientArr = this.d;
-            int length = radialGradientArr.length;
-            Matrix matrix = this.e;
-            if (i2 < length) {
-                if (radialGradientArr[i2] == null) {
-                    f = e;
-                } else {
-                    f = e;
-                    float pow = (float) Math.pow(f2 - Math.abs(i2 - e), 0.5d);
-                    if (pow > 0.0f) {
-                        matrix.reset();
-                        float f4 = min / 100.0f;
-                        matrix.postScale(f4, f4);
-                        matrix.postTranslate(width, height);
-                        radialGradientArr[i2].setLocalMatrix(matrix);
-                        RadialGradient radialGradient = radialGradientArr[i2];
-                        Paint paint2 = this.a;
-                        paint2.setShader(radialGradient);
-                        float f5 = pow * 255.0f;
-                        paint2.setAlpha((int) (0.3f * f5));
-                        paint.setShader(radialGradientArr[i2]);
-                        paint.setAlpha((int) f5);
-                        canvas.drawPath(this.n, paint2);
-                        canvas.drawPath(this.n, paint);
+    public final void b() {
+        a2b a2bVar;
+        boolean z = this.e;
+        k3b k3bVar = this.a;
+        if (!z) {
+            int i = this.c;
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                i3b i3bVar = (i3b) arrayList.get(this.c);
+                boolean z2 = true;
+                this.c++;
+                int i2 = i3bVar.a;
+                int i3 = i3bVar.e;
+                float f = i3bVar.b;
+                byte b = i3bVar.d;
+                int F = ct8.F(i2);
+                if (F != 0) {
+                    if (F != 1) {
+                        if (F != 2) {
+                            if (F != 3) {
+                                if (F != 4) {
+                                    if (F == 5) {
+                                        if (f <= 0.0f) {
+                                            z2 = false;
+                                        }
+                                        k3bVar.f = z2;
+                                        b();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                this.l = true;
+                                o3b o3bVar = i3bVar.g;
+                                int i4 = k3b.K;
+                                ValueAnimator valueAnimator = k3bVar.H;
+                                if (valueAnimator != null) {
+                                    valueAnimator.cancel();
+                                    k3bVar.H = null;
+                                }
+                                RectF rectF = new RectF();
+                                rectF.left = o3bVar.getX() - k3bVar.getX();
+                                rectF.top = o3bVar.getY() - k3bVar.getY();
+                                rectF.right = rectF.left + o3bVar.getWidth();
+                                rectF.bottom = rectF.top + o3bVar.getHeight();
+                                bm.E2(o3bVar);
+                                int childCount = k3bVar.getChildCount();
+                                k3bVar.addView(o3bVar, h3f.e(64, 64, 17));
+                                k3bVar.w.add(Integer.valueOf(i3));
+                                k3bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
+                                k3bVar.y.put(Integer.valueOf(childCount), rectF);
+                                k3bVar.G = childCount;
+                                k3bVar.F = 0.0f;
+                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                                k3bVar.H = ofFloat;
+                                ofFloat.addUpdateListener(new daa(k3bVar, (byte) 15));
+                                k3bVar.H.addListener(new z09(k3bVar, (byte) 27));
+                                k3bVar.H.setDuration(b << 4);
+                                k3bVar.H.setInterpolator(f73.h);
+                                k3bVar.H.start();
+                                return;
+                            }
+                            System.arraycopy(k3bVar.c, 0, this.h, 0, 16);
+                            float f2 = i3bVar.f;
+                            float[] fArr = new float[16];
+                            Matrix.setIdentityM(fArr, 0);
+                            if (f2 != 0.0f) {
+                                Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
+                            }
+                            if (i3 != 0) {
+                                if (i3 != 1) {
+                                    if (i3 != 2) {
+                                        if (i3 != 3) {
+                                            if (i3 == 4) {
+                                                Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
+                                            }
+                                        } else {
+                                            Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
+                                        }
+                                    } else {
+                                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
+                                    }
+                                } else {
+                                    Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
+                                }
+                            } else {
+                                Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+                            }
+                            this.i = fArr;
+                            this.g = b;
+                            this.f = b;
+                            this.j = k3bVar.d;
+                            this.k = k3bVar.e;
+                            return;
+                        }
+                        this.f = b;
+                        this.g = b;
+                        return;
                     }
+                    k3bVar.d = (i3bVar.c * 0.01f) + k3bVar.d;
+                    k3bVar.e = (f * 0.01f) + k3bVar.e;
+                    this.f = 1;
+                    this.g = (byte) 1;
+                    return;
                 }
-                i2++;
-                e = f;
-                f2 = 1.0f;
-            } else {
-                matrix.reset();
-                float f6 = min / 100.0f;
-                matrix.postScale(f6, f6);
-                matrix.postTranslate(width, height);
-                RadialGradient radialGradient2 = this.h;
-                radialGradient2.setLocalMatrix(matrix);
-                Paint paint3 = this.c;
-                paint3.setShader(radialGradient2);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint3);
-                canvas.restore();
+                iy8 iy8Var = i3bVar.h;
+                if (iy8Var != null) {
+                    iy8Var.run();
+                }
+                b();
                 return;
             }
         }
+        k3bVar.I = null;
+        if (!this.e && (a2bVar = this.d) != null) {
+            a2bVar.run();
+        }
+    }
+
+    public final void c(float f, float f2) {
+        this.b.add(new i3b(2, f, f2, 0, -1, 0.0f, null, null));
+    }
+
+    public final void d(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = -1.0f;
+        }
+        this.b.add(new i3b(6, f, 0.0f, 0, -1, 0.0f, null, null));
+    }
+
+    public final void e(o3b o3bVar, int i, float f) {
+        this.b.add(new i3b(5, 0.0f, 0.0f, 32, i, f, o3bVar, null));
     }
 }

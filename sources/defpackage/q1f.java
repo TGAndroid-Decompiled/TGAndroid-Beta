@@ -1,17 +1,19 @@
 package defpackage;
-public final class q1f implements cz7 {
-    public static final q1f a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+import java.io.Serializable;
+import java.util.Arrays;
+public abstract class q1f {
+    public static final Object a(dq7 dq7Var, ts8 ts8Var, Serializable serializable) {
+        dq7Var.getClass();
+        ts8Var.getClass();
+        Object obj = dq7Var.a.get(ts8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        throw new ClassCastException();
+        if (obj == null) {
+            return serializable;
+        }
+        return obj;
     }
 }

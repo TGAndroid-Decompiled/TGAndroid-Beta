@@ -7,14 +7,14 @@ public final class a40 implements Runnable {
     public final byte a;
     public final vj2 b;
     public final long c;
-    public final au6 d;
+    public final cu6 d;
     public final File e;
 
-    public a40(vj2 vj2Var, long j, au6 au6Var, File file, byte b) {
+    public a40(vj2 vj2Var, long j, cu6 cu6Var, File file, byte b) {
         this.a = b;
         this.b = vj2Var;
         this.c = j;
-        this.d = au6Var;
+        this.d = cu6Var;
         this.e = file;
     }
 
@@ -22,7 +22,7 @@ public final class a40 implements Runnable {
     public final void run() {
         byte b = this.a;
         File file = this.e;
-        au6 au6Var = this.d;
+        cu6 cu6Var = this.d;
         long j = this.c;
         vj2 vj2Var = this.b;
         switch (b) {
@@ -33,7 +33,7 @@ public final class a40 implements Runnable {
                     if (absolutePath != null) {
                         c80.a.remove(absolutePath);
                     }
-                    MediaController mediaController = au6Var.a;
+                    MediaController mediaController = cu6Var.a;
                     if (file.equals(mediaController.h1)) {
                         mediaController.h1 = null;
                         return;
@@ -50,7 +50,7 @@ public final class a40 implements Runnable {
                     if (absolutePath2 != null) {
                         c80.a.add(absolutePath2);
                     }
-                    au6Var.a.h1 = file;
+                    cu6Var.a.h1 = file;
                     return;
                 }
                 return;

@@ -1,70 +1,83 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class un9 extends View {
-    public final ws9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final gi7 e;
-    public final xn9 f;
+import android.widget.FrameLayout;
+public abstract class un9 extends FrameLayout {
+    public wl0 a;
+    public final gf1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    public un9(xn9 xn9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
+    public un9(Context context) {
         super(context);
-        this.f = xn9Var;
-        this.b = i;
-        int i2 = xn9Var.n;
-        int d = o40.d(32.0f, bm.q.x, bm.M(240.0f));
-        rxb rxbVar = xn9Var.r;
-        f49 f49Var = new f49(this, (byte) 21);
-        zt9 zt9Var = new zt9(i2, d, rxbVar);
-        SpannableStringBuilder l = zt9Var.l(pageButton.text, zt9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        ws9 ws9Var = new ws9(zt9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, f49Var);
-        this.a = ws9Var;
-        this.e = new gi7(this, i, (byte) 18);
-        ws9Var.e = ws9Var.i();
-        setContentDescription(ev9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+        ?? obj = new Object();
+        obj.b = Long.MIN_VALUE;
+        obj.a = -1;
+        this.b = obj;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a(this);
+    public final void c(wl0 wl0Var) {
+        this.b.a(wl0Var, new tn9(this, (byte) 0));
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        bm.r(this.e);
-        this.a.a.h(this);
-        super.onDetachedFromWindow();
+    public int d() {
+        return 0;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        ws9 ws9Var = this.a;
-        canvas.translate(0.0f, (height - ws9Var.d()) / 2.0f);
-        ws9Var.b(canvas);
-        canvas.restore();
+    public void e(int i) {
+        int d;
+        int i2;
+        int i3;
+        int i4;
+        int d2 = c9f.d(this.a);
+        int i5 = 0;
+        if (i <= 0 && d2 <= 0) {
+            d = 0;
+        } else {
+            d = d();
+        }
+        wl0 wl0Var = this.a;
+        if (wl0Var != null && wl0Var.n) {
+            if (wl0Var.l <= 0) {
+                i2 = 0;
+            } else {
+                i2 = bm.M(((i4 - 1) << 4) + 10);
+            }
+        } else {
+            i2 = this.e;
+        }
+        wl0 wl0Var2 = this.a;
+        if (wl0Var2 != null && wl0Var2.o) {
+            if (wl0Var2.m > 0) {
+                i5 = bm.M(((i3 - 1) << 4) + 10);
+            }
+        } else {
+            i5 = this.h;
+        }
+        int i6 = i + d;
+        int i7 = d2 + d;
+        int i8 = this.d;
+        int i9 = this.f;
+        if (hi6.a0) {
+            setPadding(i8 + i7, i2, i9 + i6, i5);
+        } else {
+            setPadding(i8 + i6, i2, i9 + i7, i5);
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        ws9 ws9Var = this.a;
-        setMeasuredDimension(ws9Var.e, bm.M(8.0f) + ws9Var.d());
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.un9.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (hi6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

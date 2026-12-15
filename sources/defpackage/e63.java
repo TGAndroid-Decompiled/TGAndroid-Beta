@@ -26,9 +26,9 @@ public final class e63 implements n63 {
                 l63Var.e.invalidate();
                 return l63Var.h.j();
             default:
-                wg8 wg8Var = ((xg8) frameLayout).a;
-                if (wg8Var != null) {
-                    PhotoViewer photoViewer = ((hj8) wg8Var).a;
+                zg8 zg8Var = ((ah8) frameLayout).a;
+                if (zg8Var != null) {
+                    PhotoViewer photoViewer = ((kj8) zg8Var).a;
                     Drawable[] drawableArr = PhotoViewer.f9;
                     return photoViewer.K();
                 }
@@ -48,7 +48,7 @@ public final class e63 implements n63 {
                 ((l63) frameLayout).h.o();
                 return;
             default:
-                ((xg8) frameLayout).b.o();
+                ((ah8) frameLayout).b.o();
                 return;
         }
     }
@@ -65,7 +65,7 @@ public final class e63 implements n63 {
                 ((l63) frameLayout).h.a.g(1, true);
                 return;
             default:
-                ((xg8) frameLayout).b.a.g(1, true);
+                ((ah8) frameLayout).b.a.g(1, true);
                 return;
         }
     }
@@ -90,11 +90,11 @@ public final class e63 implements n63 {
                 l63Var.e.invalidate();
                 return m2;
             default:
-                wg8 wg8Var = ((xg8) frameLayout).a;
-                if (wg8Var == null) {
+                zg8 zg8Var = ((ah8) frameLayout).a;
+                if (zg8Var == null) {
                     return false;
                 }
-                PhotoViewer photoViewer = ((hj8) wg8Var).a;
+                PhotoViewer photoViewer = ((kj8) zg8Var).a;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 return photoViewer.L(-90.0f, false, null);
         }
@@ -112,7 +112,7 @@ public final class e63 implements n63 {
                 ((l63) frameLayout).h.k();
                 return;
             default:
-                ((xg8) frameLayout).b.k();
+                ((ah8) frameLayout).b.k();
                 return;
         }
     }
@@ -129,11 +129,11 @@ public final class e63 implements n63 {
                 ((l63) frameLayout).h.setRotation(f);
                 return;
             default:
-                xg8 xg8Var = (xg8) frameLayout;
-                xg8Var.b.setRotation(f);
-                wg8 wg8Var = xg8Var.a;
-                if (wg8Var != null) {
-                    ((hj8) wg8Var).b(false);
+                ah8 ah8Var = (ah8) frameLayout;
+                ah8Var.b.setRotation(f);
+                zg8 zg8Var = ah8Var.a;
+                if (zg8Var != null) {
+                    ((kj8) zg8Var).b(false);
                     return;
                 }
                 return;

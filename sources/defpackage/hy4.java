@@ -1,54 +1,97 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class hy4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final ix4 d;
-    public ix4[] e;
-    public int f;
-    public int g = -1;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
+public final class hy4 extends ay4 {
+    public final byte n0 = 0;
+    public final Object o0;
 
-    public hy4(int i, int i2, String str, ix4 ix4Var, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = ix4Var;
-        this.e = new ix4[Math.max(1, i3)];
+    public hy4(int i, Context context, s83 s83Var, float f, String str) {
+        super(i, context, s83Var, null, true, f, false, false);
+        this.o0 = str;
     }
 
-    public final void a(ix4 ix4Var) {
-        if (ix4Var.c && this.g < 0) {
-            this.g = this.f;
+    @Override
+    public final void a() {
+        switch (this.n0) {
+            case 1:
+                ulb ulbVar = (ulb) this.o0;
+                ulbVar.N0.setTranslationY(ulbVar.n.getMeasuredHeight() - ulbVar.N0.h());
+                fkb fkbVar = ulbVar.r2;
+                if (fkbVar != null) {
+                    fkbVar.run();
+                    ulbVar.r2 = null;
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        int i = this.f;
-        ix4[] ix4VarArr = this.e;
-        if (i == ix4VarArr.length) {
-            ix4VarArr = (ix4[]) Arrays.copyOf(ix4VarArr, i << 1);
-            this.e = ix4VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        ix4VarArr[i2] = ix4Var;
     }
 
-    public final fx4 b(boolean z) {
-        ix4[] ix4VarArr;
-        int i;
-        int i2;
-        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
-            ix4[] ix4VarArr2 = this.e;
-            ix4VarArr = jy4.e(ix4VarArr2, i, ix4VarArr2, i, i2);
-        } else {
-            int i3 = this.f;
-            ix4[] ix4VarArr3 = this.e;
-            if (i3 == ix4VarArr3.length) {
-                ix4VarArr = ix4VarArr3;
-            } else {
-                ix4VarArr = (ix4[]) Arrays.copyOf(ix4VarArr3, i3);
-            }
+    @Override
+    public final void c(boolean z) {
+        switch (this.n0) {
+            case 1:
+                if (((ulb) this.o0).g0 == 0 && z) {
+                    bm.f3(new x8b(this, (byte) 21));
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        return new fx4(this.a, this.b, this.c, this.d, ix4VarArr);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < h()) {
+                    ulb ulbVar = (ulb) this.o0;
+                    ulbVar.M0 = true;
+                    ulbVar.d(false);
+                    return true;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final String getTitle() {
+        switch (this.n0) {
+            case 0:
+                return (String) this.o0;
+            default:
+                return super.getTitle();
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.n0) {
+            case 1:
+                super.setTranslationY(f);
+                ulb ulbVar = (ulb) this.o0;
+                if (ulbVar.l2) {
+                    float i = Utilities.i(1.0f - (f / (ulbVar.n.getMeasuredHeight() - ulbVar.N0.h())), 1.0f, 0.0f);
+                    ulbVar.r.b(bm.M(-32.0f) * i);
+                    ulbVar.r.setAlpha(1.0f - (0.6f * i));
+                    ulbVar.j0.setAlpha(1.0f - i);
+                    return;
+                }
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
+    }
+
+    public hy4(ulb ulbVar, int i, Context context, s83 s83Var, iu6 iu6Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, s83Var, iu6Var, z, 1.39f, z2, z3);
+        this.o0 = ulbVar;
     }
 }

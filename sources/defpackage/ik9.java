@@ -1,31 +1,33 @@
 package defpackage;
-public final class ik9 implements Runnable {
-    public final byte a;
-    public final kk9 b;
 
-    public ik9(kk9 kk9Var, byte b) {
-        this.a = b;
-        this.b = kk9Var;
+import android.content.Context;
+public final class ik9 implements kk9 {
+    public final Runnable a;
+    public final m41 b;
+    public final Context c;
+    public final yxb d;
+    public final Runnable e;
+
+    public ik9(Runnable runnable, m41 m41Var, Context context, yxb yxbVar, Runnable runnable2) {
+        this.a = runnable;
+        this.b = m41Var;
+        this.c = context;
+        this.d = yxbVar;
+        this.e = runnable2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        kk9 kk9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = kk9Var.a;
-                lk9 lk9Var = kk9Var.w;
-                if (i == 0) {
-                    lk9Var.dismiss();
-                    return;
-                } else {
-                    lk9Var.onBackPressed();
-                    return;
-                }
-            default:
-                bm.H3(kk9Var.n.d);
-                return;
-        }
+    public final void d() {
+        bm.g3(new gk9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    }
+
+    @Override
+    public final void g() {
+        bm.g3(new dk9(this.a, this.b, (byte) 2), 200L);
+    }
+
+    @Override
+    public final void k() {
+        this.e.run();
     }
 }

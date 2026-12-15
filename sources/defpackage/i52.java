@@ -8,41 +8,41 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public final class i52 extends p22 {
-    public final m54 J;
-    public final ag9 K;
-    public final lb6 L;
+    public final o54 J;
+    public final dg9 K;
+    public final nb6 L;
     public final HorizontalScrollView M;
     public final boolean N;
 
-    public i52(b32 b32Var, Context context, rxb rxbVar, boolean z) {
-        super(b32Var, rxbVar, context);
+    public i52(b32 b32Var, Context context, yxb yxbVar, boolean z) {
+        super(b32Var, yxbVar, context);
         this.N = z;
         this.n = true;
         e eVar = b32Var.k1;
         boolean z2 = !z ? 1 : 0;
-        m54 m54Var = new m54(eVar, z2, z, false, getContext(), true, null, null, false, rxbVar, false, true);
-        this.J = m54Var;
-        m54Var.x0 = false;
-        m54Var.I(z2, z, false, false);
-        m54Var.o2 = true;
-        c34 c34Var = m54Var.y;
-        if (c34Var != null) {
-            c34Var.setVisibility(8);
+        o54 o54Var = new o54(eVar, z2, z, false, getContext(), true, null, null, false, yxbVar, false, true);
+        this.J = o54Var;
+        o54Var.x0 = false;
+        o54Var.I(z2, z, false, false);
+        o54Var.o2 = true;
+        e34 e34Var = o54Var.y;
+        if (e34Var != null) {
+            e34Var.setVisibility(8);
         }
-        m54Var.p2 = true;
-        ImageView imageView = m54Var.E;
+        o54Var.p2 = true;
+        ImageView imageView = o54Var.E;
         if (imageView != null) {
             imageView.setVisibility(8);
         }
-        m54Var.S2 = true;
-        addView(m54Var, x2f.c(-1.0f, -1));
-        HorizontalScrollView x = m54Var.x(z2 ? 1 : 0);
+        o54Var.S2 = true;
+        addView(o54Var, h3f.c(-1.0f, -1));
+        HorizontalScrollView x = o54Var.x(z2 ? 1 : 0);
         this.M = x;
-        ag9 v = m54Var.v(z2 ? 1 : 0);
-        this.K = v;
-        v.k(new y(this, (byte) 21));
-        this.L = (lb6) v.getLayoutManager();
-        a(v);
+        dg9 w = o54Var.w(z2 ? 1 : 0);
+        this.K = w;
+        w.k(new y(this, (byte) 21));
+        this.L = (nb6) w.getLayoutManager();
+        a(w);
         x.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
 
@@ -61,9 +61,9 @@ public final class i52 extends p22 {
             M = 0;
         }
         int M2 = bm.M(36.0f) + M;
-        ag9 ag9Var = this.K;
-        if (ag9Var.getPaddingTop() != M2) {
-            ag9Var.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
+        dg9 dg9Var = this.K;
+        if (dg9Var.getPaddingTop() != M2) {
+            dg9Var.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
         }
     }
 
@@ -79,7 +79,7 @@ public final class i52 extends p22 {
         } else {
             i = 2131745292;
         }
-        setHeaderTitle(fi6.M0(i, null));
+        setHeaderTitle(hi6.M0(i, null));
         this.L.g1(0, 0);
     }
 
@@ -90,19 +90,19 @@ public final class i52 extends p22 {
 
     @Override
     public int getCurrentItemTop() {
-        ag9 ag9Var = this.K;
-        if (ag9Var.getChildCount() <= 0) {
-            ag9Var.setTopGlowOffset(ag9Var.getPaddingTop());
+        dg9 dg9Var = this.K;
+        if (dg9Var.getChildCount() <= 0) {
+            dg9Var.setTopGlowOffset(dg9Var.getPaddingTop());
             return Integer.MAX_VALUE;
         }
-        View childAt = ag9Var.getChildAt(0);
-        kf9 kf9Var = (kf9) ag9Var.I(childAt);
+        View childAt = dg9Var.getChildAt(0);
+        nf9 nf9Var = (nf9) dg9Var.I(childAt);
         int top = childAt.getTop() - bm.M(36.0f);
         int M = bm.M(7.0f);
-        if (top < bm.M(7.0f) || kf9Var == null || kf9Var.b() != 0) {
+        if (top < bm.M(7.0f) || nf9Var == null || nf9Var.b() != 0) {
             top = M;
         }
-        ag9Var.setTopGlowOffset(top);
+        dg9Var.setTopGlowOffset(top);
         return top;
     }
 
@@ -132,8 +132,8 @@ public final class i52 extends p22 {
         return 1;
     }
 
-    public void setDelegate(n44 n44Var) {
-        this.J.setDelegate(n44Var);
+    public void setDelegate(p44 p44Var) {
+        this.J.setDelegate(p44Var);
     }
 
     @Override

@@ -1,56 +1,37 @@
 package defpackage;
 
-import java.util.HashSet;
 import java.util.Iterator;
-public final class axf {
-    public final af1 a;
+public final class axf extends jsf {
+    public final transient qxf h;
+    public final transient jxf n;
 
-    public axf(af1 af1Var) {
-        this.a = af1Var;
+    public axf(qxf qxfVar, jxf jxfVar) {
+        super((byte) 2);
+        this.h = qxfVar;
+        this.n = jxfVar;
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((axf) it.next()).a();
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
+        return false;
     }
 
-    public final void b(int i) {
-        af1 af1Var = this.a;
-        af1.g(af1Var, i);
-        af1Var.d(i);
-        Iterator it = new HashSet(af1Var.d).iterator();
-        while (it.hasNext()) {
-            ((axf) it.next()).b(i);
-        }
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((axf) it.next()).c();
-        }
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((axf) it.next()).d();
-        }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((axf) it.next()).e();
-        }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((axf) it.next()).f();
-        }
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

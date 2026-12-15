@@ -1,17 +1,11 @@
 package defpackage;
-public final class ede implements cz7 {
-    public static final ede a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public abstract class ede {
+    public static final int a = 0;
 
     static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Map map = Collections.EMPTY_MAP;
     }
 }

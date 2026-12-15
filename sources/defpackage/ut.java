@@ -4,7 +4,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class ut implements qmc {
+public final class ut implements xmc {
     public final byte a;
     public final o b;
 

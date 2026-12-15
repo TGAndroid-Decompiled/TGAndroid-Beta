@@ -1,9 +1,41 @@
 package defpackage;
-public final class gqc extends Exception {
-    public final fs4 a;
 
-    public gqc(Exception exc, fs4 fs4Var) {
-        super(exc);
-        this.a = fs4Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class gqc extends gy {
+    private final Path h;
+    public final iqc n;
+
+    public gqc(iqc iqcVar, Context context) {
+        super(context);
+        this.n = iqcVar;
+        this.h = new Path();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.h);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        RectF rectF;
+        super.onMeasure(i, i2);
+        this.h.reset();
+        iqc iqcVar = this.n;
+        if (iqcVar.d) {
+            rectF = bm.P;
+            rectF.set(0.0f, -iqcVar.N, getMeasuredWidth(), getMeasuredHeight());
+        } else {
+            rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + iqcVar.N));
+        }
+        float M = iqcVar.N - bm.M(3.0f);
+        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
     }
 }

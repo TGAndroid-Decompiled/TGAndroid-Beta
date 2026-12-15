@@ -1,54 +1,64 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class yrc extends ViewOutlineProvider {
-    public final boolean a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
+public final class yrc extends zl5 {
+    public static yrc H;
+    public static final bm2 I = new bm2((byte) 29);
+    public final Application G;
 
-    public yrc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = z;
-        this.b = i;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    public yrc(Application application) {
+        super((byte) 29);
+        this.G = application;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        int i;
-        int i2;
-        int i3;
-        int width = view.getWidth();
-        int height = view.getHeight();
-        boolean z = this.a;
-        int i4 = 0;
-        int i5 = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = i5;
+    public final wrc e(Class cls, x43 x43Var) {
+        x43Var.getClass();
+        if (this.G != null) {
+            return g(cls);
         }
-        int i6 = -i;
-        if (this.c) {
-            i2 = 0;
-        } else {
-            i2 = i5;
+        Application application = (Application) x43Var.b(I);
+        if (application != null) {
+            return i(cls, application);
         }
-        int i7 = -i2;
-        if (this.d) {
-            i3 = 0;
-        } else {
-            i3 = i5;
+        if (!cm.class.isAssignableFrom(cls)) {
+            return d2f.a(cls);
         }
-        int i8 = width + i3;
-        if (!this.e) {
-            i4 = i5;
+        gi6.j("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
+    }
+
+    @Override
+    public final wrc g(Class cls) {
+        Application application = this.G;
+        if (application != null) {
+            return i(cls, application);
         }
-        outline.setRoundRect(i6, i7, i8, height + i4, i5);
+        nfc.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
+
+    public final wrc i(Class cls, Application application) {
+        if (cm.class.isAssignableFrom(cls)) {
+            try {
+                wrc wrcVar = (wrc) cls.getConstructor(Application.class).newInstance(application);
+                wrcVar.getClass();
+                return wrcVar;
+            } catch (IllegalAccessException e) {
+                gy9.d("Cannot create an instance of ", cls, e);
+                return null;
+            } catch (InstantiationException e2) {
+                gy9.d("Cannot create an instance of ", cls, e2);
+                return null;
+            } catch (NoSuchMethodException e3) {
+                gy9.d("Cannot create an instance of ", cls, e3);
+                return null;
+            } catch (InvocationTargetException e4) {
+                gy9.d("Cannot create an instance of ", cls, e4);
+                return null;
+            }
+        }
+        return d2f.a(cls);
     }
 }

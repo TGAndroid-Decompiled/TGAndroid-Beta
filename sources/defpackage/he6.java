@@ -1,27 +1,25 @@
 package defpackage;
 
-import androidx.car.app.model.Action;
-import androidx.car.app.model.ActionStrip;
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import androidx.car.app.model.ListTemplate;
-import java.util.ArrayList;
-public final class he6 {
-    public final boolean a;
-    public final ItemList b;
-    public final ArrayList c;
-    public final CarText d;
-    public final Action e;
-    public final ActionStrip f;
-    public final ArrayList g;
+import android.widget.AbsListView;
+public final class he6 implements AbsListView.OnScrollListener {
+    public final ie6 a;
 
-    public he6(ListTemplate listTemplate) {
-        this.a = listTemplate.isLoading();
-        this.e = listTemplate.getHeaderAction();
-        this.d = listTemplate.getTitle();
-        this.b = listTemplate.getSingleList();
-        this.c = new ArrayList(listTemplate.getSectionedLists());
-        this.f = listTemplate.getActionStrip();
-        this.g = new ArrayList(listTemplate.getActions());
+    public he6(ie6 ie6Var) {
+        this.a = ie6Var;
+    }
+
+    @Override
+    public final void onScrollStateChanged(AbsListView absListView, int i) {
+        ie6 ie6Var = this.a;
+        ge6 ge6Var = ie6Var.H;
+        nq nqVar = ie6Var.P;
+        if (i == 1 && nqVar.getInputMethodMode() != 2 && nqVar.getContentView() != null) {
+            ie6Var.L.removeCallbacks(ge6Var);
+            ge6Var.run();
+        }
+    }
+
+    @Override
+    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

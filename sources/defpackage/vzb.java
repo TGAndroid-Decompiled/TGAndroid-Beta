@@ -1,24 +1,12 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vzb extends AnimatorListenerAdapter {
-    public final p0c a;
-
-    public vzb(p0c p0cVar) {
-        this.a = p0cVar;
-    }
-
+import android.view.MotionEvent;
+public final class vzb extends uwa {
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        char c;
-        p0c p0cVar = this.a;
-        s5d[] s5dVarArr = p0cVar.L0;
-        if (p0cVar.Y0 != null) {
-            c = 0;
-        } else {
-            c = 2;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
         }
-        s5dVarArr[c].setVisibility(4);
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,20 +1,49 @@
 package defpackage;
-public final class qx5 implements r36 {
-    public static final qx5 a = new Object();
-    public static final iv8 b = new iv8("kotlin.Int", hv8.d);
 
-    @Override
-    public final void b(k40 k40Var, Object obj) {
-        k40Var.d(((Number) obj).intValue());
+import java.util.Iterator;
+public final class qx5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
+
+    public qx5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
     @Override
-    public final Object c(ovf ovfVar) {
-        return Integer.valueOf(ovfVar.c());
+    public final boolean hasNext() {
+        return this.c;
     }
 
     @Override
-    public final lha d() {
-        return b;
+    public final Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i == this.b) {
+            if (this.c) {
+                this.c = false;
+                return i;
+            }
+            g95.p();
+            return 0;
+        }
+        this.d = this.a + i;
+        return i;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

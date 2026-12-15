@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.app.Activity;
-public final class pi1 extends za6 {
+public final class pi1 extends bb6 {
     public final int O2;
 
-    public pi1(ij1 ij1Var, Activity activity, int i, int i2, rxb rxbVar, int i3) {
-        super(i, i2, rxbVar, activity, ij1Var);
+    public pi1(ij1 ij1Var, Activity activity, int i, int i2, yxb yxbVar, int i3) {
+        super(i, i2, yxbVar, activity, ij1Var);
         this.O2 = i3;
     }
 

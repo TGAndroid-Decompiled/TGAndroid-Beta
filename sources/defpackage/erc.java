@@ -1,28 +1,7 @@
 package defpackage;
-
-import android.view.View;
-public abstract class erc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
-    }
-
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
-    }
-
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+public final class erc implements n08 {
+    @Override
+    public final ry2 a(ry2 ry2Var) {
+        return ry2Var;
     }
 }

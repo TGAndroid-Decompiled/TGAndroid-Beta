@@ -1,39 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class zb8 extends yhc {
-    public static final int b = 0;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+public final class zb8 extends bc8 {
+    public int H;
+    public final xc8 I;
 
-    static {
-        yhc.h(new yhc());
+    public zb8(xc8 xc8Var, Context context, yxb yxbVar) {
+        super(context, yxbVar);
+        this.I = xc8Var;
+        this.H = 0;
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        ac8 ac8Var = (ac8) view;
-        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) zhcVar.H;
-        i35 i35Var = ac8Var.h;
-        e35 e35Var = ac8Var.e;
-        ac8Var.a = savedStarGift.gift.id;
-        ac8Var.setPadding(0, 0, 0, 0);
-        ac8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
-        ac8Var.b = (TL_stars.starGiftAttributeBackdrop) a7b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        ac8Var.c = (TL_stars.starGiftAttributePattern) a7b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
-        e35Var.e(ac8Var.b);
-        e35Var.f(ac8Var.c);
-        if (i35Var != null) {
-            i35Var.setBackdrop(ac8Var.b);
-            String concat = "#".concat(fi6.E(savedStarGift.gift.num, ','));
-            i35Var.b = concat;
-            i35Var.a.h(9, concat, false);
+    public final void a() {
+        xc8 xc8Var = this.I;
+        if (xc8Var.getParentActivity() != null) {
+            bm.n3(xc8Var.getParentActivity(), xc8Var.isLightStatusBar());
         }
-        ac8Var.b(zhcVar.e, false);
-    }
-
-    @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new ac8(rxbVar, context, true);
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = xc8Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = xc8Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        xc8Var.L0();
+        xc8Var.E0();
     }
 }

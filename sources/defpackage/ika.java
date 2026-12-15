@@ -2,59 +2,81 @@ package defpackage;
 
 import java.util.AbstractSet;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Iterator;
-import java.util.Set;
-public abstract class ika extends AbstractSet {
-    public final byte a;
+public final class ika extends AbstractSet {
+    public final kv5 a;
+    public final kv5 b;
 
-    @Override
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                if (collection instanceof gv5) {
-                    li9 li9Var = (li9) ((gv5) collection);
-                    fv5 fv5Var = li9Var.h;
-                    if (fv5Var == null) {
-                        fv5Var = new fv5(li9Var, (byte) 1);
-                        li9Var.h = fv5Var;
-                    }
-                    collection = fv5Var;
-                }
-                boolean z = false;
-                if ((collection instanceof Set) && collection.size() > size()) {
-                    Iterator<E> it = iterator();
-                    while (it.hasNext()) {
-                        if (collection.contains(it.next())) {
-                            it.remove();
-                            z = true;
-                        }
-                    }
-                } else {
-                    for (Object obj : collection) {
-                        z |= remove(obj);
-                    }
-                }
-                return z;
-            case 1:
-                return egf.a(this, collection);
-            default:
-                return mgf.a(this, collection);
-        }
+    public ika(kv5 kv5Var, kv5 kv5Var2) {
+        this.a = kv5Var;
+        this.b = kv5Var2;
     }
 
     @Override
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                collection.getClass();
-                return super.retainAll(collection);
-            default:
-                collection.getClass();
-                return super.retainAll(collection);
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.a.contains(obj) && this.b.contains(obj)) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new z06(this);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.contains(obj)) {
+                i++;
+            }
+        }
+        return i;
     }
 }

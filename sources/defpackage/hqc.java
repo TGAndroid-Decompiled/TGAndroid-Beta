@@ -1,53 +1,23 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.List;
-public interface hqc {
-    boolean a();
+import android.graphics.drawable.Drawable;
+public final class hqc extends lp2 {
+    public final iqc E;
 
-    Surface b();
+    public hqc(iqc iqcVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = iqcVar;
+    }
 
-    void c(float f);
-
-    void d(Surface surface, fwa fwaVar);
-
-    void e();
-
-    void f();
-
-    void g(fs4 fs4Var, long j, int i, List list);
-
-    void h(long j);
-
-    void i();
-
-    void j(int i);
-
-    void k();
-
-    boolean l(long j, ot6 ot6Var);
-
-    boolean m(fs4 fs4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(uoc uocVar);
-
-    void t();
-
-    void u(pd3 pd3Var);
-
-    boolean v();
-
-    void w();
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        iqc iqcVar = this.E;
+        boolean z = iqcVar.d;
+        float f = iqcVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
+        }
+    }
 }

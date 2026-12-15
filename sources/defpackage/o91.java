@@ -12,7 +12,7 @@ public final class o91 extends AnimatorListenerAdapter {
     public final byte a;
     public final Object b;
 
-    public o91(e52 e52Var, mg9 mg9Var) {
+    public o91(e52 e52Var, pg9 pg9Var) {
         this.a = (byte) 28;
         this.b = e52Var;
     }
@@ -192,9 +192,9 @@ public final class o91 extends AnimatorListenerAdapter {
                 ((ra2) obj).w.setVisibility(4);
                 return;
             case 23:
-                ra7 ra7Var = (ra7) obj;
-                ra7Var.j = false;
-                ra7Var.i = false;
+                ua7 ua7Var = (ua7) obj;
+                ua7Var.j = false;
+                ua7Var.i = false;
                 return;
             case 24:
                 hf2 hf2Var = (hf2) obj;
@@ -224,9 +224,9 @@ public final class o91 extends AnimatorListenerAdapter {
                 return;
             case 26:
                 vg2 vg2Var = (vg2) obj;
-                v0c v0cVar = vg2Var.G1;
-                if (v0cVar != null) {
-                    if (v0cVar.getParent() != null) {
+                c1c c1cVar = vg2Var.G1;
+                if (c1cVar != null) {
+                    if (c1cVar.getParent() != null) {
                         ((ViewGroup) vg2Var.G1.getParent()).removeView(vg2Var.G1);
                     }
                     vg2Var.G1 = null;
@@ -235,20 +235,20 @@ public final class o91 extends AnimatorListenerAdapter {
                 super.onAnimationEnd(animator);
                 return;
             case 27:
-                v0c v0cVar2 = (v0c) obj;
-                v0cVar2.c = null;
-                v0cVar2.a.setShader(null);
-                v0cVar2.n = null;
-                v0cVar2.r = null;
-                v0cVar2.setImageDrawable(null);
-                bm.E2(v0cVar2);
+                c1c c1cVar2 = (c1c) obj;
+                c1cVar2.c = null;
+                c1cVar2.a.setShader(null);
+                c1cVar2.n = null;
+                c1cVar2.r = null;
+                c1cVar2.setImageDrawable(null);
+                bm.E2(c1cVar2);
                 return;
             case 28:
                 e52 e52Var = (e52) obj;
-                oo4 oo4Var = e52Var.b;
-                oo4Var.setAlpha(1.0f);
-                mg9.w0(oo4Var);
-                ((ji2) e52Var.d).c.removeView(oo4Var);
+                qo4 qo4Var = e52Var.b;
+                qo4Var.setAlpha(1.0f);
+                pg9.w0(qo4Var);
+                ((ji2) e52Var.d).c.removeView(qo4Var);
                 return;
             case 29:
                 CheckBox checkBox = (CheckBox) obj;

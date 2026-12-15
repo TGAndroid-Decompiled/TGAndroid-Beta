@@ -1,17 +1,14 @@
 package defpackage;
 
-import android.view.View;
-public final class zb7 implements View.OnClickListener {
+import android.graphics.RectF;
+public final class zb7 {
     public final byte a;
-    public final Object b;
+    public final tub b;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
 
-    public zb7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onClick(android.view.View r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zb7.onClick(android.view.View):void");
+    public zb7(int i, String str) {
+        this.a = i;
+        this.b = new tub(str, 14.0f, bm.o());
     }
 }

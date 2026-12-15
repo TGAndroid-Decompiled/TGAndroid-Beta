@@ -1,65 +1,65 @@
 package defpackage;
+public final class e07 {
+    public final z57 a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class e07 extends c4 {
-    public static final Parcelable.Creator<e07> CREATOR = new pvd((byte) 12);
-    public int a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public double e;
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            int i = this.a;
-            if (i != 0) {
-                if (i == 1) {
-                    jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
-                }
-            } else {
-                jSONObject.put("containerType", "GENERIC_CONTAINER");
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("title", this.b);
-            }
-            ArrayList arrayList = this.c;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.c;
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    jSONArray.put(((oz6) obj).d());
-                }
-                jSONObject.put("sections", jSONArray);
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                jSONObject.put("containerImages", lkd.b(this.d));
-            }
-            jSONObject.put("containerDuration", this.e);
-        } catch (JSONException unused) {
+    public e07(z57 z57Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
+        boolean z5;
+        boolean z6;
+        boolean z7 = true;
+        if (z4 && !z2) {
+            z5 = false;
+        } else {
+            z5 = true;
         }
-        return jSONObject;
+        k7f.f(z5);
+        if (z3 && !z2) {
+            z6 = false;
+        } else {
+            z6 = true;
+        }
+        k7f.f(z6);
+        if (z && (z2 || z3 || z4)) {
+            z7 = false;
+        }
+        k7f.f(z7);
+        this.a = z57Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+    }
+
+    public final e07 a(long j) {
+        if (j == this.d) {
+            return this;
+        }
+        return new e07(this.a, this.b, this.c, j, this.e, this.f, this.g, this.h, this.i);
+    }
+
+    public final e07 b(long j, long j2) {
+        if (j == this.b && j2 == this.c) {
+            return this;
+        }
+        return new e07(this.a, j, j2, this.d, this.e, this.f, this.g, this.h, this.i);
     }
 
     public final boolean equals(Object obj) {
         if (this != obj) {
-            if (obj instanceof e07) {
+            if (obj != null && e07.class == obj.getClass()) {
                 e07 e07Var = (e07) obj;
-                if (this.a == e07Var.a && TextUtils.equals(this.b, e07Var.b) && x5f.a(this.c, e07Var.c) && x5f.a(this.d, e07Var.d) && this.e == e07Var.e) {
+                if (this.b == e07Var.b && this.d == e07Var.d && this.e == e07Var.e && this.f == e07Var.f && this.g == e07Var.g && this.h == e07Var.h && this.i == e07Var.i && this.a.equals(e07Var.a)) {
                     return true;
                 }
                 return false;
@@ -70,33 +70,6 @@ public final class e07 extends c4 {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = c9f.r(parcel, 20293);
-        int i2 = this.a;
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        c9f.l(parcel, 3, this.b);
-        ArrayList arrayList = this.c;
-        List list = null;
-        if (arrayList == null) {
-            unmodifiableList = null;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-        }
-        c9f.p(parcel, 4, unmodifiableList);
-        ArrayList arrayList2 = this.d;
-        if (arrayList2 != null) {
-            list = DesugarCollections.unmodifiableList(arrayList2);
-        }
-        c9f.p(parcel, 5, list);
-        double d = this.e;
-        c9f.q(parcel, 6, 8);
-        parcel.writeDouble(d);
-        c9f.s(parcel, r);
+        return ((((((((((((((this.a.hashCode() + 527) * 31) + ((int) this.b)) * 31) + ((int) this.d)) * 31) + ((int) this.e)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.i ? 1 : 0);
     }
 }

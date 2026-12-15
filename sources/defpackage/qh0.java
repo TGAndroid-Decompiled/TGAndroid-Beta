@@ -1,22 +1,22 @@
 package defpackage;
 public final class qh0 implements ph0 {
-    public final fua a;
+    public final iua a;
 
-    public qh0(fua fuaVar) {
-        this.a = fuaVar;
+    public qh0(iua iuaVar) {
+        this.a = iuaVar;
     }
 
     @Override
     public final void a(mv2 mv2Var) {
         boolean c = mv2Var.c();
-        fua fuaVar = this.a;
+        iua iuaVar = this.a;
         if (c) {
-            fuaVar.j(null, fuaVar.E);
+            iuaVar.j(null, iuaVar.E);
             return;
         }
-        fv8 fv8Var = fuaVar.u;
-        if (fv8Var != null) {
-            ((e65) fv8Var.b).onConnectionFailed(mv2Var);
+        iv8 iv8Var = iuaVar.u;
+        if (iv8Var != null) {
+            ((g65) iv8Var.b).onConnectionFailed(mv2Var);
         }
     }
 }

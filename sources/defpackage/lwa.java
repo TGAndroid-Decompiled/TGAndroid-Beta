@@ -1,6 +1,4 @@
 package defpackage;
 public interface lwa {
-    void k(int i);
-
-    void p();
+    void M(int i, boolean z);
 }

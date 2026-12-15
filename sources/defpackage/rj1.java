@@ -18,14 +18,14 @@ public final class rj1 implements TextWatcher {
         switch (this.a) {
             case 0:
                 sj1 sj1Var = this.b;
-                bva bvaVar = sj1Var.a;
-                if (bvaVar != null && sj1Var.i0 == 0 && (qj1Var = sj1Var.c) != null) {
+                eva evaVar = sj1Var.a;
+                if (evaVar != null && sj1Var.i0 == 0 && (qj1Var = sj1Var.c) != null) {
                     if (qj1Var.a.length() > 0) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    bvaVar.a(z, true);
+                    evaVar.a(z, true);
                     return;
                 }
                 return;

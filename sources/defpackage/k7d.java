@@ -1,27 +1,49 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class k7d extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+import android.app.Activity;
+import android.net.Uri;
+import com.google.android.gms.tasks.OnSuccessListener;
+import org.telegram.utils.twidget.w;
+public final class k7d implements OnSuccessListener, vd, pbd {
+    public final Object a;
+    public final Object b;
 
-    public final String a() {
-        boolean a = l7d.a();
-        float f = this.d;
-        if (a) {
-            return Math.round(f) + "°C";
-        }
-        return ms9.k(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+    public k7d(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    public final void o(de deVar, int i) {
+        v11.r((Activity) this.a, Uri.parse((String) this.b), true, false);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        Integer num = (Integer) obj;
+        bg4.b("wear-auth: /token delivered to " + ((String) ((mo2) this.a).e));
+        ((o61) this.b).setLoading(false);
+        m7d.d = null;
+        vy0 vy0Var = m7d.c;
+        if (vy0Var != null) {
+            vy0Var.dismiss();
+            m7d.c = null;
+        }
+    }
+
+    @Override
+    public final Object run() {
+        w wVar = (w) this.a;
+        byte[] bArr = (byte[]) this.b;
+        synchronized (wVar) {
+            if (bArr != null) {
+                if (wVar.d.size() + bArr.length <= 16777216) {
+                    wVar.d.write(bArr, 0, bArr.length);
+                }
+            }
+            wVar.d.reset();
+            throw new IllegalStateException("Widget engine: argument too large");
+        }
+        return null;
     }
 }

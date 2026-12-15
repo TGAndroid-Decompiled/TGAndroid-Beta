@@ -79,15 +79,15 @@ public final class v12 extends FrameLayout {
                 p22 p22Var = b32Var.H1;
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
                 if (p22Var == chatAttachAlertPhotoLayout) {
-                    accessibilityNodeInfo.setText(fi6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
+                    accessibilityNodeInfo.setText(hi6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
                 } else {
                     h52 h52Var = b32Var.v1;
                     if (p22Var == h52Var) {
-                        accessibilityNodeInfo.setText(fi6.G(h52Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
+                        accessibilityNodeInfo.setText(hi6.G(h52Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
                     } else {
                         l32 l32Var = b32Var.r1;
                         if (p22Var == l32Var) {
-                            accessibilityNodeInfo.setText(fi6.G(l32Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
+                            accessibilityNodeInfo.setText(hi6.G(l32Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
                         }
                     }
                 }

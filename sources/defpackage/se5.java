@@ -1,29 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class se5 implements kv7 {
-    public final long a;
-    public final LaunchActivity b;
-    public final k5 c;
+import android.view.ViewTreeObserver;
+public final class se5 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final uf5 b;
 
-    public se5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    public se5(uf5 uf5Var, byte b) {
+        this.a = b;
+        this.b = uf5Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ze2 ze2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            ov7.e().n(this, ov7.w2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null && (ze2Var = sharedInstance.groupCall) != null && (groupCall = ze2Var.b) != null && groupCall.id == this.a && !this.b.isFinishing()) {
-                sf5.N0(this.b, this.c, null, null, false, null);
-            }
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        uf5 uf5Var = this.b;
+        switch (b) {
+            case 0:
+                uf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                uf5Var.P3.h(null);
+                bm.Y3(uf5Var.a4);
+                uf5Var.b.requestLayout();
+                return false;
+            default:
+                uf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                uf5Var.P3.h(null);
+                bm.Y3(uf5Var.a4);
+                uf5Var.b.requestLayout();
+                return false;
         }
     }
 }

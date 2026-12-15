@@ -1,74 +1,138 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.Color;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public abstract class c1c {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final int[] b = {-16842910};
-    public static final int[] c = {16842908};
-    public static final int[] d = {16842919};
-    public static final int[] e = {16842912};
-    public static final int[] f = new int[0];
-    public static final int[] g = new int[1];
+import android.widget.ImageView;
+import java.util.Arrays;
+public final class c1c extends ImageView {
+    public static final xy1 x = new xy1(Float.class, "radius", (byte) 4);
+    public final Paint a;
+    public final Matrix b;
+    public RadialGradient c;
+    public boolean d;
+    public float e;
+    public float f;
+    public float h;
+    public gb9 n;
+    public ColorFilter r;
+    public final int[] s;
+    public final int[] w;
 
-    public static void a(Context context, View view) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(va9.j);
-        try {
-            if (!obtainStyledAttributes.hasValue(117)) {
-                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
+    public c1c(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Matrix();
+        this.s = new int[2];
+        this.w = new int[2];
+    }
+
+    public static void a(Bitmap bitmap, View view, gb9 gb9Var) {
+        Drawable drawable = gb9Var.getDrawable();
+        if (drawable != null && gb9Var.isAttachedToWindow() && bitmap.isMutable()) {
+            int[] iArr = new int[2];
+            RectF rectF = new RectF(drawable.getBounds());
+            gb9Var.getImageMatrix().mapRect(rectF);
+            gb9Var.getLocationInWindow(iArr);
+            rectF.offset(gb9Var.getPaddingLeft() + iArr[0], gb9Var.getPaddingTop() + iArr[1]);
+            if (view != null) {
+                view.getLocationInWindow(iArr);
+                rectF.offset(-iArr[0], -iArr[1]);
             }
-        } finally {
-            obtainStyledAttributes.recycle();
-        }
-    }
-
-    public static int b(Context context, int i) {
-        ColorStateList d2 = d(context, i);
-        if (d2 != null && d2.isStateful()) {
-            return d2.getColorForState(b, d2.getDefaultColor());
-        }
-        ThreadLocal threadLocal = a;
-        TypedValue typedValue = (TypedValue) threadLocal.get();
-        if (typedValue == null) {
-            typedValue = new TypedValue();
-            threadLocal.set(typedValue);
-        }
-        context.getTheme().resolveAttribute(16842803, typedValue, true);
-        float f2 = typedValue.getFloat();
-        int c2 = c(context, i);
-        return hp2.o(c2, Math.round(Color.alpha(c2) * f2));
-    }
-
-    public static int c(Context context, int i) {
-        int[] iArr = g;
-        iArr[0] = i;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
-        try {
-            return obtainStyledAttributes.getColor(0, 0);
-        } finally {
-            obtainStyledAttributes.recycle();
-        }
-    }
-
-    public static ColorStateList d(Context context, int i) {
-        ColorStateList colorStateList;
-        int resourceId;
-        int[] iArr = g;
-        iArr[0] = i;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
-        try {
-            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = td.e(context, resourceId)) == null) {
-                colorStateList = obtainStyledAttributes.getColorStateList(0);
+            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
+            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
+            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
+            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
+            if (max < min && max2 < min2) {
+                int i = min - max;
+                int[] iArr2 = new int[i];
+                for (int i2 = max2; i2 < min2; i2++) {
+                    Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
+                    bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
+                }
             }
-            return colorStateList;
-        } finally {
-            obtainStyledAttributes.recycle();
         }
+    }
+
+    public final void b(float f, float f2, boolean z) {
+        PorterDuff.Mode mode;
+        this.e = f;
+        this.f = f2;
+        this.d = z;
+        RadialGradient radialGradient = this.c;
+        Paint paint = this.a;
+        if (radialGradient == null) {
+            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+            this.c = radialGradient2;
+            paint.setShader(radialGradient2);
+        }
+        if (z) {
+            mode = PorterDuff.Mode.DST_OUT;
+        } else {
+            mode = PorterDuff.Mode.DST_IN;
+        }
+        paint.setXfermode(new PorterDuffXfermode(mode));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable;
+        if (this.c == null) {
+            super.onDraw(canvas);
+        } else if (this.h < 1.0f && !this.d) {
+        } else {
+            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+            super.onDraw(canvas);
+            gb9 gb9Var = this.n;
+            if (gb9Var != null) {
+                drawable = gb9Var.getDrawable();
+            } else {
+                drawable = null;
+            }
+            if (drawable != null && this.n.isAttachedToWindow()) {
+                gb9 gb9Var2 = this.n;
+                int[] iArr = this.s;
+                gb9Var2.getLocationInWindow(iArr);
+                int[] iArr2 = this.w;
+                getLocationInWindow(iArr2);
+                ColorFilter colorFilter = drawable.getColorFilter();
+                canvas.save();
+                canvas.translate(this.n.getPaddingLeft() + (iArr[0] - iArr2[0]), this.n.getPaddingTop() + (iArr[1] - iArr2[1]));
+                canvas.concat(this.n.getImageMatrix());
+                drawable.setColorFilter(this.r);
+                drawable.draw(canvas);
+                drawable.setColorFilter(colorFilter);
+                canvas.restore();
+                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
+                    invalidate();
+                }
+            }
+            float f = this.h;
+            if (f >= 1.0f) {
+                float f2 = f / 100.0f;
+                Matrix matrix = this.b;
+                matrix.setScale(f2, f2);
+                matrix.postTranslate(this.e, this.f);
+                this.c.setLocalMatrix(matrix);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
+            }
+            canvas.restoreToCount(saveLayer);
+        }
+    }
+
+    public void setRadius(float f) {
+        this.h = f;
+        invalidate();
     }
 }

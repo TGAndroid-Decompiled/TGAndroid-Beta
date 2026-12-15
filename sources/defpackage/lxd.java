@@ -1,17 +1,34 @@
 package defpackage;
-public final class lxd implements cz7 {
-    public static final lxd a = new Object();
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)), 5)), 6)));
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class lxd extends wud {
+    public final sxd c;
+
+    public lxd(sxd sxdVar) {
+        this.c = sxdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        sxd sxdVar = this.c;
+        egf.a(i, sxdVar.e);
+        Object[] objArr = sxdVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.e;
     }
 }

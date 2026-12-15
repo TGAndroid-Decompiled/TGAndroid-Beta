@@ -1,41 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class sba extends FrameLayout {
-    public final rxb a;
-    public final TextView b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class sba extends ReplacementSpan {
+    public final byte a;
 
-    public sba(Context context, rxb rxbVar) {
-        super(context);
-        int i;
-        this.a = rxbVar;
-        xyb.h(vxb.Y6, rxbVar, this);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        zu2.r(textView, 1, 14.0f);
-        xyb.X(textView, vxb.Z6, rxbVar);
-        if (fi6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        addView(textView, x2f.d(-1, -1.0f, (fi6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+    public sba(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), 1073741824));
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return bm.M(this.a);
     }
 
-    public void setLetter(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        xyb.X(this.b, i, this.a);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

@@ -1,46 +1,97 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class e89 implements kv7 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final j85 d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
+public final class e89 extends View {
+    public final qm a;
+    public final Drawable b;
+    public float c;
+    public boolean d;
 
-    public e89(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, j85 j85Var) {
-        this.a = i;
-        this.b = document;
-        this.c = i2;
-        this.d = j85Var;
-        ov7.f(i).a(this, ov7.a2);
-        uf4.H(i);
-        if (!uf4.L(document, null, true, true).exists()) {
-            uf4.H(i).Z(document, tL_starGiftUnique, 3, 1);
+    public e89(t89 t89Var, Context context, int i, TLRPC.Document document) {
+        super(context);
+        int i2;
+        if (document != null) {
+            this.a = qm.l(t89Var.a, 5, document);
+            this.b = null;
+            return;
         }
-        a();
+        this.a = null;
+        if (i == 0) {
+            i2 = 2131231069;
+        } else {
+            i2 = 2131232135;
+        }
+        Drawable mutate = context.getDrawable(i2).mutate();
+        this.b = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
-    public final void a() {
-        if (!this.e && !this.f) {
-            uf4.H(this.a);
-            if (uf4.L(this.b, null, true, true).exists()) {
-                this.f = true;
-                ov7.f(this.a).n(this, ov7.a2);
-                uf4.H(this.a);
-                Utilities.e.b(new j09(this, uf4.L(this.b, null, true, true), (byte) 10));
-            }
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        qm qmVar = this.a;
+        if (qmVar != null) {
+            qmVar.b(this);
         }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ov7.a2) {
-            a();
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        qm qmVar = this.a;
+        if (qmVar != null) {
+            qmVar.o(this);
         }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = this.c;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.c;
+                f = io4.z(f, f3, 0.35f, f3);
+            }
+            this.c = f;
+            invalidate();
+        }
+        float interpolation = (1.0f - (f73.g.getInterpolation(this.c) * 0.15f)) * bm.M(26.0f);
+        float f4 = interpolation / 2.0f;
+        int width = (int) ((getWidth() / 2.0f) - f4);
+        int height = (int) ((getHeight() / 2.0f) - f4);
+        Drawable drawable = this.a;
+        if (drawable == null) {
+            drawable = this.b;
+        }
+        if (drawable != null) {
+            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
+            g89.b(canvas, drawable);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.d = true;
+            invalidate();
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.d = false;
+            invalidate();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

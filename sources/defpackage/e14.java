@@ -1,25 +1,55 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.util.regex.Pattern;
-public final class e14 extends dic {
-    public final f14 e;
+import org.telegram.tgnet.TLRPC;
+public final class e14 extends View {
+    public ut5[] a;
+    public hm b;
+    public bn c;
+    public ValueAnimator d;
+    public float e;
 
-    public e14(f14 f14Var, String str) {
-        super(str, (owb) null);
-        this.e = f14Var;
+    public TLRPC.Document getDocument() {
+        bn bnVar = this.c;
+        if (bnVar != null) {
+            TLRPC.Document document = bnVar.document;
+            if (document == null) {
+                return qm.e(dlc.t0, bnVar.getDocumentId());
+            }
+            return document;
+        }
+        return null;
     }
 
     @Override
-    public final void onClick(View view) {
-        f14 f14Var = this.e;
-        j14 j14Var = f14Var.y;
-        Pattern pattern = j14.L1;
-        ij7 s1 = ij7.s1(j14Var.a);
-        String url = getURL();
-        j14 j14Var2 = f14Var.y;
-        s1.I3(url, j14Var2.i1, 1, null);
-        j14Var2.B0();
-        j14Var2.dismiss();
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824));
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.d) != null) {
+                valueAnimator.removeAllListeners();
+                this.d.cancel();
+            }
+            if (!z) {
+                float f = this.e;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.d = ofFloat;
+                    ofFloat.addUpdateListener(new h02(this, (byte) 22));
+                    this.d.addListener(new zi2(this, (byte) 18));
+                    o40.p(5.0f, this.d);
+                    this.d.setDuration(350L);
+                    this.d.start();
+                }
+            }
+        }
     }
 }

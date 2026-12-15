@@ -1,202 +1,205 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-public final class od7 implements Runnable {
-    public final byte a;
-    public final ij7 b;
-    public final TLObject c;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class od7 extends vy0 {
+    public final rf0 h1;
+    public final boolean i1;
+    public final boolean j1;
+    public final x28 k1;
+    public final EditTextBoldCursor l1;
+    public final gu0 m1;
+    public final o61 n1;
+    public final jo o1;
+    public final ik p1;
+    public final ik q1;
+    public ik r1;
+    public long s1;
+    public int t1;
+    public boolean u1;
+    public final ip2[] v1;
+    public boolean w1;
 
-    public od7(ij7 ij7Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = ij7Var;
-        this.c = tLObject;
+    public od7(android.content.Context r39, int r40, long r41, defpackage.pd7 r43, defpackage.gw1 r44, defpackage.yxb r45, int r46, defpackage.xmc r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.od7.<init>(android.content.Context, int, long, pd7, gw1, yxb, int, xmc):void");
+    }
+
+    public static String A0(long j) {
+        if (j <= 0) {
+            return hi6.M0(2131746734, null);
+        }
+        String x = hi6.x(j, true);
+        if (!x.isEmpty()) {
+            return Character.toUpperCase(x.charAt(0)) + x.substring(1);
+        }
+        return x;
+    }
+
+    public final void B0(ik ikVar, boolean z, boolean z2, boolean z3) {
+        int i;
+        boolean z4;
+        boolean z5;
+        float f;
+        ik ikVar2 = this.r1;
+        int i2 = this.t1;
+        this.t1 = 0;
+        if (ikVar != null) {
+            this.r1 = ikVar;
+            i = 0;
+        } else {
+            ikVar = ik.j(0L, jk.a);
+            this.r1 = ikVar;
+            i = this.t1 | 1;
+            this.t1 = i;
+        }
+        if (this.q1.b < ikVar.b) {
+            this.t1 = i | 4;
+        }
+        if (!ikVar.l() && this.p1.b > this.r1.b) {
+            this.t1 |= 2;
+        }
+        if (!z2 && ikVar2.b == this.r1.b) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        if (!z2 && i2 == this.t1) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (z5) {
+            x28 x28Var = this.k1;
+            if (this.t1 == 0) {
+                f = 0.0f;
+            } else {
+                f = 1.0f;
+            }
+            x28Var.a(f);
+            x28 x28Var2 = this.k1;
+            int i3 = this.t1;
+            if ((i3 & 4) != 0) {
+                x28Var2.setText(hi6.a0(null, null, 2131743974, this.q1.g()));
+            } else if ((i3 & 2) != 0) {
+                x28Var2.setText(hi6.a0(null, null, 2131743973, this.p1.g()));
+            } else {
+                x28Var2.setText(hi6.M0(2131746719, null));
+            }
+        }
+        if (z4 || z5) {
+            o61 o61Var = this.n1;
+            if (!this.j1) {
+                if (!this.r1.l()) {
+                    o61Var.i(j9b.a1(false, hi6.a0(null, null, 2131746723, hi6.E(this.r1.a(), ',')), this.v1), z3, true);
+                } else {
+                    o61Var.i(hi6.M0(2131746724, null), z3, true);
+                }
+            } else {
+                o61Var.i(hi6.M0(2131746725, null), z3, true);
+            }
+            z0(z3);
+        }
+        if (z4) {
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            mj0.h();
+            sb.append(mj0.f("USD", 2, (long) (this.r1.c() * lj7.s1(this.a).n4.B3.i * 1.0E-5d * 100.0d), false));
+            this.o1.c(sb, z3, true);
+        }
+        if (z && z4) {
+            String b = this.r1.b();
+            this.l1.setText(b);
+            this.l1.setSelection(b.length());
+        }
     }
 
     @Override
-    public final void run() {
+    public final boolean R(float f, float f2) {
+        rf0 rf0Var;
+        if (this.u1 && (rf0Var = this.h1) != null && f >= rf0Var.getX() && f <= rf0Var.getX() + rf0Var.getWidth() && f2 >= rf0Var.getY() && f2 <= rf0Var.getY() + rf0Var.getHeight()) {
+            return false;
+        }
+        return super.R(f, f2);
+    }
+
+    @Override
+    public final void a0(float f) {
+        super.a0(f);
+        y0();
+    }
+
+    @Override
+    public final void i0() {
+        this.w1 = true;
+        y0();
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        bm.g3(new ca7(this, (byte) 3), 50L);
+    }
+
+    public final void y0() {
         boolean z;
-        Set set;
-        boolean z2;
-        boolean z3;
-        byte b = this.a;
-        boolean z4 = true;
-        ij7 ij7Var = this.b;
-        TLObject tLObject = this.c;
-        switch (b) {
-            case 0:
-                ij7Var.n2 = false;
-                SharedPreferences.Editor edit = ij7Var.Z3.edit();
-                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit.commit();
-                ij7Var.getUserConfig().U = true;
-                ij7Var.getUserConfig().u(false);
-                return;
-            case 1:
-                ij7Var.M0 = false;
-                ArrayList arrayList = ij7Var.O0;
-                arrayList.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList.addAll(((Vector) tLObject).objects);
-                }
-                ij7Var.getNotificationCenter().k(190, new Object[0]);
-                return;
-            case 2:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit2 = ij7Var.Z3.edit();
-                    if (tL_reactionsNotifySettings.messages_notify_from != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    edit2.putBoolean("EnableReactionsMessages", z);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
-                    if (reactionNotificationsFrom != null) {
-                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    if (tL_reactionsNotifySettings.stories_notify_from == null) {
-                        z4 = false;
-                    }
-                    edit2.putBoolean("EnableReactionsStories", z4);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (reactionNotificationsFrom2 != null) {
-                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    ij7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
-                    edit2.apply();
-                    ij7Var.getNotificationCenter().k(45, new Object[0]);
-                    return;
-                }
-                return;
-            case 3:
-                if (tLObject instanceof TL_account.contentSettings) {
-                    ij7Var.g5 = (TL_account.contentSettings) tLObject;
-                    ij7Var.f5 = System.currentTimeMillis();
-                }
-                ij7Var.d5 = false;
-                TL_account.contentSettings contentsettings = ij7Var.g5;
-                if (contentsettings != null && (set = ij7Var.N3) != null) {
-                    if (contentsettings.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = ij7Var.a4;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", ij7Var.N3).apply();
-                    }
-                }
-                ArrayList arrayList2 = ij7Var.e5;
-                if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList2.get(i);
-                        i++;
-                        ((qmc) obj).a(ij7Var.g5);
-                    }
-                    ij7Var.e5.clear();
-                    ij7Var.e5 = null;
-                }
-                ij7Var.getNotificationCenter().k(248, new Object[0]);
-                return;
-            case 4:
-                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
-                ij7Var.k4(tL_help_recentMeUrls.users, false);
-                ij7Var.d4(tL_help_recentMeUrls.chats, false);
-                ArrayList arrayList3 = ij7Var.s;
-                arrayList3.clear();
-                arrayList3.addAll(tL_help_recentMeUrls.urls);
-                ij7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
-            case 5:
-                ij7Var.m2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = ij7Var.Z3.edit();
-                    if (tL_reactionsNotifySettings2.messages_notify_from != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    edit3.putBoolean("EnableReactionsMessages", z2);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (reactionNotificationsFrom3 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    if (tL_reactionsNotifySettings2.stories_notify_from != null) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    edit3.putBoolean("EnableReactionsStories", z3);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (reactionNotificationsFrom4 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    ij7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
-                }
-                if (ij7Var.m2 == 0) {
-                    ij7Var.getUserConfig().T = true;
-                    ij7Var.getUserConfig().u(false);
-                    return;
-                }
-                return;
-            case 6:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        ij7 ij7Var2 = this.b;
-                        if (i2 < size2) {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    if (j2 != 0) {
-                                        j = -j2;
-                                    } else {
-                                        j = -peer.channel_id;
-                                    }
-                                }
-                                long j3 = j;
-                                ij7Var2.getMessagesStorage().J1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) ij7Var2.T.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        ij7Var2.p2(j3, 0L, null);
-                                    }
-                                }
-                            }
-                            i2++;
-                        } else {
-                            ij7Var2.getUserConfig().x = true;
-                            ij7Var2.getUserConfig().u(false);
-                            ij7Var2.getNotificationCenter().k(2, 256);
-                            ij7Var2.Y1 = false;
-                            return;
-                        }
-                    }
+        float f;
+        boolean z2 = this.w1;
+        rf0 rf0Var = this.h1;
+        if (z2 && !this.I && rf0Var != null && this.b.getY() > bm.M(32.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.u1 != z) {
+            this.u1 = z;
+            if (rf0Var != null) {
+                rf0Var.setEnabled(z);
+                rf0Var.setClickable(z);
+                ViewPropertyAnimator animate = rf0Var.animate();
+                float f2 = 0.6f;
+                float f3 = 1.0f;
+                if (z) {
+                    f = 1.0f;
                 } else {
-                    return;
+                    f = 0.6f;
                 }
-                break;
-            default:
-                ij7Var.Z3((TLRPC.Updates) tLObject, false);
+                ViewPropertyAnimator scaleX = animate.scaleX(f);
+                if (z) {
+                    f2 = 1.0f;
+                }
+                ViewPropertyAnimator scaleY = scaleX.scaleY(f2);
+                if (!z) {
+                    f3 = 0.0f;
+                }
+                ct8.t(scaleY, f3, 180L);
+            }
+        }
+    }
+
+    public final void z0(boolean z) {
+        boolean z2;
+        if (this.t1 == 0 && (this.r1.b >= 0 || this.s1 > 0)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        o61 o61Var = this.n1;
+        if (o61Var.e0 != z2) {
+            o61Var.setEnabled(z2);
+            o61Var.setClickable(z2);
+            float f = 0.6f;
+            if (z) {
+                ViewPropertyAnimator animate = o61Var.animate();
+                if (z2) {
+                    f = 1.0f;
+                }
+                ct8.t(animate, f, 180L);
                 return;
+            }
+            if (z2) {
+                f = 1.0f;
+            }
+            o61Var.setAlpha(f);
         }
     }
 }

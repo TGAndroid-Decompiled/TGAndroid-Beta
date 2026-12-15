@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class ix implements rl8 {
+public final class ix implements ul8 {
     public final TLRPC.WebPage a;
     public final List b;
     public final o c;
@@ -36,7 +36,7 @@ public final class ix implements rl8 {
             TLRPC.WebPage webPage = this.a;
             if (z) {
                 TLRPC.Photo e = zx.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (e != null && (x = uf4.x(e.sizes, bm.a1(false), false, null, false)) != null) {
+                if (e != null && (x = wf4.x(e.sizes, bm.a1(false), false, null, false)) != null) {
                     return zx.c(x);
                 }
             } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = zx.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
@@ -50,9 +50,9 @@ public final class ix implements rl8 {
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
-            d = uf4.x(((TLRPC.Photo) d).sizes, bm.a1(false), false, null, false);
+            d = wf4.x(((TLRPC.Photo) d).sizes, bm.a1(false), false, null, false);
         }
-        return uf4.s(null, d);
+        return wf4.s(null, d);
     }
 
     @Override
@@ -88,7 +88,7 @@ public final class ix implements rl8 {
     public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
         TLRPC.PhotoSize x;
         if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize x2 = uf4.x(((TLRPC.Photo) tLObject).sizes, bm.a1(false), false, null, false);
+            TLRPC.PhotoSize x2 = wf4.x(((TLRPC.Photo) tLObject).sizes, bm.a1(false), false, null, false);
             if (x2 != null) {
                 int i = x2.size;
                 iArr[0] = i;
@@ -99,7 +99,7 @@ public final class ix implements rl8 {
             }
             iArr[0] = -1;
             return null;
-        } else if (!(tLObject instanceof TLRPC.Document) || (x = uf4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+        } else if (!(tLObject instanceof TLRPC.Document) || (x = wf4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
             return null;
         } else {
             int i2 = x.size;

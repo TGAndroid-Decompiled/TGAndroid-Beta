@@ -1,220 +1,42 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-public final class js3 {
-    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(tl0.class, vl5.class, le4.class, lo5.class, fxb.class, qd6.class, rv5.class));
-    public static final Map q;
-    public String a;
-    public boolean d;
-    public boolean h;
-    public final ArrayList i;
-    public final bw5 j;
-    public final ArrayList k;
-    public final gs3 l;
-    public final ArrayList n;
-    public final LinkedHashSet o;
-    public int b = 0;
-    public int c = 0;
-    public int e = 0;
-    public int f = 0;
-    public int g = 0;
-    public final LinkedHashMap m = new LinkedHashMap();
+import org.telegram.tgnet.TLRPC;
+public final class js3 extends TLRPC.TL_document {
+    public final TLRPC.ThemeSettings a;
+    public final TLRPC.Document b;
+    public final byb c;
+    public final ayb d;
 
-    static {
-        HashMap hashMap = new HashMap();
-        hashMap.put(tl0.class, new ul0((byte) 0));
-        hashMap.put(vl5.class, new ul0((byte) 2));
-        hashMap.put(le4.class, new ul0((byte) 1));
-        hashMap.put(lo5.class, new ul0((byte) 3));
-        hashMap.put(fxb.class, new ul0((byte) 8));
-        hashMap.put(qd6.class, new ul0((byte) 6));
-        hashMap.put(rv5.class, new ul0((byte) 4));
-        q = DesugarCollections.unmodifiableMap(hashMap);
-    }
-
-    public js3(ArrayList arrayList, bw5 bw5Var, ArrayList arrayList2) {
-        ArrayList arrayList3 = new ArrayList();
-        this.n = arrayList3;
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        this.o = linkedHashSet;
-        this.i = arrayList;
-        this.j = bw5Var;
-        this.k = arrayList2;
-        gs3 gs3Var = new gs3((byte) 0);
-        this.l = gs3Var;
-        arrayList3.add(gs3Var);
-        linkedHashSet.add(gs3Var);
-    }
-
-    public final void a(y1 y1Var) {
-        while (!h().b(y1Var.e())) {
-            e(h());
-        }
-        h().e().b(y1Var.e());
-        this.n.add(y1Var);
-        this.o.add(y1Var);
-    }
-
-    public final void b(m68 m68Var) {
-        xc6 xc6Var = m68Var.b;
-        xc6Var.a();
-        ArrayList arrayList = xc6Var.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wc6 wc6Var = (wc6) obj;
-            l68 l68Var = m68Var.a;
-            wc6Var.g();
-            pp6 pp6Var = (pp6) l68Var.e;
-            wc6Var.e = pp6Var;
-            if (pp6Var != null) {
-                pp6Var.f = wc6Var;
-            }
-            wc6Var.f = l68Var;
-            l68Var.e = wc6Var;
-            pp6 pp6Var2 = (pp6) l68Var.b;
-            wc6Var.b = pp6Var2;
-            if (((pp6) wc6Var.e) == null) {
-                pp6Var2.c = wc6Var;
-            }
-            String str = wc6Var.g;
-            LinkedHashMap linkedHashMap = this.m;
-            if (!linkedHashMap.containsKey(str)) {
-                linkedHashMap.put(str, wc6Var);
-            }
-        }
-    }
-
-    public final void c() {
-        CharSequence subSequence;
-        if (this.d) {
-            String str = this.a;
-            CharSequence subSequence2 = str.subSequence(this.b + 1, str.length());
-            int i = 4 - (this.c % 4);
-            StringBuilder sb = new StringBuilder(subSequence2.length() + i);
-            for (int i2 = 0; i2 < i; i2++) {
-                sb.append(' ');
-            }
-            sb.append(subSequence2);
-            subSequence = sb.toString();
-        } else {
-            String str2 = this.a;
-            subSequence = str2.subSequence(this.b, str2.length());
-        }
-        h().a(subSequence);
-    }
-
-    public final void d() {
-        char charAt = this.a.charAt(this.b);
-        int i = this.b + 1;
-        if (charAt == '\t') {
-            this.b = i;
-            int i2 = this.c;
-            this.c = (4 - (i2 % 4)) + i2;
+    public js3(TLRPC.ThemeSettings themeSettings) {
+        this.a = themeSettings;
+        byb O0 = cyb.O0(cyb.o0(themeSettings));
+        this.c = O0;
+        O0.getClass();
+        ayb aybVar = new ayb();
+        byb.g(aybVar, themeSettings);
+        aybVar.b = O0;
+        this.d = aybVar;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (wallPaper instanceof TLRPC.TL_wallPaper) {
+            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
+            this.b = document;
+            this.id = document.id;
+            this.access_hash = document.access_hash;
+            this.file_reference = document.file_reference;
+            this.user_id = document.user_id;
+            this.date = document.date;
+            this.file_name = document.file_name;
+            this.mime_type = document.mime_type;
+            this.size = document.size;
+            this.thumbs = document.thumbs;
+            this.version = document.version;
+            this.dc_id = document.dc_id;
+            this.key = document.key;
+            this.iv = document.iv;
+            this.attributes = document.attributes;
             return;
         }
-        this.b = i;
-        this.c++;
-    }
-
-    public final void e(y1 y1Var) {
-        if (h() == y1Var) {
-            go4.v(1, this.n);
-        }
-        if (y1Var instanceof m68) {
-            b((m68) y1Var);
-        }
-        y1Var.d();
-    }
-
-    public final void f(ArrayList arrayList) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            e((y1) arrayList.get(size));
-        }
-    }
-
-    public final void g() {
-        int i = this.b;
-        int i2 = this.c;
-        this.h = true;
-        int length = this.a.length();
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = this.a.charAt(i);
-            if (charAt != '\t') {
-                if (charAt != ' ') {
-                    this.h = false;
-                    break;
-                } else {
-                    i++;
-                    i2++;
-                }
-            } else {
-                i++;
-                i2 += 4 - (i2 % 4);
-            }
-        }
-        this.e = i;
-        this.f = i2;
-        this.g = i2 - this.c;
-    }
-
-    public final y1 h() {
-        return (y1) o40.h(1, this.n);
-    }
-
-    public final void i(java.lang.String r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.js3.i(java.lang.String):void");
-    }
-
-    public final void j(int i) {
-        int i2;
-        int i3 = this.f;
-        if (i >= i3) {
-            this.b = this.e;
-            this.c = i3;
-        }
-        int length = this.a.length();
-        while (true) {
-            i2 = this.c;
-            if (i2 >= i || this.b == length) {
-                break;
-            }
-            d();
-        }
-        if (i2 > i) {
-            this.b--;
-            this.c = i;
-            this.d = true;
-            return;
-        }
-        this.d = false;
-    }
-
-    public final void k(int i) {
-        int i2 = this.e;
-        if (i >= i2) {
-            this.b = i2;
-            this.c = this.f;
-        }
-        int length = this.a.length();
-        while (true) {
-            int i3 = this.b;
-            if (i3 >= i || i3 == length) {
-                break;
-            }
-            d();
-        }
-        this.d = false;
+        this.id = -2147483648L;
+        this.dc_id = Integer.MIN_VALUE;
     }
 }

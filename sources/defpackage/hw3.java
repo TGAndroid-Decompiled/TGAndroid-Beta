@@ -1,25 +1,93 @@
 package defpackage;
-public final class hw3 {
-    public static final hw3 a;
-    public static final hw3 b;
-    public static final hw3 c;
-    public static final hw3[] d;
 
-    static {
-        ?? r0 = new Enum("NONE", 0);
-        a = r0;
-        ?? r1 = new Enum("VERTICAL", 1);
-        b = r1;
-        ?? r3 = new Enum("FULL", 2);
-        c = r3;
-        d = new hw3[]{r0, r1, r3};
+import android.graphics.Canvas;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public final class hw3 extends EdgeEffect {
+    public final byte a;
+    public final gw3 b;
+    public final RecyclerView c;
+    public final xf3 d;
+    public boolean e;
+    public boolean f;
+
+    public hw3(RecyclerView recyclerView, int i, gw3 gw3Var) {
+        super(recyclerView.getContext());
+        this.d = new xf3(this, (byte) 19);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = gw3Var;
     }
 
-    public static hw3 valueOf(String str) {
-        return (hw3) Enum.valueOf(hw3.class, str);
+    public final void a() {
+        boolean b;
+        if (!this.f && this.e != (b = b())) {
+            this.e = b;
+            gw3 gw3Var = this.b;
+            if (gw3Var != null) {
+                gw3Var.a(this.a, b);
+            }
+        }
     }
 
-    public static hw3[] values() {
-        return (hw3[]) d.clone();
+    public final boolean b() {
+        if (!isFinished()) {
+            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
+    }
+
+    @Override
+    public final void finish() {
+        super.finish();
+        a();
+    }
+
+    @Override
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

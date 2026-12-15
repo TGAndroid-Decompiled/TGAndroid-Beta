@@ -1,37 +1,16 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class ald extends pwf {
-    public final transient mld h;
-    public final transient cld n;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ald implements IInterface {
+    public final IBinder a;
 
-    public ald(mld mldVar, cld cldVar) {
-        super((byte) 3);
-        this.h = mldVar;
-        this.n = cldVar;
+    public ald(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -11,19 +11,19 @@ import android.os.Trace;
 import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-public final class py implements zs6 {
+public final class py implements bt6 {
     public final MediaCodec a;
     public final sy b;
-    public final bt6 c;
-    public final xo6 d;
+    public final dt6 c;
+    public final zo6 d;
     public boolean e;
     public byte f = 0;
 
-    public py(MediaCodec mediaCodec, HandlerThread handlerThread, bt6 bt6Var, xo6 xo6Var) {
+    public py(MediaCodec mediaCodec, HandlerThread handlerThread, dt6 dt6Var, zo6 zo6Var) {
         this.a = mediaCodec;
         this.b = new sy(handlerThread);
-        this.c = bt6Var;
-        this.d = xo6Var;
+        this.c = dt6Var;
+        this.d = zo6Var;
     }
 
     public static String a(int i, String str) {
@@ -42,7 +42,7 @@ public final class py implements zs6 {
 
     public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
         boolean z;
-        xo6 xo6Var;
+        zo6 zo6Var;
         sy syVar = this.b;
         HandlerThread handlerThread = syVar.b;
         if (syVar.c == null) {
@@ -50,7 +50,7 @@ public final class py implements zs6 {
         } else {
             z = false;
         }
-        a7f.p(z);
+        k7f.p(z);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -63,8 +63,8 @@ public final class py implements zs6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (xo6Var = this.d) != null) {
-            xo6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (zo6Var = this.d) != null) {
+            zo6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
@@ -82,7 +82,7 @@ public final class py implements zs6 {
         synchronized (syVar.a) {
             syVar.l++;
             Handler handler = syVar.c;
-            String str = gmc.a;
+            String str = nmc.a;
             handler.post(new c1(syVar, (byte) 27));
         }
         this.a.start();
@@ -208,21 +208,21 @@ public final class py implements zs6 {
     }
 
     @Override
-    public final boolean p(t64 t64Var) {
+    public final boolean p(v64 v64Var) {
         sy syVar = this.b;
         synchronized (syVar.a) {
-            syVar.o = t64Var;
+            syVar.o = v64Var;
         }
         return true;
     }
 
     @Override
-    public final void q(j1c j1cVar) {
+    public final void q(q1c q1cVar) {
         sy syVar = this.b;
         synchronized (syVar.a) {
             syVar.b();
             this.c.W0();
-            j1cVar.run();
+            q1cVar.run();
         }
     }
 
@@ -252,8 +252,8 @@ public final class py implements zs6 {
     }
 
     @Override
-    public final void u(qt6 qt6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new my(this, qt6Var, (byte) 0), handler);
+    public final void u(st6 st6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new my(this, st6Var, (byte) 0), handler);
     }
 
     @Override

@@ -18,16 +18,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-public class ej0 extends n3e {
+public class ej0 extends x3e {
     public final Long A;
-    public final wpd B;
+    public final gqd B;
     public final String c;
     public final String d;
     public volatile pj0 f;
     public final Context g;
-    public final bza h;
-    public volatile ond i;
-    public volatile esd j;
+    public final qgc h;
+    public volatile xnd i;
+    public volatile osd j;
     public boolean k;
     public boolean m;
     public boolean n;
@@ -40,7 +40,7 @@ public class ej0 extends n3e {
     public boolean u;
     public boolean v;
     public boolean w;
-    public final kle x;
+    public final ule x;
     public final boolean y;
     public ExecutorService z;
     public final Object a = new Object();
@@ -48,45 +48,45 @@ public class ej0 extends n3e {
     public final Handler e = new Handler(Looper.getMainLooper());
     public int l = 0;
 
-    public ej0(kle kleVar, Context context, mj0 mj0Var, nk nkVar) {
+    public ej0(ule uleVar, Context context, mj0 mj0Var, nk nkVar) {
         long nextLong = new Random().nextLong();
         this.A = Long.valueOf(nextLong);
-        this.B = kqd.a;
+        this.B = uqd.a;
         this.c = "8.0.0";
         String w = w();
         this.d = w;
         this.g = context.getApplicationContext();
-        g0f x = r0f.x();
+        q0f x = b1f.x();
         x.b();
-        r0f.v((r0f) x.b);
+        b1f.v((b1f) x.b);
         if (w != null) {
             x.b();
-            r0f.w((r0f) x.b, w);
+            b1f.w((b1f) x.b, w);
         }
         String packageName = this.g.getPackageName();
         x.b();
-        r0f.t((r0f) x.b, packageName);
+        b1f.t((b1f) x.b, packageName);
         x.b();
-        r0f.q((r0f) x.b, nextLong);
+        b1f.q((b1f) x.b, nextLong);
         x.b();
-        r0f.u((r0f) x.b);
+        b1f.u((b1f) x.b);
         int i = Build.VERSION.SDK_INT;
         x.b();
-        r0f.n((r0f) x.b, i);
+        b1f.n((b1f) x.b, i);
         x.c();
         try {
             int i2 = this.g.getPackageManager().getPackageInfo(this.g.getPackageName(), 0).versionCode;
             x.b();
-            r0f.o((r0f) x.b, i2);
+            b1f.o((b1f) x.b, i2);
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Error getting app version code.", th);
+            owd.i("BillingClient", "Error getting app version code.", th);
         }
-        this.h = new bza(this.g, (r0f) x.a());
+        this.h = new qgc(this.g, (b1f) x.a());
         if (mj0Var == null) {
-            ewd.h("BillingClient", "Billing client should have a valid listener but the provided is null.");
+            owd.h("BillingClient", "Billing client should have a valid listener but the provided is null.");
         }
         this.f = new pj0(this.g, mj0Var, this.h);
-        this.x = kleVar;
+        this.x = uleVar;
         this.y = false;
         this.g.getPackageName();
     }
@@ -94,10 +94,10 @@ public class ej0 extends n3e {
     public static Future f(Callable callable, long j, Runnable runnable, Handler handler, ExecutorService executorService) {
         try {
             Future submit = executorService.submit(callable);
-            handler.postDelayed(new b1e(submit, runnable, (byte) 14), (long) (j * 0.95d));
+            handler.postDelayed(new l1e(submit, runnable, (byte) 14), (long) (j * 0.95d));
             return submit;
         } catch (Exception e) {
-            ewd.i("BillingClient", "Async task throws exception!", e);
+            owd.i("BillingClient", "Async task throws exception!", e);
             return null;
         }
     }
@@ -122,14 +122,14 @@ public class ej0 extends n3e {
                     intentFilter2.addAction("com.android.vending.billing.ALTERNATIVE_BILLING");
                     pj0Var.b = z;
                     Context context = (Context) pj0Var.a;
-                    ((nqf) pj0Var.f).a(context, intentFilter2);
+                    ((xqf) pj0Var.f).a(context, intentFilter2);
                     boolean z2 = pj0Var.b;
-                    nqf nqfVar = (nqf) pj0Var.e;
+                    xqf xqfVar = (xqf) pj0Var.e;
                     if (z2) {
-                        nqfVar.b(context, intentFilter);
+                        xqfVar.b(context, intentFilter);
                         return;
                     } else {
-                        nqfVar.a(context, intentFilter);
+                        xqfVar.a(context, intentFilter);
                         return;
                     }
                 }
@@ -160,28 +160,28 @@ public class ej0 extends n3e {
 
     public final void A(int i, int i2, qj0 qj0Var, String str) {
         try {
-            int i3 = gyd.a;
-            h(gyd.b(i, i2, qj0Var, str, jze.BROADCAST_ACTION_UNSPECIFIED));
+            int i3 = qyd.a;
+            h(qyd.b(i, i2, qj0Var, str, tze.BROADCAST_ACTION_UNSPECIFIED));
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Unable to log.", th);
+            owd.i("BillingClient", "Unable to log.", th);
         }
     }
 
     public final void B(int i, qj0 qj0Var, long j, boolean z) {
         try {
-            int i2 = gyd.a;
-            this.h.H(gyd.b(i, 2, qj0Var, null, jze.BROADCAST_ACTION_UNSPECIFIED), this.l, j, z);
+            int i2 = qyd.a;
+            this.h.F(qyd.b(i, 2, qj0Var, null, tze.BROADCAST_ACTION_UNSPECIFIED), this.l, j, z);
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Unable to log.", th);
+            owd.i("BillingClient", "Unable to log.", th);
         }
     }
 
     public final void C(int i, qj0 qj0Var, String str, long j, boolean z) {
         try {
-            int i2 = gyd.a;
-            this.h.H(gyd.b(i, 2, qj0Var, str, jze.BROADCAST_ACTION_UNSPECIFIED), this.l, j, z);
+            int i2 = qyd.a;
+            this.h.F(qyd.b(i, 2, qj0Var, str, tze.BROADCAST_ACTION_UNSPECIFIED), this.l, j, z);
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Unable to log.", th);
+            owd.i("BillingClient", "Unable to log.", th);
         }
     }
 
@@ -189,11 +189,11 @@ public class ej0 extends n3e {
         if (Thread.interrupted()) {
             return;
         }
-        this.e.post(new tw4(this, qj0Var, (byte) 16));
+        this.e.post(new vw4(this, qj0Var, (byte) 16));
     }
 
     public void a(cw2 cw2Var, dw2 dw2Var) {
-        if (f(new yjd(this, dw2Var, cw2Var, (byte) 1), 30000L, new tw4(this, dw2Var, cw2Var), r(), e()) == null) {
+        if (f(new hkd(this, dw2Var, cw2Var, (byte) 1), 30000L, new vw4(this, dw2Var, cw2Var), r(), e()) == null) {
             qj0 u = u();
             y(25, 4, u);
             dw2Var.d(u);
@@ -204,12 +204,12 @@ public class ej0 extends n3e {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ej0.b(android.app.Activity, pj0):qj0");
     }
 
-    public void c(uz8 uz8Var, mh0 mh0Var) {
-        if (f(new yjd(this, mh0Var, uz8Var, (byte) 2), 30000L, new b1e(this, mh0Var, (byte) 15), r(), e()) == null) {
+    public void c(zz8 zz8Var, mh0 mh0Var) {
+        if (f(new hkd(this, mh0Var, zz8Var, (byte) 2), 30000L, new l1e(this, mh0Var, (byte) 15), r(), e()) == null) {
             qj0 u = u();
             y(25, 7, u);
-            aud audVar = mud.b;
-            ((lj0) mh0Var.b).b(u, uwd.e);
+            kud kudVar = wud.b;
+            ((lj0) mh0Var.b).b(u, exd.e);
         }
     }
 
@@ -221,55 +221,55 @@ public class ej0 extends n3e {
         ExecutorService executorService;
         executorService = this.z;
         if (executorService == null) {
-            executorService = Executors.newFixedThreadPool(ewd.a, new oy7(this));
+            executorService = Executors.newFixedThreadPool(owd.a, new ry7(this));
             this.z = executorService;
         }
         return executorService;
     }
 
     public final void g(dw2 dw2Var, String str, qj0 qj0Var, int i, String str2, Exception exc) {
-        ewd.i("BillingClient", str2, exc);
-        A(i, 4, qj0Var, gyd.a(exc));
+        owd.i("BillingClient", str2, exc);
+        A(i, 4, qj0Var, qyd.a(exc));
         dw2Var.d(qj0Var);
     }
 
-    public final void h(lwe lweVar) {
+    public final void h(vwe vweVar) {
         try {
-            bza bzaVar = this.h;
+            qgc qgcVar = this.h;
             int i = this.l;
-            bzaVar.getClass();
-            g0f g0fVar = (g0f) ((r0f) bzaVar.b).g();
-            g0fVar.b();
-            r0f.p((r0f) g0fVar.b, i);
-            bzaVar.b = (r0f) g0fVar.a();
-            bzaVar.z(lweVar);
+            qgcVar.getClass();
+            q0f q0fVar = (q0f) ((b1f) qgcVar.b).g();
+            q0fVar.b();
+            b1f.p((b1f) q0fVar.b, i);
+            qgcVar.b = (b1f) q0fVar.a();
+            qgcVar.B(vweVar);
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Unable to log.", th);
+            owd.i("BillingClient", "Unable to log.", th);
         }
     }
 
-    public final void i(lxe lxeVar) {
+    public final void i(vxe vxeVar) {
         try {
-            bza bzaVar = this.h;
+            qgc qgcVar = this.h;
             int i = this.l;
-            bzaVar.getClass();
-            g0f g0fVar = (g0f) ((r0f) bzaVar.b).g();
-            g0fVar.b();
-            r0f.p((r0f) g0fVar.b, i);
-            r0f r0fVar = (r0f) g0fVar.a();
-            bzaVar.b = r0fVar;
-            bzaVar.S(lxeVar, r0fVar);
+            qgcVar.getClass();
+            q0f q0fVar = (q0f) ((b1f) qgcVar.b).g();
+            q0fVar.b();
+            b1f.p((b1f) q0fVar.b, i);
+            b1f b1fVar = (b1f) q0fVar.a();
+            qgcVar.b = b1fVar;
+            qgcVar.K(vxeVar, b1fVar);
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Unable to log.", th);
+            owd.i("BillingClient", "Unable to log.", th);
         }
     }
 
     public final void j(int i, int i2, qj0 qj0Var) {
         boolean z;
         try {
-            int i3 = gyd.a;
-            zve zveVar = (zve) gyd.b(i, 6, qj0Var, null, jze.BROADCAST_ACTION_UNSPECIFIED).g();
-            b6f r = j6f.r();
+            int i3 = qyd.a;
+            jwe jweVar = (jwe) qyd.b(i, 6, qj0Var, null, tze.BROADCAST_ACTION_UNSPECIFIED).g();
+            l6f r = t6f.r();
             if (i2 > 0) {
                 z = true;
             } else {
@@ -277,10 +277,10 @@ public class ej0 extends n3e {
             }
             r.c(z);
             r.d(i2);
-            zveVar.d(r);
-            h((lwe) zveVar.a());
+            jweVar.d(r);
+            h((vwe) jweVar.a());
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Unable to log.", th);
+            owd.i("BillingClient", "Unable to log.", th);
         }
     }
 
@@ -318,7 +318,7 @@ public class ej0 extends n3e {
             } else {
                 str2 = "DISCONNECTED";
             }
-            ewd.g("BillingClient", "Setting clientState from " + str + " to " + str2);
+            owd.g("BillingClient", "Setting clientState from " + str + " to " + str2);
             this.b = i;
         }
     }
@@ -333,12 +333,12 @@ public class ej0 extends n3e {
                 qj0Var = t(i);
             } else {
                 if (this.b == 1) {
-                    ewd.h("BillingClient", "Client is already in the process of connecting to billing service.");
-                    qj0Var2 = yyd.c;
+                    owd.h("BillingClient", "Client is already in the process of connecting to billing service.");
+                    qj0Var2 = izd.c;
                     j(37, i, qj0Var2);
                 } else if (this.b == 3) {
-                    ewd.h("BillingClient", "Client was already closed and can't be reused. Please create another instance.");
-                    qj0Var2 = yyd.h;
+                    owd.h("BillingClient", "Client was already closed and can't be reused. Please create another instance.");
+                    qj0Var2 = izd.h;
                     j(38, i, qj0Var2);
                 } else {
                     k(1);
@@ -346,12 +346,12 @@ public class ej0 extends n3e {
                         i = 0;
                     }
                     m();
-                    ewd.g("BillingClient", "Starting in-app billing setup.");
-                    this.j = new esd(this, fj0Var, i);
-                    qsd qsdVar = this.j.b;
-                    qsdVar.c = 0L;
-                    qsdVar.b = false;
-                    qsdVar.a();
+                    owd.g("BillingClient", "Starting in-app billing setup.");
+                    this.j = new osd(this, fj0Var, i);
+                    atd atdVar = this.j.b;
+                    atdVar.c = 0L;
+                    atdVar.b = false;
+                    atdVar.a();
                     Intent intent = new Intent("com.android.vending.billing.InAppBillingService.BIND");
                     intent.setPackage("com.android.vending");
                     List<ResolveInfo> queryIntentServices = this.g.getPackageManager().queryIntentServices(intent, 0);
@@ -370,37 +370,37 @@ public class ej0 extends n3e {
                                     if (this.b == 2) {
                                         qj0Var = t(i);
                                     } else if (this.b != 1) {
-                                        ewd.h("BillingClient", "Client state no longer CONNECTING, returning service disconnected.");
-                                        qj0Var2 = yyd.h;
+                                        owd.h("BillingClient", "Client state no longer CONNECTING, returning service disconnected.");
+                                        qj0Var2 = izd.h;
                                         j(105, i, qj0Var2);
                                     } else {
-                                        esd esdVar = this.j;
+                                        osd osdVar = this.j;
                                         if (i > 0 && Build.VERSION.SDK_INT >= 29) {
-                                            bindService = this.g.bindService(intent2, 1, e(), esdVar);
+                                            bindService = this.g.bindService(intent2, 1, e(), osdVar);
                                         } else {
-                                            bindService = this.g.bindService(intent2, esdVar, 1);
+                                            bindService = this.g.bindService(intent2, osdVar, 1);
                                         }
                                         if (bindService) {
-                                            ewd.g("BillingClient", "Service was bonded successfully.");
+                                            owd.g("BillingClient", "Service was bonded successfully.");
                                             qj0Var = null;
                                         } else {
-                                            ewd.h("BillingClient", "Connection to Billing service is blocked.");
+                                            owd.h("BillingClient", "Connection to Billing service is blocked.");
                                             i2 = 39;
                                         }
                                     }
                                 }
                             } else {
-                                ewd.h("BillingClient", "The device doesn't have valid Play Store.");
+                                owd.h("BillingClient", "The device doesn't have valid Play Store.");
                             }
                         } else {
-                            ewd.h("BillingClient", "The device doesn't have valid Play Store.");
+                            owd.h("BillingClient", "The device doesn't have valid Play Store.");
                         }
                     } else {
                         i2 = 41;
                     }
                     k(0);
-                    ewd.g("BillingClient", "Billing service unavailable on device.");
-                    qj0 qj0Var3 = yyd.a;
+                    owd.g("BillingClient", "Billing service unavailable on device.");
+                    qj0 qj0Var3 = izd.a;
                     j(i2, i, qj0Var3);
                     qj0Var = qj0Var3;
                 }
@@ -424,9 +424,9 @@ public class ej0 extends n3e {
 
     public final boolean n() {
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        wpd wpdVar = this.B;
-        if (wpdVar != null) {
-            long a = wpdVar.a();
+        gqd gqdVar = this.B;
+        if (gqdVar != null) {
+            long a = gqdVar.a();
             long j = 30000;
             int i = 1;
             long j2 = 30000;
@@ -436,42 +436,42 @@ public class ej0 extends n3e {
                     if (e instanceof InterruptedException) {
                         Thread.currentThread().interrupt();
                     }
-                    ewd.i("BillingClient", "Error during reconnection attempt: ", e);
+                    owd.i("BillingClient", "Error during reconnection attempt: ", e);
                 }
                 if (Math.max(0L, j2) <= 0) {
-                    ewd.h("BillingClient", "No time remaining for reconnection attempt.");
+                    owd.h("BillingClient", "No time remaining for reconnection attempt.");
                     return o();
                 }
                 timeUnit.getClass();
-                int i2 = ((qj0) ((v1e) v(i)).a).a;
+                int i2 = ((qj0) ((f2e) v(i)).a).a;
                 if (i2 == 0) {
-                    ewd.g("BillingClient", "Reconnection succeeded with result: " + i2);
+                    owd.g("BillingClient", "Reconnection succeeded with result: " + i2);
                     return o();
                 }
-                ewd.h("BillingClient", "Reconnection failed with result: " + i2);
-                j2 = j - (((wpdVar.a() - a) + 0) / 1000000);
+                owd.h("BillingClient", "Reconnection failed with result: " + i2);
+                j2 = j - (((gqdVar.a() - a) + 0) / 1000000);
                 long j3 = j;
                 long pow = ((long) Math.pow(2.0d, i - 1)) * 1000;
                 if (j2 < pow) {
-                    ewd.h("BillingClient", "Reconnection failed due to timeout limit reached.");
+                    owd.h("BillingClient", "Reconnection failed due to timeout limit reached.");
                     return o();
                 }
                 if (i < 3 && pow > 0) {
                     try {
                         Thread.sleep(pow);
-                        j2 = j3 - (((wpdVar.a() - a) + 0) / 1000000);
+                        j2 = j3 - (((gqdVar.a() - a) + 0) / 1000000);
                     } catch (InterruptedException e2) {
                         Thread.currentThread().interrupt();
-                        ewd.i("BillingClient", "Error sleeping during reconnection attempt: ", e2);
+                        owd.i("BillingClient", "Error sleeping during reconnection attempt: ", e2);
                     }
                 }
                 i++;
                 j = j3;
             }
-            ewd.h("BillingClient", "Max retries reached.");
+            owd.h("BillingClient", "Max retries reached.");
             return o();
         }
-        oad.f("ticker");
+        xad.f("ticker");
         return false;
     }
 
@@ -494,20 +494,20 @@ public class ej0 extends n3e {
     }
 
     public final kq s(qj0 qj0Var, int i, String str, Exception exc) {
-        ewd.i("BillingClient", str, exc);
-        A(i, 7, qj0Var, gyd.a(exc));
+        owd.i("BillingClient", str, exc);
+        A(i, 7, qj0Var, qyd.a(exc));
         return new kq(qj0Var.a, qj0Var.c, new ArrayList(), new ArrayList());
     }
 
     public final qj0 t(int i) {
         boolean z;
-        ewd.g("BillingClient", "Service connection is valid. No need to re-initialize.");
-        twe s = lxe.s();
+        owd.g("BillingClient", "Service connection is valid. No need to re-initialize.");
+        dxe s = vxe.s();
         s.b();
-        lxe.r((lxe) s.b, 6);
-        b6f r = j6f.r();
+        vxe.r((vxe) s.b, 6);
+        l6f r = t6f.r();
         r.b();
-        j6f.q((j6f) r.b);
+        t6f.q((t6f) r.b);
         if (i > 0) {
             z = true;
         } else {
@@ -516,9 +516,9 @@ public class ej0 extends n3e {
         r.c(z);
         r.d(i);
         s.b();
-        lxe.q((lxe) s.b, (j6f) r.a());
-        i((lxe) s.a());
-        return yyd.g;
+        vxe.q((vxe) s.b, (t6f) r.a());
+        i((vxe) s.a());
+        return izd.g;
     }
 
     public final qj0 u() {
@@ -526,79 +526,79 @@ public class ej0 extends n3e {
         synchronized (this.a) {
             for (int i = 0; i < 2; i++) {
                 if (this.b == iArr[i]) {
-                    return yyd.h;
+                    return izd.h;
                 }
             }
-            return yyd.f;
+            return izd.f;
         }
     }
 
-    public final g2e v(int i) {
-        ewd.g("BillingClient", "Already connected or not opted into auto reconnection.");
-        return new v1e(yyd.g);
+    public final q2e v(int i) {
+        owd.g("BillingClient", "Already connected or not opted into auto reconnection.");
+        return new f2e(izd.g);
     }
 
-    public final bza x(qj0 qj0Var, int i, String str, Exception exc) {
-        A(i, 9, qj0Var, gyd.a(exc));
-        ewd.i("BillingClient", str, exc);
-        return new bza(qj0Var, null, false, (byte) 20);
+    public final qgc x(qj0 qj0Var, int i, String str, Exception exc) {
+        A(i, 9, qj0Var, qyd.a(exc));
+        owd.i("BillingClient", str, exc);
+        return new qgc(qj0Var, null, (byte) 16);
     }
 
     public final void y(int i, int i2, qj0 qj0Var) {
         try {
-            int i3 = gyd.a;
-            h(gyd.b(i, i2, qj0Var, null, jze.BROADCAST_ACTION_UNSPECIFIED));
+            int i3 = qyd.a;
+            h(qyd.b(i, i2, qj0Var, null, tze.BROADCAST_ACTION_UNSPECIFIED));
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Unable to log.", th);
+            owd.i("BillingClient", "Unable to log.", th);
         }
     }
 
     public final void z(int i, qj0 qj0Var, long j) {
         try {
-            int i2 = gyd.a;
-            this.h.A(gyd.b(i, 2, qj0Var, null, jze.BROADCAST_ACTION_UNSPECIFIED), this.l, j);
+            int i2 = qyd.a;
+            this.h.C(qyd.b(i, 2, qj0Var, null, tze.BROADCAST_ACTION_UNSPECIFIED), this.l, j);
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Unable to log.", th);
+            owd.i("BillingClient", "Unable to log.", th);
         }
     }
 
-    public ej0(kle kleVar, Context context, nk nkVar) {
+    public ej0(ule uleVar, Context context, nk nkVar) {
         long nextLong = new Random().nextLong();
         this.A = Long.valueOf(nextLong);
-        this.B = kqd.a;
+        this.B = uqd.a;
         this.c = "8.0.0";
         String w = w();
         this.d = w;
         this.g = context.getApplicationContext();
-        g0f x = r0f.x();
+        q0f x = b1f.x();
         x.b();
-        r0f.v((r0f) x.b);
+        b1f.v((b1f) x.b);
         if (w != null) {
             x.b();
-            r0f.w((r0f) x.b, w);
+            b1f.w((b1f) x.b, w);
         }
         String packageName = this.g.getPackageName();
         x.b();
-        r0f.t((r0f) x.b, packageName);
+        b1f.t((b1f) x.b, packageName);
         x.b();
-        r0f.q((r0f) x.b, nextLong);
+        b1f.q((b1f) x.b, nextLong);
         x.b();
-        r0f.u((r0f) x.b);
+        b1f.u((b1f) x.b);
         int i = Build.VERSION.SDK_INT;
         x.b();
-        r0f.n((r0f) x.b, i);
+        b1f.n((b1f) x.b, i);
         x.c();
         try {
             int i2 = this.g.getPackageManager().getPackageInfo(this.g.getPackageName(), 0).versionCode;
             x.b();
-            r0f.o((r0f) x.b, i2);
+            b1f.o((b1f) x.b, i2);
         } catch (Throwable th) {
-            ewd.i("BillingClient", "Error getting app version code.", th);
+            owd.i("BillingClient", "Error getting app version code.", th);
         }
-        this.h = new bza(this.g, (r0f) x.a());
-        ewd.h("BillingClient", "Billing client should have a valid listener but the provided is null.");
+        this.h = new qgc(this.g, (b1f) x.a());
+        owd.h("BillingClient", "Billing client should have a valid listener but the provided is null.");
         this.f = new pj0(this.g, null, this.h);
-        this.x = kleVar;
+        this.x = uleVar;
         this.g.getPackageName();
     }
 }

@@ -48,18 +48,18 @@ public final class uk extends BroadcastReceiver {
                     return;
                 }
             case 4:
-                ((it3) this.b).g();
+                ((kt3) this.b).g();
                 return;
             case 5:
                 if (o21.a) {
-                    zf4.b("file system changed");
+                    bg4.b("file system changed");
                 }
-                ub5 ub5Var = new ub5(this, (byte) 18);
+                wb5 wb5Var = new wb5(this, (byte) 18);
                 if ("android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
-                    bm.g3(ub5Var, 1000L);
+                    bm.g3(wb5Var, 1000L);
                     return;
                 } else {
-                    ub5Var.run();
+                    wb5Var.run();
                     return;
                 }
             case 6:
@@ -73,25 +73,25 @@ public final class uk extends BroadcastReceiver {
                 } else {
                     str2 = "reveal";
                 }
-                bm.f3(new pz5(this, str, str2, (byte) 9));
+                bm.f3(new rz5(this, str, str2, (byte) 9));
                 return;
             case 7:
-                a.d.post(new d86(this, (byte) 9));
+                a.d.post(new f86(this, (byte) 8));
                 return;
             case 8:
                 if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
-                    ((q07) this.b).dismiss();
+                    ((t07) this.b).dismiss();
                     return;
                 }
                 return;
             case 9:
-                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = tse.a(intent)) != null) {
-                    ((av6) ((ul4) ((r47) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
+                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = dte.a(intent)) != null) {
+                    ((dv6) ((wl4) ((u47) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
                     return;
                 }
                 return;
             case 10:
-                ((Executor) ((oy2) this.b).b).execute(new cl7(this, context, (byte) 4));
+                ((Executor) ((oy2) this.b).b).execute(new fl7(this, context, (byte) 5));
                 return;
             case 11:
                 ((sh3) this.b).c();
@@ -105,13 +105,13 @@ public final class uk extends BroadcastReceiver {
                 }
             default:
                 if ("org.telegram.utils.pip.ACTION".equals(intent.getAction())) {
-                    sqb sqbVar = (sqb) this.b;
-                    dn8 dn8Var = sqbVar.f;
-                    if (dn8Var == null) {
-                        dn8Var = sqbVar.e;
+                    zqb zqbVar = (zqb) this.b;
+                    gn8 gn8Var = zqbVar.f;
+                    if (gn8Var == null) {
+                        gn8Var = zqbVar.e;
                     }
-                    if (dn8Var != null) {
-                        dn8Var.a.D2(intent.getIntExtra("action_id", -1));
+                    if (gn8Var != null) {
+                        gn8Var.a.D2(intent.getIntExtra("action_id", -1));
                         return;
                     }
                     return;

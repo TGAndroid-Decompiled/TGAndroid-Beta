@@ -1,23 +1,17 @@
 package defpackage;
-public enum gje {
-    VOID(Void.class),
-    INT(Integer.class),
-    LONG(Long.class),
-    FLOAT(Float.class),
-    DOUBLE(Double.class),
-    BOOLEAN(Boolean.class),
-    STRING(String.class),
-    BYTE_STRING(gae.class),
-    ENUM(Integer.class),
-    MESSAGE(Object.class);
-    
-    public final Class a;
+public final class gje implements fz7 {
+    public static final gje a = new Object();
 
     static {
-        gae gaeVar = gae.c;
+        j4c.y(j4c.o(bod.class, new umd(1)));
     }
 
-    gje(Class cls) {
-        this.a = cls;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

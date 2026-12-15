@@ -1,13 +1,30 @@
 package defpackage;
-public final class z86 {
-    public static final z86[] a = {new Enum("SYNCHRONIZED", 0), new Enum("PUBLICATION", 1), new Enum("NONE", 2)};
-    z86 EF5;
 
-    public static z86 valueOf(String str) {
-        return (z86) Enum.valueOf(z86.class, str);
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Set;
+public final class z86 implements a69 {
+    public volatile Set a;
+    public volatile Set b;
+
+    public final synchronized void a() {
+        for (a69 a69Var : this.a) {
+            this.b.add(a69Var.get());
+        }
+        this.a = null;
     }
 
-    public static z86[] values() {
-        return (z86[]) a.clone();
+    @Override
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
+        }
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

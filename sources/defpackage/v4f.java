@@ -1,21 +1,16 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum v4f {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(yxe.class, yxe.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import java.io.IOException;
+public class v4f extends IOException {
+    public static v4f a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    }
 
-    v4f(Class cls, Serializable serializable) {
-        this.a = cls;
+    public static v4f b() {
+        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static v4f c() {
+        return new IOException("Protocol message had invalid UTF-8.");
     }
 }

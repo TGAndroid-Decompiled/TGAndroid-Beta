@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class b93 extends a2c {
+public final class b93 extends h2c {
     public final long e;
     public final long f;
     public final long g;
@@ -10,18 +10,18 @@ public final class b93 extends a2c {
     public final long j;
     public final long k;
     public final u83 l;
-    public final hz6 m;
-    public final bz6 n;
+    public final kz6 m;
+    public final ez6 n;
 
-    public b93(long j, long j2, long j3, int i, long j4, long j5, long j6, u83 u83Var, hz6 hz6Var, bz6 bz6Var) {
+    public b93(long j, long j2, long j3, int i, long j4, long j5, long j6, u83 u83Var, kz6 kz6Var, ez6 ez6Var) {
         boolean z;
         boolean z2 = u83Var.d;
-        if (bz6Var != null) {
+        if (ez6Var != null) {
             z = true;
         } else {
             z = false;
         }
-        a7f.p(z2 == z);
+        k7f.p(z2 == z);
         this.e = j;
         this.f = j2;
         this.g = j3;
@@ -30,8 +30,8 @@ public final class b93 extends a2c {
         this.j = j5;
         this.k = j6;
         this.l = u83Var;
-        this.m = hz6Var;
-        this.n = bz6Var;
+        this.m = kz6Var;
+        this.n = ez6Var;
     }
 
     @Override
@@ -44,10 +44,10 @@ public final class b93 extends a2c {
     }
 
     @Override
-    public final x1c f(int i, x1c x1cVar, boolean z) {
+    public final e2c f(int i, e2c e2cVar, boolean z) {
         String str;
         Integer num;
-        a7f.j(i, h());
+        k7f.j(i, h());
         u83 u83Var = this.l;
         if (z) {
             str = u83Var.b(i).a;
@@ -57,10 +57,10 @@ public final class b93 extends a2c {
             num = null;
         }
         long d = u83Var.d(i);
-        long T = gmc.T(u83Var.b(i).b - u83Var.b(0).b) - this.i;
+        long T = nmc.T(u83Var.b(i).b - u83Var.b(0).b) - this.i;
         ha haVar = ha.c;
-        x1cVar.h(str, num, 0, d, T, false);
-        return x1cVar;
+        e2cVar.h(str, num, 0, d, T, false);
+        return e2cVar;
     }
 
     @Override
@@ -70,19 +70,19 @@ public final class b93 extends a2c {
 
     @Override
     public final Object l(int i) {
-        a7f.j(i, h());
+        k7f.j(i, h());
         return Integer.valueOf(this.h + i);
     }
 
     @Override
-    public final z1c m(int i, z1c z1cVar, long j) {
+    public final g2c m(int i, g2c g2cVar, long j) {
         boolean z;
         long j2;
         boolean z2;
         boolean z3;
         long j3;
         e93 b;
-        a7f.j(i, 1);
+        k7f.j(i, 1);
         u83 u83Var = this.l;
         boolean z4 = u83Var.d;
         long j4 = this.k;
@@ -95,14 +95,14 @@ public final class b93 extends a2c {
                     z2 = false;
                     j4 = -9223372036854775807L;
                     j2 = -9223372036854775807L;
-                    Object obj = z1c.p;
+                    Object obj = g2c.p;
                     if (!u83Var.d && u83Var.e != j2 && u83Var.b == j2) {
                         z3 = z;
                     } else {
                         z3 = z2;
                     }
-                    z1cVar.b(obj, this.m, u83Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return z1cVar;
+                    g2cVar.b(obj, this.m, u83Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
+                    return g2cVar;
                 }
             }
             long j6 = this.i + j4;
@@ -113,7 +113,7 @@ public final class b93 extends a2c {
                 i2++;
                 d = u83Var.d(i2);
             }
-            if8 b2 = u83Var.b(i2);
+            lf8 b2 = u83Var.b(i2);
             List list = b2.c;
             z = true;
             int size = list.size();
@@ -133,7 +133,7 @@ public final class b93 extends a2c {
                     break;
                 }
             }
-            if (i3 != -1 && (b = ((sk9) ((ia) b2.c.get(i3)).c.get(0)).b()) != null && b.Z1(d) != j3) {
+            if (i3 != -1 && (b = ((vk9) ((ia) b2.c.get(i3)).c.get(0)).b()) != null && b.Z1(d) != j3) {
                 j4 = (b.c(b.A0(j6, d)) + j4) - j6;
             }
         } else {
@@ -141,11 +141,11 @@ public final class b93 extends a2c {
             j2 = -9223372036854775807L;
         }
         z2 = false;
-        Object obj2 = z1c.p;
+        Object obj2 = g2c.p;
         if (!u83Var.d) {
         }
         z3 = z2;
-        z1cVar.b(obj2, this.m, u83Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-        return z1cVar;
+        g2cVar.b(obj2, this.m, u83Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
+        return g2cVar;
     }
 }

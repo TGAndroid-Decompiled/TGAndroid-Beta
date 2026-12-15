@@ -28,12 +28,12 @@ public final class tn2 implements Runnable {
         switch (b) {
             case 0:
                 vn2 vn2Var = (vn2) ((un2) obj).b;
-                whb whbVar = vn2Var.n;
-                if (whbVar != null) {
-                    if (whbVar.k0 != i3 || whbVar.l0 != i2 || whbVar.Q != i) {
-                        whbVar.k0 = i3;
-                        whbVar.l0 = i2;
-                        whbVar.Q = i;
+                dib dibVar = vn2Var.n;
+                if (dibVar != null) {
+                    if (dibVar.k0 != i3 || dibVar.l0 != i2 || dibVar.Q != i) {
+                        dibVar.k0 = i3;
+                        dibVar.l0 = i2;
+                        dibVar.Q = i;
                         TextureView textureView = vn2Var.e;
                         if (textureView != null) {
                             textureView.requestLayout();
@@ -45,18 +45,18 @@ public final class tn2 implements Runnable {
                 }
                 return;
             case 1:
-                wl7 wl7Var = (wl7) obj;
+                zl7 zl7Var = (zl7) obj;
                 SQLitePreparedStatement sQLitePreparedStatement = null;
                 try {
                     try {
-                        sQLitePreparedStatement = wl7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement = zl7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
                         sQLitePreparedStatement.requery();
                         sQLitePreparedStatement.bindInteger(1, i3);
                         sQLitePreparedStatement.bindInteger(2, i2);
                         sQLitePreparedStatement.bindInteger(3, i);
                         sQLitePreparedStatement.step();
                     } catch (Exception e) {
-                        wl7Var.p(e, true);
+                        zl7Var.p(e, true);
                         if (sQLitePreparedStatement == null) {
                             return;
                         }
@@ -70,15 +70,15 @@ public final class tn2 implements Runnable {
                     throw th;
                 }
             case 2:
-                gr9 gr9Var = (gr9) obj;
-                View J4 = gr9Var.J4(i3);
-                if (J4 instanceof xvb) {
-                    gr9Var.w3.a0(i2, i, (xvb) J4);
+                jr9 jr9Var = (jr9) obj;
+                View J4 = jr9Var.J4(i3);
+                if (J4 instanceof ewb) {
+                    jr9Var.w3.a0(i2, i, (ewb) J4);
                     return;
                 }
                 return;
             default:
-                ((wq9) obj).b.F4(i3, i2, i);
+                ((zq9) obj).b.F4(i3, i2, i);
                 return;
         }
     }

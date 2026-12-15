@@ -17,19 +17,19 @@ public final class t73 implements Runnable {
                 z73Var.a.invalidate();
                 return;
             default:
-                j7a j7aVar = z73Var.c;
-                if (j7aVar.getParent() != null) {
+                m7a m7aVar = z73Var.c;
+                if (m7aVar.getParent() != null) {
                     if (z73Var.d) {
-                        bm.E2(j7aVar);
+                        bm.E2(m7aVar);
                     } else {
                         try {
-                            z73Var.b.removeView(j7aVar);
+                            z73Var.b.removeView(m7aVar);
                         } catch (Exception unused) {
                         }
                     }
-                    f49 f49Var = z73Var.q;
-                    if (f49Var != null) {
-                        f49Var.run();
+                    i49 i49Var = z73Var.q;
+                    if (i49Var != null) {
+                        i49Var.run();
                         return;
                     }
                     return;

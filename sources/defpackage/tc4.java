@@ -1,77 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-public final class tc4 extends HorizontalScrollView {
-    public final byte a;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class tc4 implements jd4, xt5 {
+    public final ed4 a;
 
-    public tc4(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public tc4(ed4 ed4Var) {
+        this.a = ed4Var;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent)) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
+    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (z && !z2) {
+            ed4 ed4Var = this.a;
+            if (ed4Var.d0 >= 1.0f) {
+                ed4Var.post(new sc4(ed4Var, (byte) 1));
+            }
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                int mode = View.MeasureSpec.getMode(i);
-                int size = View.MeasureSpec.getSize(i);
-                if (mode == 1073741824) {
-                    super.onMeasure(i, i2);
-                    return;
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
-                int measuredWidth = getMeasuredWidth();
-                if (mode == Integer.MIN_VALUE) {
-                    measuredWidth = Math.min(measuredWidth, size);
-                }
-                setMeasuredDimension(measuredWidth, getMeasuredHeight());
-                return;
-            case 2:
-                int mode2 = View.MeasureSpec.getMode(i);
-                int size2 = View.MeasureSpec.getSize(i);
-                if (mode2 == 1073741824) {
-                    super.onMeasure(i, i2);
-                    return;
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
-                int measuredWidth2 = getMeasuredWidth();
-                if (mode2 == Integer.MIN_VALUE) {
-                    measuredWidth2 = Math.min(measuredWidth2, size2);
-                }
-                setMeasuredDimension(measuredWidth2, getMeasuredHeight());
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final void q(ImageReceiver imageReceiver) {
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if ((canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent)) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    public final void x(int i, Drawable drawable) {
     }
 }

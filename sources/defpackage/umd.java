@@ -1,76 +1,48 @@
 package defpackage;
+public final class umd implements bod {
+    public final byte a;
 
-import java.util.Map;
-public final class umd extends n3 {
-    public final Object b;
-    public int c;
-    public final wr2 d;
-
-    public umd(wr2 wr2Var, int i) {
-        super((byte) 2, false);
-        this.d = wr2Var;
-        Object[] objArr = wr2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    public umd(int i) {
+        this.a = i;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        wr2 wr2Var = this.d;
-        if (i != -1 && i < wr2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = wr2Var.d;
-            objArr.getClass();
-            if (bhf.a(obj, objArr[i2])) {
-                return;
+    @Override
+    public final Class annotationType() {
+        return bod.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof bod) {
+                bod bodVar = (bod) obj;
+                if (this.a == bodVar.zza() && vnd.a.equals(bodVar.zzb())) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        Object obj2 = wr2.w;
-        this.c = wr2Var.s(obj);
+        return true;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (vnd.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final Object getValue() {
-        wr2 wr2Var = this.d;
-        Map m = wr2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = wr2Var.e;
-        objArr.getClass();
-        return objArr[i];
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + vnd.a + ')';
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        wr2 wr2Var = this.d;
-        Map m = wr2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            wr2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = wr2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final vnd zzb() {
+        return vnd.a;
     }
 }

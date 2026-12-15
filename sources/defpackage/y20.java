@@ -28,18 +28,18 @@ public final class y20 extends p7 {
         Object obj = this.b;
         switch (b) {
             case 10:
-                nm3 nm3Var = (nm3) obj;
-                t7 t7Var = nm3Var.F1;
+                om3 om3Var = (om3) obj;
+                t7 t7Var = om3Var.F1;
                 if (t7Var != null) {
                     t7Var.setVisibility(0);
                 }
-                if (nm3Var.p2 != null) {
-                    nm3Var.finishFragment();
+                if (om3Var.p2 != null) {
+                    om3Var.finishFragment();
                     return false;
                 }
                 return true;
             case 19:
-                ((ei8) obj).finishFragment();
+                ((hi8) obj).finishFragment();
                 return false;
             default:
                 return super.b();
@@ -51,9 +51,9 @@ public final class y20 extends p7 {
         a aVar;
         switch (this.a) {
             case 10:
-                nm3 nm3Var = (nm3) this.b;
-                aVar = ((e) nm3Var).actionBar;
-                if (!aVar.C() && nm3Var.X3 == null) {
+                om3 om3Var = (om3) this.b;
+                aVar = ((e) om3Var).actionBar;
+                if (!aVar.C() && om3Var.X3 == null) {
                     return true;
                 }
                 return false;
@@ -70,9 +70,9 @@ public final class y20 extends p7 {
                 boolean z = profileActivity.X1;
                 profileActivity.X1 = !z;
                 if (z) {
-                    fva fvaVar = profileActivity.U0;
-                    fvaVar.e.clearFocus();
-                    bm.w1(fvaVar.e);
+                    iva ivaVar = profileActivity.U0;
+                    ivaVar.e.clearFocus();
+                    bm.w1(ivaVar.e);
                 }
                 if (profileActivity.X1) {
                     profileActivity.U0.getSearchField().setText("");
@@ -88,10 +88,10 @@ public final class y20 extends p7 {
         switch (this.a) {
             case 25:
                 WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) this.b;
-                s6d s6dVar = wallpapersListActivity.I;
-                s6dVar.n = null;
-                s6dVar.E(null, true);
-                wallpapersListActivity.K.setSearchFieldHint(fi6.M0(2131745456, null));
+                c7d c7dVar = wallpapersListActivity.I;
+                c7dVar.n = null;
+                c7dVar.E(null, true);
+                wallpapersListActivity.K.setSearchFieldHint(hi6.M0(2131745456, null));
                 return;
             default:
                 return;
@@ -100,9 +100,9 @@ public final class y20 extends p7 {
 
     @Override
     public final void h() {
-        j45 j45Var;
+        l45 l45Var;
         byte b = this.a;
-        oo4 oo4Var = null;
+        qo4 qo4Var = null;
         Object obj = this.b;
         switch (b) {
             case 0:
@@ -135,7 +135,7 @@ public final class y20 extends p7 {
                 h52Var.n0 = false;
                 h52Var.S.setVisibility(0);
                 v42 v42Var = h52Var.K;
-                fg9 adapter = v42Var.getAdapter();
+                ig9 adapter = v42Var.getAdapter();
                 z42 z42Var = h52Var.M;
                 if (adapter != z42Var) {
                     v42Var.setAdapter(z42Var);
@@ -216,56 +216,56 @@ public final class y20 extends p7 {
                 b13Var.a.setFastScrollVisible(true);
                 return;
             case 9:
-                wi3 wi3Var = (wi3) obj;
-                wi3Var.a.getActionBar().r(false);
-                wi3Var.b.getSimpleActionBar().x(false);
+                xi3 xi3Var = (xi3) obj;
+                xi3Var.a.getActionBar().r(false);
+                xi3Var.b.getSimpleActionBar().x(false);
                 return;
             case 10:
-                nm3 nm3Var = (nm3) obj;
-                am3 am3Var = nm3Var.Y;
-                if (am3Var != null) {
-                    ArrayList arrayList = am3Var.H;
-                    if (!arrayList.isEmpty() && am3Var.J != null) {
+                om3 om3Var = (om3) obj;
+                bm3 bm3Var = om3Var.Y;
+                if (bm3Var != null) {
+                    ArrayList arrayList = bm3Var.H;
+                    if (!arrayList.isEmpty() && bm3Var.J != null) {
                         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            if (((nl4) arrayList.get(i2)).h) {
-                                ((rl3) am3Var.J).a((nl4) arrayList.get(i2));
+                            if (((pl4) arrayList.get(i2)).h) {
+                                ((sl3) bm3Var.J).a((pl4) arrayList.get(i2));
                             }
                         }
                     }
                 }
-                nm3Var.l2 = false;
-                nm3Var.m2 = false;
-                mm3 mm3Var = nm3Var.f0[0];
-                if (mm3Var != null) {
-                    jm3 jm3Var = mm3Var.a;
-                    if (nm3Var.Y2 == 0) {
-                        oo4Var = mm3Var.x;
+                om3Var.l2 = false;
+                om3Var.m2 = false;
+                nm3 nm3Var = om3Var.f0[0];
+                if (nm3Var != null) {
+                    km3 km3Var = nm3Var.a;
+                    if (om3Var.Y2 == 0) {
+                        qo4Var = nm3Var.x;
                     }
-                    jm3Var.setEmptyView(oo4Var);
-                    nm3Var.l5(false, false, true, false);
+                    km3Var.setEmptyView(qo4Var);
+                    om3Var.l5(false, false, true, false);
                 }
-                nm3Var.x5(false, false);
-                ov7.e().k(274, Boolean.TRUE);
-                nm3Var.Y.setCloseButtonVisible(false);
-                nm3Var.w5(true);
-                nm3Var.X2();
-                j45Var = ((e) nm3Var).glassEngine;
-                j45Var.g();
+                om3Var.x5(false, false);
+                rv7.e().k(274, Boolean.TRUE);
+                om3Var.Y.setCloseButtonVisible(false);
+                om3Var.w5(true);
+                om3Var.X2();
+                l45Var = ((e) om3Var).glassEngine;
+                l45Var.g();
                 return;
             case 11:
-                ((r25) obj).Y0(null);
+                ((t25) obj).Y0(null);
                 return;
             case 12:
-                uj5 uj5Var = (uj5) obj;
-                if (uj5Var.N) {
-                    uj5Var.f.E(null);
-                    uj5Var.N = false;
-                    uj5Var.d.setAdapter(uj5Var.e);
+                wj5 wj5Var = (wj5) obj;
+                if (wj5Var.N) {
+                    wj5Var.f.E(null);
+                    wj5Var.N = false;
+                    wj5Var.d.setAdapter(wj5Var.e);
                     return;
                 }
                 return;
             case 13:
-                ((qy5) obj).d0();
+                ((sy5) obj).d0();
                 return;
             case 14:
                 LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) obj;
@@ -277,37 +277,37 @@ public final class y20 extends p7 {
                 }
                 return;
             case 15:
-                lj6 lj6Var = (lj6) obj;
-                lj6Var.u0 = false;
-                lj6Var.v0 = false;
-                lj6Var.T.G(null);
-                lj6Var.P0();
-                fva fvaVar = lj6Var.W;
-                if (fvaVar != null) {
-                    fvaVar.setVisibility(0);
+                nj6 nj6Var = (nj6) obj;
+                nj6Var.u0 = false;
+                nj6Var.v0 = false;
+                nj6Var.T.G(null);
+                nj6Var.P0();
+                iva ivaVar = nj6Var.W;
+                if (ivaVar != null) {
+                    ivaVar.setVisibility(0);
                 }
-                lj6Var.R.setVisibility(0);
-                lj6Var.P.setVisibility(0);
-                lj6Var.S.setAdapter(null);
-                lj6Var.S.setVisibility(8);
-                lj6Var.O0(false);
+                nj6Var.R.setVisibility(0);
+                nj6Var.P.setVisibility(0);
+                nj6Var.S.setAdapter(null);
+                nj6Var.S.setVisibility(8);
+                nj6Var.O0(false);
                 return;
             case 16:
-                v67 v67Var = (v67) ((zv0) obj).b;
-                v67Var.y = false;
-                v67Var.j(null);
+                y67 y67Var = (y67) ((zv0) obj).b;
+                y67Var.y = false;
+                y67Var.j(null);
                 return;
             case 17:
-                pt7 pt7Var = (pt7) obj;
-                pt7Var.G = false;
-                pt7Var.i0(null);
-                pt7Var.k0();
+                st7 st7Var = (st7) obj;
+                st7Var.G = false;
+                st7Var.i0(null);
+                st7Var.k0();
                 return;
             case 18:
                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj;
                 notificationsCustomSettingsActivity.d.F(null);
                 notificationsCustomSettingsActivity.f = false;
-                notificationsCustomSettingsActivity.c.setText(fi6.M0(2131747857, "NoExceptions"));
+                notificationsCustomSettingsActivity.c.setText(hi6.M0(2131747857, "NoExceptions"));
                 notificationsCustomSettingsActivity.a.setAdapter(notificationsCustomSettingsActivity.b);
                 notificationsCustomSettingsActivity.b.f();
                 notificationsCustomSettingsActivity.a.setFastScrollVisible(true);
@@ -319,29 +319,29 @@ public final class y20 extends p7 {
             default:
                 return;
             case 21:
-                vm9 vm9Var = (vm9) obj;
-                vm9Var.f = null;
-                if (vm9Var.b != null) {
-                    vm9Var.d.setVisibility(8);
-                    vm9Var.b.setAdapter(vm9Var.a);
+                ym9 ym9Var = (ym9) obj;
+                ym9Var.f = null;
+                if (ym9Var.b != null) {
+                    ym9Var.d.setVisibility(8);
+                    ym9Var.b.setAdapter(ym9Var.a);
                     return;
                 }
                 return;
             case 22:
-                wka wkaVar = (wka) obj;
-                wkaVar.a.a(false, true);
-                wkaVar.p0(false, true);
-                wkaVar.c.h3.O(false);
+                zka zkaVar = (zka) obj;
+                zkaVar.a.a(false, true);
+                zkaVar.p0(false, true);
+                zkaVar.c.h3.O(false);
                 return;
             case 23:
-                w2c w2cVar = (w2c) obj;
-                w2cVar.d = false;
-                w2cVar.e = null;
-                w2cVar.a.h3.O(true);
-                w2cVar.a.A0(0);
+                e3c e3cVar = (e3c) obj;
+                e3cVar.d = false;
+                e3cVar.e = null;
+                e3cVar.a.h3.O(true);
+                e3cVar.a.A0(0);
                 return;
             case 24:
-                ((s9c) obj).y0(false);
+                ((z9c) obj).y0(false);
                 return;
             case 25:
                 WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
@@ -360,12 +360,12 @@ public final class y20 extends p7 {
     }
 
     @Override
-    public final void j(nl4 nl4Var) {
+    public final void j(pl4 pl4Var) {
         switch (this.a) {
             case 2:
                 h52 h52Var = (h52) this.b;
                 g52 g52Var = h52Var.P;
-                g52Var.S.remove(nl4Var);
+                g52Var.S.remove(pl4Var);
                 g52Var.Y(h52Var.R.getSearchField().getText().toString(), false);
                 g52Var.a0(null, null, true);
                 return;
@@ -387,9 +387,9 @@ public final class y20 extends p7 {
                 ih1Var.Y0(true);
                 return;
             case 19:
-                ei8 ei8Var = (ei8) obj;
-                ei8Var.a.getActionBar().H();
-                ei8Var.b.getActionBar().H();
+                hi8 hi8Var = (hi8) obj;
+                hi8Var.a.getActionBar().H();
+                hi8Var.b.getActionBar().H();
                 return;
             default:
                 return;
@@ -398,12 +398,12 @@ public final class y20 extends p7 {
 
     @Override
     public final void l(EditTextBoldCursor editTextBoldCursor) {
-        ag9 ag9Var;
+        dg9 dg9Var;
         int b;
         cv cvVar;
-        ul3 ul3Var;
-        z5a z5aVar;
-        fg9 fg9Var;
+        vl3 vl3Var;
+        c6a c6aVar;
+        ig9 ig9Var;
         byte b2 = this.a;
         boolean z = true;
         Object obj = this.b;
@@ -429,7 +429,7 @@ public final class y20 extends p7 {
                 i62 i62Var = (i62) obj;
                 kd kdVar = i62Var.e0;
                 cv cvVar2 = i62Var.g0;
-                ag9 ag9Var2 = i62Var.h0;
+                dg9 dg9Var2 = i62Var.h0;
                 f62 f62Var = i62Var.i0;
                 if (f62Var != null) {
                     String obj2 = editTextBoldCursor.getText().toString();
@@ -439,18 +439,18 @@ public final class y20 extends p7 {
                         cvVar2.setVisibility(8);
                         kdVar.setVisibility(8);
                         i62Var.z0();
-                        if (ag9Var2.getAdapter() != f62Var) {
-                            ag9Var2.setAdapter(f62Var);
+                        if (dg9Var2.getAdapter() != f62Var) {
+                            dg9Var2.setAdapter(f62Var);
                         }
-                        ag9Var2.setVisibility(0);
+                        dg9Var2.setVisibility(0);
                         i62Var.w0 = f62Var.f.isEmpty();
                         i62Var.y0();
                     } else {
                         cvVar2.setVisibility(0);
                         kdVar.setVisibility(0);
-                        ag9Var2.setAdapter(null);
+                        dg9Var2.setAdapter(null);
                         i62Var.z0();
-                        ag9Var2.setVisibility(8);
+                        dg9Var2.setVisibility(8);
                         i62Var.L.setVisibility(8);
                     }
                     f62Var.G(obj2);
@@ -461,8 +461,8 @@ public final class y20 extends p7 {
                 pc2 pc2Var = (pc2) obj;
                 if (pc2Var.e != null) {
                     String obj3 = editTextBoldCursor.getText().toString();
-                    if (obj3.length() != 0 && (ag9Var = pc2Var.b) != null) {
-                        fg9 adapter = ag9Var.getAdapter();
+                    if (obj3.length() != 0 && (dg9Var = pc2Var.b) != null) {
+                        ig9 adapter = dg9Var.getAdapter();
                         oc2 oc2Var = pc2Var.e;
                         if (adapter != oc2Var) {
                             pc2Var.b.setAdapter(oc2Var);
@@ -487,7 +487,7 @@ public final class y20 extends p7 {
                     }
                     ji2Var.e.F(obj4);
                     if (TextUtils.isEmpty(obj4) && (cvVar = ji2Var.c) != null) {
-                        fg9 adapter2 = cvVar.getAdapter();
+                        ig9 adapter2 = cvVar.getAdapter();
                         fi2 fi2Var = ji2Var.a;
                         if (adapter2 != fi2Var) {
                             cv cvVar3 = ji2Var.c;
@@ -520,9 +520,9 @@ public final class y20 extends p7 {
                     contactsActivity.c0 = obj5;
                     if (!obj5.isEmpty()) {
                         contactsActivity.y = true;
-                        ag9 ag9Var3 = contactsActivity.d;
-                        if (ag9Var3 != null) {
-                            ag9Var3.setAdapter(contactsActivity.h);
+                        dg9 dg9Var3 = contactsActivity.d;
+                        if (dg9Var3 != null) {
+                            dg9Var3.setAdapter(contactsActivity.h);
                             contactsActivity.d.setSectionsType(0);
                             contactsActivity.h.f();
                             contactsActivity.d.setFastScrollVisible(false);
@@ -534,9 +534,9 @@ public final class y20 extends p7 {
                     }
                     contactsActivity.y = false;
                     contactsActivity.h.G(null);
-                    ag9 ag9Var4 = contactsActivity.d;
-                    if (ag9Var4 != null) {
-                        ag9Var4.setAdapter(contactsActivity.b);
+                    dg9 dg9Var4 = contactsActivity.d;
+                    if (dg9Var4 != null) {
+                        dg9Var4.setAdapter(contactsActivity.b);
                         contactsActivity.d.setSectionsType(1);
                         contactsActivity.d.setFastScrollVisible(true);
                         contactsActivity.d.setVerticalScrollBarEnabled(false);
@@ -568,7 +568,7 @@ public final class y20 extends p7 {
                             timer.cancel();
                         }
                     } catch (Exception e) {
-                        zf4.g(e, true);
+                        bg4.g(e, true);
                     }
                     Timer timer2 = new Timer();
                     z42Var.h = timer2;
@@ -580,88 +580,88 @@ public final class y20 extends p7 {
                 }
                 return;
             case 9:
-                wi3 wi3Var = (wi3) obj;
-                wi3Var.a.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
-                wi3Var.b.getSimpleActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
+                xi3 xi3Var = (xi3) obj;
+                xi3Var.a.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
+                xi3Var.b.getSimpleActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
                 return;
             case 10:
-                nm3 nm3Var = (nm3) obj;
+                om3 om3Var = (om3) obj;
                 String obj7 = editTextBoldCursor.getText().toString();
-                if (!obj7.isEmpty() || (((ul3Var = nm3Var.D0) != null && (z5aVar = ul3Var.e0) != null && z5aVar.M()) || nm3Var.v3 || nm3Var.L)) {
-                    nm3Var.m2 = true;
-                    if (!nm3Var.s3) {
-                        nm3Var.l5(true, false, true, false);
+                if (!obj7.isEmpty() || (((vl3Var = om3Var.D0) != null && (c6aVar = vl3Var.e0) != null && c6aVar.M()) || om3Var.v3 || om3Var.L)) {
+                    om3Var.m2 = true;
+                    if (!om3Var.s3) {
+                        om3Var.l5(true, false, true, false);
                     }
                 }
-                ul3 ul3Var2 = nm3Var.D0;
-                if (ul3Var2 != null) {
-                    View currentView = ul3Var2.getCurrentView();
-                    boolean z2 = !ul3Var2.h0;
-                    if (!TextUtils.isEmpty(ul3Var2.N0)) {
+                vl3 vl3Var2 = om3Var.D0;
+                if (vl3Var2 != null) {
+                    View currentView = vl3Var2.getCurrentView();
+                    boolean z2 = !vl3Var2.h0;
+                    if (!TextUtils.isEmpty(vl3Var2.N0)) {
                         z = z2;
                     }
-                    ul3Var2.N0 = obj7;
-                    ul3Var2.P(currentView, ul3Var2.getCurrentPosition(), obj7, z);
+                    vl3Var2.N0 = obj7;
+                    vl3Var2.P(currentView, vl3Var2.getCurrentPosition(), obj7, z);
                     return;
                 }
                 return;
             case 11:
-                ((r25) obj).Y0(editTextBoldCursor.getText().toString());
+                ((t25) obj).Y0(editTextBoldCursor.getText().toString());
                 return;
             case 12:
                 String obj8 = editTextBoldCursor.getText().toString();
-                uj5 uj5Var = (uj5) obj;
-                uj5Var.f.E(obj8);
+                wj5 wj5Var = (wj5) obj;
+                wj5Var.f.E(obj8);
                 boolean isEmpty2 = TextUtils.isEmpty(obj8);
                 boolean z3 = !isEmpty2;
-                if (z3 != uj5Var.N) {
-                    uj5Var.N = z3;
-                    ag9 ag9Var5 = uj5Var.d;
-                    if (ag9Var5 != null) {
+                if (z3 != wj5Var.N) {
+                    wj5Var.N = z3;
+                    dg9 dg9Var5 = wj5Var.d;
+                    if (dg9Var5 != null) {
                         if (!isEmpty2) {
-                            fg9Var = uj5Var.f;
+                            ig9Var = wj5Var.f;
                         } else {
-                            fg9Var = uj5Var.e;
+                            ig9Var = wj5Var.e;
                         }
-                        ag9Var5.setAdapter(fg9Var);
+                        dg9Var5.setAdapter(ig9Var);
                         return;
                     }
                     return;
                 }
                 return;
             case 13:
-                qy5 qy5Var = (qy5) obj;
+                sy5 sy5Var = (sy5) obj;
                 if (editTextBoldCursor.length() != 0) {
-                    qy5Var.y = true;
-                    ny5 ny5Var = qy5Var.s;
-                    if (!ny5Var.h) {
-                        ny5Var.h = true;
-                        ny5Var.f();
+                    sy5Var.y = true;
+                    py5 py5Var = sy5Var.s;
+                    if (!py5Var.h) {
+                        py5Var.h = true;
+                        py5Var.f();
                     }
-                    qy5Var.s.E(editTextBoldCursor.getText().toString());
-                    qy5Var.h.setFastScrollVisible(false);
-                    qy5Var.h.setVerticalScrollBarEnabled(true);
-                    qy5Var.r.e(true, true);
-                    qy5Var.r.setStickerType(1);
-                    qy5Var.r.d.setText(fi6.M0(2131747813, null));
-                    qy5Var.r.e.setText(fi6.M0(2131745447, null));
+                    sy5Var.s.E(editTextBoldCursor.getText().toString());
+                    sy5Var.h.setFastScrollVisible(false);
+                    sy5Var.h.setVerticalScrollBarEnabled(true);
+                    sy5Var.r.e(true, true);
+                    sy5Var.r.setStickerType(1);
+                    sy5Var.r.d.setText(hi6.M0(2131747813, null));
+                    sy5Var.r.e.setText(hi6.M0(2131745447, null));
                     return;
                 }
-                qy5Var.d0();
+                sy5Var.d0();
                 return;
             case 14:
                 String obj9 = editTextBoldCursor.getText().toString();
                 LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) obj;
                 languageSelectActivity.n0(obj9);
                 int length2 = obj9.length();
-                ag9 ag9Var6 = languageSelectActivity.b;
+                dg9 dg9Var6 = languageSelectActivity.b;
                 if (length2 != 0) {
-                    if (ag9Var6 != null) {
-                        ag9Var6.setAdapter(languageSelectActivity.c);
+                    if (dg9Var6 != null) {
+                        dg9Var6.setAdapter(languageSelectActivity.c);
                         return;
                     }
                     return;
-                } else if (ag9Var6 != null) {
+                } else if (dg9Var6 != null) {
                     languageSelectActivity.d.setVisibility(8);
                     languageSelectActivity.b.setAdapter(languageSelectActivity.a);
                     return;
@@ -669,56 +669,56 @@ public final class y20 extends p7 {
                     return;
                 }
             case 15:
-                lj6 lj6Var = (lj6) obj;
-                if (lj6Var.T != null) {
+                nj6 nj6Var = (nj6) obj;
+                if (nj6Var.T != null) {
                     String obj10 = editTextBoldCursor.getText().toString();
                     if (obj10.length() != 0) {
-                        lj6Var.v0 = true;
-                        lj6Var.r.setShowSearchProgress(true);
-                        fva fvaVar = lj6Var.W;
-                        if (fvaVar != null) {
-                            fvaVar.setVisibility(8);
+                        nj6Var.v0 = true;
+                        nj6Var.r.setShowSearchProgress(true);
+                        iva ivaVar = nj6Var.W;
+                        if (ivaVar != null) {
+                            ivaVar.setVisibility(8);
                         }
-                        lj6Var.R.setVisibility(8);
-                        lj6Var.P.setVisibility(8);
-                        fg9 adapter3 = lj6Var.S.getAdapter();
-                        f62 f62Var2 = lj6Var.T;
+                        nj6Var.R.setVisibility(8);
+                        nj6Var.P.setVisibility(8);
+                        ig9 adapter3 = nj6Var.S.getAdapter();
+                        f62 f62Var2 = nj6Var.T;
                         if (adapter3 != f62Var2) {
-                            lj6Var.S.setAdapter(f62Var2);
+                            nj6Var.S.setAdapter(f62Var2);
                         }
-                        lj6Var.S.setVisibility(0);
-                        if (lj6Var.T.b() != 0) {
+                        nj6Var.S.setVisibility(0);
+                        if (nj6Var.T.b() != 0) {
                             z = false;
                         }
-                        lj6Var.w0 = z;
+                        nj6Var.w0 = z;
                     } else {
-                        fva fvaVar2 = lj6Var.W;
-                        if (fvaVar2 != null) {
-                            fvaVar2.setVisibility(0);
+                        iva ivaVar2 = nj6Var.W;
+                        if (ivaVar2 != null) {
+                            ivaVar2.setVisibility(0);
                         }
-                        lj6Var.R.setVisibility(0);
-                        lj6Var.P.setVisibility(0);
-                        lj6Var.S.setAdapter(null);
-                        lj6Var.S.setVisibility(8);
+                        nj6Var.R.setVisibility(0);
+                        nj6Var.P.setVisibility(0);
+                        nj6Var.S.setAdapter(null);
+                        nj6Var.S.setVisibility(8);
                     }
-                    lj6Var.P0();
-                    lj6Var.Q0();
-                    lj6Var.T.G(obj10);
+                    nj6Var.P0();
+                    nj6Var.Q0();
+                    nj6Var.T.G(obj10);
                     return;
                 }
                 return;
             case 16:
-                ((v67) ((zv0) obj).b).j(editTextBoldCursor.getText().toString());
+                ((y67) ((zv0) obj).b).j(editTextBoldCursor.getText().toString());
                 return;
             case 17:
-                ((pt7) obj).i0(editTextBoldCursor.getText().toString().trim());
+                ((st7) obj).i0(editTextBoldCursor.getText().toString().trim());
                 return;
             case 18:
                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj;
                 if (notificationsCustomSettingsActivity.d != null) {
                     String obj11 = editTextBoldCursor.getText().toString();
                     if (obj11.length() != 0 && notificationsCustomSettingsActivity.a != null) {
-                        notificationsCustomSettingsActivity.c.setText(fi6.M0(2131747813, "NoResult"));
+                        notificationsCustomSettingsActivity.c.setText(hi6.M0(2131747813, "NoResult"));
                         notificationsCustomSettingsActivity.c.b();
                         notificationsCustomSettingsActivity.a.setAdapter(notificationsCustomSettingsActivity.d);
                         notificationsCustomSettingsActivity.d.f();
@@ -730,65 +730,65 @@ public final class y20 extends p7 {
                 }
                 return;
             case 19:
-                ei8 ei8Var = (ei8) obj;
-                ei8Var.a.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
-                ei8Var.b.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
+                hi8 hi8Var = (hi8) obj;
+                hi8Var.a.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
+                hi8Var.b.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
                 return;
             case 20:
                 ((ProfileActivity) obj).e.J(editTextBoldCursor.getText().toString().toLowerCase());
                 return;
             case 21:
                 String obj12 = editTextBoldCursor.getText().toString();
-                vm9 vm9Var = (vm9) obj;
+                ym9 ym9Var = (ym9) obj;
                 if (obj12 == null) {
-                    vm9Var.f = null;
+                    ym9Var.f = null;
                 } else {
                     String lowerCase = obj12.trim().toLowerCase();
-                    ArrayList arrayList = vm9Var.f;
+                    ArrayList arrayList = ym9Var.f;
                     if (arrayList == null) {
-                        vm9Var.f = new ArrayList();
+                        ym9Var.f = new ArrayList();
                     } else {
                         arrayList.clear();
                     }
-                    for (int i = 0; i < vm9Var.h.size(); i++) {
-                        sec secVar = (sec) vm9Var.h.get(i);
-                        if (secVar.d.startsWith(lowerCase)) {
-                            vm9Var.f.add(0, secVar);
-                        } else if (secVar.d.contains(lowerCase)) {
-                            vm9Var.f.add(secVar);
+                    for (int i = 0; i < ym9Var.h.size(); i++) {
+                        zec zecVar = (zec) ym9Var.h.get(i);
+                        if (zecVar.d.startsWith(lowerCase)) {
+                            ym9Var.f.add(0, zecVar);
+                        } else if (zecVar.d.contains(lowerCase)) {
+                            ym9Var.f.add(zecVar);
                         }
                     }
-                    vm9Var.c.f();
+                    ym9Var.c.f();
                 }
                 int length3 = obj12.length();
-                ag9 ag9Var7 = vm9Var.b;
+                dg9 dg9Var7 = ym9Var.b;
                 if (length3 != 0) {
-                    if (ag9Var7 != null) {
-                        ag9Var7.setAdapter(vm9Var.c);
+                    if (dg9Var7 != null) {
+                        dg9Var7.setAdapter(ym9Var.c);
                         return;
                     }
                     return;
-                } else if (ag9Var7 != null) {
-                    vm9Var.d.setVisibility(8);
-                    vm9Var.b.setAdapter(vm9Var.a);
+                } else if (dg9Var7 != null) {
+                    ym9Var.d.setVisibility(8);
+                    ym9Var.b.setAdapter(ym9Var.a);
                     return;
                 } else {
                     return;
                 }
             case 22:
-                ((wka) obj).f.J(editTextBoldCursor.getText().toString());
+                ((zka) obj).f.J(editTextBoldCursor.getText().toString());
                 return;
             case 23:
-                w2c w2cVar = (w2c) obj;
-                w2cVar.e = editTextBoldCursor.getText().toString();
-                w2cVar.a.h3.O(true);
-                w2cVar.a.A0(0);
+                e3c e3cVar = (e3c) obj;
+                e3cVar.e = editTextBoldCursor.getText().toString();
+                e3cVar.a.h3.O(true);
+                e3cVar.a.A0(0);
                 return;
             case 24:
                 String obj13 = editTextBoldCursor.getText().toString();
-                o9c o9cVar = ((s9c) obj).s0;
-                if (!o9cVar.e0.equals(obj13)) {
-                    o9cVar.M(o9cVar.e[0], o9cVar.getCurrentPosition(), obj13, false);
+                v9c v9cVar = ((z9c) obj).s0;
+                if (!v9cVar.e0.equals(obj13)) {
+                    v9cVar.M(v9cVar.e[0], v9cVar.getCurrentPosition(), obj13, false);
                     return;
                 }
                 return;
@@ -810,6 +810,6 @@ public final class y20 extends p7 {
     private final void q() {
     }
 
-    private final void r(nl4 nl4Var) {
+    private final void r(pl4 pl4Var) {
     }
 }

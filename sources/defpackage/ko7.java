@@ -1,49 +1,36 @@
 package defpackage;
-public final class ko7 implements fm7 {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public ko7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
+import j$.util.Objects;
+public final class ko7 {
+    public final vbc a;
+    public final ecc b;
+    public final dcc c;
+    public final ngc d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public hs4 h;
 
-    @Override
-    public final fs4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public ko7(vbc vbcVar, ecc eccVar, dcc dccVar) {
+        boolean z;
+        ngc ngcVar;
+        this.a = vbcVar;
+        this.b = eccVar;
+        this.c = dccVar;
+        int i = vbcVar.b;
+        hs4 hs4Var = vbcVar.g;
+        if (i == 2) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (!(obj instanceof ko7)) {
-            return false;
+        this.e = z;
+        this.f = Objects.equals(hs4Var.t, "application/x-itut-t35");
+        if ("audio/true-hd".equals(hs4Var.t)) {
+            ngcVar = new ngc();
+        } else {
+            ngcVar = null;
         }
-        ko7 ko7Var = (ko7) obj;
-        if (this.a == ko7Var.a && this.b == ko7Var.b && this.c == ko7Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int b = t3f.b(this.b);
-        return t3f.b(this.c) + ((b + ((t3f.b(this.a) + 527) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
-    }
-
-    @Override
-    public final void b(nz6 nz6Var) {
+        this.d = ngcVar;
     }
 }

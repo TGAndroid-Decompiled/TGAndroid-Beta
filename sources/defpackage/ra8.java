@@ -1,29 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ra8 implements Runnable {
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import org.telegram.ui.p;
+public final class ra8 implements OnCompleteListener, vd, a13 {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final p b;
 
-    public ra8(jf8 jf8Var, TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
-        this.a = (byte) 6;
-        this.b = jf8Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    public ra8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ra8.run():void");
+    public final void m(x03 x03Var) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 2:
+                pVar.B0 = x03Var;
+                pVar.f[4].setText(x03Var.a);
+                return;
+            default:
+                pVar.B0 = x03Var;
+                pVar.f[4].setText(x03Var.a);
+                pVar.C0 = x03Var.d;
+                return;
+        }
     }
 
-    public ra8(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 1:
+                pVar.P0(pVar.S0[0]);
+                return;
+            case 2:
+            default:
+                pVar.K0(true);
+                pVar.F0();
+                return;
+            case 3:
+                pVar.H0(true);
+                return;
+        }
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        if (task.isSuccessful()) {
+            FrameLayout frameLayout = this.b.P;
+            if (frameLayout != null) {
+                frameLayout.setVisibility(0);
+                return;
+            }
+            return;
+        }
+        bg4.e("isReadyToPay failed", task.getException());
     }
 }

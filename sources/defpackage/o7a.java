@@ -1,10 +1,6 @@
 package defpackage;
 public interface o7a {
-    void A();
+    void f(float f);
 
-    CharSequence getContentDescription();
-
-    void k(boolean z, float f);
-
-    int p0();
+    void h(float f);
 }

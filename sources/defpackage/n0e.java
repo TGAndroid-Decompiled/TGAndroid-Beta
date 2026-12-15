@@ -1,9 +1,12 @@
 package defpackage;
-public abstract class n0e {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return jl1.b[c];
-        }
-        return (byte) 0;
+
+import java.io.IOException;
+public final class n0e extends IOException {
+    public static n0e a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    }
+
+    public static n0e b() {
+        return new IOException("Failed to parse the message.");
     }
 }

@@ -1,33 +1,63 @@
 package defpackage;
-public final class yia extends spb implements ew4 {
-    public uw5 a;
-    public aja b;
-    public xia c;
-    public gm4 d;
-    public uia e;
-    public eka f;
-    public byte h;
-    public final aja n;
-    public final uia r;
 
-    public yia(aja ajaVar, uia uiaVar, qz2 qz2Var) {
-        super(2, qz2Var);
-        this.n = ajaVar;
-        this.r = uiaVar;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class yia {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
+
+    static {
+        String str = nmc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new yia(this.n, this.r, qz2Var);
+    public yia(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        k7f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
     }
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((yia) create((l03) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yia.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yia)) {
+            return false;
+        }
+        yia yiaVar = (yia) obj;
+        if (this.a == yiaVar.a && Objects.equals(this.b, yiaVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public yia(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

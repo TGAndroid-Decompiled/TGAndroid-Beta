@@ -27,7 +27,7 @@ public final class vx0 extends AnimatorListenerAdapter {
         cy0Var.setBackgroundColor(fy0Var.S);
         ax0 ax0Var = this.c;
         ax0Var.b(cy0Var, 1.0f);
-        fy0Var.a = ax0Var.a(vxb.rj);
+        fy0Var.a = ax0Var.a(cyb.rj);
         ey0Var.invalidate();
     }
 }

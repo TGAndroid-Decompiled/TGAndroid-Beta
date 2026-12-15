@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import java.util.ArrayList;
-public class fn3 extends kjc {
+public class fn3 extends rjc {
     public final int Q;
     public final int R;
     public final boolean S;
@@ -25,36 +25,36 @@ public class fn3 extends kjc {
     public String h0;
     public final an3 i0;
     public boolean j0;
-    public final sm3 k0;
+    public final bi3 k0;
 
-    public fn3(ag9 ag9Var, Context context, int i, int i2, boolean z, rxb rxbVar) {
-        super(ag9Var, context, i, 0, true, null, rxbVar);
+    public fn3(dg9 dg9Var, Context context, int i, int i2, boolean z, yxb yxbVar) {
+        super(dg9Var, context, i, 0, true, null, yxbVar);
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.W = new ArrayList();
         this.i0 = new an3(this, (byte) 0);
         this.j0 = true;
-        this.k0 = new sm3(this, (byte) 1);
+        this.k0 = new bi3(this, (byte) 2);
         this.w = new la2(this, (byte) 19);
         this.Q = i;
         this.R = i2;
         this.S = z;
         this.T = new en3(i, new an3(this, (byte) 1));
-        this.Z = bm.G2(bm.Q2(fi6.M0(2131754162, null), -1, 0, new qf0(this, rxbVar, context), null), true);
+        this.Z = bm.G2(bm.Q2(hi6.M0(2131754162, null), -1, 0, new qf0(this, yxbVar, context), null), true);
         O(false);
-        my6.d0(i).P0(true);
+        py6.d0(i).P0(true);
     }
 
     public final void W() {
         boolean isEmpty = TextUtils.isEmpty(this.h0);
-        ag9 ag9Var = this.d;
+        dg9 dg9Var = this.d;
         if (!isEmpty) {
-            if (this.e0 && !this.c0 && ag9Var != null) {
+            if (this.e0 && !this.c0 && dg9Var != null) {
                 int i = 0;
                 while (true) {
-                    if (i >= ag9Var.getChildCount()) {
+                    if (i >= dg9Var.getChildCount()) {
                         break;
-                    } else if (ag9Var.getChildAt(i) instanceof oo4) {
+                    } else if (dg9Var.getChildAt(i) instanceof qo4) {
                         if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
                             X(true);
                         }
@@ -65,9 +65,9 @@ public class fn3 extends kjc {
             }
         } else {
             if (!this.j0) {
-                if (ag9Var != null) {
-                    for (int i2 = 0; i2 < ag9Var.getChildCount(); i2++) {
-                        if (!(ag9Var.getChildAt(i2) instanceof oo4)) {
+                if (dg9Var != null) {
+                    for (int i2 = 0; i2 < dg9Var.getChildCount(); i2++) {
+                        if (!(dg9Var.getChildAt(i2) instanceof qo4)) {
                         }
                     }
                 }

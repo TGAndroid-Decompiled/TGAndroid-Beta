@@ -1,24 +1,48 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public abstract class sz3 {
-    public byte a;
-    public float b;
-    public float c;
-    public float d = 0.0f;
-    public int e = 0;
-    public final RectF f = new RectF();
-    public final e61 g;
-    public final gn h;
+import android.content.Context;
+public final class sz3 extends qcb {
+    public final boolean I3;
+    public final tz3 J3;
 
-    public sz3(wz3 wz3Var) {
-        this.g = new e61(wz3Var);
-        this.h = new gn(350L, wz3Var, f73.h);
+    public sz3(tz3 tz3Var, Context context, int i, yxb yxbVar, boolean z) {
+        super(i, yxbVar, context);
+        this.J3 = tz3Var;
+        this.I3 = z;
     }
 
-    public abstract void a(Canvas canvas, float f, float f2);
+    @Override
+    public final ncb[] L1(ncb[] ncbVarArr) {
+        if (ncbVarArr != null && this.I3) {
+            int i = 0;
+            while (true) {
+                if (i < ncbVarArr.length) {
+                    ncb ncbVar = ncbVarArr[i];
+                    if (ncbVar != null && ncbVar.b) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i >= 0) {
+                int length = ncbVarArr.length;
+                ncb[] ncbVarArr2 = new ncb[length];
+                ncbVarArr2[0] = ncbVarArr[i];
+                for (int i2 = 1; i2 < length; i2++) {
+                    ncbVarArr2[i2] = ncbVarArr[i2 <= i ? i2 - 1 : i2];
+                }
+                return ncbVarArr2;
+            }
+        }
+        return ncbVarArr;
+    }
 
-    public void b(boolean z) {
+    @Override
+    public final void O1(int i) {
+        super.O1(i);
+        this.J3.d(false);
     }
 }

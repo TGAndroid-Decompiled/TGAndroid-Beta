@@ -1,28 +1,41 @@
 package defpackage;
 
 import android.view.View;
-public final class jq6 implements Runnable {
-    public final tq6 a;
+import org.telegram.tgnet.TLRPC;
+public final class jq6 implements tf9, vd {
+    public final vq6 a;
 
-    public jq6(tq6 tq6Var) {
-        this.a = tq6Var;
+    public jq6(vq6 vq6Var) {
+        this.a = vq6Var;
     }
 
     @Override
-    public final void run() {
-        tq6 tq6Var = this.a;
-        if (tq6Var.b == null) {
-            return;
+    public final boolean c(int i, View view) {
+        vq6 vq6Var = this.a;
+        if ((i < vq6Var.E || i >= vq6Var.F) && (i < vq6Var.I || i >= vq6Var.J)) {
+            return false;
         }
-        for (int i = 0; i < tq6Var.b.getChildCount(); i++) {
-            View childAt = tq6Var.b.getChildAt(i);
-            if (childAt instanceof qq6) {
-                qq6 qq6Var = (qq6) childAt;
-                if (qq6Var.J) {
-                    qq6Var.b(qq6Var.n, qq6Var.r);
-                }
-            }
+        ((sq6) view).y.callOnClick();
+        try {
+            view.performHapticFeedback(0, 2);
+            return true;
+        } catch (Exception unused) {
+            return true;
         }
-        bm.g3(this, 500L);
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        TLRPC.TL_messages_deleteRevokedExportedChatInvites tL_messages_deleteRevokedExportedChatInvites = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
+        vq6 vq6Var = this.a;
+        tL_messages_deleteRevokedExportedChatInvites.peer = vq6Var.getMessagesController().j1(-vq6Var.n);
+        long j = vq6Var.f;
+        if (j == vq6Var.getUserConfig().e()) {
+            tL_messages_deleteRevokedExportedChatInvites.admin_id = vq6Var.getMessagesController().q1(vq6Var.getUserConfig().f());
+        } else {
+            tL_messages_deleteRevokedExportedChatInvites.admin_id = vq6Var.getMessagesController().o1(j);
+        }
+        vq6Var.d0 = true;
+        vq6Var.getConnectionsManager().sendRequest(tL_messages_deleteRevokedExportedChatInvites, new gq6(vq6Var, (byte) 0));
     }
 }

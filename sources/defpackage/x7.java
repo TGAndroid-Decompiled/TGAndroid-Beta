@@ -7,8 +7,8 @@ public final class x7 extends y7 {
     public final w7 h0;
     public String i0;
 
-    public x7(Context context, rxb rxbVar) {
-        super(context, rxbVar);
+    public x7(Context context, yxb yxbVar) {
+        super(context, yxbVar);
         this.i0 = null;
         setFocusable(true);
         setFocusableInTouchMode(true);

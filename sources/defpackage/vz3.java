@@ -1,105 +1,103 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Timer;
-import org.telegram.tgnet.TLRPC;
-public final class vz3 extends sz3 {
-    public oc9 i;
-    public oc9 j;
-    public int k;
-    public final gn l;
-    public Timer m;
-    public final ujb n;
-    public final ArrayList o;
-    public final wz3 p;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+public final class vz3 extends uz3 {
+    public Drawable i;
+    public Drawable j;
+    public StaticLayout k;
+    public float l;
+    public float m;
+    public Paint n;
+    public final yz3 o;
 
-    public vz3(wz3 wz3Var) {
-        super(wz3Var);
-        ArrayList arrayList;
-        this.p = wz3Var;
-        this.i = new oc9(wz3Var);
-        this.j = new oc9(wz3Var);
-        this.l = new gn(wz3Var);
-        this.n = new ujb(wz3Var);
-        this.o = new ArrayList();
-        this.a = (byte) 3;
-        this.b = bm.M(44.0f);
-        this.c = bm.M(36.0f);
-        yz3 yz3Var = wz3Var.f;
-        int i = yz3.y1;
-        ArrayList arrayList2 = my6.d0(yz3Var.a).h;
-        int i2 = 0;
-        while (true) {
-            int min = Math.min(arrayList2.size(), 8);
-            arrayList = this.o;
-            if (i2 >= min) {
-                break;
-            }
-            arrayList.add(ud9.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
-            i2++;
+    public vz3(yz3 yz3Var, int i, int i2, String str) {
+        super(yz3Var);
+        float f;
+        this.o = yz3Var;
+        this.a = i;
+        Drawable mutate = yz3Var.getContext().getResources().getDrawable(i2).mutate();
+        this.i = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        String upperCase = str.toUpperCase();
+        TextPaint textPaint = yz3Var.b;
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(upperCase, textPaint, bm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.k = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = this.k.getLineWidth(0);
+        } else {
+            f = 0.0f;
         }
-        Collections.sort(arrayList, new v23((byte) 15));
-        if (!this.o.isEmpty()) {
-            this.i.e((ud9) this.o.get(this.k));
-        }
-        this.l.e(true, 1.0f);
+        this.l = f;
+        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
+        this.b = bm.O(45.6f) + this.l;
+        this.c = bm.O(36.0f);
     }
 
     @Override
     public final void a(Canvas canvas, float f, float f2) {
-        float M = f2 - bm.M(4.0f);
-        float f3 = this.b;
         RectF rectF = this.f;
-        rectF.set((int) f, (int) M, (int) (f + f3), (int) (M + f3));
+        rectF.set(f, f2, this.b + f, this.c + f2);
         float a = this.g.a(0.05f);
         canvas.save();
         canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        ujb ujbVar = this.n;
-        ujbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        ujbVar.draw(canvas);
-        Rect rect = bm.Q;
-        float M2 = bm.M(30.0f) / 2.0f;
-        rect.set((int) (rectF.centerX() - M2), (int) (rectF.centerY() - M2), (int) (rectF.centerX() + M2), (int) (rectF.centerY() + M2));
-        float e = this.l.e(false, 1.0f);
-        this.j.c(rect);
-        this.i.c(rect);
-        if (e == 1.0f) {
-            this.i.a(canvas);
-        } else {
-            canvas.save();
-            float f4 = 1.0f - e;
-            canvas.scale(f4, f4, rectF.centerX(), rectF.top);
-            oc9 oc9Var = this.j;
-            oc9Var.h = f4;
-            oc9Var.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(e, e, rectF.centerX(), rectF.bottom);
-            oc9 oc9Var2 = this.i;
-            oc9Var2.h = e;
-            oc9Var2.a(canvas);
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.o.a);
+        if (this.j != null) {
+            canvas.saveLayerAlpha(rectF, 255, 31);
+        }
+        Drawable drawable = this.i;
+        int i = 0;
+        my3 my3Var = drawable;
+        if (drawable == null) {
+            my3 f3 = qy3.f(null);
+            this.i = f3;
+            boolean B = ct8.B(f3);
+            my3Var = f3;
+            if (B) {
+                f3.a = false;
+                my3Var = f3;
+            }
+        }
+        if (my3Var != null) {
+            float M = bm.M(24.0f) / 2;
+            this.i.setBounds((int) ((rectF.left + bm.M(18.0f)) - M), (int) (((this.c / 2.0f) + rectF.top) - M), (int) (rectF.left + bm.M(18.0f) + M), (int) ((this.c / 2.0f) + rectF.top + M));
+            this.i.draw(canvas);
+        }
+        if (this.j != null) {
+            RectF rectF2 = bm.P;
+            rectF2.set(rectF.left + bm.M(18.55f), ((rectF.top + this.c) - bm.M(5.0f)) - bm.M(12.55f), rectF.left + bm.M(29.45f), rectF.left + bm.M(31.0f));
+            canvas.drawRoundRect(rectF2, bm.M(6.0f), bm.M(6.0f), this.n);
+            this.j.setBounds((int) (rectF.left + bm.M(18.0f)), (int) (((rectF.top + this.c) - bm.M(5.0f)) - bm.M(12.0f)), (int) (rectF.left + bm.M(30.0f)), (int) ((rectF.top + this.c) - bm.M(5.0f)));
+            this.j.draw(canvas);
             canvas.restore();
         }
+        float f4 = rectF.left;
+        if (this.i != null) {
+            i = 28;
+        }
+        ps9.m(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (f4 + bm.M(6 + i)) - this.m, canvas);
+        this.k.draw(canvas);
         canvas.restore();
     }
 
-    @Override
-    public final void b(boolean z) {
-        this.i.b(z);
-        this.j.b(z);
-        Timer timer = this.m;
-        if (timer != null) {
-            timer.cancel();
-            this.m = null;
-        }
-        if (z) {
-            Timer timer2 = new Timer();
-            this.m = timer2;
-            timer2.schedule(new uz3(this, (byte) 0), 2000L, 2000L);
-        }
+    public vz3(yz3 yz3Var, CharSequence charSequence) {
+        super(yz3Var);
+        this.o = yz3Var;
+        this.a = (byte) 5;
+        TextPaint textPaint = yz3Var.b;
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(charSequence, textPaint, bm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.k = staticLayout;
+        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
+        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
+        this.b = bm.O(12.0f) + this.l;
+        this.c = bm.O(36.0f);
     }
 }

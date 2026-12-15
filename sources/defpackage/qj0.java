@@ -12,16 +12,16 @@ public final class qj0 {
     }
 
     public final String toString() {
-        pqd pqdVar;
+        zqd zqdVar;
         int i = this.a;
-        int i2 = ewd.a;
-        yxd yxdVar = pqd.c;
+        int i2 = owd.a;
+        iyd iydVar = zqd.c;
         Integer valueOf = Integer.valueOf(i);
-        if (!yxdVar.containsKey(valueOf)) {
-            pqdVar = pqd.RESPONSE_CODE_UNSPECIFIED;
+        if (!iydVar.containsKey(valueOf)) {
+            zqdVar = zqd.RESPONSE_CODE_UNSPECIFIED;
         } else {
-            pqdVar = (pqd) yxdVar.get(valueOf);
+            zqdVar = (zqd) iydVar.get(valueOf);
         }
-        return go4.q("Response Code: ", pqdVar.toString(), ", Debug Message: ", this.c);
+        return io4.q("Response Code: ", zqdVar.toString(), ", Debug Message: ", this.c);
     }
 }

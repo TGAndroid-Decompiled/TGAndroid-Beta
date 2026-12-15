@@ -2,42 +2,51 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class c79 implements Parcelable {
-    c79 EF5;
-    public static final c79[] a = {new Enum("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<c79> CREATOR = new tod((byte) 1);
+import java.util.Arrays;
+public final class c79 extends c4 {
+    public static final Parcelable.Creator<c79> CREATOR = new mkd((byte) 28);
+    public final f79 a;
+    public final f71 b;
 
-    public static c79 a(String str) {
-        c79[] values;
-        for (c79 c79Var : values()) {
-            c79Var.getClass();
-            if (str.equals("public-key")) {
-                return c79Var;
+    public c79(String str, int i) {
+        j7f.h(str);
+        try {
+            this.a = f79.a(str);
+            try {
+                this.b = f71.a(i);
+            } catch (e71 e) {
+                throw new IllegalArgumentException(e);
             }
+        } catch (e79 e2) {
+            throw new IllegalArgumentException(e2);
         }
-        throw new Exception(go4.x("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public static c79 valueOf(String str) {
-        return (c79) Enum.valueOf(c79.class, str);
+    public final boolean equals(Object obj) {
+        if (obj instanceof c79) {
+            c79 c79Var = (c79) obj;
+            if (this.a.equals(c79Var.a) && this.b.equals(c79Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    public static c79[] values() {
-        return (c79[]) a.clone();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
     public final String toString() {
-        return "public-key";
+        return o40.k("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+        int r = m9f.r(parcel, 20293);
+        this.a.getClass();
+        m9f.l(parcel, 2, "public-key");
+        m9f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        m9f.s(parcel, r);
     }
 }

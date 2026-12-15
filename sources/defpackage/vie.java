@@ -1,46 +1,17 @@
 package defpackage;
-public final class vie extends bje {
-    public final transient int r;
-    public final transient int s;
-    public final bje w;
+public final class vie implements fz7 {
+    public static final vie a = new Object();
 
-    public vie(bje bjeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = bjeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final Object get(int i) {
-        ehf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override
-    public final bje subList(int i, int i2) {
-        ehf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

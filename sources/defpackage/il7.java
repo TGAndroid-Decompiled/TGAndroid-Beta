@@ -1,25 +1,15 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class il7 implements Runnable {
-    public final wl7 a;
-    public final String b;
-    public final long c;
-    public final TLRPC.Reaction d;
-    public final short e;
-    public final int f;
-    public final boolean h;
-    public final nmc n;
+    public final byte a;
+    public final zl7 b;
 
-    public il7(wl7 wl7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, nmc nmcVar) {
-        this.a = wl7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = nmcVar;
+    public il7(zl7 zl7Var, byte b) {
+        this.a = b;
+        this.b = zl7Var;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.il7.a():void");
     }
 
     @Override

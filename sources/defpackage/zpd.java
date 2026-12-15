@@ -1,71 +1,30 @@
 package defpackage;
-
-import android.text.TextUtils;
-import android.util.Log;
-import java.net.UnknownHostException;
 public abstract class zpd {
-    public static final Object a = new Object();
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public static String a(String str, Throwable th) {
-        String replace;
-        if (th == null) {
-            replace = null;
+    public static String a(int i, byte[] bArr) {
+        int i2;
+        int length = bArr.length;
+        int i3 = length << 1;
+        if (i > 0) {
+            i2 = length / i;
         } else {
-            synchronized (a) {
-                Throwable th2 = th;
-                while (true) {
-                    if (th2 != null) {
-                        if (th2 instanceof UnknownHostException) {
-                            replace = "UnknownHostException (no network)";
-                            break;
-                        }
-                        th2 = th2.getCause();
-                    } else {
-                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
-                        break;
-                    }
-                }
+            i2 = 0;
+        }
+        char[] cArr = new char[i3 + i2];
+        int i4 = 0;
+        for (int i5 = 0; i5 < length; i5++) {
+            if (i > 0 && i5 % i == 0 && i4 > 0) {
+                cArr[i4] = '-';
+                i4++;
             }
+            int i6 = i4 + 1;
+            byte b = bArr[i5];
+            char[] cArr2 = a;
+            cArr[i4] = cArr2[(b & 240) >>> 4];
+            i4 += 2;
+            cArr[i6] = cArr2[b & 15];
         }
-        if (!TextUtils.isEmpty(replace)) {
-            return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
-        }
-        return str;
-    }
-
-    public static void b(String str, String str2) {
-        synchronized (a) {
-            Log.d(str, a(str2, null));
-        }
-    }
-
-    public static void c(String str, String str2) {
-        synchronized (a) {
-            Log.e(str, a(str2, null));
-        }
-    }
-
-    public static void d(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.e(str, a(str2, th));
-        }
-    }
-
-    public static void e(String str, String str2) {
-        synchronized (a) {
-            Log.i(str, a(str2, null));
-        }
-    }
-
-    public static void f(String str, String str2) {
-        synchronized (a) {
-            Log.w(str, a(str2, null));
-        }
-    }
-
-    public static void g(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.w(str, a(str2, th));
-        }
+        return new String(cArr);
     }
 }

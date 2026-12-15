@@ -1,100 +1,72 @@
 package defpackage;
+public final class j4f extends the {
+    private static final j4f zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private b1f zzg;
+    private n1f zzh;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.widget.ProgressBar;
-public abstract class j4f {
-    public static ContextThemeWrapper a(Context context, boolean z) {
-        int i;
-        if (!z) {
-            i = 2130968755;
-        } else {
-            i = 2130968615;
-        }
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, i));
-        if (g(contextThemeWrapper, 2130968876) != 0) {
-            return new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper));
-        }
-        return contextThemeWrapper;
+    static {
+        j4f j4fVar = new j4f();
+        zzb = j4fVar;
+        the.k(j4f.class, j4fVar);
     }
 
-    public static int b(Context context) {
-        if (hp2.g(-1, f(context, 2130968731)) >= 3.0d) {
-            return -1;
-        }
-        return -570425344;
+    public static void n(j4f j4fVar, vwe vweVar) {
+        j4fVar.zzf = vweVar;
+        j4fVar.zze = 2;
     }
 
-    public static float c(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(16842803, typedValue, true)) {
-            return typedValue.getFloat();
-        }
-        return 0.5f;
+    public static void o(j4f j4fVar, vxe vxeVar) {
+        j4fVar.zzf = vxeVar;
+        j4fVar.zze = 3;
     }
 
-    public static Drawable d(Context context, int i) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
-        Drawable a = u1e.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        if (h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        obtainStyledAttributes.recycle();
-        return a;
+    public static void p(j4f j4fVar, lze lzeVar) {
+        lzeVar.getClass();
+        j4fVar.zzf = lzeVar;
+        j4fVar.zze = 7;
     }
 
-    public static int e(Context context) {
-        if (h(context)) {
-            if (b(context) == -570425344) {
-                return 2131755314;
+    public static void q(j4f j4fVar, b1f b1fVar) {
+        b1fVar.getClass();
+        j4fVar.zzg = b1fVar;
+        j4fVar.zzd |= 1;
+    }
+
+    public static void r(j4f j4fVar, p5f p5fVar) {
+        j4fVar.zzf = p5fVar;
+        j4fVar.zze = 8;
+    }
+
+    public static void s(j4f j4fVar, e6f e6fVar) {
+        j4fVar.zzf = e6fVar;
+        j4fVar.zze = 4;
+    }
+
+    public static b4f t() {
+        return (b4f) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new vfe(zzb);
+                }
+                return new j4f();
             }
-            return 2131755315;
-        } else if (b(context) == -570425344) {
-            return 2131755316;
-        } else {
-            return 2131755313;
+            return new lqe(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", vwe.class, vxe.class, e6f.class, l0f.class, "zzh", lze.class, p5f.class});
         }
-    }
-
-    public static int f(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(i, typedValue, true);
-        if (typedValue.resourceId != 0) {
-            return context.getResources().getColor(typedValue.resourceId);
-        }
-        return typedValue.data;
-    }
-
-    public static int g(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
-            return typedValue.resourceId;
-        }
-        return 0;
-    }
-
-    public static boolean h(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(2130968817, typedValue, true) && typedValue.data != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static void i(Context context, ProgressBar progressBar) {
-        int i;
-        if (!progressBar.isIndeterminate()) {
-            return;
-        }
-        if (h(context)) {
-            i = 2131099757;
-        } else {
-            i = 2131099756;
-        }
-        progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(i), PorterDuff.Mode.SRC_IN);
+        return (byte) 1;
     }
 }

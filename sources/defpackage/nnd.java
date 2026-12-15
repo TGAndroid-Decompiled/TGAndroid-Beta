@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class nnd extends ked implements ond {
-    public static final int b = 0;
+public final class nnd extends ued implements ynd {
 }

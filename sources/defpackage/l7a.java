@@ -1,6 +1,10 @@
 package defpackage;
-public interface l7a {
-    void f(float f);
+public final class l7a {
+    public final byte[] a;
+    public final byte[] b;
 
-    void h(float f);
+    public l7a(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
+    }
 }

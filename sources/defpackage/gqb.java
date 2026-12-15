@@ -1,28 +1,15 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-public final class gqb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Switch b;
+import java.util.HashMap;
+public final class gqb {
+    public final HashMap a = new HashMap();
 
-    public gqb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                return;
-            default:
-                r1.e = null;
-                return;
+    public gqb(String str) {
+        for (String str2 : str.split(";")) {
+            String[] split = str2.split(":");
+            if (split.length == 2) {
+                this.a.put(split[0].trim(), split[1].trim());
+            }
         }
     }
 }

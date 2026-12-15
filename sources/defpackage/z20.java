@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public final class z20 extends t06 {
+public final class z20 extends v06 {
     public final byte e;
     public final Object f;
 
@@ -18,127 +18,127 @@ public final class z20 extends t06 {
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, bh9 bh9Var) {
+    public final void a(RecyclerView recyclerView, eh9 eh9Var) {
         switch (this.e) {
             case 0:
-                super.a(recyclerView, bh9Var);
-                View view = bh9Var.a;
+                super.a(recyclerView, eh9Var);
+                View view = eh9Var.a;
                 view.setPressed(false);
                 view.setTag(2131296421, null);
                 return;
             case 1:
-                super.a(recyclerView, bh9Var);
-                bh9Var.a.setPressed(false);
+                super.a(recyclerView, eh9Var);
+                eh9Var.a.setPressed(false);
                 return;
             case 2:
-                super.a(recyclerView, bh9Var);
-                View view2 = bh9Var.a;
+                super.a(recyclerView, eh9Var);
+                View view2 = eh9Var.a;
                 view2.setPressed(false);
                 view2.setTag(2131296421, null);
                 return;
             case 3:
-                super.a(recyclerView, bh9Var);
-                View view3 = bh9Var.a;
+                super.a(recyclerView, eh9Var);
+                View view3 = eh9Var.a;
                 view3.setPressed(false);
                 view3.setBackground(null);
                 return;
             case 4:
-                super.a(recyclerView, bh9Var);
-                bh9Var.a.setPressed(false);
+                super.a(recyclerView, eh9Var);
+                eh9Var.a.setPressed(false);
                 return;
             case 5:
-                super.a(recyclerView, bh9Var);
-                bh9Var.a.setPressed(false);
+                super.a(recyclerView, eh9Var);
+                eh9Var.a.setPressed(false);
                 return;
             case 6:
-                super.a(recyclerView, bh9Var);
-                bh9Var.a.setPressed(false);
+                super.a(recyclerView, eh9Var);
+                eh9Var.a.setPressed(false);
                 return;
             case 7:
-                super.a(recyclerView, bh9Var);
-                bh9Var.a.setPressed(false);
+                super.a(recyclerView, eh9Var);
+                eh9Var.a.setPressed(false);
                 return;
             case 8:
-                pjc pjcVar = (pjc) this.f;
-                super.a(recyclerView, bh9Var);
-                View view4 = bh9Var.a;
+                wjc wjcVar = (wjc) this.f;
+                super.a(recyclerView, eh9Var);
+                View view4 = eh9Var.a;
                 view4.setPressed(false);
-                if (view4.getBackground() instanceof mp9) {
-                    mp9 mp9Var = (mp9) view4.getBackground();
-                    if (mp9Var.c) {
-                        mp9Var.c = false;
-                        mp9Var.invalidateSelf();
+                if (view4.getBackground() instanceof qp9) {
+                    qp9 qp9Var = (qp9) view4.getBackground();
+                    if (qp9Var.c) {
+                        qp9Var.c = false;
+                        qp9Var.invalidateSelf();
                     }
                 }
-                if (pjcVar.K1()) {
-                    pjcVar.P1(bh9Var);
+                if (wjcVar.K1()) {
+                    wjcVar.P1(eh9Var);
                     view4.animate().scaleX(0.5f).scaleY(0.5f).setDuration(200L).setInterpolator(f73.h).start();
                     return;
                 }
                 return;
             default:
-                super.a(recyclerView, bh9Var);
+                super.a(recyclerView, eh9Var);
                 return;
         }
     }
 
     @Override
-    public final int f(RecyclerView recyclerView, bh9 bh9Var) {
-        g2a v;
+    public final int f(RecyclerView recyclerView, eh9 eh9Var) {
+        j2a v;
         byte b = this.e;
         int i = 15;
         Object obj = this.f;
         switch (b) {
             case 0:
-                if (bh9Var.f != 0) {
+                if (eh9Var.f != 0) {
                     return 0;
                 }
-                return t06.m(3, 0);
+                return v06.m(3, 0);
             case 1:
                 ps0 ps0Var = (ps0) obj;
-                if (ps0Var.a0.H.F1 && ps0Var.w.L(bh9Var.b())) {
+                if (ps0Var.a0.H.F1 && ps0Var.w.L(eh9Var.b())) {
                     ps0Var.f.setItemAnimator(ps0Var.n);
-                    return t06.m(15, 0);
+                    return v06.m(15, 0);
                 }
-                return t06.m(0, 0);
+                return v06.m(0, 0);
             case 2:
-                if (bh9Var.f == 4 && ((eg1) bh9Var.a).H) {
-                    return t06.m(3, 0);
+                if (eh9Var.f == 4 && ((eg1) eh9Var.a).H) {
+                    return v06.m(3, 0);
                 }
-                return t06.m(0, 0);
+                return v06.m(0, 0);
             case 3:
-                if (bh9Var.f != 5) {
-                    return t06.m(0, 0);
+                if (eh9Var.f != 5) {
+                    return v06.m(0, 0);
                 }
-                return t06.m(3, 0);
+                return v06.m(3, 0);
             case 4:
-                if (bh9Var.f == 1 && ((eg1) bh9Var.a).H) {
-                    return t06.m(3, 0);
+                if (eh9Var.f == 1 && ((eg1) eh9Var.a).H) {
+                    return v06.m(3, 0);
                 }
-                return t06.m(0, 0);
+                return v06.m(0, 0);
             case 5:
-                if (bh9Var.f == 5 && u(bh9Var.b())) {
-                    return t06.m(3, 0);
+                if (eh9Var.f == 5 && u(eh9Var.b())) {
+                    return v06.m(3, 0);
                 }
-                return t06.m(0, 0);
+                return v06.m(0, 0);
             case 6:
-                u4a u4aVar = (u4a) obj;
-                if (bh9Var.b() >= u4aVar.w && bh9Var.b() < u4aVar.x) {
-                    return t06.m(3, 0);
+                x4a x4aVar = (x4a) obj;
+                if (eh9Var.b() >= x4aVar.w && eh9Var.b() < x4aVar.x) {
+                    return v06.m(3, 0);
                 }
-                return t06.m(0, 0);
+                return v06.m(0, 0);
             case 7:
-                int m = t06.m(0, 0);
-                nsa nsaVar = ((yra) obj).y;
-                if (nsaVar.F1 && recyclerView.getAdapter() != nsaVar.V && (v = v(bh9Var)) != null && v.b) {
-                    return t06.m(3, 0);
+                int m = v06.m(0, 0);
+                qsa qsaVar = ((bsa) obj).y;
+                if (qsaVar.F1 && recyclerView.getAdapter() != qsaVar.V && (v = v(eh9Var)) != null && v.b) {
+                    return v06.m(3, 0);
                 }
                 return m;
             case 8:
-                pjc pjcVar = (pjc) obj;
-                if (pjcVar.l3 && pjcVar.h3.H(bh9Var.b()) >= 0) {
-                    boolean z = pjcVar.g3.o;
-                    boolean z2 = pjcVar.k3;
+                wjc wjcVar = (wjc) obj;
+                if (wjcVar.l3 && wjcVar.h3.H(eh9Var.b()) >= 0) {
+                    boolean z = wjcVar.g3.o;
+                    boolean z2 = wjcVar.k3;
                     if (!z) {
                         if (!z2) {
                             i = 12;
@@ -146,14 +146,14 @@ public final class z20 extends t06 {
                     } else if (!z2) {
                         i = 3;
                     }
-                    return t06.m(i, 0);
+                    return v06.m(i, 0);
                 }
-                return t06.m(0, 0);
+                return v06.m(0, 0);
             default:
-                if (((usc) obj).E.s(bh9Var.b())) {
-                    return t06.m(12, 0);
+                if (((ctc) obj).E.s(eh9Var.b())) {
+                    return v06.m(12, 0);
                 }
-                return t06.m(0, 0);
+                return v06.m(0, 0);
         }
     }
 
@@ -167,10 +167,10 @@ public final class z20 extends t06 {
             case 5:
                 return true;
             case 6:
-                return ((u4a) obj).J.u();
+                return ((x4a) obj).J.u();
             case 8:
-                pjc pjcVar = (pjc) obj;
-                if (pjcVar.l3 && pjcVar.n3) {
+                wjc wjcVar = (wjc) obj;
+                if (wjcVar.l3 && wjcVar.n3) {
                     return true;
                 }
                 return false;
@@ -180,33 +180,33 @@ public final class z20 extends t06 {
     }
 
     @Override
-    public final void n(Canvas canvas, RecyclerView recyclerView, bh9 bh9Var, float f, float f2, int i, boolean z) {
+    public final void n(Canvas canvas, RecyclerView recyclerView, eh9 eh9Var, float f, float f2, int i, boolean z) {
         byte b = this.e;
         Object obj = this.f;
         switch (b) {
             case 8:
-                pjc pjcVar = (pjc) obj;
-                if (i != 2 || z || !pjcVar.K1()) {
-                    super.n(canvas, recyclerView, bh9Var, f, f2, i, z);
+                wjc wjcVar = (wjc) obj;
+                if (i != 2 || z || !wjcVar.K1()) {
+                    super.n(canvas, recyclerView, eh9Var, f, f2, i, z);
                     if (i == 2 && z) {
-                        pjcVar.O1(bh9Var);
+                        wjcVar.O1(eh9Var);
                         return;
                     }
                     return;
                 }
                 return;
             case 9:
-                super.n(canvas, recyclerView, bh9Var, f, f2, i, z);
-                ((usc) obj).invalidate();
+                super.n(canvas, recyclerView, eh9Var, f, f2, i, z);
+                ((ctc) obj).invalidate();
                 return;
             default:
-                super.n(canvas, recyclerView, bh9Var, f, f2, i, z);
+                super.n(canvas, recyclerView, eh9Var, f, f2, i, z);
                 return;
         }
     }
 
     @Override
-    public final boolean o(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2) {
+    public final boolean o(RecyclerView recyclerView, eh9 eh9Var, eh9 eh9Var2) {
         ArrayList arrayList;
         int i;
         int i2;
@@ -216,8 +216,8 @@ public final class z20 extends t06 {
         int i4 = 0;
         switch (b) {
             case 0:
-                int b2 = bh9Var.b();
-                int b3 = bh9Var2.b();
+                int b2 = eh9Var.b();
+                int b3 = eh9Var2.b();
                 p30 p30Var = (p30) obj;
                 if (p30Var.k2) {
                     if (b2 <= 0 || b3 <= 0) {
@@ -233,20 +233,20 @@ public final class z20 extends t06 {
                 return true;
             case 1:
                 ks0 ks0Var = ((ps0) obj).w;
-                if (!ks0Var.L(bh9Var.b()) || !ks0Var.L(bh9Var2.b())) {
+                if (!ks0Var.L(eh9Var.b()) || !ks0Var.L(eh9Var2.b())) {
                     return false;
                 }
-                int b4 = bh9Var.b();
-                int b5 = bh9Var2.b();
+                int b4 = eh9Var.b();
+                int b5 = eh9Var2.b();
                 ArrayList arrayList2 = ks0Var.n;
-                lfb lfbVar = ks0Var.e;
-                if (lfbVar == null || b4 < 0 || b4 >= lfbVar.i.size() || b5 < 0 || b5 >= ks0Var.e.i.size()) {
+                ofb ofbVar = ks0Var.e;
+                if (ofbVar == null || b4 < 0 || b4 >= ofbVar.i.size() || b5 < 0 || b5 >= ks0Var.e.i.size()) {
                     return true;
                 }
-                if (zs8.B(ks0Var.e)) {
+                if (ct8.B(ks0Var.e)) {
                     arrayList = new ArrayList();
                     for (int i5 = 0; i5 < ks0Var.e.i.size(); i5++) {
-                        arrayList.add(Integer.valueOf(((xa7) ks0Var.e.i.get(i5)).f1()));
+                        arrayList.add(Integer.valueOf(((ab7) ks0Var.e.i.get(i5)).f1()));
                     }
                 } else {
                     arrayList = new ArrayList(ks0Var.e.g);
@@ -256,20 +256,20 @@ public final class z20 extends t06 {
                     arrayList2.addAll(arrayList);
                     ks0Var.r = true;
                 }
-                xa7 xa7Var = (xa7) ks0Var.e.i.get(b4);
-                xa7 xa7Var2 = (xa7) ks0Var.e.i.get(b5);
-                arrayList.remove(Integer.valueOf(xa7Var.f1()));
-                arrayList.add(Utilities.j(b5, arrayList.size(), 0), Integer.valueOf(xa7Var.f1()));
+                ab7 ab7Var = (ab7) ks0Var.e.i.get(b4);
+                ab7 ab7Var2 = (ab7) ks0Var.e.i.get(b5);
+                arrayList.remove(Integer.valueOf(ab7Var.f1()));
+                arrayList.add(Utilities.j(b5, arrayList.size(), 0), Integer.valueOf(ab7Var.f1()));
                 ks0Var.e.C(arrayList, false);
                 ks0Var.j(b4, b5);
                 return true;
             case 2:
-                if (bh9Var.f == bh9Var2.f) {
-                    View view = bh9Var2.a;
+                if (eh9Var.f == eh9Var2.f) {
+                    View view = eh9Var2.a;
                     if (!(view instanceof eg1) || ((eg1) view).H) {
                         bg1 bg1Var = ((ig1) obj).c;
-                        int b6 = bh9Var.b();
-                        int b7 = bh9Var2.b();
+                        int b6 = eh9Var.b();
+                        int b7 = eh9Var2.b();
                         int i6 = b6 - 4;
                         int i7 = b7 - 4;
                         ig1 ig1Var = bg1Var.c;
@@ -297,23 +297,23 @@ public final class z20 extends t06 {
                 }
                 return false;
             case 3:
-                if (bh9Var.f != bh9Var2.f) {
+                if (eh9Var.f != eh9Var2.f) {
                     return false;
                 }
                 t82 t82Var = ((v82) obj).K;
-                int b8 = bh9Var.b();
-                int b9 = bh9Var2.b();
+                int b8 = eh9Var.b();
+                int b9 = eh9Var2.b();
                 v82 v82Var = (v82) t82Var.e;
                 int i9 = v82Var.F0;
-                zp8 zp8Var = v82Var.z1;
+                cq8 cq8Var = v82Var.z1;
                 int i10 = b8 - i9;
                 int i11 = b9 - i9;
                 if (i10 < 0 || i11 < 0 || i10 >= (i = v82Var.b0) || i11 >= i) {
                     return true;
                 }
-                qp8 b10 = zp8Var.b(i10);
-                SparseArray sparseArray = zp8Var.a;
-                sparseArray.put(i10, zp8Var.b(i11));
+                tp8 b10 = cq8Var.b(i10);
+                SparseArray sparseArray = cq8Var.a;
+                sparseArray.put(i10, cq8Var.b(i11));
                 sparseArray.put(i11, b10);
                 CharSequence[] charSequenceArr = v82Var.W;
                 CharSequence charSequence = charSequenceArr[i10];
@@ -326,12 +326,12 @@ public final class z20 extends t06 {
                 t82Var.j(b8, b9);
                 return true;
             case 4:
-                if (bh9Var.f == bh9Var2.f) {
-                    View view2 = bh9Var2.a;
+                if (eh9Var.f == eh9Var2.f) {
+                    View view2 = eh9Var2.a;
                     if (!(view2 instanceof eg1) || ((eg1) view2).H) {
                         sb2 sb2Var = ((tb2) obj).g3;
-                        int b11 = bh9Var.b();
-                        int b12 = bh9Var2.b();
+                        int b11 = eh9Var.b();
+                        int b12 = eh9Var2.b();
                         int i12 = b11 - 1;
                         int i13 = b12 - 1;
                         tb2 tb2Var = sb2Var.c;
@@ -357,171 +357,171 @@ public final class z20 extends t06 {
                 }
                 return false;
             case 5:
-                if (bh9Var.f != bh9Var2.f || !u(bh9Var.b()) || !u(bh9Var2.b())) {
+                if (eh9Var.f != eh9Var2.f || !u(eh9Var.b()) || !u(eh9Var2.b())) {
                     return false;
                 }
-                lq8 lq8Var = ((nq8) obj).b;
-                int b13 = bh9Var.b();
-                int b14 = bh9Var2.b();
-                nq8 nq8Var = lq8Var.d;
-                int i14 = nq8Var.o0;
+                oq8 oq8Var = ((qq8) obj).b;
+                int b13 = eh9Var.b();
+                int b14 = eh9Var2.b();
+                qq8 qq8Var = oq8Var.d;
+                int i14 = qq8Var.o0;
                 int i15 = b13 - i14;
                 int i16 = b14 - i14;
-                if (i15 < 0 || i16 < 0 || i15 >= (i2 = nq8Var.E) || i16 >= i2) {
+                if (i15 < 0 || i16 < 0 || i15 >= (i2 = qq8Var.E) || i16 >= i2) {
                     return true;
                 }
-                CharSequence[] charSequenceArr2 = nq8Var.w;
+                CharSequence[] charSequenceArr2 = qq8Var.w;
                 CharSequence charSequence2 = charSequenceArr2[i15];
                 charSequenceArr2[i15] = charSequenceArr2[i16];
                 charSequenceArr2[i16] = charSequence2;
-                int[] iArr = nq8Var.r;
+                int[] iArr = qq8Var.r;
                 if (iArr != null) {
                     int i17 = iArr[i15];
                     iArr[i15] = iArr[i16];
                     iArr[i16] = i17;
                 }
-                boolean[] zArr2 = nq8Var.x;
+                boolean[] zArr2 = qq8Var.x;
                 boolean z2 = zArr2[i15];
                 zArr2[i15] = zArr2[i16];
                 zArr2[i16] = z2;
-                lq8Var.j(b13, b14);
+                oq8Var.j(b13, b14);
                 return true;
             case 6:
-                int b15 = bh9Var2.b();
-                u4a u4aVar = (u4a) obj;
-                ArrayList arrayList5 = u4aVar.e;
-                if (b15 >= u4aVar.w && bh9Var2.b() < u4aVar.x) {
-                    int b16 = bh9Var.b();
-                    int b17 = bh9Var2.b();
-                    int i18 = u4aVar.w;
+                int b15 = eh9Var2.b();
+                x4a x4aVar = (x4a) obj;
+                ArrayList arrayList5 = x4aVar.e;
+                if (b15 >= x4aVar.w && eh9Var2.b() < x4aVar.x) {
+                    int b16 = eh9Var.b();
+                    int b17 = eh9Var2.b();
+                    int i18 = x4aVar.w;
                     int i19 = b16 - i18;
                     int i20 = b17 - i18;
                     arrayList5.indexOf(Integer.valueOf(i19));
-                    arrayList5.get(b16 - u4aVar.w);
-                    xa7 xa7Var3 = (xa7) arrayList5.get(i19);
-                    xa7 xa7Var4 = (xa7) arrayList5.get(i20);
-                    arrayList5.set(i19, xa7Var4);
-                    arrayList5.set(i20, xa7Var3);
-                    it3 q = it3.q(u4aVar.d);
+                    arrayList5.get(b16 - x4aVar.w);
+                    ab7 ab7Var3 = (ab7) arrayList5.get(i19);
+                    ab7 ab7Var4 = (ab7) arrayList5.get(i20);
+                    arrayList5.set(i19, ab7Var4);
+                    arrayList5.set(i20, ab7Var3);
+                    kt3 q = kt3.q(x4aVar.d);
                     ArrayList arrayList6 = q.H;
-                    int indexOf = arrayList6.indexOf(xa7Var3);
-                    int indexOf2 = arrayList6.indexOf(xa7Var4);
+                    int indexOf = arrayList6.indexOf(ab7Var3);
+                    int indexOf2 = arrayList6.indexOf(ab7Var4);
                     if (indexOf >= 0 && indexOf2 >= 0) {
-                        arrayList6.set(indexOf, xa7Var4);
-                        arrayList6.set(indexOf2, xa7Var3);
+                        arrayList6.set(indexOf, ab7Var4);
+                        arrayList6.set(indexOf2, ab7Var3);
                     }
                     q.y();
-                    u4aVar.c.j(b16, b17);
+                    x4aVar.c.j(b16, b17);
                 }
                 return false;
             case 7:
-                yra yraVar = (yra) obj;
-                ArrayList arrayList7 = yraVar.f;
-                nsa nsaVar = yraVar.y;
-                if (nsaVar.F1 && recyclerView.getAdapter() != nsaVar.V) {
-                    g2a v = v(bh9Var);
-                    g2a v2 = v(bh9Var2);
+                bsa bsaVar = (bsa) obj;
+                ArrayList arrayList7 = bsaVar.f;
+                qsa qsaVar = bsaVar.y;
+                if (qsaVar.F1 && recyclerView.getAdapter() != qsaVar.V) {
+                    j2a v = v(eh9Var);
+                    j2a v2 = v(eh9Var2);
                     if (v != null && v2 != null && v.b && v2.b) {
-                        int b18 = bh9Var.b();
-                        int b19 = bh9Var2.b();
+                        int b18 = eh9Var.b();
+                        int b19 = eh9Var2.b();
                         arrayList7.remove(b18);
                         arrayList7.add(b19, v);
-                        yraVar.j(b18, b19);
-                        yraVar.h = true;
+                        bsaVar.j(b18, b19);
+                        bsaVar.h = true;
                         return true;
                     }
                 }
                 return false;
             case 8:
-                pjc pjcVar = (pjc) obj;
-                kjc kjcVar = pjcVar.h3;
-                if (kjcVar.H(bh9Var.b()) < 0 || kjcVar.H(bh9Var.b()) != kjcVar.H(bh9Var2.b())) {
+                wjc wjcVar = (wjc) obj;
+                rjc rjcVar = wjcVar.h3;
+                if (rjcVar.H(eh9Var.b()) < 0 || rjcVar.H(eh9Var.b()) != rjcVar.H(eh9Var2.b())) {
                     return false;
                 }
-                int b20 = bh9Var.b();
-                int b21 = bh9Var2.b();
-                ArrayList arrayList8 = kjcVar.E;
-                if (kjcVar.N != null) {
-                    int H = kjcVar.H(b20);
-                    int H2 = kjcVar.H(b21);
+                int b20 = eh9Var.b();
+                int b21 = eh9Var2.b();
+                ArrayList arrayList8 = rjcVar.E;
+                if (rjcVar.N != null) {
+                    int H = rjcVar.H(b20);
+                    int H2 = rjcVar.H(b21);
                     if (H >= 0 && H == H2) {
-                        boolean J = kjcVar.J(b20);
-                        boolean J2 = kjcVar.J(b21);
-                        arrayList8.add(b21, (zhc) arrayList8.remove(b20));
-                        kjcVar.j(b20, b21);
-                        if (kjcVar.J(b21) != J) {
-                            kjcVar.h(b21, 3);
+                        boolean J = rjcVar.J(b20);
+                        boolean J2 = rjcVar.J(b21);
+                        arrayList8.add(b21, (gic) arrayList8.remove(b20));
+                        rjcVar.j(b20, b21);
+                        if (rjcVar.J(b21) != J) {
+                            rjcVar.h(b21, 3);
                         }
-                        if (kjcVar.J(b20) != J2) {
-                            kjcVar.h(b20, 3);
+                        if (rjcVar.J(b20) != J2) {
+                            rjcVar.h(b20, 3);
                         }
-                        if (kjcVar.M && (i3 = kjcVar.L) != H) {
-                            kjcVar.F(i3);
+                        if (rjcVar.M && (i3 = rjcVar.L) != H) {
+                            rjcVar.F(i3);
                         }
-                        kjcVar.M = true;
-                        kjcVar.L = H;
+                        rjcVar.M = true;
+                        rjcVar.L = H;
                     }
                 }
-                pjcVar.R1();
+                wjcVar.R1();
                 return true;
             default:
-                int b22 = bh9Var.b();
-                int b23 = bh9Var2.b();
-                usc uscVar = (usc) obj;
-                ArrayList arrayList9 = uscVar.h;
-                if (!uscVar.E.s(b22) || !uscVar.E.s(b23)) {
+                int b22 = eh9Var.b();
+                int b23 = eh9Var2.b();
+                ctc ctcVar = (ctc) obj;
+                ArrayList arrayList9 = ctcVar.h;
+                if (!ctcVar.E.s(b22) || !ctcVar.E.s(b23)) {
                     return false;
                 }
                 Pattern pattern = Utilities.a;
                 Object obj2 = arrayList9.get(b22);
                 arrayList9.set(b22, arrayList9.get(b23));
                 arrayList9.set(b23, obj2);
-                uscVar.y.j(b22, b23);
+                ctcVar.y.j(b22, b23);
                 ArrayList arrayList10 = new ArrayList();
                 int size3 = arrayList9.size();
                 while (i4 < size3) {
                     Object obj3 = arrayList9.get(i4);
                     i4++;
-                    arrayList10.add(Integer.valueOf(((rsc) obj3).a));
+                    arrayList10.add(Integer.valueOf(((zsc) obj3).a));
                 }
-                uscVar.E.z(arrayList10);
+                ctcVar.E.z(arrayList10);
                 return true;
         }
     }
 
     @Override
-    public final void p(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2, int i, int i2, int i3) {
+    public final void p(RecyclerView recyclerView, eh9 eh9Var, eh9 eh9Var2, int i, int i2, int i3) {
         switch (this.e) {
             case 2:
             case 8:
                 return;
             default:
-                super.p(recyclerView, bh9Var, bh9Var2, i, i2, i3);
+                super.p(recyclerView, eh9Var, eh9Var2, i, i2, i3);
                 return;
         }
     }
 
     @Override
-    public final void q(bh9 bh9Var, int i) {
+    public final void q(eh9 eh9Var, int i) {
         boolean z;
-        qpa qpaVar;
+        tpa tpaVar;
         byte b = this.e;
         Boolean bool = null;
         Object obj = this.f;
         switch (b) {
             case 0:
                 x20 x20Var = ((p30) obj).n1;
-                if (bh9Var != null) {
+                if (eh9Var != null) {
                     x20Var.i1(false);
                 }
                 if (i != 0) {
                     x20Var.O0(false);
-                    if (bh9Var != null) {
-                        bh9Var.a.setPressed(true);
+                    if (eh9Var != null) {
+                        eh9Var.a.setPressed(true);
                     }
                 }
-                if (bh9Var != null) {
-                    View view = bh9Var.a;
+                if (eh9Var != null) {
+                    View view = eh9Var.a;
                     if (i == 2) {
                         bool = Boolean.TRUE;
                     }
@@ -532,7 +532,7 @@ public final class z20 extends t06 {
             case 1:
                 ps0 ps0Var = (ps0) obj;
                 hs0 hs0Var = ps0Var.f;
-                if (bh9Var != null) {
+                if (eh9Var != null) {
                     hs0Var.i1(false);
                 }
                 if (i == 0) {
@@ -541,7 +541,7 @@ public final class z20 extends t06 {
                     if (ks0Var.e != null && ks0Var.r) {
                         ArrayList arrayList2 = new ArrayList();
                         for (int i2 = 0; i2 < ks0Var.e.i.size(); i2++) {
-                            arrayList2.add(Integer.valueOf(((xa7) ks0Var.e.i.get(i2)).f1()));
+                            arrayList2.add(Integer.valueOf(((ab7) ks0Var.e.i.get(i2)).f1()));
                         }
                         if (arrayList.size() != arrayList2.size()) {
                             z = true;
@@ -569,8 +569,8 @@ public final class z20 extends t06 {
                     return;
                 }
                 hs0Var.O0(false);
-                if (bh9Var != null) {
-                    bh9Var.a.setPressed(true);
+                if (eh9Var != null) {
+                    eh9Var.a.setPressed(true);
                     return;
                 }
                 return;
@@ -580,10 +580,10 @@ public final class z20 extends t06 {
                     ig1Var.m0();
                 } else {
                     ig1Var.b.O0(false);
-                    bh9Var.a.setPressed(true);
+                    eh9Var.a.setPressed(true);
                 }
-                if (bh9Var != null) {
-                    View view2 = bh9Var.a;
+                if (eh9Var != null) {
+                    View view2 = eh9Var.a;
                     if (i == 2) {
                         bool = Boolean.TRUE;
                     }
@@ -593,12 +593,12 @@ public final class z20 extends t06 {
                 return;
             case 3:
                 v82 v82Var = (v82) obj;
-                lyb lybVar = v82Var.L;
+                syb sybVar = v82Var.L;
                 if (i != 0) {
-                    lybVar.setItemAnimator(v82Var.M);
-                    lybVar.O0(false);
-                    bh9Var.a.setPressed(true);
-                    xyb.h(vxb.b5, v82Var.c, bh9Var.a);
+                    sybVar.setItemAnimator(v82Var.M);
+                    sybVar.O0(false);
+                    eh9Var.a.setPressed(true);
+                    ezb.h(cyb.b5, v82Var.c, eh9Var.a);
                     return;
                 }
                 return;
@@ -644,65 +644,65 @@ public final class z20 extends t06 {
                 }
                 ub2Var.M = true;
                 tb2Var.O0(false);
-                bh9Var.a.setPressed(true);
+                eh9Var.a.setPressed(true);
                 return;
             case 5:
                 if (i != 0) {
-                    ((nq8) obj).c.O0(false);
-                    bh9Var.a.setPressed(true);
+                    ((qq8) obj).c.O0(false);
+                    eh9Var.a.setPressed(true);
                     return;
                 }
                 return;
             case 6:
                 if (i != 0) {
-                    ((u4a) obj).b.O0(false);
-                    bh9Var.a.setPressed(true);
+                    ((x4a) obj).b.O0(false);
+                    eh9Var.a.setPressed(true);
                     return;
                 }
                 return;
             case 7:
-                yra yraVar = (yra) obj;
-                wea weaVar = yraVar.n;
-                if (bh9Var != null && (qpaVar = yraVar.s) != null) {
-                    qpaVar.i1(false);
+                bsa bsaVar = (bsa) obj;
+                zea zeaVar = bsaVar.n;
+                if (eh9Var != null && (tpaVar = bsaVar.s) != null) {
+                    tpaVar.i1(false);
                 }
                 if (i == 0) {
-                    bm.r(weaVar);
-                    bm.g3(weaVar, 300L);
+                    bm.r(zeaVar);
+                    bm.g3(zeaVar, 300L);
                     return;
                 }
                 return;
             case 8:
-                pjc pjcVar = (pjc) obj;
-                if (bh9Var != null) {
-                    pjcVar.i1(false);
+                wjc wjcVar = (wjc) obj;
+                if (eh9Var != null) {
+                    wjcVar.i1(false);
                 }
                 if (i == 0) {
-                    kjc kjcVar = pjcVar.h3;
-                    if (kjcVar.M) {
-                        kjcVar.F(kjcVar.L);
+                    rjc rjcVar = wjcVar.h3;
+                    if (rjcVar.M) {
+                        rjcVar.F(rjcVar.L);
                     }
-                    if (pjcVar.m3 != null) {
-                        pjcVar.N1();
-                        pjcVar.m3 = null;
+                    if (wjcVar.m3 != null) {
+                        wjcVar.N1();
+                        wjcVar.m3 = null;
                         return;
                     }
                     return;
                 }
-                pjcVar.O0(false);
-                if (bh9Var != null) {
-                    View view3 = bh9Var.a;
+                wjcVar.O0(false);
+                if (eh9Var != null) {
+                    View view3 = eh9Var.a;
                     view3.setPressed(true);
-                    if (view3.getBackground() instanceof mp9) {
-                        mp9 mp9Var = (mp9) view3.getBackground();
-                        if (!mp9Var.c) {
-                            mp9Var.c = true;
-                            mp9Var.invalidateSelf();
+                    if (view3.getBackground() instanceof qp9) {
+                        qp9 qp9Var = (qp9) view3.getBackground();
+                        if (!qp9Var.c) {
+                            qp9Var.c = true;
+                            qp9Var.invalidateSelf();
                         }
                     }
                     if (i == 2) {
-                        pjcVar.m3 = bh9Var;
-                        pjcVar.Q1(bh9Var);
+                        wjcVar.m3 = eh9Var;
+                        wjcVar.Q1(eh9Var);
                         return;
                     }
                     return;
@@ -714,60 +714,60 @@ public final class z20 extends t06 {
     }
 
     @Override
-    public final void r(bh9 bh9Var) {
+    public final void r(eh9 eh9Var) {
         byte b = this.e;
     }
 
     public final boolean u(int i) {
-        nq8 nq8Var = (nq8) this.f;
-        if (!nq8Var.J || i - nq8Var.o0 >= nq8Var.y) {
+        qq8 qq8Var = (qq8) this.f;
+        if (!qq8Var.J || i - qq8Var.o0 >= qq8Var.y) {
             return true;
         }
         return false;
     }
 
-    public final g2a v(bh9 bh9Var) {
+    public final j2a v(eh9 eh9Var) {
         int b;
-        ArrayList arrayList = ((yra) this.f).f;
-        if (bh9Var != null && (b = bh9Var.b()) >= 0 && b < arrayList.size()) {
-            return (g2a) arrayList.get(b);
+        ArrayList arrayList = ((bsa) this.f).f;
+        if (eh9Var != null && (b = eh9Var.b()) >= 0 && b < arrayList.size()) {
+            return (j2a) arrayList.get(b);
         }
         return null;
     }
 
-    private final void A(bh9 bh9Var) {
+    private final void A(eh9 eh9Var) {
     }
 
-    private final void B(bh9 bh9Var) {
+    private final void B(eh9 eh9Var) {
     }
 
-    private final void C(bh9 bh9Var) {
+    private final void C(eh9 eh9Var) {
     }
 
-    private final void D(bh9 bh9Var) {
+    private final void D(eh9 eh9Var) {
     }
 
-    private final void E(bh9 bh9Var) {
+    private final void E(eh9 eh9Var) {
     }
 
-    private final void F(bh9 bh9Var) {
+    private final void F(eh9 eh9Var) {
     }
 
-    private final void G(bh9 bh9Var) {
+    private final void G(eh9 eh9Var) {
     }
 
-    private final void H(bh9 bh9Var) {
+    private final void H(eh9 eh9Var) {
     }
 
-    private final void y(bh9 bh9Var) {
+    private final void y(eh9 eh9Var) {
     }
 
-    private final void z(bh9 bh9Var) {
+    private final void z(eh9 eh9Var) {
     }
 
-    private final void w(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2, int i, int i2, int i3) {
+    private final void w(RecyclerView recyclerView, eh9 eh9Var, eh9 eh9Var2, int i, int i2, int i3) {
     }
 
-    private final void x(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2, int i, int i2, int i3) {
+    private final void x(RecyclerView recyclerView, eh9 eh9Var, eh9 eh9Var2, int i, int i2, int i3) {
     }
 }

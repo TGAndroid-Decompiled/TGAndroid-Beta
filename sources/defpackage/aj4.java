@@ -1,23 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-public final class aj4 extends tl5 {
-    public final mj r;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class aj4 extends jo {
+    public final Paint s;
+    public final bj4 w;
 
-    public aj4(Context context, rxb rxbVar) {
-        super(context);
-        int i;
-        mj mjVar = new mj(context, true, true, true, (byte) 1);
-        this.r = mjVar;
-        if (fi6.a0) {
-            i = 3;
+    public aj4(bj4 bj4Var, Context context) {
+        super(context, false, true, true);
+        this.w = bj4Var;
+        this.s = new Paint(1);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        bj4 bj4Var = this.w;
+        int a = bj4Var.x.a(bj4Var.w, false);
+        setTextColor(a);
+        if (cyb.I.o()) {
+            f = 0.2f;
         } else {
-            i = 5;
+            f = 0.1f;
         }
-        mjVar.setGravity(i);
-        xyb.U(mjVar, vxb.F6, rxbVar);
-        mjVar.setTextSize(bm.O(15.0f));
-        addView(mjVar, x2f.d(-1, 18.0f, (fi6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        h9f.b(mjVar, 0.04f, 1.2f);
+        int p1 = cyb.p1(f, a);
+        Paint paint = this.s;
+        paint.setColor(p1);
+        RectF rectF = bm.P;
+        rectF.set((getWidth() - getDrawable().c()) - bm.O(9.32f), (getHeight() - bm.O(14.66f)) / 2.0f, getWidth(), (bm.O(14.66f) + getHeight()) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
+        super.dispatchDraw(canvas);
     }
 }

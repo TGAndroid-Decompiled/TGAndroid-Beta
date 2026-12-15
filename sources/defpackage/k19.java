@@ -1,43 +1,94 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-public final class k19 {
-    public Bitmap a;
-    public Bitmap b;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public boolean o;
-    public float p;
-    public final Paint c = new Paint(2);
-    public final Paint d = new Paint(2);
-    public final RectF e = new RectF();
-    public final Matrix f = new Matrix();
-    public final Matrix g = new Matrix();
-    public final f55 h = new f55();
-    public final float[] i = new float[7];
-    public final int[] j = new int[3];
-    public final RectF q = new RectF();
-    public final hx8 r = new hx8(this, (byte) 2);
+import android.graphics.drawable.Drawable;
+public final class k19 extends Drawable {
+    public final io a;
+    public final Paint b;
+    public int c;
+    public float d;
+    public float e;
+    public final wk1 f;
+    public lm1 g;
 
-    public final void a(Canvas canvas, float f) {
-        Bitmap bitmap = this.a;
-        if (bitmap != null && f > 0.0f) {
-            float f2 = (-this.p) / 2.0f;
-            float width = (bitmap.getWidth() - 0.5f) * this.p;
-            float height = (this.a.getHeight() - 0.5f) * this.p;
-            RectF rectF = this.e;
-            rectF.set(f2, f2, width, height);
-            int round = Math.round(Math.min(1.0f, f) * 255.0f);
-            Paint paint = this.c;
-            paint.setAlpha(round);
-            canvas.drawBitmap(this.a, (Rect) null, rectF, paint);
+    public k19(String str) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.d = 1.0f;
+        this.e = 1.0f;
+        this.f = new wk1(this);
+        io ioVar = new io(false, false, false);
+        this.a = ioVar;
+        ioVar.setCallback(new ko(this, (byte) 7));
+        ioVar.t(str, true, true);
+        ioVar.w(bm.M(11.0f));
+        ioVar.b = 17;
+        paint.setColor(520093696);
+    }
+
+    public final void a(int i) {
+        Paint paint = this.b;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidateSelf();
         }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f = this.d * this.e;
+        if (f <= 0.0f) {
+            return;
+        }
+        RectF rectF = bm.P;
+        rectF.set(getBounds());
+        canvas.save();
+        float a = this.f.a(0.1f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Paint paint = this.b;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * f));
+        canvas.drawRoundRect(rectF, bm.M(20.0f), bm.M(20.0f), paint);
+        paint.setAlpha(alpha);
+        int i = this.c;
+        io ioVar = this.a;
+        ioVar.u(i);
+        ioVar.C = (int) (f * 255.0f);
+        ioVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        ioVar.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getAlpha() {
+        return (int) (this.d * 255.0f);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(17.33f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return (int) (this.a.d + bm.M(11.0f));
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

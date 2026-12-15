@@ -14,7 +14,7 @@ public abstract class qc {
 
     public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
         if (inputAiComposeTone != null) {
-            ArrayList arrayList = ij7.s1(i).Q1().b;
+            ArrayList arrayList = lj7.s1(i).Q1().b;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
@@ -46,8 +46,8 @@ public abstract class qc {
         if (j == 0) {
             return null;
         }
-        if (!ri3.B(j)) {
-            my6 d0 = my6.d0(i);
+        if (!si3.B(j)) {
+            py6 d0 = py6.d0(i);
             d0.k();
             TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
             if (inputaicomposestyle != null) {
@@ -75,14 +75,14 @@ public abstract class qc {
                 }
                 String str4 = obj.c;
                 if (str4 != null) {
-                    String A0 = qdc.A0(qdc.F0(str4, null, null, false));
+                    String A0 = xdc.A0(xdc.F0(str4, null, null, false));
                     if (str3 != null) {
-                        A0 = go4.x(str3, " ", A0);
+                        A0 = io4.x(str3, " ", A0);
                     }
                     obj.e = A0;
                 } else {
                     if (str3 == null) {
-                        str3 = fi6.M0(2131754960, null);
+                        str3 = hi6.M0(2131754960, null);
                     }
                     obj.e = str3;
                 }
@@ -133,7 +133,7 @@ public abstract class qc {
         if (pcVar2 == null) {
             return null;
         }
-        if (!pcVar2.a && !ri3.B(j)) {
+        if (!pcVar2.a && !si3.B(j)) {
             return null;
         }
         return pcVar2;
@@ -159,7 +159,7 @@ public abstract class qc {
         String str;
         if (j != 0) {
             boolean z3 = true;
-            if (pcVar != null && (pcVar.a || ri3.B(j))) {
+            if (pcVar != null && (pcVar.a || si3.B(j))) {
                 z = true;
             } else {
                 z = false;
@@ -210,8 +210,8 @@ public abstract class qc {
                     serializedData.cleanup();
                 }
             }
-            if (!ri3.B(j)) {
-                my6 d0 = my6.d0(i);
+            if (!si3.B(j)) {
+                py6 d0 = py6.d0(i);
                 if (pcVar != null && !z) {
                     inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
                     inputaicomposestyle.tone = d(pcVar.d);
@@ -225,16 +225,16 @@ public abstract class qc {
                 } else {
                     inputaicomposestyle = null;
                 }
-                if (!ri3.B(j)) {
+                if (!si3.B(j)) {
                     TLRPC.InputPeer j1 = d0.getMessagesController().j1(j);
                     d0.k();
                     TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
-                    if (my6.A0(inputaicomposestyle)) {
+                    if (py6.A0(inputaicomposestyle)) {
                         inputaicomposestyle2 = null;
                     } else {
                         inputaicomposestyle2 = inputaicomposestyle;
                     }
-                    if (!my6.j(inputaicomposestyle3, inputaicomposestyle2)) {
+                    if (!py6.j(inputaicomposestyle3, inputaicomposestyle2)) {
                         d0.G1(j, inputaicomposestyle2);
                         TL_aicompose.setChatStyle setchatstyle = new TL_aicompose.setChatStyle();
                         setchatstyle.peer = j1;

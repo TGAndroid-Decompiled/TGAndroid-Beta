@@ -1,11 +1,23 @@
 package defpackage;
-public final class ewa {
-    public float a;
-    public float b;
-    public boolean c;
+public final class ewa implements x7a {
+    @Override
+    public final boolean d() {
+        return true;
+    }
 
-    public ewa(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final w7a f(long j) {
+        z7a z7aVar = new z7a(j, 0L);
+        return new w7a(z7aVar, z7aVar);
+    }
+
+    @Override
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

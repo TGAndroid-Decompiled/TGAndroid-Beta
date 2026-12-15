@@ -1,3 +1,3 @@
 package defpackage;
-public interface nf9 {
+public final class nf9 extends eh9 {
 }

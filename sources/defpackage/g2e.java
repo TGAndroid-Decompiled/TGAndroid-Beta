@@ -1,7 +1,8 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface g2e extends Future {
-    void c(Runnable runnable, Executor executor);
+import java.util.List;
+public interface g2e extends List {
+    List c();
+
+    g2e g();
 }

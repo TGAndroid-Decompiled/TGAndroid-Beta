@@ -1,51 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ibc extends yhc {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class ibc extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    static {
-        yhc.h(new yhc());
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(bm.M(1.0f), (rectF.height() - bm.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.a);
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        boolean z2;
-        jbc jbcVar = (jbc) view;
-        boolean z3 = false;
-        if (zhcVar.s) {
-            jbcVar.e();
-        } else {
-            Object obj = zhcVar.H;
-            if (obj == null) {
-                if (zhcVar.C == -2) {
-                    jbcVar.b(zhcVar.r, zhcVar.e);
-                } else {
-                    if ((zhcVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    jbcVar.c(z2, zhcVar.r, zhcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (!zhcVar.J) {
-                    jbcVar.f((TLRPC.TL_forumTopic) obj, zhcVar.e);
-                } else {
-                    jbcVar.a(zhcVar.y, (TLRPC.TL_forumTopic) obj, zhcVar.e);
-                }
-            }
-        }
-        if (pjcVar != null && pjcVar.l3 && jbcVar.F) {
-            z3 = true;
-        }
-        jbcVar.setReorder(z3);
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new jbc(i, rxbVar, context);
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

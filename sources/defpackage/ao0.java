@@ -12,7 +12,7 @@ import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
-public final class ao0 implements hy7, vd, pmc, nva, ova, u01, lwa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, aj9, cua, nf9, wsc, wm0, bk, vt5 {
+public final class ao0 implements ky7, vd, wmc, qva, rva, u01, owa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, dj9, fua, qf9, etc, wm0, bk, xt5 {
     public final byte a;
 
     public static RenderNode f(Object obj) {
@@ -56,13 +56,13 @@ public final class ao0 implements hy7, vd, pmc, nva, ova, u01, lwa, JavaAudioDev
     }
 
     @Override
-    public final void mo5call() {
+    public final void mo10call() {
         throw null;
     }
 
     @Override
     public final float d(RecyclerView recyclerView) {
-        return eua.j(recyclerView);
+        return hua.j(recyclerView);
     }
 
     @Override
@@ -81,7 +81,7 @@ public final class ao0 implements hy7, vd, pmc, nva, ova, u01, lwa, JavaAudioDev
     }
 
     @Override
-    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean i(gic gicVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -89,18 +89,18 @@ public final class ao0 implements hy7, vd, pmc, nva, ova, u01, lwa, JavaAudioDev
     @Override
     public final void k(int i) {
         if (i == 0) {
-            doa.z(3);
+            goa.z(3);
         } else if (i == 1) {
-            doa.z(0);
+            goa.z(0);
         } else if (i == 2) {
-            doa.z(1);
+            goa.z(1);
         } else if (i == 3) {
-            doa.z(2);
+            goa.z(2);
         }
     }
 
     @Override
-    public final int m(rxb rxbVar, boolean z) {
+    public final int m(yxb yxbVar, boolean z) {
         return Integer.MIN_VALUE;
     }
 
@@ -135,17 +135,17 @@ public final class ao0 implements hy7, vd, pmc, nva, ova, u01, lwa, JavaAudioDev
 
     @Override
     public final void r(RecyclerView recyclerView) {
-        ms9.d(recyclerView);
+        ps9.d(recyclerView);
     }
 
     @Override
     public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Drawable t = imageReceiver.t();
-        if (t instanceof ab9) {
-            ab9 ab9Var = (ab9) t;
-            ab9Var.L(0);
-            ab9Var.stop();
-            ab9Var.P(false, 0.0f);
+        if (t instanceof db9) {
+            db9 db9Var = (db9) t;
+            db9Var.L(0);
+            db9Var.stop();
+            db9Var.P(false, 0.0f);
         }
     }
 

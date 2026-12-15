@@ -1,51 +1,32 @@
 package defpackage;
+public final class b38 implements sk2 {
+    public final Class a;
 
-import android.view.ViewGroup;
-public final class b38 extends zf9 {
-    public t77 c;
-    public Integer d;
-    public wb e;
-    public boolean f;
-    public int h;
+    public b38(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        if (bh9Var.b() == 0) {
+    public final Class a() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof b38) {
+            if (dy5.a(this.a, ((b38) obj).a)) {
+                return true;
+            }
             return false;
         }
-        return this.c.D(bh9Var);
+        return false;
     }
 
-    @Override
-    public final int b() {
-        t77 t77Var = this.c;
-        int K = t77Var.K();
-        t77Var.N0 = K;
-        return K + 1;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
-        }
-        return this.c.d(i - 1);
-    }
-
-    @Override
-    public final void t(bh9 bh9Var, int i) {
-        if (i > 0) {
-            this.c.t(bh9Var, i - 1);
-        }
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
-            this.e = wbVar;
-            return new bh9(wbVar);
-        }
-        return this.c.x(viewGroup, i);
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

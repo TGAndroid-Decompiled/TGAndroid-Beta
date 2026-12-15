@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
-public final class fc3 extends mjc {
+public final class fc3 extends tjc {
     public static void e0(String str, StringBuilder sb) {
         String[] supportedTypes;
         ArrayList arrayList;
@@ -117,87 +117,87 @@ public final class fc3 extends mjc {
     }
 
     @Override
-    public final void a0(ArrayList arrayList, kjc kjcVar) {
-        arrayList.add(zhc.v("Contacts and chats"));
-        arrayList.add(zhc.e(1, fi6.M0(2131751588, null)));
-        arrayList.add(zhc.e(2, fi6.M0(2131751582, null)));
-        arrayList.add(zhc.e(3, fi6.M0(2131751581, null)));
-        arrayList.add(zhc.e(4, fi6.M0(2131751580, null)));
-        arrayList.add(zhc.e(5, fi6.M0(2131751583, null)));
-        arrayList.add(zhc.E(null));
-        arrayList.add(zhc.v("Data"));
-        arrayList.add(zhc.e(8, fi6.M0(2131751602, null)));
-        arrayList.add(zhc.e(45, "Forget all hints"));
-        arrayList.add(zhc.e(35, "Reload app config"));
+    public final void a0(ArrayList arrayList, rjc rjcVar) {
+        arrayList.add(gic.v("Contacts and chats"));
+        arrayList.add(gic.e(1, hi6.M0(2131751588, null)));
+        arrayList.add(gic.e(2, hi6.M0(2131751582, null)));
+        arrayList.add(gic.e(3, hi6.M0(2131751581, null)));
+        arrayList.add(gic.e(4, hi6.M0(2131751580, null)));
+        arrayList.add(gic.e(5, hi6.M0(2131751583, null)));
+        arrayList.add(gic.E(null));
+        arrayList.add(gic.v("Data"));
+        arrayList.add(gic.e(8, hi6.M0(2131751602, null)));
+        arrayList.add(gic.e(45, "Forget all hints"));
+        arrayList.add(gic.e(35, "Reload app config"));
         boolean z = o21.a;
-        arrayList.add(zhc.e(29, "Clear Mini Apps Permissions and Files"));
-        arrayList.add(zhc.E(null));
-        arrayList.add(zhc.v("App"));
+        arrayList.add(gic.e(29, "Clear Mini Apps Permissions and Files"));
+        arrayList.add(gic.E(null));
+        arrayList.add(gic.v("App"));
         a.t();
         a.m();
-        arrayList.add(zhc.e(10, fi6.M0(2131751603, null)));
-        arrayList.add(zhc.e(37, "Make Memory Dump"));
-        arrayList.add(zhc.E(null));
-        arrayList.add(zhc.v(fi6.M0(2131745117, null)));
-        arrayList.add(zhc.e(51, fi6.M0(2131745624, null)));
-        arrayList.add(zhc.e(52, fi6.M0(2131753904, null)));
-        arrayList.add(zhc.e(53, fi6.M0(2131749051, null)));
-        arrayList.add(zhc.E(null));
-        arrayList.add(zhc.v("Interface"));
+        arrayList.add(gic.e(10, hi6.M0(2131751603, null)));
+        arrayList.add(gic.e(37, "Make Memory Dump"));
+        arrayList.add(gic.E(null));
+        arrayList.add(gic.v(hi6.M0(2131745117, null)));
+        arrayList.add(gic.e(51, hi6.M0(2131745624, null)));
+        arrayList.add(gic.e(52, hi6.M0(2131753904, null)));
+        arrayList.add(gic.e(53, hi6.M0(2131749051, null)));
+        arrayList.add(gic.E(null));
+        arrayList.add(gic.v("Interface"));
         bm.S1();
         if (Build.VERSION.SDK_INT >= 28) {
-            zhc i = zhc.i(34, fi6.M0(2131751579, null));
-            i.N(doa.R0);
+            gic i = gic.i(34, hi6.M0(2131751579, null));
+            i.N(goa.R0);
             arrayList.add(i);
         }
-        zhc i2 = zhc.i(36, "Force Forum Tabs");
-        i2.N(doa.m);
+        gic i2 = gic.i(36, "Force Forum Tabs");
+        i2.N(goa.m);
         arrayList.add(i2);
-        zhc i3 = zhc.i(50, "New profile design");
-        i3.N(doa.n);
+        gic i3 = gic.i(50, "New profile design");
+        i3.N(goa.n);
         arrayList.add(i3);
-        zhc i4 = zhc.i(39, "Frame metrics");
-        i4.N(doa.o);
+        gic i4 = gic.i(39, "Frame metrics");
+        i4.N(goa.o);
         arrayList.add(i4);
-        arrayList.add(zhc.E(null));
-        arrayList.add(zhc.v("Camera and media"));
-        zhc i5 = zhc.i(7, fi6.M0(2131751591, null));
-        i5.N(doa.u0);
+        arrayList.add(gic.E(null));
+        arrayList.add(gic.v("Camera and media"));
+        gic i5 = gic.i(7, hi6.M0(2131751591, null));
+        i5.N(goa.u0);
         arrayList.add(i5);
-        zhc i6 = zhc.i(23, fi6.M0(2131751593, null));
-        i6.N(yu3.g0(getParentActivity()));
+        gic i6 = gic.i(23, hi6.M0(2131751593, null));
+        i6.N(av3.g0(getParentActivity()));
         arrayList.add(i6);
-        zhc i7 = zhc.i(24, "SurfaceView in stories");
-        i7.N(doa.X);
+        gic i7 = gic.i(24, "SurfaceView in stories");
+        i7.N(goa.X);
         arrayList.add(i7);
-        zhc i8 = zhc.i(33, "Video qualities debug");
-        i8.N(doa.N0);
+        gic i8 = gic.i(33, "Video qualities debug");
+        i8.N(goa.N0);
         arrayList.add(i8);
-        arrayList.add(zhc.E(null));
-        arrayList.add(zhc.v("Calls"));
-        arrayList.add(zhc.e(9, fi6.M0(2131751604, null)));
-        arrayList.add(zhc.E(null));
-        arrayList.add(zhc.v("WebView"));
-        arrayList.add(zhc.e(15, fi6.M0(2131751600, null)));
-        zhc i9 = zhc.i(16, fi6.M0(2131751589, null));
-        i9.N(doa.F0);
+        arrayList.add(gic.E(null));
+        arrayList.add(gic.v("Calls"));
+        arrayList.add(gic.e(9, hi6.M0(2131751604, null)));
+        arrayList.add(gic.E(null));
+        arrayList.add(gic.v("WebView"));
+        arrayList.add(gic.e(15, hi6.M0(2131751600, null)));
+        gic i9 = gic.i(16, hi6.M0(2131751589, null));
+        i9.N(goa.F0);
         arrayList.add(i9);
-        zhc i10 = zhc.i(32, "Adaptive browser colors");
-        i10.N(doa.r0);
+        gic i10 = gic.i(32, "Adaptive browser colors");
+        i10.N(goa.r0);
         arrayList.add(i10);
-        zhc i11 = zhc.i(26, "Invoice Payment");
-        i11.N(doa.Z);
+        gic i11 = gic.i(26, "Invoice Payment");
+        i11.N(goa.Z);
         arrayList.add(i11);
-        arrayList.add(zhc.E(null));
+        arrayList.add(gic.E(null));
     }
 
     @Override
     public final CharSequence b0() {
-        return fi6.M0(2131751605, null);
+        return hi6.M0(2131751605, null);
     }
 
     @Override
-    public final void c0(zhc zhcVar, View view) {
+    public final void c0(gic gicVar, View view) {
         boolean z;
         int i;
         long j;
@@ -208,10 +208,10 @@ public final class fc3 extends mjc {
         String str4;
         String str5;
         int i2;
-        int i3 = ov7.u1;
+        int i3 = rv7.u1;
         String str6 = "";
         int i4 = 0;
-        switch (zhcVar.d) {
+        switch (gicVar.d) {
             case 1:
                 z = true;
                 getUserConfig().V = true;
@@ -231,46 +231,46 @@ public final class fc3 extends mjc {
                 z = true;
                 break;
             case 5:
-                wl7 messagesStorage = getMessagesStorage();
-                messagesStorage.a.b(new nj7(messagesStorage, -1, (byte) 3));
+                zl7 messagesStorage = getMessagesStorage();
+                messagesStorage.a.b(new sj7(messagesStorage, -1, (byte) 2));
                 z = true;
                 break;
             case 6:
                 o21.a = !o21.a;
                 a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", o21.a).commit();
                 if (o21.a) {
-                    zs8.r(a.s, new StringBuilder("app start time = "));
+                    ct8.r(a.s, new StringBuilder("app start time = "));
                     try {
-                        zf4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                        bg4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                     } catch (Exception e) {
                         z = true;
-                        zf4.g(e, true);
+                        bg4.g(e, true);
                         break;
                     }
                 }
                 z = true;
                 break;
             case 7:
-                doa.u0 = !doa.u0;
-                SharedPreferences.Editor edit = ij7.e1().edit();
-                edit.putBoolean("inappCamera", doa.u0);
+                goa.u0 = !goa.u0;
+                SharedPreferences.Editor edit = lj7.e1().edit();
+                edit.putBoolean("inappCamera", goa.u0);
                 edit.apply();
                 z = true;
                 break;
             case 8:
-                wl7 messagesStorage2 = getMessagesStorage();
-                messagesStorage2.a.b(new uj7(messagesStorage2, (byte) 14));
+                zl7 messagesStorage2 = getMessagesStorage();
+                messagesStorage2.a.b(new xj7(messagesStorage2, (byte) 15));
                 hh2 e2 = hh2.e(this.currentAccount);
                 e2.c = 0L;
                 e2.d = 0L;
                 e2.f().edit().clear().apply();
                 getMessagesController().a4.edit().remove("peerColors").remove("profilePeerColors").apply();
                 DictationLid.b();
-                i5f.a();
+                s5f.a();
                 z = true;
                 break;
             case 9:
-                zuc.i(getParentActivity());
+                hvc.i(getParentActivity());
                 z = true;
                 break;
             case 10:
@@ -279,15 +279,15 @@ public final class fc3 extends mjc {
                 break;
             case 11:
                 z = true;
-                doa.U = !doa.U;
-                SharedPreferences.Editor edit2 = ij7.e1().edit();
-                edit2.putBoolean("disableVoiceAudioEffects", doa.U);
+                goa.U = !goa.U;
+                SharedPreferences.Editor edit2 = lj7.e1().edit();
+                edit2.putBoolean("disableVoiceAudioEffects", goa.U);
                 edit2.apply();
                 break;
             case 12:
-                doa.f1 = null;
-                doa.x();
-                ov7.e().k(ov7.V4, new Object[0]);
+                goa.f1 = null;
+                goa.x();
+                rv7.e().k(rv7.V4, new Object[0]);
                 z = true;
                 break;
             case 13:
@@ -316,20 +316,20 @@ public final class fc3 extends mjc {
                 z = true;
                 break;
             case 16:
-                doa.J();
+                goa.J();
                 Activity parentActivity = getParentActivity();
-                if (doa.F0) {
+                if (goa.F0) {
                     i = 2131751577;
                 } else {
                     i = 2131751578;
                 }
-                Toast.makeText(parentActivity, fi6.M0(i, null), 0).show();
+                Toast.makeText(parentActivity, hi6.M0(i, null), 0).show();
                 z = true;
                 break;
             case 17:
-                doa.V = !doa.V;
-                SharedPreferences.Editor edit3 = ij7.e1().edit();
-                edit3.putBoolean("forceDisableTabletMode", doa.V);
+                goa.V = !goa.V;
+                SharedPreferences.Editor edit3 = lj7.e1().edit();
+                edit3.putBoolean("forceDisableTabletMode", goa.V);
                 edit3.apply();
                 Activity parentActivity2 = getParentActivity();
                 if (parentActivity2 != null) {
@@ -341,7 +341,7 @@ public final class fc3 extends mjc {
                 z = true;
                 break;
             case 18:
-                fxe.a((LaunchActivity) getParentActivity(), !doa.t1, true);
+                pxe.a((LaunchActivity) getParentActivity(), !goa.t1, true);
                 z = true;
                 break;
             case 19:
@@ -474,9 +474,9 @@ public final class fc3 extends mjc {
                 sb3.append(" (threshold=");
                 sb3.append(bm.j0(memoryInfo.threshold, false, false));
                 sb3.append(")\nCurrent class: ");
-                sb3.append(doa.w(doa.o()));
+                sb3.append(goa.w(goa.o()));
                 sb3.append(", measured: ");
-                sb3.append(doa.w(doa.u()));
+                sb3.append(goa.w(goa.u()));
                 if (i7 >= 31) {
                     sb3.append(", suggest=");
                     sb3.append(Build.VERSION.MEDIA_PERFORMANCE_CLASS);
@@ -512,8 +512,8 @@ public final class fc3 extends mjc {
             case 21:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
                 alertDialog$Builder.a.S = "Force performance class";
-                int o = doa.o();
-                int u = doa.u();
+                int o = goa.o();
+                int u = goa.u();
                 if (o == 2) {
                     str = "**HIGH**";
                 } else {
@@ -545,7 +545,7 @@ public final class fc3 extends mjc {
                     str6 = " (measured)";
                 }
                 alertDialog$Builder.e(new CharSequence[]{V2, V22, bm.V2(str5.concat(str6))}, new dc3(u, (byte) 0));
-                zs8.z(null, 2131752564, alertDialog$Builder, null);
+                ct8.z(null, 2131752564, alertDialog$Builder, null);
                 z = true;
                 break;
             case 22:
@@ -558,8 +558,8 @@ public final class fc3 extends mjc {
             default:
                 return;
             case 23:
-                boolean g0 = yu3.g0(getParentActivity());
-                ij7.e1().edit().putBoolean("dual_available", !g0).apply();
+                boolean g0 = av3.g0(getParentActivity());
+                lj7.e1().edit().putBoolean("dual_available", !g0).apply();
                 try {
                     Activity parentActivity3 = getParentActivity();
                     if (!g0) {
@@ -567,13 +567,13 @@ public final class fc3 extends mjc {
                     } else {
                         i2 = 2131751594;
                     }
-                    Toast.makeText(parentActivity3, fi6.M0(i2, null), 0).show();
+                    Toast.makeText(parentActivity3, hi6.M0(i2, null), 0).show();
                 } catch (Exception unused2) {
                 }
                 z = true;
                 break;
             case 24:
-                doa.M();
+                goa.M();
                 while (i4 < getParentLayout().getFragmentStack().size()) {
                     ((e) getParentLayout().getFragmentStack().get(i4)).clearSheets();
                     i4++;
@@ -581,11 +581,11 @@ public final class fc3 extends mjc {
                 z = true;
                 break;
             case 25:
-                doa.L();
+                goa.L();
                 z = true;
                 break;
             case 26:
-                doa.K();
+                goa.K();
                 z = true;
                 break;
             case 27:
@@ -596,7 +596,7 @@ public final class fc3 extends mjc {
                 dq0.a();
                 cs0.b();
                 vq0.a();
-                sla.c();
+                vla.c();
                 z = true;
                 break;
             case 30:
@@ -604,44 +604,44 @@ public final class fc3 extends mjc {
                 z = true;
                 break;
             case 32:
-                doa.I();
+                goa.I();
                 z = true;
                 break;
             case 33:
-                doa.N0 = !doa.N0;
-                SharedPreferences.Editor edit4 = ij7.e1().edit();
-                edit4.putBoolean("debugVideoQualities", doa.N0);
+                goa.N0 = !goa.N0;
+                SharedPreferences.Editor edit4 = lj7.e1().edit();
+                edit4.putBoolean("debugVideoQualities", goa.N0);
                 edit4.apply();
                 z = true;
                 break;
             case 34:
-                doa.R0 = !doa.R0;
+                goa.R0 = !goa.R0;
                 bm.a = null;
-                SharedPreferences.Editor edit5 = ij7.e1().edit();
-                edit5.putBoolean("useSystemBoldFont", doa.R0);
+                SharedPreferences.Editor edit5 = lj7.e1().edit();
+                edit5.putBoolean("useSystemBoldFont", goa.R0);
                 edit5.apply();
                 z = true;
                 break;
             case 35:
-                ij7.s1(this.currentAccount).a3(true);
+                lj7.s1(this.currentAccount).a3(true);
                 z = true;
                 break;
             case 36:
-                doa.m = !doa.m;
-                SharedPreferences.Editor edit6 = ij7.e1().edit();
-                edit6.putBoolean("forceForumTabs", doa.m);
+                goa.m = !goa.m;
+                SharedPreferences.Editor edit6 = lj7.e1().edit();
+                edit6.putBoolean("forceForumTabs", goa.m);
                 edit6.apply();
                 z = true;
                 break;
             case 37:
-                zf4.j();
-                zf4.c(true);
+                bg4.j();
+                bg4.c(true);
                 z = true;
                 break;
             case 39:
-                doa.o = !doa.o;
-                SharedPreferences.Editor edit7 = ij7.e1().edit();
-                edit7.putBoolean("frameMetricsEnabled", doa.o);
+                goa.o = !goa.o;
+                SharedPreferences.Editor edit7 = lj7.e1().edit();
+                edit7.putBoolean("frameMetricsEnabled", goa.o);
                 edit7.apply();
                 LaunchActivity launchActivity = LaunchActivity.I1;
                 if (launchActivity != null) {
@@ -651,16 +651,16 @@ public final class fc3 extends mjc {
                 break;
             case 41:
                 SharedPreferences.Editor edit8 = a.b.getSharedPreferences("mainconfig", 0).edit();
-                boolean z2 = !doa.c1;
-                doa.c1 = z2;
+                boolean z2 = !goa.c1;
+                goa.c1 = z2;
                 edit8.putBoolean("debugViewMetrics", z2).apply();
                 z = true;
                 break;
             case 43:
                 while (i4 < 4) {
-                    if (wkc.h(i4).o()) {
-                        wl7 a0 = wl7.a0(i4);
-                        a0.a.b(new uj7(a0, (byte) 4));
+                    if (dlc.h(i4).o()) {
+                        zl7 a0 = zl7.a0(i4);
+                        a0.a.b(new xj7(a0, (byte) 4));
                     }
                     i4++;
                 }
@@ -668,36 +668,36 @@ public final class fc3 extends mjc {
                 z = true;
                 break;
             case 44:
-                doa.G0 = !doa.G0;
-                ij7.e1().edit().putBoolean("widgetStaticLayers", doa.G0).apply();
+                goa.G0 = !goa.G0;
+                lj7.e1().edit().putBoolean("widgetStaticLayers", goa.G0).apply();
                 z = true;
                 break;
             case 45:
-                doa.C(false);
-                a37.i(a37.i(a37.i(a37.i(a37.i(a37.i(a37.i(a37.i(a37.i(a37.i(ij7.e1().edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("searchpostsnew"), "speedhint", "gifhint", "reminderhint", "soundHint"), "themehint", "bganimationhint", "filterhint", "n_0"), "storyprvhint", "storyhint", "storyhint2", "storydualhint"), "storysvddualhint", "stories_camera", "dualcam", "dualmatrix"), "dual_available", "archivehint", "askNotificationsAfter", "askNotificationsDuration"), "viewoncehint", "voicepausehint", "taptostorysoundhint", "nothanos"), "voiceoncehint", "savedhint", "savedsearchhint", "savedsearchtaghint"), "newppsms", "monetizationadshint", "seekSpeedHintShowed", "unsupport_video/av01"), "statusgiftpage", "multistorieshint", "trimvoicehint", "taptostoryhighlighthint"), "proxycheckstatusip", "callmiconstart", "showchattagsinfo", "language_showed2").remove("aihintshown").remove("savedmsgschatshint").remove("walletcardstickerhint").apply();
-                kze.a();
+                goa.C(false);
+                d37.i(d37.i(d37.i(d37.i(d37.i(d37.i(d37.i(d37.i(d37.i(d37.i(lj7.e1().edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("searchpostsnew"), "speedhint", "gifhint", "reminderhint", "soundHint"), "themehint", "bganimationhint", "filterhint", "n_0"), "storyprvhint", "storyhint", "storyhint2", "storydualhint"), "storysvddualhint", "stories_camera", "dualcam", "dualmatrix"), "dual_available", "archivehint", "askNotificationsAfter", "askNotificationsDuration"), "viewoncehint", "voicepausehint", "taptostorysoundhint", "nothanos"), "voiceoncehint", "savedhint", "savedsearchhint", "savedsearchtaghint"), "newppsms", "monetizationadshint", "seekSpeedHintShowed", "unsupport_video/av01"), "statusgiftpage", "multistorieshint", "trimvoicehint", "taptostoryhighlighthint"), "proxycheckstatusip", "callmiconstart", "showchattagsinfo", "language_showed2").remove("aihintshown").remove("savedmsgschatshint").remove("walletcardstickerhint").apply();
+                uze.a();
                 DictationLid.b();
-                i5f.a();
-                u9f.a(this.currentAccount);
-                ij7.s1(this.currentAccount).b4.edit().remove("featured_hidden").remove("emoji_featured_hidden").commit();
-                ij7.f1().edit().remove("disable_sharing_learn").remove("askedAboutFSILockscreen").apply();
-                doa.I = 0;
-                doa.N = 0;
-                doa.Q = false;
-                doa.O = false;
-                doa.P = false;
-                doa.Y0 = 3;
-                doa.Z0 = 3;
-                doa.a1 = 3;
-                doa.r1 = 3;
-                doa.a0 = 2;
-                doa.P(2);
-                doa.G(false);
-                doa.F(false);
-                doa.B(false);
+                s5f.a();
+                eaf.a(this.currentAccount);
+                lj7.s1(this.currentAccount).b4.edit().remove("featured_hidden").remove("emoji_featured_hidden").commit();
+                lj7.f1().edit().remove("disable_sharing_learn").remove("askedAboutFSILockscreen").apply();
+                goa.I = 0;
+                goa.N = 0;
+                goa.Q = false;
+                goa.O = false;
+                goa.P = false;
+                goa.Y0 = 3;
+                goa.Z0 = 3;
+                goa.a1 = 3;
+                goa.r1 = 3;
+                goa.a0 = 2;
+                goa.P(2);
+                goa.G(false);
+                goa.F(false);
+                goa.B(false);
                 getNotificationCenter().k(i3, new Object[0]);
-                vm9.b0();
-                nf8.e(this.currentAccount).a();
+                ym9.b0();
+                qf8.e(this.currentAccount).a();
                 SharedPreferences sharedPreferences = getMessagesController().a4;
                 SharedPreferences.Editor edit9 = sharedPreferences.edit();
                 edit9.remove("boostingappearance").remove("bizbothint").remove("movecaptionhint");
@@ -707,8 +707,8 @@ public final class fc3 extends mjc {
                     }
                 }
                 edit9.apply();
-                SharedPreferences.Editor edit10 = ij7.s1(this.currentAccount).Z3.edit();
-                for (String str8 : ij7.s1(this.currentAccount).Z3.getAll().keySet()) {
+                SharedPreferences.Editor edit10 = lj7.s1(this.currentAccount).Z3.edit();
+                for (String str8 : lj7.s1(this.currentAccount).Z3.getAll().keySet()) {
                     if (str8.startsWith("dialog_bar_botver")) {
                         edit10.remove(str8);
                     }
@@ -751,31 +751,31 @@ public final class fc3 extends mjc {
                 z = true;
                 break;
             case 49:
-                bm.f3(new uj7(wl7.a0(this.currentAccount), (byte) 1));
+                bm.f3(new xj7(zl7.a0(this.currentAccount), (byte) 1));
                 m41.b0(this).Q(2131624069, 36, "Go back to the chat list: the hint stays for 15 seconds").j();
                 z = true;
                 break;
             case 50:
-                doa.n = !doa.n;
-                ij7.e1().edit().putBoolean("profileNewDesign", doa.n).apply();
+                goa.n = !goa.n;
+                lj7.e1().edit().putBoolean("profileNewDesign", goa.n).apply();
                 z = true;
                 break;
             case 51:
-                presentFragment(new fy9(null, (byte) 0));
+                presentFragment(new iy9(null, (byte) 0));
                 z = true;
                 break;
             case 52:
-                presentFragment(new fy9(null, (byte) 1));
+                presentFragment(new iy9(null, (byte) 1));
                 z = true;
                 break;
             case 53:
-                ?? mjcVar = new mjc();
-                mjcVar.e = true;
-                presentFragment((e) mjcVar);
+                ?? tjcVar = new tjc();
+                tjcVar.e = true;
+                presentFragment((e) tjcVar);
                 z = true;
                 break;
         }
-        if (zhcVar.a == 4) {
+        if (gicVar.a == 4) {
             this.a.h3.O(z);
         }
     }
@@ -790,12 +790,12 @@ public final class fc3 extends mjc {
     }
 
     @Override
-    public final boolean d0(zhc zhcVar, View view) {
+    public final boolean d0(gic gicVar, View view) {
         return false;
     }
 
     @Override
-    public final ag9 getListViewForSimpleGlass() {
+    public final dg9 getListViewForSimpleGlass() {
         return this.a;
     }
 

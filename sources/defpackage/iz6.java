@@ -1,23 +1,12 @@
 package defpackage;
 
-import java.util.HashSet;
-public abstract class iz6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
-
-    public static synchronized void a(String str) {
-        synchronized (iz6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
-    }
-
-    public static synchronized String b() {
-        String str;
-        synchronized (iz6.class) {
-            str = b;
-        }
-        return str;
-    }
+import android.net.Uri;
+public final class iz6 {
+    public Uri a;
+    public String b;
+    public String c;
+    public int d;
+    public int e;
+    public String f;
+    public String g;
 }

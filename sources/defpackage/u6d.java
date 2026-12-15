@@ -1,8 +1,21 @@
 package defpackage;
-public interface u6d {
-    boolean a(yd3 yd3Var, long j);
 
-    void b(long j);
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.WallpapersListActivity;
+public final class u6d implements vd, v0c {
+    public final WallpapersListActivity a;
 
-    void c(int i, long j);
+    public u6d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
+    }
+
+    @Override
+    public final void a(TLRPC.WallPaper wallPaper) {
+        this.a.removeSelfFromStack();
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        this.a.D0();
+    }
 }

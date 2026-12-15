@@ -24,20 +24,20 @@ public final class i10 implements AudioManager.OnAudioFocusChangeListener {
                 if (i != -3 && i != -2) {
                     if (i != -1) {
                         if (i != 1) {
-                            zs8.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                            ct8.q(i, "Unknown focus change type: ", "AudioFocusManager");
                             return;
                         }
                         k10Var.b(2);
-                        y94 y94Var = k10Var.c;
-                        if (y94Var != null) {
-                            y94Var.h.b(33, 1, 0).b();
+                        aa4 aa4Var = k10Var.c;
+                        if (aa4Var != null) {
+                            aa4Var.h.b(33, 1, 0).b();
                             return;
                         }
                         return;
                     }
-                    y94 y94Var2 = k10Var.c;
-                    if (y94Var2 != null) {
-                        y94Var2.h.b(33, -1, 0).b();
+                    aa4 aa4Var2 = k10Var.c;
+                    if (aa4Var2 != null) {
+                        aa4Var2.h.b(33, -1, 0).b();
                     }
                     k10Var.a();
                     k10Var.b(1);
@@ -46,16 +46,16 @@ public final class i10 implements AudioManager.OnAudioFocusChangeListener {
                     k10Var.b(4);
                     return;
                 } else {
-                    y94 y94Var3 = k10Var.c;
-                    if (y94Var3 != null) {
-                        y94Var3.h.b(33, 0, 0).b();
+                    aa4 aa4Var3 = k10Var.c;
+                    if (aa4Var3 != null) {
+                        aa4Var3.h.b(33, 0, 0).b();
                     }
                     k10Var.b(3);
                     return;
                 }
             default:
                 MediaController mediaController = (MediaController) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
                 if (i != 1) {
                     mediaController.W = false;
                     return;

@@ -1,88 +1,216 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class mm3 extends FrameLayout {
-    public static final int M = 0;
-    public ef9 E;
-    public boolean F;
-    public dl3 G;
-    public ym3 H;
-    public boolean I;
-    public final nk3 J;
-    public final nk3 K;
-    public final nm3 L;
-    public jm3 a;
-    public kq b;
-    public ok3 c;
-    public sk3 d;
-    public w06 e;
-    public lm3 f;
-    public int h;
-    public rk3 n;
-    public h27 r;
-    public int s;
-    public byte w;
-    public oo4 x;
-    public mk3 y;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class mm3 extends v06 {
+    public eh9 e;
+    public boolean f;
+    public boolean g;
+    public final nm3 h;
+    public final om3 i;
 
-    public mm3(nm3 nm3Var, Context context) {
-        super(context);
-        this.L = nm3Var;
-        this.J = new nk3(this, (byte) 1);
-        this.K = new nk3(this, (byte) 2);
+    public mm3(om3 om3Var, nm3 nm3Var) {
+        this.i = om3Var;
+        this.h = nm3Var;
     }
 
-    public final boolean a() {
-        int i = this.s;
-        if (i != 0 && i != 7 && i != 8) {
-            return false;
+    @Override
+    public final int b(int i, int i2) {
+        if (this.g) {
+            return 0;
         }
-        return true;
+        return super.b(i, i2);
     }
 
-    public final void b(boolean z) {
-        if (!nm3.V0(this.L)) {
-            nk3 nk3Var = this.K;
-            if (z) {
-                bm.r(nk3Var);
-                this.a.setItemAnimator(this.y);
-                nk3Var.run();
-            } else if (this.I) {
-            } else {
-                this.I = true;
-                if (!this.y.k()) {
-                    this.a.setItemAnimator(null);
+    @Override
+    public final long d(RecyclerView recyclerView, int i, float f, float f2) {
+        om3 om3Var;
+        ki3 ki3Var;
+        if (i == 4) {
+            return 200L;
+        }
+        if (i == 8 && (ki3Var = (om3Var = this.i).Z0) != null) {
+            bm.g3(new gd(ki3Var, (byte) 1), this.h.y.e);
+            om3Var.Z0 = null;
+        }
+        return super.d(recyclerView, i, f, f2);
+    }
+
+    @Override
+    public final int f(androidx.recyclerview.widget.RecyclerView r13, defpackage.eh9 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm3.f(androidx.recyclerview.widget.RecyclerView, eh9):int");
+    }
+
+    @Override
+    public final float g(float f) {
+        return 3500.0f;
+    }
+
+    @Override
+    public final float h() {
+        return 0.45f;
+    }
+
+    @Override
+    public final float i(float f) {
+        return Float.MAX_VALUE;
+    }
+
+    @Override
+    public final boolean o(RecyclerView recyclerView, eh9 eh9Var, eh9 eh9Var2) {
+        char c;
+        om3 om3Var = this.i;
+        ArrayList arrayList = om3Var.c1;
+        View view = eh9Var2.a;
+        char c2 = 0;
+        if (view instanceof ki3) {
+            long dialogId = ((ki3) view).getDialogId();
+            TLRPC.Dialog dialog = (TLRPC.Dialog) om3Var.getMessagesController().T.f(dialogId);
+            if (dialog != null && om3Var.I3(dialog) && !si3.C(dialogId)) {
+                int b = eh9Var.b();
+                int b2 = eh9Var2.b();
+                nm3 nm3Var = this.h;
+                if (nm3Var.a.getItemAnimator() == null) {
+                    nm3Var.a.setItemAnimator(nm3Var.y);
                 }
-                bm.g3(nk3Var, 36L);
+                tk3 tk3Var = nm3Var.d;
+                om3 om3Var2 = tk3Var.S;
+                int i = tk3Var.G;
+                ArrayList o3 = om3Var2.o3(i, tk3Var.h, tk3Var.r, false);
+                int H = tk3Var.H(b);
+                int H2 = tk3Var.H(b2);
+                TLRPC.Dialog dialog2 = (TLRPC.Dialog) o3.get(H);
+                TLRPC.Dialog dialog3 = (TLRPC.Dialog) o3.get(H2);
+                int i2 = tk3Var.h;
+                if (i2 != 7 && i2 != 8) {
+                    int i3 = dialog2.pinnedNum;
+                    dialog2.pinnedNum = dialog3.pinnedNum;
+                    dialog3.pinnedNum = i3;
+                } else {
+                    qi7[] qi7VarArr = lj7.s1(i).N;
+                    if (tk3Var.h == 8) {
+                        c = 1;
+                    } else {
+                        c = 0;
+                    }
+                    LongSparseIntArray longSparseIntArray = qi7VarArr[c].j;
+                    int i4 = longSparseIntArray.get(dialog2.id);
+                    longSparseIntArray.put(dialog2.id, longSparseIntArray.get(dialog3.id));
+                    longSparseIntArray.put(dialog3.id, i4);
+                }
+                Collections.swap(o3, H, H2);
+                tk3Var.S(null);
+                int i5 = om3Var.f0[0].s;
+                if (i5 != 7 && i5 != 8) {
+                    om3Var.b1 = true;
+                    return true;
+                }
+                qi7[] qi7VarArr2 = om3Var.getMessagesController().N;
+                if (om3Var.f0[0].s == 8) {
+                    c2 = 1;
+                }
+                qi7 qi7Var = qi7VarArr2[c2];
+                if (!arrayList.contains(qi7Var)) {
+                    arrayList.add(qi7Var);
+                    return true;
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void q(eh9 eh9Var, int i) {
+        if (eh9Var != null) {
+            this.h.a.i1(false);
+        }
+        this.e = eh9Var;
+        if (eh9Var != null) {
+            View view = eh9Var.a;
+            if (view instanceof ki3) {
+                ((ki3) view).w = false;
             }
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        mm3 mm3Var;
-        if (getTranslationX() != f) {
-            super.setTranslationX(f);
-            nm3 nm3Var = this.L;
-            if (nm3Var.j3 && (mm3Var = nm3Var.f0[0]) == this) {
-                nm3Var.A0.j(Math.abs(mm3Var.getTranslationX()) / nm3Var.f0[0].getMeasuredWidth(), nm3Var.f0[1].h);
+    public final void r(eh9 eh9Var) {
+        int i;
+        om3 om3Var = this.i;
+        if (eh9Var != null) {
+            ki3 ki3Var = (ki3) eh9Var.a;
+            long dialogId = ki3Var.getDialogId();
+            boolean C = si3.C(dialogId);
+            int i2 = 0;
+            nm3 nm3Var = this.h;
+            if (C) {
+                km3 km3Var = nm3Var.a;
+                int i3 = km3.D3;
+                km3Var.J1(false, ki3Var);
+                return;
             }
-            nm3.b0(nm3Var).g();
+            TLRPC.Dialog dialog = (TLRPC.Dialog) om3Var.getMessagesController().T.f(dialogId);
+            if (dialog == null) {
+                return;
+            }
+            if (!om3Var.getMessagesController().G2(dialogId, false) && om3Var.Y2 == 0) {
+                i = ((e) om3Var).currentAccount;
+                if (goa.m(i) == 1) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(Long.valueOf(dialogId));
+                    if (dialog.unread_count > 0 || dialog.unread_mark) {
+                        i2 = 1;
+                    }
+                    om3Var.P2 = i2;
+                    om3Var.L4(arrayList, 101, true, false, null);
+                    return;
+                }
+            }
+            if (bf2.Y(om3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(Long.valueOf(dialogId));
+                om3Var.L4(arrayList2, 111, true, false, null);
+                return;
+            }
+            om3Var.Y0 = ki3Var;
+            ir1 ir1Var = new ir1(this, dialog, nm3Var.d.b(), eh9Var.b(), (byte) 4);
+            om3Var.V4(true, true);
+            if (Utilities.b.nextInt(1000) == 1) {
+                e38 e38Var = om3Var.X0;
+                e38 e38Var2 = e38Var;
+                if (e38Var == null) {
+                    km3 km3Var2 = nm3Var.a;
+                    ?? obj = new Object();
+                    obj.a = new Paint(1);
+                    Paint paint = new Paint(1);
+                    obj.b = paint;
+                    obj.e = 0L;
+                    obj.f = new RectF();
+                    paint.setStyle(Paint.Style.STROKE);
+                    paint.setStrokeWidth(bm.M(2.0f));
+                    obj.c = km3Var2;
+                    om3Var.X0 = obj;
+                    e38Var2 = obj;
+                }
+                e38Var2.d = ir1Var;
+                e38Var2.h = 0.0f;
+                e38Var2.g = 0.0f;
+                e38Var2.e = System.currentTimeMillis();
+                e38Var2.c.invalidate();
+                return;
+            }
+            ir1Var.run();
+            return;
         }
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            nm3.a0(this.L).g();
-        }
-        super.setTranslationY(f);
+        om3Var.Y0 = null;
     }
 }

@@ -1,9 +1,28 @@
 package defpackage;
-public final class e45 {
-    public boolean a;
-    public final j45 b;
+public final class e45 implements lsc {
+    public int a;
+    public final d34 b;
+    public final l45 c;
 
-    public e45(j45 j45Var) {
-        this.b = j45Var;
+    public e45(l45 l45Var, d34 d34Var) {
+        this.c = l45Var;
+        this.b = d34Var;
+        this.a = d34Var.getScrollX();
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        int scrollX = this.b.getScrollX();
+        this.c.h(scrollX - this.a, 0);
+        this.a = scrollX;
+    }
+
+    @Override
+    public final void c(int i) {
+        this.c.g++;
+    }
+
+    @Override
+    public final void a(int i) {
     }
 }

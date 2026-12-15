@@ -151,6 +151,6 @@ public final class ea0 extends i23 {
         sb.append(", appProcessDetails=");
         sb.append(this.f);
         sb.append(", uiOrientation=");
-        return ms9.k(sb, this.g, "}");
+        return ps9.k(sb, this.g, "}");
     }
 }

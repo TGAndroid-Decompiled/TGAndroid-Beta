@@ -1,53 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-public final class hpc extends kf3 {
-    public final mpc d;
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
+public final class hpc extends fpc implements Choreographer$VsyncCallback {
+    public final Handler e;
 
-    public hpc(mpc mpcVar, Context context) {
-        super(context);
-        this.d = mpcVar;
+    public hpc(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = nmc.q(null);
     }
 
     @Override
-    public final ed3 b(Context context) {
-        k40 k40Var = new k40(context, (byte) 2);
-        ?? obj = new Object();
-        obj.f = this.d;
-        ?? obj2 = new Object();
-        obj2.d = new float[0];
-        obj2.e = (byte) 3;
-        obj2.c = new float[513];
-        obj2.a = new float[1024];
-        obj2.b = new float[1024];
-        int[] iArr = new int[1024];
-        obj2.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = obj2.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
+    public final void a() {
+        this.b.registerDisplayListener(this, nmc.q(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
+        }
+    }
+
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        long j = -9223372036854775807L;
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            if (expectedPresentationTimeNanos != 0) {
+                j = expectedPresentationTimeNanos;
             }
-            i2 <<= 1;
-            i >>= 1;
+            this.d = j;
+        } else {
+            this.d = -9223372036854775807L;
         }
-        obj2.g = new float[1024];
-        obj2.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            obj2.g[i4] = (float) Math.sin(d);
-            obj2.h[i4] = (float) Math.cos(d);
-        }
-        obj.c = obj2;
-        obj.d = new float[1024];
-        obj.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
-        obj.e = allocateDirect;
-        allocateDirect.position(0);
-        k40Var.d = new s37(new w30[]{new utb(obj)});
-        return k40Var.b();
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new roc(this, (byte) 2), 500L);
     }
 }

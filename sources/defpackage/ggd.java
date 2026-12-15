@@ -1,95 +1,47 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public abstract class ggd extends ked implements IInterface {
-    public final byte b;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
+public final class ggd {
+    public final String a;
 
-    public ggd(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                return;
-            default:
-                return;
+    public ggd(String str) {
+        int myUid = Process.myUid();
+        int myPid = Process.myPid();
+        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
+    }
+
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = io4.q(str2, " [", TextUtils.join(", ", objArr), "]");
+            }
+        }
+        return io4.x(str, " : ", str2);
+    }
+
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
         }
     }
 
-    public void T(Status status, hn7 hn7Var) {
-        throw new UnsupportedOperationException();
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
     }
 
-    public abstract void U(jid jidVar);
-
-    public void V(Status status, jn7 jn7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i == 4) {
-                                Status status = (Status) lhd.a(parcel, Status.CREATOR);
-                                lhd.d(parcel);
-                                oad.b();
-                            }
-                        } else {
-                            Status status2 = (Status) lhd.a(parcel, Status.CREATOR);
-                            in7 in7Var = (in7) lhd.a(parcel, in7.CREATOR);
-                            lhd.d(parcel);
-                            oad.b();
-                        }
-                        return false;
-                    }
-                    lhd.d(parcel);
-                    V((Status) lhd.a(parcel, Status.CREATOR), (jn7) lhd.a(parcel, jn7.CREATOR));
-                    return true;
-                }
-                lhd.d(parcel);
-                T((Status) lhd.a(parcel, Status.CREATOR), (hn7) lhd.a(parcel, hn7.CREATOR));
-                return true;
-            default:
-                switch (i) {
-                    case 3:
-                        mv2 mv2Var = (mv2) lhd.a(parcel, mv2.CREATOR);
-                        hgd hgdVar = (hgd) lhd.a(parcel, hgd.CREATOR);
-                        lhd.d(parcel);
-                        break;
-                    case 4:
-                        Status status3 = (Status) lhd.a(parcel, Status.CREATOR);
-                        lhd.d(parcel);
-                        break;
-                    case 5:
-                    default:
-                        return false;
-                    case 6:
-                        Status status4 = (Status) lhd.a(parcel, Status.CREATOR);
-                        lhd.d(parcel);
-                        break;
-                    case 7:
-                        Status status5 = (Status) lhd.a(parcel, Status.CREATOR);
-                        GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) lhd.a(parcel, GoogleSignInAccount.CREATOR);
-                        lhd.d(parcel);
-                        break;
-                    case 8:
-                        lhd.d(parcel);
-                        U((jid) lhd.a(parcel, jid.CREATOR));
-                        break;
-                    case 9:
-                        bid bidVar = (bid) lhd.a(parcel, bid.CREATOR);
-                        lhd.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                return true;
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
         }
     }
 }

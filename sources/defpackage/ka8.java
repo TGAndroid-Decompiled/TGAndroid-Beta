@@ -1,50 +1,31 @@
 package defpackage;
 
-import org.telegram.ui.p;
-public final class ka8 implements Runnable {
-    public final byte a;
-    public final p b;
-
-    public ka8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
+public final class ka8 extends c4 {
+    public static final Parcelable.Creator<ka8> CREATOR = new mkd((byte) 4);
+    public String a;
+    public pe1 b;
+    public UserAddress c;
+    public sb8 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f[0].requestFocus();
-                bm.H3(pVar.f[0]);
-                return;
-            case 1:
-                if (pVar.e0 != null) {
-                    pVar.B0();
-                    pVar.e0 = null;
-                    return;
-                }
-                return;
-            case 2:
-                pVar.j0();
-                return;
-            default:
-                pVar.getMessagesController().e4 = null;
-                if (pVar.g1 == 3 && !pVar.isFinishing()) {
-                    pVar.g1 = 4;
-                    nb8 nb8Var = pVar.a1;
-                    if (nb8Var != null) {
-                        nb8Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    return;
-                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    return;
-                } else {
-                    return;
-                }
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 1, this.a);
+        m9f.k(parcel, 2, this.b, i);
+        m9f.k(parcel, 3, this.c, i);
+        m9f.k(parcel, 4, this.d, i);
+        m9f.l(parcel, 5, this.e);
+        m9f.b(parcel, 6, this.f);
+        m9f.l(parcel, 7, this.h);
+        m9f.b(parcel, 8, this.n);
+        m9f.s(parcel, r);
     }
 }

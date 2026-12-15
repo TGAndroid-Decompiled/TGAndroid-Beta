@@ -1,14 +1,17 @@
 package defpackage;
+public final class i8e implements fz7 {
+    public static final i8e a = new Object();
 
-import android.os.IInterface;
-public interface i8e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+    static {
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
+    }
 
-    int getIntFlagValue(String str, int i, int i2);
-
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(hr5 hr5Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

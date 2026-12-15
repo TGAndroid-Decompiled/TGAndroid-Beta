@@ -1,38 +1,43 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class n19 implements vt5 {
-    public final Runnable[] a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class n19 {
+    public Bitmap a;
+    public Bitmap b;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public boolean o;
+    public float p;
+    public final Paint c = new Paint(2);
+    public final Paint d = new Paint(2);
+    public final RectF e = new RectF();
+    public final Matrix f = new Matrix();
+    public final Matrix g = new Matrix();
+    public final h55 h = new h55();
+    public final float[] i = new float[7];
+    public final int[] j = new int[3];
+    public final RectF q = new RectF();
+    public final kx8 r = new kx8(this, (byte) 2);
 
-    public n19(Runnable[] runnableArr) {
-        this.a = runnableArr;
-    }
-
-    @Override
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (imageReceiver.B()) {
-            Runnable[] runnableArr = this.a;
-            if (runnableArr[0] != null) {
-                ab9 y = imageReceiver.y();
-                if (y == null) {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                } else if (y.u()) {
-                    y.B0 = new dl8(runnableArr, (byte) 27);
-                } else {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                }
-            }
+    public final void a(Canvas canvas, float f) {
+        Bitmap bitmap = this.a;
+        if (bitmap != null && f > 0.0f) {
+            float f2 = (-this.p) / 2.0f;
+            float width = (bitmap.getWidth() - 0.5f) * this.p;
+            float height = (this.a.getHeight() - 0.5f) * this.p;
+            RectF rectF = this.e;
+            rectF.set(f2, f2, width, height);
+            int round = Math.round(Math.min(1.0f, f) * 255.0f);
+            Paint paint = this.c;
+            paint.setAlpha(round);
+            canvas.drawBitmap(this.a, (Rect) null, rectF, paint);
         }
-    }
-
-    @Override
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void x(int i, Drawable drawable) {
     }
 }

@@ -1,39 +1,33 @@
 package defpackage;
+public abstract class zm9 extends yg0 implements qw4 {
+    public final byte a;
 
-import java.io.Serializable;
-public final class zm9 implements Serializable {
-    public final Object a;
-
-    public static final Throwable a(Object obj) {
-        if (obj instanceof xm9) {
-            return ((xm9) obj).a;
+    public zm9(int i, qz2 qz2Var) {
+        super(qz2Var);
+        if (qz2Var != null && qz2Var.getContext() != u54.a) {
+            gi6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        } else {
+            this.a = i;
         }
-        return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof zm9) {
-            if (!by5.a(this.a, ((zm9) obj).a)) {
-                return false;
-            }
-            return true;
-        }
-        return false;
+    @Override
+    public final int getArity() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
+    @Override
+    public final d03 getContext() {
+        return u54.a;
     }
 
+    @Override
     public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof xm9) {
-            return ((xm9) obj).toString();
+        if (getCompletion() == null) {
+            rh9.a.getClass();
+            return sh9.a(this);
         }
-        return "Success(" + obj + ')';
+        return super.toString();
     }
 }

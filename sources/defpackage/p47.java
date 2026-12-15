@@ -1,60 +1,35 @@
 package defpackage;
+public final class p47 implements Runnable {
+    public final byte a;
+    public final u47 b;
+    public final ip8 c;
 
-import j$.util.Objects;
-public final class p47 implements w27 {
-    public final s47 a;
-
-    public p47(s47 s47Var) {
-        this.a = s47Var;
+    public p47(u47 u47Var, ip8 ip8Var, byte b) {
+        this.a = b;
+        this.b = u47Var;
+        this.c = ip8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        h2c h2cVar;
+        byte b = this.a;
+        ip8 ip8Var = this.c;
+        u47 u47Var = this.b;
+        switch (b) {
+            case 0:
+                u47Var.p.S(u47Var.f0(ip8Var));
+                j80 j80Var = u47Var.l;
+                if (ip8Var.q().a(17)) {
+                    h2cVar = ip8Var.y0();
+                } else {
+                    h2cVar = h2c.a;
+                }
+                j80Var.w(h2cVar);
+                return;
+            default:
+                u47Var.p.S(u47Var.f0(ip8Var));
+                return;
         }
-        if (obj != null && obj.getClass() == p47.class) {
-            return Objects.equals(this.a, ((p47) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void b(int i) {
-    }
-
-    @Override
-    public final void a(int i, jia jiaVar) {
-    }
-
-    @Override
-    public final void d(int i, h96 h96Var) {
-    }
-
-    @Override
-    public final void f(int i, qo8 qo8Var) {
-    }
-
-    @Override
-    public final void g(int i, jja jjaVar) {
-    }
-
-    @Override
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void h(int i, bp8 bp8Var, qo8 qo8Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void i(int i, fja fjaVar, boolean z, boolean z2, int i2) {
     }
 }

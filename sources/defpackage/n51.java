@@ -4,17 +4,17 @@ import android.content.Context;
 import android.text.Editable;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.e;
-public final class n51 extends xw3 {
+public final class n51 extends zw3 {
     public final byte F;
     public final e G;
 
-    public n51(p51 p51Var, Context context, String str, int i, rxb rxbVar, byte b) {
-        super(context, str, false, false, i, rxbVar);
+    public n51(p51 p51Var, Context context, String str, int i, yxb yxbVar, byte b) {
+        super(context, str, false, false, i, yxbVar);
         this.F = b;
         switch (b) {
             case 1:
                 this.G = p51Var;
-                super(context, str, true, false, i, rxbVar);
+                super(context, str, true, false, i, yxbVar);
                 return;
             default:
                 this.G = p51Var;
@@ -64,17 +64,17 @@ public final class n51 extends xw3 {
                 return;
             default:
                 vf1 vf1Var = (vf1) eVar;
-                bva bvaVar = vf1Var.c;
-                if (bvaVar != null && (n51Var = vf1Var.a) != null) {
-                    bvaVar.a(!TextUtils.isEmpty(n51Var.getText()), true);
+                eva evaVar = vf1Var.c;
+                if (evaVar != null && (n51Var = vf1Var.a) != null) {
+                    evaVar.a(!TextUtils.isEmpty(n51Var.getText()), true);
                     return;
                 }
                 return;
         }
     }
 
-    public n51(vf1 vf1Var, Context context, String str, rxb rxbVar) {
-        super(context, str, false, false, -1, rxbVar);
+    public n51(vf1 vf1Var, Context context, String str, yxb yxbVar) {
+        super(context, str, false, false, -1, yxbVar);
         this.F = (byte) 2;
         this.G = vf1Var;
     }

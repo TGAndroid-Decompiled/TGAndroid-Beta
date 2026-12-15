@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class aqd {
-    public static final Object a = new Object();
+
+import android.os.IInterface;
+public interface aqd extends IInterface {
 }

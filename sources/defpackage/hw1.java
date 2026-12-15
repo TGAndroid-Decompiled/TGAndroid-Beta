@@ -7,32 +7,32 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 public final class hw1 extends LinearLayout {
-    public final rxb a;
+    public final yxb a;
     public final mo2 b;
     public final mo2 c;
     public float d;
 
-    public hw1(tm0 tm0Var, sr1 sr1Var, rxb rxbVar, Context context) {
+    public hw1(tm0 tm0Var, sr1 sr1Var, yxb yxbVar, Context context) {
         super(context);
         mo2 mo2Var = new mo2(this);
         this.b = mo2Var;
         mo2 mo2Var2 = new mo2(this);
         this.c = mo2Var2;
-        this.a = rxbVar;
-        jw1 c = jw1.c(tm0Var, sr1Var, rxbVar, context);
+        this.a = yxbVar;
+        jw1 c = jw1.c(tm0Var, sr1Var, yxbVar, context);
         mo2Var.b = c;
         c.setOnClickListener(new f20((byte) 1));
-        h9f.b((jw1) mo2Var.b, 0.065f, 2.0f);
-        jw1 c2 = jw1.c(tm0Var, sr1Var, rxbVar, context);
+        r9f.b((jw1) mo2Var.b, 0.065f, 2.0f);
+        jw1 c2 = jw1.c(tm0Var, sr1Var, yxbVar, context);
         mo2Var2.b = c2;
         c2.setOnClickListener(new f20((byte) 1));
-        h9f.b((jw1) mo2Var2.b, 0.065f, 2.0f);
-        a(mo2Var, fi6.M0(2131745903, null), 2131231517, false);
-        a(mo2Var2, fi6.M0(2131750541, null), 2131231509, true);
+        r9f.b((jw1) mo2Var2.b, 0.065f, 2.0f);
+        a(mo2Var, hi6.M0(2131745903, null), 2131231517, false);
+        a(mo2Var2, hi6.M0(2131750541, null), 2131231509, true);
         setOrientation(0);
         setClipChildren(false);
-        addView((jw1) mo2Var.b, x2f.m(1.0f, 0, 56, 1, -1, 0));
-        addView((jw1) mo2Var2.b, x2f.m(1.0f, 0, 56, -1, 1, 0));
+        addView((jw1) mo2Var.b, h3f.m(1.0f, 0, 56, 1, -1, 0));
+        addView((jw1) mo2Var2.b, h3f.m(1.0f, 0, 56, -1, 1, 0));
     }
 
     public final void a(mo2 mo2Var, String str, int i, boolean z) {
@@ -43,12 +43,12 @@ public final class hw1 extends LinearLayout {
         textView.setTextSize(1, 15.0f);
         textView.setPadding(bm.M(21.0f), 0, bm.M(21.0f), 0);
         textView.setCompoundDrawablePadding(bm.M(6.0f));
-        int i2 = vxb.Gl;
-        rxb rxbVar = this.a;
-        xyb.X(textView, i2, rxbVar);
+        int i2 = cyb.Gl;
+        yxb yxbVar = this.a;
+        ezb.X(textView, i2, yxbVar);
         textView.setTypeface(bm.o());
         Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        xyb.x(this, mutate, vxb.Fl, rxbVar, PorterDuff.Mode.MULTIPLY);
+        ezb.x(this, mutate, cyb.Fl, yxbVar, PorterDuff.Mode.MULTIPLY);
         if (z) {
             drawable = mutate;
             mutate = null;
@@ -57,7 +57,7 @@ public final class hw1 extends LinearLayout {
         }
         textView.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, mutate, (Drawable) null);
         mo2Var.c = textView;
-        ((jw1) mo2Var.b).addView(textView, x2f.e(-2, -2, 17));
+        ((jw1) mo2Var.b).addView(textView, h3f.e(-2, -2, 17));
     }
 
     public final void b(mo2 mo2Var) {

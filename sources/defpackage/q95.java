@@ -1,26 +1,13 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-public final class q95 extends BiometricPrompt$AuthenticationCallback {
-    public final s95 a;
-
-    public q95(s95 s95Var) {
-        this.a = s95Var;
+import android.app.Person;
+import android.media.session.MediaSessionManager;
+public abstract class q95 {
+    public static Person.Builder a() {
+        return new Person.Builder();
     }
 
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        s95 s95Var = this.a;
-        if (s95Var.f() && !s95Var.f) {
-            if (i != 10 && i != 5) {
-                s95Var.a();
-            } else {
-                s95Var.c("AUTH_CANCELED");
-            }
-        }
-    }
-
-    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        this.a.c(null);
+    public static void b(int i, int i2, String str) {
+        new MediaSessionManager.RemoteUserInfo(str, i, i2);
     }
 }

@@ -43,9 +43,9 @@ public final class a22 implements cw0 {
     @Override
     public final boolean h() {
         int i = this.e.N2;
-        my6 d0 = my6.d0(i);
+        py6 d0 = py6.d0(i);
         long j = this.d;
-        if (!d0.l(j) && !ij7.s1(i).V3.contains(Long.valueOf(j))) {
+        if (!d0.l(j) && !lj7.s1(i).V3.contains(Long.valueOf(j))) {
             return false;
         }
         return true;
@@ -94,13 +94,13 @@ public final class a22 implements cw0 {
         if (z) {
             de deVar = new de(3, null, b32Var.getContext());
             deVar.r(150L);
-            a7b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new fd(deVar, (byte) 5), new tx1(w32Var, str, (byte) 4));
+            d7b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new fd(deVar, (byte) 5), new ux1(w32Var, str, (byte) 4));
             bm.w1(w32Var);
             return;
         }
         if (tLObject instanceof TLRPC.PaymentForm) {
             TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            ij7.s1(i).k4(paymentForm.users, false);
+            lj7.s1(i).k4(paymentForm.users, false);
             pVar = new p(paymentForm, null, str, eVar);
         } else if (tLObject instanceof TLRPC.PaymentReceipt) {
             pVar = new p((TLRPC.PaymentReceipt) tLObject);
@@ -108,11 +108,11 @@ public final class a22 implements cw0 {
         if (pVar != null) {
             w32Var.W();
             bm.w1(w32Var);
-            u28 u28Var = new u28(eVar.getParentActivity());
-            u28Var.show();
-            pVar.a1 = new cf(u28Var, w32Var, str, (byte) 21);
+            y28 y28Var = new y28(eVar.getParentActivity());
+            y28Var.show();
+            pVar.a1 = new cf(y28Var, w32Var, str, (byte) 21);
             pVar.Z0 = b32Var.a;
-            u28Var.c(pVar);
+            y28Var.c(pVar);
         }
     }
 
@@ -147,7 +147,7 @@ public final class a22 implements cw0 {
                 } else {
                     i3 = 385875967;
                 }
-                joVar.setBackground(vxb.d0(i, i3));
+                joVar.setBackground(cyb.d0(i, i3));
                 float f4 = 0.0f;
                 float f5 = 1.0f;
                 if (b32Var.H2 != z) {
@@ -223,7 +223,7 @@ public final class a22 implements cw0 {
     public final void u(int i, int i2, boolean z) {
         int i3;
         b32 b32Var = this.e;
-        rxb rxbVar = b32Var.a;
+        yxb yxbVar = b32Var.a;
         if (z) {
             i = -1;
         }
@@ -242,12 +242,12 @@ public final class a22 implements cw0 {
         } else {
             i3 = 0;
         }
-        ax0Var.c(ax0Var.a, i3, rxbVar);
+        ax0Var.c(ax0Var.a, i3, yxbVar);
         b32Var.b1 = z;
         if (z) {
             i5 = i2;
         }
-        ax0Var.c(ax0Var.b, i5, rxbVar);
+        ax0Var.c(ax0Var.b, i5, yxbVar);
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
         duration.setInterpolator(f73.f);
         duration.addUpdateListener(new p12(this, i4, i2, w32Var, z, ax0Var));
@@ -262,7 +262,7 @@ public final class a22 implements cw0 {
             e eVar = b32Var.k1;
             if (eVar instanceof gw1) {
                 ws1 ws1Var = ((gw1) eVar).a0;
-                ws1Var.setFieldText("@" + klc.p(user) + " " + str);
+                ws1Var.setFieldText("@" + rlc.p(user) + " " + str);
             }
             b32Var.W(true);
             return;
@@ -276,11 +276,11 @@ public final class a22 implements cw0 {
         bundle.putBoolean("allowUsers", arrayList.contains("users"));
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
-        nm3 nm3Var = new nm3(bundle);
-        u28 u28Var = new u28(b32Var.getContext());
-        nm3Var.E2 = new mu((Object) this, (Object) user, (Object) u28Var, str, (byte) 5);
-        u28Var.show();
-        u28Var.c(nm3Var);
+        om3 om3Var = new om3(bundle);
+        y28 y28Var = new y28(b32Var.getContext());
+        om3Var.E2 = new mu((Object) this, (Object) user, (Object) y28Var, str, (byte) 5);
+        y28Var.show();
+        y28Var.c(om3Var);
     }
 
     @Override
@@ -294,7 +294,7 @@ public final class a22 implements cw0 {
         if (b32Var.H1 != this.b) {
             return;
         }
-        b32Var.u(false, false);
+        b32Var.v(false, false);
         b32Var.dismiss();
         bm.g3(new vc((byte) 10), 150L);
     }

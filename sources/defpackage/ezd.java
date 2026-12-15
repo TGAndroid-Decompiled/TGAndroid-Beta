@@ -1,17 +1,19 @@
 package defpackage;
-public final class ezd implements cz7 {
-    public static final ezd a = new Object();
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+import java.util.concurrent.Executor;
+public final class ezd {
+    public static final ezd d = new ezd();
+    public final Runnable a;
+    public final Executor b;
+    public ezd c;
+
+    public ezd() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ezd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

@@ -1,52 +1,20 @@
 package defpackage;
 
+import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class cz8 implements uf2 {
-    public final TLRPC.Chat a;
-    public final xf2 b;
-    public final ProfileActivity c;
+public final class cz8 extends tna {
+    public final dz8 Q2;
 
-    public cz8(ProfileActivity profileActivity, TLRPC.Chat chat, xf2 xf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = xf2Var;
+    public cz8(dz8 dz8Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.Q2 = dz8Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
+    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
-        undoView.m(j, user, i);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
-            xf2 xf2Var = this.b;
-            if (xf2Var.R && xf2Var.getParentLayout() != null) {
-                for (e eVar : xf2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof ih1) {
-                        ih1 ih1Var = (ih1) eVar;
-                        ih1Var.a1();
-                        bm.f3(new ra8(ih1Var, X1, chat, (byte) 18));
-                        return;
-                    }
-                }
-            }
-        }
+        bm.g3(new el8(this, to6Var, i), 250L);
     }
 }

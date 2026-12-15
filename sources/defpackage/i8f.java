@@ -1,15 +1,17 @@
 package defpackage;
+public final class i8f implements fz7 {
+    public static final i8f a = new Object();
 
-import android.view.View;
-public abstract class i8f {
-    public abstract void a();
-
-    public void b() {
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public void c() {
-    }
-
-    public void d(View view) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

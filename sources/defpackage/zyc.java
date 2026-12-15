@@ -1,30 +1,36 @@
 package defpackage;
 
-import android.view.View;
-public final class zyc implements Runnable {
-    public final byte a;
-    public final dzc b;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class zyc {
+    public static final uu5 a = new uu5(new int[]{0, 2, 1}, 3);
+    public static final uu5 b = new uu5(new int[]{0, 2, 1, 3, 4}, 5);
+    public static final uu5 c = new uu5(new int[]{0, 2, 1, 5, 3, 4}, 6);
+    public static final uu5 d = uu5.c(2, 1, 6, 5, 3, 4);
+    public static final uu5 e = uu5.c(2, 1, 7, 5, 6, 3, 4);
 
-    public zyc(dzc dzcVar, byte b) {
-        this.a = b;
-        this.b = dzcVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        dzc dzcVar = this.b;
-        switch (b) {
-            case 0:
-                li2 li2Var = dzcVar.a;
-                if (li2Var.getParent() instanceof View) {
-                    ((View) li2Var.getParent()).invalidate();
-                    return;
+    public static km7 a(List list) {
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            String str = (String) list.get(i);
+            String str2 = nmc.a;
+            String[] split = str.split("=", 2);
+            if (split.length != 2) {
+                jqd.f("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
+            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
+                try {
+                    arrayList.add(km8.d(new s68(Base64.decode(split[1], 0))));
+                } catch (RuntimeException e2) {
+                    jqd.g("VorbisUtil", "Failed to parse vorbis picture", e2);
                 }
-                return;
-            default:
-                dzcVar.v();
-                return;
+            } else {
+                arrayList.add(new wyc(split[0], split[1]));
+            }
         }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        return new km7(arrayList);
     }
 }

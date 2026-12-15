@@ -1,148 +1,94 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 import org.telegram.messenger.ImageReceiver;
-public final class plb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final gmb b;
+public abstract class plb {
+    public float b;
+    public vna d;
+    public ImageReceiver e;
+    public ke8 f;
+    public boolean a = false;
+    public final RectF c = new RectF();
 
-    public plb(gmb gmbVar, byte b) {
-        this.a = b;
-        this.b = gmbVar;
+    public static nlb b(wna wnaVar) {
+        if (wnaVar == null) {
+            return null;
+        }
+        mf0 imageView = wnaVar.getImageView();
+        nlb nlbVar = new nlb(imageView, (byte) 2);
+        int[] iArr = new int[2];
+        imageView.getLocationOnScreen(iArr);
+        int i = iArr[0];
+        float height = imageView.getHeight() + iArr[1];
+        RectF rectF = nlbVar.c;
+        rectF.set(i, iArr[1], imageView.getWidth() + i, height);
+        nlbVar.d = new vna(imageView.getContext(), null, false, 2131231622, wnaVar.E);
+        nlbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+        return nlbVar;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        bf8 w;
-        fb9 fb9Var;
-        byte b = this.a;
-        gmb gmbVar = this.b;
-        bf8 bf8Var = null;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                dmb dmbVar = gmbVar.t0;
-                vlb vlbVar = gmbVar.w;
-                if (vlbVar != null) {
-                    vlbVar.a(true);
-                }
-                gmbVar.l();
-                gmbVar.J0.e();
-                jn9 jn9Var = gmbVar.u1;
-                if (jn9Var != null) {
-                    jn9Var.b();
-                    bm.E2(gmbVar.u1);
-                    gmbVar.u1 = null;
-                }
-                ImageReceiver imageReceiver = dmbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.v0(true, true);
-                    dmbVar.b = null;
-                }
-                ImageReceiver imageReceiver2 = dmbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.setAlpha(1.0f);
-                    dmbVar.c.v0(true, true);
-                }
-                if (dmbVar.d != null && (w = gmbVar.w()) != null && (fb9Var = w.P0.d) != null) {
-                    fb9 fb9Var2 = dmbVar.d;
-                    fb9Var2.getClass();
-                    fb9Var2.c = fb9Var.c;
-                    fb9Var2.f = fb9Var.f;
-                    fb9Var2.b = fb9Var.b;
-                    fb9Var2.a = System.currentTimeMillis();
-                    fb9Var2.c();
-                }
-                k40 k40Var = gmbVar.G0;
-                if (k40Var != null) {
-                    k40Var.m();
-                }
-                SurfaceView surfaceView = gmbVar.D0;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(4);
-                }
-                gmbVar.M();
-                try {
-                    bm.f3(new u8b(this, (byte) 24));
-                } catch (Exception unused) {
-                }
-                gmbVar.n0 = false;
-                gmbVar.d = false;
-                ke8 ke8Var = gmbVar.o1;
-                if (ke8Var != null) {
-                    ke8Var.run();
-                    gmbVar.o1 = null;
-                    return;
-                }
-                return;
-            case 1:
-                gmbVar.I = null;
-                gmbVar.a0 = 0.0f;
-                gmbVar.e0 = 0.0f;
-                wlb wlbVar = gmbVar.o0;
-                if (wlbVar != null) {
-                    bf8Var = wlbVar.getCurrentPeerView();
-                }
-                if (bf8Var != null) {
-                    bf8Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                dmb dmbVar2 = gmbVar.t0;
-                gmbVar.V = 1.0f;
-                gmbVar.l();
-                gmb.x1 = false;
-                vlb vlbVar2 = gmbVar.w;
-                if (vlbVar2 != null) {
-                    vlbVar2.a(true);
-                }
-                ulb ulbVar = gmbVar.s;
-                if (ulbVar != null) {
-                    ulbVar.invalidate();
-                }
-                ImageReceiver imageReceiver3 = dmbVar2.b;
-                if (imageReceiver3 != null && !gmbVar.d) {
-                    imageReceiver3.v0(true, true);
-                    dmbVar2.b = null;
-                }
-                ImageReceiver imageReceiver4 = dmbVar2.c;
-                if (imageReceiver4 != null && !gmbVar.d) {
-                    imageReceiver4.setAlpha(1.0f);
-                    dmbVar2.c.v0(true, true);
-                    dmbVar2.c = null;
-                }
-                bf8 w2 = gmbVar.w();
-                if (w2 != null) {
-                    w2.W0(false);
-                }
-                ng6 ng6Var = gmbVar.B0;
-                if (ng6Var != null) {
-                    ng6Var.F((1.0f - gmbVar.W) * gmbVar.V);
-                }
-                if (gmbVar.w1) {
-                    gmbVar.w1 = false;
-                    gmbVar.m();
-                    bm.g3(new ke8(gmbVar, (byte) 1), 30L);
-                } else if (!doa.T) {
-                    if (gmbVar.u1 == null && gmbVar.w != null) {
-                        jn9 jn9Var2 = new jn9(gmbVar.w.getContext(), gmbVar.s);
-                        gmbVar.u1 = jn9Var2;
-                        jn9Var2.setAlpha(0.0f);
-                        gmbVar.w.addView(gmbVar.u1);
-                    }
-                    jn9 jn9Var3 = gmbVar.u1;
-                    if (jn9Var3 != null) {
-                        jn9Var3.setOnClickListener(new jra(this, (byte) 19));
-                        gmbVar.u1.animate().alpha(1.0f).setDuration(150L).setListener(new zlb(this, (byte) 1)).start();
-                    }
-                    doa.F(true);
-                }
-                gmbVar.U();
-                gmbVar.J0.e();
-                return;
+    public static olb c(kj3 kj3Var) {
+        if (kj3Var != null) {
+            ImageReceiver imageReceiver = kj3Var.r;
+            if (kj3Var.getRootView() != null) {
+                float f = imageReceiver.N0;
+                olb olbVar = new olb(kj3Var, f / 2.0f);
+                int[] iArr = new int[2];
+                float[] fArr = new float[2];
+                kj3Var.getRootView().getLocationOnScreen(iArr);
+                bm.s1(kj3Var, (ViewGroup) kj3Var.getRootView(), fArr);
+                float f2 = iArr[0] + fArr[0] + imageReceiver.L0;
+                float f3 = iArr[1] + fArr[1] + imageReceiver.M0;
+                RectF rectF = olbVar.c;
+                rectF.set(f2, f3, f2 + f, f + f3);
+                olbVar.e = imageReceiver;
+                olbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
+                return olbVar;
+            }
+            return null;
         }
+        return null;
+    }
+
+    public static nlb d(nmb nmbVar) {
+        ef8 currentPeerView;
+        ke8 ke8Var;
+        float x;
+        if (nmbVar != null) {
+            nlb nlbVar = new nlb(nmbVar, (byte) 1);
+            dmb dmbVar = nmbVar.o0;
+            if (dmbVar != null && (currentPeerView = dmbVar.getCurrentPeerView()) != null && (ke8Var = currentPeerView.D0) != null) {
+                bmb bmbVar = nmbVar.s;
+                float f = 0.0f;
+                if (bmbVar == null) {
+                    x = 0.0f;
+                } else {
+                    x = bmbVar.getX();
+                }
+                bmb bmbVar2 = nmbVar.s;
+                if (bmbVar2 != null) {
+                    f = bmbVar2.getY();
+                }
+                nlbVar.c.set(ke8Var.getX() + currentPeerView.getX() + nmbVar.Y + x + nmbVar.w.getLeft(), ke8Var.getY() + currentPeerView.getY() + nmbVar.X + f + nmbVar.w.getTop(), (((x + nmbVar.Y) + nmbVar.w.getRight()) - (nmbVar.w.getWidth() - currentPeerView.getRight())) - (currentPeerView.getWidth() - ke8Var.getRight()), (((f + nmbVar.X) + nmbVar.w.getBottom()) - (nmbVar.w.getHeight() - currentPeerView.getBottom())) - (currentPeerView.getHeight() - ke8Var.getBottom()));
+                nlbVar.a = true;
+                nlbVar.b = bm.M(8.0f);
+                ef8 w = nmbVar.w();
+                if (w != null) {
+                    nlbVar.f = w.D0;
+                }
+                return nlbVar;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public abstract void e();
+
+    public abstract void f(boolean z);
+
+    public void a(Canvas canvas, float f) {
     }
 }

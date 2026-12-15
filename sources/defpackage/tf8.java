@@ -1,65 +1,220 @@
 package defpackage;
-public final class tf8 {
-    public int a;
-    public int b;
-    public int c;
+public final class tf8 implements ugc {
+    public final by3 a;
+    public final nf1 b = new nf1(10, new byte[10]);
+    public byte c = 0;
     public int d;
-    public String e;
+    public c3c e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
 
-    public final String a(String str, String str2, String str3) {
-        StringBuilder sb = new StringBuilder(20);
-        boolean z = false;
-        int i = 0;
-        boolean z2 = false;
-        boolean z3 = false;
-        for (int i2 = 0; i2 < this.e.length(); i2++) {
-            char charAt = this.e.charAt(i2);
-            if (charAt != '#') {
-                if (charAt != '(') {
-                    if (charAt != 'c') {
-                        if (charAt == 'n') {
-                            if (str3 != null) {
-                                sb.append(str3);
+    public tf8(by3 by3Var) {
+        this.a = by3Var;
+    }
+
+    @Override
+    public final void a(int i, s68 s68Var) {
+        int i2;
+        byte b;
+        byte b2;
+        int i3;
+        long j;
+        this.e.getClass();
+        int i4 = i & 1;
+        int i5 = -1;
+        byte b3 = 2;
+        int i6 = 0;
+        byte b4 = 3;
+        by3 by3Var = this.a;
+        if (i4 != 0) {
+            byte b5 = this.c;
+            if (b5 != 0 && b5 != 1) {
+                if (b5 != 2) {
+                    if (b5 == 3) {
+                        if (this.j != -1) {
+                            jqd.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
+                        }
+                        by3Var.e();
+                    } else {
+                        prb.a();
+                        return;
+                    }
+                } else {
+                    jqd.f("PesReader", "Unexpected start indicator reading extended header");
+                }
+            }
+            if (s68Var.c == 0) {
+                by3Var.f();
+            }
+            this.c = (byte) 1;
+            this.d = 0;
+        }
+        int i7 = i;
+        while (s68Var.a() > 0) {
+            byte b6 = this.c;
+            if (b6 != 0) {
+                nf1 nf1Var = this.b;
+                if (b6 != 1) {
+                    if (b6 != b3) {
+                        if (b6 == b4) {
+                            int a = s68Var.a();
+                            int i8 = this.j;
+                            if (i8 == i5) {
+                                i3 = i6;
+                            } else {
+                                i3 = a - i8;
                             }
-                            z2 = true;
+                            if (i3 > 0) {
+                                a -= i3;
+                                s68Var.M(s68Var.b + a);
+                            }
+                            by3Var.b(s68Var);
+                            int i9 = this.j;
+                            if (i9 != i5) {
+                                int i10 = i9 - a;
+                                this.j = i10;
+                                if (i10 == 0) {
+                                    by3Var.e();
+                                    this.c = (byte) 1;
+                                    this.d = i6;
+                                }
+                            }
+                            i2 = i6;
+                            b = b4;
+                        } else {
+                            prb.a();
+                            return;
                         }
                     } else {
-                        if (str2 != null) {
-                            sb.append(str2);
+                        if (b(s68Var, nf1Var.b, Math.min(10, this.i)) && b(s68Var, null, this.i)) {
+                            nf1Var.l(i6);
+                            int i11 = 4;
+                            if (this.f) {
+                                nf1Var.n(4);
+                                nf1Var.n(1);
+                                nf1Var.n(1);
+                                long f = (nf1Var.f(b4) << 30) | (nf1Var.f(15) << 15) | nf1Var.f(15);
+                                nf1Var.n(1);
+                                if (!this.h && this.g) {
+                                    nf1Var.n(4);
+                                    nf1Var.n(1);
+                                    nf1Var.n(1);
+                                    nf1Var.n(1);
+                                    this.e.b((nf1Var.f(b4) << 30) | (nf1Var.f(15) << 15) | nf1Var.f(15));
+                                    this.h = true;
+                                }
+                                j = this.e.b(f);
+                            } else {
+                                j = -9223372036854775807L;
+                            }
+                            if (!this.k) {
+                                i11 = 0;
+                            }
+                            i7 |= i11;
+                            by3Var.g(i7, j);
+                            this.c = (byte) 3;
+                            this.d = 0;
+                            b4 = 3;
+                            i5 = -1;
+                            b3 = 2;
+                            i6 = 0;
+                        } else {
+                            b = b4;
+                            i2 = i6;
                         }
-                        z = true;
                     }
-                } else if (i < str.length()) {
-                    z3 = true;
-                }
-                if (charAt == ' ' && i2 > 0) {
-                    int i3 = i2 - 1;
-                    if (this.e.charAt(i3) == 'n') {
-                        if (str3 == null) {
+                } else {
+                    b = b4;
+                    if (b(s68Var, nf1Var.b, 9)) {
+                        if (e()) {
+                            b2 = 2;
+                        } else {
+                            b2 = 0;
                         }
-                    }
-                    if (this.e.charAt(i3) == 'c' && str2 == null) {
-                    }
-                }
-                if (i < str.length() || (z3 && charAt == ')')) {
-                    sb.append(this.e.substring(i2, i2 + 1));
-                    if (charAt == ')') {
-                        z3 = false;
+                        this.c = b2;
+                        i2 = 0;
+                        this.d = 0;
+                    } else {
+                        i2 = 0;
                     }
                 }
-            } else if (i < str.length()) {
-                int i4 = i + 1;
-                sb.append(str.substring(i, i4));
-                i = i4;
-            } else if (z3) {
-                sb.append(" ");
+            } else {
+                i2 = i6;
+                b = b4;
+                s68Var.O(s68Var.a());
             }
+            b4 = b;
+            i6 = i2;
+            i5 = -1;
+            b3 = 2;
         }
-        if (str2 != null && !z) {
-            sb.insert(0, str2.concat(" "));
-        } else if (str3 != null && !z2) {
-            sb.insert(0, str3);
+    }
+
+    public final boolean b(s68 s68Var, byte[] bArr, int i) {
+        int min = Math.min(s68Var.a(), i - this.d);
+        if (min <= 0) {
+            return true;
         }
-        return sb.toString();
+        if (bArr == null) {
+            s68Var.O(min);
+        } else {
+            s68Var.k(this.d, min, bArr);
+        }
+        int i2 = this.d + min;
+        this.d = i2;
+        if (i2 == i) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void c(c3c c3cVar, db4 db4Var, tgc tgcVar) {
+        this.e = c3cVar;
+        this.a.h(db4Var, tgcVar);
+    }
+
+    @Override
+    public final void d() {
+        this.c = (byte) 0;
+        this.d = 0;
+        this.h = false;
+        this.a.d();
+    }
+
+    public final boolean e() {
+        nf1 nf1Var = this.b;
+        nf1Var.l(0);
+        int f = nf1Var.f(24);
+        if (f != 1) {
+            ct8.q(f, "Unexpected start code prefix: ", "PesReader");
+            this.j = -1;
+            return false;
+        }
+        nf1Var.n(8);
+        int f2 = nf1Var.f(16);
+        nf1Var.n(5);
+        this.k = nf1Var.e();
+        nf1Var.n(2);
+        this.f = nf1Var.e();
+        this.g = nf1Var.e();
+        nf1Var.n(6);
+        int f3 = nf1Var.f(8);
+        this.i = f3;
+        if (f2 == 0) {
+            this.j = -1;
+            return true;
+        }
+        int i = (f2 - 3) - f3;
+        this.j = i;
+        if (i < 0) {
+            jqd.f("PesReader", "Found negative packet payload size: " + this.j);
+            this.j = -1;
+        }
+        return true;
     }
 }

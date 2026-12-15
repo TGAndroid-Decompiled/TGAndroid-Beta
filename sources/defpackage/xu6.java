@@ -1,93 +1,64 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
-public final class xu6 extends Binder implements qq5 {
-    public final WeakReference a;
-
-    public xu6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
-    }
-
-    @Override
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        gfc.e();
-    }
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class xu6 extends lu6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
     @Override
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        gfc.e();
-    }
-
-    @Override
-    public final void j(jo8 jo8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        gfc.e();
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        jo8 jo8Var;
-        if (i != 3) {
-            if (i != 9) {
-                if (i != 1598968902) {
-                    WeakReference weakReference = this.a;
-                    switch (i) {
-                        case 11:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            parcel.readInt();
-                            if (weakReference.get() != null) {
-                                gfc.e();
-                                return false;
-                            }
-                            break;
-                        case 12:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            i(parcel.readInt());
-                            return true;
-                        case 13:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            if (weakReference.get() != null) {
-                                gfc.e();
-                                return false;
-                            }
-                            break;
-                        default:
-                            return super.onTransact(i, parcel, parcel2, i2);
-                    }
-                    return true;
-                }
-                parcel2.getClass();
-                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-                return true;
-            }
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
-        }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        if (parcel.readInt() != 0) {
-            jo8Var = jo8.CREATOR.createFromParcel(parcel);
+    public final String a() {
+        if (this.L != null) {
+            wf4.H(dlc.t0);
+            return wf4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            wf4.H(dlc.t0);
+            return wf4.L(this.J, null, true, true).getAbsolutePath();
         } else {
-            jo8Var = null;
+            return rt5.w(this.C).getAbsolutePath();
         }
-        j(jo8Var);
-        return true;
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this;
+    public final xu6 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            wf4.H(dlc.t0);
+            return wf4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            wf4.H(dlc.t0);
+            return wf4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
+        }
     }
 }

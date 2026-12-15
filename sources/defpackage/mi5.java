@@ -1,46 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class mi5 implements nu4, vd, sz7 {
-    public final byte a;
-    public final zi5 b;
+import android.app.Activity;
+public final class mi5 extends bb6 {
+    public final ni5 O2;
 
-    public mi5(zi5 zi5Var, byte b) {
-        this.a = b;
-        this.b = zi5Var;
+    public mi5(ni5 ni5Var, ni5 ni5Var2, Activity activity, int i, int i2, yxb yxbVar) {
+        super(i, i2, yxbVar, activity, ni5Var2);
+        this.O2 = ni5Var;
     }
 
     @Override
-    public final void a(int i) {
-        zi5 zi5Var = this.b;
-        zi5Var.b.a(Math.min(i, zi5Var.d0));
+    public final void dismiss() {
+        super.dismiss();
+        this.O2.C0 = false;
     }
 
     @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        zi5 zi5Var = this.b;
-        switch (b) {
-            case 1:
-                zi5Var.t0();
-                return;
-            default:
-                zi5Var.finishFragment();
-                return;
-        }
-    }
-
-    @Override
-    public final edd r1(View view, edd eddVar) {
-        int i = bm.I0(eddVar, false).d;
-        zi5 zi5Var = this.b;
-        zi5Var.n0 = i;
-        p91 p91Var = zi5Var.G;
-        if (p91Var != null) {
-            p91Var.setPadding(0, 0, 0, i);
-        }
-        zi5Var.m0();
-        zi5Var.k0();
-        return edd.b;
+    public final void i0() {
+        this.O2.C0 = false;
     }
 }

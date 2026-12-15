@@ -1,94 +1,73 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class gh7 implements Runnable {
-    public final byte a;
+import org.telegram.ui.Wallet.c;
+public final class gh7 implements qmc {
+    public final byte a = 0;
     public final boolean b;
-    public final boolean c;
-    public final Object d;
+    public final long c;
+    public final nv7 d;
     public final Object e;
     public final Object f;
-    public final Object h;
 
-    public gh7(ij7 ij7Var, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_channels_editAdmin tL_channels_editAdmin, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = ij7Var;
-        this.f = tL_error;
-        this.d = eVar;
-        this.h = tL_channels_editAdmin;
+    public gh7(lj7 lj7Var, long j, e eVar, TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights, boolean z) {
+        this.d = lj7Var;
+        this.c = j;
+        this.e = eVar;
+        this.f = tL_messages_editChatDefaultBannedRights;
         this.b = z;
-        this.c = z2;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.h;
-        Object obj2 = this.d;
         Object obj3 = this.f;
+        boolean z = this.b;
         Object obj4 = this.e;
+        nv7 nv7Var = this.d;
         switch (b) {
             case 0:
-                dk.c0(((ij7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_channels_editAdmin) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
-                return;
-            case 1:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
-                e eVar = (e) obj2;
-                e eVar2 = (e) obj;
-                Drawable drawable = ActionBarLayout.w1;
-                if (z2) {
-                    actionBarLayout.h = true;
-                    actionBarLayout.K = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                    actionBarLayout.b0 = false;
-                    actionBarLayout.s.setScaleX(1.0f);
-                    actionBarLayout.s.setScaleY(1.0f);
-                } else {
-                    actionBarLayout.U(eVar, z);
-                    actionBarLayout.s.setTranslationX(0.0f);
+                lj7 lj7Var = (lj7) nv7Var;
+                e eVar = (e) obj4;
+                TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights = (TLRPC.TL_messages_editChatDefaultBannedRights) obj3;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error == null) {
+                    lj7Var.getClass();
+                    bm.g3(new ie7(lj7Var, this.c, (byte) 20), 1000L);
+                    return;
                 }
-                if (eVar != null) {
-                    eVar.onTransitionAnimationEnd(false, false);
-                }
-                eVar2.onTransitionAnimationEnd(true, false);
-                eVar2.onBecomeFullyVisible();
-                return;
-            case 2:
-                ((mx7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                dk.c0(lj7Var.currentAccount, tL_error, eVar, tL_messages_editChatDefaultBannedRights, Boolean.valueOf(z));
                 return;
             default:
-                ((TwoStepVerificationActivity) obj4).m0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                t4d t4dVar = (t4d) nv7Var;
+                String str = (String) obj4;
+                c cVar = (c) obj3;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (str2 != null) {
+                    t4dVar.e0.setLoading(false);
+                    m41.b0(t4dVar).f0(str2, false);
+                    return;
+                }
+                wallettransaction.peer = c.h(t4dVar.f, t4dVar.h, t4dVar.n);
+                wallettransaction.comment = str;
+                wallettransaction.comment_encrypted = z;
+                wallettransaction.date = t4dVar.getConnectionsManager().getCurrentTime();
+                bm.w1(t4dVar.I);
+                i1d.M0(t4dVar.getParentActivity(), t4dVar.getCurrentAccount(), wallettransaction, new l4d(t4dVar, cVar, this.c, (byte) 1), new j4d(t4dVar, (byte) 4), t4dVar.o0(), null, t4dVar.getResourceProvider());
+                bm.g3(new h4d(t4dVar, (byte) 3), 1000L);
                 return;
         }
     }
 
-    public gh7(kv7 kv7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
-        this.a = b;
-        this.e = kv7Var;
-        this.f = obj;
-        this.d = obj2;
+    public gh7(t4d t4dVar, String str, boolean z, c cVar, long j) {
+        this.d = t4dVar;
+        this.e = str;
         this.b = z;
-        this.c = z2;
-        this.h = obj3;
-    }
-
-    public gh7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
-        this.a = (byte) 1;
-        this.e = actionBarLayout;
-        this.b = z;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = z2;
-        this.d = eVar;
-        this.h = eVar2;
+        this.f = cVar;
+        this.c = j;
     }
 }

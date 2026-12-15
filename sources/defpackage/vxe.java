@@ -1,156 +1,67 @@
 package defpackage;
+public final class vxe extends the {
+    private static final vxe zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private int zzg;
+    private int zzh;
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.Base64;
-import android.util.Xml;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import org.xmlpull.v1.XmlPullParserException;
-public abstract class vxe {
-    public static wr4 a(XmlResourceParser xmlResourceParser, Resources resources) {
-        int next;
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        pr4 pr4Var;
-        do {
-            next = xmlResourceParser.next();
-            if (next == 2) {
-                xmlResourceParser.require(2, null, "font-family");
-                if (xmlResourceParser.getName().equals("font-family")) {
-                    TypedArray obtainAttributes = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), sa9.b);
-                    String string = obtainAttributes.getString(0);
-                    String string2 = obtainAttributes.getString(5);
-                    String string3 = obtainAttributes.getString(6);
-                    String string4 = obtainAttributes.getString(2);
-                    int resourceId = obtainAttributes.getResourceId(1, 0);
-                    int integer = obtainAttributes.getInteger(3, 1);
-                    int integer2 = obtainAttributes.getInteger(4, 500);
-                    String string5 = obtainAttributes.getString(7);
-                    obtainAttributes.recycle();
-                    if (string != null && string2 != null && string3 != null) {
-                        while (xmlResourceParser.next() != 3) {
-                            c(xmlResourceParser);
-                        }
-                        List b = b(resources, resourceId);
-                        if (string4 != null) {
-                            pr4Var = new pr4(string, string2, string4, b);
-                        } else {
-                            pr4Var = null;
-                        }
-                        return new zr4(new pr4(string, string2, string3, b), pr4Var, integer, integer2, string5);
-                    }
-                    ArrayList arrayList = new ArrayList();
-                    while (xmlResourceParser.next() != 3) {
-                        if (xmlResourceParser.getEventType() == 2) {
-                            if (xmlResourceParser.getName().equals("font")) {
-                                TypedArray obtainAttributes2 = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), sa9.c);
-                                int i4 = 8;
-                                if (!obtainAttributes2.hasValue(8)) {
-                                    i4 = 1;
-                                }
-                                int i5 = obtainAttributes2.getInt(i4, 400);
-                                if (obtainAttributes2.hasValue(6)) {
-                                    i = 6;
-                                } else {
-                                    i = 2;
-                                }
-                                if (1 == obtainAttributes2.getInt(i, 0)) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                int i6 = 9;
-                                if (!obtainAttributes2.hasValue(9)) {
-                                    i6 = 3;
-                                }
-                                if (obtainAttributes2.hasValue(7)) {
-                                    i2 = 7;
-                                } else {
-                                    i2 = 4;
-                                }
-                                String string6 = obtainAttributes2.getString(i2);
-                                int i7 = obtainAttributes2.getInt(i6, 0);
-                                if (obtainAttributes2.hasValue(5)) {
-                                    i3 = 5;
-                                } else {
-                                    i3 = 0;
-                                }
-                                int resourceId2 = obtainAttributes2.getResourceId(i3, 0);
-                                String string7 = obtainAttributes2.getString(i3);
-                                obtainAttributes2.recycle();
-                                while (xmlResourceParser.next() != 3) {
-                                    c(xmlResourceParser);
-                                }
-                                arrayList.add(new yr4(string7, i5, z, string6, i7, resourceId2));
-                            } else {
-                                c(xmlResourceParser);
-                            }
-                        }
-                    }
-                    if (arrayList.isEmpty()) {
-                        return null;
-                    }
-                    return new xr4((yr4[]) arrayList.toArray(new yr4[0]));
-                }
-                c(xmlResourceParser);
-                return null;
-            }
-        } while (next != 1);
-        throw new XmlPullParserException("No start tag found");
+    static {
+        vxe vxeVar = new vxe();
+        zzb = vxeVar;
+        the.k(vxe.class, vxeVar);
     }
 
-    public static List b(Resources resources, int i) {
-        if (i == 0) {
-            return Collections.EMPTY_LIST;
-        }
-        TypedArray obtainTypedArray = resources.obtainTypedArray(i);
-        try {
-            if (obtainTypedArray.length() == 0) {
-                return Collections.EMPTY_LIST;
-            }
-            ArrayList arrayList = new ArrayList();
-            if (obtainTypedArray.getType(0) == 1) {
-                for (int i2 = 0; i2 < obtainTypedArray.length(); i2++) {
-                    int resourceId = obtainTypedArray.getResourceId(i2, 0);
-                    if (resourceId != 0) {
-                        String[] stringArray = resources.getStringArray(resourceId);
-                        ArrayList arrayList2 = new ArrayList();
-                        for (String str : stringArray) {
-                            arrayList2.add(Base64.decode(str, 0));
-                        }
-                        arrayList.add(arrayList2);
-                    }
-                }
-            } else {
-                String[] stringArray2 = resources.getStringArray(i);
-                ArrayList arrayList3 = new ArrayList();
-                for (String str2 : stringArray2) {
-                    arrayList3.add(Base64.decode(str2, 0));
-                }
-                arrayList.add(arrayList3);
-            }
-            return arrayList;
-        } finally {
-            obtainTypedArray.recycle();
-        }
+    public static void o(vxe vxeVar, tze tzeVar) {
+        vxeVar.zzh = tzeVar.a;
+        vxeVar.zzd |= 2;
     }
 
-    public static void c(XmlResourceParser xmlResourceParser) {
-        int i = 1;
-        while (i > 0) {
-            int next = xmlResourceParser.next();
-            if (next != 2) {
-                if (next == 3) {
-                    i--;
+    public static void p(vxe vxeVar, v3f v3fVar) {
+        vxeVar.zzf = v3fVar;
+        vxeVar.zze = 4;
+    }
+
+    public static void q(vxe vxeVar, t6f t6fVar) {
+        vxeVar.zzf = t6fVar;
+        vxeVar.zze = 3;
+    }
+
+    public static void r(vxe vxeVar, int i) {
+        vxeVar.zzg = i - 1;
+        vxeVar.zzd |= 1;
+    }
+
+    public static dxe s() {
+        return (dxe) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new vfe(zzb);
                 }
-            } else {
-                i++;
+                return new vxe();
             }
+            return new lqe(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", p6e.c, b2f.class, t6f.class, v3f.class, "zzh", p6e.e});
         }
+        return (byte) 1;
+    }
+
+    public final v3f n() {
+        if (this.zze == 4) {
+            return (v3f) this.zzf;
+        }
+        return v3f.o();
     }
 }

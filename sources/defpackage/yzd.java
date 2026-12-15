@@ -1,74 +1,30 @@
 package defpackage;
+public final class yzd extends bkc {
+    public static final Object c = new Object();
+    public Object b;
 
-import java.util.List;
-import java.util.Map;
-public abstract class yzd {
-    public static final String a(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
-        }
-        return sb.toString();
+    public yzd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
-    public static final void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                sb.append(' ');
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                yxe yxeVar = yxe.c;
-                sb.append(ljf.a(new yxe(((String) obj).getBytes(m3f.a))));
-                sb.append('\"');
-            } else if (obj instanceof yxe) {
-                sb.append(": \"");
-                sb.append(ljf.a((yxe) obj));
-                sb.append('\"');
-            } else if (obj instanceof t2f) {
-                sb.append(" {");
-                c((t2f) obj, sb, i + 2);
-                sb.append("\n");
-                while (i2 < i) {
-                    sb.append(' ');
-                    i2++;
-                }
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i4 = i + 2;
-                b(sb, i4, "key", entry2.getKey());
-                b(sb, i4, "value", entry2.getValue());
-                sb.append("\n");
-                while (i2 < i) {
-                    sb.append(' ');
-                    i2++;
-                }
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj.toString());
-            }
+    @Override
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
+        return false;
     }
 
-    public static void c(defpackage.t2f r13, java.lang.StringBuilder r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yzd.c(t2f, java.lang.StringBuilder, int):void");
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        g95.p();
+        return null;
     }
 }

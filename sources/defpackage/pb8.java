@@ -1,19 +1,13 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pb8 extends c4 {
-    public static final Parcelable.Creator<pb8> CREATOR = new dkd((byte) 13);
-    public int a;
-    public String b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public interface pb8 {
+    void a(TL_account.Password password);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        int i2 = this.a;
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        c9f.l(parcel, 3, this.b);
-        c9f.s(parcel, r);
-    }
+    void b();
+
+    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
+
+    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
 }

@@ -1,51 +1,52 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_feed;
-public final class ft7 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public boolean E;
-    public long F;
-    public TL_feed.FeedPosition G;
-    public TL_feed.FeedPosition H;
-    public rs7 I;
-    public et7 g;
-    public h27 h;
-    public ys7 i;
-    public FrameLayout j;
-    public ht7 k;
-    public LinearLayout l;
-    public ImageView m;
-    public TextView n;
-    public Boolean o;
-    public ViewGroup p;
-    public oo4 q;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public final ArrayList a = new ArrayList();
-    public final HashSet b = new HashSet();
-    public final IdentityHashMap c = new IdentityHashMap();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashSet f = new HashSet();
-    public int r = Utilities.b.nextInt(3);
-    public final HashMap J = new HashMap();
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class ft7 extends Drawable {
+    public final Paint a;
+    public final RectF b;
+    public final float c;
+    public float d;
+    public final float e;
+
+    public ft7(float f, float f2, int i) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new RectF();
+        paint.setColor(i);
+        this.c = f;
+        this.e = f2;
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float M = bm.M(4.0f) / this.e;
+        int p1 = cyb.p1(this.d, 318767104);
+        Paint paint = this.a;
+        paint.setShadowLayer(M, 0.0f, 0.0f, p1);
+        float f = this.d;
+        float f2 = this.c;
+        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

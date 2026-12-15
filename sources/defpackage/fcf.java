@@ -1,26 +1,28 @@
 package defpackage;
+public final class fcf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final avf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class fcf implements vcf {
-    public final ArrayList a;
-
-    public fcf(Context context, nbf nbfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        nbfVar.getClass();
-        arrayList.add(new zdf(context, nbfVar));
-    }
-
-    @Override
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((vcf) obj).a(oyVar);
-        }
+    public fcf(f8f f8fVar) {
+        this.a = f8fVar.a;
+        this.b = f8fVar.b;
+        this.c = f8fVar.c;
+        this.d = f8fVar.d;
+        this.e = (avf) f8fVar.k;
+        this.f = f8fVar.e;
+        this.g = f8fVar.f;
+        this.h = f8fVar.g;
+        this.i = f8fVar.h;
+        this.j = f8fVar.i;
+        this.k = f8fVar.j;
     }
 }

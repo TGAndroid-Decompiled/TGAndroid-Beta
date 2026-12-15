@@ -1,5 +1,5 @@
 package defpackage;
-public final class wf3 implements gs8 {
+public final class wf3 implements js8 {
     public final hg3 a;
     public final cg3 b;
 

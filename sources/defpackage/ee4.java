@@ -1,134 +1,45 @@
 package defpackage;
 public final class ee4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final ce4 f;
-    public String g;
-    public String h;
-    public Integer i;
-    public final int j;
-    public long k;
-    public int l;
+    public final Long a;
+    public final int b;
+    public final String c;
 
-    public ee4(long j, long j2, int i, String str, String str2, String str3, ce4 ce4Var, int i2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.d = i;
-        this.g = str;
-        this.h = str2;
-        this.e = str3;
-        this.f = ce4Var;
-        this.j = i2;
-        this.c = j3;
+    public ee4(Long l, int i, String str) {
+        this.a = l;
+        this.b = i;
+        this.c = str;
     }
 
-    public static ee4 a(String str) {
-        Long valueOf;
-        String str2;
-        ce4 ce4Var;
-        String[] split = str.split("\t");
-        Integer num = null;
-        if (split[6].equals("null")) {
-            valueOf = null;
-        } else {
-            valueOf = Long.valueOf(split[6]);
+    public final boolean equals(Object obj) {
+        if ((obj instanceof ee4) && obj.toString().equals(toString())) {
+            return true;
         }
-        long parseLong = Long.parseLong(split[0]);
-        long parseLong2 = Long.parseLong(split[1]);
-        int parseInt = Integer.parseInt(split[2]);
-        String str3 = split[3];
-        String str4 = split[4];
-        if (str4.equals("null")) {
-            str2 = null;
-        } else {
-            str2 = str4;
-        }
-        String str5 = split[5];
-        if (valueOf == null && split[8].equals("null")) {
-            ce4Var = null;
-        } else {
-            int parseInt2 = Integer.parseInt(split[7]);
-            String str6 = split[8];
-            if (str6.equals("null")) {
-                str6 = null;
-            }
-            ce4Var = new ce4(valueOf, parseInt2, str6);
-        }
-        ee4 ee4Var = new ee4(parseLong, parseLong2, parseInt, str3, str2, str5, ce4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
-        if (!split[9].equals("null")) {
-            num = Integer.valueOf(split[9]);
-        }
-        ee4Var.i = num;
-        ee4Var.k = Long.parseLong(split[12]);
-        ee4Var.l = Integer.parseInt(split[13]);
-        return ee4Var;
+        return false;
     }
 
-    public final String b() {
-        ce4 ce4Var;
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append("\t");
-        sb.append(this.b);
-        sb.append("\t");
-        sb.append(this.d);
-        sb.append("\t");
-        sb.append(this.g);
-        sb.append("\t");
-        sb.append(this.h);
-        sb.append("\t");
-        sb.append(this.e);
-        sb.append("\t");
-        if (this.f == null) {
-            str = "null\t0\tnull";
-        } else {
-            str = ce4Var.a + "\t" + ce4Var.b + "\t" + ce4Var.c;
-        }
-        sb.append(str);
-        sb.append("\t");
-        sb.append(this.i);
-        sb.append("\t");
-        sb.append(this.j);
-        sb.append("\t");
-        sb.append(this.c);
-        sb.append("\t");
-        sb.append(this.k);
-        sb.append("\t");
-        sb.append(this.l);
-        return sb.toString();
+    public final int hashCode() {
+        return toString().hashCode();
     }
 
     public final String toString() {
-        String str;
+        String l;
         StringBuilder sb = new StringBuilder();
-        sb.append(this.g);
-        String str2 = "";
-        if (this.h == null) {
-            str = "";
+        String str = "-";
+        Long l2 = this.a;
+        if (l2 == null) {
+            l = "-";
         } else {
-            str = o40.l(new StringBuilder("("), this.h, ")");
+            l = l2.toString();
+        }
+        sb.append(l);
+        sb.append("#");
+        sb.append(this.b);
+        sb.append(" ");
+        String str2 = this.c;
+        if (str2 != null) {
+            str = str2;
         }
         sb.append(str);
-        sb.append(" ");
-        sb.append(-this.a);
-        sb.append(":");
-        sb.append(this.d);
-        sb.append(" ");
-        sb.append(this.e);
-        sb.append(" ");
-        Object obj = this.f;
-        if (obj == null) {
-            obj = "-#0 -";
-        }
-        sb.append(obj);
-        if (this.i != null) {
-            str2 = " " + this.i + "ms";
-        }
-        sb.append(str2);
         return sb.toString();
     }
 }

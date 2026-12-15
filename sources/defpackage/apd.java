@@ -1,4 +1,5 @@
 package defpackage;
 public abstract class apd {
-    public static final iuf a = new iuf((byte) 19);
+    private static boolean zzey = false;
+    protected int zzex;
 }

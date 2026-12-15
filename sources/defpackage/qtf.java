@@ -1,3 +1,3 @@
 package defpackage;
-public final class qtf extends led implements dp5 {
+public abstract class qtf {
 }

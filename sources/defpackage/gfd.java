@@ -1,36 +1,39 @@
 package defpackage;
-public final class gfd {
-    public final byte a;
-    public final long b;
+public final class gfd implements kfd {
+    public static final Object c = new Object();
+    public volatile hfd a;
+    public volatile Object b;
 
-    public gfd(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof gfd) {
-                gfd gfdVar = (gfd) obj;
-                if (this.a == gfdVar.a && this.b == gfdVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public static gfd b(hfd hfdVar) {
+        if (hfdVar instanceof gfd) {
+            return (gfd) hfdVar;
         }
-        return true;
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = hfdVar;
+        return obj;
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return a37.p(sb, this.b, "}");
+    @Override
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.a();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
+            }
+            return obj;
+        }
+        return obj2;
     }
 }

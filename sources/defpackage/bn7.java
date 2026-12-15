@@ -1,44 +1,112 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class bn7 implements Closeable, u96 {
-    public static final s33 e = new s33("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final ip6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+import java.util.Collection;
+import java.util.Deque;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class bn7 implements ExecutorService, AutoCloseable {
+    public static final ThreadLocal b = new ThreadLocal();
+    public final ThreadPoolExecutor a;
 
-    public bn7(ip6 ip6Var, Executor executor) {
-        this.b = ip6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) ip6Var.b).incrementAndGet();
-        ip6Var.a(executor, wqd.a, cancellationTokenSource.getToken()).addOnFailureListener(ohf.f);
-    }
-
-    public final synchronized Task c(qw5 qw5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new xm7("This detector is already closed!", 14));
-        } else if (qw5Var.b >= 32 && qw5Var.c >= 32) {
-            return this.b.a(this.d, new sta(this, qw5Var), this.c.getToken());
-        } else {
-            return Tasks.forException(new xm7("InputImage width and height should be at least 32!", 3));
-        }
+    public bn7() {
+        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
+        int availableProcessors = Runtime.getRuntime().availableProcessors();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new rf3(defaultThreadFactory, (byte) 2));
+        this.a = threadPoolExecutor;
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
     }
 
     @Override
-    @j08(l96.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override
+    public final void close() {
+        a3.e(this);
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        Deque deque = (Deque) b.get();
+        if (deque != null && deque.size() <= 1) {
+            deque.add(runnable);
+            if (deque.size() <= 1) {
+                do {
+                    runnable.run();
+                    deque.removeFirst();
+                    runnable = (Runnable) deque.peekFirst();
+                } while (runnable != null);
+                return;
+            }
+            return;
         }
+        this.a.execute(new m1a(runnable, (byte) 3));
+    }
+
+    @Override
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
+    }
+
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
     }
 }

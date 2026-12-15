@@ -23,7 +23,7 @@ public final class nf1 {
         } else {
             z = false;
         }
-        a7f.p(z);
+        k7f.p(z);
     }
 
     public final int b() {
@@ -46,7 +46,7 @@ public final class nf1 {
         } else {
             z = false;
         }
-        a7f.p(z);
+        k7f.p(z);
         return this.c;
     }
 
@@ -162,12 +162,12 @@ public final class nf1 {
     public final long h(int i) {
         if (i <= 32) {
             int f = f(i);
-            String str = gmc.a;
+            String str = nmc.a;
             return f & 4294967295L;
         }
         int f2 = f(i - 32);
         int f3 = f(32);
-        String str2 = gmc.a;
+        String str2 = nmc.a;
         return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
     }
 
@@ -178,7 +178,7 @@ public final class nf1 {
         } else {
             z = false;
         }
-        a7f.p(z);
+        k7f.p(z);
         System.arraycopy(this.b, this.c, bArr, 0, i);
         this.c += i;
         a();
@@ -191,9 +191,9 @@ public final class nf1 {
         this.e = i;
     }
 
-    public final void k(p68 p68Var) {
-        j(p68Var.c, p68Var.a);
-        l(p68Var.b << 3);
+    public final void k(s68 s68Var) {
+        j(s68Var.c, s68Var.a);
+        l(s68Var.b << 3);
     }
 
     public final void l(int i) {
@@ -246,7 +246,7 @@ public final class nf1 {
                 } else {
                     z = false;
                 }
-                a7f.p(z);
+                k7f.p(z);
                 return;
         }
     }
@@ -258,7 +258,7 @@ public final class nf1 {
         } else {
             z = false;
         }
-        a7f.p(z);
+        k7f.p(z);
         this.c += i;
         a();
     }
@@ -277,6 +277,6 @@ public final class nf1 {
 
     public nf1() {
         this.a = (byte) 1;
-        this.b = gmc.b;
+        this.b = nmc.b;
     }
 }

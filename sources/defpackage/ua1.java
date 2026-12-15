@@ -3,41 +3,41 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class ua1 extends yhc {
+public final class ua1 extends fic {
     public static final int b = 0;
 
     static {
-        yhc.h(new yhc());
+        fic.h(new fic());
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
         String lowerCase;
         va1 va1Var = (va1) view;
-        TLRPC.Chat chat = (TLRPC.Chat) zhcVar.H;
-        View.OnClickListener onClickListener = zhcVar.E;
+        TLRPC.Chat chat = (TLRPC.Chat) gicVar.H;
+        View.OnClickListener onClickListener = gicVar.E;
         va1Var.c = chat;
-        w49 w49Var = va1Var.b;
-        w49Var.setTag(Long.valueOf(chat.id));
+        z49 z49Var = va1Var.b;
+        z49Var.setTag(Long.valueOf(chat.id));
         if (bf2.T(chat) && !chat.megagroup) {
             if (!bf2.t0(chat)) {
-                lowerCase = fi6.M0(2131752293, null).toLowerCase();
+                lowerCase = hi6.M0(2131752293, null).toLowerCase();
             } else {
-                lowerCase = fi6.M0(2131752282, null).toLowerCase();
+                lowerCase = hi6.M0(2131752282, null).toLowerCase();
             }
         } else if (chat.has_geo) {
-            lowerCase = fi6.M0(2131748360, null);
+            lowerCase = hi6.M0(2131748360, null);
         } else if (!bf2.t0(chat)) {
-            lowerCase = fi6.M0(2131748359, null).toLowerCase();
+            lowerCase = hi6.M0(2131748359, null).toLowerCase();
         } else {
-            lowerCase = fi6.M0(2131748356, null).toLowerCase();
+            lowerCase = hi6.M0(2131748356, null).toLowerCase();
         }
         va1Var.a.z(chat, null, null, lowerCase, false, false);
-        w49Var.setOnClickListener(onClickListener);
+        z49Var.setOnClickListener(onClickListener);
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
         return new va1(context);
     }
 }

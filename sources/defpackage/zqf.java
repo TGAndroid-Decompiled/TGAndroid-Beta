@@ -1,10 +1,16 @@
 package defpackage;
 public final class zqf {
-    public static final zqf c = new Object();
-    public volatile Thread a;
-    public volatile zqf b;
+    public final rjf a;
+    public final gjf b;
+    public final esf c;
+    public final mtd d;
+    public final mtd e;
 
-    public zqf() {
-        brf.f.d(this, Thread.currentThread());
+    public zqf(mo2 mo2Var) {
+        this.a = (rjf) mo2Var.b;
+        this.b = (gjf) mo2Var.c;
+        this.c = (esf) mo2Var.d;
+        this.d = (mtd) mo2Var.e;
+        this.e = (mtd) mo2Var.f;
     }
 }

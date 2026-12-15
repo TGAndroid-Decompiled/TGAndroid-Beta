@@ -40,8 +40,8 @@ public final class nx extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         float f;
-        gz9 gz9Var;
-        c7a c7aVar;
+        jz9 jz9Var;
+        f7a f7aVar;
         byte b = this.a;
         int i = 8;
         float f2 = 1.0f;
@@ -88,11 +88,11 @@ public final class nx extends AnimatorListenerAdapter {
                 return;
             case 2:
                 ArrayList arrayList = (ArrayList) obj;
-                pub pubVar = ((fb2) obj2).O;
+                wub wubVar = ((fb2) obj2).O;
                 if (this.b) {
                     i = 0;
                 }
-                pubVar.setVisibility(i);
+                wubVar.setVisibility(i);
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
                     ((View) arrayList.get(i2)).setTranslationY(0.0f);
                 }
@@ -104,94 +104,94 @@ public final class nx extends AnimatorListenerAdapter {
                 z73Var.a(this.b);
                 return;
             case 4:
-                sf5 sf5Var = (sf5) obj2;
-                sd5 sd5Var = sf5Var.o4;
-                tg5 tg5Var = (tg5) obj;
-                if (tg5Var != null) {
-                    tg5Var.f = false;
+                uf5 uf5Var = (uf5) obj2;
+                ud5 ud5Var = uf5Var.o4;
+                vg5 vg5Var = (vg5) obj;
+                if (vg5Var != null) {
+                    vg5Var.f = false;
                 }
-                ov7.f(sf5Var.j1.a).j(sf5Var.O4);
-                sf5Var.N4 = false;
+                rv7.f(uf5Var.j1.a).j(uf5Var.O4);
+                uf5Var.N4 = false;
                 boolean z = this.b;
                 if (z) {
                     f = 1.0f;
                 } else {
                     f = 0.0f;
                 }
-                sf5Var.S3 = f;
-                sf5Var.P3.n = f;
+                uf5Var.S3 = f;
+                uf5Var.P3.n = f;
                 if (!z) {
-                    sf5Var.H4.setAlpha(0);
-                    sf5Var.M0();
-                    if (sf5Var.T3.getParent() != null) {
-                        sf5Var.b.removeView(sf5Var.T3);
+                    uf5Var.H4.setAlpha(0);
+                    uf5Var.M0();
+                    if (uf5Var.T3.getParent() != null) {
+                        uf5Var.b.removeView(uf5Var.T3);
                     }
-                    sf5Var.T3 = null;
-                    sd5Var.setVisibility(8);
-                    sf5Var.U3 = false;
-                    sf5Var.N1.X = true;
-                    sf5Var.Q3.setVisibility(8);
-                    if (sf5Var.h2) {
-                        sf5Var.h2 = false;
-                        sf5Var.y0(true);
+                    uf5Var.T3 = null;
+                    ud5Var.setVisibility(8);
+                    uf5Var.U3 = false;
+                    uf5Var.N1.X = true;
+                    uf5Var.Q3.setVisibility(8);
+                    if (uf5Var.h2) {
+                        uf5Var.h2 = false;
+                        uf5Var.y0(true);
                     }
-                    tg5 tg5Var2 = sf5Var.K4;
-                    if (tg5Var2 != null) {
-                        tg5Var2.a.setRoundCorners(0.0f);
+                    vg5 vg5Var2 = uf5Var.K4;
+                    if (vg5Var2 != null) {
+                        vg5Var2.a.setRoundCorners(0.0f);
                     }
                 } else {
-                    sd5Var.setAlpha(1.0f);
-                    sd5Var.setScaleX(1.0f);
-                    sd5Var.setScaleY(1.0f);
-                    sd5Var.setTranslationX(0.0f);
-                    sd5Var.setTranslationY(0.0f);
+                    ud5Var.setAlpha(1.0f);
+                    ud5Var.setScaleX(1.0f);
+                    ud5Var.setScaleY(1.0f);
+                    ud5Var.setTranslationX(0.0f);
+                    ud5Var.setTranslationY(0.0f);
                 }
-                sf5Var.D0();
-                sf5Var.b.invalidate();
-                sf5Var.h1.invalidate();
-                sf5Var.F1.invalidate();
+                uf5Var.D0();
+                uf5Var.b.invalidate();
+                uf5Var.h1.invalidate();
+                uf5Var.F1.invalidate();
                 return;
             case 5:
-                tg5 tg5Var3 = (tg5) obj2;
-                tg5 tg5Var4 = (tg5) obj;
-                tg5Var4.setScaleX(1.0f);
-                tg5Var4.setScaleY(1.0f);
-                tg5Var4.setAlpha(1.0f);
+                vg5 vg5Var3 = (vg5) obj2;
+                vg5 vg5Var4 = (vg5) obj;
+                vg5Var4.setScaleX(1.0f);
+                vg5Var4.setScaleY(1.0f);
+                vg5Var4.setAlpha(1.0f);
                 if (this.b) {
-                    tg5Var3.y.removeView(tg5Var4);
-                    tg5Var3.e();
+                    vg5Var3.y.removeView(vg5Var4);
+                    vg5Var3.e();
                 }
-                tg5Var4.setVisibility(8);
+                vg5Var4.setVisibility(8);
                 return;
             case 6:
-                pwa pwaVar = (pwa) obj;
-                io6 io6Var = (io6) obj2;
-                if (!io6Var.K && this.b) {
-                    io6Var.M1(true, true);
+                swa swaVar = (swa) obj;
+                ko6 ko6Var = (ko6) obj2;
+                if (!ko6Var.K && this.b) {
+                    ko6Var.M1(true, true);
                 }
-                pwaVar.setVisibility(8);
-                pwaVar.g();
-                pwaVar.setX(0.0f);
+                swaVar.setVisibility(8);
+                swaVar.g();
+                swaVar.setX(0.0f);
                 return;
             case 7:
-                ar8 ar8Var = (ar8) obj2;
+                dr8 dr8Var = (dr8) obj2;
                 if (!this.b) {
                     f2 = 0.0f;
                 }
-                ar8Var.E = f2;
-                ar8Var.c.invalidate();
-                ar8Var.d.invalidate();
-                ar8Var.e();
-                sq8 sq8Var = (sq8) obj;
-                if (sq8Var != null) {
-                    sq8Var.run();
+                dr8Var.E = f2;
+                dr8Var.c.invalidate();
+                dr8Var.d.invalidate();
+                dr8Var.e();
+                vq8 vq8Var = (vq8) obj;
+                if (vq8Var != null) {
+                    vq8Var.run();
                     return;
                 }
                 return;
             case 8:
-                j89 j89Var = (j89) obj2;
-                if (j89Var.U == animator) {
-                    j89Var.U = null;
+                m89 m89Var = (m89) obj2;
+                if (m89Var.U == animator) {
+                    m89Var.U = null;
                 }
                 if (!this.b) {
                     ((Runnable) obj).run();
@@ -199,33 +199,33 @@ public final class nx extends AnimatorListenerAdapter {
                 }
                 return;
             case 9:
-                s89 s89Var = (s89) obj2;
-                s89Var.n0();
-                g99 g99Var = s89Var.d;
+                v89 v89Var = (v89) obj2;
+                v89Var.n0();
+                j99 j99Var = v89Var.d;
                 if (!this.b) {
                     f2 = 0.0f;
                 }
-                g99Var.setReveal(f2);
+                j99Var.setReveal(f2);
                 ((Runnable) obj).run();
                 return;
             case 10:
-                ((yz9) obj2).P.k0 = null;
-                if (!this.b && (gz9Var = (gz9) obj) != null) {
-                    gz9Var.run();
+                ((b0a) obj2).P.k0 = null;
+                if (!this.b && (jz9Var = (jz9) obj) != null) {
+                    jz9Var.run();
                     return;
                 }
                 return;
             case 11:
-                g3a g3aVar = (g3a) obj2;
+                j3a j3aVar = (j3a) obj2;
                 if (this.b) {
                     f3 = 1.0f;
                 }
-                g3aVar.r = f3;
-                g3aVar.E.setScaleX(bm.U1(0.8f, 1.0f, f3));
-                g3aVar.E.setScaleY(bm.U1(0.8f, 1.0f, g3aVar.r));
-                g3aVar.E.setAlpha(g3aVar.r);
-                g3aVar.s.invalidate();
-                g3aVar.w.invalidate();
+                j3aVar.r = f3;
+                j3aVar.E.setScaleX(bm.U1(0.8f, 1.0f, f3));
+                j3aVar.E.setScaleY(bm.U1(0.8f, 1.0f, j3aVar.r));
+                j3aVar.E.setAlpha(j3aVar.r);
+                j3aVar.s.invalidate();
+                j3aVar.w.invalidate();
                 Runnable runnable = (Runnable) obj;
                 if (runnable != null) {
                     bm.f3(runnable);
@@ -233,71 +233,71 @@ public final class nx extends AnimatorListenerAdapter {
                 }
                 return;
             case 12:
-                d7a d7aVar = (d7a) obj2;
+                g7a g7aVar = (g7a) obj2;
                 if (!this.b) {
                     f2 = 0.0f;
                 }
-                d7aVar.s = f2;
-                d7aVar.b.invalidate();
-                d7aVar.c.invalidate();
-                d7aVar.e();
-                TextView textView = d7aVar.E;
+                g7aVar.s = f2;
+                g7aVar.b.invalidate();
+                g7aVar.c.invalidate();
+                g7aVar.e();
+                TextView textView = g7aVar.E;
                 if (textView != null) {
-                    textView.setAlpha(d7aVar.s);
+                    textView.setAlpha(g7aVar.s);
                 }
-                if (d7aVar.T) {
-                    d7aVar.O.invalidate();
+                if (g7aVar.T) {
+                    g7aVar.O.invalidate();
                 }
-                if (!d7aVar.T && (c7aVar = d7aVar.O) != null && c7aVar.getSeekBarWaveform() != null) {
-                    s7a seekBarWaveform = d7aVar.O.getSeekBarWaveform();
-                    seekBarWaveform.L = d7aVar.s;
+                if (!g7aVar.T && (f7aVar = g7aVar.O) != null && f7aVar.getSeekBarWaveform() != null) {
+                    v7a seekBarWaveform = g7aVar.O.getSeekBarWaveform();
+                    seekBarWaveform.L = g7aVar.s;
                     yd2 yd2Var2 = seekBarWaveform.n;
                     if (yd2Var2 != null) {
                         yd2Var2.invalidate();
                     }
                 }
-                y6a y6aVar = (y6a) obj;
-                if (y6aVar != null) {
-                    y6aVar.run();
+                b7a b7aVar = (b7a) obj;
+                if (b7aVar != null) {
+                    b7aVar.run();
                     return;
                 }
                 return;
             case 13:
-                fib fibVar = (fib) obj2;
-                u1 u1Var = fibVar.c;
+                mib mibVar = (mib) obj2;
+                u1 u1Var = mibVar.c;
                 if (this.b) {
                     f3 = 1.0f;
                 }
-                fibVar.E = f3;
+                mibVar.E = f3;
                 u1Var.setAlpha(f3);
-                u1Var.setScaleX(bm.U1(0.9f, 1.0f, fibVar.E));
-                u1Var.setScaleY(bm.U1(0.9f, 1.0f, fibVar.E));
-                fibVar.b.invalidate();
-                zhb zhbVar = (zhb) obj;
-                if (zhbVar != null) {
-                    bm.f3(zhbVar);
+                u1Var.setScaleX(bm.U1(0.9f, 1.0f, mibVar.E));
+                u1Var.setScaleY(bm.U1(0.9f, 1.0f, mibVar.E));
+                mibVar.b.invalidate();
+                gib gibVar = (gib) obj;
+                if (gibVar != null) {
+                    bm.f3(gibVar);
                     return;
                 }
                 return;
             case 14:
-                ((nlb) obj2).n0();
+                ((ulb) obj2).n0();
                 if (!this.b) {
                     ((View) obj).setVisibility(8);
                     return;
                 }
                 return;
             default:
-                l3c l3cVar = (l3c) obj2;
+                s3c s3cVar = (s3c) obj2;
                 if (!this.b) {
                     f2 = 0.0f;
                 }
-                l3cVar.y = f2;
-                l3cVar.b.invalidate();
-                l3cVar.c.invalidate();
-                l3cVar.e();
-                ec8 ec8Var = (ec8) obj;
-                if (ec8Var != null) {
-                    ec8Var.run();
+                s3cVar.y = f2;
+                s3cVar.b.invalidate();
+                s3cVar.c.invalidate();
+                s3cVar.e();
+                hc8 hc8Var = (hc8) obj;
+                if (hc8Var != null) {
+                    hc8Var.run();
                     return;
                 }
                 return;

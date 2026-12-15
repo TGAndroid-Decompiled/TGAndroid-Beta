@@ -1,16 +1,18 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
+import android.view.View;
 import org.telegram.ui.PhotoViewer;
-public final class dj8 implements ValueAnimator.AnimatorUpdateListener {
+public final class dj8 implements View.OnClickListener {
+    public final byte a;
+    public final PhotoViewer b;
+
+    public dj8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+    }
+
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        i31 i31Var;
-        Drawable[] drawableArr = PhotoViewer.f9;
-        e41 e41Var = e41.x;
-        if (e41Var != null && (i31Var = e41Var.e) != null) {
-            i31Var.updatePosition();
-        }
+    public final void onClick(android.view.View r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj8.onClick(android.view.View):void");
     }
 }

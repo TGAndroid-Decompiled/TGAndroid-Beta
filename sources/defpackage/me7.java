@@ -1,19 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class me7 implements RequestDelegate {
+import org.telegram.messenger.voip.OpusDred;
+public final class me7 implements Runnable {
     public final byte a;
-    public final ij7 b;
-    public final int c;
+    public final boolean[] b;
+    public final Runnable[] c;
 
-    public me7(ij7 ij7Var, int i, byte b) {
+    public me7(boolean[] zArr, Runnable[] runnableArr, byte b) {
         this.a = b;
-        this.b = ij7Var;
-        this.c = i;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r22, org.telegram.tgnet.TLRPC.TL_error r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void run() {
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                OpusDred.f(zArr, runnableArr);
+                return;
+            default:
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
+        }
     }
 }

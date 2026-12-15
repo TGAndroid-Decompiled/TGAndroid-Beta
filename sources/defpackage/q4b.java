@@ -1,16 +1,16 @@
 package defpackage;
-public final class q4b {
-    public final float a;
-    public final mub b;
-    public final mub c;
 
-    public q4b(float f, String str, CharSequence charSequence) {
-        this.b = new mub(str, 12.0f, null);
-        this.c = new mub(charSequence, 12.0f, bm.o());
-        this.a = (a() / 2.0f) + f;
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class q4b extends yy0 {
+    public ArrayList R1;
+    public LimitPreviewView S1;
 
-    public final float a() {
-        return Math.max(this.b.h(), this.c.h());
+    public final void T0(long j) {
+        ArrayList arrayList = this.R1;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            this.S1.k((TL_stars.StarGiftUpgradePrice) arrayList.get(0), j, (TL_stars.StarGiftUpgradePrice) o40.h(1, arrayList));
+        }
     }
 }

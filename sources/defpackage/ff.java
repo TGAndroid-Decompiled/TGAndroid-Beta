@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class ff implements qmc {
+public final class ff implements xmc {
     public final byte a = 0;
     public final long b;
     public final int c;
@@ -20,13 +20,13 @@ public final class ff implements qmc {
     public final Object g;
     public final Serializable h;
 
-    public ff(int i, long j, rxb rxbVar, qmc qmcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public ff(int i, long j, yxb yxbVar, xmc xmcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.c = i;
         this.d = arrayList;
         this.b = j;
         this.e = activity;
-        this.f = rxbVar;
-        this.g = qmcVar;
+        this.f = yxbVar;
+        this.g = xmcVar;
         this.h = hashMap;
     }
 
@@ -43,13 +43,13 @@ public final class ff implements qmc {
             case 0:
                 ArrayList arrayList = (ArrayList) obj5;
                 Activity activity = (Activity) obj4;
-                rxb rxbVar = (rxb) obj3;
-                qmc qmcVar = (qmc) obj2;
+                yxb yxbVar = (yxb) obj3;
+                xmc xmcVar = (xmc) obj2;
                 HashMap hashMap = (HashMap) serializable;
                 boolean booleanValue = ((Boolean) obj).booleanValue();
                 int i = this.c;
                 if (booleanValue) {
-                    SharedPreferences.Editor edit = ij7.s1(i).a4.edit();
+                    SharedPreferences.Editor edit = lj7.s1(i).a4.edit();
                     int size = arrayList.size();
                     int i2 = 0;
                     while (i2 < size) {
@@ -57,18 +57,18 @@ public final class ff implements qmc {
                         i2++;
                         Long l = (Long) obj6;
                         long longValue = l.longValue();
-                        long M1 = ij7.s1(i).M1(longValue);
+                        long M1 = lj7.s1(i).M1(longValue);
                         if (M1 <= 0 && longValue > 0) {
-                            M1 = ri3.j(ij7.s1(i).P2(longValue));
+                            M1 = si3.j(lj7.s1(i).P2(longValue));
                         }
-                        edit.putLong(zs8.n(longValue, "ask_paid_message_", "_price"), M1);
-                        a7b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
+                        edit.putLong(ct8.n(longValue, "ask_paid_message_", "_price"), M1);
+                        d7b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
                     }
                     edit.apply();
                 }
-                lf lfVar = new lf(i, this.b, rxbVar, qmcVar, activity, arrayList, hashMap);
-                if (!a7b.v(i, false).e) {
-                    a7b v = a7b.v(i, false);
+                lf lfVar = new lf(i, this.b, yxbVar, xmcVar, activity, arrayList, hashMap);
+                if (!d7b.v(i, false).e) {
+                    d7b v = d7b.v(i, false);
                     v.e = false;
                     v.n(lfVar, false, true);
                     v.e = true;
@@ -99,10 +99,10 @@ public final class ff implements qmc {
                 String str2 = LaunchActivity.D1;
                 TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
                 int i3 = this.c;
-                tL_messages_toggleBotInAttachMenu.bot = ij7.s1(i3).o1(this.b);
+                tL_messages_toggleBotInAttachMenu.bot = lj7.s1(i3).o1(this.b);
                 tL_messages_toggleBotInAttachMenu.enabled = true;
                 tL_messages_toggleBotInAttachMenu.write_allowed = true;
-                ConnectionsManager.getInstance(i3).sendRequest(tL_messages_toggleBotInAttachMenu, new ou((LaunchActivity) obj5, i3, (nm3) obj4, (e) obj3, (TLRPC.User) obj2, (String) serializable), 66);
+                ConnectionsManager.getInstance(i3).sendRequest(tL_messages_toggleBotInAttachMenu, new ou((LaunchActivity) obj5, i3, (om3) obj4, (e) obj3, (TLRPC.User) obj2, (String) serializable), 66);
                 return;
         }
     }
@@ -117,11 +117,11 @@ public final class ff implements qmc {
         this.h = str;
     }
 
-    public ff(LaunchActivity launchActivity, int i, long j, nm3 nm3Var, e eVar, TLRPC.User user, String str) {
+    public ff(LaunchActivity launchActivity, int i, long j, om3 om3Var, e eVar, TLRPC.User user, String str) {
         this.d = launchActivity;
         this.c = i;
         this.b = j;
-        this.e = nm3Var;
+        this.e = om3Var;
         this.f = eVar;
         this.g = user;
         this.h = str;

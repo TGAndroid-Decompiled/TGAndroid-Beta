@@ -1,24 +1,28 @@
 package defpackage;
-public final class t0d implements Runnable {
-    public final byte a;
-    public final u0d b;
 
-    public t0d(u0d u0dVar, byte b) {
-        this.a = b;
-        this.b = u0dVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+public final class t0d extends rm3 {
+    public final ShapeDrawable H;
+    public final i1d I;
+
+    public t0d(i1d i1dVar, Context context) {
+        super(context);
+        this.I = i1dVar;
+        this.H = cyb.Y(bm.M(22.0f), i1dVar.getThemedColor(cyb.X5));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u0d u0dVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new t0d(u0dVar, (byte) 1));
-                return;
-            default:
-                u0dVar.a();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(cyb.X5));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
+        super.dispatchDraw(canvas);
     }
 }

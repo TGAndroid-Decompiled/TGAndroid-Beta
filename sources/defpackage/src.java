@@ -1,14 +1,37 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class src {
-    public final LinkedHashMap a = new LinkedHashMap();
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Method;
+public abstract class src {
+    public static final Method a;
 
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        for (orc orcVar : linkedHashMap.values()) {
-            orcVar.a();
+    static {
+        if (Build.VERSION.SDK_INT == 25) {
+            try {
+                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+            }
         }
-        linkedHashMap.clear();
+    }
+
+    public static float a(ViewConfiguration viewConfiguration, Context context) {
+        Method method;
+        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
+            try {
+                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+            }
+        }
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(16842829, typedValue, true)) {
+            return typedValue.getDimension(context.getResources().getDisplayMetrics());
+        }
+        return 0.0f;
     }
 }

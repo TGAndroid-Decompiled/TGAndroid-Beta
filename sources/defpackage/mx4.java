@@ -1,26 +1,18 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class mx4 implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+import java.util.Comparator;
+public final class mx4 implements Comparator {
     public final byte a;
-    public final ln0 b;
+    public final ArrayList b;
 
-    public mx4(ln0 ln0Var, byte b) {
+    public mx4(ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ln0Var;
+        this.b = arrayList;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ln0 ln0Var = this.b;
-        switch (b) {
-            case 0:
-                ((yx4) ln0Var.c).invalidate();
-                return;
-            default:
-                ((yx4) ln0Var.c).invalidate();
-                return;
-        }
+    public final int compare(java.lang.Object r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mx4.compare(java.lang.Object, java.lang.Object):int");
     }
 }

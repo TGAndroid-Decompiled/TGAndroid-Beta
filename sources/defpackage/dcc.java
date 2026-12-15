@@ -1,61 +1,16 @@
 package defpackage;
+public interface dcc {
+    void a(long j, int i, int i2, int i3, ccc cccVar);
 
-import java.util.Arrays;
-public final class dcc {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final sbc b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+    void b(s68 s68Var, int i, int i2);
 
-    static {
-        String str = gmc.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
-    }
+    int c(u93 u93Var, int i, boolean z);
 
-    public dcc(sbc sbcVar, boolean z, int[] iArr, boolean[] zArr) {
-        boolean z2;
-        int i2 = sbcVar.a;
-        this.a = i2;
-        boolean z3 = false;
-        if (i2 == iArr.length && i2 == zArr.length) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        a7f.f(z2);
-        this.b = sbcVar;
-        if (z && i2 > 1) {
-            z3 = true;
-        }
-        this.c = z3;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
-    }
+    void d(long j);
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && dcc.class == obj.getClass()) {
-                dcc dccVar = (dcc) obj;
-                if (this.c == dccVar.c && this.b.equals(dccVar.b) && Arrays.equals(this.d, dccVar.d) && Arrays.equals(this.e, dccVar.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
+    void e(int i, s68 s68Var);
 
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.d);
-        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
-    }
+    int f(u93 u93Var, int i, boolean z);
+
+    void g(hs4 hs4Var);
 }

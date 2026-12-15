@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.json.JSONObject;
-public final class iv0 implements qmc {
+public final class iv0 implements xmc {
     public final byte a;
     public final zw0 b;
     public final ww0 c;

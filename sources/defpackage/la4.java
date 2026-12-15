@@ -1,14 +1,22 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-public final class la4 extends BitmapDrawable {
-    public final int a;
-    public final int b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class la4 extends c4 {
+    public static final Parcelable.Creator<la4> CREATOR = new p41((byte) 17);
+    public final Bundle a;
 
-    public la4(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
-        this.b = i;
+    public la4(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m9f.r(parcel, 20293);
+        m9f.b(parcel, 1, this.a);
+        m9f.s(parcel, r);
     }
 }

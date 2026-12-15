@@ -1,25 +1,36 @@
 package defpackage;
-public final class y2a {
-    public static final y2a a;
-    public static final y2a b;
-    public static final y2a c;
-    public static final y2a[] d;
 
-    static {
-        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
-        a = r0;
-        ?? r1 = new Enum("DEVICE_IDLE", 1);
-        b = r1;
-        ?? r3 = new Enum("DEVICE_CHARGING", 2);
-        c = r3;
-        d = new y2a[]{r0, r1, r3};
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class y2a extends z2a {
+    public final TLRPC.Chat b;
+
+    public y2a(String str, TLRPC.Chat chat) {
+        super(str);
+        this.b = chat;
     }
 
-    public static y2a valueOf(String str) {
-        return (y2a) Enum.valueOf(y2a.class, str);
+    @Override
+    public final String a() {
+        return hi6.M0(2131754814, null);
     }
 
-    public static y2a[] values() {
-        return (y2a[]) d.clone();
+    @Override
+    public final String b() {
+        return this.b.title;
+    }
+
+    @Override
+    public final void c(e eVar) {
+        eVar.presentFragment(gw1.da(-this.b.id));
+    }
+
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        ad0 ad0Var = new ad0((yxb) null);
+        TLRPC.Chat chat = this.b;
+        ad0Var.p(chat);
+        imageReceiver.U(chat, ad0Var, null);
     }
 }

@@ -1,12 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public interface bcd {
-    void Q();
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
+public final class bcd implements fs4 {
+    public final Context a;
 
-    View S();
+    public bcd(Context context) {
+        this.a = context;
+    }
 
-    void p(edd eddVar);
+    @Override
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
 
-    void x();
+    @Override
+    public final void b() {
+        Utilities.e.b(new jh1(this.a, (byte) 29));
+    }
 }

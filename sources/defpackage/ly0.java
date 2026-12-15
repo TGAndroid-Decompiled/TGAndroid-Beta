@@ -25,15 +25,15 @@ public final class ly0 implements ValueAnimator.AnimatorUpdateListener {
                 ((vy0) obj).s0(i2, intValue, intValue);
                 return;
             case 1:
-                jx3 jx3Var = (jx3) obj;
+                lx3 lx3Var = (lx3) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jx3Var.d.setTranslationY(floatValue);
+                lx3Var.d.setTranslationY(floatValue);
                 float f = 1.0f - (floatValue / i2);
-                jx3Var.V = f;
-                if (i2 > 0 && ((i = jx3Var.L) == 2 || i == 3)) {
-                    jx3Var.d.setAlpha(f);
+                lx3Var.V = f;
+                if (i2 > 0 && ((i = lx3Var.L) == 2 || i == 3)) {
+                    lx3Var.d.setAlpha(f);
                 }
-                jx3Var.c();
+                lx3Var.c();
                 return;
             case 2:
                 r rVar = (r) obj;
@@ -47,18 +47,18 @@ public final class ly0 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 3:
-                ef9 ef9Var = (ef9) ((e52) obj).d;
-                ef9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
-                ef9Var.d = true;
-                ef9Var.a.invalidate();
+                hf9 hf9Var = (hf9) ((e52) obj).d;
+                hf9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
+                hf9Var.d = true;
+                hf9Var.a.invalidate();
                 return;
             case 4:
-                zya zyaVar = (zya) obj;
+                cza czaVar = (cza) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zyaVar.n = floatValue3;
-                zyaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                zyaVar.p = true;
-                zyaVar.invalidateSelf();
+                czaVar.n = floatValue3;
+                czaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                czaVar.p = true;
+                czaVar.invalidateSelf();
                 return;
             default:
                 yd2 yd2Var = (yd2) obj;

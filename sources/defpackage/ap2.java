@@ -86,9 +86,9 @@ public final class ap2 extends View {
         int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
         float f = width;
-        float a = c4f.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float a = m4f.a(this.d * f, M2, f - M2) + getPaddingLeft();
         float f2 = height;
-        float a2 = c4f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        float a2 = m4f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
         Rect rect = bm.Q;
         Drawable drawable = this.f;
         drawable.getPadding(rect);
@@ -96,7 +96,7 @@ public final class ap2 extends View {
         drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
         drawable.draw(canvas);
         canvas.drawCircle(a, a2, M, paint);
-        o38.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), hp2.o(this.n.l1, 255), canvas);
+        s38.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), hp2.o(this.n.l1, 255), canvas);
     }
 
     @Override

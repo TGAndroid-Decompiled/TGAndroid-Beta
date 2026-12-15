@@ -1,39 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class g2d implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final jmc c;
-    public final TL_wallet.sendTransfer d;
-    public final String e;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+public final class g2d {
+    public final h2d a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile f2d e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    public g2d(WalletEngine2 walletEngine2, jmc jmcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = jmcVar;
-        this.d = sendtransfer;
-        this.e = str;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        jmc jmcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(jmcVar, sendtransfer, str);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(jmcVar, sendtransfer, str);
-                return;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(jmcVar, sendtransfer, str);
-                return;
-        }
+    public g2d(h2d h2dVar, Surface surface, int i) {
+        this.a = h2dVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

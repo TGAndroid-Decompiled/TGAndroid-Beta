@@ -1,3 +1,13 @@
 package defpackage;
-public final class bfc extends Exception {
+
+import java.util.ArrayList;
+public final class bfc {
+    public ifb a;
+    public String e;
+    public int g;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int f = 80;
+    public int h = -1;
 }

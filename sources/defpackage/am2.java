@@ -1,12 +1,12 @@
 package defpackage;
 
 import java.util.regex.Pattern;
-public final class am2 extends dw5 {
-    public static final Pattern e = wr6.n;
+public final class am2 extends fw5 {
+    public static final Pattern e = yr6.n;
 
     @Override
-    public final defpackage.pp6 b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.am2.b():pp6");
+    public final defpackage.rp6 b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.am2.b():rp6");
     }
 
     @Override

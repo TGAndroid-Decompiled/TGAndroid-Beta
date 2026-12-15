@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
-public final class k22 extends jwa {
+public final class k22 extends mwa {
     public int U;
     public boolean V;
     public float W;
@@ -37,13 +37,13 @@ public final class k22 extends jwa {
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         b32 b32Var;
-        rxb rxbVar;
+        yxb yxbVar;
         float f;
-        jx3 jx3Var;
-        m54 m54Var;
-        rxb rxbVar2;
+        lx3 lx3Var;
+        o54 o54Var;
+        yxb yxbVar2;
         int max;
-        m54 m54Var2;
+        o54 o54Var2;
         int measuredHeight;
         RectF rectF;
         int i;
@@ -55,7 +55,7 @@ public final class k22 extends jwa {
         b32 b32Var2 = this.b0;
         int i6 = b32Var2.w;
         rm0 rm0Var = b32Var2.J1;
-        rxb rxbVar3 = b32Var2.a;
+        yxb yxbVar3 = b32Var2.a;
         if (b32Var2.H1 != null) {
             iz izVar = b32Var2.f3;
             if (izVar.x) {
@@ -77,7 +77,7 @@ public final class k22 extends jwa {
             wy wyVar = b32Var.b4;
             iz izVar2 = b32Var.f3;
             int measuredWidth = getMeasuredWidth();
-            int u0 = vxb.u0(vxb.rj, rxbVar3);
+            int u0 = cyb.u0(cyb.rj, yxbVar3);
             if (b32Var.q4) {
                 rectF = b32Var.o4;
             } else {
@@ -93,20 +93,20 @@ public final class k22 extends jwa {
                 i2 = u0;
                 i3 = round;
                 i = i7;
-                rxbVar = rxbVar3;
+                yxbVar = yxbVar3;
                 rectF2 = rectF3;
             } else {
                 float f4 = round - i7;
                 float f5 = measuredWidth;
                 i = i7;
                 RectF rectF4 = rectF;
-                rxbVar = rxbVar3;
+                yxbVar = yxbVar3;
                 rectF2 = rectF3;
                 i2 = u0;
                 i3 = round;
                 wyVar.c(canvas2, izVar2, measuredWidth, i3, 0.0f, f4, f5, rectF.top);
                 canvas2 = canvas;
-                wyVar.c(canvas2, izVar2, measuredWidth, i3, 0.0f, rectF4.bottom, f5, ms9.v(45.0f, izVar2.e, i7));
+                wyVar.c(canvas2, izVar2, measuredWidth, i3, 0.0f, rectF4.bottom, f5, ps9.v(45.0f, izVar2.e, i7));
                 wyVar.c(canvas2, izVar2, measuredWidth, i3, 0.0f, rectF4.top, rectF4.left, rectF4.bottom);
                 wyVar.c(canvas2, izVar2, measuredWidth, i3, rectF4.right, rectF4.top, f5, rectF4.bottom);
             }
@@ -122,18 +122,18 @@ public final class k22 extends jwa {
         } else {
             canvas2 = canvas;
             b32Var = b32Var2;
-            rxbVar = rxbVar3;
+            yxbVar = yxbVar3;
             f = 0.0f;
         }
         super.dispatchDraw(canvas);
         if (rm0Var != null && b32Var.H.w > 0) {
-            jx3 j0 = b32Var.j0();
+            lx3 j0 = b32Var.j0();
             if (j0 != null && j0.e) {
-                m54Var2 = j0.getEmojiView();
+                o54Var2 = j0.getEmojiView();
             } else {
-                m54Var2 = null;
+                o54Var2 = null;
             }
-            if (m54Var2 != null && ((!m54Var2.isLaidOut() || m54Var2.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - b32Var.a0)) < getMeasuredHeight())) {
+            if (o54Var2 != null && ((!o54Var2.isLaidOut() || o54Var2.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - b32Var.a0)) < getMeasuredHeight())) {
                 canvas2.save();
                 rm0Var.setBounds(i6, measuredHeight, getMeasuredWidth() - i6, getMeasuredHeight());
                 canvas2.clipPath(rm0Var.m());
@@ -146,31 +146,31 @@ public final class k22 extends jwa {
             int i9 = 0;
             while (i9 < 2) {
                 if (i9 == 0) {
-                    jx3Var = b32Var.N1;
+                    lx3Var = b32Var.N1;
                 } else {
-                    jx3Var = b32Var.Y1;
+                    lx3Var = b32Var.Y1;
                 }
-                if (jx3Var != null) {
-                    m54Var = jx3Var.getEmojiView();
+                if (lx3Var != null) {
+                    o54Var = lx3Var.getEmojiView();
                 } else {
-                    m54Var = null;
+                    o54Var = null;
                 }
-                if (m54Var != null && m54Var.getVisibility() == 0 && (max = Math.max(getMeasuredHeight() - i8, (int) m54Var.getY())) < getMeasuredHeight()) {
-                    rxbVar2 = rxbVar;
-                    int p1 = vxb.p1(bm.S0(i8), vxb.u0(vxb.tf, rxbVar2));
+                if (o54Var != null && o54Var.getVisibility() == 0 && (max = Math.max(getMeasuredHeight() - i8, (int) o54Var.getY())) < getMeasuredHeight()) {
+                    yxbVar2 = yxbVar;
+                    int p1 = cyb.p1(bm.S0(i8), cyb.u0(cyb.tf, yxbVar2));
                     Paint paint2 = this.a0;
                     paint2.setColor(p1);
                     canvas2.save();
-                    rm0Var.setBounds(i6, (int) m54Var.getY(), getMeasuredWidth() - i6, getMeasuredHeight());
+                    rm0Var.setBounds(i6, (int) o54Var.getY(), getMeasuredWidth() - i6, getMeasuredHeight());
                     canvas2.clipPath(rm0Var.m());
                     canvas.drawRect(i6, max, getMeasuredWidth() - i6, getMeasuredHeight(), paint2);
                     canvas.restore();
                 } else {
-                    rxbVar2 = rxbVar;
+                    yxbVar2 = yxbVar;
                 }
                 i9++;
                 canvas2 = canvas;
-                rxbVar = rxbVar2;
+                yxbVar = yxbVar2;
             }
         }
     }
@@ -179,7 +179,7 @@ public final class k22 extends jwa {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         b32 b32Var = this.b0;
         int i = b32Var.w;
-        yua yuaVar = b32Var.h2;
+        bva bvaVar = b32Var.h2;
         iz izVar = b32Var.f3;
         rm0 rm0Var = b32Var.J1;
         if (view instanceof p22) {
@@ -194,8 +194,8 @@ public final class k22 extends jwa {
                 return super.drawChild(canvas, view, j);
             }
             return false;
-        } else if (view != b32Var.g2 && view != yuaVar) {
-            if ((view instanceof m54) && rm0Var != null) {
+        } else if (view != b32Var.g2 && view != bvaVar) {
+            if ((view instanceof o54) && rm0Var != null) {
                 canvas.save();
                 rm0Var.setBounds(i, (int) view.getY(), getMeasuredWidth() - i, getMeasuredHeight());
                 canvas.clipPath(rm0Var.m());
@@ -210,7 +210,7 @@ public final class k22 extends jwa {
             if (alpha <= 0.0f) {
                 return false;
             }
-            if (alpha < 1.0f && view != yuaVar) {
+            if (alpha < 1.0f && view != bvaVar) {
                 canvas.save();
                 canvas.clipRect(view.getX(), (izVar.u - b32Var.s) + bm.M(20.0f), view.getX() + view.getWidth(), view.getY() + view.getHeight());
                 boolean drawChild3 = super.drawChild(canvas, view, j);
@@ -224,7 +224,7 @@ public final class k22 extends jwa {
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         b32 b32Var = this.b0;
-        if (!b32Var.H1.v(motionEvent)) {
+        if (!b32Var.H1.w(motionEvent)) {
             if (motionEvent.getAction() == 0 && b32Var.f3.b[0] != 0) {
                 if (b32Var.n(getX() + motionEvent.getX(), getY() + motionEvent.getY())) {
                     if (b32Var.H1.A()) {
@@ -261,7 +261,7 @@ public final class k22 extends jwa {
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         b32 b32Var = this.b0;
-        if (!b32Var.H1.v(motionEvent)) {
+        if (!b32Var.H1.w(motionEvent)) {
             if (!b32Var.N && super.onTouchEvent(motionEvent)) {
                 return true;
             }
@@ -307,7 +307,7 @@ public final class k22 extends jwa {
         }
         super.setTranslationY(f + b32Var.E1);
         if (b32Var.E != 1) {
-            b32Var.H1.u();
+            b32Var.H1.v();
         }
     }
 

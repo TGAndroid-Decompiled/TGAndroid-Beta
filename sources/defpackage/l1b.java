@@ -1,35 +1,27 @@
 package defpackage;
-public final class l1b implements Runnable {
+public final class l1b implements pmc {
     public final byte a;
-    public final p4b b;
-    public final y15 c;
+    public final s4b b;
 
-    public l1b(p4b p4bVar, y15 y15Var, byte b) {
+    public l1b(s4b s4bVar, byte b) {
         this.a = b;
-        this.b = p4bVar;
-        this.c = y15Var;
+        this.b = s4bVar;
     }
 
     @Override
-    public final void run() {
+    public final Object run() {
         byte b = this.a;
-        y15 y15Var = this.c;
-        p4b p4bVar = this.b;
+        s4b s4bVar = this.b;
         switch (b) {
             case 0:
-                if (y15Var != null) {
-                    y15Var.dismiss();
-                    p4bVar.M0 = true;
+                if (!s4bVar.I) {
+                    my0 my0Var = s4bVar.c;
+                    e41.a(my0Var, new y2b(s4bVar, my0Var));
+                    return new m41(my0Var, s4bVar.H0);
                 }
-                p4bVar.dismiss();
-                return;
+                return null;
             default:
-                if (y15Var != null) {
-                    y15Var.dismiss();
-                    p4bVar.M0 = true;
-                }
-                p4bVar.dismiss();
-                return;
+                return s4bVar.j();
         }
     }
 }

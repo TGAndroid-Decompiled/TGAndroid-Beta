@@ -27,9 +27,9 @@ public final class fy implements Runnable {
                 }
                 return;
             default:
-                ly7 ly7Var = (ly7) obj;
-                ly7Var.a(this.b);
-                ly7Var.postDelayed(this, ly7Var.N);
+                oy7 oy7Var = (oy7) obj;
+                oy7Var.a(this.b);
+                oy7Var.postDelayed(this, oy7Var.N);
                 return;
         }
     }

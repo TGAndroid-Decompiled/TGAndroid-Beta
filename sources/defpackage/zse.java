@@ -1,17 +1,12 @@
 package defpackage;
-public final class zse implements cz7 {
-    public static final zse a = new Object();
 
-    static {
-        c4c.y(c4c.q(szd.class, new kyd(1)));
+import java.util.Date;
+public abstract class zse {
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

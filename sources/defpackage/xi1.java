@@ -3,38 +3,38 @@ package defpackage;
 import android.app.Activity;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class xi1 extends zf9 {
+public final class xi1 extends cg9 {
     public final Activity c;
-    public final rxb d;
+    public final yxb d;
     public final int e;
     public final zi1 f;
 
-    public xi1(zi1 zi1Var, Activity activity, rxb rxbVar, int i) {
+    public xi1(zi1 zi1Var, Activity activity, yxb yxbVar, int i) {
         this.f = zi1Var;
         this.c = activity;
-        this.d = rxbVar;
+        this.d = yxbVar;
         this.e = i;
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
+    public final boolean D(eh9 eh9Var) {
         return true;
     }
 
     @Override
     public final int b() {
-        yi7 yi7Var = ij7.s1(this.e).H3;
-        if (yi7Var == null) {
+        bj7 bj7Var = lj7.s1(this.e).H3;
+        if (bj7Var == null) {
             return 0;
         }
-        return yi7Var.c.size();
+        return bj7Var.c.size();
     }
 
     @Override
-    public final void t(bh9 bh9Var, int i) {
+    public final void t(eh9 eh9Var, int i) {
         boolean z;
-        yi1 yi1Var = (yi1) bh9Var.a;
-        xyb.h(vxb.X5, this.d, yi1Var);
+        yi1 yi1Var = (yi1) eh9Var.a;
+        ezb.h(cyb.X5, this.d, yi1Var);
         if (i == this.f.e) {
             z = true;
         } else {
@@ -43,17 +43,17 @@ public final class xi1 extends zf9 {
         yi1Var.s = z;
         yi1Var.w.f(z, true);
         yi1Var.invalidate();
-        yi7 yi7Var = ij7.s1(this.e).H3;
-        if (yi7Var != null) {
-            ArrayList arrayList = yi7Var.c;
+        bj7 bj7Var = lj7.s1(this.e).H3;
+        if (bj7Var != null) {
+            ArrayList arrayList = bj7Var.c;
             if (i >= 0 && i < arrayList.size()) {
-                yi1Var.a((xi7) arrayList.get(i));
+                yi1Var.a((aj7) arrayList.get(i));
             }
         }
     }
 
     @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        return new bh9(new yi1(this.f, this.c));
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        return new eh9(new yi1(this.f, this.c));
     }
 }

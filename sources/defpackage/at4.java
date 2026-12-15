@@ -1,14 +1,24 @@
 package defpackage;
 
-import android.view.View;
+import android.os.Bundle;
 public final class at4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+    public final dt4 a;
+
+    public at4(dt4 dt4Var) {
+        this.a = dt4Var;
+    }
+
+    public final void a() {
+        Bundle bundle;
+        dt4 dt4Var = this.a;
+        dt4Var.h0.f();
+        msd.b(dt4Var);
+        Bundle bundle2 = dt4Var.b;
+        if (bundle2 != null) {
+            bundle = bundle2.getBundle("registryState");
+        } else {
+            bundle = null;
+        }
+        dt4Var.h0.g(bundle);
+    }
 }

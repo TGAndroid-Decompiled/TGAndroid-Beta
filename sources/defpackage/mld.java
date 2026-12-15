@@ -1,19 +1,29 @@
 package defpackage;
-public final class mld extends pmd {
-    public final transient Object[] e;
+public final class mld extends ur2 {
+    public final byte f;
+    public final wr2 h;
 
-    public mld(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
+    public mld(wr2 wr2Var, byte b) {
+        super(wr2Var, (byte) 0);
+        this.f = b;
+        this.h = wr2Var;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mld.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public final Object b(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new dnd(wr2Var, i);
+            default:
+                Object[] objArr2 = wr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

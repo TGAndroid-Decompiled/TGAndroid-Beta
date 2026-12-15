@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class cm extends orc {
+public abstract class cm extends wrc {
 }

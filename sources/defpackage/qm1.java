@@ -25,7 +25,7 @@ public final class qm1 implements Runnable {
                     gw1Var.getMessagesController().N4(str, gw1Var.f);
                     return;
                 } else {
-                    gw1Var.getSendMessagesHelper().q0(lga.b("/start", gw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    gw1Var.getSendMessagesHelper().q0(oga.b("/start", gw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     return;
                 }
             case 1:
@@ -43,7 +43,7 @@ public final class qm1 implements Runnable {
             case 5:
                 gw1 gw1Var2 = this.b;
                 bm.g(this.c);
-                m41.b0(gw1Var2).i(fi6.M0(2131746937, null)).j();
+                m41.b0(gw1Var2).i(hi6.M0(2131746937, null)).j();
                 return;
             case 6:
                 this.b.T8(this.c);
@@ -54,13 +54,13 @@ public final class qm1 implements Runnable {
             case 8:
                 gw1 gw1Var3 = this.b;
                 bm.g(this.c);
-                m41.b0(gw1Var3).i(fi6.M0(2131746937, null)).j();
+                m41.b0(gw1Var3).i(hi6.M0(2131746937, null)).j();
                 return;
             case 9:
                 gw1 gw1Var4 = this.b;
                 String str2 = this.c;
                 gw1Var4.getClass();
-                gw1Var4.presentFragment(new j4d(str2));
+                gw1Var4.presentFragment(new t4d(str2));
                 return;
             case 10:
                 gw1 gw1Var5 = this.b;

@@ -1,22 +1,24 @@
 package defpackage;
 
-import android.os.Build;
-import java.lang.reflect.Method;
-public final class kn7 {
-    public Method a;
-    public Method b;
-    public Method c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kn7 extends c4 {
+    public static final Parcelable.Creator<kn7> CREATOR = new q37((byte) 29);
+    public final boolean a;
+    public final int b;
 
-    public kn7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public kn7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
-        }
-        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        m9f.s(parcel, r);
     }
 }

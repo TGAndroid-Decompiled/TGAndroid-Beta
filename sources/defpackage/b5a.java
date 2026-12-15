@@ -1,41 +1,48 @@
 package defpackage;
 
-import android.view.View;
-public final class b5a extends ve3 {
-    @Override
-    public final boolean r(bh9 bh9Var, l99 l99Var, int i, int i2, int i3, int i4) {
-        h5a h5aVar;
-        g5a g5aVar;
-        View view = bh9Var.a;
-        if ((view instanceof h5a) && (g5aVar = (h5aVar = (h5a) view).a) != null) {
-            g5aVar.h = g5aVar.M;
-            g5aVar.f = g5aVar.N;
-            g5aVar.g = g5aVar.O;
-            h5aVar.b.e(true, 0.0f);
-            h5aVar.invalidate();
-        }
-        int translationX = i + ((int) view.getTranslationX());
-        int translationY = i2 + ((int) view.getTranslationY());
-        R(bh9Var);
-        int i5 = i3 - translationX;
-        int i6 = i4 - translationY;
-        if (i5 == 0) {
-            if (i6 == 0) {
-                v(bh9Var);
-                return false;
-            }
-        } else {
-            view.setTranslationX(-i5);
-        }
-        if (i6 != 0) {
-            view.setTranslationY(-i6);
-        }
-        this.r.add(new ue3(bh9Var, translationX, translationY, i3, i4));
-        return true;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class b5a extends FrameLayout implements vxb {
+    private final Path a;
+    public rm0 b;
+
+    public b5a(Activity activity) {
+        super(activity);
+        this.a = new Path();
     }
 
     @Override
-    public final boolean t(bh9 bh9Var) {
-        return true;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(bm.M(9.0f), bm.M(9.0f), i - bm.M(9.0f), i2 - bm.M(9.0f), bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(rm0 rm0Var) {
+        this.b = rm0Var;
+        setBackground(rm0Var);
+    }
+
+    @Override
+    public final void updateColors() {
+        rm0 rm0Var = this.b;
+        if (rm0Var != null) {
+            rm0Var.updateColors();
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,138 +1,63 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Outline;
 import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class hsc extends vsc {
-    public boolean W;
-    private final Path a0;
-    public final isc b0;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Looper;
+import android.view.ViewOutlineProvider;
+public abstract class hsc {
+    public static final sj a = new sj((byte) 20);
+    public static final sj b = new sj((byte) 21);
+    private static Path c;
+    public static Outline d;
+    public static Rect e;
 
-    public hsc(isc iscVar, Context context) {
-        super(context, null);
-        this.b0 = iscVar;
-        this.a0 = new Path();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.W) {
-            this.a0.rewind();
-            float O = bm.O(24.0f);
-            RectF rectF = bm.P;
-            rectF.set(0.0f, bm.m, getWidth(), getHeight());
-            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.a0);
-        }
-        super.dispatchDraw(canvas);
-        if (this.W) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean f(MotionEvent motionEvent) {
-        e d0 = ((wp6) this.b0).d0();
-        if (!(d0 instanceof vp6)) {
-            return false;
-        }
-        return ((vp6) d0).X(motionEvent, false);
-    }
-
-    @Override
-    public final boolean g(MotionEvent motionEvent) {
-        e d0 = ((wp6) this.b0).d0();
-        if (d0 instanceof vp6) {
-            return ((vp6) d0).X(motionEvent, true);
-        }
-        return false;
-    }
-
-    @Override
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
-    }
-
-    @Override
-    public long getManualScrollDuration() {
-        return 320L;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void s(View view, View view2, int i, int i2) {
-        this.b0.a0();
-    }
-
-    @Override
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.W == z) {
+    public static void a(Canvas canvas, lc8 lc8Var, lb7 lb7Var) {
+        Path path;
+        Outline outline;
+        Rect rect;
+        ViewOutlineProvider outlineProvider = lc8Var.getOutlineProvider();
+        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && lc8Var.getClipToOutline() && outlineProvider != null) {
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (c == null) {
+                    c = new Path();
+                    d = new Outline();
+                    e = new Rect();
+                }
+                path = c;
+                outline = d;
+                rect = e;
+                outline.setEmpty();
+                rect.setEmpty();
+            } else {
+                path = new Path();
+                outline = new Outline();
+                rect = new Rect();
+            }
+            Path path2 = path;
+            outlineProvider.getOutline(lc8Var, outline);
+            path2.rewind();
+            if (!outline.isEmpty() && outline.getRect(rect)) {
+                float radius = outline.getRadius();
+                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
+                float f = rect.left;
+                float f2 = rect.top;
+                if (i > 0) {
+                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
+                } else {
+                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+                }
+                int save = canvas.save();
+                canvas.clipPath(path2);
+                lb7Var.a(canvas);
+                canvas.restoreToCount(save);
+                return;
+            }
+            lb7Var.a(canvas);
             return;
         }
-        this.W = z;
-        invalidate();
-    }
-
-    @Override
-    public final void t() {
-        nm3 nm3Var;
-        isc iscVar = this.b0;
-        wp6 wp6Var = (wp6) iscVar;
-        if (wp6Var.J != null) {
-            wp6Var.v0(wp6Var.c.getCurrentPosition(), true);
-            wp6Var.w0(false, 0.0f);
-        }
-        wp6Var.e0();
-        hsc hscVar = wp6Var.c;
-        if (hscVar != null) {
-            int currentPosition = hscVar.getCurrentPosition();
-            wp6Var.j0(true);
-            if (currentPosition != 3) {
-                wp6Var.c0(3);
-            }
-            Integer num = wp6Var.M;
-            if (num != null && currentPosition == wp6Var.w && (nm3Var = wp6Var.N) != null) {
-                nm3Var.R4(num.intValue());
-                wp6Var.M = null;
-            }
-        }
-        if (wp6Var.y) {
-            wp6Var.y = false;
-            bm.f3(new rp6(wp6Var, (byte) 7));
-        }
-        iscVar.a0();
-    }
-
-    @Override
-    public final void w(boolean z) {
-        isc iscVar = this.b0;
-        wp6 wp6Var = (wp6) iscVar;
-        boolean z2 = !z;
-        if (wp6Var.J != null) {
-            float positionAnimated = wp6Var.c.getPositionAnimated();
-            wp6Var.w0(z2, positionAnimated);
-            if (!z) {
-                wp6Var.v0(Math.round(positionAnimated), true);
-            }
-        }
-        wp6Var.k0();
-        wp6Var.e0();
-        wp6Var.b.invalidate();
-        iscVar.a0();
-        iscVar.checkSystemBarColors();
+        lb7Var.a(canvas);
     }
 }

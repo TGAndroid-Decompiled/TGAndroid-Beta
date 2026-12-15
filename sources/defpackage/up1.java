@@ -27,7 +27,7 @@ public final class up1 implements Runnable {
         switch (b) {
             case 0:
                 gw1 gw1Var = (gw1) obj;
-                ij7 messagesController = gw1Var.getMessagesController();
+                lj7 messagesController = gw1Var.getMessagesController();
                 long j2 = gw1Var.l6;
                 if (bf2.T(gw1Var.e)) {
                     j = gw1Var.l6;

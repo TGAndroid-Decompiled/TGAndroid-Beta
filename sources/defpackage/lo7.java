@@ -1,158 +1,165 @@
 package defpackage;
-public final class lo7 implements zx3 {
-    public final p68 a;
-    public final mo7 b;
-    public final String c;
-    public final int d;
-    public final String e;
-    public wbc f;
-    public String g;
-    public byte h = 0;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public int m;
-    public long n;
 
-    public lo7(String str, int i, String str2) {
-        p68 p68Var = new p68(4);
-        this.a = p68Var;
-        p68Var.a[0] = -1;
-        this.b = new Object();
-        this.n = -9223372036854775807L;
-        this.c = str;
-        this.d = i;
-        this.e = str2;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+public final class lo7 implements bb4 {
+    public boolean A;
+    public boolean B;
+    public int C;
+    public int D;
+    public long E;
+    public db4 F;
+    public ko7[] G;
+    public long[][] H;
+    public int I;
+    public final rob a;
+    public final int b;
+    public final boolean c;
+    public final s68 d;
+    public final s68 e;
+    public final s68 f;
+    public final s68 g;
+    public final ArrayDeque h;
+    public final e8a i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public final ArrayList l;
+    public ii9 m;
+    public byte n;
+    public int o;
+    public long p;
+    public int q;
+    public s68 r;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public long z;
+
+    public lo7(rob robVar, int i) {
+        boolean z;
+        byte b;
+        this.a = robVar;
+        this.b = i;
+        if ((i & 256) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = z;
+        wu5 wu5Var = yu5.b;
+        this.m = ii9.e;
+        if ((i & 4) != 0) {
+            b = 3;
+        } else {
+            b = 0;
+        }
+        this.n = b;
+        this.i = new e8a();
+        this.j = new ArrayList();
+        this.g = new s68(16);
+        this.h = new ArrayDeque();
+        this.d = new s68(tqd.a);
+        this.e = new s68(6);
+        this.f = new s68();
+        this.s = -1;
+        this.F = db4.v;
+        this.G = new ko7[0];
+        this.k = new ArrayList();
+        this.l = new ArrayList();
     }
 
     @Override
-    public final void b(p68 p68Var) {
-        boolean z;
-        boolean z2;
-        this.f.getClass();
-        while (p68Var.a() > 0) {
-            byte b = this.h;
-            p68 p68Var2 = this.a;
-            boolean z3 = true;
-            if (b != 0) {
-                if (b != 1) {
-                    if (b == 2) {
-                        int min = Math.min(p68Var.a(), this.m - this.i);
-                        this.f.e(min, p68Var);
-                        int i = this.i + min;
-                        this.i = i;
-                        if (i >= this.m) {
-                            if (this.n == -9223372036854775807L) {
-                                z3 = false;
-                            }
-                            a7f.p(z3);
-                            this.f.a(this.n, 1, this.m, 0, null);
-                            this.n += this.l;
-                            this.i = 0;
-                            this.h = (byte) 0;
-                        }
-                    } else {
-                        irb.a();
-                        return;
-                    }
-                } else {
-                    int min2 = Math.min(p68Var.a(), 4 - this.i);
-                    p68Var.k(this.i, min2, p68Var2.a);
-                    int i2 = this.i + min2;
-                    this.i = i2;
-                    if (i2 >= 4) {
-                        p68Var2.N(0);
-                        int m = p68Var2.m();
-                        mo7 mo7Var = this.b;
-                        if (!mo7Var.a(m)) {
-                            this.i = 0;
-                            this.h = (byte) 1;
-                        } else {
-                            this.m = mo7Var.c;
-                            if (!this.j) {
-                                this.l = (mo7Var.g * 1000000) / mo7Var.d;
-                                es4 es4Var = new es4();
-                                es4Var.a = this.g;
-                                es4Var.r = qm7.n(this.e);
-                                es4Var.s = qm7.n(mo7Var.b);
-                                es4Var.t = 4096;
-                                es4Var.M = mo7Var.e;
-                                es4Var.O = mo7Var.d;
-                                es4Var.d = this.c;
-                                es4Var.f = this.d;
-                                this.f.g(new fs4(es4Var));
-                                this.j = true;
-                            }
-                            p68Var2.N(0);
-                            this.f.e(4, p68Var2);
-                            this.h = (byte) 2;
-                        }
-                    }
-                }
-            } else {
-                byte[] bArr = p68Var.a;
-                int i3 = p68Var.b;
-                int i4 = p68Var.c;
-                while (true) {
-                    if (i3 < i4) {
-                        byte b2 = bArr[i3];
-                        if ((b2 & 255) == 255) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (this.k && (b2 & 224) == 224) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        this.k = z;
-                        if (z2) {
-                            p68Var.N(i3 + 1);
-                            this.k = false;
-                            p68Var2.a[1] = bArr[i3];
-                            this.i = 2;
-                            this.h = (byte) 1;
-                            break;
-                        }
-                        i3++;
-                    } else {
-                        p68Var.N(i4);
-                        break;
-                    }
-                }
+    public final int b(defpackage.cb4 r44, defpackage.e31 r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lo7.b(cb4, e31):int");
+    }
+
+    @Override
+    public final boolean c(cb4 cb4Var) {
+        ii9 ii9Var;
+        kxa a = tsd.a(cb4Var, false);
+        if (a != null) {
+            ii9Var = yu5.u(a);
+        } else {
+            wu5 wu5Var = yu5.b;
+            ii9Var = ii9.e;
+        }
+        this.m = ii9Var;
+        if (a != null) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        ko7[] ko7VarArr;
+        this.h.clear();
+        this.q = 0;
+        this.s = -1;
+        this.t = 0;
+        this.u = 0;
+        this.v = 0;
+        this.w = false;
+        this.B = false;
+        this.C = 0;
+        this.D = 0;
+        this.k.clear();
+        this.l.clear();
+        if (j == 0) {
+            if (this.n != 3) {
+                this.n = (byte) 0;
+                this.q = 0;
+                return;
+            }
+            e8a e8aVar = this.i;
+            e8aVar.a.clear();
+            e8aVar.b = (byte) 0;
+            this.j.clear();
+            return;
+        }
+        for (ko7 ko7Var : this.G) {
+            ecc eccVar = ko7Var.b;
+            int a = eccVar.a(j2);
+            if (a == -1) {
+                a = eccVar.b(j2);
+            }
+            ko7Var.g = a;
+            ngc ngcVar = ko7Var.d;
+            if (ngcVar != null) {
+                ngcVar.b = false;
+                ngcVar.c = 0;
             }
         }
     }
 
     @Override
-    public final void d() {
-        this.h = (byte) 0;
-        this.i = 0;
-        this.k = false;
-        this.n = -9223372036854775807L;
+    public final List e() {
+        return this.m;
     }
 
     @Override
-    public final void g(int i, long j) {
-        this.n = j;
+    public final void f(db4 db4Var) {
+        if ((this.b & 16) == 0) {
+            db4Var = new vl4(db4Var, this.a);
+        }
+        this.F = db4Var;
+    }
+
+    public final void g(long r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lo7.g(long):void");
     }
 
     @Override
-    public final void h(bb4 bb4Var, mgc mgcVar) {
-        mgcVar.a();
-        mgcVar.b();
-        this.g = mgcVar.e;
-        mgcVar.b();
-        this.f = bb4Var.m0(mgcVar.d, 1);
+    public final bb4 a() {
+        return this;
     }
 
     @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
+    public final void release() {
     }
 }

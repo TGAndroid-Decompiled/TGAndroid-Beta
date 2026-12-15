@@ -1,33 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class yj7 implements Runnable {
-    public final byte a;
-    public final wl7 b;
-    public final TLRPC.TL_chatFull c;
+    public final byte a = 0;
+    public final zl7 b;
+    public final int c;
+    public final boolean d;
+    public final int e;
+    public final int f;
+    public final Object h;
 
-    public yj7(wl7 wl7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
-        this.a = b;
-        this.b = wl7Var;
-        this.c = tL_chatFull;
+    public yj7(zl7 zl7Var, int i, int i2, int i3, long[] jArr, boolean z) {
+        this.b = zl7Var;
+        this.c = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = jArr;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        TLRPC.TL_chatFull tL_chatFull = this.c;
-        wl7 wl7Var = this.b;
-        switch (b) {
-            case 0:
-                ov7 notificationCenter = wl7Var.getNotificationCenter();
-                Boolean bool = Boolean.FALSE;
-                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
-                return;
-            default:
-                ov7 notificationCenter2 = wl7Var.getNotificationCenter();
-                Boolean bool2 = Boolean.FALSE;
-                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj7.run():void");
+    }
+
+    public yj7(zl7 zl7Var, int i, ArrayList arrayList, int i2, int i3, int i4) {
+        this.b = zl7Var;
+        this.c = i;
+        this.h = arrayList;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 }

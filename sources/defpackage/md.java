@@ -12,34 +12,34 @@ public final class md extends FrameLayout {
     public final TextView a;
     public final ImageView b;
 
-    public md(Context context, rxb rxbVar) {
+    public md(Context context, yxb yxbVar) {
         super(context);
         int i;
-        int i2 = vxb.C5;
-        Drawable c0 = vxb.c0(vxb.u0(i2, rxbVar), 2, -1);
-        tyb M = xyb.M(i2);
+        int i2 = cyb.C5;
+        Drawable c0 = cyb.c0(cyb.u0(i2, yxbVar), 2, -1);
+        azb M = ezb.M(i2);
         setBackground(c0);
-        xyb.j(this, c0, null, M, rxbVar);
+        ezb.j(this, c0, null, M, yxbVar);
         setPadding(bm.M(23.0f), 0, bm.M(23.0f), 0);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        xyb.s(imageView, vxb.D5, rxbVar, PorterDuff.Mode.MULTIPLY);
-        if (fi6.a0) {
+        ezb.s(imageView, cyb.D5, yxbVar, PorterDuff.Mode.MULTIPLY);
+        if (hi6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        addView(imageView, x2f.e(-2, 40, i | 16));
+        addView(imageView, h3f.e(-2, 40, i | 16));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        xyb.X(textView, vxb.d5, rxbVar);
+        ezb.X(textView, cyb.d5, yxbVar);
         textView.setTextSize(1, 16.0f);
-        addView(textView, x2f.e(-2, -2, (fi6.a0 ? 5 : 3) | 16));
+        addView(textView, h3f.e(-2, -2, (hi6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(int i, CharSequence charSequence) {
@@ -51,12 +51,12 @@ public final class md extends FrameLayout {
         if (i != 0) {
             imageView.setImageResource(i);
             imageView.setVisibility(0);
-            if (fi6.a0) {
+            if (hi6.a0) {
                 M = 0;
             } else {
                 M = bm.M(56.0f);
             }
-            if (fi6.a0) {
+            if (hi6.a0) {
                 i2 = bm.M(56.0f);
             } else {
                 i2 = 0;

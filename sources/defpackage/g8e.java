@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class g8e {
-    public static int a(int i) {
-        if (i != 0) {
-            if (i != 90) {
-                if (i != 180) {
-                    if (i == 270) {
-                        return 3;
-                    }
-                    ei6.j(ms9.j(i, "Invalid rotation: "));
-                    return 0;
-                }
-                return 2;
-            }
-            return 1;
+public final class g8e implements fz7 {
+    public static final g8e a = new Object();
+
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return 0;
+        throw new ClassCastException();
     }
 }

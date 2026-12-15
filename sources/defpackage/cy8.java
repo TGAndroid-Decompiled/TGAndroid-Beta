@@ -1,89 +1,126 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class cy8 implements Runnable {
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class cy8 implements View.OnClickListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final ProfileActivity b;
 
-    public cy8(hga hgaVar, TLRPC.TL_error tL_error, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet, TLObject tLObject) {
-        this.a = (byte) 20;
-        this.b = hgaVar;
-        this.e = tL_error;
-        this.d = tL_stickers_createStickerSet;
-        this.c = tLObject;
-    }
-
-    private final void a() {
-        p4b p4bVar = (p4b) this.b;
-        TLObject tLObject = (TLObject) this.c;
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.d;
-        String str = (String) this.e;
-        if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-            TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-            if ((tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) && !p4bVar.I && p4bVar.a3 == nftitem && TextUtils.equals(p4bVar.C2, str)) {
-                ij7.s1(p4bVar.a).k4(tL_payments_uniqueStarGift.users, false);
-                ij7.s1(p4bVar.a).d4(tL_payments_uniqueStarGift.chats, false);
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) tL_payments_uniqueStarGift.gift;
-                nftitem.gift = tL_starGiftUnique;
-                p4bVar.i2(str, tL_starGiftUnique, p4bVar.A2);
-            }
-        }
-    }
-
-    private final void b() {
-        p4b p4bVar = (p4b) this.b;
-        boolean[] zArr = (boolean[]) this.c;
-        TL_stars.StarGiftAttribute starGiftAttribute = (TL_stars.StarGiftAttribute) this.d;
-        k61[] k61VarArr = (k61[]) this.e;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        TL_stars.StarGift n1 = p4bVar.n1();
-        c05.c(p4bVar.a).j(n1.gift_id, new qv0(p4bVar, n1, starGiftAttribute, k61VarArr, zArr, (byte) 8));
+    public cy8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cy8.run():void");
-    }
-
-    public cy8(wka wkaVar, TLRPC.TL_error tL_error, TLObject tLObject, String str) {
-        this.a = (byte) 24;
-        this.b = wkaVar;
-        this.e = tL_error;
-        this.c = tLObject;
-        this.d = str;
-    }
-
-    public cy8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public cy8(Object obj, Object obj2, TLRPC.TL_error tL_error, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.e = tL_error;
-        this.d = obj3;
-    }
-
-    public cy8(TLObject tLObject, Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = tLObject;
-        this.b = obj;
-        this.d = obj2;
-        this.e = obj3;
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.finishPreviewFragment();
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.s7;
+                profileActivity.Q3();
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.s7;
+                TLRPC.UserFull userFull = profileActivity.w2;
+                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new x49(profileActivity, profileActivity.d0, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), profileActivity.w2.wallet_card));
+                    return;
+                }
+                return;
+            case 3:
+                RectF rectF4 = ProfileActivity.s7;
+                profileActivity.E2();
+                return;
+            case 4:
+                RectF rectF5 = ProfileActivity.s7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.f1);
+                bundle.putLong("user_id", profileActivity.e1);
+                profileActivity.presentFragment(new v89(bundle));
+                return;
+            case 5:
+                RectF rectF6 = ProfileActivity.s7;
+                profileActivity.U2();
+                return;
+            case 6:
+                RectF rectF7 = ProfileActivity.s7;
+                profileActivity.P3();
+                return;
+            case 7:
+                RectF rectF8 = ProfileActivity.s7;
+                profileActivity.P3();
+                return;
+            case 8:
+                RectF rectF9 = ProfileActivity.s7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof om3) {
+                            om3 om3Var = (om3) eVar;
+                            gl3 gl3Var = om3Var.H3;
+                            if (gl3Var != null) {
+                                e fragment = gl3Var.getFragment();
+                                if ((fragment instanceof z9c) && (-((z9c) fragment).a) == profileActivity.a()) {
+                                    om3Var.H3.a();
+                                }
+                            }
+                        } else if (eVar instanceof gw1) {
+                            if (((gw1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof z9c) {
+                            if ((-((z9c) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.q1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).b0(eVar, false);
+                                i--;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                profileActivity.J1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.f1);
+                HashSet hashSet = z9c.s1;
+                profileActivity.presentFragment(z9c.G0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                return;
+            case 9:
+                RectF rectF10 = ProfileActivity.s7;
+                profileActivity.L2();
+                return;
+            case 10:
+                RectF rectF11 = ProfileActivity.s7;
+                profileActivity.O3();
+                return;
+            case 11:
+                RectF rectF12 = ProfileActivity.s7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.j3();
+                    return;
+                }
+                return;
+            default:
+                RectF rectF13 = ProfileActivity.s7;
+                profileActivity.i3(view);
+                return;
+        }
     }
 }

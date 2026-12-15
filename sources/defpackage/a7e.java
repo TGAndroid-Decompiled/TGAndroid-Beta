@@ -1,47 +1,17 @@
 package defpackage;
-public final class a7e extends u6e {
-    public static final a7e e = new a7e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
-
-    public a7e(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        xgf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean k() {
+public abstract class a7e {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
+            return true;
+        }
+        if (!z) {
+            return false;
+        }
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
+            return true;
+        }
         return false;
-    }
-
-    @Override
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
     }
 }

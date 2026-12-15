@@ -1,43 +1,28 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class nqb implements u86, Serializable {
-    public ov4 a;
-    public volatile Object b;
-    public final Object c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.Switch;
+public final class nqb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Switch b;
 
-    public nqb(ov4 ov4Var) {
-        ov4Var.getClass();
-        this.a = ov4Var;
-        this.b = xl5.d;
-        this.c = this;
+    public nqb(Switch r1, byte b) {
+        this.a = b;
+        this.b = r1;
     }
 
     @Override
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        xl5 xl5Var = xl5.d;
-        if (obj2 != xl5Var) {
-            return obj2;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Switch r1 = this.b;
+        switch (b) {
+            case 0:
+                r1.d = null;
+                return;
+            default:
+                r1.e = null;
+                return;
         }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == xl5Var) {
-                ov4 ov4Var = this.a;
-                ov4Var.getClass();
-                obj = ov4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
-    }
-
-    public final String toString() {
-        if (this.b != xl5.d) {
-            return String.valueOf(getValue());
-        }
-        return "Lazy value not initialized yet.";
     }
 }

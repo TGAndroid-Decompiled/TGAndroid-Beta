@@ -1,12 +1,9 @@
 package defpackage;
+public final class hmd extends Exception {
+    public final mv2 a;
 
-import android.os.IBinder;
-public final class hmd extends led {
-    public hmd(IBinder iBinder) {
-        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
-    }
-
-    public final void Z() {
-        W(R(), 1);
+    public hmd(mv2 mv2Var) {
+        j7f.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", mv2Var.b());
+        this.a = mv2Var;
     }
 }

@@ -1,98 +1,156 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
-public abstract class hsd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public abstract class hsd extends rod implements List, RandomAccess {
+    public static final wrd f = new wrd(zud.r, 0);
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        if (attributeValue == null) {
-            return xmlResourceParser.getAttributeValue(null, str);
-        }
-        return attributeValue;
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public static wna b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next == 2) {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (!name.equals("data")) {
-                        if (name.equals("category")) {
-                            arrayList2.add(a(xmlResourceParser, "name"));
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (ekf.a(get(i), list.get(i))) {
+                            }
                         }
-                    } else {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new vna(a(xmlResourceParser, "mimeType")));
+                        return true;
                     }
-                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                    break;
+                    wrd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!ekf.a(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
                 }
-            } else {
-                break;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
         }
-        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
-            return new wna((vna[]) arrayList.toArray(new vna[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public hsd subList(int i, int i2) {
+        mlf.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
         }
+        if (i3 == 0) {
+            return zud.r;
+        }
+        return new esd(this, i, i3);
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final wrd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return f;
+            }
+            return new wrd(this, i);
+        }
+        vu3.g(mlf.c(i, size, "index"));
         return null;
     }
 
-    public static ArrayList c(Context context) {
-        wna b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            for (ResolveInfo resolveInfo : queryIntentActivities) {
-                ActivityInfo activityInfo = resolveInfo.activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData != null) {
-                        while (true) {
-                            try {
-                                int next = loadXmlMetaData.next();
-                                if (next == 1) {
-                                    break;
-                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                    arrayList2.add(b2);
-                                }
-                            } catch (Exception e) {
-                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                            }
-                        }
-                        loadXmlMetaData.close();
-                        arrayList.addAll(arrayList2);
-                    } else {
-                        p32.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                }
-            }
-        }
-        return arrayList;
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

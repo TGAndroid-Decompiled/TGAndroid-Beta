@@ -1,13 +1,13 @@
 package defpackage;
 public class ue3 {
-    public final bh9 a;
+    public final eh9 a;
     public final int b;
     public final int c;
     public final int d;
     public final int e;
 
-    public ue3(bh9 bh9Var, int i, int i2, int i3, int i4) {
-        this.a = bh9Var;
+    public ue3(eh9 eh9Var, int i, int i2, int i3, int i4) {
+        this.a = eh9Var;
         this.b = i;
         this.c = i2;
         this.d = i3;

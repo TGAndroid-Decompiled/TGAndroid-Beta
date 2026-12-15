@@ -1,17 +1,20 @@
 package defpackage;
-public final class s56 {
-    public final zcf a;
-    public final lle b;
-    public final m84 c;
 
-    public s56(lle lleVar, m84 m84Var) {
-        zcf d;
-        this.b = lleVar;
-        this.c = m84Var;
-        lleVar.getClass();
-        synchronized (kef.class) {
-            d = kef.d(new nbf("language-id"));
+import java.util.Arrays;
+public final class s56 {
+    public static final s56 a = new Object();
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if ((obj instanceof s56) && h6f.a(null, null) && h6f.a(null, null)) {
+                return true;
+            }
+            return false;
         }
-        this.a = d;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

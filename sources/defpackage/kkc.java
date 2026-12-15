@@ -1,12 +1,13 @@
 package defpackage;
+public final class kkc extends UnsupportedOperationException {
+    public final xb4 a;
 
-import android.text.SpannableStringBuilder;
-public final class kkc extends o61 {
-    public SpannableStringBuilder m0;
+    public kkc(xb4 xb4Var) {
+        this.a = xb4Var;
+    }
 
-    public void setLvlRequiredState(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) this.m0).append((CharSequence) fi6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
-        g(spannableStringBuilder, true);
+    @Override
+    public final String getMessage() {
+        return "Missing ".concat(String.valueOf(this.a));
     }
 }

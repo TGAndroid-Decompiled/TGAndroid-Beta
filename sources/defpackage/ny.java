@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.HandlerThread;
-public final class ny implements gpb {
+public final class ny implements npb {
     public final byte a;
     public final int b;
 

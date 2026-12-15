@@ -1,84 +1,58 @@
 package defpackage;
 
+import android.graphics.RectF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
-public final class az8 extends rg9 {
-    public final byte a;
-    public final ProfileActivity b;
+public final class az8 extends nb6 {
+    public final ProfileActivity I;
 
-    public az8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public az8(ProfileActivity profileActivity) {
+        this.I = profileActivity;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        View m;
-        byte b = this.a;
-        boolean z2 = true;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 1) {
-                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
-                }
-                if (profileActivity.G0 && i != 2) {
-                    profileActivity.G0 = false;
-                }
-                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.L3(m, 0.0f);
-                }
-                fva fvaVar = profileActivity.U0;
-                if (fvaVar != null) {
-                    if (i != 0) {
-                        z = true;
-                    } else {
-                        z = false;
+    public final int n0(int i, yj2 yj2Var, bh9 bh9Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.G0) {
+            int top = m.getTop() - profileActivity.o2();
+            boolean z = true;
+            if (!profileActivity.p2) {
+                if (top > i) {
+                    if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !bm.D1() && ((!profileActivity.o2 && !bm.R1()) || profileActivity.J0)) {
+                        if (profileActivity.K2 != null) {
+                            z = false;
+                        }
+                        profileActivity.p2 = z;
                     }
-                    profileActivity.z1 = z;
-                    if (z || profileActivity.q2) {
-                        z2 = false;
-                    }
-                    fvaVar.setEnabled(z2);
+                    i = top;
                 }
-                sy8 sy8Var = profileActivity.O;
-                boolean z3 = profileActivity.a.J1;
-                sy8Var.getClass();
-                return;
+            } else if (i >= top) {
+                profileActivity.p2 = false;
+                i = top;
+            } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
+                i /= 2;
+            }
         }
+        if (profileActivity.O1 && !profileActivity.a.Q0) {
+            return 0;
+        }
+        return super.n0(i, yj2Var, bh9Var);
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                sm5 sm5Var = profileActivity.X;
-                boolean z = true;
-                if (sm5Var != null) {
-                    sm5Var.f(true);
-                }
-                profileActivity.M1();
-                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
-                    profileActivity.i2(false);
-                }
-                sy8 sy8Var = profileActivity.O;
-                if (sy8Var.getY() > 0.0f) {
-                    z = false;
-                }
-                sy8Var.setPinnedToTop(z);
-                profileActivity.U3();
-                return;
-            default:
-                return;
+    public final boolean x0() {
+        if (this.I.r0 != null) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void y0(bh9 bh9Var, int[] iArr) {
+        super.y0(bh9Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.s7;
+        iArr[0] = Math.max(i, this.I.m2());
     }
 }

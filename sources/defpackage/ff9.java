@@ -1,46 +1,84 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class ff9 extends Drawable {
-    public int a = 255;
-    public final View b;
-    public final omc c;
-    public final RectF d;
-    public final float e;
-    public final float f;
+import java.util.ArrayList;
+public abstract class ff9 extends cg9 {
+    public boolean c;
+    public boolean d;
+    public ArrayList e;
+    public ArrayList f;
 
-    public ff9(View view, omc omcVar, RectF rectF, float f, float f2) {
-        this.b = view;
-        this.c = omcVar;
-        this.d = rectF;
-        this.e = f;
-        this.f = f2;
+    public final void E() {
+        this.c = false;
+        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
+            return;
+        }
+        ((pu1) this).J(false);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        this.c.j(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
-        canvas.restore();
+    public void f() {
+        if (!this.c) {
+            super.f();
+        } else {
+            this.d = true;
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public void g(int i) {
+        if (!this.c) {
+            super.g(i);
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a = i;
+    public void i(int i) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.i(i);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(1);
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void m(int i, int i2) {
+        if (!this.c) {
+            super.m(i, i2);
+        }
+    }
+
+    @Override
+    public void p(int i, int i2) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.p(i, i2);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(Integer.valueOf(i2));
+    }
+
+    @Override
+    public void q(int i, int i2) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.q(i, i2);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(Integer.valueOf(i2));
+    }
+
+    @Override
+    public void s(int i) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.s(i);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(1);
     }
 }

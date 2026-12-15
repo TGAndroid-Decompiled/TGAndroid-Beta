@@ -1,123 +1,124 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import sun.misc.Unsafe;
-public abstract class mwf {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final bkc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class mwf extends lka {
+    public final e3 b;
 
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mwf.<clinit>():void");
+    public mwf(e3 e3Var) {
+        super((byte) 2);
+        this.b = e3Var;
     }
 
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
+    @Override
+    public final void clear() {
+        this.b.clear();
     }
 
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = tsf.a;
+    @Override
+    public final boolean contains(Object obj) {
         try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
-        }
-        if (field == null) {
-            try {
-                field2 = Buffer.class.getDeclaredField("address");
-            } catch (Throwable unused2) {
-                field2 = null;
-            }
-            if (field2 == null || field2.getType() != Long.TYPE) {
-                return null;
-            }
-            return field2;
-        }
-        return field;
-    }
-
-    public static void c(Object obj, long j, byte b2) {
-        bkc bkcVar = c;
-        long j2 = (-4) & j;
-        int i = bkcVar.a.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        bkcVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
-    }
-
-    public static void d(Object obj, long j, byte b2) {
-        bkc bkcVar = c;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        bkcVar.a.putInt(obj, j2, (bkcVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static boolean j(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean k(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean l(Class cls) {
-        int i = tsf.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
+            return ((wr2) this.b.d).entrySet().contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
             return false;
         }
     }
 
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
+    @Override
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new d3(this.b, (char) 0);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        Object obj2;
+        if (!contains(obj)) {
+            return false;
         }
-        return -1;
+        Map.Entry entry = (Map.Entry) obj;
+        entry.getClass();
+        cnd cndVar = (cnd) this.b.e;
+        Object key = entry.getKey();
+        wr2 wr2Var = cndVar.c;
+        wr2Var.getClass();
+        try {
+            obj2 = wr2Var.remove(key);
+        } catch (ClassCastException | NullPointerException unused) {
+            obj2 = null;
+        }
+        Collection collection = (Collection) obj2;
+        if (collection != null) {
+            int size = collection.size();
+            collection.clear();
+            cndVar.d -= size;
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        try {
+            if (collection != null) {
+                return wgf.a(this, collection);
+            }
+            throw null;
+        } catch (UnsupportedOperationException unused) {
+            boolean z = false;
+            for (Object obj : collection) {
+                z |= remove(obj);
+            }
+            return z;
+        }
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        int i;
+        try {
+            if (collection != null) {
+                return super.retainAll(collection);
+            }
+            throw null;
+        } catch (UnsupportedOperationException unused) {
+            int size = collection.size();
+            if (size < 3) {
+                if (size >= 0) {
+                    i = size + 1;
+                } else {
+                    gi6.j(ps9.j(size, "expectedSize cannot be negative but was: "));
+                    return false;
+                }
+            } else if (size < 1073741824) {
+                i = (int) Math.ceil(size / 0.75d);
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            HashSet hashSet = new HashSet(i);
+            for (Object obj : collection) {
+                if (contains(obj) && (obj instanceof Map.Entry)) {
+                    hashSet.add(((Map.Entry) obj).getKey());
+                }
+            }
+            cnd cndVar = (cnd) this.b.e;
+            wkd wkdVar = cndVar.a;
+            if (wkdVar == null) {
+                wkdVar = new wkd(cndVar, cndVar.c);
+                cndVar.a = wkdVar;
+            }
+            return wkdVar.retainAll(hashSet);
+        }
+    }
+
+    @Override
+    public final int size() {
+        return ((wr2) this.b.d).size();
     }
 }

@@ -6,19 +6,19 @@ import android.view.MotionEvent;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-public final class df2 extends lm1 implements gt3 {
+public final class df2 extends lm1 implements it3 {
     public final int A0;
-    public qt5 B0;
+    public st5 B0;
     public boolean C0;
     public boolean D0;
     public final ImageReceiver y0;
     public final ad0 z0;
 
-    public df2(rxb rxbVar, Context context, boolean z) {
-        super(rxbVar, context, z);
+    public df2(yxb yxbVar, Context context, boolean z) {
+        super(yxbVar, context, z);
         this.y0 = new ImageReceiver(this);
-        this.z0 = new ad0((rxb) null);
-        this.A0 = it3.q(getCurrentAccount()).k();
+        this.z0 = new ad0((yxb) null);
+        this.A0 = kt3.q(getCurrentAccount()).k();
     }
 
     @Override
@@ -31,7 +31,7 @@ public final class df2 extends lm1 implements gt3 {
     @Override
     public final void O(String str) {
         TLRPC.TL_photoStrippedSize tL_photoStrippedSize;
-        xa7 messageObject = getMessageObject();
+        ab7 messageObject = getMessageObject();
         if (messageObject != null && this.C0 && this.B0 != null) {
             int size = messageObject.p0.size();
             int i = 0;
@@ -48,8 +48,8 @@ public final class df2 extends lm1 implements gt3 {
                     break;
                 }
             }
-            this.y0.Z(this.B0, "g", qt5.f(tL_photoStrippedSize, messageObject.n0), "50_50_b", this.z0, 0L, null, messageObject, 1);
-            it3.q(getCurrentAccount()).v(this);
+            this.y0.Z(this.B0, "g", st5.f(tL_photoStrippedSize, messageObject.n0), "50_50_b", this.z0, 0L, null, messageObject, 1);
+            kt3.q(getCurrentAccount()).v(this);
         }
     }
 
@@ -63,7 +63,7 @@ public final class df2 extends lm1 implements gt3 {
             if (action == 0) {
                 if (getDelegate() != null && imageReceiver.H(x, y)) {
                     this.D0 = true;
-                    u();
+                    v();
                     return true;
                 }
             } else if (this.D0) {
@@ -136,7 +136,7 @@ public final class df2 extends lm1 implements gt3 {
     }
 
     @Override
-    public pa7 getCurrentPosition() {
+    public sa7 getCurrentPosition() {
         return null;
     }
 
@@ -174,15 +174,15 @@ public final class df2 extends lm1 implements gt3 {
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        it3.q(getCurrentAccount()).v(this);
+        kt3.q(getCurrentAccount()).v(this);
         this.y0.K();
     }
 
     @Override
-    public final void v(xa7 xa7Var, boolean z, boolean z2) {
+    public final void w(ab7 ab7Var, boolean z, boolean z2) {
         TLRPC.TL_photoStrippedSize tL_photoStrippedSize;
         ImageReceiver imageReceiver;
-        it3 q = it3.q(getCurrentAccount());
+        kt3 q = kt3.q(getCurrentAccount());
         q.v(this);
         TLRPC.VideoSize videoSize = null;
         this.B0 = null;
@@ -199,19 +199,19 @@ public final class df2 extends lm1 implements gt3 {
         }
         imageReceiver2.q0(bm.u / 2);
         imageReceiver2.N(1);
-        long B0 = xa7.B0(xa7Var.k);
+        long B0 = ab7.B0(ab7Var.k);
         ad0 ad0Var = this.z0;
         ad0Var.j(B0, null, null, null);
-        if (xa7Var.k.action instanceof TLRPC.TL_messageActionUserUpdatedPhoto) {
+        if (ab7Var.k.action instanceof TLRPC.TL_messageActionUserUpdatedPhoto) {
             imageReceiver = imageReceiver2;
-            imageReceiver.d0(null, null, ad0Var, null, xa7Var, 0);
+            imageReceiver.d0(null, null, ad0Var, null, ab7Var, 0);
         } else {
-            if (xa7Var.I1 == null) {
-                int size = xa7Var.p0.size();
+            if (ab7Var.I1 == null) {
+                int size = ab7Var.p0.size();
                 int i = 0;
                 while (true) {
                     if (i < size) {
-                        TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) xa7Var.p0.get(i);
+                        TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) ab7Var.p0.get(i);
                         if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
                             tL_photoStrippedSize = (TLRPC.TL_photoStrippedSize) photoSize;
                             break;
@@ -225,16 +225,16 @@ public final class df2 extends lm1 implements gt3 {
             } else {
                 tL_photoStrippedSize = null;
             }
-            TLRPC.PhotoSize x = uf4.x(xa7Var.p0, 640, false, null, false);
+            TLRPC.PhotoSize x = wf4.x(ab7Var.p0, 640, false, null, false);
             if (x != null) {
-                TLRPC.Photo photo = xa7Var.k.action.photo;
+                TLRPC.Photo photo = ab7Var.k.action.photo;
                 if (!photo.video_sizes.isEmpty()) {
-                    boolean z3 = doa.a;
-                    if (we6.e(2048)) {
-                        TLRPC.VideoSize y = uf4.y(1000, photo.video_sizes);
-                        if (!xa7Var.z0 && !q.c(4, y.size)) {
-                            this.B0 = qt5.j(y, photo);
-                            q.a(uf4.s(null, y), xa7Var, this);
+                    boolean z3 = goa.a;
+                    if (ye6.e(2048)) {
+                        TLRPC.VideoSize y = wf4.y(1000, photo.video_sizes);
+                        if (!ab7Var.z0 && !q.c(4, y.size)) {
+                            this.B0 = st5.j(y, photo);
+                            q.a(wf4.s(null, y), ab7Var, this);
                         } else {
                             videoSize = y;
                         }
@@ -242,17 +242,17 @@ public final class df2 extends lm1 implements gt3 {
                 }
                 if (videoSize != null) {
                     imageReceiver = imageReceiver2;
-                    imageReceiver.Z(qt5.j(videoSize, photo), "g", qt5.f(tL_photoStrippedSize, xa7Var.n0), "50_50_b", xa7Var.I1, 0L, null, xa7Var, 1);
+                    imageReceiver.Z(st5.j(videoSize, photo), "g", st5.f(tL_photoStrippedSize, ab7Var.n0), "50_50_b", ab7Var.I1, 0L, null, ab7Var, 1);
                 } else {
                     imageReceiver = imageReceiver2;
-                    imageReceiver.Z(qt5.f(x, xa7Var.n0), "150_150", qt5.f(tL_photoStrippedSize, xa7Var.n0), "50_50_b", xa7Var.I1, 0L, null, xa7Var, 1);
+                    imageReceiver.Z(st5.f(x, ab7Var.n0), "150_150", st5.f(tL_photoStrippedSize, ab7Var.n0), "50_50_b", ab7Var.I1, 0L, null, ab7Var, 1);
                 }
             } else {
                 imageReceiver = imageReceiver2;
                 imageReceiver.g0(ad0Var);
             }
         }
-        imageReceiver.v0(!PhotoViewer.P0(xa7Var), false);
+        imageReceiver.v0(!PhotoViewer.P0(ab7Var), false);
     }
 
     @Override

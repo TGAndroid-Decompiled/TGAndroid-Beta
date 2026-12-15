@@ -1,36 +1,61 @@
 package defpackage;
+public final class oe4 extends y1 {
+    public final ne4 a;
+    public String b;
+    public final StringBuilder c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class oe4 extends c4 {
-    public static final Parcelable.Creator<oe4> CREATOR = new dvf((byte) 11);
-    public final String a;
-
-    public oe4(String str) {
-        z6f.h(str);
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof oe4)) {
-            return false;
-        }
-        return this.a.equals(((oe4) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return o40.l(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
+    public oe4(char c, int i, int i2) {
+        ?? rp6Var = new rp6();
+        this.a = rp6Var;
+        this.c = new StringBuilder();
+        rp6Var.g = c;
+        rp6Var.h = i;
+        rp6Var.i = i2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 2, this.a);
-        c9f.s(parcel, r);
+    public final void a(CharSequence charSequence) {
+        if (this.b == null) {
+            this.b = charSequence.toString();
+            return;
+        }
+        StringBuilder sb = this.c;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override
+    public final void d() {
+        String a = t74.a(this.b.trim());
+        ne4 ne4Var = this.a;
+        ne4Var.j = a;
+        ne4Var.k = this.c.toString();
+    }
+
+    @Override
+    public final rl0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final cn2 h(ls3 ls3Var) {
+        int i = ls3Var.e;
+        int i2 = ls3Var.b;
+        String str = ls3Var.a;
+        int i3 = ls3Var.g;
+        ne4 ne4Var = this.a;
+        if (i3 < 4) {
+            char c = ne4Var.g;
+            int i4 = ne4Var.h;
+            int b = r6f.b(c, str, i, str.length()) - i;
+            if (b >= i4 && r6f.c(i + b, str.length(), str) == str.length()) {
+                return new cn2(-1, -1, true);
+            }
+        }
+        int length = str.length();
+        for (int i5 = ne4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
+            i2++;
+        }
+        return cn2.a(i2);
     }
 }

@@ -24,7 +24,7 @@ public final class wp implements Window.Callback {
         if (callback != null) {
             this.a = callback;
         } else {
-            ei6.j("Window callback may not be null");
+            gi6.j("Window callback may not be null");
             throw null;
         }
     }
@@ -47,7 +47,7 @@ public final class wp implements Window.Callback {
     }
 
     public final void d(List list, Menu menu, int i) {
-        ecd.a(this.a, list, menu, i);
+        ncd.a(this.a, list, menu, i);
     }
 
     @Override
@@ -112,7 +112,7 @@ public final class wp implements Window.Callback {
 
     @Override
     public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i == 0 && !(menu instanceof h87)) {
+        if (i == 0 && !(menu instanceof k87)) {
             return false;
         }
         return this.a.onCreatePanelMenu(i, menu);
@@ -135,7 +135,7 @@ public final class wp implements Window.Callback {
 
     @Override
     public final boolean onMenuOpened(int i, Menu menu) {
-        icd p;
+        rcd p;
         b(i, menu);
         if (i == 108 && (p = this.e.p()) != null) {
             ArrayList arrayList = p.m;
@@ -143,7 +143,7 @@ public final class wp implements Window.Callback {
                 p.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    gfc.e();
+                    nfc.e();
                     return false;
                 }
             }
@@ -160,14 +160,14 @@ public final class wp implements Window.Callback {
         c(i, menu);
         bq bqVar = this.e;
         if (i == 108) {
-            icd p = bqVar.p();
+            rcd p = bqVar.p();
             if (p != null) {
                 ArrayList arrayList = p.m;
                 if (p.l) {
                     p.l = false;
                     if (arrayList.size() > 0) {
                         arrayList.get(0).getClass();
-                        gfc.e();
+                        nfc.e();
                     }
                 }
             }
@@ -181,35 +181,35 @@ public final class wp implements Window.Callback {
 
     @Override
     public final void onPointerCaptureChanged(boolean z) {
-        fcd.a(this.a, z);
+        ocd.a(this.a, z);
     }
 
     @Override
     public final boolean onPreparePanel(int i, View view, Menu menu) {
-        h87 h87Var;
-        if (menu instanceof h87) {
-            h87Var = (h87) menu;
+        k87 k87Var;
+        if (menu instanceof k87) {
+            k87Var = (k87) menu;
         } else {
-            h87Var = null;
+            k87Var = null;
         }
-        if (i == 0 && h87Var == null) {
+        if (i == 0 && k87Var == null) {
             return false;
         }
-        if (h87Var != null) {
-            h87Var.x = true;
+        if (k87Var != null) {
+            k87Var.x = true;
         }
         boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (h87Var != null) {
-            h87Var.x = false;
+        if (k87Var != null) {
+            k87Var.x = false;
         }
         return onPreparePanel;
     }
 
     @Override
     public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        h87 h87Var = this.e.o(0).h;
-        if (h87Var != null) {
-            d(list, h87Var, i);
+        k87 k87Var = this.e.o(0).h;
+        if (k87Var != null) {
+            d(list, k87Var, i);
         } else {
             d(list, menu, i);
         }
@@ -217,7 +217,7 @@ public final class wp implements Window.Callback {
 
     @Override
     public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return dcd.a(this.a, searchEvent);
+        return mcd.a(this.a, searchEvent);
     }
 
     @Override

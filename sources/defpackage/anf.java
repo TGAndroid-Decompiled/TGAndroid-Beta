@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class anf {
+public final class anf extends ued implements rqf {
 }

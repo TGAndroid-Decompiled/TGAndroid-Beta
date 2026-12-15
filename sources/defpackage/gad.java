@@ -1,11 +1,10 @@
 package defpackage;
-public final class gad {
-    public static final kna c = new kna((byte) 19);
-    public final had a;
-    public final int b;
 
-    public gad(had hadVar, int i) {
-        this.a = hadVar;
-        this.b = i;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+public final class gad {
+    public final WebViewProviderBoundaryInterface a;
+
+    public gad(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
+        this.a = webViewProviderBoundaryInterface;
     }
 }

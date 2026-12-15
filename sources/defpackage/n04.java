@@ -1,56 +1,66 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.method.KeyListener;
-import android.text.method.MetaKeyKeyListener;
-import android.view.KeyEvent;
-import android.view.View;
-public final class n04 implements KeyListener {
-    public final KeyListener a;
+import android.text.InputFilter;
+import android.text.Selection;
+import android.text.Spannable;
+import android.widget.TextView;
+import java.lang.ref.WeakReference;
+public final class n04 extends e04 {
+    public final WeakReference a;
+    public final WeakReference b;
 
-    public n04(KeyListener keyListener) {
-        this.a = keyListener;
+    public n04(TextView textView, o04 o04Var) {
+        this.a = new WeakReference(textView);
+        this.b = new WeakReference(o04Var);
     }
 
     @Override
-    public final void clearMetaKeyState(View view, Editable editable, int i) {
-        this.a.clearMetaKeyState(view, editable, i);
-    }
-
-    @Override
-    public final int getInputType() {
-        return this.a.getInputType();
-    }
-
-    @Override
-    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
-        boolean i2;
-        if (i != 67) {
-            if (i != 112) {
-                i2 = false;
-            } else {
-                i2 = vj2.i(editable, keyEvent, true);
+    public final void a() {
+        InputFilter[] filters;
+        int length;
+        TextView textView = (TextView) this.a.get();
+        InputFilter inputFilter = (InputFilter) this.b.get();
+        if (inputFilter != null && textView != null && (filters = textView.getFilters()) != null) {
+            for (InputFilter inputFilter2 : filters) {
+                if (inputFilter2 == inputFilter) {
+                    if (textView.isAttachedToWindow()) {
+                        CharSequence text = textView.getText();
+                        h04 a = h04.a();
+                        if (text == null) {
+                            length = 0;
+                        } else {
+                            a.getClass();
+                            length = text.length();
+                        }
+                        CharSequence e = a.e(0, length, text);
+                        if (text != e) {
+                            int selectionStart = Selection.getSelectionStart(e);
+                            int selectionEnd = Selection.getSelectionEnd(e);
+                            textView.setText(e);
+                            if (e instanceof Spannable) {
+                                Spannable spannable = (Spannable) e;
+                                if (selectionStart >= 0) {
+                                    if (selectionEnd >= 0) {
+                                        Selection.setSelection(spannable, selectionStart, selectionEnd);
+                                        return;
+                                    } else {
+                                        Selection.setSelection(spannable, selectionStart);
+                                        return;
+                                    }
+                                } else if (selectionEnd >= 0) {
+                                    Selection.setSelection(spannable, selectionEnd);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
             }
-        } else {
-            i2 = vj2.i(editable, keyEvent, false);
         }
-        if (i2) {
-            MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
-            return true;
-        } else if (this.a.onKeyDown(view, editable, i, keyEvent)) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
-        return this.a.onKeyOther(view, editable, keyEvent);
-    }
-
-    @Override
-    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
-        return this.a.onKeyUp(view, editable, i, keyEvent);
     }
 }

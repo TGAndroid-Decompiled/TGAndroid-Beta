@@ -1,53 +1,113 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.Arrays;
-import java.util.Locale;
-public final class f1f extends c4 {
-    public static final Parcelable.Creator<f1f> CREATOR = new xde((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public f1f(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+public abstract class f1f {
+    public static List a(int... iArr) {
+        if (iArr.length == 0) {
+            return Collections.EMPTY_LIST;
+        }
+        return new jy5(0, iArr.length, iArr);
     }
 
-    public final boolean equals(Object obj) {
-        String str;
-        String str2;
-        if (this == obj) {
-            return true;
+    public static int b(long j) {
+        boolean z;
+        int i = (int) j;
+        if (i == j) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (obj != null && f1f.class == obj.getClass()) {
-            f1f f1fVar = (f1f) obj;
-            if (this.b == f1fVar.b && this.c == f1fVar.c && ((str2 = this.a) == (str = f1fVar.a) || (str2 != null && str2.equals(str)))) {
-                return true;
+        k7f.d(j, "Out of range: %s", z);
+        return i;
+    }
+
+    public static int c(byte b, byte b2, byte b3, byte b4) {
+        return (b << 24) | ((b2 & 255) << 16) | ((b3 & 255) << 8) | (b4 & 255);
+    }
+
+    public static int d(long j) {
+        if (j > 2147483647L) {
+            return Integer.MAX_VALUE;
+        }
+        if (j < -2147483648L) {
+            return Integer.MIN_VALUE;
+        }
+        return (int) j;
+    }
+
+    public static int[] e(Collection collection) {
+        if (collection instanceof jy5) {
+            jy5 jy5Var = (jy5) collection;
+            return Arrays.copyOfRange(jy5Var.a, jy5Var.b, jy5Var.c);
+        }
+        Object[] array = collection.toArray();
+        int length = array.length;
+        int[] iArr = new int[length];
+        for (int i = 0; i < length; i++) {
+            Object obj = array[i];
+            obj.getClass();
+            iArr[i] = ((Number) obj).intValue();
+        }
+        return iArr;
+    }
+
+    public static Integer f(String str) {
+        Long l;
+        byte b;
+        byte b2;
+        str.getClass();
+        if (!str.isEmpty()) {
+            int i = 0;
+            if (str.charAt(0) == '-') {
+                i = 1;
+            }
+            if (i != str.length()) {
+                int i2 = i + 1;
+                char charAt = str.charAt(i);
+                if (charAt < 128) {
+                    b = vo6.a[charAt];
+                } else {
+                    byte[] bArr = vo6.a;
+                    b = -1;
+                }
+                if (b >= 0 && b < 10) {
+                    long j = -b;
+                    while (true) {
+                        if (i2 < str.length()) {
+                            int i3 = i2 + 1;
+                            char charAt2 = str.charAt(i2);
+                            if (charAt2 < 128) {
+                                b2 = vo6.a[charAt2];
+                            } else {
+                                byte[] bArr2 = vo6.a;
+                                b2 = -1;
+                            }
+                            if (b2 < 0 || b2 >= 10 || j < -922337203685477580L) {
+                                break;
+                            }
+                            long j2 = j * 10;
+                            long j3 = b2;
+                            if (j2 < Long.MIN_VALUE + j3) {
+                                break;
+                            }
+                            j = j2 - j3;
+                            i2 = i3;
+                        } else if (i != 0) {
+                            l = Long.valueOf(j);
+                        } else if (j != Long.MIN_VALUE) {
+                            l = Long.valueOf(-j);
+                        }
+                    }
+                }
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return o40.l(zu2.n("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        c9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        c9f.s(parcel, r);
+        l = null;
+        if (l == null || l.longValue() != l.intValue()) {
+            return null;
+        }
+        return Integer.valueOf(l.intValue());
     }
 }

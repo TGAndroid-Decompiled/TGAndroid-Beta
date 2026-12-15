@@ -1,71 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
-public final class olb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gmb b;
+import android.graphics.Canvas;
+import org.telegram.ui.LaunchActivity;
+public final class olb extends plb {
+    public final kj3 g;
+    public final float h;
 
-    public olb(gmb gmbVar, byte b) {
-        this.a = b;
-        this.b = gmbVar;
+    public olb(kj3 kj3Var, float f) {
+        this.g = kj3Var;
+        this.h = f;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        bf8 currentPeerView;
-        byte b = this.a;
-        gmb gmbVar = this.b;
-        switch (b) {
-            case 0:
-                gmbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gmbVar.l();
-                ulb ulbVar = gmbVar.s;
-                if (ulbVar != null) {
-                    ulbVar.invalidate();
-                }
-                ng6 ng6Var = gmbVar.B0;
-                if (ng6Var != null) {
-                    ng6Var.F((1.0f - gmbVar.W) * gmbVar.V);
-                    return;
-                }
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gmbVar.V = floatValue;
-                vlb vlbVar = gmbVar.w;
-                if (vlbVar != null && floatValue > 0.6f && zo5.c && vlbVar.a) {
-                    vlbVar.a(false);
-                }
-                ng6 ng6Var2 = gmbVar.B0;
-                if (ng6Var2 != null) {
-                    ng6Var2.F((1.0f - gmbVar.W) * gmbVar.V);
-                }
-                gmbVar.l();
-                ulb ulbVar2 = gmbVar.s;
-                if (ulbVar2 != null) {
-                    ulbVar2.invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                gmbVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gmbVar.e0 = Utilities.i(gmbVar.a0 / bm.M(200.0f), 1.0f, 0.0f);
-                wlb wlbVar = gmbVar.o0;
-                if (wlbVar == null) {
-                    currentPeerView = null;
-                } else {
-                    currentPeerView = wlbVar.getCurrentPeerView();
-                }
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    return;
-                }
-                return;
-            default:
-                gmbVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gmbVar.w.invalidate();
-                return;
+    public final void a(Canvas canvas, float f) {
+        float pow = (float) Math.pow(f, 16.0d);
+        kj3 kj3Var = this.g;
+        float f2 = this.h;
+        kj3Var.c(canvas, f2, f2, pow);
+    }
+
+    @Override
+    public final void e() {
+        kj3 kj3Var = this.g;
+        kj3Var.post(new jj3(kj3Var, (byte) 1));
+    }
+
+    @Override
+    public final void f(boolean z) {
+        kj3 kj3Var = this.g;
+        kj3Var.x = true;
+        kj3Var.invalidate();
+        if (z) {
+            int[] iArr = new int[2];
+            kj3Var.getLocationInWindow(iArr);
+            LaunchActivity.a0((kj3Var.getWidth() / 2.0f) + iArr[0], (kj3Var.getHeight() / 2.0f) + iArr[1], 1.0f);
         }
     }
 }

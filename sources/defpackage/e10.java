@@ -11,7 +11,7 @@ import android.provider.Settings;
 import android.view.View;
 import java.util.List;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class e10 implements q87 {
+public final class e10 implements t87 {
     public boolean a;
     public final Object b;
     public final Object c;
@@ -31,11 +31,11 @@ public final class e10 implements q87 {
         this.c = m0Var;
         this.w = y00Var;
         this.s = audioDeviceInfo;
-        Handler handler = new Handler(gmc.z(), null);
+        Handler handler = new Handler(nmc.z(), null);
         this.d = handler;
         this.e = new c10(this);
         this.f = new uk(this, (byte) 2);
-        fi9 fi9Var = b10.e;
+        ii9 ii9Var = b10.e;
         String str = Build.MANUFACTURER;
         if (!str.equals("Amazon") && !str.equals("Xiaomi")) {
             uriFor = null;
@@ -51,9 +51,9 @@ public final class e10 implements q87 {
     }
 
     @Override
-    public final void b(hva hvaVar, t7 t7Var) {
+    public final void b(kva kvaVar, t7 t7Var) {
         boolean z;
-        if (hvaVar != null) {
+        if (kvaVar != null) {
             z = true;
         } else {
             z = false;
@@ -65,7 +65,7 @@ public final class e10 implements q87 {
 
     @Override
     public final boolean c(t7 t7Var, RectF rectF) {
-        ((ft1) this.c).w(rectF);
+        ((ft1) this.c).v(rectF);
         return true;
     }
 
@@ -73,26 +73,26 @@ public final class e10 implements q87 {
         int i2;
         int i3;
         int i4;
-        c8 c8Var = new c8(0, (rxb) this.r, ((at1) this.b).getContext(), false, false);
+        c8 c8Var = new c8(0, (yxb) this.r, ((at1) this.b).getContext(), false, false);
         c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
         c8Var.setMinimumWidth(bm.M(232.0f));
         c8Var.k(str, i, null);
         if (z) {
-            i3 = vxb.j7;
+            i3 = cyb.j7;
             i2 = i3;
         } else {
-            i2 = vxb.y8;
-            i3 = vxb.z8;
+            i2 = cyb.y8;
+            i3 = cyb.z8;
         }
         c8Var.c(i2, i3);
         if (z) {
-            i4 = vxb.j7;
+            i4 = cyb.j7;
         } else {
-            i4 = vxb.y8;
+            i4 = cyb.y8;
         }
         c8Var.i(0.12f, i4);
         c8Var.setOnClickListener(new fd1(this, runnable, (byte) 2));
-        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(c8Var, x2f.o(-1, 48));
+        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(c8Var, h3f.o(-1, 48));
     }
 
     @Override
@@ -151,8 +151,8 @@ public final class e10 implements q87 {
     }
 
     @Override
-    public final rxb getMenuResourcesProvider() {
-        return (rxb) this.r;
+    public final yxb getMenuResourcesProvider() {
+        return (yxb) this.r;
     }
 
     @Override
@@ -176,9 +176,9 @@ public final class e10 implements q87 {
     }
 
     @Override
-    public final hva getOpenMenuOverlay() {
+    public final kva getOpenMenuOverlay() {
         if (this.a) {
-            return (hva) this.d;
+            return (kva) this.d;
         }
         return null;
     }
@@ -199,10 +199,10 @@ public final class e10 implements q87 {
     }
 
     @Override
-    public final rm0 k(hva hvaVar) {
-        rm0 c = ((tm0) this.e).c(hvaVar, null, false);
+    public final rm0 k(kva kvaVar) {
+        rm0 c = ((tm0) this.e).c(kvaVar, null, false);
         c.q((jm0) this.h);
-        zs8.s(c, bm.M(22.0f), 6.0f);
+        ct8.s(c, bm.M(22.0f), 6.0f);
         return c;
     }
 
@@ -212,12 +212,12 @@ public final class e10 implements q87 {
     }
 
     public final List m() {
-        zxa zxaVar;
-        if (Build.VERSION.SDK_INT >= 32 && (zxaVar = (zxa) this.n) != null) {
-            return zxaVar.b();
+        cya cyaVar;
+        if (Build.VERSION.SDK_INT >= 32 && (cyaVar = (cya) this.n) != null) {
+            return cyaVar.b();
         }
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
     }
 
     public final void n(b10 b10Var) {
@@ -228,9 +228,9 @@ public final class e10 implements q87 {
             b10 b10Var2 = v50Var.g;
             if (b10Var2 != null && !b10Var.equals(b10Var2)) {
                 v50Var.g = b10Var;
-                se6 se6Var = v50Var.e;
-                if (se6Var != null) {
-                    se6Var.e(-1, new g10((byte) 6));
+                ue6 ue6Var = v50Var.e;
+                if (ue6Var != null) {
+                    ue6Var.e(-1, new g10((byte) 6));
                 }
             }
         }
@@ -239,27 +239,27 @@ public final class e10 implements q87 {
     public final void o() {
         List m = m();
         Context context = (Context) this.b;
-        fi9 fi9Var = b10.e;
+        ii9 ii9Var = b10.e;
         n(b10.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), (y00) this.w, (AudioDeviceInfo) this.s, m));
     }
 
     @Override
     public final void setMenuGlassFrostedProgress(float f) {
-        h55 h55Var = (h55) this.f;
-        if (h55Var != null) {
-            h55Var.j(f);
+        j55 j55Var = (j55) this.f;
+        if (j55Var != null) {
+            j55Var.j(f);
         }
     }
 
-    public e10(at1 at1Var, ft1 ft1Var, hva hvaVar, tm0 tm0Var, h55 h55Var, jm0 jm0Var, sr1 sr1Var, rxb rxbVar) {
+    public e10(at1 at1Var, ft1 ft1Var, kva kvaVar, tm0 tm0Var, j55 j55Var, jm0 jm0Var, sr1 sr1Var, yxb yxbVar) {
         this.b = at1Var;
         this.c = ft1Var;
-        this.d = hvaVar;
+        this.d = kvaVar;
         this.e = tm0Var;
-        this.f = h55Var;
+        this.f = j55Var;
         this.h = jm0Var;
         this.n = sr1Var;
-        this.r = rxbVar;
-        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(at1Var.getContext(), rxbVar);
+        this.r = yxbVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(at1Var.getContext(), yxbVar);
     }
 }

@@ -1,89 +1,57 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
-public final class du3 implements Parcelable {
-    public static final Parcelable.Creator<du3> CREATOR = new p41((byte) 16);
-    public int a;
-    public final UUID b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+public final class du3 implements Runnable {
+    public final byte a;
+    public final eu3 b;
 
-    public du3(Parcel parcel) {
-        this.b = new UUID(parcel.readLong(), parcel.readLong());
-        this.c = parcel.readString();
-        String readString = parcel.readString();
-        String str = gmc.a;
-        this.d = readString;
-        this.e = parcel.createByteArray();
-    }
-
-    public final boolean a(UUID uuid) {
-        UUID uuid2 = a71.b;
-        UUID uuid3 = this.b;
-        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
-            return false;
-        }
-        return true;
+    public du3(eu3 eu3Var, byte b) {
+        this.a = b;
+        this.b = eu3Var;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof du3)) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        eu3 eu3Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    int i = eu3Var.x + 0;
+                    Bitmap bitmap = eu3Var.b;
+                    if (bitmap == null || bitmap.getWidth() != eu3Var.y || eu3Var.b.getHeight() != i) {
+                        Bitmap bitmap2 = eu3Var.b;
+                        if (bitmap2 != null) {
+                            bitmap2.recycle();
+                        }
+                        eu3Var.b = Bitmap.createBitmap(eu3Var.y, i, Bitmap.Config.ARGB_8888);
+                        eu3Var.c = new Canvas(eu3Var.b);
+                    }
+                    eu3Var.b.eraseColor(0);
+                    eu3Var.c.save();
+                    eu3Var.c.translate(0.0f, 0);
+                    eu3Var.c(eu3Var.c);
+                    eu3Var.c.restore();
+                    eu3Var.b.prepareToDraw();
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    eu3Var.F = true;
+                }
+                bm.f3(eu3Var.I);
+                return;
+            default:
+                eu3Var.f = false;
+                eu3Var.g();
+                if (!eu3Var.a) {
+                    eu3Var.j();
+                    return;
+                } else if (eu3Var.w == eu3Var.K) {
+                    eu3Var.H = true;
+                    return;
+                } else {
+                    return;
+                }
         }
-        if (obj == this) {
-            return true;
-        }
-        du3 du3Var = (du3) obj;
-        if (!Objects.equals(this.c, du3Var.c) || !Objects.equals(this.d, du3Var.d) || !Objects.equals(this.b, du3Var.b) || !Arrays.equals(this.e, du3Var.e)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = this.a;
-        if (i == 0) {
-            int hashCode2 = this.b.hashCode() * 31;
-            String str = this.c;
-            if (str == null) {
-                hashCode = 0;
-            } else {
-                hashCode = str.hashCode();
-            }
-            int hashCode3 = Arrays.hashCode(this.e) + zu2.h((hashCode2 + hashCode) * 31, 31, this.d);
-            this.a = hashCode3;
-            return hashCode3;
-        }
-        return i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        UUID uuid = this.b;
-        parcel.writeLong(uuid.getMostSignificantBits());
-        parcel.writeLong(uuid.getLeastSignificantBits());
-        parcel.writeString(this.c);
-        parcel.writeString(this.d);
-        parcel.writeByteArray(this.e);
-    }
-
-    public du3(UUID uuid, String str, String str2, byte[] bArr) {
-        uuid.getClass();
-        this.b = uuid;
-        this.c = str;
-        str2.getClass();
-        this.d = qm7.n(str2);
-        this.e = bArr;
     }
 }

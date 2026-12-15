@@ -27,7 +27,7 @@ public abstract class DictationLid {
         long j2;
         Context applicationContext = context.getApplicationContext();
         File file = new File(applicationContext.getFilesDir(), "tinylid.bin");
-        if (System.currentTimeMillis() - ij7.e1().getLong("tinylid_checked", 0L) > 3600000) {
+        if (System.currentTimeMillis() - lj7.e1().getLong("tinylid_checked", 0L) > 3600000) {
             z3 = true;
         } else {
             z3 = false;
@@ -37,11 +37,11 @@ public abstract class DictationLid {
             if (file2.exists()) {
                 e = true;
                 g = true;
-                a.execute(new eq3(file2, (byte) 1));
+                a.execute(new gq3(file2, (byte) 1));
             }
         }
-        if (file.exists() || z || lq3.b()) {
-            boolean i2 = lq3.i(lq3.f(lq3.a(), "tinylid"), file);
+        if (file.exists() || z || nq3.b()) {
+            boolean i2 = nq3.i(nq3.f(nq3.a(), "tinylid"), file);
             if (!file.exists() || z3 || i2) {
                 if (i2 && a.r()) {
                     z4 = true;
@@ -55,7 +55,7 @@ public abstract class DictationLid {
                 h = z4;
                 File file3 = new File(applicationContext.getFilesDir(), "tinylid.bin");
                 if (!file3.exists()) {
-                    TLRPC.TL_transcriptionModel f2 = lq3.f(lq3.a(), "tinylid");
+                    TLRPC.TL_transcriptionModel f2 = nq3.f(nq3.a(), "tinylid");
                     if (f2 != null) {
                         j2 = f2.document.size;
                     } else {
@@ -64,13 +64,13 @@ public abstract class DictationLid {
                     DictationAsr.i.putIfAbsent("tinylid.bin", new long[]{0, Math.max(j2, 4400000L)});
                     DictationAsr.p();
                 }
-                b.execute(new eq3(file3, (byte) 0));
+                b.execute(new gq3(file3, (byte) 0));
             }
         }
     }
 
     public static void b() {
-        ij7.e1().edit().remove("tinylid_lang").apply();
+        lj7.e1().edit().remove("tinylid_lang").apply();
     }
 
     public static void c() {
@@ -81,7 +81,7 @@ public abstract class DictationLid {
         }
     }
 
-    public static void d(int i2, gq3 gq3Var, String str, byte[] bArr) {
+    public static void d(int i2, iq3 iq3Var, String str, byte[] bArr) {
         long j2 = c;
         if (j2 == 0) {
             return;
@@ -91,25 +91,30 @@ public abstract class DictationLid {
         int min = Math.min(j3.length, 960000);
         int i3 = min / 32;
         if (i3 < i2) {
-            bm.f3(new f33(gq3Var, i3, (byte) 4));
+            bm.f3(new f33(iq3Var, i3, (byte) 4));
             return;
         }
         float[] fArr = new float[d.length];
-        boolean nativePredict = nativePredict(j2, j3, 0, min, false, fArr);
+        boolean nativePredict = nativePredict(j2, j3, 0, min, false, false, fArr);
         if (nativePredict && str != null && !str.isEmpty()) {
             nativeRestrict(j2, fArr, str);
         }
-        bm.f3(new fq3(gq3Var, nativePredict, fArr, SystemClock.elapsedRealtime() - elapsedRealtime, i3));
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        bg4.b("Dictation: tinylid: " + i3 + " ms of speech heard in " + elapsedRealtime2 + " ms");
+        bm.f3(new hq3(iq3Var, nativePredict, fArr, elapsedRealtime2, i3));
     }
 
-    public static float[] e(byte[] bArr, int[] iArr) {
+    public static float[] e(byte[] bArr, int[] iArr, String str) {
         byte[] j2 = j(bArr);
         int min = Math.min(j2.length, 960000);
         iArr[0] = min / 32;
         long j3 = c;
         if (iArr[0] >= 500 && j3 != 0) {
             float[] fArr = new float[d.length];
-            if (nativePredict(j3, j2, 0, min, false, fArr)) {
+            if (nativePredict(j3, j2, 0, min, false, true, fArr)) {
+                if (iArr[0] < 5000 && str != null && !str.isEmpty()) {
+                    nativeRestrict(j3, fArr, str);
+                }
                 return fArr;
             }
             return null;
@@ -133,7 +138,7 @@ public abstract class DictationLid {
             }
             long nativeLoad = nativeLoad(bArr);
             if (nativeLoad == 0) {
-                zf4.d("Dictation: tinylid: model rejected (" + file.length() + " bytes)");
+                bg4.d("Dictation: tinylid: model rejected (" + file.length() + " bytes)");
             } else {
                 long j2 = c;
                 d = nativeLanguages(nativeLoad);
@@ -141,7 +146,7 @@ public abstract class DictationLid {
                 if (j2 != 0) {
                     nativeFree(j2);
                 }
-                zf4.b("Dictation: tinylid: loaded " + d.length + " classes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+                bg4.b("Dictation: tinylid: loaded " + d.length + " classes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
             }
             fileInputStream.close();
         } finally {
@@ -174,11 +179,11 @@ public abstract class DictationLid {
         return 0.5f;
     }
 
-    public static void i(int i2, gq3 gq3Var, String str, byte[] bArr) {
+    public static void i(int i2, iq3 iq3Var, String str, byte[] bArr) {
         if (c == 0) {
             return;
         }
-        a.execute(new jv6(bArr, i2, gq3Var, str, (byte) 22));
+        a.execute(new mv6(bArr, i2, iq3Var, str, (byte) 22));
     }
 
     public static byte[] j(byte[] bArr) {
@@ -242,7 +247,7 @@ public abstract class DictationLid {
         return bArr2;
     }
 
-    public static hq3 l(float f2, float[] fArr) {
+    public static jq3 l(float f2, float[] fArr) {
         boolean z;
         String[] strArr = d;
         if (fArr != null && strArr != null && strArr.length == fArr.length) {
@@ -263,7 +268,7 @@ public abstract class DictationLid {
             if (z && f3 >= f2) {
                 z2 = true;
             }
-            return new hq3(str, f3, z2);
+            return new jq3(str, f3, z2);
         }
         return null;
     }
@@ -274,7 +279,7 @@ public abstract class DictationLid {
 
     private static native long nativeLoad(byte[] bArr);
 
-    private static native boolean nativePredict(long j2, byte[] bArr, int i2, int i3, boolean z, float[] fArr);
+    private static native boolean nativePredict(long j2, byte[] bArr, int i2, int i3, boolean z, boolean z2, float[] fArr);
 
     private static native boolean nativeRestrict(long j2, float[] fArr, String str);
 }

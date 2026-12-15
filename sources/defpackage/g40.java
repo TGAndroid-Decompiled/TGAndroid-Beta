@@ -29,9 +29,9 @@ public final class g40 implements ThreadFactory {
                 thread.setDaemon(true);
                 return thread;
             case 5:
-                return new Thread(runnable, "Lottie-" + ab9.Q0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + db9.Q0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + ab9.R0.getAndIncrement());
+                return new Thread(runnable, "LottieLow-" + db9.R0.getAndIncrement());
             case 7:
                 return new Thread(runnable, "RoundVideoFiles");
             case 8:

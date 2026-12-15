@@ -1,44 +1,49 @@
 package defpackage;
-public final class dpe extends buf {
-    private static final dpe zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private int zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
-
-    static {
-        ?? bufVar = new buf();
-        zzb = bufVar;
-        buf.e(dpe.class, bufVar);
+public abstract class dpe {
+    public static final d03 a(d03 d03Var, d03 d03Var2, boolean z) {
+        Boolean bool = Boolean.FALSE;
+        boolean booleanValue = ((Boolean) d03Var.fold(bool, new jp2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) d03Var2.fold(bool, new jp2((byte) 2))).booleanValue();
+        if (!booleanValue && !booleanValue2) {
+            return d03Var.plus(d03Var2);
+        }
+        jp2 jp2Var = new jp2((byte) 3);
+        u54 u54Var = u54.a;
+        d03 d03Var3 = (d03) d03Var.fold(u54Var, jp2Var);
+        d03 d03Var4 = d03Var2;
+        if (booleanValue2) {
+            d03Var4 = d03Var2.fold(u54Var, new jp2((byte) 4));
+        }
+        return d03Var3.plus(d03Var4);
     }
 
-    @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new auf(zzb);
-                }
-                return new buf();
-            }
-            return new yvf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", ohf.h, "zzh", ukf.h, "zzi", kle.e, "zzj", ktf.f, "zzk", iuf.n, "zzl", en7.f, "zzm", "zzn", "zzo", "zzp"});
+    public static final d03 b(l03 l03Var, d03 d03Var) {
+        d03 a = a(l03Var.c(), d03Var, true);
+        mf3 mf3Var = as3.a;
+        if (a != mf3Var && a.get(bm2.b) == null) {
+            return a.plus(mf3Var);
         }
-        return (byte) 1;
+        return a;
+    }
+
+    public static final djc c(qz2 qz2Var, d03 d03Var, Object obj) {
+        djc djcVar = null;
+        if ((qz2Var instanceof n03) && d03Var.get(ejc.a) != null) {
+            n03 n03Var = (n03) qz2Var;
+            while (true) {
+                if (!(n03Var instanceof yr3) && (n03Var = n03Var.getCallerFrame()) != null) {
+                    if (n03Var instanceof djc) {
+                        djcVar = (djc) n03Var;
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+            if (djcVar != null) {
+                djcVar.T(d03Var, obj);
+            }
+        }
+        return djcVar;
     }
 }

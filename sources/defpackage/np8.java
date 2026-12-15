@@ -1,104 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public final class np8 extends cq8 implements nb4 {
-    public final on0 d;
-    public final int[] e;
-    public final Drawable f;
-    public final TextPaint h;
-    public StaticLayout n;
-    public int r;
-    public int s;
+import java.util.ArrayList;
+public final class np8 implements qv4 {
+    public final byte a = 1;
 
-    public np8(Context context, rxb rxbVar) {
-        super(rxbVar);
-        this.d = new on0(0, this, f73.h, 320L, false);
-        this.e = new int[]{16842910, 16842919};
-        this.f = o40.e(context, 2131232514);
-        this.h = new TextPaint(vxb.J2);
-        int u0 = vxb.u0(vxb.c6, rxbVar);
-        if (this.b != u0) {
-            vxb.F1(this.a, u0, false);
-            this.b = u0;
-        }
-        b();
-        c();
+    public np8() {
     }
 
     @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        b();
-        c();
-    }
-
-    public final void b() {
-        Drawable drawable = this.f;
-        drawable.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void c() {
-        TextPaint textPaint = this.h;
-        textPaint.setAlpha((int) ((1.0f - this.d.e) * this.c));
-    }
-
-    public final void d(boolean z, boolean z2) {
-        this.d.a(z, z2);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        this.a.draw(canvas);
-        yt3.b(canvas, this.f, 1.0f - this.d.e);
-        if (this.n != null) {
-            canvas.save();
-            canvas.translate(bm.M(44.0f) + bounds.left, bm.M(13.66f) + bounds.top);
-            this.n.draw(canvas);
-            canvas.restore();
+    public final Object invoke() {
+        oha[] ohaVarArr;
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
+                }
+                if (arrayList == null || (ohaVarArr = (oha[]) arrayList.toArray(new oha[0])) == null) {
+                    return vrd.a;
+                }
+                return ohaVarArr;
+            default:
+                cnb cnbVar = cnb.a;
+                return new kd6(bx8.a);
         }
     }
 
-    public final void e(int i) {
-        if (this.s != i) {
-            this.s = i;
-            this.h.setColor(i);
-            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            c();
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float exactCenterY = rect.exactCenterY();
-        float M = bm.M(22.33f) + rect.left;
-        bm.M(27.0f);
-        yt3.d(this.f, M, exactCenterY, 17);
-        int width = rect.width() - bm.M(56.0f);
-        if (this.n != null && this.r == width) {
-            return;
-        }
-        this.r = width;
-        this.n = new StaticLayout(fi6.M0(2131746826, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-    }
-
-    @Override
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
-        b();
-        c();
-        invalidateSelf();
-    }
-
-    @Override
-    public final void F(float f, int i) {
+    public np8(op8 op8Var) {
     }
 }

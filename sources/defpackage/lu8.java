@@ -1,150 +1,50 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public final class lu8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public ox8 f;
-    public nx8 g;
-    public int h;
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class lu8 extends cg9 {
+    public final Context c;
+    public final mu8 d;
 
-    public lu8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public lu8(mu8 mu8Var, Context context) {
+        this.d = mu8Var;
+        this.c = context;
     }
 
-    public final void a() {
-        ox8 ox8Var = this.f;
-        if (ox8Var != null && this.g == null) {
-            ArrayList arrayList = ox8Var.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                nx8 nx8Var = (nx8) obj;
-                String str = ((mx8) nx8Var.b.b.get(0)).d;
-                int i2 = this.a.months;
-                if (i2 == 12) {
-                    if (str.equals("P1Y")) {
-                        this.g = nx8Var;
-                        return;
-                    }
-                } else {
-                    Locale locale = Locale.ROOT;
-                    if (str.equals("P" + i2 + "M")) {
-                        this.g = nx8Var;
-                        return;
-                    }
-                }
-            }
-        }
+    @Override
+    public final boolean D(eh9 eh9Var) {
+        return !((ou8) this.d.n.d.get(eh9Var.b())).a.current;
     }
 
-    public final String b() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                nx8 nx8Var = this.g;
-                if (nx8Var == null) {
-                    return "";
-                }
-                return ((mx8) nx8Var.b.b.get(0)).c;
-            }
-            return "";
-        }
-        return tL_premiumSubscriptionOption.currency;
+    @Override
+    public final int b() {
+        return this.d.n.d.size();
     }
 
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
+    @Override
+    public final void t(eh9 eh9Var, int i) {
+        boolean z;
+        av8 av8Var = (av8) eh9Var.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
+        ou8 ou8Var = (ou8) premiumPreviewFragment.d.get(i);
+        boolean z2 = true;
+        if (i != b() - 1) {
+            z = true;
+        } else {
+            z = false;
         }
-        return this.b;
+        av8Var.a(ou8Var, z);
+        if (premiumPreviewFragment.e != i) {
+            z2 = false;
+        }
+        av8Var.c(z2, false);
     }
 
-    public final String d() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            mj0.h();
-            return mj0.f(b(), 6, g(), false);
-        }
-        return mj0.h().e(g(), b());
-    }
-
-    public final String e() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            mj0.h();
-            return mj0.f(b(), 6, h(), false);
-        }
-        return mj0.h().e(h(), b());
-    }
-
-    public final String f() {
-        if (!o21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            mj0.h();
-            return mj0.f(b(), 6, i(), false);
-        }
-        return mj0.h().e(i(), b());
-    }
-
-    public final long g() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                nx8 nx8Var = this.g;
-                if (nx8Var == null) {
-                    return 0L;
-                }
-                return ((mx8) nx8Var.b.b.get(0)).b;
-            }
-            return 0L;
-        }
-        return tL_premiumSubscriptionOption.amount;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        ku8 ku8Var = new ku8(this, this.c);
+        ku8Var.setCirclePaintProvider(new pe8(this, ku8Var, (byte) 10));
+        return new eh9(ku8Var);
     }
 }

@@ -24,8 +24,8 @@ public final class tt1 extends FrameLayout {
             canvas.save();
             canvas.clipRect(0, 0, getMeasuredWidth(), bm.M(48.0f));
         }
-        sva[] svaVarArr = gw1Var.S2;
-        if (view != svaVarArr[0] && view != svaVarArr[1]) {
+        vva[] vvaVarArr = gw1Var.S2;
+        if (view != vvaVarArr[0] && view != vvaVarArr[1]) {
             boolean drawChild = super.drawChild(canvas, view, j);
             if (view == gw1Var.O2) {
                 canvas.restore();

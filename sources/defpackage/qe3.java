@@ -6,14 +6,14 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class qe3 extends AnimatorListenerAdapter {
     public final byte a = 1;
-    public final bh9 b;
+    public final eh9 b;
     public final View c;
     public final ViewPropertyAnimator d;
     public final ve3 e;
 
-    public qe3(ve3 ve3Var, bh9 bh9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+    public qe3(ve3 ve3Var, eh9 eh9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
         this.e = ve3Var;
-        this.b = bh9Var;
+        this.b = eh9Var;
         this.d = viewPropertyAnimator;
         this.c = view;
     }
@@ -39,7 +39,7 @@ public final class qe3 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        bh9 bh9Var = this.b;
+        eh9 eh9Var = this.b;
         ve3 ve3Var = this.e;
         ViewPropertyAnimator viewPropertyAnimator = this.d;
         switch (b) {
@@ -54,15 +54,15 @@ public final class qe3 extends AnimatorListenerAdapter {
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
                 ve3Var.Q();
-                ve3Var.d(bh9Var);
-                ve3Var.A.remove(bh9Var);
+                ve3Var.d(eh9Var);
+                ve3Var.A.remove(eh9Var);
                 ve3Var.G();
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
                 ve3Var.M();
-                ve3Var.u(bh9Var);
-                ve3Var.y.remove(bh9Var);
+                ve3Var.u(eh9Var);
+                ve3Var.y.remove(eh9Var);
                 ve3Var.G();
                 return;
         }
@@ -73,9 +73,9 @@ public final class qe3 extends AnimatorListenerAdapter {
         byte b = this.a;
     }
 
-    public qe3(ve3 ve3Var, bh9 bh9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+    public qe3(ve3 ve3Var, eh9 eh9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
         this.e = ve3Var;
-        this.b = bh9Var;
+        this.b = eh9Var;
         this.c = view;
         this.d = viewPropertyAnimator;
     }

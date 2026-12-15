@@ -1,100 +1,117 @@
 package defpackage;
-public final class d84 implements u1a {
-    public final fs4 a;
-    public long[] c;
-    public boolean d;
-    public e84 e;
-    public boolean f;
-    public int h;
-    public final vj2 b = new vj2((byte) 26);
-    public long n = -9223372036854775807L;
 
-    public d84(e84 e84Var, fs4 fs4Var, boolean z) {
-        this.a = fs4Var;
-        this.e = e84Var;
-        this.c = e84Var.b;
-        c(e84Var, z);
+import j$.util.Objects;
+import java.util.Arrays;
+public final class d84 implements im7 {
+    public static final hs4 g;
+    public static final hs4 h;
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
+    public final byte[] e;
+    public int f;
+
+    static {
+        gs4 gs4Var = new gs4();
+        gs4Var.s = tm7.n("application/id3");
+        g = new hs4(gs4Var);
+        gs4 gs4Var2 = new gs4();
+        gs4Var2.s = tm7.n("application/x-scte35");
+        h = new hs4(gs4Var2);
+    }
+
+    public d84(String str, String str2, long j, long j2, byte[] bArr) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
+        this.e = bArr;
     }
 
     @Override
-    public final int a() {
-        return 0;
+    public final hs4 a() {
+        String str = this.a;
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1468477611:
+                if (str.equals("urn:scte:scte35:2014:bin")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case -795945609:
+                if (str.equals("https://aomedia.org/emsg/ID3")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1303648457:
+                if (str.equals("https://developer.apple.com/streaming/emsg-id3")) {
+                    c = 2;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+                return h;
+            case 1:
+            case 2:
+                return g;
+            default:
+                return null;
+        }
     }
 
-    public final void c(e84 e84Var, boolean z) {
-        long j;
-        int i = this.h;
-        long j2 = -9223372036854775807L;
-        if (i == 0) {
-            j = -9223372036854775807L;
-        } else {
-            j = this.c[i - 1];
+    @Override
+    public final byte[] c() {
+        if (a() != null) {
+            return this.e;
         }
-        this.d = z;
-        this.e = e84Var;
-        long[] jArr = e84Var.b;
-        this.c = jArr;
-        long j3 = this.n;
-        if (j3 != -9223372036854775807L) {
-            int b = gmc.b(jArr, j3, true);
-            this.h = b;
-            if (this.d && b == this.c.length) {
-                j2 = j3;
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && d84.class == obj.getClass()) {
+                d84 d84Var = (d84) obj;
+                if (this.c == d84Var.c && this.d == d84Var.d && Objects.equals(this.a, d84Var.a) && this.b.equals(d84Var.b) && Arrays.equals(this.e, d84Var.e)) {
+                    return true;
+                }
+                return false;
             }
-            this.n = j2;
-        } else if (j != -9223372036854775807L) {
-            this.h = gmc.b(jArr, j, false);
+            return false;
         }
-    }
-
-    @Override
-    public final boolean j() {
         return true;
     }
 
-    @Override
-    public final int o(long j) {
-        int max = Math.max(this.h, gmc.b(this.c, j, true));
-        int i = max - this.h;
-        this.h = max;
-        return i;
+    public final int hashCode() {
+        int i;
+        int i2 = this.f;
+        if (i2 == 0) {
+            String str = this.a;
+            if (str != null) {
+                i = str.hashCode();
+            } else {
+                i = 0;
+            }
+            int h2 = zu2.h((527 + i) * 31, 31, this.b);
+            long j = this.c;
+            long j2 = this.d;
+            int hashCode = Arrays.hashCode(this.e) + ((((h2 + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31);
+            this.f = hashCode;
+            return hashCode;
+        }
+        return i2;
+    }
+
+    public final String toString() {
+        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
     }
 
     @Override
-    public final int t(oq4 oq4Var, nc3 nc3Var, int i) {
-        boolean z;
-        int i2 = this.h;
-        if (i2 == this.c.length) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z && !this.d) {
-            nc3Var.setFlags(4);
-            return -4;
-        } else if ((i & 2) == 0 && this.f) {
-            if (z) {
-                return -3;
-            }
-            if ((i & 1) == 0) {
-                this.h = i2 + 1;
-            }
-            if ((i & 4) == 0) {
-                byte[] o = this.b.o(this.e.a[i2]);
-                nc3Var.c(o.length);
-                nc3Var.c.put(o);
-            }
-            nc3Var.e = this.c[i2];
-            nc3Var.setFlags(1);
-            return -4;
-        } else {
-            oq4Var.c = this.a;
-            this.f = true;
-            return -5;
-        }
-    }
-
-    @Override
-    public final void b() {
+    public final void b(qz6 qz6Var) {
     }
 }

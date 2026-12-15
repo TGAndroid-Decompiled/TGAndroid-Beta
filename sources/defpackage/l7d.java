@@ -1,15 +1,14 @@
 package defpackage;
 
-import java.util.TimeZone;
-public abstract class l7d {
-    public static String a;
-    public static k7d b;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class l7d extends FrameLayout implements vxb {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.U6));
+    }
 
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void updateColors() {
     }
 }

@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ugd extends c4 {
-    public static final Parcelable.Creator<ugd> CREATOR = new igd((byte) 4);
-    public final int a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final boolean e;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.locks.ReentrantLock;
+public final class ugd implements ph0 {
+    public final WeakReference a;
+    public final ap b;
+    public final boolean c;
 
-    public ugd(int i, int i2, long j, String str, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = j;
-        this.d = i2;
-        this.e = z;
+    public ugd(zgd zgdVar, ap apVar, boolean z) {
+        this.a = new WeakReference(zgdVar);
+        this.b = apVar;
+        this.c = z;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        c9f.l(parcel, 2, this.b);
-        c9f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        c9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        c9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        c9f.s(parcel, r);
+    public final void a(mv2 mv2Var) {
+        boolean z;
+        zgd zgdVar = (zgd) this.a.get();
+        if (zgdVar == null) {
+            return;
+        }
+        ReentrantLock reentrantLock = zgdVar.b;
+        if (Looper.myLooper() == zgdVar.a.o.h) {
+            z = true;
+        } else {
+            z = false;
+        }
+        j7f.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
+        reentrantLock.lock();
+        try {
+            if (zgdVar.i(0)) {
+                if (!mv2Var.c()) {
+                    zgdVar.d(mv2Var, this.b, this.c);
+                }
+                if (zgdVar.j()) {
+                    zgdVar.b();
+                }
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
     }
 }

@@ -1,13 +1,13 @@
 package defpackage;
 public final class j31 extends l31 {
-    public dd6 d;
+    public fd6 d;
 
     @Override
     public void setTextColor(int i) {
         super.setTextColor(i);
-        dd6 dd6Var = this.d;
-        if (dd6Var != null) {
-            dd6Var.setTextColor(i);
+        fd6 fd6Var = this.d;
+        if (fd6Var != null) {
+            fd6Var.setTextColor(i);
         }
     }
 }

@@ -1,17 +1,21 @@
 package defpackage;
-public final class ope implements cz7 {
-    public static final ope a = new Object();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+public abstract class ope {
+    public static xme a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            return null;
+                        }
+                        return xme.NEVER;
+                    }
+                    return xme.FAST_IF_RADIO_AWAKE;
+                }
+                return xme.UNMETERED_OR_DAILY;
+            }
+            return xme.UNMETERED_ONLY;
         }
-        throw new ClassCastException();
+        return xme.DEFAULT;
     }
 }

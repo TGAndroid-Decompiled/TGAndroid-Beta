@@ -40,9 +40,9 @@ public final class vc1 implements Runnable {
                         valueAnimator.cancel();
                         dd1Var.q0 = null;
                     }
-                    qmc qmcVar = dd1Var.k0;
-                    if (qmcVar != null) {
-                        qmcVar.a(Boolean.valueOf(z));
+                    xmc xmcVar = dd1Var.k0;
+                    if (xmcVar != null) {
+                        xmcVar.a(Boolean.valueOf(z));
                     }
                     dd1Var.d(z);
                     if (z) {
@@ -72,11 +72,11 @@ public final class vc1 implements Runnable {
                         valueAnimator2.setInterpolator(kb.w);
                         dd1Var.q0.setDuration(250L);
                     } else {
-                        valueAnimator2.setInterpolator(new sb4((byte) 1));
+                        valueAnimator2.setInterpolator(new ub4((byte) 1));
                         dd1Var.q0.setDuration(420L);
                     }
                     dd1Var.q0.start();
-                    vw3 editText = xc1Var.getEditText();
+                    xw3 editText = xc1Var.getEditText();
                     if (editText != null && editText.getLayout() != null) {
                         ObjectAnimator objectAnimator = dd1Var.g0;
                         if (objectAnimator != null) {
@@ -107,7 +107,7 @@ public final class vc1 implements Runnable {
                     if (!z) {
                         xc1Var.getEditText().j(false, true);
                         return;
-                    } else if (doa.o() >= 1 && !we6.f()) {
+                    } else if (goa.o() >= 1 && !ye6.f()) {
                         Bitmap bitmap = dd1Var.r0;
                         if (bitmap == null) {
                             bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);

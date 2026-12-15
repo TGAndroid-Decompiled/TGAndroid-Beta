@@ -1,13 +1,17 @@
 package defpackage;
+public final class o5f implements fz7 {
+    public static final o5f a = new Object();
 
-import java.io.DataInputStream;
-public abstract class o5f {
-    public static float[] a(DataInputStream dataInputStream) {
-        int readInt = dataInputStream.readInt();
-        float[] fArr = new float[readInt];
-        for (int i = 0; i < readInt; i++) {
-            fArr[i] = dataInputStream.readFloat();
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return fArr;
+        throw new ClassCastException();
     }
 }

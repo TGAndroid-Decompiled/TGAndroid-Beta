@@ -1,33 +1,28 @@
 package defpackage;
-public final class vp9 implements Runnable {
-    public final byte a;
-    public final gr9 b;
+
+import java.util.ArrayList;
+public final class vp9 {
+    public final long a;
+    public final byte[] b;
     public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final u67 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public vp9(gr9 gr9Var, int i, byte b) {
-        this.a = b;
-        this.b = gr9Var;
+    public vp9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, u67 u67Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
         this.c = i;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        gr9 gr9Var = this.b;
-        switch (b) {
-            case 0:
-                gr9Var.l4(i);
-                return;
-            case 1:
-                gr9Var.k4(i);
-                return;
-            case 2:
-                gr9Var.m4(i);
-                return;
-            default:
-                gr9Var.scrollBy(0, i);
-                return;
-        }
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = u67Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

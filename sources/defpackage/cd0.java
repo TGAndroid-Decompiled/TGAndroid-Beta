@@ -2,10 +2,10 @@ package defpackage;
 
 import android.content.Context;
 public final class cd0 extends md0 {
-    public final tl4 H;
+    public final vl4 H;
 
-    public cd0(tl4 tl4Var, Context context, rxb rxbVar, fd0 fd0Var) {
-        super(context, rxbVar, fd0Var);
-        this.H = tl4Var;
+    public cd0(vl4 vl4Var, Context context, yxb yxbVar, fd0 fd0Var) {
+        super(context, yxbVar, fd0Var);
+        this.H = vl4Var;
     }
 }

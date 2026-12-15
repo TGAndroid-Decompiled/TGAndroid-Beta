@@ -2,14 +2,14 @@ package defpackage;
 public final class b81 implements Runnable {
     public final byte a;
     public final boolean[] b;
-    public final j7a c;
+    public final m7a c;
     public final long[] d;
     public final c81 e;
 
-    public b81(boolean[] zArr, j7a j7aVar, long[] jArr, c81 c81Var, byte b) {
+    public b81(boolean[] zArr, m7a m7aVar, long[] jArr, c81 c81Var, byte b) {
         this.a = b;
         this.b = zArr;
-        this.c = j7aVar;
+        this.c = m7aVar;
         this.d = jArr;
         this.e = c81Var;
     }

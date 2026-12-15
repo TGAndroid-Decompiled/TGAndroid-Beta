@@ -27,9 +27,9 @@ public final class u8 extends d6 {
     @Override
     public final void b(int i) {
         String str;
-        xa7 xa7Var;
+        ab7 ab7Var;
         m41 b0;
-        yua yuaVar;
+        bva bvaVar;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -62,7 +62,7 @@ public final class u8 extends d6 {
                 }
             case 4:
                 if (i == -1) {
-                    ((fy9) obj).finishFragment();
+                    ((iy9) obj).finishFragment();
                     return;
                 }
                 return;
@@ -78,12 +78,12 @@ public final class u8 extends d6 {
                     if (xc0Var.getParentActivity() != null) {
                         if (xc0Var.n) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xc0Var.getParentActivity());
-                            String M0 = fi6.M0(2131746920, null);
+                            String M0 = hi6.M0(2131746920, null);
                             de deVar = alertDialog$Builder.a;
                             deVar.U = M0;
-                            deVar.S = fi6.M0(2131751364, null);
-                            alertDialog$Builder.j(fi6.M0(2131747222, null), new ic0(xc0Var, (byte) 1));
-                            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                            deVar.S = hi6.M0(2131751364, null);
+                            alertDialog$Builder.j(hi6.M0(2131747222, null), new ic0(xc0Var, (byte) 1));
+                            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
                             xc0Var.showDialog(deVar);
                             deVar.i();
                             return;
@@ -136,15 +136,15 @@ public final class u8 extends d6 {
                             if (i2 < size) {
                                 Object obj2 = arrayList2.get(i2);
                                 i2++;
-                                xa7Var = (xa7) obj2;
-                                if (xa7Var == null || xa7Var.f1() != intValue) {
+                                ab7Var = (ab7) obj2;
+                                if (ab7Var == null || ab7Var.f1() != intValue) {
                                 }
                             } else {
-                                xa7Var = null;
+                                ab7Var = null;
                             }
                         }
                         gb gbVar = mn0Var.f;
-                        if (gbVar != null && xa7Var == null) {
+                        if (gbVar != null && ab7Var == null) {
                             ArrayList arrayList3 = gbVar.a;
                             int size2 = arrayList3.size();
                             int i3 = 0;
@@ -152,21 +152,21 @@ public final class u8 extends d6 {
                                 if (i3 < size2) {
                                     Object obj3 = arrayList3.get(i3);
                                     i3++;
-                                    xa7 xa7Var2 = (xa7) obj3;
-                                    if (xa7Var2 != null && xa7Var2.f1() == intValue) {
-                                        xa7Var = xa7Var2;
+                                    ab7 ab7Var2 = (ab7) obj3;
+                                    if (ab7Var2 != null && ab7Var2.f1() == intValue) {
+                                        ab7Var = ab7Var2;
                                     }
                                 }
                             }
                         }
-                        if (xa7Var != null) {
-                            arrayList.add(xa7Var);
-                            hashSet2.add(Integer.valueOf(xa7Var.f1()));
-                            hashSet.add(ib.a(xa7Var));
+                        if (ab7Var != null) {
+                            arrayList.add(ab7Var);
+                            hashSet2.add(Integer.valueOf(ab7Var.f1()));
+                            hashSet.add(ib.a(ab7Var));
                         }
                     }
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, mn0Var.getResourceProvider(), mn0Var.getParentActivity());
-                    String G = fi6.G(hashSet2.size(), "DeleteOptionsTitle", new Object[0]);
+                    String G = hi6.G(hashSet2.size(), "DeleteOptionsTitle", new Object[0]);
                     de deVar2 = alertDialog$Builder2.a;
                     deVar2.S = G;
                     if (hashSet2.size() == 1) {
@@ -174,9 +174,9 @@ public final class u8 extends d6 {
                     } else {
                         str = "AreYouSureUnsaveFewMessages";
                     }
-                    deVar2.U = fi6.N0(str);
-                    alertDialog$Builder2.j(fi6.M0(2131751557, null), new o(mn0Var, hashSet2, (byte) 18));
-                    alertDialog$Builder2.g(fi6.M0(2131752564, null), null);
+                    deVar2.U = hi6.N0(str);
+                    alertDialog$Builder2.j(hi6.M0(2131751557, null), new o(mn0Var, hashSet2, (byte) 18));
+                    alertDialog$Builder2.g(hi6.M0(2131752564, null), null);
                     alertDialog$Builder2.c(-1);
                     alertDialog$Builder2.o();
                     return;
@@ -275,8 +275,8 @@ public final class u8 extends d6 {
             case 17:
                 wa1 wa1Var = (wa1) obj;
                 if (i == -1) {
-                    yuaVar = ((e) wa1Var).simpleActionBar;
-                    if (yuaVar.M()) {
+                    bvaVar = ((e) wa1Var).simpleActionBar;
+                    if (bvaVar.M()) {
                         wa1Var.f0(true);
                         return;
                     } else {
@@ -296,7 +296,7 @@ public final class u8 extends d6 {
                     } else {
                         b0 = m41.b0(wa1Var);
                     }
-                    e41 J = b0.J(2131623990, bm.V2(fi6.M0(2131749180, null)), fi6.M0(2131743443, null), 5000, true, new ct0(this, (byte) 17));
+                    e41 J = b0.J(2131623990, bm.V2(hi6.M0(2131749180, null)), hi6.M0(2131743443, null), 5000, true, new ct0(this, (byte) 17));
                     J.j = 5000;
                     J.j();
                     return;
@@ -375,7 +375,7 @@ public final class u8 extends d6 {
                     ofFloat.addUpdateListener(new ti1(ij1Var, (byte) 0));
                     ij1Var.p0.addListener(new o91(ij1Var, (byte) 6));
                     ij1Var.p0.setDuration(400L);
-                    ij1Var.p0.setInterpolator(bw3.e);
+                    ij1Var.p0.setInterpolator(dw3.e);
                     ij1Var.p0.start();
                     frameLayout.addView(ij1Var.n0, new ViewGroup.LayoutParams(-1, -1));
                     bm.f3(new ni1(ij1Var, (byte) 1));

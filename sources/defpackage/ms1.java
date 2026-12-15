@@ -4,11 +4,11 @@ import android.content.Context;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class ms1 extends c8c {
+public final class ms1 extends j8c {
     public final gw1 e;
 
-    public ms1(gw1 gw1Var, Context context, int i, rxb rxbVar) {
-        super(i, rxbVar, context);
+    public ms1(gw1 gw1Var, Context context, int i, yxb yxbVar) {
+        super(i, yxbVar, context);
         this.e = gw1Var;
     }
 

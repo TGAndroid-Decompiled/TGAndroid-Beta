@@ -38,16 +38,16 @@ public final class kc0 extends vy0 {
     }
 
     @Override
-    public final void E() {
+    public final void F() {
         switch (this.h1) {
             case 0:
-                super.E();
+                super.F();
                 xc0 xc0Var = (xc0) this.i1;
                 bm.Y2(xc0Var.getParentActivity(), xc0Var.getClassGuid());
                 xc0Var.R = null;
                 return;
             default:
-                super.E();
+                super.F();
                 return;
         }
     }
@@ -72,7 +72,7 @@ public final class kc0 extends vy0 {
 
     public final void y0() {
         boolean z;
-        Activity parentActivity = ((nm3) this.i1).getParentActivity();
+        Activity parentActivity = ((om3) this.i1).getParentActivity();
         boolean z2 = false;
         if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
             z = true;

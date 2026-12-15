@@ -1,34 +1,49 @@
 package defpackage;
-public final class m47 implements Runnable {
-    public final byte a;
-    public final r47 b;
-    public final fp8 c;
 
-    public m47(r47 r47Var, fp8 fp8Var, byte b) {
+import android.text.TextUtils;
+public final class m47 implements t47 {
+    public final byte a;
+    public final u47 b;
+    public final Object c;
+
+    public m47(u47 u47Var, Object obj, byte b) {
         this.a = b;
-        this.b = r47Var;
-        this.c = fp8Var;
+        this.b = u47Var;
+        this.c = obj;
     }
 
     @Override
-    public final void run() {
-        a2c a2cVar;
+    public final void a(a37 a37Var) {
         byte b = this.a;
-        fp8 fp8Var = this.c;
-        r47 r47Var = this.b;
+        Object obj = this.c;
+        u47 u47Var = this.b;
         switch (b) {
             case 0:
-                r47Var.p.S(r47Var.f0(fp8Var));
-                j80 j80Var = r47Var.l;
-                if (fp8Var.q().a(17)) {
-                    a2cVar = fp8Var.y0();
-                } else {
-                    a2cVar = a2c.a;
-                }
-                j80Var.w(a2cVar);
+                d47 d47Var = u47Var.j;
+                d47Var.t();
+                ((np2) obj).e(d47Var.t);
                 return;
             default:
-                r47Var.p.S(r47Var.f0(fp8Var));
+                String str = ((sy6) obj).a;
+                if (TextUtils.isEmpty(str)) {
+                    jqd.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
+                    return;
+                }
+                d47 d47Var2 = u47Var.j;
+                d47Var2.t();
+                ip8 ip8Var = d47Var2.t;
+                if (!ip8Var.m0(17)) {
+                    jqd.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
+                    return;
+                }
+                h2c y0 = ip8Var.y0();
+                g2c g2cVar = new g2c();
+                for (int i = 0; i < y0.o(); i++) {
+                    if (TextUtils.equals(y0.m(i, g2cVar, 0L).b.a, str)) {
+                        ip8Var.O(i);
+                        return;
+                    }
+                }
                 return;
         }
     }

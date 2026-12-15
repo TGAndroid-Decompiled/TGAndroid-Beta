@@ -1,102 +1,71 @@
 package defpackage;
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-import java.util.List;
-public abstract class go8 {
-    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
-        builder.addCustomAction(customAction);
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+public final class go8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = 255;
+    public float h = 300.0f;
+
+    public go8(int i) {
+        this.b = bm.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
-        return builder.build();
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.d = f;
+            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
+        }
     }
 
-    public static PlaybackState c(PlaybackState.Builder builder) {
-        return builder.build();
+    @Override
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.go8.draw(android.graphics.Canvas):void");
     }
 
-    public static PlaybackState.Builder d() {
-        return new PlaybackState.Builder();
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b;
     }
 
-    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
-        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
     }
 
-    public static String f(PlaybackState.CustomAction customAction) {
-        return customAction.getAction();
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public static long g(PlaybackState playbackState) {
-        return playbackState.getActions();
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
     }
 
-    public static long h(PlaybackState playbackState) {
-        return playbackState.getActiveQueueItemId();
-    }
-
-    public static long i(PlaybackState playbackState) {
-        return playbackState.getBufferedPosition();
-    }
-
-    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
-        return playbackState.getCustomActions();
-    }
-
-    public static CharSequence k(PlaybackState playbackState) {
-        return playbackState.getErrorMessage();
-    }
-
-    public static Bundle l(PlaybackState.CustomAction customAction) {
-        return customAction.getExtras();
-    }
-
-    public static int m(PlaybackState.CustomAction customAction) {
-        return customAction.getIcon();
-    }
-
-    public static long n(PlaybackState playbackState) {
-        return playbackState.getLastPositionUpdateTime();
-    }
-
-    public static CharSequence o(PlaybackState.CustomAction customAction) {
-        return customAction.getName();
-    }
-
-    public static float p(PlaybackState playbackState) {
-        return playbackState.getPlaybackSpeed();
-    }
-
-    public static long q(PlaybackState playbackState) {
-        return playbackState.getPosition();
-    }
-
-    public static int r(PlaybackState playbackState) {
-        return playbackState.getState();
-    }
-
-    public static void s(PlaybackState.Builder builder, long j) {
-        builder.setActions(j);
-    }
-
-    public static void t(PlaybackState.Builder builder, long j) {
-        builder.setActiveQueueItemId(j);
-    }
-
-    public static void u(PlaybackState.Builder builder, long j) {
-        builder.setBufferedPosition(j);
-    }
-
-    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
-        builder.setErrorMessage(charSequence);
-    }
-
-    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
-        builder.setState(i, j, f, j2);
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,145 +1,123 @@
 package defpackage;
 
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class rx7 implements re2 {
-    public final long a;
-    public final boolean b;
-    public final zx7 c;
-    public final boolean d;
-    public final int e;
-    public final ArrayList f;
-    public final NotificationsCustomSettingsActivity h;
+public final class rx7 implements im3, vd, d49 {
+    public final NotificationsCustomSettingsActivity a;
 
-    public rx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, long j, boolean z, zx7 zx7Var, boolean z2, int i, ArrayList arrayList) {
-        this.h = notificationsCustomSettingsActivity;
-        this.a = j;
-        this.b = z;
-        this.c = zx7Var;
-        this.d = z2;
-        this.e = i;
-        this.f = arrayList;
+    public rx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.a = notificationsCustomSettingsActivity;
     }
 
-    public final void a() {
-        yua yuaVar;
-        int indexOf;
-        if (this.d) {
-            return;
-        }
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        ArrayList arrayList = notificationsCustomSettingsActivity.x;
-        zx7 zx7Var = this.c;
-        ArrayList arrayList2 = this.f;
-        if (arrayList2 != arrayList && (indexOf = arrayList.indexOf(zx7Var)) >= 0) {
-            notificationsCustomSettingsActivity.x.remove(indexOf);
-            notificationsCustomSettingsActivity.y.remove(Long.valueOf(zx7Var.d));
-        }
-        arrayList2.remove(zx7Var);
-        if (arrayList2 == notificationsCustomSettingsActivity.x) {
-            notificationsCustomSettingsActivity.r0(true);
-            notificationsCustomSettingsActivity.f0();
-        } else {
-            notificationsCustomSettingsActivity.r0(true);
-            notificationsCustomSettingsActivity.d.g(this.e);
-        }
-        yuaVar = ((e) notificationsCustomSettingsActivity).simpleActionBar;
-        yuaVar.x(true);
+    @Override
+    public final boolean G() {
+        return false;
     }
 
-    public final void b() {
-        yua yuaVar;
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        if (notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null) != this.b) {
-            a();
-            return;
-        }
-        SharedPreferences notificationsSettings = notificationsCustomSettingsActivity.getNotificationsSettings();
-        StringBuilder sb = new StringBuilder("custom_");
-        zx7 zx7Var = this.c;
-        sb.append(zx7Var.d);
-        zx7Var.b = notificationsSettings.getBoolean(sb.toString(), false);
-        int i = notificationsSettings.getInt("notify2_" + zx7Var.d, 0);
-        zx7Var.c = i;
-        if (i != 0) {
-            int i2 = notificationsSettings.getInt("notifyuntil_" + zx7Var.d, -1);
-            if (i2 != -1) {
-                zx7Var.a = i2;
+    @Override
+    public final void b(cy7 cy7Var) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.x.add(0, cy7Var);
+        notificationsCustomSettingsActivity.r0(true);
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
+        int size = notificationsCustomSettingsActivity.x.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            cy7 cy7Var = (cy7) notificationsCustomSettingsActivity.x.get(i2);
+            if (notificationsCustomSettingsActivity.s == 3) {
+                edit.remove("stories_" + cy7Var.d);
+            } else {
+                edit.remove("notify2_" + cy7Var.d).remove("custom_" + cy7Var.d);
+            }
+            notificationsCustomSettingsActivity.getMessagesStorage().J1(cy7Var.d, 0L);
+            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().T.f(cy7Var.d);
+            if (dialog != null) {
+                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
             }
         }
-        if (this.d) {
-            notificationsCustomSettingsActivity.x.add(zx7Var);
-            notificationsCustomSettingsActivity.y.put(Long.valueOf(zx7Var.d), zx7Var);
-            notificationsCustomSettingsActivity.r0(true);
-        } else {
-            notificationsCustomSettingsActivity.a.getAdapter().g(this.e);
-        }
-        yuaVar = ((e) notificationsCustomSettingsActivity).simpleActionBar;
-        yuaVar.x(true);
-    }
-
-    @Override
-    public final void k() {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        boolean p2 = notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null);
-        notificationsCustomSettingsActivity.getNotificationsController().G(this.a, 0L, !p2);
-        m41.A(notificationsCustomSettingsActivity, notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null), null).j();
-        b();
-    }
-
-    @Override
-    public final void l() {
-        long j = this.a;
-        if (j != 0) {
-            b49 b49Var = new b49(a37.k(j, "dialog_id"), null);
-            b49Var.s = new ul4(this, (byte) 23);
-            this.h.presentFragment(b49Var);
+        edit.commit();
+        int size2 = notificationsCustomSettingsActivity.x.size();
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = notificationsCustomSettingsActivity.x;
+            if (i3 < size2) {
+                notificationsCustomSettingsActivity.getNotificationsController().c0(((cy7) arrayList.get(i3)).d, 0L, false);
+                i3++;
+            } else {
+                arrayList.clear();
+                notificationsCustomSettingsActivity.y.clear();
+                notificationsCustomSettingsActivity.r0(true);
+                notificationsCustomSettingsActivity.getNotificationCenter().k(rv7.h0, new Object[0]);
+                return;
+            }
         }
     }
 
     @Override
-    public final void p() {
-        int i;
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, z9c z9cVar) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
         notificationsCustomSettingsActivity.getClass();
-        String p = mx7.p(this.a, 0L, false);
-        i = ((e) notificationsCustomSettingsActivity).currentAccount;
-        SharedPreferences sharedPreferences = ij7.s1(i).Z3;
-        boolean z = sharedPreferences.getBoolean("sound_enabled_" + p, true);
-        boolean z2 = !z ? 1 : 0;
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putBoolean("sound_enabled_" + p, z2).apply();
-        if (m41.a(notificationsCustomSettingsActivity)) {
-            m41.S(z ? 1 : 0, notificationsCustomSettingsActivity.getResourceProvider(), notificationsCustomSettingsActivity).j();
+        int i3 = 0;
+        long j = ((yl7) arrayList.get(0)).a;
+        if (notificationsCustomSettingsActivity.s == 3) {
+            ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
+            if (arrayList2 != null) {
+                Iterator it = arrayList2.iterator();
+                while (it.hasNext()) {
+                    if (((cy7) it.next()).d == j) {
+                        it.remove();
+                    }
+                }
+            }
+            ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
+            if (arrayList3 != null) {
+                Iterator it2 = arrayList3.iterator();
+                while (it2.hasNext()) {
+                    if (((cy7) it2.next()).d == j) {
+                        it2.remove();
+                    }
+                }
+            }
+            ?? obj = new Object();
+            obj.d = j;
+            obj.e = true;
+            Boolean bool = notificationsCustomSettingsActivity.n;
+            if (bool != null && bool.booleanValue()) {
+                i3 = Integer.MAX_VALUE;
+            }
+            obj.c = i3;
+            ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
+            if (arrayList4 == null) {
+                arrayList4 = new ArrayList();
+                notificationsCustomSettingsActivity.x = arrayList4;
+            }
+            arrayList4.add(obj);
+            notificationsCustomSettingsActivity.r0(true);
+            return true;
         }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", j);
+        bundle.putBoolean("exception", true);
+        e49 e49Var = new e49(bundle, notificationsCustomSettingsActivity.getResourceProvider());
+        e49Var.s = new rx7(notificationsCustomSettingsActivity);
+        notificationsCustomSettingsActivity.presentFragment(e49Var, true);
+        return true;
     }
 
     @Override
-    public final void t(int i) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        if (i == 0) {
-            if (notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null)) {
-                k();
-            }
-            if (m41.a(notificationsCustomSettingsActivity)) {
-                m41.z(notificationsCustomSettingsActivity, 4, i, notificationsCustomSettingsActivity.getResourceProvider()).j();
-            }
-        } else {
-            notificationsCustomSettingsActivity.getNotificationsController().H(this.a, i, 0L);
-            if (m41.a(notificationsCustomSettingsActivity)) {
-                m41.z(notificationsCustomSettingsActivity, 5, i, notificationsCustomSettingsActivity.getResourceProvider()).j();
-            }
-        }
-        b();
+    public final boolean v(om3 om3Var) {
+        return false;
     }
 
     @Override
-    public final void dismiss() {
-    }
-
-    @Override
-    public final void j() {
+    public final void f() {
     }
 }

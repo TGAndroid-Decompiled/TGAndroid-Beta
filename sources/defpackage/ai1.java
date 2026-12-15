@@ -1,10 +1,10 @@
 package defpackage;
 public interface ai1 {
-    void a(wtd wtdVar);
+    void a(gud gudVar);
 
-    void b(wtd wtdVar);
+    void b(gud gudVar);
 
-    void c(wtd wtdVar);
+    void c(gud gudVar);
 
-    void d(wtd wtdVar);
+    void d(gud gudVar);
 }

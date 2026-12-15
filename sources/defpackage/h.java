@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class h implements qmc {
+public final class h implements xmc {
     public final byte a;
     public final b1 b;
 
@@ -21,9 +21,9 @@ public final class h implements qmc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.q2;
-                sm5 sm5Var = b1Var.u2;
-                if (sm5Var != null) {
-                    sm5Var.f(true);
+                um5 um5Var = b1Var.u2;
+                if (um5Var != null) {
+                    um5Var.f(true);
                 }
                 if (aiComposeTone instanceof u0) {
                     a1Var.d(aiComposeTone, true);
@@ -40,12 +40,12 @@ public final class h implements qmc {
                         i++;
                     }
                     int i3 = i2 + 1;
-                    boolean p = wkc.h(b1Var.a).p();
+                    boolean p = dlc.h(b1Var.a).p();
                     int i4 = b1Var.a;
                     if (p) {
-                        f = ij7.s1(i4).n4.g0.f();
+                        f = lj7.s1(i4).n4.g0.f();
                     } else {
-                        f = ij7.s1(i4).n4.f0.f();
+                        f = lj7.s1(i4).n4.f0.f();
                     }
                     if (i3 > f) {
                         b1.m1(new m41(b1Var.z2, b1Var.H0), b1Var.a);
@@ -66,9 +66,9 @@ public final class h implements qmc {
                     b1Var.U2[1] = null;
                     if (b1Var.c1() && qc.b(b1Var.a, b1Var.c2) != null) {
                         qc.e(b1Var.a, b1Var.c2, null);
-                        mx1 mx1Var = b1Var.P2;
-                        if (mx1Var != null) {
-                            mx1Var.run();
+                        nx1 nx1Var = b1Var.P2;
+                        if (nx1Var != null) {
+                            nx1Var.run();
                         }
                     }
                     b1Var.o1(true);
@@ -85,7 +85,7 @@ public final class h implements qmc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.n2.b.add(0, aiComposeTone2);
                 b1Var.q1();
-                new m41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, fi6.a0(null, null, 2131754953, aiComposeTone2.title), fi6.M0(2131754954, null)).j();
+                new m41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, hi6.a0(null, null, 2131754953, aiComposeTone2.title), hi6.M0(2131754954, null)).j();
                 return;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
@@ -110,9 +110,9 @@ public final class h implements qmc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.p2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    sm5 sm5Var2 = b1Var.u2;
-                    if (sm5Var2 != null) {
-                        sm5Var2.f(true);
+                    um5 um5Var2 = b1Var.u2;
+                    if (um5Var2 != null) {
+                        um5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.g1();

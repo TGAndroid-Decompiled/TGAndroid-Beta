@@ -32,10 +32,10 @@ public final class bn3 implements RequestDelegate {
                 bm.f3(new zm3((hn3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
                 return;
             case 2:
-                bm.f3(new zm3((nga) obj2, tLObject, (zfa) obj, this.d, this.b));
+                bm.f3(new zm3((qga) obj2, tLObject, (cga) obj, this.d, this.b));
                 return;
             case 3:
-                bm.f3(new zm3((r6b) obj2, (int[]) obj, tLObject, this.b, this.d));
+                bm.f3(new zm3((u6b) obj2, (int[]) obj, tLObject, this.b, this.d));
                 return;
             default:
                 ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
@@ -43,25 +43,25 @@ public final class bn3 implements RequestDelegate {
         }
     }
 
-    public bn3(nga ngaVar, zfa zfaVar, boolean z, int i) {
+    public bn3(qga qgaVar, cga cgaVar, boolean z, int i) {
         this.a = (byte) 2;
-        this.e = ngaVar;
-        this.c = zfaVar;
+        this.e = qgaVar;
+        this.c = cgaVar;
         this.d = z;
         this.b = i;
     }
 
-    public bn3(r6b r6bVar, int[] iArr, int i, boolean z) {
+    public bn3(u6b u6bVar, int[] iArr, int i, boolean z) {
         this.a = (byte) 3;
-        this.e = r6bVar;
+        this.e = u6bVar;
         this.c = iArr;
         this.b = i;
         this.d = z;
     }
 
-    public bn3(kjc kjcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+    public bn3(rjc rjcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
         this.a = b;
-        this.e = kjcVar;
+        this.e = rjcVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;

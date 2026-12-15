@@ -5,10 +5,10 @@ import android.view.View;
 import android.widget.FrameLayout;
 import java.util.Date;
 public final class zb3 extends FrameLayout {
-    public final sva a;
+    public final vva a;
     public long b;
 
-    public zb3(Context context, rxb rxbVar) {
+    public zb3(Context context, yxb yxbVar) {
         super(context);
         int i;
         int i2;
@@ -17,29 +17,29 @@ public final class zb3 extends FrameLayout {
         float f2;
         float f3;
         float f4;
-        sva svaVar = new sva(context);
-        svaVar.setTextSize(16);
-        xyb.W(svaVar, vxb.d5, rxbVar);
-        if (fi6.a0) {
+        vva vvaVar = new vva(context);
+        vvaVar.setTextSize(16);
+        ezb.W(vvaVar, cyb.d5, yxbVar);
+        if (hi6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        svaVar.setGravity(i);
-        addView(svaVar);
-        sva svaVar2 = new sva(context);
-        this.a = svaVar2;
-        svaVar2.setTextSize(16);
-        xyb.W(svaVar2, vxb.F6, rxbVar);
-        if (fi6.a0) {
+        vvaVar.setGravity(i);
+        addView(vvaVar);
+        vva vvaVar2 = new vva(context);
+        this.a = vvaVar2;
+        vvaVar2.setTextSize(16);
+        ezb.W(vvaVar2, cyb.F6, yxbVar);
+        if (hi6.a0) {
             i2 = 3;
         } else {
             i2 = 5;
         }
-        svaVar2.setGravity(i2);
-        addView(svaVar2);
-        svaVar.l(fi6.a0("BoostingDateAndTime", null, 2131753526, new Object[0]), false);
-        boolean z = fi6.a0;
+        vvaVar2.setGravity(i2);
+        addView(vvaVar2);
+        vvaVar.l(hi6.a0("BoostingDateAndTime", null, 2131753526, new Object[0]), false);
+        boolean z = hi6.a0;
         if (z) {
             i3 = 5;
         } else {
@@ -56,8 +56,8 @@ public final class zb3 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        svaVar.setLayoutParams(x2f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = fi6.a0;
+        vvaVar.setLayoutParams(h3f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = hi6.a0;
         int i5 = (z2 ? 3 : 5) | 16;
         if (z2) {
             f3 = 21.0f;
@@ -69,8 +69,8 @@ public final class zb3 extends FrameLayout {
         } else {
             f4 = 21.0f;
         }
-        svaVar2.setLayoutParams(x2f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
-        xyb.h(vxb.b5, rxbVar, this);
+        vvaVar2.setLayoutParams(h3f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        ezb.h(cyb.b5, yxbVar, this);
     }
 
     public long getSelectedTime() {
@@ -85,6 +85,6 @@ public final class zb3 extends FrameLayout {
     public void setDate(long j) {
         this.b = j;
         Date date = new Date(j);
-        this.a.l(fi6.a0("formatDateAtTime", null, 2131742240, fi6.D0().p0().format(date), fi6.D0().o0().format(date)), false);
+        this.a.l(hi6.a0("formatDateAtTime", null, 2131742240, hi6.D0().p0().format(date), hi6.D0().o0().format(date)), false);
     }
 }

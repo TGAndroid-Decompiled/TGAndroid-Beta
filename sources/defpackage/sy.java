@@ -15,7 +15,7 @@ public final class sy extends MediaCodec.Callback {
     public long l;
     public boolean m;
     public IllegalStateException n;
-    public t64 o;
+    public v64 o;
     public final Object a = new Object();
     public final qo d = new qo((byte) 1);
     public final qo e = new qo((byte) 1);
@@ -79,19 +79,19 @@ public final class sy extends MediaCodec.Callback {
 
     @Override
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        s94 s94Var;
+        u94 u94Var;
         synchronized (this.a) {
             this.d.a(i);
-            t64 t64Var = this.o;
-            if (t64Var != null && (s94Var = ((ht6) t64Var.a).Y) != null) {
-                s94Var.a();
+            v64 v64Var = this.o;
+            if (v64Var != null && (u94Var = ((jt6) v64Var.a).Y) != null) {
+                u94Var.a();
             }
         }
     }
 
     @Override
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        s94 s94Var;
+        u94 u94Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -101,9 +101,9 @@ public final class sy extends MediaCodec.Callback {
             }
             this.e.a(i);
             this.f.add(bufferInfo);
-            t64 t64Var = this.o;
-            if (t64Var != null && (s94Var = ((ht6) t64Var.a).Y) != null) {
-                s94Var.a();
+            v64 v64Var = this.o;
+            if (v64Var != null && (u94Var = ((jt6) v64Var.a).Y) != null) {
+                u94Var.a();
             }
         }
     }

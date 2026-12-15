@@ -1,16 +1,79 @@
 package defpackage;
-public final class r6f {
-    public final Long a;
-    public final e8f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public abstract class r6f {
+    public static boolean a(int i, CharSequence charSequence) {
+        if (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            switch (charAt) {
+                case '!':
+                case '\"':
+                case '#':
+                case '$':
+                case '%':
+                case '&':
+                case '\'':
+                case '(':
+                case ')':
+                case '*':
+                case '+':
+                case ',':
+                case '-':
+                case '.':
+                case '/':
+                    return true;
+                default:
+                    switch (charAt) {
+                        case ':':
+                        case ';':
+                        case '<':
+                        case '=':
+                        case '>':
+                        case '?':
+                        case '@':
+                            return true;
+                        default:
+                            switch (charAt) {
+                                case '[':
+                                case '\\':
+                                case ']':
+                                case '^':
+                                case '_':
+                                case '`':
+                                    return true;
+                                default:
+                                    switch (charAt) {
+                                        case '{':
+                                        case '|':
+                                        case '}':
+                                        case '~':
+                                            return true;
+                                        default:
+                                            return false;
+                                    }
+                            }
+                    }
+            }
+        }
+        return false;
+    }
 
-    public r6f(mo2 mo2Var) {
-        this.a = (Long) mo2Var.b;
-        this.b = (e8f) mo2Var.c;
-        this.c = (Boolean) mo2Var.d;
-        this.d = (Boolean) mo2Var.e;
-        this.e = (Boolean) mo2Var.f;
+    public static int b(char c, String str, int i, int i2) {
+        while (i < i2) {
+            if (str.charAt(i) != c) {
+                return i;
+            }
+            i++;
+        }
+        return i2;
+    }
+
+    public static int c(int i, int i2, CharSequence charSequence) {
+        while (i < i2) {
+            char charAt = charSequence.charAt(i);
+            if (charAt != '\t' && charAt != ' ') {
+                return i;
+            }
+            i++;
+        }
+        return i2;
     }
 }

@@ -1,39 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class atc extends dtc {
-    public boolean a = false;
-    public int b = 0;
-    public final btc c;
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class atc extends View {
+    public zsc a;
+    public int b;
+    public final RectF c;
+    public CharSequence d;
+    public tub e;
+    public boolean f;
+    public ama h;
+    public final gn n;
+    public final ctc r;
 
-    public atc(btc btcVar) {
-        this.c = btcVar;
+    public atc(ctc ctcVar, Context context) {
+        super(context);
+        this.r = ctcVar;
+        this.c = new RectF();
+        this.n = new gn(360L, this, f73.h);
     }
 
     @Override
-    public final void b() {
-        if (!this.a) {
-            this.a = true;
-            dtc dtcVar = (dtc) this.c.e;
-            if (dtcVar != null) {
-                dtcVar.b();
-            }
-        }
+    public int getId() {
+        return this.a.a;
     }
 
     @Override
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        btc btcVar = this.c;
-        if (i == ((ArrayList) btcVar.c).size()) {
-            dtc dtcVar = (dtc) btcVar.e;
-            if (dtcVar != null) {
-                dtcVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            btcVar.b = false;
+    public final void onDraw(android.graphics.Canvas r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.atc.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        zsc zscVar = this.a;
+        if (zscVar != null && (i = this.r.H) != -1 && zscVar.a == i) {
+            z = true;
+        } else {
+            z = false;
         }
+        accessibilityNodeInfo.setSelected(z);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        zsc zscVar = this.a;
+        ctc ctcVar = this.r;
+        setMeasuredDimension(bm.M(ctcVar.r << 1) + zscVar.a(ctcVar.c) + ctcVar.J, View.MeasureSpec.getSize(i2));
+    }
+
+    public void setReordering(boolean z) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        invalidate();
     }
 }

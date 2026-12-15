@@ -1,112 +1,167 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class qx3 extends FrameLayout {
-    public gf0 a;
-    public gf0 b;
-    public Drawable c;
+import org.telegram.tgnet.TLRPC;
+public final class qx3 extends cg9 {
+    public final Context c;
     public Drawable d;
-    public final Drawable e;
-    public Paint f;
-    public RectF h;
-    public final ViewGroup[] n;
-    public final rx3 r;
+    public Drawable e;
+    public final tx3 f;
 
-    public qx3(rx3 rx3Var, Context context) {
-        super(context);
-        this.r = rx3Var;
-        this.f = new Paint(1);
-        this.h = new RectF();
-        this.n = new ViewGroup[2];
-        int i = 0;
-        setWillNotDraw(false);
-        setPadding(0, bm.M(24.0f), 0, bm.M(24.0f));
-        LinearLayout i2 = ms9.i(context, 1);
-        addView(i2, x2f.e(-2, -2, 17));
-        lm1 lm1Var = new lm1(context);
-        lm1Var.setCustomText(fi6.M0(2131742326, null));
-        i2.addView(lm1Var, x2f.t(-2, -2, 17, 0, 0, 0, 4));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setBackgroundResource(2131232895);
-        i2.addView(linearLayout, x2f.t(-2, -2, 17, 10, 0, 10, 0));
-        rx3Var.d = new ImageView(context);
-        int i3 = rx3Var.x;
-        if (i3 == 0) {
-            while (i < 2) {
-                this.n[i] = (ViewGroup) rx3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
-                linearLayout.addView(this.n[i], x2f.o(-1, -2));
-                i++;
+    public qx3(tx3 tx3Var, Context context) {
+        this.f = tx3Var;
+        this.c = context;
+    }
+
+    @Override
+    public final boolean D(eh9 eh9Var) {
+        int i = eh9Var.f;
+        if (i == 1 || i == 3) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.f.w;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        tx3 tx3Var = this.f;
+        if (i == tx3Var.h) {
+            return 1;
+        }
+        if (i == tx3Var.s) {
+            return 0;
+        }
+        return 3;
+    }
+
+    @Override
+    public final void t(eh9 eh9Var, int i) {
+        int i2 = eh9Var.f;
+        View view = eh9Var.a;
+        tx3 tx3Var = this.f;
+        boolean z = true;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 3) {
+                    jj5 jj5Var = (jj5) view;
+                    Long l = (Long) tx3Var.e.get(i - tx3Var.n);
+                    long longValue = l.longValue();
+                    if (si3.D(longValue)) {
+                        TLRPC.User X1 = tx3Var.getMessagesController().X1(l);
+                        if (i == tx3Var.r - 1) {
+                            z = false;
+                        }
+                        jj5Var.e(X1, null, null, z);
+                        return;
+                    }
+                    TLRPC.Chat M0 = tx3Var.getMessagesController().M0(Long.valueOf(-longValue));
+                    if (i == tx3Var.r - 1) {
+                        z = false;
+                    }
+                    jj5Var.e(M0, null, null, z);
+                    return;
+                }
+                return;
             }
-            linearLayout.addView(rx3Var.d, x2f.r(218, 160, 17));
-            rx3Var.d.setImageResource(2131231008);
-        } else if (i3 == 1) {
-            while (i < 2) {
-                this.n[i] = (ViewGroup) rx3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
-                linearLayout.addView(this.n[i], x2f.o(160, -2));
-                i++;
+            wub wubVar = (wub) view;
+            wubVar.g(-1, cyb.k6);
+            if (this.d == null) {
+                Context context = this.c;
+                this.d = context.getResources().getDrawable(2131232585);
+                this.e = context.getResources().getDrawable(2131232586);
             }
-            linearLayout.addView(rx3Var.d, x2f.r(160, 160, 17));
-            rx3Var.d.setImageResource(2131231036);
+            Drawable drawable = this.d;
+            Drawable drawable2 = this.e;
+            int i3 = cyb.H6;
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            ezb.x(wubVar, drawable, i3, null, mode);
+            ezb.x(wubVar, drawable2, cyb.e7, null, mode);
+            lp2 lp2Var = new lp2(drawable, drawable2);
+            String M02 = hi6.M0(2131745302, null);
+            if (tx3Var.n == -1) {
+                z = false;
+            }
+            wubVar.p(M02, lp2Var, z);
+            wubVar.getImageView().setPadding(0, bm.M(7.0f), 0, 0);
+            return;
         }
-        a();
-        this.e = vxb.W0(context, 2131231236, vxb.V6);
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qx3.a():void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        gf0 gf0Var = this.a;
-        if (gf0Var != null) {
-            gf0Var.dispose();
-            this.a = null;
-        }
-        gf0 gf0Var2 = this.b;
-        if (gf0Var2 != null) {
-            gf0Var2.dispose();
-            this.b = null;
+        mvb mvbVar = (mvb) view;
+        if (i == tx3Var.s) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            int i4 = tx3Var.x;
+            if (i4 == 0) {
+                spannableStringBuilder.append((CharSequence) hi6.M0(2131751171, null));
+            } else if (i4 == 1) {
+                spannableStringBuilder.append((CharSequence) hi6.M0(2131751170, null));
+            }
+            if (goa.r.length() > 0) {
+                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) bm.V2(hi6.M0(2131742328, null)));
+            }
+            mvbVar.setText(spannableStringBuilder);
         }
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qx3.onDraw(android.graphics.Canvas):void");
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        sx3 sx3Var;
+        int i2;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    FrameLayout jj5Var = new jj5(context, 0, 0, false);
+                    ImageView k = io4.k(context, 2131231634);
+                    k.setScaleType(ImageView.ScaleType.CENTER);
+                    jj5Var.setTag(2131296587, k);
+                    if (hi6.a0) {
+                        i2 = 3;
+                    } else {
+                        i2 = 5;
+                    }
+                    jj5Var.addView(k, h3f.d(40, -1.0f, i2 | 16, 10.0f, 0.0f, 10.0f, 0.0f));
+                    k.setOnTouchListener(new h8(this, jj5Var, (byte) 2));
+                    ezb.s(k, cyb.V8, null, PorterDuff.Mode.MULTIPLY);
+                    sx3Var = jj5Var;
+                } else {
+                    tx3 tx3Var = this.f;
+                    sx3 sx3Var2 = new sx3(tx3Var, context);
+                    tx3Var.f = sx3Var2;
+                    sx3Var = sx3Var2;
+                }
+            } else {
+                FrameLayout wubVar = new wub(context);
+                ezb.h(cyb.X5, null, wubVar);
+                sx3Var = wubVar;
+            }
+        } else {
+            FrameLayout mvbVar = new mvb(context);
+            ezb.Z(mvbVar, context, 2131231236, cyb.V6);
+            sx3Var = mvbVar;
+        }
+        return new eh9(sx3Var);
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(264.0f), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
+    public final void y(eh9 eh9Var) {
+        int i = eh9Var.f;
+        if (i != 3 && i != 1) {
+            return;
+        }
+        ezb.h(cyb.X5, null, eh9Var.a);
     }
 }

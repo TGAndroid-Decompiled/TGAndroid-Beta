@@ -1,51 +1,113 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ScrollView;
-import androidx.core.widget.NestedScrollView;
-public final class gr7 extends r4 {
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class gr7 extends vy0 {
+    public final rs1 h1;
+    public final ArrayList i1;
+    public boolean j1;
+    public FrameLayout k1;
+    public Integer l1;
+
+    public gr7(Context context, yxb yxbVar, View... viewArr) {
+        super(1, yxbVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.i1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
+        }
+        er7 er7Var = new er7(this, context);
+        this.b = er7Var;
+        rs1 rs1Var = new rs1((byte) 3, context, this);
+        this.h1 = rs1Var;
+        int i = this.s0;
+        rs1Var.setPadding(i, 0, i, bm.n);
+        er7Var.addView(rs1Var, h3f.e(-1, -1, 119));
+    }
+
     @Override
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        boolean z;
-        super.b(view, accessibilityEvent);
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        accessibilityEvent.setClassName(ScrollView.class.getName());
-        if (nestedScrollView.getScrollRange() > 0) {
-            z = true;
+    public final boolean A() {
+        if (this.h1.getCurrentPosition() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void A0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.k1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.k1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.k1.setClipToPadding(false);
+            this.b.addView(this.k1, h3f.e(-1, -2, 80));
         } else {
-            z = false;
+            frameLayout.removeAllViews();
         }
-        accessibilityEvent.setScrollable(z);
-        accessibilityEvent.setScrollX(nestedScrollView.getScrollX());
-        accessibilityEvent.setScrollY(nestedScrollView.getScrollY());
-        accessibilityEvent.setMaxScrollX(nestedScrollView.getScrollX());
-        accessibilityEvent.setMaxScrollY(nestedScrollView.getScrollRange());
+        this.k1.addView(linearLayout, h3f.e(-1, -2, 80));
+        rs1 rs1Var = this.h1;
+        int i = this.s0;
+        rs1Var.setPadding(i, 0, i, 0);
+        ((er7) this.b).requestLayout();
     }
 
     @Override
-    public final void c(View view, v4 v4Var) {
-        int scrollRange;
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        this.a.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        v4Var.i("android.widget.ScrollView");
-        if (nestedScrollView.isEnabled() && (scrollRange = nestedScrollView.getScrollRange()) > 0) {
-            accessibilityNodeInfo.setScrollable(true);
-            if (nestedScrollView.getScrollY() > 0) {
-                v4Var.b(s4.g);
-                v4Var.b(s4.h);
-            }
-            if (nestedScrollView.getScrollY() < scrollRange) {
-                v4Var.b(s4.f);
-                v4Var.b(s4.i);
-            }
+    public final boolean D(MotionEvent motionEvent) {
+        if (this.h1.getCurrentPosition() == 0) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final boolean d(android.view.View r4, int r5, android.os.Bundle r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gr7.d(android.view.View, int, android.os.Bundle):boolean");
+    public final void onBackPressed() {
+        View[] viewPages;
+        rs1 rs1Var = this.h1;
+        if (rs1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
+        }
+        for (View view : rs1Var.getViewPages()) {
+            if (view != null) {
+                bm.w1(view);
+            }
+        }
+        rs1Var.E(rs1Var.getCurrentPosition() - 1);
+    }
+
+    @Override
+    public final void show() {
+        if (!this.j1) {
+            this.j1 = true;
+            this.h1.setAdapter(new yo2(this, (byte) 3));
+        }
+        super.show();
+        Integer num = this.l1;
+        if (num != null) {
+            t0(num.intValue());
+        }
+    }
+
+    public final void y0(fr7 fr7Var) {
+        this.i1.add(fr7Var);
+        if (this.j1) {
+            rs1 rs1Var = this.h1;
+            rs1Var.D(false);
+            rs1Var.m(false);
+        }
+    }
+
+    public final void z0(int i) {
+        this.l1 = Integer.valueOf(i);
+        o0(i);
+        H(i);
+        ((er7) this.b).invalidate();
     }
 }

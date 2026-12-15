@@ -1,31 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class ng8 extends FrameLayout {
-    public final byte a;
-    public RectF b;
-
-    public ng8(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
+import android.view.View;
+public final class ng8 extends View {
+    public int a;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), vxb.c2);
-                return;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, bm.M(4.0f), bm.M(4.0f), vxb.c2);
-                return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        if (View.MeasureSpec.getMode(i) == 1073741824) {
+            i3 = View.MeasureSpec.getSize(i);
+        } else {
+            i3 = this.a;
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.a = i;
     }
 }

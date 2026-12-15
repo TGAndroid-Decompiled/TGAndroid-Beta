@@ -1,19 +1,17 @@
 package defpackage;
+public final class g7f implements fz7 {
+    public static final g7f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class g7f extends c4 {
-    public static final Parcelable.Creator<g7f> CREATOR = new xwe((byte) 20);
-    public final byte[] a;
-
-    public g7f(byte[] bArr) {
-        this.a = bArr;
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.c(parcel, 2, this.a);
-        c9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,36 +1,21 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class zfd implements Runnable {
-    private final TaskCompletionSource a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zfd extends c4 {
+    public static final Parcelable.Creator<zfd> CREATOR = new q37((byte) 25);
+    public final String a;
 
-    public zfd() {
-        this.a = null;
-    }
-
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
-        }
-    }
-
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
+    public zfd(String str) {
+        str.getClass();
+        this.a = str;
     }
 
     @Override
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
-        }
-    }
-
-    public zfd(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 1, this.a);
+        m9f.s(parcel, r);
     }
 }

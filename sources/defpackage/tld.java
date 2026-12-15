@@ -1,46 +1,18 @@
 package defpackage;
-public final class tld extends bmd {
-    public final transient int r;
-    public final transient int s;
-    public final bmd w;
 
-    public tld(bmd bmdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = bmdVar;
-        this.r = i;
-        this.s = i2;
-    }
+import java.util.concurrent.atomic.AtomicInteger;
+public final class tld {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
 
-    @Override
-    public final Object get(int i) {
-        flf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final bmd subList(int i, int i2) {
-        flf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public tld(l10 l10Var) {
+        this.e = l10Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class ide {
-    public static final qrd a = new Object();
+public final class ide implements fz7 {
+    public static final ide a = new Object();
 
     static {
-        ppe ppeVar = ppe.c;
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

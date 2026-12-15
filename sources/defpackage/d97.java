@@ -1,6 +1,6 @@
 package defpackage;
 public interface d97 {
-    void a(l87 l87Var);
+    boolean I(k87 k87Var);
 
-    l87 getItemData();
+    void e(k87 k87Var, boolean z);
 }

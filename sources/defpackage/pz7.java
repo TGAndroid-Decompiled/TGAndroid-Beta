@@ -1,72 +1,100 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class pz7 {
-    public short a;
-    public long b;
-    public short c;
-    public int d;
-    public int e;
-    public final int[] f = new int[255];
-    public final p68 g = new p68(255);
+import java.util.List;
+public final class pz7 implements bb4 {
+    public db4 a;
+    public wmb b;
+    public boolean c;
 
-    public final boolean a(yd3 yd3Var, boolean z) {
-        boolean z2;
-        boolean z3;
-        this.a = (short) 0;
-        this.b = 0L;
-        this.c = (short) 0;
-        this.d = 0;
-        this.e = 0;
-        p68 p68Var = this.g;
-        p68Var.K(27);
+    @Override
+    public final int b(defpackage.cb4 r25, defpackage.e31 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pz7.b(cb4, e31):int");
+    }
+
+    @Override
+    public final boolean c(cb4 cb4Var) {
         try {
-            z2 = yd3Var.f(p68Var.a, 0, 27, z);
-        } catch (EOFException e) {
-            if (z) {
-                z2 = false;
-            } else {
-                throw e;
+            return g((yd3) cb4Var);
+        } catch (v68 unused) {
+            return false;
+        }
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        wmb wmbVar = this.b;
+        if (wmbVar != null) {
+            rz7 rz7Var = wmbVar.a;
+            sz7 sz7Var = rz7Var.a;
+            sz7Var.a = (short) 0;
+            sz7Var.b = 0L;
+            sz7Var.c = (short) 0;
+            sz7Var.d = 0;
+            sz7Var.e = 0;
+            rz7Var.b.K(0);
+            rz7Var.c = -1;
+            rz7Var.e = false;
+            if (j == 0) {
+                wmbVar.d(!wmbVar.l);
+            } else if (wmbVar.h != 0) {
+                long j3 = (wmbVar.i * j2) / 1000000;
+                wmbVar.e = j3;
+                tz7 tz7Var = wmbVar.d;
+                String str = nmc.a;
+                tz7Var.T(j3);
+                wmbVar.h = (byte) 2;
             }
         }
-        if (z2 && p68Var.C() == 1332176723) {
-            if (p68Var.A() != 0) {
-                if (!z) {
-                    throw s68.d("unsupported bit stream revision");
-                }
+    }
+
+    @Override
+    public final List e() {
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
+    }
+
+    @Override
+    public final void f(db4 db4Var) {
+        this.a = db4Var;
+    }
+
+    public final boolean g(yd3 yd3Var) {
+        boolean z;
+        sz7 sz7Var = new sz7();
+        if (sz7Var.a(yd3Var, true) && (sz7Var.a & 2) == 2) {
+            int min = Math.min(sz7Var.e, 8);
+            s68 s68Var = new s68(min);
+            yd3Var.f(s68Var.a, 0, min, false);
+            s68Var.N(0);
+            if (s68Var.a() >= 5 && s68Var.A() == 127 && s68Var.C() == 1179402563) {
+                this.b = new wmb();
+                return true;
+            }
+            s68Var.N(0);
+            try {
+                z = def.c(1, s68Var, true);
+            } catch (v68 unused) {
+                z = false;
+            }
+            if (z) {
+                this.b = new wmb();
             } else {
-                this.a = p68Var.A();
-                this.b = p68Var.p();
-                p68Var.r();
-                p68Var.r();
-                p68Var.r();
-                ?? A = p68Var.A();
-                this.c = A;
-                this.d = A + 27;
-                p68Var.K(A);
-                try {
-                    z3 = yd3Var.f(p68Var.a, 0, this.c, z);
-                } catch (EOFException e2) {
-                    if (z) {
-                        z3 = false;
-                    } else {
-                        throw e2;
-                    }
-                }
-                if (z3) {
-                    for (int i = 0; i < this.c; i++) {
-                        int A2 = p68Var.A();
-                        this.f[i] = A2;
-                        this.e += A2;
-                    }
-                    return true;
+                s68Var.N(0);
+                if (p28.e(s68Var, p28.o)) {
+                    this.b = new wmb();
                 }
             }
+            return true;
         }
         return false;
     }
 
-    public final boolean b(defpackage.yd3 r9, long r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pz7.b(yd3, long):boolean");
+    @Override
+    public final bb4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

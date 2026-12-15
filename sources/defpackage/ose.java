@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.content.Context;
-import java.io.File;
-public abstract class ose {
-    public static final File a(Context context, String str) {
-        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
-    }
+public abstract class ose extends cke implements Cloneable {
+    public static volatile ose[] a;
 }

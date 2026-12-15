@@ -20,7 +20,7 @@ public final class yo3 implements Comparator {
         Integer num2 = (Integer) obj2;
         switch (b) {
             case 0:
-                hp3[] hp3VarArr = DictationAsr.a;
+                jp3[] jp3VarArr = DictationAsr.a;
                 return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
             case 1:
                 return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);

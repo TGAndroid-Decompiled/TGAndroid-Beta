@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class o42 extends p22 implements oxb, kv7, nb4 {
+public final class o42 extends p22 implements vxb, nv7, pb4 {
     public final on0 J;
     public final FrameLayout K;
     public final cv L;
@@ -21,14 +21,14 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
     public boolean P;
     public final i42 Q;
     public final k42 R;
-    public final z54 S;
+    public final b64 S;
     public final z22 T;
     public final t22 U;
     public f42 V;
     public boolean W;
 
-    public o42(b32 b32Var, rxb rxbVar, Context context) {
-        super(b32Var, rxbVar, context);
+    public o42(b32 b32Var, yxb yxbVar, Context context) {
+        super(b32Var, yxbVar, context);
         this.J = new on0(0, this, f73.h, 380L, false);
         this.N = new HashMap();
         this.O = new ArrayList();
@@ -36,25 +36,25 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
         this.R = new k42(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.K = frameLayout;
-        t22 t22Var = new t22(this.d, rxbVar, context);
+        t22 t22Var = new t22(this.d, yxbVar, context);
         this.U = t22Var;
         z22 z22Var = new z22(context, this.d, new ff1(t22Var, (byte) 19));
         this.T = z22Var;
         t22Var.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-        String M0 = fi6.M0(2131745407, null);
+        String M0 = hi6.M0(2131745407, null);
         n7 n7Var = t22Var.r;
         n7Var.setHint(M0);
         n7Var.addTextChangedListener(new d7(this, (byte) 7));
-        frameLayout.addView(z22Var, x2f.g());
-        FrameLayout.LayoutParams d = x2f.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        frameLayout.addView(z22Var, h3f.g());
+        FrameLayout.LayoutParams d = h3f.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
         frameLayout.addView(t22Var, d);
-        z54 z54Var = new z54(context, rxbVar);
-        this.S = z54Var;
-        z54Var.c();
-        z54Var.setText(fi6.M0(2131747869, null));
-        addView(z54Var, x2f.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
-        cv cvVar = new cv(this, context, rxbVar, (byte) 8);
+        b64 b64Var = new b64(context, yxbVar);
+        this.S = b64Var;
+        b64Var.c();
+        b64Var.setText(hi6.M0(2131747869, null));
+        addView(b64Var, h3f.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+        cv cvVar = new cv(this, context, yxbVar, (byte) 8);
         this.L = cvVar;
         setBlur3Capture(cvVar);
         this.r = true;
@@ -69,18 +69,18 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
         cvVar.setHorizontalScrollBarEnabled(false);
         cvVar.setVerticalScrollBarEnabled(false);
         cvVar.setClipToPadding(false);
-        addView(cvVar, x2f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(cvVar, h3f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         i42 i42Var = new i42(this, context);
         this.Q = i42Var;
         cvVar.setAdapter(i42Var);
-        xyb.l(cvVar, 21, vxb.u5, rxbVar);
-        cvVar.setOnItemClickListener(new l0(this, rxbVar, (byte) 9));
+        ezb.l(cvVar, 21, cyb.u5, yxbVar);
+        cvVar.setOnItemClickListener(new l0(this, yxbVar, (byte) 9));
         cvVar.setOnScrollListener(new y(this, (byte) 19));
         cvVar.setOnItemLongClickListener(new a42(this));
-        FrameLayout.LayoutParams e = x2f.e(-1, 60, 51);
+        FrameLayout.LayoutParams e = h3f.e(-1, 60, 51);
         ((ViewGroup.MarginLayoutParams) e).height += this.d.T.c;
         addView(frameLayout, e);
-        ov7.f(this.d.N2).b(this, ov7.N);
+        rv7.f(this.d.N2).b(this, rv7.N);
         g0();
     }
 
@@ -89,10 +89,10 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
         if (cvVar.getChildCount() != 0) {
             int i = 0;
             View childAt = cvVar.getChildAt(0);
-            kf9 kf9Var = (kf9) cvVar.I(childAt);
-            if (kf9Var != null) {
+            nf9 nf9Var = (nf9) cvVar.I(childAt);
+            if (nf9Var != null) {
                 int paddingTop = cvVar.getPaddingTop();
-                if (kf9Var.b() == 0 && childAt.getTop() >= 0) {
+                if (nf9Var.b() == 0 && childAt.getTop() >= 0) {
                     i = childAt.getTop();
                 }
                 return paddingTop - i;
@@ -147,7 +147,7 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
             arrayList.add(f0(hashMap.get((e42) obj)));
         }
         b32 b32Var = this.d;
-        return dk.Y(b32Var.N2, b32Var.k0(), b32Var.f0() + arrayList.size(), new qmc() {
+        return dk.Y(b32Var.N2, b32Var.k0(), b32Var.f0() + arrayList.size(), new xmc() {
             @Override
             public final void a(Object obj2) {
                 o42 o42Var = o42.this;
@@ -168,23 +168,23 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.O7));
-        hashSet.add(Integer.valueOf(vxb.N7));
-        hashSet.add(Integer.valueOf(vxb.M7));
-        hashSet.add(Integer.valueOf(vxb.L7));
-        hashSet.add(Integer.valueOf(vxb.K7));
-        hashSet.add(Integer.valueOf(vxb.J7));
-        hashSet.add(Integer.valueOf(vxb.I7));
-        hashSet.add(Integer.valueOf(vxb.D7));
-        hashSet.add(Integer.valueOf(vxb.k5));
-        hashSet.add(Integer.valueOf(vxb.X6));
-        hashSet.add(Integer.valueOf(vxb.c6));
+        hashSet.add(Integer.valueOf(cyb.O7));
+        hashSet.add(Integer.valueOf(cyb.N7));
+        hashSet.add(Integer.valueOf(cyb.M7));
+        hashSet.add(Integer.valueOf(cyb.L7));
+        hashSet.add(Integer.valueOf(cyb.K7));
+        hashSet.add(Integer.valueOf(cyb.J7));
+        hashSet.add(Integer.valueOf(cyb.I7));
+        hashSet.add(Integer.valueOf(cyb.D7));
+        hashSet.add(Integer.valueOf(cyb.k5));
+        hashSet.add(Integer.valueOf(cyb.X6));
+        hashSet.add(Integer.valueOf(cyb.c6));
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         i42 i42Var;
-        if (i == ov7.N && (i42Var = this.Q) != null) {
+        if (i == rv7.N && (i42Var = this.Q) != null) {
             i42Var.f();
         }
     }
@@ -193,9 +193,9 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
         boolean z;
         HashMap hashMap = this.N;
         if (hashMap.isEmpty() && !this.W) {
-            String a0 = fi6.a0("AttachContactsSlowMode", null, 2131753963, new Object[0]);
+            String a0 = hi6.a0("AttachContactsSlowMode", null, 2131753963, new Object[0]);
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
-            String M0 = fi6.M0(2131689472, null);
+            String M0 = hi6.M0(2131689472, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
             deVar.U = a0;
@@ -253,15 +253,15 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
             return Integer.MAX_VALUE;
         }
         View childAt = cvVar.getChildAt(0);
-        kf9 kf9Var = (kf9) cvVar.I(childAt);
+        nf9 nf9Var = (nf9) cvVar.I(childAt);
         int top = (childAt.getTop() - this.d.T.c) - bm.M(8.0f);
-        if (top > 0 && kf9Var != null && kf9Var.b() == 0) {
+        if (top > 0 && nf9Var != null && nf9Var.b() == 0) {
             i = top;
         } else {
             i = 0;
         }
         on0 on0Var = this.J;
-        if (top >= 0 && kf9Var != null && kf9Var.b() == 0) {
+        if (top >= 0 && nf9Var != null && nf9Var.b() == 0) {
             on0Var.a(false, true);
         } else {
             on0Var.a(true, true);
@@ -301,22 +301,22 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
     }
 
     @Override
-    public ArrayList<zyb> getThemeDescriptions() {
-        ArrayList<zyb> arrayList = new ArrayList<>();
-        arrayList.add(new zyb(this.S, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.W6));
-        arrayList.add(new zyb(this.S, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.b6));
-        int i = vxb.k5;
-        arrayList.add(new zyb(this.L, 0, new Class[]{n42.class}, new String[]{"nameTextView"}, (Drawable[]) null, (yyb) null, i));
+    public ArrayList<gzb> getThemeDescriptions() {
+        ArrayList<gzb> arrayList = new ArrayList<>();
+        arrayList.add(new gzb(this.S, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.W6));
+        arrayList.add(new gzb(this.S, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.b6));
+        int i = cyb.k5;
+        arrayList.add(new gzb(this.L, 0, new Class[]{n42.class}, new String[]{"nameTextView"}, (Drawable[]) null, (fzb) null, i));
         return arrayList;
     }
 
     public final void h0() {
         View childAt;
-        z54 z54Var = this.S;
-        if (z54Var.getVisibility() != 0 || (childAt = this.L.getChildAt(0)) == null) {
+        b64 b64Var = this.S;
+        if (b64Var.getVisibility() != 0 || (childAt = this.L.getChildAt(0)) == null) {
             return;
         }
-        z54Var.setTranslationY((childAt.getTop() + (z54Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
+        b64Var.setTranslationY((childAt.getTop() + (b64Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
     }
 
     @Override
@@ -356,7 +356,14 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
     public void setupBlurredSearchField(tm0 tm0Var) {
         t22 t22Var = this.U;
         if (t22Var != null) {
-            t22Var.setupBlurredBackground(tm0Var.c(t22Var, g4e.a(this.c), false));
+            t22Var.setupBlurredBackground(tm0Var.c(t22Var, q4e.a(this.c), false));
+        }
+    }
+
+    @Override
+    public final void u(int i, float f, float f2, qb4 qb4Var) {
+        if (i == 0) {
+            this.T.setFadeAlpha(f);
         }
     }
 
@@ -368,23 +375,16 @@ public final class o42 extends p22 implements oxb, kv7, nb4 {
                 t22Var.updateColors();
             }
         } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
-        if (i == 0) {
-            this.T.setFadeAlpha(f);
+            bg4.g(e, true);
         }
     }
 
     @Override
     public final void x() {
-        ov7.f(this.d.N2).n(this, ov7.N);
+        rv7.f(this.d.N2).n(this, rv7.N);
     }
 
     @Override
-    public final void F(float f, int i) {
+    public final void E(float f, int i) {
     }
 }

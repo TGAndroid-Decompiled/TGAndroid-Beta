@@ -1,3 +1,3 @@
 package defpackage;
-public final class xge extends p2f {
+public final class xge extends z2f {
 }

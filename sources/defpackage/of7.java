@@ -1,81 +1,93 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class of7 implements Runnable {
-    public final byte a;
-    public final ij7 b;
-    public final ro6 c;
+import org.telegram.tgnet.tl.TL_bots;
+public final class of7 implements xmc {
+    public final byte a = 1;
+    public final lj7 b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final TLObject f;
+    public final Runnable g;
 
-    public of7(ij7 ij7Var, ro6 ro6Var, byte b) {
-        this.a = b;
-        this.b = ij7Var;
-        this.c = ro6Var;
+    public of7(lj7 lj7Var, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, TLRPC.Chat chat, ua8 ua8Var) {
+        this.b = lj7Var;
+        this.d = tL_messages_invitedUsers;
+        this.e = iArr;
+        this.c = i;
+        this.f = chat;
+        this.g = ua8Var;
     }
 
     @Override
-    public final void run() {
-        TLRPC.Message message;
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        Runnable runnable = this.g;
+        TLObject tLObject = this.f;
+        int i = this.c;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        lj7 lj7Var = this.b;
+        switch (b) {
             case 0:
-                ij7 ij7Var = this.b;
-                ro6 ro6Var = this.c;
-                mx7 notificationsController = ij7Var.getNotificationsController();
-                notificationsController.getClass();
-                if (ro6Var.m() != 0) {
-                    for (int i = 0; i < ro6Var.m(); i++) {
-                        ArrayList arrayList = (ArrayList) ro6Var.n(i);
-                        if (arrayList != null) {
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                xa7 xa7Var = (xa7) arrayList.get(i2);
-                                if (xa7Var != null && (message = xa7Var.k) != null) {
-                                    TLRPC.MessageAction messageAction = message.action;
-                                    if (messageAction instanceof TLRPC.TL_messageActionConferenceCall) {
-                                        TLRPC.TL_messageActionConferenceCall tL_messageActionConferenceCall = (TLRPC.TL_messageActionConferenceCall) messageAction;
-                                        if (tL_messageActionConferenceCall.active || tL_messageActionConferenceCall.missed) {
-                                            VoIPGroupNotification.hide(a.b, notificationsController.currentAccount, xa7Var.f1());
-                                        }
-                                    }
-                                }
+                boolean[] zArr = (boolean[]) obj3;
+                TL_bots.BotInfo[] botInfoArr = (TL_bots.BotInfo[]) obj2;
+                TLRPC.User user = (TLRPC.User) tLObject;
+                nf7 nf7Var = (nf7) runnable;
+                TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
+                if (!zArr[0]) {
+                    botInfoArr[0] = botInfo;
+                    if (botInfo == null) {
+                        TLRPC.UserFull Y1 = lj7Var.Y1(user.id);
+                        if (Y1 == null) {
+                            if (!zArr[0]) {
+                                lj7Var.f3(user, i, true, new rd(zArr, botInfoArr, nf7Var, (byte) 29));
+                                return;
                             }
+                            return;
                         }
+                        botInfoArr[0] = Y1.bot_info;
+                        nf7Var.run();
+                        return;
                     }
-                    new ArrayList(0);
-                    mx7.l0.b(new cl7(notificationsController, ro6Var, (byte) 24));
+                    nf7Var.run();
+                    return;
                 }
-                s8c s8cVar = ij7Var.j4;
-                s8cVar.getClass();
-                HashSet hashSet = new HashSet();
-                for (int i3 = 0; i3 < ro6Var.m(); i3++) {
-                    ArrayList arrayList2 = (ArrayList) ro6Var.n(i3);
-                    for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) s8cVar.e.f(s8c.p(((xa7) arrayList2.get(i4)).f1(), -xa7.B0(((xa7) arrayList2.get(i4)).k)));
-                        if (tL_forumTopic != null) {
-                            tL_forumTopic.topMessage = ((xa7) arrayList2.get(i4)).k;
-                            hashSet.add(Long.valueOf(-xa7.B0(((xa7) arrayList2.get(i4)).k)));
-                        }
-                    }
-                }
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    s8cVar.y(((Long) it.next()).longValue(), true);
-                }
-                return;
-            case 1:
-                bm.f3(new of7(this.b, this.c, (byte) 0));
                 return;
             default:
-                ij7 ij7Var2 = this.b;
-                ro6 ro6Var2 = this.c;
-                for (int i5 = 0; i5 < ro6Var2.m(); i5++) {
-                    ij7Var2.A5(0, ro6Var2.j(i5), (ArrayList) ro6Var2.n(i5));
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj3;
+                int[] iArr = (int[]) obj2;
+                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                ua8 ua8Var = (ua8) runnable;
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
+                lj7Var.getClass();
+                if (tL_messages_invitedUsers2 != null) {
+                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
                 }
-                ij7Var2.getNotificationCenter().k(3, new Object[0]);
+                int i2 = iArr[0] + 1;
+                iArr[0] = i2;
+                if (i2 >= i) {
+                    if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
+                        bm.f3(new iy6(lj7Var, chat, tL_messages_invitedUsers, (byte) 2));
+                    }
+                    if (ua8Var != null) {
+                        ua8Var.run();
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
+    }
+
+    public of7(lj7 lj7Var, boolean[] zArr, TL_bots.BotInfo[] botInfoArr, TLRPC.User user, int i, nf7 nf7Var) {
+        this.b = lj7Var;
+        this.d = zArr;
+        this.e = botInfoArr;
+        this.f = user;
+        this.c = i;
+        this.g = nf7Var;
     }
 }

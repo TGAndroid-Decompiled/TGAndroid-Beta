@@ -12,15 +12,15 @@ public abstract class tp {
         }
     }
 
-    public static hi6 b(Configuration configuration) {
-        return hi6.b(configuration.getLocales().toLanguageTags());
+    public static ji6 b(Configuration configuration) {
+        return ji6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(hi6 hi6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(hi6Var.a.a()));
+    public static void c(ji6 ji6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(ji6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, hi6 hi6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(hi6Var.a.a()));
+    public static void d(Configuration configuration, ji6 ji6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(ji6Var.a.a()));
     }
 }

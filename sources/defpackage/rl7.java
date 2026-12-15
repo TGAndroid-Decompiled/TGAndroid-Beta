@@ -1,11 +1,12 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_feed;
 public final class rl7 {
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public TL_feed.FeedPosition d;
-    public TL_feed.FeedPosition e;
+    public int a;
+    public int b;
+    public final int c;
+
+    public rl7(int i, int i2, int i3) {
+        this.c = i;
+        this.a = i2;
+        this.b = i3;
+    }
 }

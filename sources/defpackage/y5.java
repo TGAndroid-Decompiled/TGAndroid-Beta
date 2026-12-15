@@ -12,9 +12,9 @@ public final class y5 extends AnimatorListenerAdapter {
     public final boolean c;
     public final Object d;
 
-    public y5(meb mebVar, int i, boolean z) {
+    public y5(peb pebVar, int i, boolean z) {
         this.a = (byte) 5;
-        this.d = mebVar;
+        this.d = pebVar;
         this.b = i;
         this.c = z;
     }
@@ -44,7 +44,7 @@ public final class y5 extends AnimatorListenerAdapter {
                 }
                 return;
             case 4:
-                AnimatorSet[] animatorSetArr = ((io6) obj).L;
+                AnimatorSet[] animatorSetArr = ((ko6) obj).L;
                 int i = !this.b ? 1 : 0;
                 AnimatorSet animatorSet = animatorSetArr[i];
                 if (animatorSet != null && animatorSet.equals(animator)) {
@@ -53,7 +53,7 @@ public final class y5 extends AnimatorListenerAdapter {
                 }
                 return;
             case 5:
-                AnimatorSet[] animatorSetArr2 = ((meb) obj).y1;
+                AnimatorSet[] animatorSetArr2 = ((peb) obj).y1;
                 boolean z = this.b;
                 AnimatorSet animatorSet2 = animatorSetArr2[z ? 1 : 0];
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
@@ -75,12 +75,12 @@ public final class y5 extends AnimatorListenerAdapter {
         switch (b) {
             case 0:
                 a aVar = (a) obj;
-                sva[] svaVarArr = aVar.n;
-                sva svaVar = svaVarArr[1];
-                if (svaVar != null && svaVar.getParent() != null) {
-                    ((ViewGroup) svaVarArr[1].getParent()).removeView(svaVarArr[1]);
+                vva[] vvaVarArr = aVar.n;
+                vva vvaVar = vvaVarArr[1];
+                if (vvaVar != null && vvaVar.getParent() != null) {
+                    ((ViewGroup) vvaVarArr[1].getParent()).removeView(vvaVarArr[1]);
                 }
-                svaVarArr[1] = null;
+                vvaVarArr[1] = null;
                 aVar.y0 = false;
                 if (this.b && z) {
                     aVar.r.setVisibility(8);
@@ -137,26 +137,26 @@ public final class y5 extends AnimatorListenerAdapter {
                 }
                 return;
             case 4:
-                io6 io6Var = (io6) obj;
-                AnimatorSet[] animatorSetArr = io6Var.L;
+                ko6 ko6Var = (ko6) obj;
+                AnimatorSet[] animatorSetArr = ko6Var.L;
                 boolean z4 = this.b;
                 AnimatorSet animatorSet = animatorSetArr[!z4 ? 1 : 0];
-                if (animatorSet != null && animatorSet.equals(animator) && !z && z4 && io6Var.N.getAlpha() != 1.0f) {
-                    io6Var.N.setAlpha(1.0f);
-                    io6Var.N.setScaleX(1.0f);
-                    io6Var.N.setScaleY(1.0f);
-                    io6Var.N.setVisibility(0);
+                if (animatorSet != null && animatorSet.equals(animator) && !z && z4 && ko6Var.N.getAlpha() != 1.0f) {
+                    ko6Var.N.setAlpha(1.0f);
+                    ko6Var.N.setScaleX(1.0f);
+                    ko6Var.N.setScaleY(1.0f);
+                    ko6Var.N.setVisibility(0);
                     return;
                 }
                 return;
             default:
-                meb mebVar = (meb) obj;
-                AnimatorSet[] animatorSetArr2 = mebVar.y1;
+                peb pebVar = (peb) obj;
+                AnimatorSet[] animatorSetArr2 = pebVar.y1;
                 boolean z5 = this.b;
                 AnimatorSet animatorSet2 = animatorSetArr2[z5 ? 1 : 0];
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     if (!z) {
-                        mebVar.z1[z5 ? 1 : 0].setVisibility(4);
+                        pebVar.z1[z5 ? 1 : 0].setVisibility(4);
                     }
                     animatorSetArr2[z5 ? 1 : 0] = null;
                     return;

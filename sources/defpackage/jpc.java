@@ -1,113 +1,170 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.os.SystemClock;
+import android.os.Trace;
 public final class jpc {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
+    public final vj2 a;
+    public final dpc b;
+    public final a01 c = new a01();
+    public final ir d = new ir();
+    public final ir e = new ir();
+    public final ix4 f;
+    public final epc g;
+    public final wn4 h;
+    public long i;
+    public long j;
+    public long k;
+    public qqc l;
+    public long m;
 
-    public jpc(lpc lpcVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = lpcVar.b;
-        this.b = lpcVar.i;
-        this.c = lpcVar.j;
-        arrayList.add(lpcVar);
+    public jpc(vj2 vj2Var, dpc dpcVar, epc epcVar, wn4 wn4Var) {
+        this.a = vj2Var;
+        this.b = dpcVar;
+        this.g = epcVar;
+        this.h = wn4Var;
+        ?? obj = new Object();
+        obj.a = 0;
+        obj.b = -1;
+        obj.c = 0;
+        obj.e = new long[16];
+        obj.d = 15;
+        this.f = obj;
+        this.i = -9223372036854775807L;
+        this.l = qqc.d;
+        this.j = -9223372036854775807L;
+        this.k = -9223372036854775807L;
     }
 
-    public final lpc a() {
-        ArrayList arrayList = this.d;
-        lpc lpcVar = null;
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            lpc lpcVar2 = (lpc) obj;
-            if (lpcVar2.b()) {
-                return lpcVar2;
+    public final void a(long j, long j2) {
+        boolean z;
+        long j3;
+        hs4 hs4Var;
+        final vj2 vj2Var = this.a;
+        lg3 lg3Var = (lg3) vj2Var.c;
+        while (true) {
+            ix4 ix4Var = this.f;
+            int i = ix4Var.c;
+            if (i == 0) {
+                return;
             }
-        }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            lpc lpcVar3 = (lpc) arrayList.get(i2);
-            if (lpcVar3.k < j && mpc.C0(lpcVar3.m)) {
-                j = lpcVar3.k;
-                lpcVar = lpcVar3;
-            }
-        }
-        if (lpcVar != null) {
-            return lpcVar;
-        }
-        return (lpc) arrayList.get(0);
-    }
-
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
-        }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
-        }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
-        }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        if (Math.abs(min - 240) < 55) {
-            return 240;
-        }
-        if (Math.abs(min - 144) < 55) {
-            return 144;
-        }
-        return min;
-    }
-
-    public final String toString() {
-        String str;
-        boolean z = doa.N0;
-        boolean z2 = this.a;
-        String str2 = "";
-        if (z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.b);
-            sb.append("x");
-            sb.append(this.c);
-            if (!z2) {
-                str = "";
+            if (i != 0) {
+                long j4 = ((long[]) ix4Var.e)[ix4Var.a];
+                Long l = (Long) this.e.m(j4);
+                dpc dpcVar = this.b;
+                if (l != null && l.longValue() != this.m) {
+                    this.m = l.longValue();
+                    dpcVar.e(2);
+                }
+                wn4 wn4Var = this.h;
+                wn4Var.b(1000 * j4);
+                long j5 = this.m;
+                long a = wn4Var.a();
+                long j6 = wn4Var.h;
+                dpc dpcVar2 = this.b;
+                a01 a01Var = this.c;
+                int a2 = dpcVar2.a(j4, j, j2, j5, false, false, a, j6, a01Var);
+                if (a2 != 5 && a2 != 4) {
+                    this.g.a(j4, a01Var.a);
+                }
+                boolean z2 = true;
+                if (a2 != 0 && a2 != 1) {
+                    if (a2 != 2 && a2 != 3) {
+                        if (a2 != 4) {
+                            if (a2 == 5) {
+                                return;
+                            }
+                            prb.b(String.valueOf(a2));
+                            return;
+                        }
+                        this.j = j4;
+                    } else {
+                        this.j = j4;
+                        ix4Var.i();
+                        lg3Var.j.execute(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b = r2;
+                                vj2 vj2Var2 = vj2Var;
+                                switch (b) {
+                                    case 0:
+                                        ((lg3) vj2Var2.c).i.onFirstFrameRendered();
+                                        return;
+                                    default:
+                                        ((lg3) vj2Var2.c).i.q();
+                                        return;
+                                }
+                            }
+                        });
+                        qt6 qt6Var = (qt6) lg3Var.d.remove();
+                        tt6 tt6Var = qt6Var.c;
+                        bt6 bt6Var = qt6Var.a;
+                        int i2 = qt6Var.b;
+                        Trace.beginSection("dropVideoBuffer");
+                        bt6Var.k(i2);
+                        Trace.endSection();
+                        tt6Var.Y0(0, 1);
+                    }
+                } else {
+                    this.j = j4;
+                    if (a2 == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    long i3 = ix4Var.i();
+                    qqc qqcVar = (qqc) this.d.m(i3);
+                    if (qqcVar != null && !qqcVar.equals(qqc.d) && !qqcVar.equals(this.l)) {
+                        this.l = qqcVar;
+                        gs4 gs4Var = new gs4();
+                        gs4Var.z = qqcVar.a;
+                        gs4Var.A = qqcVar.b;
+                        gs4Var.s = tm7.n("video/raw");
+                        vj2Var.b = new hs4(gs4Var);
+                        lg3Var.j.execute(new ty2(vj2Var, qqcVar, (byte) 27));
+                    }
+                    if (z) {
+                        j3 = System.nanoTime();
+                    } else {
+                        j3 = a01Var.b;
+                    }
+                    long j7 = j3;
+                    if (dpcVar.e == 3) {
+                        z2 = false;
+                    }
+                    dpcVar.e = 3;
+                    dpcVar.k.getClass();
+                    dpcVar.g = nmc.T(SystemClock.elapsedRealtime());
+                    if (z2 && lg3Var.f != null) {
+                        lg3Var.j.execute(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b = r2;
+                                vj2 vj2Var2 = vj2Var;
+                                switch (b) {
+                                    case 0:
+                                        ((lg3) vj2Var2.c).i.onFirstFrameRendered();
+                                        return;
+                                    default:
+                                        ((lg3) vj2Var2.c).i.q();
+                                        return;
+                                }
+                            }
+                        });
+                    }
+                    hs4 hs4Var2 = (hs4) vj2Var.b;
+                    if (hs4Var2 == null) {
+                        hs4Var = new hs4(new gs4());
+                    } else {
+                        hs4Var = hs4Var2;
+                    }
+                    lg3Var.k.b(i3, j7, hs4Var, null);
+                    qt6 qt6Var2 = (qt6) lg3Var.d.remove();
+                    qt6Var2.c.S0(qt6Var2.a, qt6Var2.b, j7);
+                }
             } else {
-                str = " (" + fi6.M0(2131746092, null) + ")";
+                g95.p();
+                return;
             }
-            sb.append(str);
-            sb.append("\n");
-            ArrayList arrayList = this.d;
-            sb.append(bm.j0((long) ((lpc) arrayList.get(0)).l, false, false).replace(" ", ""));
-            sb.append("/s");
-            if (((lpc) arrayList.get(0)).m != null) {
-                str2 = ", " + ((lpc) arrayList.get(0)).m;
-            }
-            sb.append(str2);
-            return sb.toString();
         }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(b());
-        sb2.append("p");
-        if (z2) {
-            str2 = " (" + fi6.M0(2131746092, null) + ")";
-        }
-        sb2.append(str2);
-        return sb2.toString();
     }
 }

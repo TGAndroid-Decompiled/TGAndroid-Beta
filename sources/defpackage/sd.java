@@ -73,7 +73,7 @@ public final class sd extends ce {
         try {
             window.setAttributes(layoutParams);
         } catch (Throwable th) {
-            zf4.g(th, true);
+            bg4.g(th, true);
         }
     }
 

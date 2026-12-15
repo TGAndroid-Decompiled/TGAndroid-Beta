@@ -1,42 +1,17 @@
 package defpackage;
+public final class i2e implements fz7 {
+    public static final i2e a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class i2e extends w55 {
+    static {
+        j4c.y(j4c.n(zmd.class, new wld(1)));
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof j8e) {
-            return (j8e) queryLocalInterface;
-        }
-        return new j8e(iBinder);
-    }
-
-    @Override
-    public final vb4[] f() {
-        return nzd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        throw new ClassCastException();
     }
 }

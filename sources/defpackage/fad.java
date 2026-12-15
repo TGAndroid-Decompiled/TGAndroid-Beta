@@ -1,12 +1,29 @@
 package defpackage;
-public final class fad {
-    public final h73 a;
-    public final long b;
-    public final long c;
 
-    public fad(h73 h73Var, long j, long j2) {
-        this.a = h73Var;
-        this.b = j;
-        this.c = j2;
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+public abstract class fad {
+    public static final had a;
+
+    static {
+        had bm2Var;
+        try {
+            bm2Var = new iv8((WebViewProviderFactoryBoundaryInterface) yz0.a(WebViewProviderFactoryBoundaryInterface.class, hef.a()), (byte) 27);
+        } catch (ClassNotFoundException unused) {
+            bm2Var = new bm2((byte) 2);
+        } catch (IllegalAccessException e) {
+            e = e;
+            prb.c(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            prb.c(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            prb.c(e);
+            return;
+        }
+        a = bm2Var;
     }
 }

@@ -1,93 +1,80 @@
 package defpackage;
+public final class qo7 implements by3 {
+    public String e;
+    public dcc f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final s68 a = new s68(2, new byte[15]);
+    public final nf1 b = new nf1();
+    public final s68 c = new s68();
+    public final z01 p = new z01();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class qo7 extends Drawable {
-    public po7 a;
-    public final Paint b;
-    public int c;
-    public int d;
-    public final long e;
-    public int f;
-
-    public qo7() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = 255;
-        this.d = 255;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(1.0f));
-        this.e = System.currentTimeMillis();
+    @Override
+    public final void b(defpackage.s68 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo7.b(s68):void");
     }
 
-    public final void a(int i) {
-        if (i != this.f) {
-            int alpha = Color.alpha(i);
-            this.d = alpha;
-            this.b.setColor(hp2.o(i, (int) ((alpha / 255.0f) * this.c)));
+    @Override
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
         }
-        this.f = i;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int min = Math.min(bounds.width(), bounds.height());
-        Paint paint = this.b;
-        canvas.drawCircle(bounds.centerX(), bounds.centerY(), (min >> 1) - bm.M(0.5f), paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        canvas.save();
-        long j = this.e;
-        canvas.rotate(((((float) (currentTimeMillis - j)) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - bm.M(3.0f), paint);
-        canvas.restore();
-        canvas.save();
-        canvas.rotate(((((float) (currentTimeMillis - j)) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
-        canvas.drawLine(bounds.centerX(), bounds.centerY(), bm.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final Drawable.ConstantState getConstantState() {
-        po7 po7Var = this.a;
-        if (po7Var == null) {
-            ?? constantState = new Drawable.ConstantState();
-            this.a = constantState;
-            return constantState;
-        }
-        return po7Var;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(12.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(12.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            float f = this.d / 255.0f;
-            this.b.setAlpha((int) (f * i));
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
+            }
         }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void h(db4 db4Var, tgc tgcVar) {
+        tgcVar.a();
+        tgcVar.b();
+        this.e = tgcVar.e;
+        tgcVar.b();
+        this.f = db4Var.m0(tgcVar.d, 1);
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

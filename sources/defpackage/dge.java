@@ -1,42 +1,17 @@
 package defpackage;
-public final class dge {
-    public final byte a;
+public final class dge implements fz7 {
+    public static final dge a = new Object();
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = bfe.a(j, bArr);
-                    byte a2 = bfe.a(j + 1, bArr);
-                    dge dgeVar = sfe.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    e95.i();
-                    return 0;
-                }
-            } else {
-                byte a3 = bfe.a(j, bArr);
-                dge dgeVar2 = sfe.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
-        }
-        dge dgeVar3 = sfe.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dge.b(byte[], int, int):boolean");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

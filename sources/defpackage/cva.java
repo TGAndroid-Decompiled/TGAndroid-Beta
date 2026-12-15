@@ -1,45 +1,22 @@
 package defpackage;
-public final class cva implements ld6, o7 {
-    public final eva a;
+public final class cva {
+    public static final cva a;
+    public static final cva b;
+    public static final cva[] c;
 
-    public cva(eva evaVar) {
-        this.a = evaVar;
+    static {
+        ?? r0 = new Enum("ICON", 0);
+        a = r0;
+        ?? r1 = new Enum("TEXT", 1);
+        b = r1;
+        c = new cva[]{r0, r1};
     }
 
-    @Override
-    public final void C() {
-        eva evaVar = this.a;
-        evaVar.d();
-        evaVar.a.invalidate();
+    public static cva valueOf(String str) {
+        return (cva) Enum.valueOf(cva.class, str);
     }
 
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final void l(int i) {
-        d6 d6Var = this.a.a.k0;
-        if (d6Var != null) {
-            d6Var.b(i);
-        }
-    }
-
-    @Override
-    public final boolean p(float f) {
-        return false;
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void i(boolean z) {
-    }
-
-    @Override
-    public final void r() {
+    public static cva[] values() {
+        return (cva[]) c.clone();
     }
 }

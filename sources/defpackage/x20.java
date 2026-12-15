@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
-public final class x20 extends ag9 {
+public final class x20 extends dg9 {
     public final byte g3 = 1;
     public boolean h3;
     public final Object i3;
@@ -47,9 +47,9 @@ public final class x20 extends ag9 {
                 }
                 int itemDecorationCount = getItemDecorationCount();
                 for (int i = 0; i < itemDecorationCount; i++) {
-                    lg9 a0 = a0(i);
-                    if (a0 instanceof fp5) {
-                        ((fp5) a0).e(canvas, rectF);
+                    og9 a0 = a0(i);
+                    if (a0 instanceof hp5) {
+                        ((hp5) a0).e(canvas, rectF);
                     }
                 }
                 G1(canvas, rectF, j);
@@ -61,19 +61,19 @@ public final class x20 extends ag9 {
     }
 
     @Override
-    public final void a(lob lobVar, RectF rectF) {
+    public final void a(sob sobVar, RectF rectF) {
         switch (this.g3) {
             case 1:
                 boolean z = ChatAttachAlertPhotoLayout.W1;
                 if (((ChatAttachAlertPhotoLayout) this.i3).D0()) {
-                    lobVar.b = true;
+                    sobVar.b = true;
                     return;
                 } else {
-                    super.a(lobVar, rectF);
+                    super.a(sobVar, rectF);
                     return;
                 }
             default:
-                super.a(lobVar, rectF);
+                super.a(sobVar, rectF);
                 return;
         }
     }
@@ -101,7 +101,7 @@ public final class x20 extends ag9 {
             case 1:
                 if (!this.h3) {
                     boolean z = ChatAttachAlertPhotoLayout.W1;
-                    if (((ChatAttachAlertPhotoLayout) this.i3).D0() && (view.getLayoutParams() instanceof ng9)) {
+                    if (((ChatAttachAlertPhotoLayout) this.i3).D0() && (view.getLayoutParams() instanceof qg9)) {
                         return false;
                     }
                 }
@@ -155,18 +155,18 @@ public final class x20 extends ag9 {
             default:
                 super.onLayout(z, i, i2, i3, i4);
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                dc5 dc5Var = chatAttachAlertPhotoLayout.a1;
-                if (dc5Var != null) {
-                    dc5Var.h = false;
-                    if (dc5Var.e == 3) {
-                        dc5Var.e = (byte) 0;
-                        dc5Var.i();
-                        rjd rjdVar = dc5Var.b;
-                        int i6 = dc5Var.j;
-                        if (i6 == dc5Var.f) {
+                fc5 fc5Var = chatAttachAlertPhotoLayout.a1;
+                if (fc5Var != null) {
+                    fc5Var.h = false;
+                    if (fc5Var.e == 3) {
+                        fc5Var.e = (byte) 0;
+                        fc5Var.i();
+                        akd akdVar = fc5Var.b;
+                        int i6 = fc5Var.j;
+                        if (i6 == fc5Var.f) {
                             z2 = false;
                         }
-                        rjdVar.L2(i6, z2);
+                        akdVar.L2(i6, z2);
                     }
                 }
                 chatAttachAlertPhotoLayout.X0();
@@ -203,8 +203,8 @@ public final class x20 extends ag9 {
         }
     }
 
-    public x20(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, rxb rxbVar) {
-        super(context, rxbVar);
+    public x20(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, yxb yxbVar) {
+        super(context, yxbVar);
         this.i3 = chatAttachAlertPhotoLayout;
     }
 }

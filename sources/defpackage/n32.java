@@ -1,5 +1,5 @@
 package defpackage;
-public final class n32 implements vd, u32, bz4 {
+public final class n32 implements vd, u32, dz4 {
     public final w32 a;
 
     public n32(w32 w32Var) {

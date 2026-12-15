@@ -1,53 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class al5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final bl5 c;
+import android.content.Context;
+import android.util.SparseArray;
+public final class al5 extends qsa {
+    public final dl5 C2;
 
-    public al5(bl5 bl5Var, boolean z, byte b) {
-        this.a = b;
-        this.c = bl5Var;
-        this.b = z;
+    public al5(dl5 dl5Var, Context context, isa isaVar, dl5 dl5Var2, zk5 zk5Var, yxb yxbVar) {
+        super(context, 0L, isaVar, 0, null, null, null, 8, 0, dl5Var2, zk5Var, 0, yxbVar, null);
+        this.C2 = dl5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        ow1 ow1Var;
-        cv cvVar;
-        byte b = this.a;
-        float f = 0.0f;
-        boolean z = this.b;
-        bl5 bl5Var = this.c;
-        switch (b) {
-            case 0:
-                if (z) {
-                    f = 1.0f;
-                }
-                bl5Var.x = f;
-                bl5Var.e.setTranslationY(f * bm.M(48.0f));
-                bl5Var.e.setPadding(0, 0, 0, (int) (bl5Var.x * bm.M(48.0f)));
-                return;
-            default:
-                if (z) {
-                    f = 1.0f;
-                }
-                bl5Var.F = f;
-                bl5Var.n.setScaleX(bm.U1(0.95f, 1.0f, f));
-                bl5Var.n.setScaleY(bm.U1(0.95f, 1.0f, bl5Var.F));
-                ss1 ss1Var = bl5Var.f;
-                if (ss1Var != null && (ow1Var = ss1Var.a) != null && (cvVar = ow1Var.a4) != null) {
-                    cvVar.setScaleX(bm.U1(1.0f, 0.95f, bl5Var.F));
-                    bl5Var.f.a.a4.setScaleY(bm.U1(1.0f, 0.95f, bl5Var.F));
-                }
-                bl5Var.h.setAlpha(bl5Var.F);
-                if (!z) {
-                    bl5Var.h.setVisibility(8);
-                    return;
-                }
-                return;
-        }
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override
+    public final String getStoriesHashtag() {
+        return this.C2.b;
+    }
+
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.C2.c;
+    }
+
+    @Override
+    public final boolean u0() {
+        return true;
+    }
+
+    @Override
+    public final void N0(SparseArray sparseArray) {
+    }
+
+    @Override
+    public final void V0(boolean z) {
+    }
+
+    @Override
+    public final void X0(float f) {
+    }
+
+    @Override
+    public final void p1(boolean z) {
     }
 }

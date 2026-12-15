@@ -1,147 +1,53 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-public final class ud9 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
-    public long g;
-    public long h;
+import java.util.Comparator;
+public final class ud9 implements Comparator {
+    public long a;
 
-    public static ud9 b(String str) {
-        if (str == null) {
-            str = "";
-        }
-        ?? obj = new Object();
-        if (str.startsWith("animated_")) {
-            try {
-                long parseLong = Long.parseLong(str.substring(9));
-                obj.g = parseLong;
-                obj.h = parseLong;
-                return obj;
-            } catch (Exception unused) {
-                obj.f = str;
-                obj.h = str.hashCode();
-                return obj;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        vd9 vd9Var = (vd9) obj;
+        vd9 vd9Var2 = (vd9) obj2;
+        if (this.a >= 0) {
+            boolean z = vd9Var.l;
+            if (z != vd9Var2.l) {
+                if (z) {
+                    return -1;
+                }
+                return 1;
             }
-        }
-        obj.f = str;
-        obj.h = str.hashCode();
-        return obj;
-    }
-
-    public static ud9 c(TLRPC.TL_availableReaction tL_availableReaction) {
-        ?? obj = new Object();
-        String str = tL_availableReaction.reaction;
-        obj.f = str;
-        obj.h = str.hashCode();
-        return obj;
-    }
-
-    public static ud9 d(TLRPC.Reaction reaction) {
-        ?? obj = new Object();
-        if (reaction instanceof TLRPC.TL_reactionPaid) {
-            obj.a = true;
-            return obj;
-        } else if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            String str = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
-            obj.f = str;
-            obj.h = str.hashCode();
-            return obj;
+            boolean z2 = vd9Var.P;
+            if (z2 != vd9Var2.P) {
+                if (z2) {
+                    return -1;
+                }
+                return 1;
+            } else if (z2 && (i3 = vd9Var.j) != (i4 = vd9Var2.j)) {
+                return i3 - i4;
+            } else {
+                i = vd9Var.a.lastDrawnPosition;
+                i2 = vd9Var2.a.lastDrawnPosition;
+            }
         } else {
-            if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-                long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
-                obj.g = j;
-                obj.h = j;
+            boolean z3 = vd9Var.l;
+            if (z3 != vd9Var2.l) {
+                if (z3) {
+                    return -1;
+                }
+                return 1;
             }
-            return obj;
-        }
-    }
-
-    public static ud9 e(TLRPC.TL_availableEffect tL_availableEffect) {
-        ?? obj = new Object();
-        boolean z = true;
-        obj.b = true;
-        long j = tL_availableEffect.id;
-        obj.c = j;
-        if (tL_availableEffect.effect_animation_id != 0) {
-            z = false;
-        }
-        obj.e = z;
-        obj.g = tL_availableEffect.effect_sticker_id;
-        obj.h = j;
-        obj.d = tL_availableEffect.premium_required;
-        obj.f = tL_availableEffect.emoticon;
-        return obj;
-    }
-
-    public final ud9 a() {
-        String V;
-        long j = this.g;
-        if (j != 0 && (V = xa7.V(qm.e(wkc.t0, j), null, null)) != null) {
-            return b(V);
-        }
-        return this;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ud9.class == obj.getClass()) {
-            ud9 ud9Var = (ud9) obj;
-            if (this.g == ud9Var.g && Objects.equals(this.f, ud9Var.f)) {
-                return true;
+            int i5 = vd9Var.i;
+            int i6 = vd9Var2.i;
+            if (i5 != i6) {
+                return i6 - i5;
             }
+            i = vd9Var.a.lastDrawnPosition;
+            i2 = vd9Var2.a.lastDrawnPosition;
         }
-        return false;
-    }
-
-    public final boolean f(TLRPC.Reaction reaction) {
-        if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            return TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f);
-        }
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || ((TLRPC.TL_reactionCustomEmoji) reaction).document_id != this.g) {
-            return false;
-        }
-        return true;
-    }
-
-    public final TLRPC.Reaction g() {
-        if (this.a) {
-            return new TLRPC.TL_reactionPaid();
-        }
-        if (this.f != null) {
-            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-            tL_reactionEmoji.emoticon = this.f;
-            return tL_reactionEmoji;
-        }
-        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
-        tL_reactionCustomEmoji.document_id = this.g;
-        return tL_reactionCustomEmoji;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.f, Long.valueOf(this.g));
-    }
-
-    public final String toString() {
-        TLRPC.Document e;
-        if (!TextUtils.isEmpty(this.f)) {
-            return this.f;
-        }
-        long j = this.g;
-        if (j != 0 && (e = qm.e(wkc.t0, j)) != null) {
-            return xa7.V(e, null, null);
-        }
-        StringBuilder sb = new StringBuilder("VisibleReaction{");
-        sb.append(this.g);
-        sb.append(", ");
-        return o40.l(sb, this.f, "}");
+        return i - i2;
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.util.Pair;
 import java.util.HashMap;
-public final class m81 implements nmc {
+public final class m81 implements umc {
     public final n81 a;
     public final Pair b;
     public final Object c;
@@ -31,7 +31,7 @@ public final class m81 implements nmc {
             }
             long currentTimeMillis = System.currentTimeMillis();
             n81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (n81Var instanceof fi7) {
+            if (n81Var instanceof ii7) {
                 n81Var.h(pair.hashCode(), currentTimeMillis);
             }
         }

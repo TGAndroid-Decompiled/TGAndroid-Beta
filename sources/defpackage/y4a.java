@@ -1,48 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class y4a extends FrameLayout implements oxb {
-    private final Path a;
-    public rm0 b;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class y4a {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public y4a(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public y4a(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(bm.M(9.0f), bm.M(9.0f), i - bm.M(9.0f), i2 - bm.M(9.0f), bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(rm0 rm0Var) {
-        this.b = rm0Var;
-        setBackground(rm0Var);
-    }
-
-    @Override
-    public final void updateColors() {
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.updateColors();
+    public static y4a a() {
+        ArrayList b = b();
+        if (b.isEmpty()) {
+            return new y4a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
         }
+        return (y4a) b.get(Utilities.j(goa.l0, b.size() - 1, 0));
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(hi6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
+                }
+                String c2 = c(hi6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(hi6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(hi6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new y4a(c, c2, c3));
+                i++;
+            }
+        }
+        return d;
+    }
+
+    public static String c(String str) {
+        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
+            return str;
+        }
+        return null;
     }
 }

@@ -1,41 +1,43 @@
 package defpackage;
-
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.List;
-public final class mba implements qmc {
+public final class mba implements Runnable {
     public final byte a;
-    public final oba b;
-    public final boolean c;
+    public final rba b;
 
-    public mba(oba obaVar, boolean z, byte b) {
+    public mba(rba rbaVar, byte b) {
         this.a = b;
-        this.b = obaVar;
-        this.c = z;
+        this.b = rbaVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        oba obaVar = this.b;
+        rba rbaVar = this.b;
         switch (b) {
             case 0:
-                List list = (List) obj;
-                ArrayList arrayList = obaVar.X1;
-                if (z) {
-                    obaVar.Y1.addAll(list);
-                }
-                if (obaVar.i2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    obaVar.d1(true, true);
-                    obaVar.Z0(true);
-                    return;
-                }
+                rbaVar.Y0(true);
+                return;
+            case 1:
+                rbaVar.d1(true, false);
+                return;
+            case 2:
+                rbaVar.T0();
+                return;
+            case 3:
+                rbaVar.d1(true, false);
+                return;
+            case 4:
+                rbaVar.d1(true, false);
+                return;
+            case 5:
+                rbaVar.d1(true, false);
+                return;
+            case 6:
+                rbaVar.V1.clear();
+                rbaVar.W1.clear();
+                rbaVar.dismiss();
                 return;
             default:
-                obaVar.U0(z, (Pair) obj);
+                rbaVar.dismiss();
                 return;
         }
     }

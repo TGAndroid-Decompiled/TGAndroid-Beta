@@ -17,13 +17,13 @@ public final class rc0 implements ValueAnimator.AnimatorUpdateListener {
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        yua yuaVar;
+        bva bvaVar;
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         xc0 xc0Var = this.d;
         xc0Var.N = floatValue;
         float U1 = bm.U1(this.a, this.b, floatValue);
-        yuaVar = ((e) xc0Var).simpleActionBar;
-        yuaVar.setTitlesAlpha(xc0Var.N);
+        bvaVar = ((e) xc0Var).simpleActionBar;
+        bvaVar.setTitlesAlpha(xc0Var.N);
         if (xc0Var.G && !this.c) {
             xc0Var.q0(false, 1.0f - xc0Var.N);
         }

@@ -1,15 +1,37 @@
 package defpackage;
-public final class xnc {
-    public final byte a;
-    public final byte b;
 
-    public xnc(int i) {
-        this.a = (byte) (i & 224);
-        this.b = (byte) (i & 31);
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+public final class xnc extends Drawable.ConstantState {
+    public int a;
+    public wnc b;
+    public ColorStateList c;
+    public PorterDuff.Mode d;
+    public boolean e;
+    public Bitmap f;
+    public ColorStateList g;
+    public PorterDuff.Mode h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public Paint l;
+
+    @Override
+    public int getChangingConfigurations() {
+        return this.a;
     }
 
-    public xnc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final Drawable newDrawable() {
+        return new znc(this);
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        return new znc(this);
     }
 }

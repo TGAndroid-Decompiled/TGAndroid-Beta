@@ -1,37 +1,87 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class hoc implements Runnable {
-    public final byte a = 0;
-    public final VideoCapturerDevice b;
-    public final long c;
-    public final int d;
+import android.os.Parcel;
+import android.util.SparseIntArray;
+public final class hoc extends goc {
+    public final SparseIntArray d;
+    public final Parcel e;
+    public final int f;
+    public final int g;
+    public final String h;
+    public int i;
+    public int j;
+    public int k;
 
-    public hoc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    public hoc(Parcel parcel) {
+        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new lva(0), new lva(0), new lva(0));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
-                return;
-            default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
-                return;
+    public final hoc a() {
+        Parcel parcel = this.e;
+        int dataPosition = parcel.dataPosition();
+        int i = this.j;
+        if (i == this.f) {
+            i = this.g;
+        }
+        return new hoc(parcel, dataPosition, i, o40.l(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
+    }
+
+    @Override
+    public final boolean e(int i) {
+        while (true) {
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i2 < this.g) {
+                if (i3 != i) {
+                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
+                        int i4 = this.j;
+                        Parcel parcel = this.e;
+                        parcel.setDataPosition(i4);
+                        int readInt = parcel.readInt();
+                        this.k = parcel.readInt();
+                        this.j += readInt;
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return true;
+                }
+            } else if (i3 == i) {
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 
-    public hoc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+    @Override
+    public final void i(int i) {
+        int i2 = this.i;
+        SparseIntArray sparseIntArray = this.d;
+        Parcel parcel = this.e;
+        if (i2 >= 0) {
+            int i3 = sparseIntArray.get(i2);
+            int dataPosition = parcel.dataPosition();
+            parcel.setDataPosition(i3);
+            parcel.writeInt(dataPosition - i3);
+            parcel.setDataPosition(dataPosition);
+        }
+        this.i = i;
+        sparseIntArray.put(i, parcel.dataPosition());
+        parcel.writeInt(0);
+        parcel.writeInt(i);
+    }
+
+    public hoc(Parcel parcel, int i, int i2, String str, pt ptVar, pt ptVar2, pt ptVar3) {
+        super(ptVar, ptVar2, ptVar3);
+        this.d = new SparseIntArray();
+        this.i = -1;
+        this.k = -1;
+        this.e = parcel;
+        this.f = i;
+        this.g = i2;
+        this.j = i;
+        this.h = str;
     }
 }

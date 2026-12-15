@@ -1,31 +1,22 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class ajc implements View.OnClickListener {
+import java.util.ArrayList;
+public final class ajc implements xmc {
     public final byte a;
-    public final UndoView b;
-
-    public ajc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
-    }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
+    public final void a(Object obj) {
+        switch (this.a) {
             case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    return;
-                }
+                ArrayList arrayList = (ArrayList) obj;
                 return;
             default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
+                View view = (View) obj;
+                if (view instanceof qac) {
+                    ((qac) view).a(true);
+                    return;
+                }
                 return;
         }
     }

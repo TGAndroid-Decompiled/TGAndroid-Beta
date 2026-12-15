@@ -35,33 +35,33 @@ public final class yi1 extends View {
         paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a(xi7 xi7Var) {
+    public final void a(aj7 aj7Var) {
         boolean o;
         boolean z;
-        rxb rxbVar = this.x.a;
-        if (rxbVar != null) {
-            o = rxbVar.a();
+        yxb yxbVar = this.x.a;
+        if (yxbVar != null) {
+            o = yxbVar.a();
         } else {
-            o = vxb.I.o();
+            o = cyb.I.o();
         }
         boolean z2 = false;
         Paint paint = this.c;
         Paint paint2 = this.b;
-        if (o && xi7Var.g() != xi7Var.f() && xi7Var.i() == xi7Var.f()) {
-            paint2.setColor(xi7Var.e(1, rxbVar));
-            paint.setColor(xi7Var.e(0, rxbVar));
+        if (o && aj7Var.g() != aj7Var.f() && aj7Var.i() == aj7Var.f()) {
+            paint2.setColor(aj7Var.e(1, yxbVar));
+            paint.setColor(aj7Var.e(0, yxbVar));
         } else {
-            paint2.setColor(xi7Var.e(0, rxbVar));
-            paint.setColor(xi7Var.e(1, rxbVar));
+            paint2.setColor(aj7Var.e(0, yxbVar));
+            paint.setColor(aj7Var.e(1, yxbVar));
         }
-        this.d.setColor(xi7Var.e(2, rxbVar));
-        if (xi7Var.g() != xi7Var.f()) {
+        this.d.setColor(aj7Var.e(2, yxbVar));
+        if (aj7Var.g() != aj7Var.f()) {
             z = true;
         } else {
             z = false;
         }
         this.h = z;
-        if (xi7Var.i() != xi7Var.f()) {
+        if (aj7Var.i() != aj7Var.f()) {
             z2 = true;
         }
         this.n = z2;

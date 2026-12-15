@@ -1,20 +1,20 @@
 package defpackage;
 public final class br1 extends o8 {
-    public final gd9 p;
+    public final jd9 p;
     public final gw1 q;
 
-    public br1(gw1 gw1Var, ug1 ug1Var, gd9 gd9Var) {
+    public br1(gw1 gw1Var, ug1 ug1Var, jd9 jd9Var) {
         super(ug1Var, -2, -2);
         this.q = gw1Var;
-        this.p = gd9Var;
+        this.p = jd9Var;
     }
 
     @Override
     public final void d(boolean z) {
         super.d(z);
-        gd9 gd9Var = this.p;
-        if (gd9Var != null) {
-            gd9Var.a(z);
+        jd9 jd9Var = this.p;
+        if (jd9Var != null) {
+            jd9Var.a(z);
         }
     }
 

@@ -1,19 +1,5 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ufd extends afd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            ffd.b(parcel);
-            b((Bundle) ffd.a(parcel));
-            return true;
-        }
-        return false;
-    }
-
-    public abstract void b(Bundle bundle);
+import android.os.IInterface;
+public interface ufd extends IInterface {
 }

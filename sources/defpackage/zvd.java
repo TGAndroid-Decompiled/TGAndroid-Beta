@@ -1,38 +1,87 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class zvd {
-    public static final int a = 0;
+import com.google.android.gms.cast.MediaTrack;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.vision.face.internal.client.FaceParcel;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+public final class zvd implements Parcelable.Creator {
+    public final byte a;
 
-    static {
-        zvd.class.getClassLoader();
+    public zvd(byte b) {
+        this.a = b;
     }
 
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(ms9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zvd.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new tvd[i];
+            case 1:
+                return new nz6[i];
+            case 2:
+                return new jk2[i];
+            case 3:
+                return new xk5[i];
+            case 4:
+                return new nkd[i];
+            case 5:
+                return new CommonWalletObject[i];
+            case 6:
+                return new ns2[i];
+            case 7:
+                return new h60[i];
+            case 8:
+                return new ea[i];
+            case 9:
+                return new pz6[i];
+            case 10:
+                return new txd[i];
+            case 11:
+                return new rz6[i];
+            case 12:
+                return new h07[i];
+            case 13:
+                return new jyd[i];
+            case 14:
+                return new i07[i];
+            case 15:
+                return new j07[i];
+            case 16:
+                return new n67[i];
+            case 17:
+                return new MediaTrack[i];
+            case 18:
+                return new kwd[i];
+            case 19:
+                return new l84[i];
+            case 20:
+                return new xf0[i];
+            case 21:
+                return new FaceParcel[i];
+            case 22:
+                return new l56[i];
+            case 23:
+                return new ConnectionConfiguration[i];
+            case 24:
+                return new wwd[i];
+            case 25:
+                return new Scope[i];
+            case 26:
+                return new g60[i];
+            case 27:
+                return new vs[i];
+            case 28:
+                return new b4e[i];
+            default:
+                return new DataItemAssetParcelable[i];
         }
     }
 }

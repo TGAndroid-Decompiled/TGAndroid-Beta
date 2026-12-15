@@ -1,83 +1,36 @@
 package defpackage;
+public class tsb {
+    public int a;
+    public int b;
+    public int c;
 
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class tsb extends ia4 {
-    public final Rect o;
-    public final vsb p;
-
-    public tsb(vsb vsbVar, vsb vsbVar2) {
-        super(vsbVar2);
-        this.p = vsbVar;
-        this.o = new Rect();
+    public tsb() {
+        c();
     }
 
-    @Override
-    public final int g(float f, float f2) {
-        int i;
-        vsb vsbVar = this.p;
-        int childCount = vsbVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            osb e = vsbVar.e(i2);
-            int i3 = e.k;
-            if (i3 > 0 && (i = e.l) > 0) {
-                int i4 = e.p;
-                if (f >= i4 && f < i4 + i3) {
-                    int i5 = e.q;
-                    if (f2 >= i5 && f2 < i5 + i) {
-                        return i2;
-                    }
-                }
-            }
-        }
-        return Integer.MIN_VALUE;
+    public int a(ctb ctbVar, vsb vsbVar, osb osbVar, int i, boolean z) {
+        return this.a - osbVar.a(vsbVar, i);
     }
 
-    @Override
-    public final void h(ArrayList arrayList) {
-        vsb vsbVar = this.p;
-        int childCount = vsbVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            osb e = vsbVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
     }
 
-    @Override
-    public final void l(int i, v4 v4Var) {
-        String str;
-        Rect rect = this.o;
-        if (i >= 0) {
-            vsb vsbVar = this.p;
-            if (i < vsbVar.getChildCount()) {
-                osb e = vsbVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                nsb nsbVar = e.b;
-                if (nsbVar != null) {
-                    str = nsbVar.getText();
-                } else {
-                    str = null;
-                }
-                v4Var.o((str == null || str.length() == 0) ? " " : " ");
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell != null && pagetablecell.header) {
-                    v4Var.k(true);
-                    return;
-                }
-                return;
+    public void c() {
+        this.a = Integer.MIN_VALUE;
+        this.b = Integer.MIN_VALUE;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            osb osbVar = ctb.U;
+            if ((i & 2) != 0) {
+                return 100000;
             }
         }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
+        return this.a + this.b;
     }
 }

@@ -1,31 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class n0d extends l1d {
-    public final z0d m0;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class n0d implements TextWatcher {
+    public final String[] a;
+    public final xxc b;
+    public final Runnable[] c;
+    public final kl0 d;
 
-    public n0d(z0d z0dVar, Context context) {
-        super(context);
-        this.m0 = z0dVar;
+    public n0d(String[] strArr, xxc xxcVar, Runnable[] runnableArr, kl0 kl0Var) {
+        this.a = strArr;
+        this.b = xxcVar;
+        this.c = runnableArr;
+        this.d = kl0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        z0d z0dVar = this.m0;
-        if (z0dVar.r > 0 && getMeasuredHeight() > z0dVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, z0dVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+    public final void afterTextChanged(Editable editable) {
+        this.a[0] = editable.toString();
+        this.b.run();
+        Runnable[] runnableArr = this.c;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+            runnableArr[0] = null;
         }
+        kl0 kl0Var = this.d;
+        bm.r(kl0Var);
+        bm.g3(kl0Var, 1000L);
     }
 
     @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        z0d z0dVar = this.m0;
-        z0dVar.d1(z0dVar.F0);
-        z0dVar.e1(fArr);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

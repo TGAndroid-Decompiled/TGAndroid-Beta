@@ -1,20 +1,28 @@
 package defpackage;
 
 import android.app.Activity;
-public final class x5a extends ll5 {
-    public final ul3 f0;
+import java.util.ArrayList;
+public final class x5a extends fn3 {
+    public final vl3 l0;
 
-    public x5a(ul3 ul3Var, ag9 ag9Var, Activity activity, int i) {
-        super(ag9Var, activity, i);
-        this.f0 = ul3Var;
+    public x5a(vl3 vl3Var, dg9 dg9Var, Activity activity, int i, int i2) {
+        super(dg9Var, activity, i, i2, false, null);
+        this.l0 = vl3Var;
     }
 
     @Override
     public final void O(boolean z) {
+        boolean z2;
+        ArrayList arrayList;
         super.O(z);
-        t5a t5aVar = this.f0.v0;
-        t5aVar.e(false, z);
-        t5aVar.d.setText(fi6.M0(2131747813, null));
-        t5aVar.e.setVisibility(8);
+        w5a w5aVar = this.l0.o0;
+        if (!this.c0 && !this.d0 && (arrayList = this.W) != null && arrayList.isEmpty()) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        w5aVar.e(z2, z);
+        w5aVar.d.setText(hi6.M0(2131747813, null));
+        w5aVar.e.setVisibility(8);
     }
 }

@@ -1,35 +1,73 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class sk9 {
-    public final fs4 a;
-    public final wu5 b;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class sk9 {
+    public final double a;
+    public final double b;
     public final long c;
-    public final List d;
-    public final mb9 e;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final ofc h;
+    public final qq4 i;
+    public int j;
+    public long k;
 
-    public sk9(fs4 fs4Var, wu5 wu5Var, i8a i8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        a7f.f(!wu5Var.isEmpty());
-        this.a = fs4Var;
-        this.b = wu5.q(wu5Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = i8aVar.b(this);
-        long j = i8aVar.c;
-        long j2 = i8aVar.b;
-        String str = gmc.a;
-        this.c = gmc.b0(j, 1000000L, j2, RoundingMode.DOWN);
+    public sk9(ofc ofcVar, nka nkaVar, qq4 qq4Var) {
+        double d = nkaVar.d;
+        double d2 = nkaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = nkaVar.f * 1000;
+        this.h = ofcVar;
+        this.i = qq4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    public String a() {
-        return null;
+    public final int a() {
+        int max;
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
+        }
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        if (size == this.e) {
+            max = Math.min(100, i + currentTimeMillis);
+        } else {
+            max = Math.max(0, i - currentTimeMillis);
+        }
+        if (this.j != max) {
+            this.j = max;
+            this.k = System.currentTimeMillis();
+        }
+        return max;
     }
 
-    public abstract e93 b();
-
-    public mb9 d() {
-        return null;
+    public final void b(m90 m90Var, TaskCompletionSource taskCompletionSource) {
+        boolean z;
+        String str = "Sending report through Google DataTransport: " + m90Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        if (SystemClock.elapsedRealtime() - this.d < 2000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h.a(new ya0(null, m90Var.a, mv8.c, null), new ug(this, taskCompletionSource, z, m90Var, (byte) 6));
     }
 }

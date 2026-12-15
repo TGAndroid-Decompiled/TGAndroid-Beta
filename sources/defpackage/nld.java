@@ -1,48 +1,76 @@
 package defpackage;
-public final class nld implements qmd {
-    public final byte a;
 
-    public nld(int i) {
-        this.a = i;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.text.TextUtils;
+public final class nld extends y55 {
+    public final Context F;
+    public final byte G;
+    public final String H;
+    public final boolean I;
+    public final boolean J;
+
+    public nld(int i, gh4 gh4Var, f65 f65Var, g65 g65Var, Context context, Looper looper) {
+        super(4, gh4Var, f65Var, g65Var, context, looper);
+        this.F = context;
+        this.G = i;
+        this.H = null;
+        this.I = true;
+        this.J = true;
     }
 
-    @Override
-    public final Class annotationType() {
-        return qmd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof qmd) {
-                qmd qmdVar = (qmd) obj;
-                if (this.a == qmdVar.zza() && imd.a.equals(qmdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final Bundle B() {
+        String packageName = this.F.getPackageName();
+        Bundle bundle = new Bundle();
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
+        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
+        bundle.putString("androidPackageName", packageName);
+        String str = this.H;
+        if (!TextUtils.isEmpty(str)) {
+            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
         }
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
+        return bundle;
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
+        if (queryLocalInterface instanceof msf) {
+            return (msf) queryLocalInterface;
+        }
+        return new msf(iBinder);
+    }
+
+    @Override
+    public final xb4[] f() {
+        return d0e.b;
+    }
+
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.wallet.internal.IOwService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.wallet.service.BIND";
+    }
+
+    @Override
+    public final boolean x() {
         return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (imd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + imd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final imd zzb() {
-        return imd.a;
     }
 }

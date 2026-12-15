@@ -1,3 +1,3 @@
 package defpackage;
-public final class wrb extends b83 {
+public interface wrb {
 }

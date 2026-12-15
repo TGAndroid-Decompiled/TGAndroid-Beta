@@ -1,70 +1,35 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import java.math.BigDecimal;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class gx1 implements InputFilter {
+public final class gx1 implements Runnable {
     public final byte a;
+    public final ChatActivityEnterView b;
+    public final um5 c;
 
-    public gx1(byte b) {
+    public gx1(ChatActivityEnterView chatActivityEnterView, um5 um5Var, byte b) {
         this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = um5Var;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        StringBuilder sb = null;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        um5 um5Var = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
             case 0:
-                int i5 = ChatActivityEnterView.U7;
-                for (int i6 = i; i6 < i2; i6++) {
-                    char charAt = charSequence.charAt(i6);
-                    if (charAt == '\n' || charAt == '\r') {
-                        sb = new StringBuilder(i2 - i);
-                        while (i < i2) {
-                            char charAt2 = charSequence.charAt(i);
-                            if (charAt2 != '\n' && charAt2 != '\r') {
-                                sb.append(charAt2);
-                            }
-                            i++;
-                        }
-                        return sb;
-                    }
+                int i = ChatActivityEnterView.U7;
+                bm.E2(um5Var);
+                if (chatActivityEnterView.F6 == um5Var) {
+                    chatActivityEnterView.F6 = null;
+                    return;
                 }
-                return sb;
+                return;
             default:
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(spanned.subSequence(0, i3).toString());
-                sb2.append((Object) charSequence.subSequence(i, i2));
-                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
-                String sb3 = sb2.toString();
-                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
-                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (z4d.m0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
-                    return spanned.subSequence(i3, i4);
-                }
-                if (i == i2) {
-                    return null;
-                }
-                boolean z = false;
-                for (int i7 = 0; i7 < sb3.length(); i7++) {
-                    char charAt3 = sb3.charAt(i7);
-                    if (charAt3 == '.' || charAt3 == ',') {
-                        if (z) {
-                            return spanned.subSequence(i3, i4);
-                        }
-                        z = true;
-                    }
-                }
-                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
-                    return "0" + ((Object) charSequence.subSequence(i, i2));
-                } else if (!sb3.startsWith("00")) {
-                    return null;
-                } else {
-                    return spanned.subSequence(i3, i4);
-                }
+                int i2 = ChatActivityEnterView.U7;
+                chatActivityEnterView.removeView(um5Var);
+                return;
         }
     }
 }

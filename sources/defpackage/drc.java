@@ -1,12 +1,14 @@
 package defpackage;
 
 import android.view.View;
-public abstract class drc {
-    public static int a(View view) {
-        return view.getImportantForAutofill();
-    }
+public interface drc {
+    View C1(int i);
 
-    public static void b(View view, int i) {
-        view.setImportantForAutofill(i);
-    }
+    int L(View view);
+
+    int O0();
+
+    int U1(View view);
+
+    int h0();
 }

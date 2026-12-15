@@ -1,3 +1,3 @@
 package defpackage;
-public final class ws8 extends vy4 {
+public final class ws8 extends xy4 {
 }

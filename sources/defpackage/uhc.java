@@ -1,154 +1,213 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.graphics.fonts.Font;
-import android.graphics.fonts.FontFamily;
-import android.graphics.fonts.FontStyle;
-import android.os.ParcelFileDescriptor;
-import android.util.Log;
-import java.io.IOException;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
+import android.text.style.UnderlineSpan;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
-public final class uhc extends wcf {
-    public static Font f(FontFamily fontFamily, int i) {
-        int i2;
-        int i3;
-        if ((i & 1) != 0) {
-            i2 = 700;
-        } else {
-            i2 = 400;
-        }
-        if ((i & 2) != 0) {
-            i3 = 1;
-        } else {
-            i3 = 0;
-        }
-        FontStyle fontStyle = new FontStyle(i2, i3);
-        Font font = fontFamily.getFont(0);
-        int h = h(fontStyle, font.getStyle());
-        for (int i4 = 1; i4 < fontFamily.getSize(); i4++) {
-            Font font2 = fontFamily.getFont(i4);
-            int h2 = h(fontStyle, font2.getStyle());
-            if (h2 < h) {
-                font = font2;
-                h = h2;
-            }
-        }
-        return font;
-    }
+public final class uhc implements tob {
+    public final s68 a = new s68();
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final String e;
+    public final float f;
+    public final int h;
 
-    public static FontFamily g(bs4[] bs4VarArr, ContentResolver contentResolver) {
-        ParcelFileDescriptor openFileDescriptor;
-        FontFamily.Builder builder = null;
-        for (bs4 bs4Var : bs4VarArr) {
-            try {
-                openFileDescriptor = contentResolver.openFileDescriptor(bs4Var.a, "r", null);
-            } catch (IOException e) {
-                Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            }
-            if (openFileDescriptor == null) {
-                if (openFileDescriptor == null) {
-                }
+    public uhc(List list) {
+        if (list.size() == 1 && (((byte[]) list.get(0)).length == 48 || ((byte[]) list.get(0)).length == 53)) {
+            byte[] bArr = (byte[]) list.get(0);
+            this.c = bArr[24];
+            this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
+            this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
+            int i = bArr[25] * 20;
+            this.h = i;
+            boolean z = (bArr[0] & 32) != 0;
+            this.b = z;
+            if (z) {
+                this.f = nmc.h((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
+                return;
             } else {
-                Font build = new Font.Builder(openFileDescriptor).setWeight(bs4Var.c).setSlant(bs4Var.d ? 1 : 0).setTtcIndex(bs4Var.b).build();
-                if (builder == null) {
-                    builder = new FontFamily.Builder(build);
+                this.f = 0.85f;
+                return;
+            }
+        }
+        this.c = 0;
+        this.d = -1;
+        this.e = "sans-serif";
+        this.b = false;
+        this.f = 0.85f;
+        this.h = -1;
+    }
+
+    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+        if (i != i2) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & 255) << 24) | (i >>> 8)), i3, i4, i5 | 33);
+        }
+    }
+
+    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
+        boolean z;
+        boolean z2;
+        if (i != i2) {
+            int i6 = i5 | 33;
+            if ((i & 1) != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((i & 2) != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z) {
+                if (z2) {
+                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
                 } else {
-                    builder.addFont(build);
+                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
                 }
+            } else if (z2) {
+                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
             }
-            openFileDescriptor.close();
+            if ((i & 4) != 0) {
+                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
+            } else if (!z && !z2) {
+                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
+            }
         }
-        if (builder == null) {
-            return null;
-        }
-        return builder.build();
     }
 
-    public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
-        int i;
-        int abs = Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100;
-        if (fontStyle.getSlant() == fontStyle2.getSlant()) {
-            i = 0;
+    @Override
+    public final job j(int i, int i2, byte[] bArr) {
+        return ps9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void m(byte[] bArr, int i, int i2, sob sobVar, ew2 ew2Var) {
+        boolean z;
+        String y;
+        int i3;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        int i4;
+        s68 s68Var = this.a;
+        s68Var.L(i + i2, bArr);
+        s68Var.N(i);
+        int i5 = 1;
+        int i6 = 0;
+        int i7 = 2;
+        if (s68Var.a() >= 2) {
+            z = true;
         } else {
-            i = 2;
+            z = false;
         }
-        return abs + i;
-    }
-
-    @Override
-    public final Typeface a(Context context, xr4 xr4Var, Resources resources, int i) {
-        yr4[] yr4VarArr;
-        try {
-            FontFamily.Builder builder = null;
-            for (yr4 yr4Var : xr4Var.a) {
-                try {
-                    Font build = new Font.Builder(resources, yr4Var.f).setWeight(yr4Var.b).setSlant(yr4Var.c ? 1 : 0).setTtcIndex(yr4Var.e).setFontVariationSettings(yr4Var.d).build();
-                    if (builder == null) {
-                        builder = new FontFamily.Builder(build);
+        k7f.f(z);
+        int H = s68Var.H();
+        if (H == 0) {
+            y = "";
+        } else {
+            int i8 = s68Var.b;
+            Charset J = s68Var.J();
+            int i9 = H - (s68Var.b - i8);
+            if (J == null) {
+                J = StandardCharsets.UTF_8;
+            }
+            y = s68Var.y(i9, J);
+        }
+        if (y.isEmpty()) {
+            wu5 wu5Var = yu5.b;
+            ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, ii9.e));
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
+        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
+        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
+        int length = spannableStringBuilder.length();
+        String str = this.e;
+        if (str != "sans-serif") {
+            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
+        }
+        float f = this.f;
+        while (s68Var.a() >= 8) {
+            int i10 = s68Var.b;
+            int m = s68Var.m();
+            int m2 = s68Var.m();
+            if (m2 == 1937013100) {
+                if (s68Var.a() >= i7) {
+                    z3 = i5;
+                } else {
+                    z3 = i6;
+                }
+                k7f.f(z3);
+                int H2 = s68Var.H();
+                int i11 = i6;
+                while (i11 < H2) {
+                    if (s68Var.a() >= 12) {
+                        z4 = i5;
                     } else {
-                        builder.addFont(build);
+                        z4 = i6;
                     }
-                } catch (IOException unused) {
+                    k7f.f(z4);
+                    int H3 = s68Var.H();
+                    int H4 = s68Var.H();
+                    s68Var.O(i7);
+                    int i12 = i11;
+                    int A = s68Var.A();
+                    s68Var.O(i5);
+                    int m3 = s68Var.m();
+                    if (H4 > spannableStringBuilder.length()) {
+                        StringBuilder l = ps9.l(H4, "Truncating styl end (", ") to cueText.length() (");
+                        l.append(spannableStringBuilder.length());
+                        l.append(").");
+                        jqd.f("Tx3gParser", l.toString());
+                        H4 = spannableStringBuilder.length();
+                    }
+                    if (H3 >= H4) {
+                        jqd.f("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
+                        i4 = i12;
+                    } else {
+                        i4 = i12;
+                        int i13 = H4;
+                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
+                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
+                    }
+                    i11 = i4 + 1;
+                    i5 = 1;
+                    i6 = 0;
+                    i7 = 2;
                 }
-            }
-            if (builder == null) {
-                return null;
-            }
-            FontFamily build2 = builder.build();
-            return new Typeface.CustomFallbackBuilder(build2).setStyle(f(build2, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
-        }
-    }
-
-    @Override
-    public final Typeface b(Context context, bs4[] bs4VarArr, int i) {
-        try {
-            FontFamily g = g(bs4VarArr, context.getContentResolver());
-            if (g == null) {
-                return null;
-            }
-            return new Typeface.CustomFallbackBuilder(g).setStyle(f(g, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
-        }
-    }
-
-    @Override
-    public final Typeface c(Context context, List list, int i) {
-        ContentResolver contentResolver = context.getContentResolver();
-        try {
-            FontFamily g = g((bs4[]) list.get(0), contentResolver);
-            if (g == null) {
-                return null;
-            }
-            Typeface.CustomFallbackBuilder customFallbackBuilder = new Typeface.CustomFallbackBuilder(g);
-            for (int i2 = 1; i2 < list.size(); i2++) {
-                FontFamily g2 = g((bs4[]) list.get(i2), contentResolver);
-                if (g2 != null) {
-                    customFallbackBuilder.addCustomFallback(g2);
+                i3 = i7;
+            } else if (m2 == 1952608120 && this.b) {
+                i3 = 2;
+                if (s68Var.a() >= 2) {
+                    z2 = true;
+                } else {
+                    z2 = false;
                 }
+                k7f.f(z2);
+                f = nmc.h(s68Var.H() / this.h, 0.0f, 0.95f);
+            } else {
+                i3 = 2;
             }
-            return customFallbackBuilder.setStyle(f(g, i).getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
+            s68Var.N(i10 + m);
+            i7 = i3;
+            i5 = 1;
+            i6 = 0;
         }
+        ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, yu5.u(new h73(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0))));
     }
 
     @Override
-    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        try {
-            Font build = new Font.Builder(resources, i).build();
-            return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(build).build()).setStyle(build.getStyle()).build();
-        } catch (Exception e) {
-            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
-            return null;
-        }
+    public final int p() {
+        return 2;
+    }
+
+    @Override
+    public final void reset() {
     }
 }

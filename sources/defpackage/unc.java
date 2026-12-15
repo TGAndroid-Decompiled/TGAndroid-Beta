@@ -1,8 +1,10 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
 public abstract class unc {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+    public boolean a() {
+        return false;
+    }
+
+    public boolean b(int[] iArr) {
+        return false;
+    }
 }

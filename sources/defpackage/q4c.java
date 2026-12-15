@@ -1,16 +1,17 @@
 package defpackage;
-public enum q4c extends t6c {
+public enum q4c extends a7c {
     public q4c() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("RawtextEndTagOpen", 14);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        if (ul1Var.m('-')) {
-            d4cVar.f('-');
-            d4cVar.a(t6c.N);
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            k4cVar.d(false);
+            k4cVar.c = a7c.F;
             return;
         }
-        d4cVar.c = t6c.f;
+        k4cVar.h("</");
+        k4cVar.c = a7c.e;
     }
 }

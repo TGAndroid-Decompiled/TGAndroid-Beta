@@ -1,32 +1,100 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
-public final class wb4 extends AnimatorListenerAdapter {
-    public final yb4 a;
+import android.app.Activity;
+import android.app.Application;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayDeque;
+public final class wb4 implements Application.ActivityLifecycleCallbacks {
+    public final ArrayDeque a = new ArrayDeque(10);
 
-    public wb4(yb4 yb4Var) {
-        this.a = yb4Var;
+    public final void a(Intent intent) {
+        boolean equals;
+        ArrayDeque arrayDeque = this.a;
+        Bundle bundle = null;
+        try {
+            Bundle extras = intent.getExtras();
+            if (extras != null) {
+                String string = extras.getString("google.message_id");
+                if (string == null) {
+                    string = extras.getString("message_id");
+                }
+                if (!TextUtils.isEmpty(string)) {
+                    if (!arrayDeque.contains(string)) {
+                        arrayDeque.add(string);
+                    } else {
+                        return;
+                    }
+                }
+                bundle = extras.getBundle("gcm.n.analytics_data");
+            }
+        } catch (RuntimeException e) {
+            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
+        }
+        if (bundle == null) {
+            equals = false;
+        } else {
+            equals = "1".equals(bundle.getString("google.c.a.e"));
+        }
+        if (equals) {
+            if (bundle != null) {
+                if ("1".equals(bundle.getString("google.c.a.tc"))) {
+                    if (im4.c().b(lk.class) == null) {
+                        if (Log.isLoggable("FirebaseMessaging", 3)) {
+                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
+                        }
+                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
+                    } else {
+                        nfc.e();
+                        return;
+                    }
+                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
+                }
+            }
+            b5f.c("_no", bundle);
+        }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        yb4 yb4Var = this.a;
-        ft8 ft8Var = yb4Var.n;
-        TextView textView = yb4Var.h;
-        w49 w49Var = yb4Var.f;
-        if (yb4Var.x) {
-            w49Var.setVisibility(4);
-            textView.setVisibility(4);
-            ft8Var.setVisibility(0);
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        Intent intent = activity.getIntent();
+        if (intent == null) {
             return;
         }
-        if (yb4Var.w) {
-            w49Var.setVisibility(4);
+        if (Build.VERSION.SDK_INT <= 25) {
+            new Handler(Looper.getMainLooper()).post(new z24(this, intent, (byte) 12));
         } else {
-            textView.setVisibility(4);
+            a(intent);
         }
-        ft8Var.setVisibility(8);
+    }
+
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

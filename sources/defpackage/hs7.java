@@ -1,45 +1,39 @@
 package defpackage;
-public final class hs7 implements Runnable {
-    public final byte a;
-    public final jt7 b;
-    public final int c;
 
-    public hs7(jt7 jt7Var, int i, byte b) {
-        this.a = b;
-        this.b = jt7Var;
-        this.c = i;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class hs7 extends fw5 {
+    public static final Pattern e = Pattern.compile(" *$");
+
+    @Override
+    public final rp6 b() {
+        int i;
+        this.d++;
+        rp6 rp6Var = (rp6) this.b.d;
+        if (rp6Var instanceof uub) {
+            uub uubVar = (uub) rp6Var;
+            if (uubVar.g.endsWith(" ")) {
+                String str = uubVar.g;
+                Matcher matcher = e.matcher(str);
+                if (matcher.find()) {
+                    i = matcher.end() - matcher.start();
+                } else {
+                    i = 0;
+                }
+                if (i > 0) {
+                    uubVar.g = zu2.l(i, 0, str);
+                }
+                if (i >= 2) {
+                    return new p54((byte) 1);
+                }
+                return new p54((byte) 2);
+            }
+        }
+        return new p54((byte) 2);
     }
 
     @Override
-    public final void run() {
-        et7 et7Var;
-        byte b = this.a;
-        int i = this.c;
-        jt7 jt7Var = this.b;
-        switch (b) {
-            case 0:
-                jt7Var.X1(i);
-                return;
-            case 1:
-                if (!jt7Var.h && (et7Var = jt7Var.b[i].g) != null) {
-                    et7Var.post(new hs7(jt7Var, i, (byte) 2));
-                    return;
-                }
-                return;
-            case 2:
-                jt7Var.C1(i);
-                return;
-            case 3:
-                jt7Var.E1(i);
-                jt7Var.C1(i);
-                jt7Var.X1(i);
-                return;
-            default:
-                jt7Var.E1(i);
-                jt7Var.C1(i);
-                jt7Var.f2();
-                jt7Var.c2(i, false);
-                return;
-        }
+    public final char c() {
+        return '\n';
     }
 }

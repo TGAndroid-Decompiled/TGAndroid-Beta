@@ -1,133 +1,78 @@
 package defpackage;
 
-import java.nio.ByteOrder;
-import java.util.Collections;
-public final class bo4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final long j;
-    public final r37 k;
-    public final hm7 l;
+import java.util.List;
+public final class bo4 implements bb4 {
+    public db4 f;
+    public dcc g;
+    public km7 i;
+    public do4 j;
+    public int k;
+    public int l;
+    public ao4 m;
+    public int n;
+    public long o;
+    public final byte[] a = new byte[42];
+    public final s68 b = new s68(0, new byte[32768]);
+    public final boolean c = false;
+    public final boolean d = false;
+    public final e31 e = new Object();
+    public byte h = 0;
 
-    public bo4(int i, byte[] bArr) {
-        nf1 nf1Var = new nf1(bArr.length, bArr);
-        nf1Var.l(i << 3);
-        this.a = nf1Var.f(16);
-        this.b = nf1Var.f(16);
-        this.c = nf1Var.f(24);
-        this.d = nf1Var.f(24);
-        int f = nf1Var.f(20);
-        this.e = f;
-        this.f = d(f);
-        this.g = nf1Var.f(3) + 1;
-        int f2 = nf1Var.f(5) + 1;
-        this.h = f2;
-        this.i = a(f2);
-        this.j = nf1Var.h(36);
-        this.k = null;
-        this.l = null;
+    @Override
+    public final int b(defpackage.cb4 r32, defpackage.e31 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bo4.b(cb4, e31):int");
     }
 
-    public static int a(int i) {
-        if (i != 8) {
-            if (i != 12) {
-                if (i != 16) {
-                    if (i != 20) {
-                        if (i != 24) {
-                            if (i != 32) {
-                                return -1;
-                            }
-                            return 7;
-                        }
-                        return 6;
-                    }
-                    return 5;
-                }
-                return 4;
-            }
-            return 2;
+    @Override
+    public final boolean c(cb4 cb4Var) {
+        yd3 yd3Var = (yd3) cb4Var;
+        axe.a(yd3Var, false, false);
+        s68 s68Var = new s68(4);
+        yd3Var.f(s68Var.a, 0, 4, false);
+        if (s68Var.C() != 1716281667) {
+            return false;
         }
-        return 1;
+        return true;
     }
 
-    public static int d(int i) {
-        switch (i) {
-            case 8000:
-                return 4;
-            case 16000:
-                return 5;
-            case 22050:
-                return 6;
-            case 24000:
-                return 7;
-            case 32000:
-                return 8;
-            case 44100:
-                return 9;
-            case 48000:
-                return 10;
-            case 88200:
-                return 1;
-            case 96000:
-                return 11;
-            case 176400:
-                return 2;
-            case 192000:
-                return 3;
-            default:
-                return -1;
-        }
-    }
-
-    public final long b() {
-        long j = this.j;
+    @Override
+    public final void d(long j, long j2) {
+        long j3 = 0;
         if (j == 0) {
-            return -9223372036854775807L;
+            this.h = (byte) 0;
+        } else {
+            ao4 ao4Var = this.m;
+            if (ao4Var != null) {
+                ao4Var.d(j2);
+            }
         }
-        return (j * 1000000) / this.e;
+        if (j2 != 0) {
+            j3 = -1;
+        }
+        this.o = j3;
+        this.n = 0;
+        this.b.K(0);
     }
 
-    public final fs4 c(byte[] bArr, hm7 hm7Var) {
-        bArr[4] = Byte.MIN_VALUE;
-        int i = this.d;
-        if (i <= 0) {
-            i = -1;
-        }
-        hm7 hm7Var2 = this.l;
-        if (hm7Var2 != null) {
-            hm7Var = hm7Var2.b(hm7Var);
-        }
-        es4 es4Var = new es4();
-        es4Var.s = qm7.n("audio/flac");
-        es4Var.t = i;
-        es4Var.M = this.g;
-        es4Var.O = this.e;
-        String str = gmc.a;
-        es4Var.P = gmc.F(this.h, ByteOrder.LITTLE_ENDIAN);
-        es4Var.v = Collections.singletonList(bArr);
-        es4Var.l = hm7Var;
-        return new fs4(es4Var);
+    @Override
+    public final List e() {
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
     }
 
-    public bo4(int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, r37 r37Var, hm7 hm7Var) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = d(i5);
-        this.g = i6;
-        this.h = i7;
-        this.i = a(i7);
-        this.j = j;
-        this.k = r37Var;
-        this.l = hm7Var;
+    @Override
+    public final void f(db4 db4Var) {
+        this.f = db4Var;
+        this.g = db4Var.m0(0, 1);
+        db4Var.C();
+    }
+
+    @Override
+    public final bb4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

@@ -14,7 +14,7 @@ public final class cf2 extends ea2 {
     }
 
     @Override
-    public pa7 getCurrentPosition() {
+    public sa7 getCurrentPosition() {
         return null;
     }
 
@@ -36,7 +36,7 @@ public final class cf2 extends ea2 {
     @Override
     public TextPaint getTextLayoutPaint() {
         int i;
-        xa7 messageObject = getMessageObject();
+        ab7 messageObject = getMessageObject();
         if (this.f0 && messageObject != null && ((i = messageObject.D) == 34 || i == 35)) {
             return (TextPaint) U("paintChatActionText3");
         }
@@ -45,6 +45,6 @@ public final class cf2 extends ea2 {
 
     @Override
     public final h61 l0() {
-        return new kz7(this, getCurrentAccount(), getResourcesProvider());
+        return new nz7(this, getCurrentAccount(), getResourcesProvider());
     }
 }

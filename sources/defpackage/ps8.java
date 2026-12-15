@@ -1,31 +1,55 @@
 package defpackage;
+public abstract class ps8 implements js8 {
+    public static final ls8 a;
+    public static final ps8[] b;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public final class ps8 extends l56 implements ov4 {
-    public final byte b;
-    public final Context c;
-    public final Object d;
+    static {
+        ls8 ls8Var = new ls8();
+        a = ls8Var;
+        b = new ps8[]{ls8Var, new ps8() {
+            @Override
+            public final boolean apply(Object obj) {
+                return false;
+            }
 
-    public ps8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+            @Override
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new ps8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj == null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new ps8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj != null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
     }
 
-    @Override
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                return ose.a(context, ((String) ((w86) obj).a).concat(".preferences_pb"));
-            default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
-        }
+    public static ps8 valueOf(String str) {
+        return (ps8) Enum.valueOf(ps8.class, str);
+    }
+
+    public static ps8[] values() {
+        return (ps8[]) b.clone();
     }
 }

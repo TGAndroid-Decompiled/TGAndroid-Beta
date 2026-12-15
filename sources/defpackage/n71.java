@@ -13,8 +13,8 @@ public final class n71 extends oa {
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        int i = bh9Var.f;
+    public final boolean D(eh9 eh9Var) {
+        int i = eh9Var.f;
         if (i == 1 || i == 2 || i == 4) {
             return true;
         }
@@ -32,12 +32,12 @@ public final class n71 extends oa {
     }
 
     @Override
-    public final void t(bh9 bh9Var, int i) {
+    public final void t(eh9 eh9Var, int i) {
         String m;
         p71 p71Var = this.d;
         ArrayList arrayList = p71Var.c;
         if (((o71) arrayList.get(i)).a == 2) {
-            tkc tkcVar = (tkc) bh9Var.a;
+            alc alcVar = (alc) eh9Var.a;
             g71 g71Var = ((o71) arrayList.get(i)).c;
             TLObject b2 = p71Var.getMessagesController().b2(g71Var.a);
             boolean z = false;
@@ -45,7 +45,7 @@ public final class n71 extends oa {
             if (b2 instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) b2;
                 if (user.self) {
-                    m = fi6.M0(2131745541, null);
+                    m = hi6.M0(2131745541, null);
                 } else {
                     m = by2.m(0, user.first_name, user.last_name);
                 }
@@ -53,45 +53,45 @@ public final class n71 extends oa {
             } else if (b2 instanceof TLRPC.Chat) {
                 str = ((TLRPC.Chat) b2).title;
             }
-            tkcVar.setSelfAsSavedMessages(true);
+            alcVar.setSelfAsSavedMessages(true);
             String f = i71.f(g71Var.b);
             if (i == arrayList.size() - 1 || ((o71) arrayList.get(i + 1)).a == 2) {
                 z = true;
             }
-            tkcVar.d(b2, str, f, z);
+            alcVar.d(b2, str, f, z);
         }
     }
 
     @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        pub pubVar;
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        wub wubVar;
         View view = null;
         if (i != 1) {
             if (i != 2) {
                 if (i != 3) {
                     if (i == 4) {
-                        pub pubVar2 = new pub(viewGroup.getContext());
-                        pubVar2.k(fi6.M0(2131747557, null), false);
-                        pubVar2.g(-1, vxb.j7);
-                        xyb.h(vxb.X5, null, pubVar2);
-                        pubVar = pubVar2;
+                        wub wubVar2 = new wub(viewGroup.getContext());
+                        wubVar2.k(hi6.M0(2131747557, null), false);
+                        wubVar2.g(-1, cyb.j7);
+                        ezb.h(cyb.X5, null, wubVar2);
+                        wubVar = wubVar2;
                     }
                 } else {
-                    pubVar = new wla(viewGroup.getContext(), (ms9) null);
+                    wubVar = new zla(viewGroup.getContext(), (ps9) null);
                 }
             } else {
-                View tkcVar = new tkc(4, 0, null, viewGroup.getContext(), false, false);
-                xyb.h(vxb.X5, null, tkcVar);
-                view = tkcVar;
+                View alcVar = new alc(4, 0, null, viewGroup.getContext(), false, false);
+                ezb.h(cyb.X5, null, alcVar);
+                view = alcVar;
             }
-            return a37.h(view, view, -1, -2);
+            return d37.h(view, view, -1, -2);
         }
-        pub pubVar3 = new pub(viewGroup.getContext());
-        pubVar3.o(2131232109, fi6.M0(2131747565, null), true);
-        pubVar3.g(vxb.p6, vxb.o6);
-        xyb.h(vxb.X5, null, pubVar3);
-        pubVar = pubVar3;
-        view = pubVar;
-        return a37.h(view, view, -1, -2);
+        wub wubVar3 = new wub(viewGroup.getContext());
+        wubVar3.o(2131232109, hi6.M0(2131747565, null), true);
+        wubVar3.g(cyb.p6, cyb.o6);
+        ezb.h(cyb.X5, null, wubVar3);
+        wubVar = wubVar3;
+        view = wubVar;
+        return d37.h(view, view, -1, -2);
     }
 }

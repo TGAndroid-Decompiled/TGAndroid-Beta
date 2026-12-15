@@ -1,201 +1,105 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.Spanned;
-public final class vvb implements Runnable {
-    public final byte a;
-    public final kwb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class vvb extends f74 {
+    public final Paint n;
+    private Path r;
 
-    public vvb(kwb kwbVar, byte b) {
-        this.a = b;
-        this.b = kwbVar;
+    public vvb(wvb wvbVar, Context context) {
+        super(wvbVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final void run() {
-        int l;
-        int i;
-        int o;
-        byte b = this.a;
-        kwb kwbVar = this.b;
-        switch (b) {
-            case 0:
-                if (kwbVar.N && kwbVar.E != null) {
-                    if (kwbVar.Z && kwbVar.W == null) {
-                        l = bm.M(8.0f);
-                    } else if (kwbVar.W != null) {
-                        l = kwbVar.l() >> 1;
-                    } else {
-                        return;
-                    }
-                    if (!kwbVar.Z && !kwbVar.j0) {
-                        boolean z = kwbVar.O;
-                        fwb fwbVar = kwbVar.W;
-                        if (z) {
-                            if (fwbVar.getBottom() - l < kwbVar.F.getMeasuredHeight() - kwbVar.n()) {
-                                i = kwbVar.W.getBottom() - kwbVar.F.getMeasuredHeight();
-                                o = kwbVar.n();
-                                l = i + o;
-                            }
-                        } else if (fwbVar.getTop() + l > kwbVar.o()) {
-                            i = -kwbVar.W.getTop();
-                            o = kwbVar.o();
-                            l = i + o;
-                        }
-                    }
-                    ag9 ag9Var = kwbVar.E;
-                    if (ag9Var != null) {
-                        if (!kwbVar.O) {
-                            l = -l;
-                        }
-                        ag9Var.scrollBy(0, l);
-                    }
-                    bm.f3(this);
-                    return;
-                }
-                return;
-            case 1:
-                kwb kwbVar2 = this.b;
-                vtb vtbVar = kwbVar2.m0;
-                Rect rect = kwbVar2.B;
-                nl2 nl2Var = kwbVar2.a0;
-                fwb fwbVar2 = kwbVar2.X;
-                if (fwbVar2 != null && kwbVar2.C != null) {
-                    fwb fwbVar3 = kwbVar2.W;
-                    CharSequence r = kwbVar2.r(fwbVar2, true);
-                    ag9 ag9Var2 = kwbVar2.E;
-                    if (ag9Var2 != null) {
-                        ag9Var2.O0(false);
-                    }
-                    int i2 = kwbVar2.s;
-                    int i3 = kwbVar2.t;
-                    if (!rect.isEmpty()) {
-                        int i4 = rect.right;
-                        if (i2 > i4) {
-                            i2 = i4 - 1;
-                        }
-                        int i5 = rect.left;
-                        if (i2 < i5) {
-                            i2 = i5 + 1;
-                        }
-                        int i6 = rect.top;
-                        if (i3 < i6) {
-                            i3 = i6 + 1;
-                        }
-                        int i7 = rect.bottom;
-                        if (i3 > i7) {
-                            i3 = i7 - 1;
-                        }
-                    }
-                    int j = kwbVar2.j(i2, i3, kwbVar2.c, kwbVar2.d, fwbVar2, true);
-                    if (j >= r.length()) {
-                        kwbVar2.h(j, nl2Var, true);
-                        Layout layout = (Layout) nl2Var.d;
-                        if (layout == null) {
-                            kwbVar2.v = -1;
-                            kwbVar2.u = -1;
-                            return;
-                        }
-                        int lineCount = layout.getLineCount() - 1;
-                        float f = i2 - kwbVar2.c;
-                        if (f < ((Layout) nl2Var.d).getLineRight(lineCount) + bm.M(4.0f) && f > ((Layout) nl2Var.d).getLineLeft(lineCount)) {
-                            j = r.length() - 1;
-                        }
-                    }
-                    if (j >= 0 && j < r.length() && r.charAt(j) != '\n') {
-                        int i8 = kwbVar2.c;
-                        int i9 = kwbVar2.d;
-                        kwbVar2.e(false);
-                        kwbVar2.C.setVisibility(0);
-                        kwbVar2.K(fwbVar2, fwbVar3);
-                        kwbVar2.u = j;
-                        kwbVar2.v = j;
-                        if (r instanceof Spanned) {
-                            Spanned spanned = (Spanned) r;
-                            ly3[] ly3VarArr = (ly3[]) spanned.getSpans(0, r.length(), ly3.class);
-                            int length = ly3VarArr.length;
-                            int i10 = 0;
-                            while (true) {
-                                if (i10 < length) {
-                                    ly3 ly3Var = ly3VarArr[i10];
-                                    int spanStart = spanned.getSpanStart(ly3Var);
-                                    int spanEnd = spanned.getSpanEnd(ly3Var);
-                                    if (j >= spanStart && j <= spanEnd) {
-                                        kwbVar2.u = spanStart;
-                                        kwbVar2.v = spanEnd;
-                                    } else {
-                                        i10++;
-                                    }
-                                } else {
-                                    bn[] bnVarArr = (bn[]) spanned.getSpans(0, r.length(), bn.class);
-                                    int length2 = bnVarArr.length;
-                                    int i11 = 0;
-                                    while (true) {
-                                        if (i11 < length2) {
-                                            bn bnVar = bnVarArr[i11];
-                                            int spanStart2 = spanned.getSpanStart(bnVar);
-                                            int spanEnd2 = spanned.getSpanEnd(bnVar);
-                                            if (j >= spanStart2 && j <= spanEnd2) {
-                                                kwbVar2.u = spanStart2;
-                                                kwbVar2.v = spanEnd2;
-                                            } else {
-                                                i11++;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (kwbVar2.u == kwbVar2.v) {
-                            while (true) {
-                                int i12 = kwbVar2.u;
-                                if (i12 > 0 && kwb.x(r.charAt(i12 - 1))) {
-                                    kwbVar2.u--;
-                                }
-                            }
-                            while (kwbVar2.v < r.length() && kwb.x(r.charAt(kwbVar2.v))) {
-                                kwbVar2.v++;
-                            }
-                        }
-                        kwbVar2.a = i8;
-                        kwbVar2.b = i9;
-                        kwbVar2.W = fwbVar2;
-                        try {
-                            kwbVar2.C.performHapticFeedback(0, 1);
-                        } catch (Exception unused) {
-                        }
-                        bm.r(vtbVar);
-                        bm.f3(vtbVar);
-                        kwbVar2.S();
-                        kwbVar2.v();
-                        if (fwbVar3 != null) {
-                            fwbVar3.invalidate();
-                        }
-                        bbf bbfVar = kwbVar2.D;
-                        if (bbfVar != null) {
-                            bbfVar.a(true);
-                        }
-                        kwbVar2.i = true;
-                        kwbVar2.R = true;
-                        kwbVar2.k = true;
-                        kwbVar2.g = 0.0f;
-                        kwbVar2.f = 0.0f;
-                        kwbVar2.E();
-                    }
-                    kwbVar2.z = false;
-                    kwbVar2.e = false;
-                    return;
-                }
-                return;
-            default:
-                xo4 xo4Var = kwbVar.Y;
-                if (xo4Var != null && !kwbVar.P) {
-                    xo4Var.hide(Long.MAX_VALUE);
-                    bm.g3(kwbVar.n0, 1000L);
-                    return;
-                }
-                return;
+    public final int a(float f, float f2) {
+        float M = bm.M(19.5f);
+        float M2 = bm.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float y = ds1.y(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > y - M && f < M2 + M && f2 < y + M) {
+            return 1;
         }
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > y - M && f < f4 + M && f2 < y + M) {
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float O = bm.O(5.66f);
+        float M = bm.M(2.0f) + O + bm.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = bm.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = bm.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

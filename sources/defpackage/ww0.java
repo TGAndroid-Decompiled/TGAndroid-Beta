@@ -8,6 +8,6 @@ public final class ww0 {
 
     public final void a() {
         this.b = true;
-        ((yfb) this.c).g0(this.a, false);
+        ((bgb) this.c).g0(this.a, false);
     }
 }

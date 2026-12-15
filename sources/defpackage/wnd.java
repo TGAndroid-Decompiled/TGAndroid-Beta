@@ -1,3 +1,4 @@
 package defpackage;
-public final class wnd extends Exception {
+public abstract class wnd extends ted implements xnd {
+    public static final int b = 0;
 }

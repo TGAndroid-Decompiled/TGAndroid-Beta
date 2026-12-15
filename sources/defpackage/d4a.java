@@ -1,38 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class d4a implements l4a {
-    public final zw2 a;
-
-    public d4a(zw2 zw2Var) {
-        this.a = zw2Var;
-    }
-
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
+public abstract class d4a extends Activity {
     @Override
-    public final ro6 S0() {
-        return null;
-    }
-
-    @Override
-    public final boolean T1(int i) {
-        return true;
-    }
-
-    @Override
-    public final void s(int i) {
-        zw2 zw2Var = this.a;
-        zw2Var.f();
-        if (i != 0) {
-            zw2Var.F();
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
         }
-    }
-
-    @Override
-    public final ro6 u1() {
-        return null;
-    }
-
-    @Override
-    public final void l2(ArrayList arrayList) {
+        finish();
     }
 }

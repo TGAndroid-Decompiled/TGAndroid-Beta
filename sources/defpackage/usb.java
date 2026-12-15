@@ -1,15 +1,19 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.tl.TL_iv;
-public interface usb {
-    nsb c(TL_iv.pageTableCell pagetablecell, int i);
+import android.graphics.Canvas;
+import android.view.View;
+public interface usb extends pwb {
+    int b();
 
-    Paint getHeaderPaint();
+    void d(Canvas canvas, View view);
 
-    Paint getLinePaint();
+    void h(View view);
 
-    Paint getStripPaint();
+    void i(int i);
 
-    void k(nsb nsbVar, int i);
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

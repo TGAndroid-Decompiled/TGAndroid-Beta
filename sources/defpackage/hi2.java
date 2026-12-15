@@ -49,7 +49,7 @@ public final class hi2 implements Runnable {
                 } else {
                     kp1Var = new kp1(ii2Var2, str, arrayList, arrayList2, (byte) 11);
                 }
-                m4a m4aVar = ii2Var2.h;
+                p4a p4aVar = ii2Var2.h;
                 if (i != 0) {
                     z = true;
                 } else {
@@ -60,7 +60,7 @@ public final class hi2 implements Runnable {
                 } else {
                     j = 0;
                 }
-                m4aVar.h(str, z, false, true, false, false, j, false, ji2Var.O, 1, 0L, kp1Var);
+                p4aVar.h(str, z, false, true, false, false, j, false, ji2Var.O, 1, 0L, kp1Var);
                 return;
         }
     }

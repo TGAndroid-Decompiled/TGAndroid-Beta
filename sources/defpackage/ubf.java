@@ -1,20 +1,17 @@
 package defpackage;
+public final class ubf implements fz7 {
+    public static final ubf a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ubf extends c4 {
-    public static final Parcelable.Creator<ubf> CREATOR = new iff((byte) 3);
-    public final int a;
-
-    public ubf(int i) {
-        this.a = i;
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        c9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

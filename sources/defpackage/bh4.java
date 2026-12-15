@@ -1,22 +1,16 @@
 package defpackage;
-public final class bh4 extends rz2 {
-    public ch4 a;
-    public Object b;
-    public Object c;
-    public nh4 d;
-    public Object e;
-    public final ch4 f;
-    public int h;
 
-    public bh4(ch4 ch4Var, rz2 rz2Var) {
-        super(rz2Var);
-        this.f = ch4Var;
-    }
+import java.util.LinkedHashSet;
+public final class bh4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final sha a;
+    public final sv4 b;
+    public final qv4 c;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.b(null, this);
+    public bh4(sha shaVar, sv4 sv4Var, qv4 qv4Var) {
+        this.a = shaVar;
+        this.b = sv4Var;
+        this.c = qv4Var;
     }
 }

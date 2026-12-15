@@ -1,31 +1,31 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yvc implements RequestDelegate {
+public final class yvc implements Runnable {
     public final byte a;
-    public final VoIPService b;
-    public final wl7 c;
+    public final TLObject b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final Runnable e;
 
-    public yvc(VoIPService voIPService, wl7 wl7Var, byte b) {
+    public yvc(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = wl7Var;
+        this.b = tLObject;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = runnable;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        wl7 wl7Var = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                voIPService.lambda$startOutgoingCall$11(wl7Var, tLObject, tL_error);
+                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
                 return;
             default:
-                voIPService.lambda$acceptIncomingCall$100(wl7Var, tLObject, tL_error);
+                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
                 return;
         }
     }

@@ -1,12 +1,17 @@
 package defpackage;
+public final class a6e implements fz7 {
+    public static final a6e a = new Object();
 
-import java.util.List;
-public abstract class a6e {
-    public static String a(String str) {
-        if (str != null) {
-            return jgc.s(new jgc(str, (List) null));
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        ei6.j("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

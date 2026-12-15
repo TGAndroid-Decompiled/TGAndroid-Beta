@@ -1,77 +1,38 @@
 package defpackage;
+public final class nqe extends luf {
+    private static final nqe zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private npe zzi;
+    private int zzj;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public abstract class nqe {
-    public static x43 a(String str, Bundle bundle) {
-        bundle.getClass();
-        try {
-            switch (str.hashCode()) {
-                case -1678407252:
-                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
-                            string.getClass();
-                            x43 x43Var = new x43("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
-                            if (string.length() != 0) {
-                                try {
-                                    new JSONObject(string);
-                                    return x43Var;
-                                } catch (Exception unused) {
-                                }
-                            }
-                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
-                        } catch (Exception unused2) {
-                            throw new Exception();
+    static {
+        ?? lufVar = new luf();
+        zzb = lufVar;
+        luf.e(nqe.class, lufVar);
+    }
+
+    @Override
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
+                        return zzb;
                     }
-                    throw new Exception();
-                case -1072734346:
-                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
-                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
-                        if (string2 != null) {
-                            x43 x43Var2 = new x43("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
-                            if (string2.length() != 0) {
-                                try {
-                                    new JSONObject(string2);
-                                    return x43Var2;
-                                } catch (Exception unused3) {
-                                }
-                            }
-                            throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
-                        }
-                        throw new su7("The device does not contain a restore credential.");
-                    }
-                    throw new Exception();
-                case -543568185:
-                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                        try {
-                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
-                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
-                            string3.getClass();
-                            string4.getClass();
-                            return new s73(string4, bundle, (byte) 2);
-                        } catch (Exception unused4) {
-                            throw new Exception();
-                        }
-                    }
-                    throw new Exception();
-                case -95037569:
-                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
-                            string5.getClass();
-                            return new s73(string5, bundle, (byte) 3);
-                        } catch (Exception unused5) {
-                            throw new Exception();
-                        }
-                    }
-                    throw new Exception();
-                default:
-                    throw new Exception();
+                    return new kuf(zzb);
+                }
+                return new luf();
             }
-        } catch (jv4 unused6) {
-            return new s73(str, bundle, (byte) 0);
+            return new iwf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", zl5.h, "zzg", "zzh", "zzi", "zzj", bm2.h});
         }
+        return (byte) 1;
     }
 }

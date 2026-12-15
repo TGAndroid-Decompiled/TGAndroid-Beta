@@ -1,79 +1,102 @@
 package defpackage;
-public final class yge extends t2f {
-    private static final yge zzi;
-    private static volatile jbf zzj;
+
+import java.util.List;
+public final class yge extends d3f {
+    private static final yge zzl;
+    private static volatile tbf zzm;
     private int zzc;
-    private int zzd;
-    private long zze;
-    private long zzf;
-    private long zzg;
-    private long zzh;
+    private String zzd = "";
+    private String zze = "";
+    private a5f zzf;
+    private int zzg;
+    private String zzh;
+    private long zzi;
+    private long zzj;
+    private a5f zzk;
 
     static {
-        ?? t2fVar = new t2f();
-        zzi = t2fVar;
-        t2f.g(yge.class, t2fVar);
+        yge ygeVar = new yge();
+        zzl = ygeVar;
+        d3f.g(yge.class, ygeVar);
     }
 
-    public static xge j() {
-        return (xge) ((p2f) zzi.d(5));
+    public yge() {
+        kcf kcfVar = kcf.d;
+        this.zzf = kcfVar;
+        this.zzh = "";
+        this.zzk = kcfVar;
+    }
+
+    public static xge m() {
+        return (xge) ((z2f) zzl.d(5));
     }
 
     @Override
     public final Object d(int i) {
-        jbf jbfVar;
-        switch (she.a[i - 1]) {
+        tbf tbfVar;
+        switch (cie.a[i - 1]) {
             case 1:
-                return new t2f();
+                return new yge();
             case 2:
-                return new p2f(zzi);
+                return new z2f(zzl);
             case 3:
-                return new ybf(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", iie.g, "zze", "zzf", "zzh", "zzg"});
+                return new icf(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0002\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003\u001a\u0004ဌ\u0002\u0005ဈ\u0003\u0006ဂ\u0004\u0007ဂ\u0005\b\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", sie.c, "zzh", "zzi", "zzj", "zzk", mhe.class});
             case 4:
-                return zzi;
+                return zzl;
             case 5:
-                jbf jbfVar2 = zzj;
-                if (jbfVar2 == null) {
+                tbf tbfVar2 = zzm;
+                if (tbfVar2 == null) {
                     synchronized (yge.class) {
-                        jbf jbfVar3 = zzj;
-                        jbfVar = jbfVar3;
-                        if (jbfVar3 == null) {
+                        tbf tbfVar3 = zzm;
+                        tbfVar = tbfVar3;
+                        if (tbfVar3 == null) {
                             ?? obj = new Object();
-                            zzj = obj;
-                            jbfVar = obj;
+                            zzm = obj;
+                            tbfVar = obj;
                         }
                     }
-                    return jbfVar;
+                    return tbfVar;
                 }
-                return jbfVar2;
+                return tbfVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                oad.b();
+                xad.b();
                 break;
         }
         return null;
     }
 
-    public final void k(long j) {
-        this.zzc |= 2;
-        this.zze = j;
+    public final void j(long j) {
+        this.zzc |= 16;
+        this.zzi = j;
     }
 
-    public final void l(long j) {
-        this.zzc |= 4;
-        this.zzf = j;
+    public final void k(List list) {
+        int i;
+        a5f a5fVar = this.zzk;
+        if (!a5fVar.zza()) {
+            int size = a5fVar.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            this.zzk = a5fVar.zza(i);
+        }
+        gte.a(list, this.zzk);
     }
 
-    public final void m(long j) {
-        this.zzc |= 8;
-        this.zzg = j;
+    public final void l(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
     }
 
     public final void n(long j) {
-        this.zzc |= 16;
-        this.zzh = j;
+        this.zzc |= 32;
+        this.zzj = j;
     }
 }

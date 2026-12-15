@@ -1,4 +1,4 @@
 package defpackage;
 public interface eg3 {
-    fi9 q(int i, sbc sbcVar, int[] iArr);
+    ii9 q(int i, zbc zbcVar, int[] iArr);
 }

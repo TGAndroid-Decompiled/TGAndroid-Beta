@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.widget.FrameLayout;
 public abstract class ag2 extends FrameLayout {
-    public usc a;
+    public ctc a;
     public float b;
     public boolean c;
     public float d;
@@ -48,9 +48,9 @@ public abstract class ag2 extends FrameLayout {
 
     public void setShown(float f) {
         this.b = f;
-        usc uscVar = this.a;
-        if (uscVar != null) {
-            uscVar.setPivotX(uscVar.getWidth() / 2.0f);
+        ctc ctcVar = this.a;
+        if (ctcVar != null) {
+            ctcVar.setPivotX(ctcVar.getWidth() / 2.0f);
             this.a.setPivotY(0.0f);
             this.a.setScaleX(bm.U1(0.8f, 1.0f, f));
             this.a.setScaleY(bm.U1(0.8f, 1.0f, f));
@@ -59,8 +59,8 @@ public abstract class ag2 extends FrameLayout {
         invalidate();
     }
 
-    public void setTabs(usc uscVar) {
-        this.a = uscVar;
-        addView(uscVar, x2f.c(-1.0f, -1));
+    public void setTabs(ctc ctcVar) {
+        this.a = ctcVar;
+        addView(ctcVar, h3f.c(-1.0f, -1));
     }
 }

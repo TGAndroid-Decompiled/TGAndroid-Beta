@@ -1,134 +1,119 @@
 package defpackage;
 
-import java.io.Serializable;
+import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class hw6 implements RequestDelegate {
-    public final byte a = 1;
-    public final p2c b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class hw6 implements Runnable {
+    public final byte a;
+    public final Object b;
     public final long c;
-    public final boolean d;
-    public final q2c e;
-    public final Runnable f;
-    public final Object g;
-    public final Cloneable h;
-    public final Serializable i;
+    public final Object d;
 
-    public hw6(my6 my6Var, p2c p2cVar, long j, ro6 ro6Var, boolean z, q2c q2cVar, AtomicInteger atomicInteger, Runnable runnable) {
-        this.g = my6Var;
-        this.b = p2cVar;
+    public hw6(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
         this.c = j;
-        this.h = ro6Var;
-        this.d = z;
-        this.e = q2cVar;
-        this.i = atomicInteger;
-        this.f = runnable;
+        this.d = obj2;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        char c;
-        byte b = this.a;
-        Runnable runnable = this.f;
-        Serializable serializable = this.i;
-        q2c q2cVar = this.e;
-        boolean z = this.d;
-        Cloneable cloneable = this.h;
-        p2c p2cVar = this.b;
-        Object obj = this.g;
-        switch (b) {
-            case 0:
-                my6 my6Var = (my6) obj;
-                ro6 ro6Var = (ro6) cloneable;
-                AtomicInteger atomicInteger = (AtomicInteger) serializable;
-                q2c.a(p2cVar);
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    int i = 0;
-                    while (true) {
-                        int size = messages_messages.messages.size();
-                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
-                        long j = this.c;
-                        if (i < size) {
-                            TLRPC.Message message = arrayList.get(i);
-                            if (message.dialog_id == 0) {
-                                message.dialog_id = j;
-                            }
-                            i++;
-                        } else {
-                            pt5.T(arrayList);
-                            my6Var.n(messages_messages.messages, ro6Var, messages_messages.users, messages_messages.chats, j, false);
-                            my6Var.getMessagesStorage().p1(messages_messages.users, messages_messages.chats, true, true);
-                            my6Var.X1(ro6Var, messages_messages.messages, z);
-                        }
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hw6.a():void");
+    }
+
+    private final void b() {
+        dr8 dr8Var = (dr8) this.b;
+        e eVar = (e) this.d;
+        Bundle bundle = new Bundle();
+        long j = this.c;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+        dr8Var.b(false);
+    }
+
+    private final void c() {
+        boolean z;
+        k2a k2aVar = (k2a) this.b;
+        TLObject tLObject = (TLObject) this.d;
+        to6 to6Var = k2aVar.p;
+        int i = k2aVar.a;
+        if (tLObject instanceof TLRPC.messages_Messages) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            int size = messages_messages.messages.size();
+            if (messages_messages instanceof TLRPC.TL_messages_messagesSlice) {
+                size = ((TLRPC.TL_messages_messagesSlice) messages_messages).count;
+            }
+            lj7.s1(i).k4(messages_messages.users, false);
+            lj7.s1(i).d4(messages_messages.chats, false);
+            zl7.a0(i).q1(messages_messages.users, messages_messages.chats, true, true);
+            if (size > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            long j = this.c;
+            if (size > 0) {
+                if (!k2aVar.q(size, j, true)) {
+                    if (!messages_messages.messages.isEmpty()) {
+                        j2a a = j2a.a(i, messages_messages.messages.get(0));
+                        a.e = size;
+                        a.i = true;
+                        k2aVar.c.add(a);
+                        k2aVar.k();
                     }
                 } else {
-                    q2c.c(q2cVar, "messages.getMessages error: " + tL_error.code + " " + tL_error.text);
+                    k2aVar.k();
                 }
-                if (atomicInteger.decrementAndGet() == 0 && runnable != null) {
-                    bm.f3(runnable);
-                    return;
+            }
+            ArrayList arrayList = (ArrayList) to6Var.f(j);
+            to6Var.l(j);
+            if (arrayList != null) {
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((xmc) arrayList.get(i2)).a(Boolean.valueOf(z));
                 }
-                return;
-            default:
-                jgb jgbVar = (jgb) obj;
-                ArrayList arrayList2 = (ArrayList) cloneable;
-                int[] iArr = (int[]) serializable;
-                int i2 = jgbVar.a;
-                q2c.a(p2cVar);
-                if (tLObject != null) {
-                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        xa7 xa7Var = (xa7) arrayList2.get(i3);
-                        int i4 = 0;
-                        while (true) {
-                            int size2 = tL_stories_stories.stories.size();
-                            long j2 = this.c;
-                            if (i4 < size2) {
-                                if (tL_stories_stories.stories.get(i4).id == jgb.d(xa7Var)) {
-                                    jgb.a(i2, j2, xa7Var, tL_stories_stories.stories.get(i4));
-                                } else {
-                                    i4++;
-                                }
-                            } else {
-                                TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
-                                tL_storyItemDeleted.id = jgb.d(xa7Var);
-                                jgb.a(i2, j2, xa7Var, tL_storyItemDeleted);
-                            }
-                        }
-                        if (z) {
-                            jgbVar.b.a.b(new efb(jgbVar, arrayList2, (byte) 9));
-                        }
-                    }
-                    c = 0;
-                } else {
-                    c = 0;
-                    if (tL_error != null) {
-                        q2c.c(q2cVar, "fillMessagesWithStories: getStoriesByID error " + tL_error.code + " " + tL_error.text);
-                    }
-                }
-                int i5 = iArr[c] - 1;
-                iArr[c] = i5;
-                if (i5 == 0) {
-                    runnable.run();
-                    return;
-                }
-                return;
+            }
         }
     }
 
-    public hw6(jgb jgbVar, p2c p2cVar, ArrayList arrayList, long j, boolean z, q2c q2cVar, int[] iArr, Runnable runnable) {
-        this.g = jgbVar;
-        this.b = p2cVar;
-        this.h = arrayList;
+    private final void d() {
+        s4b s4bVar = (s4b) this.b;
+        Runnable runnable = (Runnable) this.d;
+        s4bVar.s2((int) this.c, s4bVar.getContext(), true);
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    private final void e() {
+        TL_stories.Boost boost = (TL_stories.Boost) this.d;
+        vy0 vy0Var = ((vy0[]) this.b)[0];
+        if (vy0Var != null) {
+            vy0Var.dismiss();
+        }
+        e S = LaunchActivity.S();
+        if (S == null) {
+            return;
+        }
+        S.presentFragment(gw1.ca(boost.giveaway_msg_id, this.c));
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hw6.run():void");
+    }
+
+    public hw6(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
         this.c = j;
-        this.d = z;
-        this.e = q2cVar;
-        this.i = iArr;
-        this.f = runnable;
     }
 }

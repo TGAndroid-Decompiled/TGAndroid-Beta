@@ -1,44 +1,38 @@
 package defpackage;
+public abstract class y1f {
+    public static final int[] a;
+    public static final int[] b;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class y1f extends ked {
-    public final byte b;
-    public final TaskCompletionSource c;
-
-    public y1f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
-    }
-
-    @Override
-    public final void P(Status status, xv5 xv5Var) {
-        switch (this.b) {
-            case 0:
-                return;
-            default:
-                status.getClass();
-                taf.a(status, xv5Var, this.c);
-                return;
+    static {
+        int[] iArr = new int[f5f.values().length];
+        b = iArr;
+        try {
+            iArr[f5f.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    @Override
-    public final void f(Status status, j84 j84Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                taf.a(status, j84Var, this.c);
-                return;
-            default:
-                return;
+        try {
+            b[f5f.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-    }
-
-    private final void T(Status status, j84 j84Var) {
-    }
-
-    private final void U(Status status, xv5 xv5Var) {
+        try {
+            int[] iArr2 = b;
+            f5f f5fVar = f5f.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[ct8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

@@ -1,10 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface hoa {
-    void a(TLRPC.WebPage webPage, xa7 xa7Var);
+import androidx.datastore.core.NativeSharedCounter;
+public final class hoa {
+    public static final NativeSharedCounter b = new Object();
+    public final long a;
 
-    boolean b();
-
-    void c(String str, boolean z);
+    public hoa(long j) {
+        this.a = j;
+    }
 }

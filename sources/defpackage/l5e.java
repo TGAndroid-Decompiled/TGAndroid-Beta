@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class l5e {
-    public static final f5e a;
-    public static final f5e b;
+public final class l5e implements fz7 {
+    public static final l5e a = new Object();
 
     static {
-        f5e f5eVar = null;
-        try {
-            f5eVar = (f5e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        a = f5eVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class fk6 extends x43 {
+public abstract class fk6 {
+    public static final ap a = pe4.r;
 }

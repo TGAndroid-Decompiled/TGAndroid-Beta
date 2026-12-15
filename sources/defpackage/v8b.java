@@ -1,102 +1,127 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class v8b extends wz0 implements kv7 {
-    public final long O1;
-    public final ms0 P1;
-    public final FrameLayout Q1;
-    public final on4 R1;
-    public Runnable S1;
-    public final TLRPC.InputPeer T1;
-    public final boolean U1;
-    public kjc V1;
-    public boolean W1;
+import org.telegram.messenger.Utilities;
+public final class v8b extends FrameLayout {
+    public final yxb a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final jo e;
+    public SpannableString f;
+    public boolean h;
+    public int n;
+    public final gn r;
 
-    public v8b(android.content.Context r17, defpackage.rxb r18, long r19, int r21, java.lang.String r22, java.lang.Runnable r23, long r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v8b.<init>(android.content.Context, rxb, long, int, java.lang.String, java.lang.Runnable, long):void");
-    }
-
-    @Override
-    public final zf9 B0(ag9 ag9Var) {
-        kjc kjcVar = new kjc(this.j1, getContext(), this.a, 0, true, new cr8(this, (byte) 28), this.H0);
-        this.V1 = kjcVar;
-        return kjcVar;
-    }
-
-    @Override
-    public final void E() {
-        super.E();
-        ov7.f(this.a).n(this, ov7.y3);
-        ov7.f(this.a).n(this, ov7.B3);
-    }
-
-    @Override
-    public final CharSequence E0() {
-        ms0 ms0Var = this.P1;
-        if (ms0Var == null) {
-            return null;
-        }
-        return ((TextView) ms0Var.b).getText();
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        Runnable runnable;
-        if (i == ov7.y3 || i == ov7.B3) {
-            kjc kjcVar = this.V1;
-            if (kjcVar != null) {
-                kjcVar.O(true);
-            }
-            long j = a7b.v(this.a, false).m().amount;
-            long j2 = this.O1;
-            ((TextView) this.P1.b).setText(fi6.H(',', "StarsNeededTitle", (int) (j2 - j)));
-            sz0 sz0Var = this.k1;
-            if (sz0Var != null) {
-                sz0Var.setTitle(E0());
-            }
-            if (j >= j2 && (runnable = this.S1) != null) {
-                runnable.run();
-                this.S1 = null;
-                dismiss();
-            }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        ms0 ms0Var = this.P1;
-        if (ms0Var != null) {
-            ((ex4) ms0Var.c).setPaused(true);
-        }
-    }
-
-    @Override
-    public final void show() {
-        ws1 ws1Var;
-        if (!this.U1) {
-            zu2.u(null, 2131747039, new m41(x21.a(getContext()), this.H0), 2131624224, 36);
-        } else if (a7b.v(this.a, false).m().amount >= this.O1) {
-            Runnable runnable = this.S1;
-            if (runnable != null) {
-                runnable.run();
-                this.S1 = null;
-            }
+    public v8b(Context context, yxb yxbVar) {
+        super(context);
+        int i;
+        this.r = new gn(this, 0L, 500L, f73.h);
+        this.a = yxbVar;
+        Drawable e = o40.e(context, 2131232787);
+        this.b = e;
+        ezb.x(this, e, cyb.b5, yxbVar, PorterDuff.Mode.SRC_IN);
+        this.c = o40.e(context, 2131232786);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        ct8.w(textView, 1, 15.0f);
+        ezb.X(textView, cyb.A6, yxbVar);
+        addView(textView, h3f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        jo joVar = new jo(context, false, false, false);
+        this.e = joVar;
+        joVar.setTextSize(bm.M(15.0f));
+        ezb.U(joVar, cyb.t6, yxbVar);
+        if (hi6.a0) {
+            i = 3;
         } else {
-            e Q = LaunchActivity.Q();
-            if (Q instanceof gw1) {
-                gw1 gw1Var = (gw1) Q;
-                if (gw1Var.U7() && (ws1Var = gw1Var.a0) != null) {
-                    ws1Var.V();
-                }
-            }
-            super.show();
-            ov7.f(this.a).b(this, ov7.y3);
-            ov7.f(this.a).b(this, ov7.B3);
+            i = 5;
         }
+        joVar.setGravity(i);
+        addView(joVar, h3f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float M;
+        float f2;
+        Paint paint;
+        int i;
+        super.onDraw(canvas);
+        float e = this.r.e(false, this.n);
+        if (hi6.a0) {
+            f = -1.0f;
+        } else {
+            f = 1.0f;
+        }
+        float M2 = bm.M(24.0f);
+        float M3 = bm.M(24.0f);
+        float M4 = bm.M(2.5f);
+        if (hi6.a0) {
+            M = (getWidth() - bm.M(19.0f)) - M2;
+        } else {
+            M = bm.M(19.0f);
+        }
+        int ceil = (int) Math.ceil(e);
+        while (true) {
+            ceil--;
+            f2 = 0.0f;
+            if (ceil < 0) {
+                break;
+            }
+            float i2 = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f3 = (((ceil - 1) - (1.0f - i2)) * M4 * f) + M;
+            float measuredHeight = (getMeasuredHeight() - M3) / 2.0f;
+            int i3 = (int) f3;
+            int i4 = (int) measuredHeight;
+            int i5 = (int) (f3 + M2);
+            int i6 = (int) (measuredHeight + M3);
+            Drawable drawable = this.b;
+            drawable.setBounds(i3, i4, i5, i6);
+            int i7 = (int) (i2 * 255.0f);
+            drawable.setAlpha(i7);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i3, i4, i5, i6);
+            drawable2.setAlpha(i7);
+            drawable2.draw(canvas);
+        }
+        if (this.h) {
+            yxb yxbVar = this.a;
+            if (yxbVar != null) {
+                paint = yxbVar.c("paintDivider");
+            } else {
+                paint = null;
+            }
+            if (paint == null) {
+                paint = cyb.h0;
+            }
+            Paint paint2 = paint;
+            if (!hi6.a0) {
+                f2 = bm.M(22.0f);
+            }
+            float measuredHeight2 = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (hi6.a0) {
+                i = bm.M(22.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawRect(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight(), paint2);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), 1073741824));
     }
 }

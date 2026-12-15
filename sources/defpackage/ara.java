@@ -1,19 +1,23 @@
 package defpackage;
+public final class ara implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public interface ara {
-    void K();
+    public ara(d7b d7bVar, boolean[] zArr, qmc qmcVar) {
+        this.a = (byte) 22;
+        this.b = zArr;
+        this.c = qmcVar;
+    }
 
-    void W();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ara.run():void");
+    }
 
-    boolean Y();
-
-    ag9 d();
-
-    TLRPC.Chat f();
-
-    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
-
-    boolean t();
+    public ara(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
 }

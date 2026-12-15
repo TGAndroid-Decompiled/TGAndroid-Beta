@@ -1,3 +1,3 @@
 package defpackage;
-public interface dl1 extends fm7 {
+public interface dl1 extends im7 {
 }

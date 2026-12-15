@@ -1,15 +1,23 @@
 package defpackage;
+public abstract class zpb extends rz2 implements qw4 {
+    private final int arity;
 
-import java.util.HashMap;
-public final class zpb {
-    public final HashMap a = new HashMap();
+    public zpb(int i, qz2 qz2Var) {
+        super(qz2Var);
+        this.arity = i;
+    }
 
-    public zpb(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
+    @Override
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override
+    public String toString() {
+        if (getCompletion() == null) {
+            rh9.a.getClass();
+            return sh9.a(this);
         }
+        return super.toString();
     }
 }

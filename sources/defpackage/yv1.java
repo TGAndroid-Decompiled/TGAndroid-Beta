@@ -13,22 +13,22 @@ public final class yv1 implements Runnable {
 
     @Override
     public final void run() {
-        dr5 dr5Var;
-        dr5 dr5Var2;
+        fr5 fr5Var;
+        fr5 fr5Var2;
         byte b = this.a;
         ew1 ew1Var = this.b;
         switch (b) {
             case 0:
                 ew1Var.e = new SparseIntArray();
                 gw1 gw1Var = ew1Var.z;
-                w97 w97Var = (w97) gw1Var.getThemedDrawable("drawableMsgOut");
-                ew1Var.m = w97Var;
-                dr5Var = ((e) gw1Var).parentLayout;
-                w97Var.J = dr5Var.getMessageDrawableOutStart();
-                w97 w97Var2 = (w97) gw1Var.getThemedDrawable("drawableMsgOutMedia");
-                ew1Var.n = w97Var2;
-                dr5Var2 = ((e) gw1Var).parentLayout;
-                w97Var2.J = dr5Var2.getMessageDrawableOutMediaStart();
+                z97 z97Var = (z97) gw1Var.getThemedDrawable("drawableMsgOut");
+                ew1Var.m = z97Var;
+                fr5Var = ((e) gw1Var).parentLayout;
+                z97Var.J = fr5Var.getMessageDrawableOutStart();
+                z97 z97Var2 = (z97) gw1Var.getThemedDrawable("drawableMsgOutMedia");
+                ew1Var.n = z97Var2;
+                fr5Var2 = ((e) gw1Var).parentLayout;
+                z97Var2.J = fr5Var2.getMessageDrawableOutMediaStart();
                 ew1Var.m.K = 0.0f;
                 ew1Var.n.K = 0.0f;
                 gw1Var.dd();

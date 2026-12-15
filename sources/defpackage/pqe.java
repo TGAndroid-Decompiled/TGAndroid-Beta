@@ -1,15 +1,15 @@
 package defpackage;
-public final class pqe implements cz7 {
+public final class pqe implements fz7 {
     public static final pqe a = new Object();
 
     static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
+            gz7 gz7Var = (gz7) obj2;
             throw null;
         }
         throw new ClassCastException();

@@ -25,10 +25,10 @@ public final class ds {
         this.h = vj2Var;
     }
 
-    public static ds a(Context context, gs5 gs5Var, String str, String str2, ArrayList arrayList, vj2 vj2Var) {
+    public static ds a(Context context, is5 is5Var, String str, String str2, ArrayList arrayList, vj2 vj2Var) {
         String num;
         String packageName = context.getPackageName();
-        String d = gs5Var.d();
+        String d = is5Var.d();
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
         if (Build.VERSION.SDK_INT >= 28) {
             num = Long.toString(packageInfo.getLongVersionCode());

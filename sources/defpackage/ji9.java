@@ -1,23 +1,26 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class ji9 extends wu5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+import java.util.AbstractMap;
+public final class ji9 extends yu5 {
+    public final ki9 c;
 
-    public ji9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public ji9(ki9 ki9Var) {
+        this.c = ki9Var;
     }
 
     @Override
     public final Object get(int i) {
-        a7f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        ki9 ki9Var = this.c;
+        k7f.j(i, ki9Var.h);
+        Object[] objArr = ki9Var.e;
+        int i2 = i << 1;
+        boolean z = ki9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
         Objects.requireNonNull(obj);
-        return obj;
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
@@ -27,6 +30,6 @@ public final class ji9 extends wu5 {
 
     @Override
     public final int size() {
-        return this.e;
+        return this.c.h;
     }
 }

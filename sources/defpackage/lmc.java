@@ -1,4 +1,6 @@
 package defpackage;
-public interface lmc {
-    void a(Object obj, Object obj2, Object obj3);
+public final class lmc extends IllegalArgumentException {
+    public lmc(int i, int i2) {
+        super(o40.i(i, i2, "Unpaired surrogate at index ", " of "));
+    }
 }

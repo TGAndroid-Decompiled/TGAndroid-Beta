@@ -18,8 +18,8 @@ public final class az1 extends d02 {
     public boolean k2;
     public final ChatActivityEnterView l2;
 
-    public az1(ChatActivityEnterView chatActivityEnterView, Context context, rxb rxbVar) {
-        super(chatActivityEnterView, context, rxbVar);
+    public az1(ChatActivityEnterView chatActivityEnterView, Context context, yxb yxbVar) {
+        super(chatActivityEnterView, context, yxbVar);
         this.l2 = chatActivityEnterView;
         this.h2 = true;
     }
@@ -82,18 +82,18 @@ public final class az1 extends d02 {
                         String htmlText = primaryClip.getItemAt(0).getHtmlText();
                         if (!TextUtils.isEmpty(htmlText)) {
                             HashMap hashMap = new HashMap();
-                            ArrayList z = nr9.z(htmlText, hashMap);
+                            ArrayList z = qr9.z(htmlText, hashMap);
                             if (!z.isEmpty()) {
-                                if (ls9.d(z, hashMap)) {
-                                    ij7.s1(chatActivityEnterView.R);
+                                if (os9.d(z, hashMap)) {
+                                    lj7.s1(chatActivityEnterView.R);
                                     boolean z2 = o21.a;
                                     int max = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                     int min = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
                                     chatActivityEnterView.q1(chatActivityEnterView.F0.getText().subSequence(0, Math.min(max, min)), chatActivityEnterView.F0.getText().subSequence(Math.max(max, min), chatActivityEnterView.F0.getText().length()), htmlText);
                                     return true;
                                 }
-                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ls9.f(z, false));
-                                oy3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(os9.f(z, false));
+                                qy3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
                                 bn[] bnVarArr = (bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class);
                                 if (bnVarArr != null) {
                                     for (bn bnVar : bnVarArr) {
@@ -102,15 +102,15 @@ public final class az1 extends d02 {
                                 }
                                 int max2 = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                 int min2 = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
-                                pa9[] pa9VarArr = (pa9[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, pa9.class);
-                                if (pa9VarArr != null && pa9VarArr.length > 0) {
-                                    pa9[] pa9VarArr2 = (pa9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), pa9.class);
-                                    for (int i3 = 0; i3 < pa9VarArr2.length; i3++) {
-                                        spannableStringBuilder.removeSpan(pa9VarArr2[i3]);
-                                        spannableStringBuilder.removeSpan(pa9VarArr2[i3].a);
+                                sa9[] sa9VarArr = (sa9[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, sa9.class);
+                                if (sa9VarArr != null && sa9VarArr.length > 0) {
+                                    sa9[] sa9VarArr2 = (sa9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), sa9.class);
+                                    for (int i3 = 0; i3 < sa9VarArr2.length; i3++) {
+                                        spannableStringBuilder.removeSpan(sa9VarArr2[i3]);
+                                        spannableStringBuilder.removeSpan(sa9VarArr2[i3].a);
                                     }
                                 } else {
-                                    qa9.c(spannableStringBuilder);
+                                    ta9.c(spannableStringBuilder);
                                 }
                                 az1 az1Var = chatActivityEnterView.F0;
                                 az1Var.setText(az1Var.getText().replace(max2, min2, spannableStringBuilder));
@@ -120,7 +120,7 @@ public final class az1 extends d02 {
                         }
                     }
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                 }
             }
         }
@@ -141,7 +141,7 @@ public final class az1 extends d02 {
                 }
             } else if (this.k2) {
                 if (chatActivityEnterView.O3 != null) {
-                    xyb.l(this, 36, vxb.gg, chatActivityEnterView.K4);
+                    ezb.l(this, 36, cyb.gg, chatActivityEnterView.K4);
                     chatActivityEnterView.O3.O0();
                 }
                 az1 az1Var = chatActivityEnterView.F0;
@@ -153,7 +153,7 @@ public final class az1 extends d02 {
             return this.k2;
         }
         if (motionEvent.getAction() == 0 && chatActivityEnterView.O3 != null) {
-            xyb.l(this, 36, vxb.gg, chatActivityEnterView.K4);
+            ezb.l(this, 36, cyb.gg, chatActivityEnterView.K4);
             chatActivityEnterView.O3.O0();
         }
         return super.onTouchEvent(motionEvent);

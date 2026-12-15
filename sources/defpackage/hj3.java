@@ -1,25 +1,55 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class hj3 extends na {
-    public final long c;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class hj3 extends oa {
+    public final boolean d;
+    public final dl3 e;
 
-    public hj3(long j) {
-        super(0, false);
-        this.c = j;
+    public hj3(dl3 dl3Var, boolean z) {
+        this.e = dl3Var;
+        this.d = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof hj3) && this.c == ((hj3) obj).c) {
-            return true;
-        }
+    @Override
+    public final boolean D(eh9 eh9Var) {
         return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.c));
+    @Override
+    public final int b() {
+        ArrayList arrayList;
+        boolean z = this.d;
+        dl3 dl3Var = this.e;
+        if (z) {
+            arrayList = dl3Var.E;
+        } else {
+            arrayList = dl3Var.y;
+        }
+        return arrayList.size();
+    }
+
+    @Override
+    public final void t(eh9 eh9Var, int i) {
+        kj3 kj3Var = (kj3) eh9Var.a;
+        kj3Var.b = i;
+        boolean z = this.d;
+        dl3 dl3Var = this.e;
+        if (z) {
+            kj3Var.setDialogId(((ij3) dl3Var.E.get(i)).c);
+        } else {
+            kj3Var.setDialogId(((ij3) dl3Var.y.get(i)).c);
+        }
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        kj3 kj3Var = new kj3(this.e, viewGroup.getContext());
+        boolean z = this.d;
+        kj3Var.O = z;
+        if (z) {
+            kj3Var.d(1.0f, 1.0f, 0.0f, false);
+        }
+        return new eh9(kj3Var);
     }
 }

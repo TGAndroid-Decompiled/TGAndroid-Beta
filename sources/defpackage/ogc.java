@@ -1,204 +1,227 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.TreeSet;
-public final class ogc {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final long d;
-    public final long e;
-    public final sgc f;
-    public final String[] g;
-    public final String h;
-    public final String i;
-    public final ogc j;
-    public final HashMap k;
-    public final HashMap l;
-    public ArrayList m;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
+public final class ogc extends AtomicReference implements Runnable {
+    public static final pw d = new pw((byte) 8);
+    public static final pw e = new pw((byte) 8);
+    public static final pw f = new pw((byte) 16);
+    public static final pw h = new pw((byte) 16);
+    public final byte a = 0;
+    public final Callable b;
+    public final Object c;
 
-    public ogc(String str, String str2, long j, long j2, sgc sgcVar, String[] strArr, String str3, String str4, ogc ogcVar) {
-        boolean z;
-        this.a = str;
-        this.b = str2;
-        this.i = str4;
-        this.f = sgcVar;
-        this.g = strArr;
-        if (str2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-        this.d = j;
-        this.e = j2;
-        str3.getClass();
-        this.h = str3;
-        this.j = ogcVar;
-        this.k = new HashMap();
-        this.l = new HashMap();
+    public ogc(usf usfVar, Callable callable) {
+        this.c = usfVar;
+        callable.getClass();
+        this.b = callable;
     }
 
-    public static ogc a(String str) {
-        return new ogc(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
-    }
-
-    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
-        if (!treeMap.containsKey(str)) {
-            g73 g73Var = new g73();
-            g73Var.a = new SpannableStringBuilder();
-            g73Var.b = null;
-            treeMap.put(str, g73Var);
-        }
-        CharSequence charSequence = ((g73) treeMap.get(str)).a;
-        charSequence.getClass();
-        return (SpannableStringBuilder) charSequence;
-    }
-
-    public final ogc b(int i) {
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            return (ogc) arrayList.get(i);
-        }
-        throw new IndexOutOfBoundsException();
-    }
-
-    public final int c() {
-        ArrayList arrayList = this.m;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
-    }
-
-    public final void d(TreeSet treeSet, boolean z) {
-        boolean z2;
-        String str = this.a;
-        boolean equals = "p".equals(str);
-        boolean equals2 = "div".equals(str);
-        if (z || equals || (equals2 && this.i != null)) {
-            long j = this.d;
-            if (j != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j));
-            }
-            long j2 = this.e;
-            if (j2 != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j2));
-            }
-        }
-        if (this.m != null) {
-            for (int i = 0; i < this.m.size(); i++) {
-                ogc ogcVar = (ogc) this.m.get(i);
-                if (!z && !equals) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+    public final void a(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        cy5 cy5Var = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof cy5;
+            pw pwVar = e;
+            if (!z2) {
+                if (runnable != pwVar) {
+                    break;
                 }
-                ogcVar.d(treeSet, z2);
-            }
-        }
-    }
-
-    public final boolean f(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
-        long j3 = this.e;
-        if (i != 0 || j3 != -9223372036854775807L) {
-            if (j2 > j || j3 != -9223372036854775807L) {
-                if (j2 != -9223372036854775807L || j >= j3) {
-                    if (j2 <= j && j < j3) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void g(long j, String str, ArrayList arrayList) {
-        String str2;
-        String str3 = this.h;
-        if (!"".equals(str3)) {
-            str = str3;
-        }
-        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
-            arrayList.add(new Pair(str, str2));
-            return;
-        }
-        for (int i = 0; i < c(); i++) {
-            b(i).g(j, str, arrayList);
-        }
-    }
-
-    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ogc.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
-    }
-
-    public final void i(long j, boolean z, String str, TreeMap treeMap) {
-        String str2;
-        boolean z2;
-        HashMap hashMap = this.k;
-        hashMap.clear();
-        HashMap hashMap2 = this.l;
-        hashMap2.clear();
-        String str3 = this.a;
-        if (!"metadata".equals(str3)) {
-            String str4 = this.h;
-            if ("".equals(str4)) {
-                str2 = str;
             } else {
-                str2 = str4;
+                cy5Var = (cy5) runnable;
             }
-            if (this.c && z) {
-                SpannableStringBuilder e = e(str2, treeMap);
-                String str5 = this.b;
-                str5.getClass();
-                e.append((CharSequence) str5);
-            } else if ("br".equals(str3) && z) {
-                e(str2, treeMap).append('\n');
-            } else if (f(j)) {
-                for (Map.Entry entry : treeMap.entrySet()) {
-                    CharSequence charSequence = ((g73) entry.getValue()).a;
-                    charSequence.getClass();
-                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
-                }
-                boolean equals = "p".equals(str3);
-                for (int i = 0; i < c(); i++) {
-                    ogc b = b(i);
-                    if (!z && !equals) {
-                        z2 = false;
+            i++;
+            if (i > 1000) {
+                if (runnable == pwVar || compareAndSet(runnable, pwVar)) {
+                    if (!Thread.interrupted() && !z) {
+                        z = false;
                     } else {
-                        z2 = true;
+                        z = true;
                     }
-                    b.i(j, z2, str2, treeMap);
+                    LockSupport.park(cy5Var);
                 }
-                if (equals) {
-                    SpannableStringBuilder e2 = e(str2, treeMap);
-                    int length = e2.length() - 1;
-                    while (true) {
-                        if (length < 0) {
-                            break;
-                        } else if (e2.charAt(length) == ' ') {
-                            length--;
-                        } else if (e2.charAt(length) != '\n') {
-                            e2.append('\n');
+            } else {
+                Thread.yield();
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
+    }
+
+    public final void b(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        zrf zrfVar = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof zrf;
+            pw pwVar = h;
+            if (!z2) {
+                if (runnable != pwVar) {
+                    break;
+                }
+            } else {
+                zrfVar = (zrf) runnable;
+            }
+            i++;
+            if (i > 1000) {
+                if (runnable == pwVar || compareAndSet(runnable, pwVar)) {
+                    if (!Thread.interrupted() && !z) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    LockSupport.park(zrfVar);
+                }
+            } else {
+                Thread.yield();
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
+        }
+    }
+
+    @Override
+    public final void run() {
+        Object call;
+        byte b = this.a;
+        Callable callable = this.b;
+        Object obj = null;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                pgc pgcVar = (pgc) obj2;
+                Thread currentThread = Thread.currentThread();
+                if (compareAndSet(null, currentThread)) {
+                    boolean isDone = pgcVar.isDone();
+                    pw pwVar = d;
+                    if (!isDone) {
+                        try {
+                            obj = callable.call();
+                        } catch (Throwable th) {
+                            try {
+                                if (th instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread, pwVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    pgcVar.m(th);
+                                    return;
+                                }
+                                return;
+                            } finally {
+                                if (!compareAndSet(currentThread, pwVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    pgcVar.l(null);
+                                }
+                            }
                         }
                     }
+                    if (!isDone) {
+                        return;
+                    }
+                    return;
                 }
-                for (Map.Entry entry2 : treeMap.entrySet()) {
-                    CharSequence charSequence2 = ((g73) entry2.getValue()).a;
-                    charSequence2.getClass();
-                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
+                return;
+            default:
+                usf usfVar = (usf) obj2;
+                Thread currentThread2 = Thread.currentThread();
+                if (compareAndSet(null, currentThread2)) {
+                    boolean isDone2 = usfVar.isDone();
+                    pw pwVar2 = f;
+                    if (!isDone2) {
+                        try {
+                            call = callable.call();
+                        } catch (Throwable th2) {
+                            try {
+                                if (th2 instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread2, pwVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (lrf.f.f(usfVar, null, new erf(th2))) {
+                                    lrf.g(usfVar);
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th3) {
+                                if (!compareAndSet(currentThread2, pwVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (lrf.f.f(usfVar, null, lrf.h)) {
+                                    lrf.g(usfVar);
+                                }
+                                throw th3;
+                            }
+                        }
+                    } else {
+                        call = null;
+                    }
+                    if (!compareAndSet(currentThread2, pwVar2)) {
+                        b(currentThread2);
+                    }
+                    if (!isDone2) {
+                        if (call == null) {
+                            call = lrf.h;
+                        }
+                        if (lrf.f.f(usfVar, null, call)) {
+                            lrf.g(usfVar);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-            }
+                return;
         }
+    }
+
+    @Override
+    public final String toString() {
+        byte b = this.a;
+        Callable callable = this.b;
+        String str = "running=[NOT STARTED YET]";
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) get();
+                if (runnable == d) {
+                    str = "running=[DONE]";
+                } else if (runnable instanceof cy5) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable instanceof Thread) {
+                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
+                }
+                StringBuilder m = o40.m(str, ", ");
+                m.append(callable.toString());
+                return m.toString();
+            default:
+                Runnable runnable2 = (Runnable) get();
+                if (runnable2 == f) {
+                    str = "running=[DONE]";
+                } else if (runnable2 instanceof zrf) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable2 instanceof Thread) {
+                    str = io4.x("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
+                }
+                return io4.x(str, ", ", callable.toString());
+        }
+    }
+
+    public ogc(pgc pgcVar, Callable callable) {
+        this.c = pgcVar;
+        callable.getClass();
+        this.b = callable;
     }
 }

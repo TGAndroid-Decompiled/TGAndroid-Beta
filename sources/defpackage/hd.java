@@ -9,7 +9,7 @@ public final class hd implements wm0, vd {
     }
 
     @Override
-    public final int m(rxb rxbVar, boolean z) {
+    public final int m(yxb yxbVar, boolean z) {
         float f;
         de deVar = this.a;
         ce ceVar = deVar.g1;
@@ -18,7 +18,7 @@ public final class hd implements wm0, vd {
         } else {
             f = deVar.O0;
         }
-        return hp2.k(vxb.p1(deVar.B0, deVar.S0), hp2.o(-16777216, (int) (f * 255.0f)));
+        return hp2.k(cyb.p1(deVar.B0, deVar.S0), hp2.o(-16777216, (int) (f * 255.0f)));
     }
 
     @Override

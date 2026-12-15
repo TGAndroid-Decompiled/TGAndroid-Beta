@@ -26,17 +26,17 @@ public final class yk7 implements Runnable {
         Object obj = this.f;
         switch (b) {
             case 0:
-                ((wl7) obj).E1(i4, i3, i2, i);
+                ((zl7) obj).F1(i4, i3, i2, i);
                 return;
             default:
-                ywb ywbVar = (ywb) obj;
-                ywbVar.J = null;
-                ywbVar.h = i4;
-                ywbVar.n = i3;
-                ywbVar.e = i2;
-                ywbVar.f = i;
-                ywbVar.g();
-                ywbVar.requestLayout();
+                fxb fxbVar = (fxb) obj;
+                fxbVar.J = null;
+                fxbVar.h = i4;
+                fxbVar.n = i3;
+                fxbVar.e = i2;
+                fxbVar.f = i;
+                fxbVar.g();
+                fxbVar.requestLayout();
                 return;
         }
     }

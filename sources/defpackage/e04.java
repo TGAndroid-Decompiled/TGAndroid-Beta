@@ -1,4 +1,4 @@
 package defpackage;
-public interface e04 {
-    void b(vue vueVar);
+public abstract class e04 {
+    public abstract void a();
 }

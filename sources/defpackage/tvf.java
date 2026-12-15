@@ -1,3 +1,6 @@
 package defpackage;
-public final class tvf {
+public interface tvf {
+    iwf zzb(Class cls);
+
+    boolean zzc(Class cls);
 }

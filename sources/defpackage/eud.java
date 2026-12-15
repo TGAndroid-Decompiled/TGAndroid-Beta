@@ -1,14 +1,19 @@
 package defpackage;
-public abstract class eud {
-    public static final vb4 a;
-    public static final vb4 b;
-    public static final vb4[] c;
+public final class eud extends ymd {
+    public final transient Object[] e;
 
-    static {
-        vb4 vb4Var = new vb4("EXECUTE", 1L);
-        a = vb4Var;
-        vb4 vb4Var2 = new vb4("INIT", 1L);
-        b = vb4Var2;
-        c = new vb4[]{vb4Var, vb4Var2};
+    public eud(Object[] objArr) {
+        super((byte) 1);
+        this.e = objArr;
+    }
+
+    @Override
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eud.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

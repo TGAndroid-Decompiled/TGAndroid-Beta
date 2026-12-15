@@ -1,55 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class uvb extends FrameLayout {
-    public final ImageView a;
-    public final sva b;
-    public final rxb c;
-    public boolean d;
+import android.view.MotionEvent;
+public final class uvb extends mx3 {
+    public final wvb i2;
 
-    public uvb(Context context, rxb rxbVar) {
+    public uvb(wvb wvbVar, Context context) {
         super(context);
-        this.c = rxbVar;
-        sva svaVar = new sva(context);
-        this.b = svaVar;
-        xyb.W(svaVar, vxb.d5, rxbVar);
-        svaVar.setTextSize(16);
-        svaVar.setGravity(19);
-        addView(svaVar, x2f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        xyb.s(imageView, vxb.w6, rxbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, x2f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
-        int i = vxb.b5;
-        int i2 = nxb.a;
-        int v0 = vxb.v0(null, i, false);
-        setBackground(nxb.d(v0, nxb.b(v0), new float[0]));
+        this.i2 = wvbVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint paint;
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            rxb rxbVar = this.c;
-            if (rxbVar != null) {
-                paint = rxbVar.c("paintDivider");
-            } else {
-                paint = null;
-            }
-            if (paint == null) {
-                paint = vxb.h0;
-            }
-            canvas.drawLine(bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, paint);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        f74 f74Var = this.i2.J;
+        if (f74Var != null && f74Var.getVisibility() == 0) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
     }
 
-    public void setDivider(boolean z) {
-        this.d = z;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.i2.m();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.i2.m();
     }
 }

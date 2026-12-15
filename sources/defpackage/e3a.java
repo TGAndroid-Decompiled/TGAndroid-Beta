@@ -1,107 +1,115 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.view.View;
-public final class e3a extends Drawable {
-    public final byte a;
-    public int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import java.util.Arrays;
+import java.util.List;
+public final class e3a extends SQLiteOpenHelper {
+    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
+    public static final byte d = 7;
+    public static final List e = Arrays.asList(new d3a((byte) 0), new d3a((byte) 1), new d3a((byte) 2), new d3a((byte) 3), new d3a((byte) 4), new d3a((byte) 5), new d3a((byte) 6));
+    public final int a;
+    public boolean b;
 
-    public e3a(View view, View view2, uha uhaVar, int i) {
-        this.a = (byte) 1;
-        this.d = view;
-        this.e = view2;
-        this.f = uhaVar;
-        this.b = i;
-        this.c = new RectF();
+    public e3a(int i, Context context, String str) {
+        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
+        this.b = false;
+        this.a = i;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                tc6 tc6Var = (tc6) obj4;
-                if (this.b > 0) {
-                    RectF rectF = bm.P;
-                    rectF.set(getBounds());
-                    float f = rectF.left;
-                    CornerPathEffect cornerPathEffect = tc6.w;
-                    rectF.left = f - (bm.M(5.0f) / 2.0f);
-                    canvas.save();
-                    canvas.saveLayerAlpha(rectF, this.b, 31);
-                    int[] iArr = (int[]) obj3;
-                    canvas.translate(iArr[0], iArr[1]);
-                    canvas.drawPath(tc6Var, (Paint) obj2);
-                    canvas.clipPath(tc6Var);
-                    ((StaticLayout) obj).draw(canvas);
-                    canvas.restore();
-                    return;
+    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        List list = e;
+        if (i2 <= list.size()) {
+            while (i < i2) {
+                switch (((d3a) list.get(i)).a) {
+                    case 0:
+                        sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
+                        sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
+                        sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
+                        sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
+                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
+                        break;
+                    case 1:
+                        sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
+                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
+                        sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
+                        break;
+                    case 2:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
+                        break;
+                    case 3:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+                        sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
+                        break;
+                    case 4:
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+                        sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
+                        sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
+                        sQLiteDatabase.execSQL(c);
+                        break;
+                    case 5:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
+                        break;
+                    default:
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
+                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
+                        break;
                 }
-                return;
-            default:
-                Rect bounds = getBounds();
-                RectF rectF2 = (RectF) obj4;
-                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-                uha uhaVar = (uha) obj;
-                vxb.G1((View) obj3, (View) obj2, uhaVar);
-                float f2 = this.b;
-                canvas.drawRoundRect(rectF2, f2, f2, uhaVar.b(1.0f, 1));
-                return;
+                i++;
+            }
+            return;
+        }
+        StringBuilder n = zu2.n("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
+        n.append(list.size());
+        n.append(" migrations are provided");
+        throw new IllegalArgumentException(n.toString());
+    }
+
+    @Override
+    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
+        this.b = true;
+        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
+        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
+    }
+
+    @Override
+    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, this.a);
+    }
+
+    @Override
+    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        sQLiteDatabase.execSQL("DROP TABLE events");
+        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
+        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
+        }
+        a(sQLiteDatabase, 0, i2);
+    }
+
+    @Override
+    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
     }
 
     @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b = i;
-                return;
-            default:
-                return;
+    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    public e3a(tc6 tc6Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
-        this.a = (byte) 0;
-        this.c = tc6Var;
-        this.d = iArr;
-        this.e = paint;
-        this.f = staticLayout;
-        this.b = 255;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+        a(sQLiteDatabase, i, i2);
     }
 }

@@ -1,46 +1,65 @@
 package defpackage;
-public final class fxa implements fm7 {
-    public final float a;
-    public final short b;
 
-    public fxa(float f, int i) {
-        this.a = f;
-        this.b = i;
+import java.util.Iterator;
+import java.util.Map;
+public final class fxa implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final dxa d;
+
+    public fxa(dxa dxaVar) {
+        this.d = dxaVar;
     }
 
-    @Override
-    public final fs4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && fxa.class == obj.getClass()) {
-                fxa fxaVar = (fxa) obj;
-                if (this.a == fxaVar.a && this.b == fxaVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it == null) {
+            Iterator it2 = this.d.b.entrySet().iterator();
+            this.c = it2;
+            return it2;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+        return it;
     }
 
     @Override
-    public final void b(nz6 nz6Var) {
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        dxa dxaVar = this.d;
+        if (i < dxaVar.a.size() || (!dxaVar.b.isEmpty() && a().hasNext())) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        dxa dxaVar = this.d;
+        if (i < dxaVar.a.size()) {
+            return (Map.Entry) dxaVar.a.get(this.a);
+        }
+        return (Map.Entry) a().next();
+    }
+
+    @Override
+    public final void remove() {
+        if (this.b) {
+            this.b = false;
+            int i = dxa.f;
+            dxa dxaVar = this.d;
+            dxaVar.c();
+            if (this.a < dxaVar.a.size()) {
+                int i2 = this.a;
+                this.a = i2 - 1;
+                dxaVar.i(i2);
+                return;
+            }
+            a().remove();
+            return;
+        }
+        prb.b("remove() was called before next()");
     }
 }

@@ -1,87 +1,146 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-public final class qcd extends ucd {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public sw5 d;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
+public final class qcd extends i9 implements i87 {
+    public final Context c;
+    public final k87 d;
+    public vj2 e;
+    public WeakReference f;
+    public final rcd h;
 
-    public qcd() {
-        this.c = k();
+    public qcd(rcd rcdVar, Context context, vj2 vj2Var) {
+        this.h = rcdVar;
+        this.c = context;
+        this.e = vj2Var;
+        k87 k87Var = new k87(context);
+        k87Var.l = true;
+        this.d = k87Var;
+        k87Var.e = this;
     }
 
-    private static WindowInsets k() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
+    @Override
+    public final boolean C(k87 k87Var, MenuItem menuItem) {
+        vj2 vj2Var = this.e;
+        if (vj2Var != null) {
+            return ((o9d) vj2Var.b).n(this, menuItem);
         }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+        return false;
+    }
+
+    @Override
+    public final void R1(k87 k87Var) {
+        if (this.e != null) {
+            h();
+            e9 e9Var = this.h.f.d;
+            if (e9Var != null) {
+                e9Var.l();
             }
         }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
+    }
+
+    @Override
+    public final void b() {
+        rcd rcdVar = this.h;
+        if (rcdVar.i != this) {
+            return;
         }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
+        if (rcdVar.p) {
+            rcdVar.j = this;
+            rcdVar.k = this.e;
+        } else {
+            this.e.A(this);
+        }
+        this.e = null;
+        rcdVar.a(false);
+        ActionBarContextView actionBarContextView = rcdVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        rcdVar.c.setHideOnContentScrollEnabled(rcdVar.t);
+        rcdVar.i = null;
+    }
+
+    @Override
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
         }
         return null;
     }
 
     @Override
-    public edd b() {
-        a();
-        edd h2 = edd.h(null, this.c);
-        sw5[] sw5VarArr = this.b;
-        bdd bddVar = h2.a;
-        bddVar.q(sw5VarArr);
-        bddVar.s(this.d);
-        return h2;
+    public final k87 d() {
+        return this.d;
     }
 
     @Override
-    public void f(sw5 sw5Var) {
-        this.d = sw5Var;
+    public final upb e() {
+        return new upb(this.c);
     }
 
     @Override
-    public void h(sw5 sw5Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(sw5Var.a, sw5Var.b, sw5Var.c, sw5Var.d);
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override
+    public final void h() {
+        if (this.h.i != this) {
+            return;
+        }
+        k87 k87Var = this.d;
+        k87Var.w();
+        try {
+            this.e.I(this, k87Var);
+        } finally {
+            k87Var.v();
         }
     }
 
-    public qcd(edd eddVar) {
-        super(eddVar);
-        this.c = eddVar.g();
+    @Override
+    public final boolean i() {
+        return this.h.f.J;
+    }
+
+    @Override
+    public final void l(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override
+    public final void m(int i) {
+        n(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void n(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override
+    public final void o(int i) {
+        p(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void p(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override
+    public final void q(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
     }
 }

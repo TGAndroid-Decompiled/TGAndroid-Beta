@@ -1,51 +1,42 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class an4 {
-    public static wm4 a;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class an4 implements qmc {
+    public final byte a = 1;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public static defpackage.vi0 a(android.content.Context r8, defpackage.wnc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.an4.a(android.content.Context, wnc):vi0");
+    public an4(int i, c cVar, String str, byte[] bArr, byte[] bArr2, TL_wallet.sendTransfer sendtransfer, sb5 sb5Var) {
+        this.b = i;
+        this.c = cVar;
+        this.d = str;
+        this.e = bArr;
+        this.f = bArr2;
+        this.g = sendtransfer;
+        this.h = sb5Var;
     }
 
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
-            }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
-                }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
-                }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
-                    }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
-                    }
-                }
-            }
-            return -1;
-        } catch (Exception e) {
-            zf4.g(e, true);
-            return -1;
-        }
+    @Override
+    public final void a(java.lang.Object r26, java.lang.Object r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.an4.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public an4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, Runnable[] runnableArr, b53 b53Var, Context context, z76 z76Var, int i) {
+        this.c = cancellationToken;
+        this.d = taskCompletionSource;
+        this.e = runnableArr;
+        this.f = b53Var;
+        this.g = context;
+        this.h = z76Var;
+        this.b = i;
     }
 }

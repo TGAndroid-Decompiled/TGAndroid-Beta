@@ -1,27 +1,11 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class w6c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final x6c b;
-
-    public w6c(x6c x6cVar, byte b) {
-        this.a = b;
-        this.b = x6cVar;
+public enum w6c extends a7c {
+    public w6c() {
+        super("ScriptData", 5);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        x6c x6cVar = this.b;
-        switch (b) {
-            case 0:
-                x6cVar.b.s.setVisibility(8);
-                return;
-            default:
-                x6cVar.b.a.setVisibility(8);
-                return;
-        }
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        a7c.d(k4cVar, ul1Var, this, a7c.G);
     }
 }

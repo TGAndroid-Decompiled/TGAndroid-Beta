@@ -1,21 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
-public final class zp4 extends ImageButton {
-    public final eq4 a;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class zp4 extends Animation {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final gq4 e;
 
-    public zp4(eq4 eq4Var, Context context) {
-        super(context);
-        this.a = eq4Var;
+    public zp4(gq4 gq4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = gq4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        gq4 gq4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float z = io4.z(f2, f3, f, f3);
+                gq4Var.getClass();
+                gq4Var.i.setX(z + (gq4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                gq4Var.l.setAlpha(f4);
+                gq4Var.j.setAlpha(f4);
+                return;
+            default:
+                float z2 = io4.z(f2, f3, f, f3);
+                gq4Var.getClass();
+                gq4Var.i.setX(z2 + (gq4Var.f.getWidth() - i));
+                gq4Var.l.setAlpha(f);
+                gq4Var.j.setAlpha(f);
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

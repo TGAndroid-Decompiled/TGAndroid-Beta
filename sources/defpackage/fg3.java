@@ -1,15 +1,15 @@
 package defpackage;
 public abstract class fg3 {
     public final int a;
-    public final sbc b;
+    public final zbc b;
     public final int c;
-    public final fs4 d;
+    public final hs4 d;
 
-    public fg3(int i, sbc sbcVar, int i2) {
+    public fg3(int i, zbc zbcVar, int i2) {
         this.a = i;
-        this.b = sbcVar;
+        this.b = zbcVar;
         this.c = i2;
-        this.d = sbcVar.d[i2];
+        this.d = zbcVar.d[i2];
     }
 
     public abstract int a();

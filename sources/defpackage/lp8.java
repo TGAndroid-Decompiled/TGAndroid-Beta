@@ -1,282 +1,269 @@
 package defpackage;
 
-import java.util.Arrays;
+import android.util.Pair;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class lp8 implements lha, k91 {
-    public final String a;
-    public final yy4 b;
-    public final byte c;
-    public int d = -1;
-    public final String[] e;
-    public final List[] f;
-    public final boolean[] g;
-    public Map h;
-    public final u86 i;
-    public final u86 j;
-    public final u86 k;
+public final class lp8 extends h2c {
+    public static final int n = 0;
+    public final int e;
+    public final zta f;
+    public final int g;
+    public final int h;
+    public final int[] i;
+    public final int[] j;
+    public final h2c[] k;
+    public final Object[] l;
+    public final HashMap m;
 
-    public lp8(String str, yy4 yy4Var, int i) {
-        this.a = str;
-        this.b = yy4Var;
-        this.c = i;
-        String[] strArr = new String[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            strArr[i2] = "[UNINITIALIZED]";
+    public lp8(h2c[] h2cVarArr, Object[] objArr, zta ztaVar) {
+        this.f = ztaVar;
+        this.e = ztaVar.c();
+        int length = h2cVarArr.length;
+        this.k = h2cVarArr;
+        this.i = new int[length];
+        this.j = new int[length];
+        this.l = objArr;
+        this.m = new HashMap();
+        int length2 = h2cVarArr.length;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        while (i < length2) {
+            h2c h2cVar = h2cVarArr[i];
+            this.k[i4] = h2cVar;
+            this.j[i4] = i2;
+            this.i[i4] = i3;
+            i2 += h2cVar.o();
+            i3 += this.k[i4].h();
+            this.m.put(objArr[i4], Integer.valueOf(i4));
+            i++;
+            i4++;
         }
-        this.e = strArr;
-        int i3 = this.c;
-        this.f = new List[i3];
-        this.g = new boolean[i3];
-        this.h = w54.a;
-        this.i = y2f.a(new ov4(this) {
-            public final lp8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                boolean z;
-                boolean z2;
-                int i4;
-                byte b = r2;
-                lp8 lp8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return lp8Var.b.a();
-                    default:
-                        lha[] lhaVarArr = (lha[]) lp8Var.j.getValue();
-                        lhaVarArr.getClass();
-                        int hashCode = (lp8Var.a().hashCode() * 31) + Arrays.hashCode(lhaVarArr);
-                        int f = lp8Var.f();
-                        int i5 = 1;
-                        while (true) {
-                            int i6 = 0;
-                            if (f > 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (z) {
-                                int i7 = f - 1;
-                                int i8 = i5 * 31;
-                                String a = lp8Var.i(lp8Var.f() - f).a();
-                                if (a != null) {
-                                    i6 = a.hashCode();
-                                }
-                                i5 = i8 + i6;
-                                f = i7;
-                            } else {
-                                int f2 = lp8Var.f();
-                                int i9 = 1;
-                                while (true) {
-                                    if (f2 > 0) {
-                                        z2 = true;
-                                    } else {
-                                        z2 = false;
-                                    }
-                                    if (z2) {
-                                        int i10 = f2 - 1;
-                                        int i11 = i9 * 31;
-                                        n9f e = lp8Var.i(lp8Var.f() - f2).e();
-                                        if (e != null) {
-                                            i4 = e.hashCode();
-                                        } else {
-                                            i4 = 0;
-                                        }
-                                        i9 = i11 + i4;
-                                        f2 = i10;
-                                    } else {
-                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
-                                    }
-                                }
-                            }
-                        }
-                }
-            }
-        });
-        this.j = y2f.a(new kp8(this));
-        this.k = y2f.a(new ov4(this) {
-            public final lp8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                boolean z;
-                boolean z2;
-                int i4;
-                byte b = r2;
-                lp8 lp8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return lp8Var.b.a();
-                    default:
-                        lha[] lhaVarArr = (lha[]) lp8Var.j.getValue();
-                        lhaVarArr.getClass();
-                        int hashCode = (lp8Var.a().hashCode() * 31) + Arrays.hashCode(lhaVarArr);
-                        int f = lp8Var.f();
-                        int i5 = 1;
-                        while (true) {
-                            int i6 = 0;
-                            if (f > 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (z) {
-                                int i7 = f - 1;
-                                int i8 = i5 * 31;
-                                String a = lp8Var.i(lp8Var.f() - f).a();
-                                if (a != null) {
-                                    i6 = a.hashCode();
-                                }
-                                i5 = i8 + i6;
-                                f = i7;
-                            } else {
-                                int f2 = lp8Var.f();
-                                int i9 = 1;
-                                while (true) {
-                                    if (f2 > 0) {
-                                        z2 = true;
-                                    } else {
-                                        z2 = false;
-                                    }
-                                    if (z2) {
-                                        int i10 = f2 - 1;
-                                        int i11 = i9 * 31;
-                                        n9f e = lp8Var.i(lp8Var.f() - f2).e();
-                                        if (e != null) {
-                                            i4 = e.hashCode();
-                                        } else {
-                                            i4 = 0;
-                                        }
-                                        i9 = i11 + i4;
-                                        f2 = i10;
-                                    } else {
-                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
-                                    }
-                                }
-                            }
-                        }
-                }
-            }
-        });
+        this.g = i2;
+        this.h = i3;
     }
 
     @Override
-    public final String a() {
-        return this.a;
-    }
-
-    @Override
-    public final Set b() {
-        return this.h.keySet();
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        Integer num = (Integer) this.h.get(str);
-        if (num != null) {
-            return num.intValue();
+    public final int a(boolean z) {
+        if (this.e == 0) {
+            return -1;
         }
-        return -3;
-    }
-
-    @Override
-    public final n9f e() {
-        return onb.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof lp8) {
-                lha lhaVar = (lha) obj;
-                if (this.a.equals(lhaVar.a()) && Arrays.equals((lha[]) this.j.getValue(), (lha[]) ((lp8) obj).j.getValue())) {
-                    int f = lhaVar.f();
-                    byte b = this.c;
-                    if (b == f) {
-                        for (int i = 0; i < b; i++) {
-                            if (by5.a(i(i).a(), lhaVar.i(i).a()) && by5.a(i(i).e(), lhaVar.i(i).e())) {
-                            }
-                        }
-                        return true;
-                    }
-                }
+        int i = 0;
+        if (z) {
+            int[] iArr = this.f.b;
+            if (iArr.length > 0) {
+                i = iArr[0];
+            } else {
+                i = -1;
             }
-            return false;
         }
-        return true;
-    }
-
-    @Override
-    public final int f() {
-        return this.c;
-    }
-
-    @Override
-    public final String g(int i) {
-        return this.e[i];
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return v54.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        List list = this.f[i];
-        if (list == null) {
-            return v54.a;
-        }
-        return list;
-    }
-
-    public final int hashCode() {
-        return ((Number) this.k.getValue()).intValue();
-    }
-
-    @Override
-    public final lha i(int i) {
-        return ((r36[]) this.i.getValue())[i].d();
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final void j(String str, boolean z) {
-        int i = this.d + 1;
-        this.d = i;
-        String[] strArr = this.e;
-        strArr[i] = str;
-        this.g[i] = z;
-        this.f[i] = null;
-        if (i == this.c - 1) {
-            HashMap hashMap = new HashMap();
-            int length = strArr.length;
-            for (int i2 = 0; i2 < length; i2++) {
-                hashMap.put(strArr[i2], Integer.valueOf(i2));
+        while (x(i).p()) {
+            i = w(i, z);
+            if (i == -1) {
+                return -1;
             }
-            this.h = hashMap;
+        }
+        return x(i).a(z) + v(i);
+    }
+
+    @Override
+    public final int b(Object obj) {
+        int b;
+        if (!(obj instanceof Pair)) {
+            return -1;
+        }
+        Pair pair = (Pair) obj;
+        Object obj2 = pair.first;
+        Object obj3 = pair.second;
+        int q = q(obj2);
+        if (q == -1 || (b = x(q).b(obj3)) == -1) {
+            return -1;
+        }
+        return u(q) + b;
+    }
+
+    @Override
+    public final int c(boolean z) {
+        int i;
+        int i2 = this.e;
+        if (i2 == 0) {
+            return -1;
+        }
+        zta ztaVar = this.f;
+        if (z) {
+            int[] iArr = ztaVar.b;
+            if (iArr.length > 0) {
+                i = iArr[iArr.length - 1];
+            } else {
+                i = -1;
+            }
+        } else {
+            i = i2 - 1;
+        }
+        while (x(i).p()) {
+            if (z) {
+                i = ztaVar.d(i);
+                continue;
+            } else if (i > 0) {
+                i--;
+                continue;
+            } else {
+                i = -1;
+                continue;
+            }
+            if (i == -1) {
+                return -1;
+            }
+        }
+        return x(i).c(z) + v(i);
+    }
+
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        int i3;
+        int s = s(i);
+        int v = v(s);
+        h2c x = x(s);
+        int i4 = i - v;
+        if (i2 == 2) {
+            i3 = 0;
+        } else {
+            i3 = i2;
+        }
+        int e = x.e(i4, i3, z);
+        if (e != -1) {
+            return v + e;
+        }
+        int w = w(s, z);
+        while (w != -1) {
+            if (x(w).p()) {
+                w = w(w, z);
+            } else {
+                return x(w).a(z) + v(w);
+            }
+        }
+        if (i2 != 2) {
+            return -1;
+        }
+        return a(z);
+    }
+
+    @Override
+    public final e2c f(int i, e2c e2cVar, boolean z) {
+        int r = r(i);
+        int v = v(r);
+        x(r).f(i - u(r), e2cVar, z);
+        e2cVar.c += v;
+        if (z) {
+            Object t = t(r);
+            Object obj = e2cVar.b;
+            obj.getClass();
+            e2cVar.b = Pair.create(t, obj);
+        }
+        return e2cVar;
+    }
+
+    @Override
+    public final e2c g(Object obj, e2c e2cVar) {
+        Pair pair = (Pair) obj;
+        Object obj2 = pair.first;
+        Object obj3 = pair.second;
+        int q = q(obj2);
+        int v = v(q);
+        x(q).g(obj3, e2cVar);
+        e2cVar.c += v;
+        e2cVar.b = obj;
+        return e2cVar;
+    }
+
+    @Override
+    public final int h() {
+        return this.h;
+    }
+
+    @Override
+    public final int k(int r6, int r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lp8.k(int, int, boolean):int");
+    }
+
+    @Override
+    public final Object l(int i) {
+        int r = r(i);
+        return Pair.create(t(r), x(r).l(i - u(r)));
+    }
+
+    @Override
+    public final g2c m(int i, g2c g2cVar, long j) {
+        int s = s(i);
+        int v = v(s);
+        int u = u(s);
+        x(s).m(i - v, g2cVar, j);
+        Object t = t(s);
+        Object obj = g2c.p;
+        Object obj2 = g2cVar.a;
+        if (obj != obj2) {
+            t = Pair.create(t, obj2);
+        }
+        g2cVar.a = t;
+        g2cVar.m += u;
+        g2cVar.n += u;
+        return g2cVar;
+    }
+
+    @Override
+    public final int o() {
+        return this.g;
+    }
+
+    public final int q(Object obj) {
+        Integer num = (Integer) this.m.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    public final int r(int i) {
+        return nmc.e(this.i, i + 1, false, false);
+    }
+
+    public final int s(int i) {
+        return nmc.e(this.j, i + 1, false, false);
+    }
+
+    public final Object t(int i) {
+        return this.l[i];
+    }
+
+    public final int u(int i) {
+        return this.i[i];
+    }
+
+    public final int v(int i) {
+        return this.j[i];
+    }
+
+    public final int w(int i, boolean z) {
+        if (z) {
+            zta ztaVar = this.f;
+            int i2 = ztaVar.c[i] + 1;
+            int[] iArr = ztaVar.b;
+            if (i2 >= iArr.length) {
+                return -1;
+            }
+            return iArr[i2];
+        } else if (i >= this.e - 1) {
+            return -1;
+        } else {
+            return i + 1;
         }
     }
 
-    public final String toString() {
-        return eo2.f(d8f.a(0, this.c), ", ", this.a.concat("("), ")", new a2(this, (byte) 7), 24);
+    public final h2c x(int i) {
+        return this.k[i];
+    }
+
+    public lp8(java.util.ArrayList r8, defpackage.zta r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lp8.<init>(java.util.ArrayList, zta):void");
     }
 }

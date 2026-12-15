@@ -1,24 +1,18 @@
 package defpackage;
-public enum tif implements axd {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
+public final class tif {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    tif(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+    public tif(x4f x4fVar) {
+        this.a = x4fVar.a;
+        this.b = x4fVar.b;
+        this.c = x4fVar.c;
+        this.d = x4fVar.d;
+        this.e = x4fVar.e;
+        this.f = x4fVar.f;
     }
 }

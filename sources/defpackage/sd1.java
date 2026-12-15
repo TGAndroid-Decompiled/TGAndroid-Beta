@@ -14,13 +14,13 @@ public interface sd1 {
 
     void d0(long j);
 
-    void g0(e74 e74Var);
+    void g0(g74 g74Var);
 
     void l(boolean z);
 
     FrameLayout o();
 
-    rxb q();
+    yxb q();
 
     yd1 r();
 

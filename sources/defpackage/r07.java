@@ -1,76 +1,57 @@
 package defpackage;
 
-import android.app.Dialog;
 import android.content.Context;
-import android.content.res.Configuration;
-import android.os.Bundle;
-public class r07 extends oi3 {
-    public boolean B0 = false;
-    public dq C0;
-    public d27 D0;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import java.util.ArrayList;
+public final class r07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public r07() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
+    public r07(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
+        this.b = e2e.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = e2e.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = e2e.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = e2e.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
     @Override
-    public final Dialog P() {
-        if (this.B0) {
-            m17 m17Var = new m17(n());
-            this.C0 = m17Var;
-            Q();
-            m17Var.f(this.D0);
-        } else {
-            q07 q07Var = new q07(n());
-            this.C0 = q07Var;
-            Q();
-            q07Var.h(this.D0);
-        }
-        return this.C0;
-    }
-
-    public final void Q() {
-        d27 d27Var = this.D0;
-        if (d27Var == null) {
-            Bundle bundle = this.f;
-            if (bundle != null) {
-                d27Var = d27.b(bundle.getBundle("selector"));
-                this.D0 = d27Var;
-            }
-            if (d27Var == null) {
-                this.D0 = d27.c;
-            }
-        }
+    public final boolean areAllItemsEnabled() {
+        return false;
     }
 
     @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        int a;
-        this.V = true;
-        dq dqVar = this.C0;
-        if (dqVar == null) {
-            return;
+    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r07.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
+    }
+
+    @Override
+    public final boolean isEnabled(int i) {
+        return ((m27) getItem(i)).g;
+    }
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        m27 m27Var = (m27) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(2131296543);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-        int i = -2;
-        if (this.B0) {
-            m17 m17Var = (m17) dqVar;
-            Context context = m17Var.n;
-            if (!context.getResources().getBoolean(2131034115)) {
-                a = -1;
-            } else {
-                a = i4f.a(context);
-            }
-            if (!context.getResources().getBoolean(2131034115)) {
-                i = -1;
-            }
-            m17Var.getWindow().setLayout(a, i);
-            return;
-        }
-        q07 q07Var = (q07) dqVar;
-        q07Var.getWindow().setLayout(i4f.a(q07Var.getContext()), -2);
+        m27Var.l();
     }
 }

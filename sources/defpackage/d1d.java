@@ -2,111 +2,116 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-public final class d1d extends View {
-    public boolean a;
-    public final f1d b;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class d1d extends FrameLayout implements vxb {
+    public final yxb a;
+    public final x0 b;
+    public final TextView[] c;
+    public int d;
+    public boolean e;
+    public final gn f;
+    public final Paint h;
 
-    public d1d(f1d f1dVar, Context context) {
+    public d1d(Context context, CharSequence[] charSequenceArr, q3d q3dVar, yxb yxbVar) {
         super(context);
-        this.b = f1dVar;
+        int i;
+        this.d = 0;
+        this.e = false;
+        this.h = new Paint(1);
+        this.a = yxbVar;
+        x0 x0Var = new x0(this, context, yxbVar);
+        this.b = x0Var;
+        this.f = new gn(new c1d(this, (byte) 0), 420L, f73.h);
+        x0Var.setOrientation(0);
+        x0Var.setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
+        this.c = new TextView[charSequenceArr.length];
+        for (int i2 = 0; i2 < charSequenceArr.length; i2++) {
+            TextView textView = new TextView(context);
+            textView.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(6.0f));
+            textView.setTypeface(bm.o());
+            textView.setTextSize(1, 14.0f);
+            textView.setText(charSequenceArr[i2]);
+            textView.setOnClickListener(new ue(this, q3dVar, i2, (byte) 21));
+            r9f.a(textView);
+            x0 x0Var2 = this.b;
+            if (i2 == 0) {
+                i = 0;
+            } else {
+                i = 3;
+            }
+            x0Var2.addView(textView, h3f.q(-2, -2, 0.0f, 19, i, 0, 0, 0));
+            this.c[i2] = textView;
+        }
+        addView(this.b, h3f.e(-2, -2, 17));
+        updateColors();
+    }
+
+    public final void a() {
+        int i = 0;
+        float e = this.f.e(false, this.d);
+        while (true) {
+            TextView[] textViewArr = this.c;
+            if (i < textViewArr.length) {
+                float l = Utilities.l(1.0f - Math.abs(e - i));
+                TextView textView = textViewArr[i];
+                int i2 = cyb.t6;
+                yxb yxbVar = this.a;
+                textView.setTextColor(hp2.f(l, cyb.u0(i2, yxbVar), cyb.u0(cyb.xi, yxbVar)));
+                i++;
+            } else {
+                this.b.invalidate();
+                return;
+            }
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        boolean z;
-        super.onDraw(canvas);
-        int save = canvas.save();
-        float f4 = 336.0f;
-        float f5 = 205.0f;
-        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-        f1d f1dVar = this.b;
-        b1d b1dVar = f1dVar.b;
-        int i = 0;
-        if (b1dVar != null) {
-            if (!f1dVar.a && this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            b1dVar.g(canvas, z);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.t6));
+        hashSet.add(Integer.valueOf(cyb.xi));
+        hashSet.add(Integer.valueOf(cyb.X5));
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x0 x0Var;
+        if (this.e && view == (x0Var = this.b)) {
+            float O = bm.O(1.67f);
+            float O2 = bm.O(0.67f);
+            Paint paint = this.h;
+            paint.setShadowLayer(O, 0.0f, O2, 520093696);
+            paint.setColor(cyb.u0(cyb.X5, this.a));
+            RectF rectF = bm.P;
+            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
+            canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), paint);
         }
-        b1d b1dVar2 = f1dVar.b;
-        if (b1dVar2 != null && !f1dVar.a) {
-            b1dVar2.f(canvas);
+        return super.drawChild(canvas, view, j);
+    }
+
+    public void setSelected(int i) {
+        if (this.d == i) {
+            return;
         }
-        b1d b1dVar3 = f1dVar.b;
-        if (b1dVar3 != null) {
-            RectF rectF = b1dVar3.g;
-            Paint paint = b1dVar3.d;
-            double radians = Math.toRadians((b1dVar3.T * 3.6d) - (b1dVar3.S * 3.2d)) - 2.0420352248333655d;
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
-            while (true) {
-                float f6 = 0.8f;
-                if (i >= 3) {
-                    break;
-                }
-                if (i == 0) {
-                    f6 = 0.66f;
-                } else if (i != 1) {
-                    f6 = 0.92f;
-                }
-                if (i == 0) {
-                    f = 0.4f;
-                } else if (i == 1) {
-                    f = 0.24f;
-                } else {
-                    f = 0.1f;
-                }
-                float f7 = f4;
-                float f8 = f5;
-                int rgb = Color.rgb(Math.round(Color.red(b1dVar3.g0) * f6), Math.round(Color.green(b1dVar3.g0) * f6), Math.round(Color.blue(b1dVar3.g0) * f6));
-                int f9 = hp2.f(0.45f, b1dVar3.g0, b1dVar3.h0);
-                int f10 = hp2.f(f, b1dVar3.h0, -1);
-                float f11 = cos * abs;
-                float f12 = sin * abs;
-                paint.setShader(new LinearGradient(168.0f - f11, 102.5f - f12, f11 + 168.0f, f12 + 102.5f, new int[]{rgb, rgb, f9, f10, f10}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
-                if (i == 0) {
-                    f2 = 0.3f;
-                } else if (i == 1) {
-                    f2 = 0.88f;
-                } else {
-                    f2 = 1.47f;
-                }
-                if (i == 0) {
-                    f3 = 0.6f;
-                } else if (i == 1) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.43f;
-                }
-                paint.setStrokeWidth(f3);
-                rectF.set(f2, f2, f7 - f2, f8 - f2);
-                float f13 = 25.2f - f2;
-                canvas.drawRoundRect(rectF, f13, f13, paint);
-                i++;
-                f4 = f7;
-                f5 = f8;
-            }
-            float c = b1d.c(((float) Math.sin(Math.toRadians(b1dVar3.T))) * 1.7f);
-            float c2 = b1d.c((-((float) Math.sin(Math.toRadians(b1dVar3.T)))) * 1.7f);
-            int f14 = hp2.f(0.38f, b1dVar3.h0, -1);
-            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{b1d.a(c2 * 0.8f, f14), b1d.a(c2 * 0.38f, f14), b1d.a(0.0f, f14), b1d.a(0.0f, f14), b1d.a(0.38f * c, f14), b1d.a(c * 0.8f, f14)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setStrokeWidth(1.05f);
-            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
-            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
-            paint.setShader(null);
+        this.d = i;
+        a();
+    }
+
+    @Override
+    public final void updateColors() {
+        ShapeDrawable Y;
+        a();
+        if (this.e) {
+            Y = null;
+        } else {
+            Y = cyb.Y(bm.M(18.0f), cyb.u0(cyb.X5, this.a));
         }
-        canvas.restoreToCount(save);
+        this.b.setBackground(Y);
     }
 }

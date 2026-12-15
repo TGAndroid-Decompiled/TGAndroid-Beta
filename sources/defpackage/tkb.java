@@ -1,76 +1,50 @@
 package defpackage;
+public final class tkb implements Runnable {
+    public final byte a = 1;
+    public final ukb b;
+    public final Runnable c;
+    public final boolean d;
 
-import android.app.Activity;
-import android.app.Dialog;
-import org.telegram.ui.ActionBar.e;
-public final class tkb extends e {
-    public final byte a;
-    public final nlb b;
+    public tkb(ukb ukbVar, Runnable runnable, boolean z) {
+        this.b = ukbVar;
+        this.c = runnable;
+        this.d = z;
+    }
 
-    public tkb(nlb nlbVar, byte b) {
-        super(null);
-        this.a = b;
+    @Override
+    public final void run() {
+        int i;
+        byte b = this.a;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        ukb ukbVar = this.b;
         switch (b) {
-            case 1:
-                this.b = nlbVar;
-                super(null);
-                this.currentAccount = nlbVar.c;
+            case 0:
+                ukbVar.g(runnable, z);
                 return;
             default:
-                this.b = nlbVar;
+                runnable.run();
+                ulb ulbVar = ukbVar.a;
+                qm5 qm5Var = ulbVar.U0;
+                if (z) {
+                    i = 2131744217;
+                } else {
+                    i = 2131744218;
+                }
+                qm5Var.a.t(hi6.M0(i, null), false, true);
+                qm5Var.invalidate();
+                ulbVar.f(true, true);
+                ulbVar.d0(true);
+                ulbVar.J0.a(false, true);
+                ulbVar.K0.b(true, true);
+                ulbVar.i0(true, true);
                 return;
         }
     }
 
-    @Override
-    public final Activity getParentActivity() {
-        byte b = this.a;
-        nlb nlbVar = this.b;
-        switch (b) {
-            case 0:
-                return nlbVar.b;
-            default:
-                return nlbVar.b;
-        }
-    }
-
-    @Override
-    public final rxb getResourceProvider() {
-        byte b = this.a;
-        nlb nlbVar = this.b;
-        switch (b) {
-            case 0:
-                return new yv0(nlbVar.a, (byte) 8);
-            default:
-                return new yv0(nlbVar.a, (byte) 9);
-        }
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 0:
-                this.b.T();
-                return false;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 1:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
-        }
+    public tkb(ukb ukbVar, boolean z, Runnable runnable) {
+        this.b = ukbVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

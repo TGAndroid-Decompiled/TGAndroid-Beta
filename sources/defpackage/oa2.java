@@ -4,8 +4,8 @@ import android.content.Context;
 public final class oa2 extends h83 {
     public final ra2 j2;
 
-    public oa2(ra2 ra2Var, Context context, rxb rxbVar, int i) {
-        super(i, rxbVar, context);
+    public oa2(ra2 ra2Var, Context context, yxb yxbVar, int i) {
+        super(i, yxbVar, context);
         this.j2 = ra2Var;
     }
 

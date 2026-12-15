@@ -1,58 +1,11 @@
 package defpackage;
-public enum e5c extends t6c {
+public enum e5c extends a7c {
     public e5c() {
-        super("BeforeAttributeName", 33);
+        super("ScriptDataDoubleEscapeStart", 27);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        f5c f5cVar = t6c.Y;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        o4c o4cVar = t6c.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                    case '=':
-                                        break;
-                                    case '>':
-                                        d4cVar.k();
-                                        d4cVar.c = o4cVar;
-                                        return;
-                                    default:
-                                        d4cVar.i.A();
-                                        ul1Var.q();
-                                        d4cVar.c = f5cVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            d4cVar.l(this);
-                            d4cVar.c = o4cVar;
-                            return;
-                        }
-                    } else {
-                        d4cVar.c = t6c.f0;
-                        return;
-                    }
-                }
-                d4cVar.m(this);
-                d4cVar.i.A();
-                d4cVar.i.u(d);
-                d4cVar.c = f5cVar;
-                return;
-            }
-            return;
-        }
-        d4cVar.m(this);
-        d4cVar.i.A();
-        ul1Var.q();
-        d4cVar.c = f5cVar;
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        a7c.a(k4cVar, ul1Var, a7c.S, a7c.L);
     }
 }

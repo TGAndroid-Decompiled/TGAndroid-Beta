@@ -1,51 +1,51 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
 public final class xia {
-    public static final xia a = new Object();
-    public static final ul4 b;
+    public static final wia Companion = new Object();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    static {
-        f36 f36Var = new f36();
-        f36Var.a(wia.class, d90.a);
-        f36Var.a(cja.class, e90.a);
-        f36Var.a(o93.class, b90.a);
-        f36Var.a(rs.class, a90.a);
-        f36Var.a(sk.class, z80.a);
-        f36Var.a(dx8.class, c90.a);
-        f36Var.d = true;
-        b = new ul4(f36Var, (byte) 12);
+    public xia(int i, String str, String str2, int i2, long j) {
+        if (15 == (i & 15)) {
+            this.a = str;
+            this.b = str2;
+            this.c = i2;
+            this.d = j;
+            return;
+        }
+        f7f.a(i, 15, via.a.d());
+        throw null;
     }
 
-    public static rs a(gm4 gm4Var) {
-        String valueOf;
-        gm4Var.a();
-        Context context = gm4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        if (Build.VERSION.SDK_INT >= 28) {
-            valueOf = String.valueOf(packageInfo.getLongVersionCode());
-        } else {
-            valueOf = String.valueOf(packageInfo.versionCode);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        String str = valueOf;
-        gm4Var.a();
-        String str2 = gm4Var.c.b;
+        if (!(obj instanceof xia)) {
+            return false;
+        }
+        xia xiaVar = (xia) obj;
+        if (dy5.a(this.a, xiaVar.a) && dy5.a(this.b, xiaVar.b) && this.c == xiaVar.c && this.d == xiaVar.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.d;
+        return ((zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public xia(String str, String str2, int i, long j) {
         str2.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str3 = packageInfo.versionName;
-        if (str3 == null) {
-            str3 = str;
-        }
-        Build.MANUFACTURER.getClass();
-        gm4Var.a();
-        dx8 g = t4.g(context);
-        gm4Var.a();
-        return new rs(str2, new sk(packageName, str3, str, g, t4.d(context)));
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

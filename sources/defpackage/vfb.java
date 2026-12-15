@@ -1,24 +1,19 @@
 package defpackage;
-public final class vfb implements Runnable {
-    public final byte a;
-    public final xfb b;
 
-    public vfb(xfb xfbVar, byte b) {
-        this.a = b;
-        this.b = xfbVar;
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class vfb {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xfb xfbVar = this.b;
-        switch (b) {
-            case 0:
-                xfbVar.e();
-                return;
-            default:
-                xfbVar.b();
-                return;
-        }
+    public static vfb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        ?? obj = new Object();
+        obj.a = tL_storyAlbum.album_id;
+        obj.b = tL_storyAlbum.title;
+        obj.c = tL_storyAlbum.icon_photo;
+        obj.d = tL_storyAlbum.icon_video;
+        return obj;
     }
 }

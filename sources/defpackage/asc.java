@@ -1,7 +1,14 @@
 package defpackage;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface asc {
+import java.util.LinkedHashMap;
+public final class asc {
+    public final LinkedHashMap a = new LinkedHashMap();
+
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (wrc wrcVar : linkedHashMap.values()) {
+            wrcVar.a();
+        }
+        linkedHashMap.clear();
+    }
 }

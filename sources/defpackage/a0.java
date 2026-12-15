@@ -69,12 +69,12 @@ public final class a0 implements TextWatcher {
             if (i8 >= arrayList.size() || (i3 = i2 + i8) >= linearLayout.getChildCount()) {
                 break;
             }
-            sec secVar = (sec) arrayList.get(i8);
-            String str2 = secVar.d;
+            zec zecVar = (zec) arrayList.get(i8);
+            String str2 = zecVar.d;
             if (str2 == null) {
-                str2 = (secVar.b + " " + secVar.c).toLowerCase();
+                str2 = (zecVar.b + " " + zecVar.c).toLowerCase();
             }
-            if (!isEmpty && !str2.contains(lowerCase) && ((str = secVar.a) == null || !str.toLowerCase().startsWith(lowerCase))) {
+            if (!isEmpty && !str2.contains(lowerCase) && ((str = zecVar.a) == null || !str.toLowerCase().startsWith(lowerCase))) {
                 z = false;
             } else {
                 z = true;

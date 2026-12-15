@@ -1,17 +1,32 @@
 package defpackage;
-public final class l8f implements cz7 {
-    public static final l8f a = new Object();
+public final class l8f implements u9f {
+    public u9f[] a;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)), 6)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (u9f u9fVar : this.a) {
+            if (u9fVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final icf zzb(Class cls) {
+        u9f[] u9fVarArr;
+        String str;
+        for (u9f u9fVar : this.a) {
+            if (u9fVar.zza(cls)) {
+                return u9fVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

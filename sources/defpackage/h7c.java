@@ -1,18 +1,19 @@
 package defpackage;
+public final class h7c implements Runnable {
+    public final byte a;
+    public final i7c b;
+    public final String c;
+    public final int d;
 
-import android.view.ViewGroup;
-public final class h7c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public h7c(h7c h7cVar) {
-        super((ViewGroup.MarginLayoutParams) h7cVar);
-        this.a = 0;
-        this.a = h7cVar.a;
+    public h7c(i7c i7cVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = i7cVar;
+        this.c = str;
+        this.d = i;
     }
 
-    public h7c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h7c.run():void");
     }
 }

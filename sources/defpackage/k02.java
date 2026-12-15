@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import org.telegram.messenger.Utilities;
-public final class k02 extends sm5 {
+public final class k02 extends um5 {
     public final RectF l1;
     private final Path m1;
     private final Path n1;

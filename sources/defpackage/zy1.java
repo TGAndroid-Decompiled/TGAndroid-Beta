@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class zy1 implements of9 {
+public final class zy1 implements rf9 {
     public final ChatActivityEnterView a;
 
     public zy1(ChatActivityEnterView chatActivityEnterView) {
@@ -22,7 +22,7 @@ public final class zy1 implements of9 {
                 }
                 gw1 gw1Var = chatActivityEnterView.E3;
                 if (gw1Var == null || !gw1Var.p5(view)) {
-                    dk.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new tx1(this, command, (byte) 1));
+                    dk.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new ux1(this, command, (byte) 1));
                 }
             }
         }

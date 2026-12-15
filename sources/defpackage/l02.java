@@ -83,7 +83,7 @@ public final class l02 extends View {
             this.G.setTypeface(bm.o());
             this.G.setFontFeatureSettings("tnum");
             TextPaint textPaint3 = this.G;
-            int i3 = vxb.A6;
+            int i3 = cyb.A6;
             int i4 = ChatActivityEnterView.U7;
             textPaint3.setColor(chatActivityEnterView.I0(i3));
         }
@@ -116,7 +116,7 @@ public final class l02 extends View {
         }
         if (this.a && currentTimeMillis > this.f + 5000) {
             this.f = currentTimeMillis;
-            ij7 s1 = ij7.s1(chatActivityEnterView.R);
+            lj7 s1 = lj7.s1(chatActivityEnterView.R);
             long j5 = chatActivityEnterView.F3;
             threadMessageId = chatActivityEnterView.getThreadMessageId();
             long j6 = threadMessageId;
@@ -245,7 +245,7 @@ public final class l02 extends View {
             this.x.clearSpans();
             StaticLayout staticLayout = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             canvas.save();
-            ms9.m(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            ps9.m(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
             staticLayout.draw(canvas);
             canvas.restore();
             this.I = staticLayout.getLineWidth(0) + 0.0f;
@@ -262,14 +262,14 @@ public final class l02 extends View {
             if (this.E != null) {
                 canvas.save();
                 this.G.setAlpha((int) (this.F * 255.0f));
-                canvas.translate(0.0f, go4.z(1.0f, this.F, f3, measuredHeight - (this.E.getHeight() / 2.0f)));
+                canvas.translate(0.0f, io4.z(1.0f, this.F, f3, measuredHeight - (this.E.getHeight() / 2.0f)));
                 this.E.draw(canvas);
                 canvas.restore();
             }
             canvas.save();
             this.G.setAlpha(255);
             StaticLayout staticLayout3 = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            ms9.m(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            ps9.m(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
             staticLayout3.draw(canvas);
             canvas.restore();
             this.I = staticLayout3.getLineWidth(0) + 0.0f;

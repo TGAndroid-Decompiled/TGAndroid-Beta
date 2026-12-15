@@ -1,18 +1,17 @@
 package defpackage;
-public enum z7f implements gzd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
+public final class z7f implements fz7 {
+    public static final z7f a = new Object();
 
-    z7f(int i) {
-        this.a = i;
+    static {
+        j4c.y(j4c.p(xxd.class, new svd(1)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

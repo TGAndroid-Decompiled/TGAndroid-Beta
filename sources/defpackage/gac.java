@@ -1,48 +1,50 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class gac extends zf9 {
-    public final ArrayList c = new ArrayList();
-    public String d;
-    public final lac e;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class gac implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final sac b;
 
-    public gac(lac lacVar) {
-        this.e = lacVar;
+    public gac(sac sacVar, byte b) {
+        this.a = b;
+        this.b = sacVar;
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        return true;
-    }
-
-    public final void E(ArrayList arrayList, boolean z) {
-        ag9 ag9Var = this.e.r;
-        if (!z) {
-            f();
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        byte b = this.a;
+        sac sacVar = this.b;
+        switch (b) {
+            case 0:
+                sacVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sacVar.a0 = floatValue;
+                syb sybVar = sacVar.S;
+                if (floatValue > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                sybVar.setVisibility(i);
+                sybVar.setAlpha(floatValue);
+                sybVar.setTranslationY((1.0f - floatValue) * (-bm.M(8.0f)));
+                sacVar.b(floatValue);
+                int M = bm.M(100.0f) + bm.m + ((int) (bm.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) sacVar.r.getLayoutParams()).topMargin = M;
+                View view = sacVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                sacVar.h.requestLayout();
+                return;
+            default:
+                sacVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-        boolean canScrollVertically = ag9Var.canScrollVertically(-1);
-        n68.a(new z62(this, arrayList, (byte) 7), true).c(this);
-        if (!canScrollVertically) {
-            ag9Var.A0(0);
-        }
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(defpackage.bh9 r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gac.t(bh9, int):void");
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        kac kacVar = new kac(this.e, viewGroup.getContext());
-        kacVar.setLayoutParams(new ng9(-1, -2));
-        return new bh9(kacVar);
     }
 }

@@ -1,6 +1,11 @@
 package defpackage;
+
+import java.util.LinkedHashSet;
 public final class cqd {
-    public int a;
-    public long b;
-    public Object c;
+    public final LinkedHashSet a = new LinkedHashSet();
+    public final g27 b;
+
+    public cqd(g27 g27Var) {
+        this.b = g27Var;
+    }
 }

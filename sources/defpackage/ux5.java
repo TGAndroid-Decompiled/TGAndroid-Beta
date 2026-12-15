@@ -1,12 +1,34 @@
 package defpackage;
-public interface ux5 {
-    Object a(ib3 ib3Var);
+public final class ux5 {
+    public final int a;
+    public final int b;
 
-    Object b(qz2 qz2Var);
+    public ux5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 
-    Object c(qv4 qv4Var, qz2 qz2Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ux5.class == obj.getClass()) {
+            ux5 ux5Var = (ux5) obj;
+            if (this.a == ux5Var.a && this.b == ux5Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    hq4 d();
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
 
-    Object e(ew4 ew4Var, qz2 qz2Var);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return ps9.k(sb, this.b, ")");
+    }
 }

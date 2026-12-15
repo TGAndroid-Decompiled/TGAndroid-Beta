@@ -4,8 +4,8 @@ import android.content.Context;
 public final class at1 extends nw1 {
     public final gw1 N;
 
-    public at1(gw1 gw1Var, Context context, rxb rxbVar, sr1 sr1Var, tm0 tm0Var) {
-        super(context, rxbVar, sr1Var, tm0Var);
+    public at1(gw1 gw1Var, Context context, yxb yxbVar, sr1 sr1Var, tm0 tm0Var) {
+        super(context, yxbVar, sr1Var, tm0Var);
         this.N = gw1Var;
     }
 
@@ -13,7 +13,7 @@ public final class at1 extends nw1 {
     public final void setVisibility(int i) {
         boolean z;
         super.setVisibility(i);
-        ovf ovfVar = this.N.Jd;
+        yvf yvfVar = this.N.Jd;
         boolean z2 = false;
         if (i == 0) {
             z = true;
@@ -23,6 +23,6 @@ public final class at1 extends nw1 {
         if (getMeasuredWidth() > 0) {
             z2 = true;
         }
-        ovfVar.s(3, z, z2);
+        yvfVar.s(3, z, z2);
     }
 }

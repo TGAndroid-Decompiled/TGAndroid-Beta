@@ -1,36 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class nea implements Runnable {
     public final byte a;
-    public final nga b;
-    public final TLRPC.Message c;
-    public final boolean d;
+    public final qga b;
+    public final long c;
+    public final ArrayList d;
 
-    public nea(nga ngaVar, TLRPC.Message message, boolean z, byte b) {
+    public nea(qga qgaVar, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ngaVar;
-        this.c = message;
-        this.d = z;
+        this.b = qgaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        nga ngaVar = this.b;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        qga qgaVar = this.b;
         switch (b) {
             case 0:
-                ngaVar.c0(message.id);
-                ngaVar.h0(message.id, z);
+                qgaVar.getMessagesController().t3(arrayList, j);
                 return;
             case 1:
-                ngaVar.c0(message.id);
-                ngaVar.h0(message.id, z);
+                qgaVar.getMessagesController().t3(arrayList, j);
                 return;
             default:
-                ngaVar.f0(message, z);
+                qgaVar.getMessagesController().t3(arrayList, j);
                 return;
         }
     }

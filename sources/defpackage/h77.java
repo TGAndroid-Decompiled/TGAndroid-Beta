@@ -2,261 +2,134 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
+import android.view.ViewGroup;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class h77 extends LinearLayout {
-    public final mf0 a;
-    public final ac b;
-    public final TextView c;
-    public final ad0 d;
-    public final rxb e;
-    public Drawable f;
-    public boolean h;
-    public boolean n;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class h77 extends ViewGroup {
+    public final GestureDetector a;
+    private final Path b;
+    public final RectF c;
+    public boolean d;
+    public final i77 e;
 
-    public h77(Context context, rxb rxbVar) {
+    public h77(i77 i77Var, Context context) {
         super(context);
-        this.h = false;
-        this.e = rxbVar;
-        setOrientation(0);
-        ad0 ad0Var = new ad0((rxb) null);
-        this.d = ad0Var;
-        ad0Var.s(bm.M(18.0f));
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(14.0f));
-        addView(mf0Var, x2f.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
-        ac acVar = new ac(context, (byte) 26);
-        this.b = acVar;
-        xyb.X(acVar, vxb.A6, rxbVar);
-        acVar.setTextSize(1, 15.0f);
-        acVar.setSingleLine(true);
-        acVar.setGravity(3);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        acVar.setEllipsize(truncateAt);
-        addView(acVar, x2f.t(-2, -2, 16, 12, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        xyb.X(textView, vxb.u6, rxbVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setSingleLine(true);
-        textView.setGravity(3);
-        textView.setEllipsize(truncateAt);
-        addView(textView, x2f.t(-2, -2, 16, 12, 0, 8, 0));
-    }
-
-    public final void a() {
-        this.b.setPadding(0, 0, 0, 0);
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            if (drawable instanceof qm) {
-                ((qm) drawable).o(this);
-            }
-            this.f = null;
-            invalidate();
-        }
+        this.e = i77Var;
+        this.a = new GestureDetector(getContext(), new qo3(this, (byte) 1));
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = true;
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
+        canvas.save();
+        canvas.clipPath(this.b);
         super.dispatchDraw(canvas);
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            if (drawable instanceof qm) {
-                f = 24.0f;
-            } else {
-                f = 20.0f;
-            }
-            int M = bm.M(f);
-            if (this.f instanceof qm) {
-                f2 = -2.0f;
-            } else {
-                f2 = 0.0f;
-            }
-            int M2 = bm.M(f2);
-            Drawable drawable2 = this.f;
-            ac acVar = this.b;
-            drawable2.setBounds(acVar.getLeft() + M2, ((acVar.getBottom() + acVar.getTop()) - M) / 2, acVar.getLeft() + M2 + M, ((acVar.getBottom() + acVar.getTop()) + M) / 2);
-            Drawable drawable3 = this.f;
-            if (drawable3 instanceof qm) {
-                ((qm) drawable3).p(System.currentTimeMillis());
-            }
-            this.f.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.n = true;
-        Drawable drawable = this.f;
-        if (drawable instanceof qm) {
-            ((qm) drawable).b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.n = false;
-        Drawable drawable = this.f;
-        if (drawable instanceof qm) {
-            ((qm) drawable).o(this);
-        }
+        canvas.restore();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
+        this.e.c.draw(canvas);
         super.onDraw(canvas);
-        if (this.h) {
-            canvas.drawLine(bm.M(52.0f), getHeight() - 1, getWidth() - bm.M(8.0f), getHeight() - 1, vxb.h0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int height = getHeight();
+        i77 i77Var = this.e;
+        int i5 = i77Var.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = i77Var.f;
+        int i6 = i77Var.b;
+        int c = (height - i77Var.c()) / 2;
+        int width = getWidth();
+        k29 k29Var = i77Var.h;
+        int measuredWidth = (width - k29Var.getMeasuredWidth()) / 2;
+        k29Var.layout(measuredWidth, c, k29Var.getMeasuredWidth() + measuredWidth, k29Var.getMeasuredHeight() + c);
+        f77 f77Var = i77Var.n;
+        f77Var.layout(k29Var.getLeft(), k29Var.getTop(), k29Var.getRight(), f77Var.getMeasuredHeight() + k29Var.getTop());
+        int v = ps9.v(12.0f, k29Var.getMeasuredHeight(), c);
+        TextView textView = i77Var.d;
+        textView.layout(bm.M(16.0f) + k29Var.getLeft(), v, k29Var.getRight() - bm.M(16.0f), textView.getMeasuredHeight() + v);
+        int measuredHeight = textView.getMeasuredHeight() + v;
+        TextView textView2 = i77Var.e;
+        int i7 = 8;
+        if (textView2.getVisibility() != 8) {
+            int M = bm.M(4.0f) + measuredHeight;
+            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
+            measuredHeight = textView2.getMeasuredHeight() + M;
         }
+        int M2 = bm.M(12.0f) + measuredHeight;
+        i77Var.c.setBounds(k29Var.getLeft() - i6, k29Var.getTop() - i5, k29Var.getRight() + i6, i5 + M2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((k29Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, k29Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4) {
+            i7 = 0;
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(i7);
+        int M3 = bm.M(6.0f);
+        RectF rectF = this.c;
+        rectF.set(k29Var.getLeft(), k29Var.getTop(), k29Var.getRight(), k29Var.getTop() + (M3 << 1));
+        this.b.reset();
+        Path path = this.b;
+        float f = M3;
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, f, f, direction);
+        rectF.set(i, k29Var.getTop() + M3, i3, i4);
+        this.b.addRect(rectF, direction);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), 1073741824));
+        setWillNotDraw(false);
+        super.onMeasure(i, i2);
+        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (bm.M(12.0f) << 1);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE);
+        i77 i77Var = this.e;
+        k29 k29Var = i77Var.h;
+        k29Var.measure(makeMeasureSpec, makeMeasureSpec);
+        i77Var.n.measure(makeMeasureSpec, makeMeasureSpec);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (bm.M(16.0f) << 1), 1073741824);
+        i77Var.d.measure(makeMeasureSpec2, 0);
+        i77Var.e.measure(makeMeasureSpec2, 0);
+        i77Var.f.measure(View.MeasureSpec.makeMeasureSpec(k29Var.getMeasuredWidth() + (i77Var.b << 1), Integer.MIN_VALUE), 0);
     }
 
-    public void setChat(TLRPC.Chat chat) {
-        a();
-        ac acVar = this.b;
-        TextView textView = this.c;
-        mf0 mf0Var = this.a;
-        if (chat == null) {
-            acVar.setText("");
-            textView.setText("");
-            mf0Var.setImageDrawable(null);
-            return;
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Point point = bm.q;
+        int i5 = point.x;
+        int i6 = point.y;
+        i77 i77Var = this.e;
+        if (i5 > i6) {
+            super/*android.app.Dialog*/.dismiss();
         }
-        ad0 ad0Var = this.d;
-        ad0Var.p(chat);
-        TLRPC.ChatPhoto chatPhoto = chat.photo;
-        if (chatPhoto != null && chatPhoto.photo_small != null) {
-            mf0Var.g(chat, ad0Var);
-        } else {
-            mf0Var.setImageDrawable(ad0Var);
-        }
-        acVar.setText(chat.title);
-        String K = bf2.K(chat, false);
-        if (K != null) {
-            textView.setText("@".concat(K));
-        } else {
-            textView.setText("");
-        }
-        mf0Var.setVisibility(0);
-        textView.setVisibility(0);
-    }
-
-    public void setDivider(boolean z) {
-        if (z != this.h) {
-            this.h = z;
-            setWillNotDraw(!z);
-            invalidate();
-        }
-    }
-
-    public void setEmojiSuggestion(iy6 iy6Var) {
-        this.a.setVisibility(4);
-        this.c.setVisibility(4);
-        String str = iy6Var.a;
-        if (str != null && str.startsWith("animated_")) {
-            try {
-                Drawable drawable = this.f;
-                if (drawable instanceof qm) {
-                    ((qm) drawable).o(this);
-                    this.f = null;
-                }
-                qm m = qm.m(wkc.t0, Long.parseLong(iy6Var.a.substring(9)), null, 0);
-                this.f = m;
-                if (this.n) {
-                    m.b(this);
-                }
-            } catch (Exception unused) {
-                this.f = oy3.g(iy6Var.a);
+        if (i != i3 && i2 != i4) {
+            if (!this.d) {
+                i77Var.f();
             }
-        } else {
-            this.f = oy3.g(iy6Var.a);
+            this.d = false;
         }
-        Drawable drawable2 = this.f;
-        ac acVar = this.b;
-        if (drawable2 == null) {
-            acVar.setPadding(0, 0, 0, 0);
-            StringBuilder sb = new StringBuilder();
-            sb.append(iy6Var.a);
-            sb.append(":  ");
-            sb.append(iy6Var.b);
-            acVar.setText(sb);
-            return;
-        }
-        acVar.setPadding(bm.M(22.0f), 0, 0, 0);
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(":  ");
-        sb2.append(iy6Var.b);
-        acVar.setText(sb2);
     }
 
-    public void setIsDarkTheme(boolean z) {
-        TextView textView = this.c;
-        ac acVar = this.b;
-        if (z) {
-            xyb.q(acVar);
-            xyb.q(textView);
-            acVar.setTextColor(-1);
-            textView.setTextColor(-4473925);
-            return;
-        }
-        int i = vxb.A6;
-        rxb rxbVar = this.e;
-        xyb.X(acVar, i, rxbVar);
-        xyb.X(textView, vxb.u6, rxbVar);
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.onTouchEvent(motionEvent);
     }
 
-    public void setText(String str) {
-        a();
-        this.a.setVisibility(4);
-        this.c.setVisibility(4);
-        this.b.setText(str);
-    }
-
-    public void setUser(TLRPC.User user) {
-        a();
-        ac acVar = this.b;
-        TextView textView = this.c;
-        mf0 mf0Var = this.a;
-        if (user == null) {
-            acVar.setText("");
-            textView.setText("");
-            mf0Var.setImageDrawable(null);
-            return;
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e.c && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        ad0 ad0Var = this.d;
-        ad0Var.q(user);
-        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
-        if (userProfilePhoto != null && userProfilePhoto.photo_small != null) {
-            mf0Var.g(user, ad0Var);
-        } else {
-            mf0Var.setImageDrawable(ad0Var);
-        }
-        acVar.setText(klc.r(user));
-        if (klc.p(user) != null) {
-            textView.setText("@" + klc.p(user));
-        } else {
-            textView.setText("");
-        }
-        mf0Var.setVisibility(0);
-        textView.setVisibility(0);
+        return true;
     }
 }

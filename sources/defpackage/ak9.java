@@ -1,17 +1,18 @@
 package defpackage;
-public final class ak9 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public ak9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ak9 extends FrameLayout {
+    public View a;
+    public TextView b;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ak9.run():void");
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

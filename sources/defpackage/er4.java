@@ -1,33 +1,21 @@
 package defpackage;
+public final class er4 implements xmc {
+    public final byte a = 0;
+    public final ux1 b;
+    public final fr5 c;
 
-import android.animation.ValueAnimator;
-public final class er4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gr4 b;
-
-    public er4(gr4 gr4Var, byte b) {
-        this.a = b;
-        this.b = gr4Var;
+    public er4(ux1 ux1Var, fr5 fr5Var) {
+        this.b = ux1Var;
+        this.c = fr5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gr4 gr4Var = this.b;
-        switch (b) {
-            case 0:
-                gr4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gr4Var.invalidate();
-                return;
-            case 1:
-                gr4Var.getClass();
-                gr4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                gr4Var.invalidate();
-                return;
-            default:
-                gr4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gr4Var.invalidate();
-                return;
-        }
+    public final void a(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.er4.a(java.lang.Object):void");
+    }
+
+    public er4(fr5 fr5Var, ux1 ux1Var) {
+        this.c = fr5Var;
+        this.b = ux1Var;
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-public class p02 extends db9 {
+public class p02 extends gb9 {
     public final gn E;
     public final m02 F;
     public n02 r;
@@ -41,7 +41,7 @@ public class p02 extends db9 {
                 canvas2 = canvas;
                 canvas2.save();
             }
-            float z = go4.z(1.0f, d, 0.6f, 0.4f);
+            float z = io4.z(1.0f, d, 0.6f, 0.4f);
             canvas2.scale(z, z, width, height);
             super.onDraw(canvas);
             canvas2.restore();

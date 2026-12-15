@@ -3,7 +3,7 @@ package defpackage;
 import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
-public final class t62 implements qmc {
+public final class t62 implements xmc {
     public final byte a = 0;
     public final boolean b;
     public final boolean c;

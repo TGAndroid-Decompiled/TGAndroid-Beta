@@ -33,19 +33,19 @@ public final class w52 implements Runnable {
                 bm.f3(new w52(i62Var, (byte) 7));
                 return;
             case 5:
-                mj6 mj6Var = i62Var.f0;
+                oj6 oj6Var = i62Var.f0;
                 i62Var.s0();
                 if (i62Var.C0) {
                     i62Var.C0 = false;
                     return;
                 }
-                q65 q65Var = i62Var.V;
-                if (q65Var != null && (location = i62Var.A0) != null) {
-                    location.setLatitude(((hq5) q65Var.d().b).a);
-                    i62Var.A0.setLongitude(((hq5) i62Var.V.d().b).b);
+                s65 s65Var = i62Var.V;
+                if (s65Var != null && (location = i62Var.A0) != null) {
+                    location.setLatitude(((jq5) s65Var.d().b).a);
+                    i62Var.A0.setLongitude(((jq5) i62Var.V.d().b).b);
                 }
-                mj6Var.L(i62Var.A0);
-                mj6Var.H();
+                oj6Var.L(i62Var.A0);
+                oj6Var.H();
                 return;
             case 6:
                 View view = i62Var.d0;

@@ -1,67 +1,159 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.SystemClock;
-public final class jja {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final via d;
+import android.content.pm.ShortcutManager;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.Task;
+import java.io.File;
+import java.io.FileNotFoundException;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class jja implements Continuation, dz4, vd, rmc, bzb, czb, fua, OnFailureListener, zmc, Vector.TLDeserializer {
+    public final byte a;
 
-    static {
-        String str = gmc.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+    public jja(byte b) {
+        this.a = b;
     }
 
-    public jja(int i, Bundle bundle, long j, via viaVar) {
-        boolean z = true;
-        if (viaVar != null && i >= 0 && i != 1) {
+    public static ShortcutManager a(Object obj) {
+        return (ShortcutManager) obj;
+    }
+
+    public static Class c() {
+        return ShortcutManager.class;
+    }
+
+    public static void j(Object obj) {
+        throw new IllegalArgumentException(obj.toString());
+    }
+
+    public static void k(Object obj, String str) {
+        throw new FileNotFoundException(str + obj);
+    }
+
+    public static void l(Throwable th) {
+        throw new IllegalStateException(th);
+    }
+
+    @Override
+    public final float d(RecyclerView recyclerView) {
+        return hua.j(recyclerView);
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 26:
+                return TLRPC.AttachMenuPeerType.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_attachMenuBotIcon.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.TL_attachMenuBotIconColor.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override
+    public final void e(int i, View view) {
+        ((c7b) view).setColor(i);
+    }
+
+    @Override
+    public final Object f(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        switch (this.a) {
+            case 11:
+                if (num.intValue() == 0) {
+                    return hi6.G(num2.intValue(), "MaximumReactionsValue", new Object[0]);
+                }
+                return String.valueOf(num2);
+            default:
+                if (num.intValue() == 0) {
+                    if (num2.intValue() == 0) {
+                        return hi6.M0(2131748523, null);
+                    }
+                    return hi6.H(',', "Stars", num2.intValue());
+                }
+                return String.valueOf(num2);
+        }
+    }
+
+    @Override
+    public final int g(View view) {
+        return ((c7b) view).y;
+    }
+
+    @Override
+    public final RecyclerView h(View view) {
+        return ((g9b) view).a;
+    }
+
+    @Override
+    public final Object n(Object obj) {
+        Integer num = (Integer) obj;
+        int i = tna.P2;
+        return 0;
+    }
+
+    @Override
+    public final void o(de deVar, int i) {
+        switch (this.a) {
+            case 3:
+                return;
+            case 4:
+                deVar.dismiss();
+                return;
+            case 5:
+                deVar.dismiss();
+                return;
+            case 6:
+                deVar.dismiss();
+                return;
+            case 13:
+                s4b.d2(new thc(6, null));
+                return;
+            default:
+                deVar.dismiss();
+                return;
+        }
+    }
+
+    @Override
+    public final void r(RecyclerView recyclerView) {
+        ps9.d(recyclerView);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        boolean z;
+        if (task.isSuccessful()) {
+            m90 m90Var = (m90) task.getResult();
+            ule uleVar = ule.b;
+            uleVar.h("Crashlytics report successfully enqueued to DataTransport: " + m90Var.b);
+            File file = m90Var.c;
+            if (file.delete()) {
+                uleVar.h("Deleted report file: " + file.getPath());
+            } else {
+                uleVar.l("Crashlytics could not delete report file: " + file.getPath(), null);
+            }
+            z = true;
+        } else {
+            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
             z = false;
         }
-        a7f.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (viaVar == null && i < 0) {
-            viaVar = new via(i);
-        }
-        this.d = viaVar;
+        return Boolean.valueOf(z);
     }
 
-    public static jja a(Bundle bundle) {
-        via viaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle o = gmc.o(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(via.d, 1000);
-            String string = bundle2.getString(via.e, "");
-            Bundle o2 = gmc.o(bundle2.getBundle(via.f));
-            if (o2 == null) {
-                o2 = Bundle.EMPTY;
-            }
-            viaVar = new via(string, i2, o2);
-        } else if (i != 0) {
-            viaVar = new via(i);
-        } else {
-            viaVar = null;
-        }
-        via viaVar2 = viaVar;
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        return new jja(i, o, j, viaVar2);
+    @Override
+    public final void onFailure(Exception exc) {
     }
 
-    public jja(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+    private final void m(de deVar, int i) {
     }
 }

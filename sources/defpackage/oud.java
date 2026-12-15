@@ -1,17 +1,14 @@
 package defpackage;
-public final class oud implements cz7 {
-    public static final oud a = new Object();
+public abstract class oud {
+    public static final xb4 a;
+    public static final xb4 b;
+    public static final xb4[] c;
 
     static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        xb4 xb4Var = new xb4("EXECUTE", 1L);
+        a = xb4Var;
+        xb4 xb4Var2 = new xb4("INIT", 1L);
+        b = xb4Var2;
+        c = new xb4[]{xb4Var, xb4Var2};
     }
 }

@@ -1,240 +1,204 @@
 package defpackage;
 
-import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
 import android.graphics.Rect;
+import android.graphics.Region;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import java.lang.reflect.InvocationTargetException;
-public class su3 extends ListView {
-    public final Rect a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public qu3 h;
-    public boolean n;
-    public final boolean r;
-    public boolean s;
-    public ke6 w;
-    public p1 x;
+public final class su3 extends Drawable implements Drawable.Callback {
+    public Drawable a;
+    public boolean b;
 
-    public su3(Context context, boolean z) {
-        super(context, null, 2130968772);
-        this.a = new Rect();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = 0;
-        this.r = z;
-        setCacheColorHint(0);
+    public final void a(Canvas canvas) {
+        this.a.draw(canvas);
     }
 
-    public final int a(int i, int i2) {
-        int i3;
-        int listPaddingTop = getListPaddingTop();
-        int listPaddingBottom = getListPaddingBottom();
-        int dividerHeight = getDividerHeight();
-        Drawable divider = getDivider();
-        ListAdapter adapter = getAdapter();
-        int i4 = listPaddingTop + listPaddingBottom;
-        if (adapter == null) {
-            return i4;
-        }
-        dividerHeight = (dividerHeight <= 0 || divider == null) ? 0 : 0;
-        int count = adapter.getCount();
-        int i5 = 0;
-        View view = null;
-        for (int i6 = 0; i6 < count; i6++) {
-            int itemViewType = adapter.getItemViewType(i6);
-            if (itemViewType != i5) {
-                view = null;
-                i5 = itemViewType;
-            }
-            view = adapter.getView(i6, view, this);
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            if (layoutParams == null) {
-                layoutParams = generateDefaultLayoutParams();
-                view.setLayoutParams(layoutParams);
-            }
-            int i7 = layoutParams.height;
-            if (i7 > 0) {
-                i3 = View.MeasureSpec.makeMeasureSpec(i7, 1073741824);
-            } else {
-                i3 = 0;
-            }
-            view.measure(i, i3);
-            view.forceLayout();
-            if (i6 > 0) {
-                i4 += dividerHeight;
-            }
-            i4 += view.getMeasuredHeight();
-            if (i4 >= i2) {
-                return i2;
-            }
-        }
-        return i4;
+    public final void b(float f, float f2) {
+        this.a.setHotspot(f, f2);
     }
 
-    public final boolean b(int r18, android.view.MotionEvent r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.su3.b(int, android.view.MotionEvent):boolean");
+    public final void c(int i, int i2, int i3, int i4) {
+        this.a.setHotspotBounds(i, i2, i3, i4);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable selector;
-        Rect rect = this.a;
-        if (!rect.isEmpty() && (selector = getSelector()) != null) {
-            selector.setBounds(rect);
-            selector.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        if (this.x == null) {
-            super.drawableStateChanged();
-            qu3 qu3Var = this.h;
-            if (qu3Var != null) {
-                qu3Var.b = true;
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
-        }
-    }
-
-    @Override
-    public final boolean hasFocus() {
-        if (!this.r && !super.hasFocus()) {
+    public final boolean d(boolean z, boolean z2) {
+        if (!super.setVisible(z, z2) && !this.a.setVisible(z, z2)) {
             return false;
         }
         return true;
     }
 
     @Override
-    public final boolean hasWindowFocus() {
-        if (!this.r && !super.hasWindowFocus()) {
-            return false;
+    public final void draw(Canvas canvas) {
+        if (this.b) {
+            a(canvas);
         }
-        return true;
     }
 
     @Override
-    public final boolean isFocused() {
-        if (!this.r && !super.isFocused()) {
-            return false;
-        }
-        return true;
+    public final int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
     }
 
     @Override
-    public final boolean isInTouchMode() {
-        if ((this.r && this.n) || super.isInTouchMode()) {
-            return true;
+    public final Drawable getCurrent() {
+        return this.a.getCurrent();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return this.a.getMinimumHeight();
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return this.a.getMinimumWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.a.getOpacity();
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        return this.a.getPadding(rect);
+    }
+
+    @Override
+    public final int[] getState() {
+        return this.a.getState();
+    }
+
+    @Override
+    public final Region getTransparentRegion() {
+        return this.a.getTransparentRegion();
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override
+    public final boolean isAutoMirrored() {
+        return this.a.isAutoMirrored();
+    }
+
+    @Override
+    public final boolean isStateful() {
+        return this.a.isStateful();
+    }
+
+    @Override
+    public final void jumpToCurrentState() {
+        this.a.jumpToCurrentState();
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final boolean onLevelChange(int i) {
+        return this.a.setLevel(i);
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setAutoMirrored(boolean z) {
+        this.a.setAutoMirrored(z);
+    }
+
+    @Override
+    public final void setChangingConfigurations(int i) {
+        this.a.setChangingConfigurations(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setDither(boolean z) {
+        this.a.setDither(z);
+    }
+
+    @Override
+    public final void setFilterBitmap(boolean z) {
+        this.a.setFilterBitmap(z);
+    }
+
+    @Override
+    public final void setHotspot(float f, float f2) {
+        if (this.b) {
+            b(f, f2);
+        }
+    }
+
+    @Override
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        if (this.b) {
+            c(i, i2, i3, i4);
+        }
+    }
+
+    @Override
+    public final boolean setState(int[] iArr) {
+        if (this.b) {
+            return this.a.setState(iArr);
         }
         return false;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        this.x = null;
-        super.onDetachedFromWindow();
+    public final void setTint(int i) {
+        this.a.setTint(i);
     }
 
     @Override
-    public boolean onHoverEvent(MotionEvent motionEvent) {
-        int i = Build.VERSION.SDK_INT;
-        if (i < 26) {
-            return super.onHoverEvent(motionEvent);
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 10 && this.x == null) {
-            p1 p1Var = new p1(this, (byte) 29);
-            this.x = p1Var;
-            post(p1Var);
-        }
-        boolean onHoverEvent = super.onHoverEvent(motionEvent);
-        if (actionMasked != 9 && actionMasked != 7) {
-            setSelection(-1);
-            return onHoverEvent;
-        }
-        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
-            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
-            if (childAt.isEnabled()) {
-                requestFocus();
-                if (i >= 30 && ou3.d) {
-                    try {
-                        ou3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
-                        ou3.b.invoke(this, Integer.valueOf(pointToPosition));
-                        ou3.c.invoke(this, Integer.valueOf(pointToPosition));
-                    } catch (IllegalAccessException e) {
-                        e.printStackTrace();
-                    } catch (InvocationTargetException e2) {
-                        e2.printStackTrace();
-                    }
-                } else {
-                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
-                }
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
-        }
-        return onHoverEvent;
+    public final void setTintList(ColorStateList colorStateList) {
+        this.a.setTintList(colorStateList);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        }
-        p1 p1Var = this.x;
-        if (p1Var != null) {
-            su3 su3Var = (su3) p1Var.b;
-            su3Var.x = null;
-            su3Var.removeCallbacks(p1Var);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setListSelectionHidden(boolean z) {
-        this.n = z;
+    public final void setTintMode(PorterDuff.Mode mode) {
+        this.a.setTintMode(mode);
     }
 
     @Override
-    public void setSelector(Drawable drawable) {
-        qu3 qu3Var = null;
-        if (drawable != 0) {
-            ?? drawable2 = new Drawable();
-            Drawable drawable3 = drawable2.a;
-            if (drawable3 != null) {
-                drawable3.setCallback(null);
-            }
-            drawable2.a = drawable;
-            drawable.setCallback(drawable2);
-            drawable2.b = true;
-            qu3Var = drawable2;
+    public final boolean setVisible(boolean z, boolean z2) {
+        if (this.b) {
+            return d(z, z2);
         }
-        this.h = qu3Var;
-        super.setSelector(qu3Var);
-        Rect rect = new Rect();
-        if (drawable != 0) {
-            drawable.getPadding(rect);
-        }
-        this.b = rect.left;
-        this.c = rect.top;
-        this.d = rect.right;
-        this.e = rect.bottom;
+        return false;
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

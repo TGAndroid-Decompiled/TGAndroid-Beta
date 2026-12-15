@@ -1,32 +1,17 @@
 package defpackage;
-public final class l9e extends gae {
-    public final int d;
+public final class l9e implements fz7 {
+    public static final l9e a = new Object();
 
-    public l9e(int i, byte[] bArr) {
-        super(bArr);
-        gae.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ms9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
+        throw new ClassCastException();
     }
 }

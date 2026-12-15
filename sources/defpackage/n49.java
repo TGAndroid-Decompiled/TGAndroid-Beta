@@ -1,101 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-public abstract class n49 {
-    public static final jm9 a = new Object();
-    public static final Object b = new Object();
-    public static en7 c = null;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class n49 {
+    public final int a;
+    public final ImageReceiver b;
+    public int c;
+    public boolean d;
+    public float e;
+    public final gn f;
+    public final gn g;
+    public final gn h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
 
-    public static long a(Context context) {
-        PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        if (Build.VERSION.SDK_INT >= 33) {
-            return l49.a(packageManager, context).lastUpdateTime;
+    public n49(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        ad0 ad0Var = new ad0((yxb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        f73 f73Var = f73.h;
+        this.f = new gn(420L, profileStoriesView, f73Var);
+        this.g = new gn(420L, profileStoriesView, f73Var);
+        this.h = new gn(420L, profileStoriesView, f73Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.q0(bm.M(200.0f));
+        imageReceiver.p0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.I();
         }
-        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
-    }
-
-    public static en7 b() {
-        en7 en7Var = new en7((byte) 24);
-        c = en7Var;
-        a.k(en7Var);
-        return c;
-    }
-
-    public static void c(Context context, boolean z) {
-        boolean z2;
-        boolean z3;
-        m49 a2;
-        int i;
-        if (z || c == null) {
-            synchronized (b) {
-                if (!z) {
-                    if (c != null) {
-                        return;
-                    }
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 != 30) {
-                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
-                    long length = file.length();
-                    int i3 = 0;
-                    if (file.exists() && length > 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
-                    long length2 = file2.length();
-                    if (file2.exists() && length2 > 0) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    try {
-                        long a3 = a(context);
-                        File file3 = new File(context.getFilesDir(), "profileInstalled");
-                        if (file3.exists()) {
-                            try {
-                                a2 = m49.a(file3);
-                            } catch (IOException unused) {
-                                b();
-                                return;
-                            }
-                        } else {
-                            a2 = null;
-                        }
-                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
-                            i3 = i;
-                        } else if (z2) {
-                            i3 = 1;
-                        } else if (z3) {
-                            i3 = 2;
-                        }
-                        if (z && z3 && i3 != 1) {
-                            i3 = 2;
-                        }
-                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
-                            i3 = 3;
-                        }
-                        m49 m49Var = new m49(1, i3, a3, length2);
-                        if (a2 == null || !a2.equals(m49Var)) {
-                            try {
-                                m49Var.b(file3);
-                            } catch (IOException unused2) {
-                            }
-                        }
-                        b();
-                        return;
-                    } catch (PackageManager.NameNotFoundException unused3) {
-                        b();
-                        return;
-                    }
-                }
-                b();
+        j75[] j75VarArr = rgb.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject b2 = lj7.s1(imageReceiver.d).b2(storyItem.dialogId);
+            ad0Var.k(b2);
+            imageReceiver.U(b2, ad0Var, null);
+            return;
+        }
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.Z(st5.c(wf4.x(document.thumbs, bm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, rt5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
             }
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
+        }
+        if (photo != null && (arrayList = photo.sizes) != null) {
+            imageReceiver.Y(null, null, st5.i(wf4.x(arrayList, bm.M(25.0f), false, null, true), photo), "25_25", null, null, rt5.i(photo.sizes), 0L, null, storyItem, 0);
+        } else {
+            imageReceiver.f();
         }
     }
 }

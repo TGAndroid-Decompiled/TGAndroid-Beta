@@ -1,52 +1,92 @@
 package defpackage;
-public final class ik5 {
-    public final wbc a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public long g;
-    public long h;
+public final class ik5 implements by3 {
+    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
+    public String a;
+    public dcc b;
+    public final m8a c;
+    public final String d;
+    public final s68 e;
+    public final kq7 f;
+    public final boolean[] g = new boolean[4];
+    public final hk5 h;
+    public long i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public boolean p;
+    public boolean q;
 
-    public ik5(wbc wbcVar) {
-        this.a = wbcVar;
-    }
-
-    public final void a(int i, int i2, byte[] bArr) {
-        boolean z;
-        if (this.c) {
-            int i3 = this.f;
-            int i4 = (i + 1) - i3;
-            if (i4 < i2) {
-                if (((bArr[i4] & 192) >> 6) == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                this.d = z;
-                this.c = false;
-                return;
-            }
-            this.f = (i2 - i) + i3;
-        }
-    }
-
-    public final void b(int i, long j, boolean z) {
-        boolean z2;
-        if (this.h != -9223372036854775807L) {
-            z2 = true;
+    public ik5(m8a m8aVar, String str) {
+        this.c = m8aVar;
+        this.d = str;
+        ?? obj = new Object();
+        obj.a = new byte[128];
+        this.h = obj;
+        if (m8aVar != null) {
+            this.f = new kq7(178);
+            this.e = new s68();
         } else {
-            z2 = false;
+            this.f = null;
+            this.e = null;
         }
-        a7f.p(z2);
-        if (this.e == 182 && z && this.b) {
-            boolean z3 = this.d;
-            long j2 = this.h;
-            this.a.a(j2, z3 ? 1 : 0, (int) (j - this.g), i, null);
+        this.m = -9223372036854775807L;
+        this.o = -9223372036854775807L;
+    }
+
+    @Override
+    public final void b(defpackage.s68 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ik5.b(s68):void");
+    }
+
+    @Override
+    public final void d() {
+        tqd.a(this.g);
+        hk5 hk5Var = this.h;
+        hk5Var.d = false;
+        hk5Var.b = 0;
+        hk5Var.c = 0;
+        kq7 kq7Var = this.f;
+        if (kq7Var != null) {
+            kq7Var.c();
         }
-        if (this.e != 179) {
-            this.g = j;
+        this.i = 0L;
+        this.j = false;
+        this.m = -9223372036854775807L;
+        this.o = -9223372036854775807L;
+    }
+
+    @Override
+    public final void f() {
+        this.b.getClass();
+        long j = this.o;
+        if (j != -9223372036854775807L) {
+            boolean z = this.p;
+            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
         }
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.m = j;
+    }
+
+    @Override
+    public final void h(db4 db4Var, tgc tgcVar) {
+        tgcVar.a();
+        tgcVar.b();
+        this.a = tgcVar.e;
+        tgcVar.b();
+        this.b = db4Var.m0(tgcVar.d, 2);
+        m8a m8aVar = this.c;
+        if (m8aVar != null) {
+            m8aVar.b(db4Var, tgcVar);
+        }
+    }
+
+    @Override
+    public final void e() {
     }
 }

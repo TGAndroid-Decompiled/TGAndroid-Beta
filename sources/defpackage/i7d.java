@@ -1,88 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class i7d implements Runnable {
-    public final ij7 a;
-    public final TLRPC.User[] b;
-    public final double c;
-    public final double d;
-    public final int[] e;
-    public final ConnectionsManager f;
-    public final u62 h;
-    public final String n;
+import java.math.RoundingMode;
+public final class i7d implements x7a {
+    public final ex9 a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    public i7d(ij7 ij7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, u62 u62Var, String str) {
-        this.a = ij7Var;
-        this.b = userArr;
-        this.c = d;
-        this.d = d2;
-        this.e = iArr;
-        this.f = connectionsManager;
-        this.h = u62Var;
-        this.n = str;
+    public i7d(ex9 ex9Var, int i, long j, long j2) {
+        this.a = ex9Var;
+        this.b = i;
+        this.c = j;
+        long j3 = (j2 - j) / ex9Var.c;
+        this.d = j3;
+        this.e = i(j3);
     }
 
     @Override
-    public final void run() {
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        tL_messages_getInlineBotResults.bot = this.a.q1(this.b[0]);
-        tL_messages_getInlineBotResults.query = "";
-        tL_messages_getInlineBotResults.offset = "";
-        tL_messages_getInlineBotResults.flags |= 1;
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
-        final double d = this.c;
-        tL_inputGeoPoint.lat = d;
-        final double d2 = this.d;
-        tL_inputGeoPoint._long = d2;
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        final int[] iArr = this.e;
-        final u62 u62Var = this.h;
-        final String str = this.n;
-        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() {
-            @Override
-            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                final int[] iArr2 = iArr;
-                final u62 u62Var2 = u62Var;
-                final double d3 = d;
-                final double d4 = d2;
-                final String str2 = str;
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        iArr2[0] = 0;
-                        TLObject tLObject2 = tLObject;
-                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
-                        u62 u62Var3 = u62Var2;
-                        if (z) {
-                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
-                            if (!messages_botresults.results.isEmpty()) {
-                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
-                                String str3 = botInlineResult.title;
-                                try {
-                                    float parseFloat = Float.parseFloat(botInlineResult.description);
-                                    ?? tLObject3 = new TLObject();
-                                    tLObject3.a = d3;
-                                    tLObject3.b = d4;
-                                    tLObject3.c = str3;
-                                    tLObject3.d = parseFloat;
-                                    l7d.a = str2;
-                                    l7d.b = tLObject3;
-                                    u62Var3.a(tLObject3);
-                                    return;
-                                } catch (Exception unused) {
-                                    u62Var3.a(null);
-                                    return;
-                                }
-                            }
-                        }
-                        u62Var3.a(null);
-                    }
-                });
-            }
-        });
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e() {
+        return false;
+    }
+
+    @Override
+    public final w7a f(long j) {
+        ex9 ex9Var = this.a;
+        long j2 = (ex9Var.b * j) / (this.b * 1000000);
+        long j3 = this.d - 1;
+        long j4 = nmc.j(j2, 0L, j3);
+        int i = ex9Var.c;
+        long j5 = this.c;
+        long i2 = i(j4);
+        z7a z7aVar = new z7a(i2, (i * j4) + j5);
+        if (i2 < j && j4 != j3) {
+            long j6 = j4 + 1;
+            return new w7a(z7aVar, new z7a(i(j6), (i * j6) + j5));
+        }
+        return new w7a(z7aVar, z7aVar);
+    }
+
+    @Override
+    public final long h() {
+        return this.e;
+    }
+
+    public final long i(long j) {
+        long j2 = this.a.b;
+        String str = nmc.a;
+        return nmc.b0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
     }
 }

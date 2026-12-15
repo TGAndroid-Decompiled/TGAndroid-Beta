@@ -1,19 +1,22 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.VideoFrame;
-public final class vy9 extends VoIPService.ProxyVideoSink {
-    public final yy9 a;
+import org.telegram.messenger.voip.NativeInstance;
+public final class vy9 implements o11, NativeInstance.BroadcastStateCallback {
+    public final bz9 a;
+    public final NativeInstance b;
 
-    public vy9(yy9 yy9Var) {
-        this.a = yy9Var;
+    public vy9(bz9 bz9Var, NativeInstance nativeInstance) {
+        this.a = bz9Var;
+        this.b = nativeInstance;
     }
 
     @Override
-    public final synchronized void onFrame(VideoFrame videoFrame) {
-        super.onFrame(videoFrame);
-        if (this.a.r) {
-            bm.f3(new fv9(this, (byte) 4));
-        }
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        bm.f3(new pb1(this.a, this.b, z2, z, (byte) 5));
+    }
+
+    @Override
+    public final void onRejoinRequested() {
+        bm.f3(new ty9(this.a, this.b, (byte) 0));
     }
 }

@@ -11,10 +11,10 @@ public class ChatsWidgetService extends RemoteViewsService {
         Context applicationContext = getApplicationContext();
         ?? obj = new Object();
         obj.a = new ArrayList();
-        obj.g = new ro6();
-        obj.h = new ro6();
+        obj.g = new to6();
+        obj.h = new to6();
         obj.b = applicationContext;
-        vxb.P(applicationContext);
+        cyb.P(applicationContext);
         boolean z = false;
         int intExtra = intent.getIntExtra("appWidgetId", 0);
         obj.c = intExtra;

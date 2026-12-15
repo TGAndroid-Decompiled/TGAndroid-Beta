@@ -1,6 +1,11 @@
 package defpackage;
-public final class zs4 implements s96 {
-    @Override
-    public final void b(v96 v96Var, l96 l96Var) {
-    }
+public final class zs4 {
+    public float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public byte e;
+    public int[] f;
+    public float[] g;
+    public float[] h;
 }

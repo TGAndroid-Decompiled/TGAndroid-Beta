@@ -8,17 +8,17 @@ public final class xk2 {
     public final HashMap a = new HashMap();
     public final HashMap b = new HashMap();
 
-    public static void b(HashMap hashMap, wk2 wk2Var, l96 l96Var, Class cls) {
-        l96 l96Var2 = (l96) hashMap.get(wk2Var);
-        if (l96Var2 != null) {
-            if (l96Var == l96Var2) {
+    public static void b(HashMap hashMap, wk2 wk2Var, n96 n96Var, Class cls) {
+        n96 n96Var2 = (n96) hashMap.get(wk2Var);
+        if (n96Var2 != null) {
+            if (n96Var == n96Var2) {
                 return;
             }
             String name = wk2Var.b.getName();
             String name2 = cls.getName();
-            throw new IllegalArgumentException("Method " + name + " in " + name2 + " already declared with different @OnLifecycleEvent value: previous value " + l96Var2 + ", new value " + l96Var);
+            throw new IllegalArgumentException("Method " + name + " in " + name2 + " already declared with different @OnLifecycleEvent value: previous value " + n96Var2 + ", new value " + n96Var);
         }
-        hashMap.put(wk2Var, l96Var);
+        hashMap.put(wk2Var, n96Var);
     }
 
     public final vk2 a(Class cls, Method[] methodArr) {
@@ -40,7 +40,7 @@ public final class xk2 {
                 vk2Var2 = a(cls2, null);
             }
             for (Map.Entry entry : vk2Var2.b.entrySet()) {
-                b(hashMap, (wk2) entry.getKey(), (l96) entry.getValue(), cls);
+                b(hashMap, (wk2) entry.getKey(), (n96) entry.getValue(), cls);
             }
         }
         if (methodArr == null) {
@@ -52,30 +52,30 @@ public final class xk2 {
         }
         boolean z = false;
         for (Method method : methodArr) {
-            j08 j08Var = (j08) method.getAnnotation(j08.class);
-            if (j08Var != null) {
+            m08 m08Var = (m08) method.getAnnotation(m08.class);
+            if (m08Var != null) {
                 Class<?>[] parameterTypes = method.getParameterTypes();
                 if (parameterTypes.length > 0) {
-                    if (v96.class.isAssignableFrom(parameterTypes[0])) {
+                    if (x96.class.isAssignableFrom(parameterTypes[0])) {
                         i = 1;
                     } else {
-                        ei6.j("invalid parameter type. Must be one and instanceof LifecycleOwner");
+                        gi6.j("invalid parameter type. Must be one and instanceof LifecycleOwner");
                         return null;
                     }
                 } else {
                     i = 0;
                 }
-                l96 value = j08Var.value();
+                n96 value = m08Var.value();
                 if (parameterTypes.length > 1) {
-                    if (l96.class.isAssignableFrom(parameterTypes[1])) {
-                        if (value == l96.ON_ANY) {
+                    if (n96.class.isAssignableFrom(parameterTypes[1])) {
+                        if (value == n96.ON_ANY) {
                             i = 2;
                         } else {
-                            ei6.j("Second arg is supported only for ON_ANY value");
+                            gi6.j("Second arg is supported only for ON_ANY value");
                             return null;
                         }
                     } else {
-                        ei6.j("invalid parameter type. second arg must be an event");
+                        gi6.j("invalid parameter type. second arg must be an event");
                         return null;
                     }
                 }
@@ -83,7 +83,7 @@ public final class xk2 {
                     b(hashMap, new wk2(i, method), value, cls);
                     z = true;
                 } else {
-                    ei6.j("cannot have more than 2 params");
+                    gi6.j("cannot have more than 2 params");
                     return null;
                 }
             }

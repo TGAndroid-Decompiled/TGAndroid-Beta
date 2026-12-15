@@ -1,43 +1,53 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class h64 {
-    public final l64 a;
-    public final byte[] b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class h64 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public d64 f;
+    public zp0 h;
 
-    public h64(l64 l64Var, byte[] bArr) {
-        if (l64Var != null) {
-            if (bArr != null) {
-                this.a = l64Var;
-                this.b = bArr;
-                return;
-            }
-            oad.f("bytes is null");
-            throw null;
-        }
-        oad.f("encoding is null");
-        throw null;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 15));
+        this.simpleActionBar.setTitle(hi6.M0(2131743539, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        d64 d64Var = new d64(this, new la2(this, (byte) 27), new gx3(this, (byte) 7), null);
+        this.f = d64Var;
+        d64Var.y1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, h3f.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof h64)) {
-            return false;
-        }
-        h64 h64Var = (h64) obj;
-        if (!this.a.equals(h64Var.a)) {
-            return false;
-        }
-        return Arrays.equals(this.b, h64Var.b);
+    @Override
+    public final dg9 getListViewForSimpleGlass() {
+        return this.f;
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

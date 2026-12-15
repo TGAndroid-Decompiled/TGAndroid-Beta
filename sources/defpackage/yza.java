@@ -1,12 +1,29 @@
 package defpackage;
+public final class yza implements qz2, n03 {
+    public final qz2 a;
+    public final d03 b;
 
-import android.graphics.Paint;
-public class yza extends cb6 {
-    public yza(zl1 zl1Var) {
-        super(zl1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (xg0.B1) {
-            this.c.setAntiAlias(false);
+    public yza(qz2 qz2Var, d03 d03Var) {
+        this.a = qz2Var;
+        this.b = d03Var;
+    }
+
+    @Override
+    public final n03 getCallerFrame() {
+        qz2 qz2Var = this.a;
+        if (qz2Var instanceof n03) {
+            return (n03) qz2Var;
         }
+        return null;
+    }
+
+    @Override
+    public final d03 getContext() {
+        return this.b;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

@@ -1,54 +1,40 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import android.util.Log;
 import com.google.android.gms.common.api.Status;
-public final class ljd extends ked implements IInterface {
-    public final byte b;
-    public final ojd c;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+public final class ljd implements Runnable {
+    public static final vi0 c = new vi0("RevokeAccessOperation", new String[0]);
+    public final String a;
+    public final acb b;
 
-    public ljd(ojd ojdVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = ojdVar;
+    public ljd(String str) {
+        j7f.f(str);
+        this.a = str;
+        this.b = new acb(null, (byte) 0);
     }
 
     @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        ojd ojdVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) fjd.a(parcel, GoogleSignInAccount.CREATOR);
-                Status status = (Status) fjd.a(parcel, Status.CREATOR);
-                fjd.b(parcel);
-                oad.b();
-                return false;
-            case 102:
-                Status status2 = (Status) fjd.a(parcel, Status.CREATOR);
-                fjd.b(parcel);
-                switch (b) {
-                    case 0:
-                        ojdVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case 103:
-                Status status3 = (Status) fjd.a(parcel, Status.CREATOR);
-                fjd.b(parcel);
-                switch (b) {
-                    case 1:
-                        ojdVar.a(status3);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
+    public final void run() {
+        vi0 vi0Var = c;
+        Status status = Status.h;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
+            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            int responseCode = httpURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                status = Status.e;
+            } else {
+                Log.e(vi0Var.b, vi0Var.b("Unable to revoke access!", new Object[0]));
+            }
+            vi0Var.a("Response Code: " + responseCode, new Object[0]);
+        } catch (IOException e) {
+            Log.e(vi0Var.b, vi0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
+        } catch (Exception e2) {
+            Log.e(vi0Var.b, vi0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
         }
-        parcel2.writeNoException();
-        return true;
+        this.b.a(status);
     }
 }

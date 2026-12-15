@@ -12,7 +12,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class ac2 extends FrameLayout implements oxb {
+public final class ac2 extends FrameLayout implements vxb {
     public float E;
     public boolean F;
     public float G;
@@ -27,12 +27,12 @@ public final class ac2 extends FrameLayout implements oxb {
     public int P;
     public float Q;
     public boolean R;
-    public kdd a;
+    public tdd a;
     public final wb b;
     public final FrameLayout c;
     public final kd d;
     public boolean e;
-    public qp3 f;
+    public sp3 f;
     public q11 h;
     public q11 n;
     public rm0 r;
@@ -51,10 +51,10 @@ public final class ac2 extends FrameLayout implements oxb {
         this.Q = 1.0f;
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        addView(frameLayout, x2f.e(-1, -2, 80));
+        addView(frameLayout, h3f.e(-1, -2, 80));
         kd kdVar = new kd((byte) 13, context, this);
         this.d = kdVar;
-        addView(kdVar, x2f.e(-1, -2, 80));
+        addView(kdVar, h3f.e(-1, -2, 80));
         this.b = new wb((byte) 8, context, this);
     }
 
@@ -88,21 +88,21 @@ public final class ac2 extends FrameLayout implements oxb {
 
     public final void c() {
         int i;
-        edd eddVar = ((mdd) this.a).r;
-        if (eddVar != null) {
-            i = eddVar.a.f(2).d;
+        ndd nddVar = ((vdd) this.a).r;
+        if (nddVar != null) {
+            i = nddVar.a.f(2).d;
         } else {
             i = 0;
         }
-        float c = ((mdd) this.a).c();
+        float c = ((vdd) this.a).c();
         kd kdVar = this.d;
         int childCount = kdVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
             View childAt = kdVar.getChildAt(i2);
-            if (childAt instanceof mv5) {
-                mv5 mv5Var = (mv5) childAt;
-                mv5Var.a(i);
-                mv5Var.b(c);
+            if (childAt instanceof ov5) {
+                ov5 ov5Var = (ov5) childAt;
+                ov5Var.a(i);
+                ov5Var.b(c);
             }
         }
     }
@@ -112,11 +112,11 @@ public final class ac2 extends FrameLayout implements oxb {
         int i;
         WindowInsets rootWindowInsets;
         int i2;
-        this.y = ((mdd) this.a).d();
-        this.E = ((mdd) this.a).c();
+        this.y = ((vdd) this.a).d();
+        this.E = ((vdd) this.a).c();
         int i3 = 0;
         boolean z2 = true;
-        if (((mdd) this.a).s != 1) {
+        if (((vdd) this.a).s != 1) {
             z = true;
         } else {
             z = false;
@@ -137,7 +137,7 @@ public final class ac2 extends FrameLayout implements oxb {
         }
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) kdVar.getLayoutParams();
         int i4 = layoutParams.height;
-        int i5 = ((mdd) this.a).x;
+        int i5 = ((vdd) this.a).x;
         if (i4 != i5) {
             layoutParams.height = i5;
             requestLayout();
@@ -312,8 +312,8 @@ public final class ac2 extends FrameLayout implements oxb {
         rm0Var2.o();
     }
 
-    public void setWindowInsetsProvider(kdd kddVar) {
-        this.a = kddVar;
+    public void setWindowInsetsProvider(tdd tddVar) {
+        this.a = tddVar;
     }
 
     @Override

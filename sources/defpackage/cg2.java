@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.RectF;
-public final class cg2 extends gd9 {
+public final class cg2 extends jd9 {
     public float n1;
     public long o1;
 
@@ -30,7 +30,7 @@ public final class cg2 extends gd9 {
         if (isEnabled()) {
             float f2 = this.n1;
             if (f2 != 1.0f) {
-                this.n1 = a37.w((float) min, 150.0f, f2, 1.0f);
+                this.n1 = d37.w((float) min, 150.0f, f2, 1.0f);
                 invalidate();
             }
         }

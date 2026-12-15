@@ -1,18 +1,9 @@
 package defpackage;
+public abstract class dv3 {
+    public static final int a = 0;
 
-import java.util.concurrent.TimeUnit;
-public enum dv3 {
-    NANOSECONDS(TimeUnit.NANOSECONDS),
-    MICROSECONDS(TimeUnit.MICROSECONDS),
-    MILLISECONDS(TimeUnit.MILLISECONDS),
-    SECONDS(TimeUnit.SECONDS),
-    MINUTES(TimeUnit.MINUTES),
-    HOURS(TimeUnit.HOURS),
-    DAYS(TimeUnit.DAYS);
-    
-    public final TimeUnit a;
-
-    dv3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+    static {
+        for (int i = 0; i < 4; i++) {
+        }
     }
 }

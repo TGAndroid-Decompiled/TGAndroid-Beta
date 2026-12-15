@@ -21,7 +21,7 @@ public abstract class dn2 {
             c2 = 'L';
         }
         Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = gmc.a;
+        String str2 = nmc.a;
         StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
         int length = iArr.length;
         while (length > 0 && iArr[length - 1] == 0) {
@@ -33,13 +33,13 @@ public abstract class dn2 {
         return sb.toString();
     }
 
-    public static Pair b(fs4 fs4Var) {
+    public static Pair b(hs4 hs4Var) {
         boolean z;
-        cn2 d2 = d(fs4Var);
+        cn2 d2 = d(hs4Var);
         if (d2 != null && (z = d2.c)) {
-            a7f.p(z);
+            k7f.p(z);
             Integer valueOf = Integer.valueOf(d2.a);
-            a7f.p(z);
+            k7f.p(z);
             return new Pair(valueOf, Integer.valueOf(d2.b));
         }
         return null;
@@ -49,13 +49,13 @@ public abstract class dn2 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.dn2.c(java.lang.String, java.lang.String[], no2):cn2");
     }
 
-    public static defpackage.cn2 d(defpackage.fs4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn2.d(fs4):cn2");
+    public static defpackage.cn2 d(defpackage.hs4 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn2.d(hs4):cn2");
     }
 
-    public static boolean e(fs4 fs4Var) {
-        if (Objects.equals(fs4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : fs4Var.w) {
+    public static boolean e(hs4 hs4Var) {
+        if (Objects.equals(hs4Var.t, "application/x-itut-t35")) {
+            for (byte[] bArr : hs4Var.w) {
                 int length = bArr.length;
                 byte[] bArr2 = d;
                 if (length >= bArr2.length) {

@@ -1,4 +1,7 @@
 package defpackage;
-public abstract class ip6 extends kt2 {
-    public abstract Object h(qw5 qw5Var);
+
+import java.util.HashMap;
+public final class ip6 {
+    public String a;
+    public final HashMap b = new HashMap();
 }

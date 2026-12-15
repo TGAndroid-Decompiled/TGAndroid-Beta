@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
-public final class d20 implements jmc {
+public final class d20 implements qmc {
     public final byte a;
     public final p30 b;
 

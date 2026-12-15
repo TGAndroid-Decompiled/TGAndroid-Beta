@@ -1,94 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
-public final class jib extends yhc {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class jib extends FrameLayout {
+    private final Path a;
+    public final RectF b;
+    public final mib c;
 
-    static {
-        yhc.h(new yhc());
+    public jib(mib mibVar, Context context) {
+        super(context);
+        this.c = mibVar;
+        this.a = new Path();
+        this.b = new RectF();
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        TLRPC.WebPage webPage;
-        boolean z2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        String str;
-        kib kibVar = (kib) view;
-        Object obj = zhcVar.H;
-        if (obj instanceof TLRPC.WebPage) {
-            webPage = (TLRPC.WebPage) obj;
-        } else {
-            webPage = null;
-        }
-        View.OnClickListener onClickListener = zhcVar.E;
-        jo joVar = kibVar.e;
-        ImageView imageView = kibVar.b;
-        ImageView imageView2 = kibVar.c;
-        if (webPage != null && !(webPage instanceof TLRPC.TL_webPagePending)) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        float f5 = 0.0f;
-        float f6 = 1.0f;
-        if (z2) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        imageView.setAlpha(f);
-        if (z2) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.4f;
-        }
-        imageView.setScaleX(f2);
-        if (z2) {
-            f3 = 1.0f;
-        } else {
-            f3 = 0.4f;
-        }
-        imageView.setScaleY(f3);
-        if (!z2) {
-            f5 = 1.0f;
-        }
-        imageView2.setAlpha(f5);
-        if (z2) {
-            f4 = 0.4f;
-        } else {
-            f4 = 1.0f;
-        }
-        imageView2.setScaleX(f4);
-        if (z2) {
-            f6 = 0.4f;
-        }
-        imageView2.setScaleY(f6);
-        jo joVar2 = kibVar.d;
-        if (z2) {
-            if (TextUtils.isEmpty(webPage.site_name)) {
-                str = webPage.title;
-            } else {
-                str = webPage.site_name;
-            }
-            joVar2.c(str, false, true);
-            joVar.c(webPage.description, false, true);
-        } else {
-            joVar2.c(kibVar.h, false, true);
-            joVar.c(kibVar.n, false, true);
-        }
-        kibVar.f.setOnClickListener(onClickListener);
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new kib(context);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
+        kib kibVar = this.c.f;
+        if (kibVar != null) {
+            kibVar.setMaxWidth(getMeasuredWidth() - bm.M(32.0f));
+        }
     }
 }

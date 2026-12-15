@@ -1,114 +1,137 @@
 package defpackage;
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-public final class wl5 extends y1 {
-    public final byte a;
-    public final rl0 b;
-    public final Serializable c;
-
-    public wl5() {
-        this.a = (byte) 1;
-        this.b = new pp6();
-        this.c = new ArrayList();
-    }
+public final class wl5 extends tjc {
+    public boolean e;
 
     @Override
-    public final void a(CharSequence charSequence) {
-        switch (this.a) {
-            case 1:
-                ((ArrayList) this.c).add(charSequence);
-                return;
-            default:
-                return;
+    public final void a0(ArrayList arrayList, rjc rjcVar) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        dva dvaVar = (dva) ssd.h.a();
+        cva cvaVar = (cva) ssd.i.a();
+        arrayList.add(gic.v(hi6.M0(2131749061, null)));
+        gic y = gic.y(11, hi6.M0(2131749060, null));
+        boolean z4 = false;
+        if (dvaVar == dva.b) {
+            z = true;
+        } else {
+            z = false;
         }
+        y.N(z);
+        arrayList.add(y);
+        gic y2 = gic.y(10, hi6.M0(2131749059, null));
+        if (dvaVar == dva.a) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        y2.N(z2);
+        arrayList.add(y2);
+        arrayList.add(gic.E(hi6.M0(2131749058, null)));
+        arrayList.add(gic.v(hi6.M0(2131749054, null)));
+        gic y3 = gic.y(20, hi6.M0(2131749053, null));
+        if (cvaVar == cva.a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        y3.N(z3);
+        arrayList.add(y3);
+        gic y4 = gic.y(21, hi6.M0(2131749052, null));
+        if (cvaVar == cva.b) {
+            z4 = true;
+        }
+        y4.N(z4);
+        arrayList.add(y4);
+        arrayList.add(gic.E(null));
+        arrayList.add(gic.v(hi6.M0(2131749057, null)));
+        gic i = gic.i(30, hi6.M0(2131749056, null));
+        i.N(this.e);
+        arrayList.add(i);
+        arrayList.add(gic.E(hi6.M0(2131749055, null)));
     }
 
     @Override
-    public final void d() {
-        int i;
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                while (true) {
-                    size--;
-                    if (size >= 0) {
-                        CharSequence charSequence = (CharSequence) arrayList.get(size);
-                        int length = charSequence.length();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < length) {
-                                char charAt = charSequence.charAt(i2);
-                                if (charAt != ' ') {
-                                    switch (charAt) {
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                i2 = -1;
-                            }
-                        }
-                        if (i2 == -1) {
-                        }
-                    }
+    public final CharSequence b0() {
+        return hi6.M0(2131749051, null);
+    }
+
+    @Override
+    public final void c0(gic gicVar, View view) {
+        dva dvaVar;
+        cva cvaVar;
+        int i = gicVar.d;
+        if (i != 10 && i != 11) {
+            if (i != 20 && i != 21) {
+                if (i != 30) {
+                    return;
                 }
-                StringBuilder sb = new StringBuilder();
-                for (i = 0; i < size + 1; i++) {
-                    sb.append((CharSequence) arrayList.get(i));
-                    sb.append('\n');
+                this.e = !this.e;
+                this.simpleActionBar.getDoneButton().a(this.e, true);
+            } else {
+                if (i == 21) {
+                    cvaVar = cva.b;
+                } else {
+                    cvaVar = cva.a;
                 }
-                ((rv5) this.b).g = sb.toString();
-                return;
-            default:
-                return;
+                ssd.i.b(cvaVar);
+                e0();
+            }
+        } else {
+            if (i == 10) {
+                dvaVar = dva.a;
+            } else {
+                dvaVar = dva.b;
+            }
+            ssd.h.b(dvaVar);
+            e0();
         }
+        this.a.h3.O(true);
     }
 
     @Override
-    public final rl0 e() {
-        byte b = this.a;
-        rl0 rl0Var = this.b;
-        switch (b) {
-            case 0:
-                return (vl5) rl0Var;
-            default:
-                return (rv5) rl0Var;
-        }
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.fragmentView = super.createView(context);
+        this.a.y1();
+        this.a.setSectionsDrawBackground(true);
+        e0();
+        return this.fragmentView;
     }
 
     @Override
-    public final void g(aw5 aw5Var) {
-        switch (this.a) {
-            case 0:
-                aw5Var.a((String) this.c, (vl5) this.b);
-                return;
-            default:
-                return;
+    public final boolean d0(gic gicVar, View view) {
+        return false;
+    }
+
+    public final void e0() {
+        bva bvaVar = this.simpleActionBar;
+        eva evaVar = bvaVar.n;
+        if (evaVar != null) {
+            bvaVar.removeView(evaVar);
+            bvaVar.n = null;
+            bvaVar.r();
+            bvaVar.requestLayout();
         }
+        this.simpleActionBar.C(1, hi6.M0(2131745586, null), null, null).a(this.e, false);
     }
 
     @Override
-    public final cn2 h(js3 js3Var) {
-        switch (this.a) {
-            case 0:
-                return null;
-            default:
-                if (js3Var.g >= 4) {
-                    return new cn2(-1, js3Var.c + 4, false);
-                }
-                if (!js3Var.h) {
-                    return null;
-                }
-                return cn2.a(js3Var.e);
-        }
+    public final dg9 getListViewForSimpleGlass() {
+        return this.a;
     }
 
-    public wl5(int i, String str) {
-        this.a = (byte) 0;
-        ?? pp6Var = new pp6();
-        this.b = pp6Var;
-        pp6Var.g = i;
-        this.c = str;
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

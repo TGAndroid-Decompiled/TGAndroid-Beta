@@ -1,195 +1,282 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class op8 extends FrameLayout implements ViewTreeObserver.OnPreDrawListener, oxb {
-    public final int[] E;
-    public final Rect F;
-    public ViewTreeObserver G;
-    public int H;
-    public final on0 I;
-    public final on0 J;
-    public final a00 a;
-    public final ls1 b;
-    public final pp8 c;
-    public final gw1 d;
-    public final FrameLayout.LayoutParams e;
-    public final sva f;
-    public qp8 h;
-    public yd2 n;
-    public int r;
-    public oo1 s;
-    public final b6 w;
-    public final b6 x;
-    public final int y;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class op8 implements oha, k91 {
+    public final String a;
+    public final az4 b;
+    public final byte c;
+    public int d = -1;
+    public final String[] e;
+    public final List[] f;
+    public final boolean[] g;
+    public Map h;
+    public final w86 i;
+    public final w86 j;
+    public final w86 k;
 
-    public op8(gw1 gw1Var, rxb rxbVar, Activity activity) {
-        super(activity);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(0, -2);
-        this.e = layoutParams;
-        this.E = new int[2];
-        this.F = new Rect();
-        u78 u78Var = new u78(this, (byte) 8);
-        f73 f73Var = f73.h;
-        this.I = new on0(0, u78Var, f73Var, 380L, false);
-        this.J = new on0(0, new u78(this, (byte) 8), f73Var, 380L, false);
-        this.d = gw1Var;
-        this.y = gw1Var.getMessagesController().n4.V.f();
-        a00 a00Var = new a00(this, activity, rxbVar, (byte) 1);
-        this.a = a00Var;
-        a00Var.setAllowTextEntitiesIntersection(true);
-        xyb.X(a00Var, vxb.A6, rxbVar);
-        xyb.G(a00Var, vxb.Rc, rxbVar);
-        xyb.D(a00Var, vxb.B6, rxbVar);
-        a00Var.setHint(fi6.M0(2131746825, null));
-        a00Var.setTextSize(1, 15.0f);
-        a00Var.setMaxLines(Integer.MAX_VALUE);
-        a00Var.setBackground(null);
-        a00Var.setImeOptions(268435462);
-        a00Var.setInputType(a00Var.getInputType() | 16384);
-        a00Var.addTextChangedListener(new nm6(this, (byte) 9));
-        ls1 ls1Var = new ls1(activity);
-        this.b = ls1Var;
-        int i = vxb.Ei;
-        tv9 c0 = vxb.c0(vxb.u0(i, rxbVar), 1, -1);
-        tyb M = xyb.M(i);
-        ls1Var.setBackground(c0);
-        xyb.j(ls1Var, c0, null, M, rxbVar);
-        h9f.a(ls1Var);
-        pp8 pp8Var = new pp8(getContext(), 36);
-        this.c = pp8Var;
-        tv9 c02 = vxb.c0(vxb.u0(i, rxbVar), 1, -1);
-        tyb M2 = xyb.M(i);
-        pp8Var.setBackground(c02);
-        xyb.j(pp8Var, c02, null, M2, rxbVar);
-        pp8Var.setOnClickListener(new cy5(this, gw1Var, (byte) 26));
-        h9f.a(pp8Var);
-        sva svaVar = new sva(getContext());
-        this.f = svaVar;
-        svaVar.setTextSize(13);
-        svaVar.setGravity(17);
-        svaVar.setTranslationY(bm.M(44.0f));
-        svaVar.setVisibility(8);
-        b6 b6Var = new b6(activity, (byte) 28);
-        this.x = b6Var;
-        addView(b6Var, layoutParams);
-        b6 b6Var2 = new b6(activity, (byte) 27);
-        this.w = b6Var2;
-        b6Var.addView(b6Var2, x2f.c(-2.0f, -1));
-        b6Var2.addView(svaVar, x2f.e(54, 24, 53));
-        b6Var2.addView(ls1Var, x2f.e(44, 44, 51));
-        b6Var2.addView(pp8Var, x2f.d(44, 44.0f, 53, 0.0f, 0.0f, 5.0f, 0.0f));
-        b6Var2.addView(a00Var, x2f.d(-1, -2.0f, 119, 39.0f, 0.0f, 47.0f, 0.0f));
-        a00Var.setPadding(bm.M(5.0f), bm.M(11.0f), bm.M(5.0f), bm.M(11.0f));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.u6));
-        hashSet.add(Integer.valueOf(vxb.j7));
-    }
-
-    public qp8 getAttachedMedia() {
-        return this.h;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ViewTreeObserver viewTreeObserver = getViewTreeObserver();
-        this.G = viewTreeObserver;
-        viewTreeObserver.addOnPreDrawListener(this);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        ViewTreeObserver viewTreeObserver = this.G;
-        if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
-            this.G.removeOnPreDrawListener(this);
+    public op8(String str, az4 az4Var, int i) {
+        this.a = str;
+        this.b = az4Var;
+        this.c = i;
+        String[] strArr = new String[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            strArr[i2] = "[UNINITIALIZED]";
         }
-        this.G = null;
-        super.onDetachedFromWindow();
+        this.e = strArr;
+        int i3 = this.c;
+        this.f = new List[i3];
+        this.g = new boolean[i3];
+        this.h = y54.a;
+        this.i = i3f.a(new qv4(this) {
+            public final op8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                boolean z;
+                boolean z2;
+                int i4;
+                byte b = r2;
+                op8 op8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return op8Var.b.a();
+                    default:
+                        oha[] ohaVarArr = (oha[]) op8Var.j.getValue();
+                        ohaVarArr.getClass();
+                        int hashCode = (op8Var.a().hashCode() * 31) + Arrays.hashCode(ohaVarArr);
+                        int f = op8Var.f();
+                        int i5 = 1;
+                        while (true) {
+                            int i6 = 0;
+                            if (f > 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                int i7 = f - 1;
+                                int i8 = i5 * 31;
+                                String a = op8Var.i(op8Var.f() - f).a();
+                                if (a != null) {
+                                    i6 = a.hashCode();
+                                }
+                                i5 = i8 + i6;
+                                f = i7;
+                            } else {
+                                int f2 = op8Var.f();
+                                int i9 = 1;
+                                while (true) {
+                                    if (f2 > 0) {
+                                        z2 = true;
+                                    } else {
+                                        z2 = false;
+                                    }
+                                    if (z2) {
+                                        int i10 = f2 - 1;
+                                        int i11 = i9 * 31;
+                                        x9f e = op8Var.i(op8Var.f() - f2).e();
+                                        if (e != null) {
+                                            i4 = e.hashCode();
+                                        } else {
+                                            i4 = 0;
+                                        }
+                                        i9 = i11 + i4;
+                                        f2 = i10;
+                                    } else {
+                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
+                                    }
+                                }
+                            }
+                        }
+                }
+            }
+        });
+        this.j = i3f.a(new np8(this));
+        this.k = i3f.a(new qv4(this) {
+            public final op8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                boolean z;
+                boolean z2;
+                int i4;
+                byte b = r2;
+                op8 op8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return op8Var.b.a();
+                    default:
+                        oha[] ohaVarArr = (oha[]) op8Var.j.getValue();
+                        ohaVarArr.getClass();
+                        int hashCode = (op8Var.a().hashCode() * 31) + Arrays.hashCode(ohaVarArr);
+                        int f = op8Var.f();
+                        int i5 = 1;
+                        while (true) {
+                            int i6 = 0;
+                            if (f > 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                int i7 = f - 1;
+                                int i8 = i5 * 31;
+                                String a = op8Var.i(op8Var.f() - f).a();
+                                if (a != null) {
+                                    i6 = a.hashCode();
+                                }
+                                i5 = i8 + i6;
+                                f = i7;
+                            } else {
+                                int f2 = op8Var.f();
+                                int i9 = 1;
+                                while (true) {
+                                    if (f2 > 0) {
+                                        z2 = true;
+                                    } else {
+                                        z2 = false;
+                                    }
+                                    if (z2) {
+                                        int i10 = f2 - 1;
+                                        int i11 = i9 * 31;
+                                        x9f e = op8Var.i(op8Var.f() - f2).e();
+                                        if (e != null) {
+                                            i4 = e.hashCode();
+                                        } else {
+                                            i4 = 0;
+                                        }
+                                        i9 = i11 + i4;
+                                        f2 = i10;
+                                    } else {
+                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
+                                    }
+                                }
+                            }
+                        }
+                }
+            }
+        });
     }
 
     @Override
-    public final boolean onPreDraw() {
-        ee2 ee2Var;
-        np8 np8Var;
-        yd2 yd2Var = this.n;
-        if (yd2Var != null) {
-            int f1 = yd2Var.getMessageObject().f1();
-            if (this.n.isAttachedToWindow() && this.r == f1 && (ee2Var = this.n.x2) != null && (np8Var = ee2Var.l) != null && ee2Var.s) {
-                Rect bounds = np8Var.getBounds();
-                Rect rect = this.F;
-                rect.set(bounds);
-                yd2 yd2Var2 = this.n;
-                int[] iArr = this.E;
-                yd2Var2.getLocationInWindow(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                getLocationInWindow(iArr);
-                rect.offset(i - iArr[0], i2 - iArr[1]);
-                int width = rect.width();
-                FrameLayout.LayoutParams layoutParams = this.e;
-                int i3 = layoutParams.width;
-                b6 b6Var = this.x;
-                if (i3 != width) {
-                    layoutParams.width = width;
-                    b6Var.setLayoutParams(layoutParams);
+    public final String a() {
+        return this.a;
+    }
+
+    @Override
+    public final Set b() {
+        return this.h.keySet();
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int d(String str) {
+        str.getClass();
+        Integer num = (Integer) this.h.get(str);
+        if (num != null) {
+            return num.intValue();
+        }
+        return -3;
+    }
+
+    @Override
+    public final x9f e() {
+        return vnb.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof op8) {
+                oha ohaVar = (oha) obj;
+                if (this.a.equals(ohaVar.a()) && Arrays.equals((oha[]) this.j.getValue(), (oha[]) ((op8) obj).j.getValue())) {
+                    int f = ohaVar.f();
+                    byte b = this.c;
+                    if (b == f) {
+                        for (int i = 0; i < b; i++) {
+                            if (dy5.a(i(i).a(), ohaVar.i(i).a()) && dy5.a(i(i).e(), ohaVar.i(i).e())) {
+                            }
+                        }
+                        return true;
+                    }
                 }
-                b6Var.setTranslationX(rect.left);
-                b6Var.setTranslationY(bm.M(0.66f) + rect.top);
-                return true;
             }
-            oo1 oo1Var = this.s;
-            if (oo1Var != null) {
-                oo1Var.run();
-                this.s = null;
-            }
+            return false;
         }
         return true;
     }
 
-    public void setAnimatedVisibility(float f) {
-        this.w.setAlpha(f);
-    }
-
-    public void setCellToWatch(yd2 yd2Var) {
-        this.n = yd2Var;
-        this.r = yd2Var.getMessageObject().f1();
-    }
-
-    public void setColor(int i) {
-        if (this.H != i) {
-            this.H = i;
-            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-            ls1 ls1Var = this.b;
-            ((Drawable) ls1Var.c).setColorFilter(porterDuffColorFilter);
-            ((Drawable) ls1Var.d).setColorFilter(porterDuffColorFilter);
-            this.c.a.setColorFilter(porterDuffColorFilter);
-            a00 a00Var = this.a;
-            a00Var.setCursorColor(i);
-            a00Var.setHandlesColor(i);
-            a00Var.setHintTextColor(i);
-        }
+    @Override
+    public final int f() {
+        return this.c;
     }
 
     @Override
-    public final void updateColors() {
-        gw1 gw1Var;
-        try {
-            sva svaVar = this.f;
-            if (svaVar != null && (gw1Var = this.d) != null) {
-                svaVar.setTextColor(hp2.f(this.J.e, vxb.u0(vxb.u6, gw1Var.getResourceProvider()), vxb.u0(vxb.j7, gw1Var.getResourceProvider())));
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
+    public final String g(int i) {
+        return this.e[i];
+    }
+
+    @Override
+    public final List getAnnotations() {
+        return x54.a;
+    }
+
+    @Override
+    public final List h(int i) {
+        List list = this.f[i];
+        if (list == null) {
+            return x54.a;
         }
+        return list;
+    }
+
+    public final int hashCode() {
+        return ((Number) this.k.getValue()).intValue();
+    }
+
+    @Override
+    public final oha i(int i) {
+        return ((t36[]) this.i.getValue())[i].d();
+    }
+
+    @Override
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final void j(String str, boolean z) {
+        int i = this.d + 1;
+        this.d = i;
+        String[] strArr = this.e;
+        strArr[i] = str;
+        this.g[i] = z;
+        this.f[i] = null;
+        if (i == this.c - 1) {
+            HashMap hashMap = new HashMap();
+            int length = strArr.length;
+            for (int i2 = 0; i2 < length; i2++) {
+                hashMap.put(strArr[i2], Integer.valueOf(i2));
+            }
+            this.h = hashMap;
+        }
+    }
+
+    public final String toString() {
+        return eo2.f(n8f.a(0, this.c), ", ", this.a.concat("("), ")", new a2(this, (byte) 7), 24);
     }
 }

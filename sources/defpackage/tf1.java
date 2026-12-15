@@ -22,8 +22,8 @@ public final class tf1 {
     public boolean l;
     public float m;
     public float n;
-    public aqc o;
-    public dl8 p;
+    public iqc o;
+    public gl8 p;
 
     public tf1(int i, int i2, int i3) {
         Paint paint = new Paint(1);
@@ -84,9 +84,9 @@ public final class tf1 {
                     this.g = f;
                     if (f > this.m) {
                         this.g = 0.0f;
-                        dl8 dl8Var = this.p;
-                        if (dl8Var != null) {
-                            dl8Var.run();
+                        gl8 gl8Var = this.p;
+                        if (gl8Var != null) {
+                            gl8Var.run();
                         }
                     }
                     this.h = currentTimeMillis;

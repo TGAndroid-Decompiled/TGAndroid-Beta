@@ -15,7 +15,7 @@ public final class ey2 implements RemoteViewsService.RemoteViewsFactory {
     public k5 d;
     public Paint e;
     public RectF f;
-    public ro6 g;
+    public to6 g;
     public boolean h;
 
     @Override
@@ -63,22 +63,22 @@ public final class ey2 implements RemoteViewsService.RemoteViewsFactory {
         k5 k5Var = this.d;
         if (k5Var != null) {
             int i = k5Var.a;
-            if (wkc.h(i).o()) {
+            if (dlc.h(i).o()) {
                 ArrayList arrayList2 = new ArrayList();
                 ArrayList arrayList3 = new ArrayList();
-                ro6 ro6Var = new ro6();
-                wl7 a0 = wl7.a0(i);
+                to6 to6Var = new to6();
+                zl7 a0 = zl7.a0(i);
                 int i2 = this.c;
-                ro6 ro6Var2 = this.g;
+                to6 to6Var2 = this.g;
                 CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.b(new fl7(a0, i2, arrayList, 1, ro6Var2, ro6Var, arrayList3, arrayList2, countDownLatch));
+                a0.a.b(new jl7(a0, i2, arrayList, 1, to6Var2, to6Var, arrayList3, arrayList2, countDownLatch));
                 try {
                     countDownLatch.await();
                 } catch (Exception e) {
                     a0.p(e, true);
                 }
-                ij7.s1(i).k4(arrayList2, true);
-                ij7.s1(i).d4(arrayList3, true);
+                lj7.s1(i).k4(arrayList2, true);
+                lj7.s1(i).d4(arrayList3, true);
             }
         }
     }

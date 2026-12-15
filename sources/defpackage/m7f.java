@@ -1,8 +1,17 @@
 package defpackage;
+public final class m7f implements fz7 {
+    public static final m7f a = new Object();
 
-import android.os.IInterface;
-public interface m7f extends IInterface {
-    void t(dle dleVar);
+    static {
+        j4c.y(j4c.p(xxd.class, new svd(1)));
+    }
 
-    void zze();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

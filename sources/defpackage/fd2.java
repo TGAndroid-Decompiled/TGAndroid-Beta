@@ -48,27 +48,27 @@ public final class fd2 extends AccessibilityNodeProvider {
         return null;
     }
 
-    public final vs9 b(int[] iArr, int i) {
-        zt9 zt9Var;
+    public final ys9 b(int[] iArr, int i) {
+        cu9 cu9Var;
         int i2;
-        xa7 xa7Var = this.a.T5;
-        if (xa7Var != null && (zt9Var = xa7Var.y2) != null) {
-            ArrayList arrayList = zt9Var.g;
+        ab7 ab7Var = this.a.T5;
+        if (ab7Var != null && (cu9Var = ab7Var.y2) != null) {
+            ArrayList arrayList = cu9Var.g;
             int i3 = i - 6000;
             if (i3 >= 0) {
                 int i4 = 0;
                 for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    vs9 vs9Var = (vs9) arrayList.get(i5);
-                    if (vs9Var.T()) {
-                        if (vs9Var.r == null) {
+                    ys9 ys9Var = (ys9) arrayList.get(i5);
+                    if (ys9Var.T()) {
+                        if (ys9Var.r == null) {
                             i2 = 0;
                         } else {
                             i2 = 1;
                         }
-                        int D = vs9Var.D() + i2 + i4;
+                        int D = ys9Var.D() + i2 + i4;
                         if (i3 < D) {
                             iArr[0] = i3 - i4;
-                            return vs9Var;
+                            return ys9Var;
                         }
                         i4 = D;
                     }

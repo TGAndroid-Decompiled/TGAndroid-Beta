@@ -1,59 +1,159 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.p;
-public final class db8 implements mb8 {
-    public final Runnable a;
-    public final p b;
+public final class db8 extends WebViewClient {
+    public final byte a;
+    public final Context b;
+    public final p c;
 
-    public db8(p pVar, Runnable runnable) {
-        this.b = pVar;
-        this.a = runnable;
+    public db8(p pVar, Context context, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = context;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        String str3;
-        p pVar = this.b;
-        pVar.z0 = tL_paymentSavedCredentialsCard;
-        pVar.x0 = str;
-        pVar.V0 = z;
-        pVar.y0 = str2;
-        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
-        avb[] avbVarArr = pVar.Z;
-        avb avbVar = avbVarArr[0];
-        if (avbVar != null) {
-            avbVar.setVisibility(0);
-            avb avbVar2 = avbVarArr[0];
-            String str4 = pVar.y0;
-            if (str4 != null && str4.length() > 1) {
-                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
-            } else {
-                str3 = pVar.y0;
-            }
-            avbVar2.b(2131232283, str3, fi6.M0(2131747056, null), true);
-            avb avbVar3 = avbVarArr[1];
-            if (avbVar3 != null) {
-                avbVar3.setVisibility(0);
-            }
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.O0(true, false);
+                pVar.R0();
+                return;
+            default:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.O0(true, false);
+                pVar.R0();
+                return;
         }
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
+    }
+
+    @Override
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (!bm.N1(pVar.getParentActivity())) {
+                        return true;
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                    de deVar = alertDialog$Builder.a;
+                    deVar.S = hi6.M0(2131752063, null);
+                    deVar.U = bm.Q2(hi6.M0(2131752064, null), -1, 0, new i38(this, (byte) 10), null);
+                    alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                    alertDialog$Builder.o();
+                    return true;
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    return false;
+                }
+            default:
+                try {
+                    if (!bm.N1(pVar.getParentActivity())) {
+                        return true;
+                    }
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                    de deVar2 = alertDialog$Builder2.a;
+                    deVar2.S = hi6.M0(2131752063, null);
+                    deVar2.U = bm.Q2(hi6.M0(2131752064, null), -1, 0, new i38(this, (byte) 12), null);
+                    alertDialog$Builder2.j(hi6.M0(2131747473, null), null);
+                    alertDialog$Builder2.o();
+                    return true;
+                } catch (Exception e2) {
+                    bg4.g(e2, true);
+                    return false;
+                }
         }
-        return false;
     }
 
     @Override
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        boolean z;
+        Uri parse;
+        byte b = this.a;
+        Context context = this.b;
+        boolean z2 = false;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        pVar.j0();
+                    } else if (!p.i1.contains(parse2.getScheme())) {
+                        if (p.h1.contains(parse2.getScheme())) {
+                            return false;
+                        }
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), 210);
+                            }
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            de deVar = alertDialog$Builder.a;
+                            deVar.S = pVar.q0;
+                            deVar.U = hi6.M0(2131747071, null);
+                            alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                            alertDialog$Builder.o();
+                        }
+                    }
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
+                }
+            default:
+                pVar.E = !str.equals(pVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    pVar.j0();
+                    return true;
+                } else if (p.i1.contains(parse.getScheme())) {
+                    return true;
+                } else {
+                    if (!p.h1.contains(parse.getScheme())) {
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z2 = true;
+                            }
+                            if (!z2) {
+                                return true;
+                            }
+                            pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), 210);
+                            return true;
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            de deVar2 = alertDialog$Builder2.a;
+                            deVar2.S = pVar.q0;
+                            deVar2.U = hi6.M0(2131747071, null);
+                            alertDialog$Builder2.j(hi6.M0(2131747473, null), null);
+                            alertDialog$Builder2.o();
+                            return true;
+                        }
+                    }
+                    return super.shouldOverrideUrlLoading(webView, str);
+                }
+        }
     }
 }

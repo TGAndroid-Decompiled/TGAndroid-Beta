@@ -1,6 +1,6 @@
 package defpackage;
 public interface hc1 extends qz2 {
-    vk9 b(Object obj, gw4 gw4Var);
+    yk9 b(Object obj, iw4 iw4Var);
 
     void e(Object obj);
 }

@@ -20,13 +20,13 @@ public final class g42 implements m42 {
                 if (arrayList.isEmpty()) {
                     return "";
                 }
-                return sf8.g().f((String) arrayList.get(0));
+                return vf8.g().f((String) arrayList.get(0));
             default:
                 ArrayList arrayList2 = yx2Var.e;
                 if (arrayList2.isEmpty()) {
                     return "";
                 }
-                return sf8.g().f((String) arrayList2.get(0));
+                return vf8.g().f((String) arrayList2.get(0));
         }
     }
 }

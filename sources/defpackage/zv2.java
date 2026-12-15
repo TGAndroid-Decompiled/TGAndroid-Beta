@@ -1,5 +1,5 @@
 package defpackage;
-public class zv2 implements u7a {
+public class zv2 implements x7a {
     public final long a;
     public final long b;
     public final int c;
@@ -40,13 +40,13 @@ public class zv2 implements u7a {
     }
 
     @Override
-    public t7a f(long j) {
+    public w7a f(long j) {
         long j2 = this.d;
         int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
         long j3 = this.b;
         if (i == 0 && !this.g) {
-            w7a w7aVar = new w7a(0L, j3);
-            return new t7a(w7aVar, w7aVar);
+            z7a z7aVar = new z7a(0L, j3);
+            return new w7a(z7aVar, z7aVar);
         }
         int i2 = this.e;
         long j4 = this.c;
@@ -56,14 +56,14 @@ public class zv2 implements u7a {
         }
         long max = Math.max(j5, 0L) + j3;
         long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
-        w7a w7aVar2 = new w7a(max2, max);
+        z7a z7aVar2 = new z7a(max2, max);
         if (i != 0 && max2 < j) {
             long j6 = max + j4;
             if (j6 < this.a) {
-                return new t7a(w7aVar2, new w7a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
+                return new w7a(z7aVar2, new z7a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
             }
         }
-        return new t7a(w7aVar2, w7aVar2);
+        return new w7a(z7aVar2, z7aVar2);
     }
 
     @Override

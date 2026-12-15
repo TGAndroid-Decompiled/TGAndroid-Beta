@@ -1,49 +1,41 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
-public interface opb extends MenuItem {
-    opb a(m87 m87Var);
+import java.io.Serializable;
+public final class opb implements npb, Serializable {
+    public final transient Object a = new Object();
+    public final npb b;
+    public volatile transient boolean c;
+    public transient Object d;
 
-    m87 b();
-
-    @Override
-    int getAlphabeticModifiers();
-
-    @Override
-    CharSequence getContentDescription();
+    public opb(npb npbVar) {
+        this.b = npbVar;
+    }
 
     @Override
-    ColorStateList getIconTintList();
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
+        }
+        return this.d;
+    }
 
-    @Override
-    PorterDuff.Mode getIconTintMode();
-
-    @Override
-    int getNumericModifiers();
-
-    @Override
-    CharSequence getTooltipText();
-
-    @Override
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override
-    opb setContentDescription(CharSequence charSequence);
-
-    @Override
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override
-    opb setTooltipText(CharSequence charSequence);
+    public final String toString() {
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
+    }
 }

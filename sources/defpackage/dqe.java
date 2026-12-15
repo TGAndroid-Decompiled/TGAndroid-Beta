@@ -1,38 +1,17 @@
 package defpackage;
-public final class dqe extends buf {
-    private static final dqe zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private dpe zzi;
-    private int zzj;
+public final class dqe implements fz7 {
+    public static final dqe a = new Object();
 
     static {
-        ?? bufVar = new buf();
-        zzb = bufVar;
-        buf.e(dqe.class, bufVar);
+        j4c.y(j4c.q(c0e.class, new uyd(1)));
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new auf(zzb);
-                }
-                return new buf();
-            }
-            return new yvf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", xl5.h, "zzg", "zzh", "zzi", "zzj", bm2.h});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

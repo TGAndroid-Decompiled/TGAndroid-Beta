@@ -6,19 +6,19 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 public final class rz1 implements Runnable {
-    public final xa7 a;
+    public final ab7 a;
     public final long b;
     public final TL_keyboard.KeyboardButtonProto c;
-    public final xa7 d;
+    public final ab7 d;
     public final TLRPC.User e;
     public final ChatActivityEnterView f;
 
-    public rz1(ChatActivityEnterView chatActivityEnterView, xa7 xa7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, xa7 xa7Var2, TLRPC.User user) {
+    public rz1(ChatActivityEnterView chatActivityEnterView, ab7 ab7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ab7 ab7Var2, TLRPC.User user) {
         this.f = chatActivityEnterView;
-        this.a = xa7Var;
+        this.a = ab7Var;
         this.b = j;
         this.c = keyboardButtonProto;
-        this.d = xa7Var2;
+        this.d = ab7Var2;
         this.e = user;
     }
 
@@ -36,10 +36,10 @@ public final class rz1 implements Runnable {
                 TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
                 String text = keyboardButtonProto.getText();
                 String url = keyboardButtonProto.getUrl();
-                boolean c = yqb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-                xa7 xa7Var = this.d;
-                if (xa7Var != null) {
-                    i = xa7Var.k.id;
+                boolean c = frb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+                ab7 ab7Var = this.d;
+                if (ab7Var != null) {
+                    i = ab7Var.k.id;
                 } else {
                     i = 0;
                 }
@@ -48,7 +48,7 @@ public final class rz1 implements Runnable {
                 } else {
                     i7 = gw1Var.i7();
                 }
-                z9d b = z9d.b(i2, j, this.b, text, url, c ? 1 : 0, i, i7, null, false, null, null, 0, false, false);
+                iad b = iad.b(i2, j, this.b, text, url, c ? 1 : 0, i, i7, null, false, null, null, 0, false, false);
                 LaunchActivity launchActivity = LaunchActivity.I1;
                 if (launchActivity != null && launchActivity.O() != null && LaunchActivity.I1.O().l(b) != null) {
                     nq0 nq0Var = chatActivityEnterView.m0;
@@ -62,11 +62,11 @@ public final class rz1 implements Runnable {
                 if (user == null) {
                     E1 = null;
                 } else {
-                    E1 = ij7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
+                    E1 = lj7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
                 }
                 if (!TextUtils.isEmpty(E1)) {
-                    ij7.s1(chatActivityEnterView.R);
-                    ij7.g5(E1, gw1Var);
+                    lj7.s1(chatActivityEnterView.R);
+                    lj7.g5(E1, gw1Var);
                     return;
                 }
                 fy0 fy0Var = new fy0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);

@@ -1,17 +1,7 @@
 package defpackage;
-public final class q0f implements cz7 {
-    public static final q0f a = new Object();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class q0f extends vfe {
+    public final void c() {
+        b();
+        b1f.s((b1f) this.b);
     }
 }

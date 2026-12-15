@@ -6,7 +6,7 @@ public interface mz0 {
 
     gz0 c();
 
-    nz0 mo22d();
+    nz0 mo23d();
 
     int e(int i);
 

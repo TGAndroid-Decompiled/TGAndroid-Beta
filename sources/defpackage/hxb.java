@@ -1,36 +1,30 @@
 package defpackage;
+public final class hxb implements Runnable {
+    public final byte a;
+    public final jxb b;
+    public final ixb c;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class hxb extends Drawable {
-    public final int a;
-    public final int b;
-
-    public hxb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public hxb(jxb jxbVar, ixb ixbVar, byte b) {
+        this.a = b;
+        this.b = jxbVar;
+        this.c = ixbVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int i = this.a;
-        int i2 = this.b;
-        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), (Math.max(bounds.width(), bounds.height()) / 2) + i + i2, vxb.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void run() {
+        byte b = this.a;
+        ixb ixbVar = this.c;
+        jxb jxbVar = this.b;
+        switch (b) {
+            case 0:
+                jxbVar.a(ixbVar);
+                return;
+            case 1:
+                jxbVar.a(ixbVar);
+                return;
+            default:
+                jxbVar.a(ixbVar);
+                return;
+        }
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class si2 implements vd, omc {
+public final class si2 implements vd, vmc {
     public final byte a;
     public final wi2 b;
 
@@ -16,7 +16,7 @@ public final class si2 implements vd, omc {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.b.f0((zhc) obj, (View) obj2);
+        this.b.f0((gic) obj, (View) obj2);
     }
 
     @Override

@@ -1,3 +1,3 @@
 package defpackage;
-public interface wu7 {
+public final class wu7 extends u9d {
 }

@@ -1,8 +1,6 @@
 package defpackage;
-
-import java.io.IOException;
-public final class vte extends IOException {
-    public vte(Exception exc) {
-        super("Error in decoding CborValue from bytes", exc);
+public abstract class vte {
+    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vte.a(android.content.Context, java.lang.String, java.lang.String):int");
     }
 }

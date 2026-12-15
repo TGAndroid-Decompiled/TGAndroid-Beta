@@ -1,56 +1,64 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class cic extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final owb e;
+import android.text.style.ReplacementSpan;
+public final class cic extends ReplacementSpan {
+    public final q04 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public cic(CharSequence charSequence, int i, int i2, byte b, owb owbVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = owbVar;
-    }
-
-    public final void a() {
-        bm.g(this.a.subSequence(this.b, this.c).toString());
+    public cic(q04 q04Var) {
+        x7f.a(q04Var, "metadata cannot be null");
+        this.b = q04Var;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(doa.S0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(vxb.v0(null, vxb.Qc, false));
-        } else {
-            textPaint.setColor(vxb.v0(null, vxb.Pc, false));
-        }
-        owb owbVar = this.e;
-        if (owbVar != null) {
-            owbVar.a(textPaint);
-            return;
-        }
-        textPaint.setTypeface(Typeface.MONOSPACE);
-        textPaint.setUnderlineText(false);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        h04.a().getClass();
+        q04 q04Var = this.b;
+        o9d o9dVar = q04Var.b;
+        Typeface typeface = paint.getTypeface();
+        paint.setTypeface((Typeface) o9dVar.d);
+        int i6 = q04Var.a << 1;
+        canvas.drawText((char[]) o9dVar.b, i6, 2, f, i4, paint);
+        paint.setTypeface(typeface);
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(bm.M(doa.S0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        owb owbVar = this.e;
-        if (owbVar != null) {
-            owbVar.a(textPaint);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        short s;
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        q04 q04Var = this.b;
+        nm7 b = q04Var.b();
+        int a = b.a(14);
+        short s2 = 0;
+        if (a != 0) {
+            s = b.b.getShort(a + b.a);
         } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+            s = 0;
         }
+        this.c = abs / s;
+        nm7 b2 = q04Var.b();
+        int a2 = b2.a(14);
+        if (a2 != 0) {
+            b2.b.getShort(a2 + b2.a);
+        }
+        nm7 b3 = q04Var.b();
+        int a3 = b3.a(12);
+        if (a3 != 0) {
+            s2 = b3.b.getShort(a3 + b3.a);
+        }
+        short s3 = (short) (s2 * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s3;
     }
 }

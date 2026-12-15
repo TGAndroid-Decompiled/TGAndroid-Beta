@@ -1,81 +1,11 @@
 package defpackage;
+public final class zb5 extends qg9 {
+    public int e;
+    public int f;
 
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public abstract class zb5 extends yb5 {
-    public final ArrayList Q;
-    public boolean R;
-
-    public zb5(boolean z) {
-        super(1000, z);
-        this.Q = new ArrayList(4);
-        this.R = true;
+    public zb5(int i, int i2) {
+        super(i, i2);
+        this.e = -1;
+        this.f = 0;
     }
-
-    public boolean A1(View view) {
-        return false;
-    }
-
-    @Override
-    public final void Y0(defpackage.yj2 r22, defpackage.yg9 r23, defpackage.jb6 r24, defpackage.ib6 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zb5.Y0(yj2, yg9, jb6, ib6):void");
-    }
-
-    @Override
-    public final void d1(yj2 yj2Var, int i, int i2) {
-        if (i >= 0) {
-            int r = r();
-            if (this.v) {
-                int i3 = r - 1;
-                for (int i4 = i3; i4 >= 0; i4--) {
-                    View q = q(i4);
-                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((ng9) q.getLayoutParams())).bottomMargin <= i) {
-                        if (q.getHeight() + q.getTop() <= i) {
-                        }
-                    }
-                    c1(yj2Var, i3, i4);
-                    return;
-                }
-                return;
-            }
-            for (int i5 = 0; i5 < r; i5++) {
-                View q2 = q(i5);
-                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((ng9) q2.getLayoutParams())).bottomMargin <= i) {
-                    if (q2.getHeight() + q2.getTop() <= i) {
-                    }
-                }
-                c1(yj2Var, 0, i5);
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final boolean e() {
-        return this.R;
-    }
-
-    @Override
-    public final int[] p1(int i, int i2, int[] iArr) {
-        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
-            iArr = new int[i + 1];
-        }
-        iArr[0] = 0;
-        for (int i3 = 1; i3 <= i; i3++) {
-            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
-        }
-        return iArr;
-    }
-
-    @Override
-    public final void v1(int i, View view, boolean z) {
-        xb5 xb5Var = (xb5) view.getLayoutParams();
-        Rect rect = xb5Var.b;
-        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) xb5Var).topMargin + ((ViewGroup.MarginLayoutParams) xb5Var).bottomMargin;
-        w1(mg9.s(false, this.K[xb5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) xb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) xb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) xb5Var).width), mg9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) xb5Var).height), view, z);
-    }
-
-    public abstract boolean z1(int i);
 }

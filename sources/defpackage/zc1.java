@@ -8,12 +8,12 @@ import android.graphics.RectF;
 import android.view.KeyEvent;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class zc1 extends d87 {
+public final class zc1 extends g87 {
     public final byte W;
     public final KeyEvent.Callback a0;
 
-    public zc1(KeyEvent.Callback callback, Context context, long j, e eVar, rxb rxbVar, byte b) {
-        super(context, j, 0L, eVar, rxbVar);
+    public zc1(KeyEvent.Callback callback, Context context, long j, e eVar, yxb yxbVar, byte b) {
+        super(context, j, 0L, eVar, yxbVar);
         this.W = b;
         this.a0 = callback;
     }

@@ -30,21 +30,21 @@ public final class bh3 implements Runnable {
                 return;
             default:
                 Context context2 = hh3Var.getContext();
-                rxb rxbVar = hh3Var.H0;
+                yxb yxbVar = hh3Var.H0;
                 int i = hh3Var.a;
                 long j = hh3Var.h2;
                 ArrayList<Long> arrayList = hh3Var.i2.joined_chat_ids;
                 ch3 ch3Var = new ch3(hh3Var, (byte) 5);
                 Pattern pattern = dk.a;
-                LinearLayout i2 = ms9.i(context2, 1);
+                LinearLayout i2 = ps9.i(context2, 1);
                 de[] deVarArr = new de[1];
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context2);
-                String M0 = fi6.M0(2131751918, null);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yxbVar, context2);
+                String M0 = hi6.M0(2131751918, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = bm.V2(fi6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", ri3.r(i, j)));
-                alertDialog$Builder.j(fi6.M0(2131747473, null), null);
-                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                deVar.U = bm.V2(hi6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", si3.r(i, j)));
+                alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
                 alertDialog$Builder.n(i2);
                 int size = arrayList.size();
                 int i3 = 0;
@@ -54,19 +54,19 @@ public final class bh3 implements Runnable {
                     Long l2 = l;
                     de deVar2 = deVar;
                     long longValue = l2.longValue();
-                    TLRPC.Chat M02 = ij7.s1(i).M0(l2);
-                    TLRPC.ChatFull N0 = ij7.s1(i).N0(longValue);
+                    TLRPC.Chat M02 = lj7.s1(i).M0(l2);
+                    TLRPC.ChatFull N0 = lj7.s1(i).N0(longValue);
                     if (M02 == null) {
                         deVar = deVar2;
                     } else {
-                        p91 p91Var = new p91(rxbVar, context2, z2);
+                        p91 p91Var = new p91(yxbVar, context2, z2);
                         int i4 = size;
-                        ((TextView) p91Var.c).setText(ri3.l(M02));
+                        ((TextView) p91Var.c).setText(si3.l(M02));
                         TextView textView = (TextView) p91Var.d;
                         if (N0 != null) {
                             context = context2;
                             z = false;
-                            charSequence = fi6.G(N0.participants_count, "Members", new Object[0]);
+                            charSequence = hi6.G(N0.participants_count, "Members", new Object[0]);
                         } else {
                             context = context2;
                             z = false;
@@ -74,9 +74,9 @@ public final class bh3 implements Runnable {
                         }
                         textView.setText(charSequence);
                         ((mf0) p91Var.b).g(M02, new ad0(M02));
-                        p91Var.setBackground(vxb.K0(z));
+                        p91Var.setBackground(cyb.K0(z));
                         p91Var.setOnClickListener(new xg(deVarArr, ch3Var, longValue, (byte) 1));
-                        i2.addView(p91Var, x2f.o(-1, -2));
+                        i2.addView(p91Var, h3f.o(-1, -2));
                         deVar = deVar2;
                         z2 = z;
                         context2 = context;

@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
-public abstract class gh1 extends jwa {
+public abstract class gh1 extends mwa {
     public final ih1 U;
 
     public gh1(ih1 ih1Var, Context context) {
@@ -54,7 +54,7 @@ public abstract class gh1 extends jwa {
                         }
                         canvas.restore();
                         ih1Var.w.drawChild(canvas, childAt, uptimeMillis);
-                        if (yd2Var.l2()) {
+                        if (yd2Var.m2()) {
                             canvas.save();
                             canvas.translate(yd2Var.getX(), yd2Var.getY());
                             yd2Var.h1(canvas);

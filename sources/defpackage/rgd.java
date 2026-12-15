@@ -1,70 +1,88 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
-public final class rgd extends xh9 {
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.common.data.DataHolder;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.maps.model.CameraPosition;
+public final class rgd implements Parcelable.Creator {
     public final byte a;
-    public final Object b;
 
-    public rgd(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
+    public rgd(byte b) {
         this.a = b;
-        this.b = obj;
     }
 
     @Override
-    public final void handleMessage(Message message) {
+    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rgd.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                tgd tgdVar = (tgd) this.b;
-                int i = message.what;
-                if (i != 1) {
-                    if (i != 2) {
-                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                        sb.append("Unknown message id: ");
-                        sb.append(i);
-                        Log.w("GoogleApiClientImpl", sb.toString());
-                        return;
-                    }
-                    tgdVar.j();
-                    return;
-                }
-                ReentrantLock reentrantLock = tgdVar.b;
-                reentrantLock.lock();
-                try {
-                    if (tgdVar.h()) {
-                        tgdVar.l();
-                    }
-                    return;
-                } finally {
-                    reentrantLock.unlock();
-                }
+                return new mub[i];
+            case 1:
+                return new ln7[i];
+            case 2:
+                return new qgd[i];
+            case 3:
+                return new GoogleSignInAccount[i];
+            case 4:
+                return new dhd[i];
+            case 5:
+                return new mn7[i];
+            case 6:
+                return new fp[i];
+            case 7:
+                return new DataHolder[i];
+            case 8:
+                return new GoogleSignInOptions[i];
+            case 9:
+                return new l8d[i];
+            case 10:
+                return new kid[i];
+            case 11:
+                return new mid[i];
+            case 12:
+                return new sid[i];
+            case 13:
+                return new rm7[i];
+            case 14:
+                return new bjd[i];
+            case 15:
+                return new djd[i];
+            case 16:
+                return new SignInAccount[i];
+            case 17:
+                return new ri0[i];
+            case 18:
+                return new si0[i];
+            case 19:
+                return new ni0[i];
+            case 20:
+                return new oi0[i];
+            case 21:
+                return new pi0[i];
+            case 22:
+                return new qi0[i];
+            case 23:
+                return new SignInConfiguration[i];
+            case 24:
+                return new jua[i];
+            case 25:
+                return new Transport[i];
+            case 26:
+                return new lz[i];
+            case 27:
+                return new ca[i];
+            case 28:
+                return new xe1[i];
             default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                        sb2.append("Unknown message id: ");
-                        sb2.append(i2);
-                        Log.w("GACStateManager", sb2.toString());
-                        return;
-                    }
-                    throw ((RuntimeException) message.obj);
-                }
-                xgd xgdVar = (xgd) message.obj;
-                ygd ygdVar = (ygd) this.b;
-                xgdVar.getClass();
-                ygdVar.a.lock();
-                try {
-                    if (ygdVar.m == xgdVar.a) {
-                        xgdVar.a();
-                    }
-                    return;
-                } finally {
-                    ygdVar.a.unlock();
-                }
+                return new CameraPosition[i];
         }
     }
 }

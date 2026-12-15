@@ -3,9 +3,9 @@ package defpackage;
 import android.graphics.RectF;
 import android.view.View;
 public interface xj1 {
-    View F();
+    View E();
 
     void s(boolean z);
 
-    void w(RectF rectF);
+    void v(RectF rectF);
 }

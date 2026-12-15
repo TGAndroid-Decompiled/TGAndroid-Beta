@@ -1,3 +1,4 @@
 package defpackage;
-public final class u1f extends led implements obf {
+public final class u1f {
+    public final String a;
 }

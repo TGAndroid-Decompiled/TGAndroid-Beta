@@ -1,6 +1,17 @@
 package defpackage;
-public final class uie extends aje {
-    public uie() {
-        super("Protocol message tag had invalid wire type.");
+public final class uie implements fz7 {
+    public static final uie a = new Object();
+
+    static {
+        j4c.y(j4c.o(bod.class, new umd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

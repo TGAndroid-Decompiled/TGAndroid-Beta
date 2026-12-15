@@ -17,14 +17,14 @@ public final class s40 implements Runnable {
         vj2 vj2Var = this.b;
         switch (b) {
             case 0:
-                String str = gmc.a;
-                zc3 zc3Var = ((j94) ((x40) vj2Var.c)).a.s;
+                String str = nmc.a;
+                zc3 zc3Var = ((l94) ((x40) vj2Var.c)).a.s;
                 ok U = zc3Var.U();
                 zc3Var.V(U, 1029, new vc3(U, exc, (byte) 5));
                 return;
             default:
-                String str2 = gmc.a;
-                zc3 zc3Var2 = ((j94) ((x40) vj2Var.c)).a.s;
+                String str2 = nmc.a;
+                zc3 zc3Var2 = ((l94) ((x40) vj2Var.c)).a.s;
                 ok U2 = zc3Var2.U();
                 zc3Var2.V(U2, 1014, new vc3(U2, exc, (byte) 27));
                 return;

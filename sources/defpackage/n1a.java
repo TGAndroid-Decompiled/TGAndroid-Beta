@@ -1,3 +1,6 @@
 package defpackage;
-public final class n1a extends x43 {
+
+import android.os.Parcelable;
+public interface n1a extends Parcelable {
+    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class t7f implements cz7 {
-    public static final t7f a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+import java.util.Arrays;
+public final class t7f extends m2f {
+    public final byte[] c;
+
+    public t7f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final byte[] T() {
+        return this.c;
     }
 }

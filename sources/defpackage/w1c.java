@@ -1,27 +1,21 @@
 package defpackage;
-public final class w1c extends a2c {
-    @Override
-    public final int b(Object obj) {
-        return -1;
-    }
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class w1c extends c4 {
+    public static final Parcelable.Creator<w1c> CREATOR = new hxe((byte) 23);
+    public long a;
+    public long b;
 
     @Override
-    public final x1c f(int i, x1c x1cVar, boolean z) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int h() {
-        return 0;
-    }
-
-    @Override
-    public final Object l(int i) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int o() {
-        return 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        long j = this.a;
+        m9f.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        m9f.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        m9f.s(parcel, r);
     }
 }

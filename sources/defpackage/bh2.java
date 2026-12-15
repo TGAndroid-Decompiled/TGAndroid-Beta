@@ -29,13 +29,13 @@ public final class bh2 implements Runnable {
     private final void a() {
         ArrayList arrayList = (ArrayList) this.d;
         gw1 gw1Var = ((qv1) this.c).a;
-        dk.q0(nga.B(gw1.F2(gw1Var)).p0(arrayList, this.b, false, false, true, 0, 0, null, -1, 0L, gw1Var.i7(), gw1Var.y5), null, gw1Var);
+        dk.q0(qga.B(gw1.F2(gw1Var)).p0(arrayList, this.b, false, false, true, 0, 0, null, -1, 0L, gw1Var.i7(), gw1Var.y5), null, gw1Var);
     }
 
     private final void b() {
         int i = ChatActivityEnterView.U7;
         ((rz1) this.d).run();
-        u9f.c(((ChatActivityEnterView) this.c).R, this.b);
+        eaf.c(((ChatActivityEnterView) this.c).R, this.b);
     }
 
     private final void c() {
@@ -43,7 +43,7 @@ public final class bh2 implements Runnable {
         b32 b32Var = (b32) this.c;
         Context context = b32Var.getContext();
         e12 e12Var = new e12(b32Var, (byte) 17);
-        rjd I = dk.I(context, this.b, e12Var, (rxb) this.d);
+        akd I = dk.I(context, this.b, e12Var, (yxb) this.d);
         if (I != null) {
             vy0Var = (vy0) I.a;
         } else {
@@ -100,20 +100,20 @@ public final class bh2 implements Runnable {
         boolean z;
         boolean z2;
         boolean z3;
-        kj3 kj3Var = (kj3) this.c;
-        jj3 jj3Var = (jj3) this.d;
-        yfb yfbVar = kj3Var.s;
-        ArrayList arrayList = kj3Var.y;
-        nm3 nm3Var = kj3Var.f0;
-        if (nm3Var != null && nm3Var.getParentActivity() != null) {
-            int i = jj3Var.b;
+        lj3 lj3Var = (lj3) this.c;
+        kj3 kj3Var = (kj3) this.d;
+        bgb bgbVar = lj3Var.s;
+        ArrayList arrayList = lj3Var.y;
+        om3 om3Var = lj3Var.f0;
+        if (om3Var != null && om3Var.getParentActivity() != null) {
+            int i = kj3Var.b;
             ArrayList arrayList2 = new ArrayList();
             boolean z4 = false;
             int i2 = 0;
             while (true) {
                 if (i2 < arrayList.size()) {
-                    long j = ((hj3) arrayList.get(i2)).c;
-                    if (j != wkc.h(kj3Var.f).n && yfbVar.K(j)) {
+                    long j = ((ij3) arrayList.get(i2)).c;
+                    if (j != dlc.h(lj3Var.f).n && bgbVar.K(j)) {
                         z = false;
                         break;
                     }
@@ -123,17 +123,17 @@ public final class bh2 implements Runnable {
                     break;
                 }
             }
-            if (jj3Var.G && (!z || arrayList.size() == 1)) {
-                arrayList2.add(Long.valueOf(jj3Var.F));
+            if (kj3Var.G && (!z || arrayList.size() == 1)) {
+                arrayList2.add(Long.valueOf(kj3Var.F));
                 z3 = false;
                 z2 = true;
-            } else if (!jj3Var.G && yfbVar.K(jj3Var.F)) {
+            } else if (!kj3Var.G && bgbVar.K(kj3Var.F)) {
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    long j2 = ((hj3) arrayList.get(i3)).c;
-                    if (!jj3Var.G && yfbVar.K(j2)) {
+                    long j2 = ((ij3) arrayList.get(i3)).c;
+                    if (!kj3Var.G && bgbVar.K(j2)) {
                         arrayList2.add(Long.valueOf(j2));
                     }
-                    if (j2 == jj3Var.F) {
+                    if (j2 == kj3Var.F) {
                         i = arrayList2.size() - 1;
                     }
                 }
@@ -141,8 +141,8 @@ public final class bh2 implements Runnable {
                 z3 = true;
             } else {
                 for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                    if (yfbVar.J(((hj3) arrayList.get(i4)).c)) {
-                        arrayList2.add(Long.valueOf(((hj3) arrayList.get(i4)).c));
+                    if (bgbVar.J(((ij3) arrayList.get(i4)).c)) {
+                        arrayList2.add(Long.valueOf(((ij3) arrayList.get(i4)).c));
                     } else if (i4 <= i) {
                         i--;
                     }
@@ -150,12 +150,12 @@ public final class bh2 implements Runnable {
                 z2 = false;
                 z3 = false;
             }
-            gmb orCreateStoryViewer = nm3Var.getOrCreateStoryViewer();
-            orCreateStoryViewer.u(new hu(kj3Var, this.b, (byte) 13));
-            Context context = kj3Var.getContext();
-            ggb a = ggb.a(kj3Var.h);
-            a.e = new c61((byte) 4, kj3Var, z2);
-            if (kj3Var.b == 1) {
+            nmb orCreateStoryViewer = om3Var.getOrCreateStoryViewer();
+            orCreateStoryViewer.u(new hu(lj3Var, this.b, (byte) 13));
+            Context context = lj3Var.getContext();
+            jgb a = jgb.a(lj3Var.h);
+            a.e = new c61((byte) 4, lj3Var, z2);
+            if (lj3Var.b == 1) {
                 z4 = true;
             }
             a.f = z4;
@@ -167,25 +167,25 @@ public final class bh2 implements Runnable {
     }
 
     private final void g() {
-        nm3 nm3Var = (nm3) this.c;
+        om3 om3Var = (om3) this.c;
         w40 w40Var = (w40) this.d;
-        if (nm3Var.H.bot_admin_rights != null) {
-            nm3Var.getMessagesController().e5(-this.b, nm3Var.getMessagesController().X1(Long.valueOf(nm3Var.I)), nm3Var.H.bot_admin_rights, null, false, nm3Var, true, true, null, w40Var, new ow2(w40Var, (byte) 23));
+        if (om3Var.H.bot_admin_rights != null) {
+            om3Var.getMessagesController().e5(-this.b, om3Var.getMessagesController().X1(Long.valueOf(om3Var.I)), om3Var.H.bot_admin_rights, null, false, om3Var, true, true, null, w40Var, new ow2(w40Var, (byte) 23));
             return;
         }
         w40Var.run();
     }
 
     private final void h() {
-        n35 n35Var = (n35) this.c;
-        qmc qmcVar = (qmc) this.d;
+        p35 p35Var = (p35) this.c;
+        xmc xmcVar = (xmc) this.d;
         e S = LaunchActivity.S();
         if (S == null) {
             return;
         }
-        n35Var.dismiss();
-        if (qmcVar != null) {
-            qmcVar.a(Boolean.FALSE);
+        p35Var.dismiss();
+        if (xmcVar != null) {
+            xmcVar.a(Boolean.FALSE);
         }
         Bundle bundle = new Bundle();
         bundle.putLong("user_id", this.b);
@@ -194,9 +194,9 @@ public final class bh2 implements Runnable {
     }
 
     private final void i() {
-        sf5 sf5Var = (sf5) this.c;
+        uf5 uf5Var = (uf5) this.c;
         TLRPC.Updates updates = (TLRPC.Updates) this.d;
-        sf5Var.getClass();
+        uf5Var.getClass();
         TLRPC.Update update = updates.update;
         int i = 0;
         if (update instanceof TL_update.TL_updateNewMessage) {
@@ -228,7 +228,7 @@ public final class bh2 implements Runnable {
                 }
             }
         }
-        ze2 ze2Var = sf5Var.P2;
+        ze2 ze2Var = uf5Var.P2;
         if (ze2Var != null && i != 0) {
             HashMap hashMap = ze2Var.k;
             Long valueOf = Long.valueOf(this.b);
@@ -237,12 +237,12 @@ public final class bh2 implements Runnable {
             obj.b = true;
             obj.c = System.currentTimeMillis();
             hashMap.put(valueOf, obj);
-            sf5Var.y0(true);
+            uf5Var.y0(true);
         }
     }
 
     private final void j() {
-        ((s26) this.c).Id(this.b, (TLRPC.Chat) this.d);
+        ((u26) this.c).Id(this.b, (TLRPC.Chat) this.d);
     }
 
     private final void k() {
@@ -252,9 +252,9 @@ public final class bh2 implements Runnable {
         if (S != null) {
             gw1 da = gw1.da(l.longValue());
             S.presentFragment(da);
-            TLRPC.Chat M0 = ij7.s1(launchActivity.P).M0(Long.valueOf(-l.longValue()));
+            TLRPC.Chat M0 = lj7.s1(launchActivity.P).M0(Long.valueOf(-l.longValue()));
             if (M0 != null) {
-                bm.g3(new g76(da, this.b, M0, (byte) 0), 250L);
+                bm.g3(new i76(da, this.b, M0, (byte) 0), 250L);
             }
         }
     }
@@ -262,13 +262,13 @@ public final class bh2 implements Runnable {
     private final void l() {
         LaunchActivity launchActivity = (LaunchActivity) this.c;
         String str = LaunchActivity.D1;
-        bm.f3(new pz5(launchActivity, wl7.a0(launchActivity.P).i0(this.b), (t76) this.d, (byte) 5));
+        bm.f3(new rz5(launchActivity, zl7.a0(launchActivity.P).i0(this.b), (v76) this.d, (byte) 5));
     }
 
     private final void m() {
-        lj6 lj6Var = (lj6) this.c;
+        nj6 nj6Var = (nj6) this.c;
         TLObject tLObject = (TLObject) this.d;
-        if (lj6Var.F != null) {
+        if (nj6Var.F != null) {
             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
             int i = 0;
             while (i < messages_messages.messages.size()) {
@@ -278,20 +278,20 @@ public final class bh2 implements Runnable {
                 }
                 i++;
             }
-            lj6Var.getMessagesStorage().p1(messages_messages.users, messages_messages.chats, true, true);
-            lj6Var.getMessagesController().k4(messages_messages.users, false);
-            lj6Var.getMessagesController().d4(messages_messages.chats, false);
-            ro6 ro6Var = lj6Var.getLocationController().c;
+            nj6Var.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
+            nj6Var.getMessagesController().k4(messages_messages.users, false);
+            nj6Var.getMessagesController().d4(messages_messages.chats, false);
+            to6 to6Var = nj6Var.getLocationController().c;
             ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
             long j = this.b;
-            ro6Var.k(j, arrayList);
-            lj6Var.getNotificationCenter().k(ov7.K4, Long.valueOf(j));
-            lj6Var.l0(messages_messages.messages);
-            lj6Var.getLocationController().j(lj6Var.m0);
-            if (lj6Var.Q0 == null) {
-                ui6 ui6Var = new ui6(lj6Var, (byte) 0);
-                lj6Var.Q0 = ui6Var;
-                bm.g3(ui6Var, 5000L);
+            to6Var.k(j, arrayList);
+            nj6Var.getNotificationCenter().k(rv7.K4, Long.valueOf(j));
+            nj6Var.l0(messages_messages.messages);
+            nj6Var.getLocationController().j(nj6Var.m0);
+            if (nj6Var.Q0 == null) {
+                wi6 wi6Var = new wi6(nj6Var, (byte) 0);
+                nj6Var.Q0 = wi6Var;
+                bm.g3(wi6Var, 5000L);
             }
         }
     }

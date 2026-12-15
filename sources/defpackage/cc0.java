@@ -5,29 +5,29 @@ import java.util.Arrays;
 public final class cc0 {
     public final String a;
     public final byte[] b;
-    public final jv8 c;
+    public final mv8 c;
 
-    public cc0(String str, byte[] bArr, jv8 jv8Var) {
+    public cc0(String str, byte[] bArr, mv8 mv8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = jv8Var;
+        this.c = mv8Var;
     }
 
-    public static s37 a() {
-        s37 s37Var = new s37((byte) 8);
-        s37Var.d = jv8.a;
-        return s37Var;
+    public static v37 a() {
+        v37 v37Var = new v37((byte) 8);
+        v37Var.d = mv8.a;
+        return v37Var;
     }
 
-    public final cc0 b(jv8 jv8Var) {
-        s37 a = a();
+    public final cc0 b(mv8 mv8Var) {
+        v37 a = a();
         a.k0(this.a);
-        if (jv8Var != null) {
-            a.d = jv8Var;
+        if (mv8Var != null) {
+            a.d = mv8Var;
             a.c = this.b;
             return a.r();
         }
-        oad.f("Null priority");
+        xad.f("Null priority");
         return null;
     }
 

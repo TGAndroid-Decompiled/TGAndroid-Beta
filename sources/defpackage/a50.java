@@ -2,16 +2,16 @@ package defpackage;
 
 import j$.util.Objects;
 public final class a50 {
-    public final fs4 a;
-    public final su5 b;
-    public final a2c c;
-    public final w57 d;
+    public final hs4 a;
+    public final uu5 b;
+    public final h2c c;
+    public final z57 d;
 
-    public a50(wha whaVar) {
-        this.a = (fs4) whaVar.b;
-        this.b = (su5) whaVar.c;
-        this.c = (a2c) whaVar.d;
-        this.d = (w57) whaVar.e;
+    public a50(zha zhaVar) {
+        this.a = (hs4) zhaVar.b;
+        this.b = (uu5) zhaVar.c;
+        this.c = (h2c) zhaVar.d;
+        this.d = (z57) zhaVar.e;
     }
 
     public final boolean equals(Object obj) {
@@ -32,16 +32,16 @@ public final class a50 {
         int hashCode;
         int hashCode2 = this.a.hashCode() * 961;
         int i = 0;
-        su5 su5Var = this.b;
-        if (su5Var == null) {
+        uu5 uu5Var = this.b;
+        if (uu5Var == null) {
             hashCode = 0;
         } else {
-            hashCode = su5Var.hashCode();
+            hashCode = uu5Var.hashCode();
         }
         int hashCode3 = (this.c.hashCode() + ((hashCode2 + hashCode) * 31)) * 31;
-        w57 w57Var = this.d;
-        if (w57Var != null) {
-            i = w57Var.hashCode();
+        z57 z57Var = this.d;
+        if (z57Var != null) {
+            i = z57Var.hashCode();
         }
         return hashCode3 + i;
     }

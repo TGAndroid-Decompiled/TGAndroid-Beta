@@ -1,23 +1,41 @@
 package defpackage;
-public abstract class spb extends rz2 implements ow4 {
-    private final int arity;
 
-    public spb(int i, qz2 qz2Var) {
-        super(qz2Var);
-        this.arity = i;
+import android.view.MenuItem;
+import java.lang.reflect.Method;
+public final class spb implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
+    public final byte a = 0;
+    public Object b;
+    public Object c;
+
+    public spb(s87 s87Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = s87Var;
+        this.b = onMenuItemClickListener;
     }
 
     @Override
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            oh9.a.getClass();
-            return ph9.a(this);
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
+            case 0:
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    prb.c(e);
+                }
+                return z;
+            default:
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((s87) this.c).f(menuItem));
         }
-        return super.toString();
+    }
+
+    public spb() {
     }
 }

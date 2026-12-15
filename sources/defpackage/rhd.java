@@ -1,8 +1,14 @@
 package defpackage;
 public final class rhd {
-    public final r37 a;
+    public final rm7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-    public rhd(r37 r37Var) {
-        this.a = r37Var;
+    public rhd(rm7 rm7Var, int i, long j, int i2) {
+        this.a = rm7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 }

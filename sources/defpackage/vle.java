@@ -1,97 +1,76 @@
 package defpackage;
 
-import java.math.RoundingMode;
-import java.util.Arrays;
-public final class vle {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+import android.content.Context;
+import com.google.mlkit.nl.languageid.IdentifiedLanguage;
+import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+public final class vle extends kt2 {
+    public ThickLanguageIdentifier d;
+    public final Context e;
+    public final mjd f;
 
-    public vle(String str, char[] cArr, byte[] bArr, boolean z) {
-        int numberOfLeadingZeros;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            if (length > 0) {
-                switch (zme.a[roundingMode.ordinal()]) {
-                    case 1:
-                        if (((length - 1) & length) != 0) {
-                            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-                        }
-                    case 2:
-                    case 3:
-                        numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+    public vle(Context context, mjd mjdVar) {
+        super((byte) 1);
+        this.e = context;
+        this.f = mjdVar;
+        mjdVar.getClass();
+    }
+
+    @Override
+    public final void d() {
+        j7f.k(Thread.currentThread().equals(((AtomicReference) ((vl4) this.a).d).get()));
+        if (this.d == null) {
+            this.f.getClass();
+            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
+            this.d = thickLanguageIdentifier;
+            thickLanguageIdentifier.b();
+        }
+    }
+
+    @Override
+    public final void e() {
+        j7f.k(Thread.currentThread().equals(((AtomicReference) ((vl4) this.a).d).get()));
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        if (thickLanguageIdentifier != null) {
+            thickLanguageIdentifier.c();
+            this.d = null;
+        }
+    }
+
+    public final String h(String str) {
+        String str2;
+        if (this.d == null) {
+            d();
+        }
+        if (!str.isEmpty()) {
+            ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+            j7f.h(thickLanguageIdentifier);
+            ArrayList a = thickLanguageIdentifier.a(str);
+            int size = a.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    Object obj = a.get(i);
+                    i++;
+                    IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
+                    if (!"unknown".equals(identifiedLanguage.a)) {
+                        str2 = identifiedLanguage.a;
                         break;
-                    case 4:
-                    case 5:
-                        numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
-                        numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
-                        break;
-                    default:
-                        throw new AssertionError();
+                    }
+                } else {
+                    str2 = "";
+                    break;
                 }
-                this.d = numberOfLeadingZeros;
-                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                int i = 1 << (3 - numberOfTrailingZeros);
-                this.e = i;
-                this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
-                this.c = length - 1;
-                this.g = bArr;
-                boolean[] zArr = new boolean[i];
-                for (int i2 = 0; i2 < this.f; i2++) {
-                    int i3 = this.d;
-                    RoundingMode roundingMode2 = RoundingMode.CEILING;
-                    zArr[shf.a(i2 << 3, i3)] = true;
-                }
-                this.h = z;
-                return;
             }
-            throw new IllegalArgumentException("x (0) must be > 0");
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(ms9.j(cArr.length, "Illegal alphabet length "), e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vle) {
-            vle vleVar = (vle) obj;
-            if (this.h == vleVar.h && Arrays.equals(this.b, vleVar.b)) {
-                return true;
+            if (str2.isEmpty()) {
+                return "und";
             }
-            return false;
+            if ("iw".equals(str2)) {
+                return "he";
+            }
+            return str2;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int hashCode = Arrays.hashCode(this.b);
-        if (true != this.h) {
-            i = 1237;
-        } else {
-            i = 1231;
-        }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    public vle(java.lang.String r10, char[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vle.<init>(java.lang.String, char[]):void");
+        return "und";
     }
 }

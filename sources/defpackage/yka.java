@@ -1,111 +1,49 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-public final class yka extends spb implements ew4 {
-    public final byte a;
-    public boolean b;
-    public final ala c;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+public final class yka extends LinearLayout implements vxb {
+    public final yxb a;
+    public final fd6 b;
+    public final fd6 c;
+    public final o61 d;
+    public final o61 e;
 
-    public yka(ala alaVar, qz2 qz2Var, byte b) {
-        super(2, qz2Var);
-        this.a = b;
-        this.c = alaVar;
+    public yka(Context context, yxb yxbVar) {
+        super(context);
+        this.a = yxbVar;
+        setOrientation(1);
+        int i = cyb.A6;
+        fd6 a = kbf.a(context, 15.0f, i, true, yxbVar);
+        this.b = a;
+        a.setGravity(17);
+        addView(a, h3f.t(-1, -2, 55, 32, 20, 32, 0));
+        fd6 a2 = kbf.a(context, 13.0f, i, false, yxbVar);
+        this.c = a2;
+        a2.setGravity(17);
+        addView(a2, h3f.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        o61 i2 = j4c.i(24, yxbVar, context, true);
+        this.d = i2;
+        o61 i3 = j4c.i(24, yxbVar, context, true);
+        this.e = i3;
+        linearLayout.addView(i2, h3f.q(0, 42, 1.0f, 112, 0, 0, 12, 0));
+        linearLayout.addView(i3, h3f.q(0, 42, 1.0f, 112, 0, 0, 0, 0));
+        addView(linearLayout, h3f.t(-1, -2, 55, 24, 18, 24, 16));
     }
 
     @Override
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        byte b = this.a;
-        ala alaVar = this.c;
-        switch (b) {
-            case 0:
-                return new yka(alaVar, qz2Var, (byte) 0);
-            default:
-                return new yka(alaVar, qz2Var, (byte) 1);
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.A6));
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fjc fjcVar = fjc.a;
-        l03 l03Var = (l03) obj;
-        qz2 qz2Var = (qz2) obj2;
-        switch (b) {
-            case 0:
-                return ((yka) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
-            default:
-                return ((yka) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
-        }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        ala alaVar = this.c;
-        m03 m03Var = m03.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        q8f.b(obj);
-                    } else {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    q8f.b(obj);
-                    hq4 data = alaVar.b.getData();
-                    final AtomicReference atomicReference = alaVar.c;
-                    iq4 iq4Var = new iq4() {
-                        @Override
-                        public final Object c(Object obj2, qz2 qz2Var) {
-                            atomicReference.set((nia) obj2);
-                            return fjc.a;
-                        }
-
-                        public final boolean equals(Object obj2) {
-                            if ((obj2 instanceof iq4) && (obj2 instanceof xka)) {
-                                return new ja(atomicReference).equals(new ja(atomicReference));
-                            }
-                            return false;
-                        }
-
-                        public final int hashCode() {
-                            int i;
-                            AtomicReference atomicReference2 = atomicReference;
-                            if (atomicReference2 != null) {
-                                i = atomicReference2.hashCode();
-                            } else {
-                                i = 0;
-                            }
-                            return ((((((((((AtomicReference.class.hashCode() + (i * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
-                        }
-                    };
-                    this.b = true;
-                    if (data.g(iq4Var, this) == m03Var) {
-                        return m03Var;
-                    }
-                }
-                return fjc.a;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        q8f.b(obj);
-                        return obj;
-                    }
-                    irb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                q8f.b(obj);
-                hq4 data2 = alaVar.b.getData();
-                this.b = true;
-                Object a = uxe.a(data2, this);
-                if (a == m03Var) {
-                    return m03Var;
-                }
-                return a;
-        }
+    public final void updateColors() {
+        int i = cyb.A6;
+        yxb yxbVar = this.a;
+        this.b.setTextColor(cyb.u0(i, yxbVar));
+        this.c.setTextColor(cyb.u0(i, yxbVar));
     }
 }

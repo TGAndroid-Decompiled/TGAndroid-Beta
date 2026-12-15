@@ -63,7 +63,7 @@ public final class dy1 extends ImageView {
         switch (this.a) {
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
-                post(new mx1(this.b, (byte) 25));
+                post(new nx1(this.b, (byte) 25));
                 return;
             default:
                 super.onLayout(z, i, i2, i3, i4);

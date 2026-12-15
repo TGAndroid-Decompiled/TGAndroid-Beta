@@ -29,7 +29,7 @@ public final class e30 extends a {
         switch (this.I1) {
             case 1:
                 super.B();
-                ((nm3) this.J1).h.a(false, true);
+                ((om3) this.J1).h.a(false, true);
                 return;
             default:
                 super.B();
@@ -38,16 +38,16 @@ public final class e30 extends a {
     }
 
     @Override
-    public final boolean E() {
+    public final boolean F() {
         switch (this.I1) {
             case 1:
-                fl3 fl3Var = ((nm3) this.J1).H3;
-                if (fl3Var != null && fl3Var.c()) {
+                gl3 gl3Var = ((om3) this.J1).H3;
+                if (gl3Var != null && gl3Var.c()) {
                     return true;
                 }
                 return false;
             default:
-                return super.E();
+                return super.F();
         }
     }
 
@@ -56,8 +56,8 @@ public final class e30 extends a {
         float f;
         switch (this.I1) {
             case 1:
-                fl3 fl3Var = ((nm3) this.J1).H3;
-                if (fl3Var != null && fl3Var.c() && getBackButton() != null) {
+                gl3 gl3Var = ((om3) this.J1).H3;
+                if (gl3Var != null && gl3Var.c() && getBackButton() != null) {
                     ViewPropertyAnimator animate = getBackButton().animate();
                     if (z) {
                         f = 1.0f;
@@ -78,7 +78,7 @@ public final class e30 extends a {
     public final void I(String str) {
         switch (this.I1) {
             case 1:
-                ((nm3) this.J1).Z.b(true);
+                ((om3) this.J1).Z.b(true);
                 setSearchFieldText("");
                 return;
             default:
@@ -117,7 +117,7 @@ public final class e30 extends a {
     public final boolean U(View view) {
         switch (this.I1) {
             case 1:
-                if (!super.U(view) && view != ((nm3) this.J1).n0) {
+                if (!super.U(view) && view != ((om3) this.J1).n0) {
                     return false;
                 }
                 return true;
@@ -131,7 +131,7 @@ public final class e30 extends a {
         switch (this.I1) {
             case 1:
                 super.V(viewArr, zArr);
-                ((nm3) this.J1).h.a(true, true);
+                ((om3) this.J1).h.a(true, true);
                 return;
             default:
                 super.V(viewArr, zArr);
@@ -143,9 +143,9 @@ public final class e30 extends a {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.I1) {
             case 1:
-                nm3 nm3Var = (nm3) this.J1;
-                am3 am3Var = nm3Var.Y;
-                if (am3Var != null && am3Var.getAlpha() > 0.0f && nm3Var.b.f) {
+                om3 om3Var = (om3) this.J1;
+                bm3 bm3Var = om3Var.Y;
+                if (bm3Var != null && bm3Var.getAlpha() > 0.0f && om3Var.b.f) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -173,9 +173,9 @@ public final class e30 extends a {
         switch (this.I1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.J1;
-                q86 q86Var = profileActivity.Y;
+                s86 s86Var = profileActivity.Y;
                 Rect rect = profileActivity.M2;
-                q86Var.getHitRect(rect);
+                s86Var.getHitRect(rect);
                 if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     return false;
                 }
@@ -189,13 +189,13 @@ public final class e30 extends a {
     public final void r(boolean z) {
         switch (this.I1) {
             case 1:
-                nm3 nm3Var = (nm3) this.J1;
-                nm3Var.Y.r.getText().clear();
-                if (z && nm3Var.Y.r.isFocused()) {
-                    bm.w1(nm3Var.Y.r);
+                om3 om3Var = (om3) this.J1;
+                om3Var.Y.r.getText().clear();
+                if (z && om3Var.Y.r.isFocused()) {
+                    bm.w1(om3Var.Y.r);
                 }
-                nm3Var.Y.r.clearFocus();
-                nm3Var.Z.b(false);
+                om3Var.Y.r.clearFocus();
+                om3Var.Z.b(false);
                 return;
             default:
                 super.r(z);
@@ -223,12 +223,12 @@ public final class e30 extends a {
                 return;
             case 3:
                 super.setAlpha(f);
-                ((mr8) obj).b.invalidate();
+                ((pr8) obj).b.invalidate();
                 return;
             case 4:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((ot8) obj).b.invalidate();
+                    ((rt8) obj).b.invalidate();
                     return;
                 }
                 return;
@@ -245,9 +245,9 @@ public final class e30 extends a {
     public final void setSearchFieldText(String str) {
         switch (this.I1) {
             case 1:
-                nm3 nm3Var = (nm3) this.J1;
-                nm3Var.Y.r.setText(str);
-                n7 n7Var = nm3Var.Y.r;
+                om3 om3Var = (om3) this.J1;
+                om3Var.Y.r.setText(str);
+                n7 n7Var = om3Var.Y.r;
                 n7Var.setSelection(n7Var.length());
                 return;
             default:
@@ -262,20 +262,20 @@ public final class e30 extends a {
         switch (this.I1) {
             case 4:
                 super.setTag(obj);
-                ot8 ot8Var = (ot8) this.J1;
-                e30 e30Var = ot8Var.D1;
+                rt8 rt8Var = (rt8) this.J1;
+                e30 e30Var = rt8Var.D1;
                 if (e30Var != null && e30Var.getTag() != null) {
-                    if (hp2.h(vxb.u0(vxb.b5, ot8Var.H0)) > 0.699999988079071d) {
+                    if (hp2.h(cyb.u0(cyb.b5, rt8Var.H0)) > 0.699999988079071d) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    bm.o3(ot8Var, z);
+                    bm.o3(rt8Var, z);
                     return;
                 }
-                e eVar = ot8Var.h1;
+                e eVar = rt8Var.h1;
                 if (eVar != null) {
-                    bm.o3(ot8Var, eVar.isLightStatusBar());
+                    bm.o3(rt8Var, eVar.isLightStatusBar());
                     return;
                 }
                 return;
@@ -290,7 +290,7 @@ public final class e30 extends a {
         View view;
         switch (this.I1) {
             case 1:
-                if (f != getTranslationY() && (view = ((nm3) this.J1).fragmentView) != null) {
+                if (f != getTranslationY() && (view = ((om3) this.J1).fragmentView) != null) {
                     view.invalidate();
                 }
                 super.setTranslationY(f);
@@ -301,9 +301,9 @@ public final class e30 extends a {
         }
     }
 
-    public e30(kv7 kv7Var, Context context, rxb rxbVar, byte b) {
-        super(context, rxbVar);
+    public e30(nv7 nv7Var, Context context, yxb yxbVar, byte b) {
+        super(context, yxbVar);
         this.I1 = b;
-        this.J1 = kv7Var;
+        this.J1 = nv7Var;
     }
 }

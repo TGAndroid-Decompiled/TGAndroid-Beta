@@ -1,3 +1,3 @@
 package defpackage;
-public final class im9 extends bp {
+public final class im9 extends Exception {
 }

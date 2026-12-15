@@ -20,7 +20,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.PhotoViewer;
-public final class mz2 extends FrameLayout implements gt3 {
+public final class mz2 extends FrameLayout implements it3 {
     public int E;
     public StaticLayout F;
     public final int G;
@@ -35,7 +35,7 @@ public final class mz2 extends FrameLayout implements gt3 {
     public TLRPC.PhotoSize P;
     public byte Q;
     public boolean R;
-    public xa7 S;
+    public ab7 S;
     public AnimatorSet T;
     public final Paint U;
     public final int V;
@@ -44,16 +44,16 @@ public final class mz2 extends FrameLayout implements gt3 {
     public final RadialProgress2 a0;
     public boolean b;
     public boolean b0;
-    public final f96 c;
+    public final h96 c;
     public final yi2 c0;
     public final int d;
     public lz2 d0;
     public Object e;
     public e61 e0;
-    public final rxb f;
+    public final yxb f;
     public boolean f0;
     public String g0;
-    public zad h;
+    public ibd h;
     public boolean h0;
     public float i0;
     public final c30 j0;
@@ -68,36 +68,36 @@ public final class mz2 extends FrameLayout implements gt3 {
         new AccelerateInterpolator(0.5f);
     }
 
-    public mz2(rxb rxbVar, Context context, boolean z) {
+    public mz2(yxb yxbVar, Context context, boolean z) {
         super(context);
-        int i = wkc.t0;
+        int i = dlc.t0;
         this.d = i;
         this.G = bm.M(7.0f);
         this.I = bm.M(27.0f);
         this.i0 = 1.0f;
         this.j0 = new c30(this, (byte) 2);
-        this.f = rxbVar;
+        this.f = yxbVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.a = imageReceiver;
         imageReceiver.A1 = true;
         imageReceiver.m0(1);
         imageReceiver.w0 = true;
-        this.c = new f96(0, rxbVar);
+        this.c = new h96(0, yxbVar);
         this.a0 = new RadialProgress2(this, null);
-        this.V = it3.q(i).k();
+        this.V = kt3.q(i).k();
         setFocusable(true);
         if (z) {
             Paint paint = new Paint();
             this.U = paint;
-            int i2 = vxb.ui;
-            paint.setColor(vxb.u0(i2, rxbVar));
-            yi2 yi2Var = new yi2(21, rxbVar, context);
+            int i2 = cyb.ui;
+            paint.setColor(cyb.u0(i2, yxbVar));
+            yi2 yi2Var = new yi2(21, yxbVar, context);
             this.c0 = yi2Var;
             yi2Var.setVisibility(4);
-            yi2Var.b(-1, i2, vxb.e7);
+            yi2Var.b(-1, i2, cyb.e7);
             yi2Var.setDrawUnchecked(false);
             yi2Var.setDrawBackgroundAsArc(1);
-            addView(yi2Var, x2f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
+            addView(yi2Var, h3f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
         }
         setWillNotDraw(false);
     }
@@ -106,13 +106,13 @@ public final class mz2 extends FrameLayout implements gt3 {
         byte b = this.Q;
         RadialProgress2 radialProgress2 = this.a0;
         if (b != 3 && b != 5) {
-            radialProgress2.f(vxb.We, vxb.Xe, vxb.Ye, vxb.Ze);
+            radialProgress2.f(cyb.We, cyb.Xe, cyb.Ye, cyb.Ze);
             if (this.W != 1) {
                 return 4;
             }
             return 10;
         }
-        radialProgress2.f(vxb.Te, vxb.Ue, vxb.fd, vxb.gd);
+        radialProgress2.f(cyb.Te, cyb.Ue, cyb.fd, cyb.gd);
         int i = this.W;
         if (i == 1) {
             return 1;
@@ -161,10 +161,10 @@ public final class mz2 extends FrameLayout implements gt3 {
                 if (i2 == 2) {
                     radialProgress2.n(false, 0.0f);
                     if (this.M != null) {
-                        uf4.H(i3).Z(this.M, this.K, 1, 0);
+                        wf4.H(i3).Z(this.M, this.K, 1, 0);
                     } else if (this.K.content instanceof TLRPC.TL_webDocument) {
                         i = 4;
-                        uf4.H(i3).Y(null, null, b8d.c(this.K.content), null, null, null, null, 0L, 3, 1);
+                        wf4.H(i3).Y(null, null, k8d.c(this.K.content), null, null, null, null, 0L, 3, 1);
                         this.W = i;
                         radialProgress2.setIcon(getIconForCurrentState(), false, true);
                         invalidate();
@@ -175,9 +175,9 @@ public final class mz2 extends FrameLayout implements gt3 {
                     invalidate();
                 } else if (i2 == 4) {
                     if (this.M != null) {
-                        uf4.H(i3).g(this.M);
+                        wf4.H(i3).g(this.M);
                     } else if (this.K.content instanceof TLRPC.TL_webDocument) {
-                        uf4.H(i3).e(null, null, b8d.c(this.K.content), null, null, null);
+                        wf4.H(i3).e(null, null, k8d.c(this.K.content), null, null, null);
                     }
                     this.W = 2;
                     radialProgress2.setIcon(getIconForCurrentState(), false, true);
@@ -194,12 +194,12 @@ public final class mz2 extends FrameLayout implements gt3 {
         this.Q = (byte) 0;
         TLRPC.Document document = this.M;
         if (document != null) {
-            if (xa7.u3(document, false)) {
+            if (ab7.u3(document, false)) {
                 this.Q = (byte) 2;
-            } else if (!xa7.v4(this.M) && !xa7.M2(this.M, true)) {
-                if (xa7.L3(this.M)) {
+            } else if (!ab7.v4(this.M) && !ab7.M2(this.M, true)) {
+                if (ab7.L3(this.M)) {
                     this.Q = (byte) 5;
-                } else if (xa7.S4(this.M)) {
+                } else if (ab7.S4(this.M)) {
                     this.Q = (byte) 3;
                 }
             } else {
@@ -229,7 +229,7 @@ public final class mz2 extends FrameLayout implements gt3 {
         tL_message.from_id = tL_peerUser;
         TLRPC.Peer peer = tL_message.peer_id;
         int i = this.d;
-        long e = wkc.h(i).e();
+        long e = dlc.h(i).e();
         tL_peerUser.user_id = e;
         peer.user_id = e;
         tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -254,7 +254,7 @@ public final class mz2 extends FrameLayout implements gt3 {
             } else {
                 str = "mp3";
             }
-            String x = pt5.x(str4, str);
+            String x = rt5.x(str4, str);
             TLRPC.Document document3 = tL_message.media.document;
             document3.id = 0L;
             document3.access_hash = 0L;
@@ -264,7 +264,7 @@ public final class mz2 extends FrameLayout implements gt3 {
             document4.size = 0L;
             document4.dc_id = 0;
             TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-            tL_documentAttributeAudio.duration = xa7.g1(this.K);
+            tL_documentAttributeAudio.duration = ab7.g1(this.K);
             TLRPC.BotInlineResult botInlineResult2 = this.K;
             String str6 = botInlineResult2.title;
             if (str6 == null) {
@@ -291,10 +291,10 @@ public final class mz2 extends FrameLayout implements gt3 {
             } else {
                 str2 = "mp3";
             }
-            sb.append(pt5.x(str8, str2));
+            sb.append(rt5.x(str8, str2));
             tL_documentAttributeFilename.file_name = sb.toString();
             tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-            File A = uf4.A(4);
+            File A = wf4.A(4);
             StringBuilder sb2 = new StringBuilder();
             sb2.append(Utilities.a(this.K.content.url));
             sb2.append(".");
@@ -302,10 +302,10 @@ public final class mz2 extends FrameLayout implements gt3 {
             if (this.Q == 5) {
                 str5 = "mp3";
             }
-            sb2.append(pt5.x(str9, str5));
+            sb2.append(rt5.x(str9, str5));
             tL_message.attachPath = new File(A, sb2.toString()).getAbsolutePath();
         }
-        this.S = new xa7(i, tL_message, false, true);
+        this.S = new ab7(i, tL_message, false, true);
     }
 
     public final void c(boolean z, boolean z2) {
@@ -362,7 +362,7 @@ public final class mz2 extends FrameLayout implements gt3 {
     }
 
     public final void e(TLRPC.BotInlineResult botInlineResult, TLRPC.User user, boolean z, boolean z2, boolean z3, boolean z4) {
-        zad zadVar;
+        ibd ibdVar;
         this.n = z2;
         this.s = z3;
         this.L = user;
@@ -377,19 +377,19 @@ public final class mz2 extends FrameLayout implements gt3 {
         }
         this.R = z;
         this.y = z4;
-        zad zadVar2 = this.h;
-        if (zadVar2 != null && zadVar2.r) {
-            zadVar2.r = false;
-            zadVar2.h.q(false);
-            zadVar2.h.r();
-            ebd.r(zadVar2.c);
+        ibd ibdVar2 = this.h;
+        if (ibdVar2 != null && ibdVar2.r) {
+            ibdVar2.r = false;
+            ibdVar2.h.q(false);
+            ibdVar2.h.r();
+            nbd.r(ibdVar2.c);
         }
         if (botInlineResult != null && (botInlineResult.send_message instanceof TLRPC.TL_botInlineMessageWidget)) {
-            zadVar = new zad(this, this.d, botInlineResult, this.f);
+            ibdVar = new ibd(this, this.d, botInlineResult, this.f);
         } else {
-            zadVar = null;
+            ibdVar = null;
         }
-        this.h = zadVar;
+        this.h = ibdVar;
         b();
         if (z4) {
             this.Q = (byte) 2;
@@ -413,13 +413,13 @@ public final class mz2 extends FrameLayout implements gt3 {
             this.a0.setIcon(4, z, false);
         } else {
             if (this.M != null) {
-                containsKey = uf4.H(this.d).U(this.g0);
+                containsKey = wf4.H(this.d).U(this.g0);
             } else {
-                pt5 z3 = pt5.z();
+                rt5 z3 = rt5.z();
                 containsKey = z3.C.containsKey(this.g0);
             }
             if (!containsKey && this.h0) {
-                it3.q(this.d).v(this);
+                kt3.q(this.d).v(this);
                 byte b = this.Q;
                 if (b != 5 && b != 3) {
                     this.W = -1;
@@ -433,12 +433,12 @@ public final class mz2 extends FrameLayout implements gt3 {
                     this.a0.n(z2, 1.0f);
                 }
             } else {
-                it3.q(this.d).a(this.g0, null, this);
+                kt3.q(this.d).a(this.g0, null, this);
                 byte b2 = this.Q;
                 float f = 0.0f;
                 if (b2 != 5 && b2 != 3) {
                     this.W = 1;
-                    Float s = pt5.z().s(this.g0);
+                    Float s = rt5.z().s(this.g0);
                     if (s != null) {
                         f = s.floatValue();
                     }
@@ -447,7 +447,7 @@ public final class mz2 extends FrameLayout implements gt3 {
                     this.W = 2;
                 } else {
                     this.W = 4;
-                    Float s2 = pt5.z().s(this.g0);
+                    Float s2 = rt5.z().s(this.g0);
                     RadialProgress2 radialProgress2 = this.a0;
                     if (s2 != null) {
                         radialProgress2.n(z2, s2.floatValue());
@@ -477,7 +477,7 @@ public final class mz2 extends FrameLayout implements gt3 {
         return this.L;
     }
 
-    public xa7 getMessageObject() {
+    public ab7 getMessageObject() {
         return this.S;
     }
 
@@ -520,14 +520,14 @@ public final class mz2 extends FrameLayout implements gt3 {
         }
         this.a0.d();
         if (this.h != null && getMeasuredWidth() > 0) {
-            zad zadVar = this.h;
+            ibd ibdVar = this.h;
             int measuredWidth = getMeasuredWidth();
             if (this.R) {
                 f = 4.0f;
             } else {
                 f = 16.0f;
             }
-            zadVar.c(measuredWidth - bm.M(f));
+            ibdVar.c(measuredWidth - bm.M(f));
         }
     }
 
@@ -536,13 +536,13 @@ public final class mz2 extends FrameLayout implements gt3 {
         super.onDetachedFromWindow();
         this.a.K();
         this.a0.e();
-        it3.q(this.d).v(this);
-        zad zadVar = this.h;
-        if (zadVar != null && zadVar.r) {
-            zadVar.r = false;
-            zadVar.h.q(false);
-            zadVar.h.r();
-            ebd.r(zadVar.c);
+        kt3.q(this.d).v(this);
+        ibd ibdVar = this.h;
+        if (ibdVar != null && ibdVar.r) {
+            ibdVar.r = false;
+            ibdVar.h.q(false);
+            ibdVar.h.r();
+            nbd.r(ibdVar.c);
         }
     }
 
@@ -553,10 +553,10 @@ public final class mz2 extends FrameLayout implements gt3 {
         int i;
         float f;
         float f2;
-        zad zadVar = this.h;
+        ibd ibdVar = this.h;
         float f3 = 8.0f;
         float f4 = 2.0f;
-        if (zadVar != null) {
+        if (ibdVar != null) {
             if (this.R) {
                 f3 = 2.0f;
             }
@@ -564,21 +564,21 @@ public final class mz2 extends FrameLayout implements gt3 {
             if (!this.R) {
                 f4 = 6.0f;
             }
-            zadVar.a(canvas, M, bm.M(f4));
+            ibdVar.a(canvas, M, bm.M(f4));
             if (this.n && !this.R) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, vxb.h0);
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, cyb.h0);
                 return;
             }
             return;
         }
         ImageReceiver imageReceiver = this.a;
         yi2 yi2Var = this.c0;
-        if (yi2Var != null && (yi2Var.a.q || !imageReceiver.B() || imageReceiver.i1 != 1.0f || PhotoViewer.P0((xa7) this.e))) {
+        if (yi2Var != null && (yi2Var.a.q || !imageReceiver.B() || imageReceiver.i1 != 1.0f || PhotoViewer.P0((ab7) this.e))) {
             canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.U);
         }
         if (this.H != null) {
             canvas.save();
-            if (fi6.a0) {
+            if (hi6.a0) {
                 f2 = 8.0f;
             } else {
                 f2 = bm.C;
@@ -588,11 +588,11 @@ public final class mz2 extends FrameLayout implements gt3 {
             canvas.restore();
         }
         StaticLayout staticLayout = this.J;
-        rxb rxbVar = this.f;
+        yxb yxbVar = this.f;
         if (staticLayout != null) {
-            vxb.a3.setColor(vxb.u0(vxb.t6, rxbVar));
+            cyb.a3.setColor(cyb.u0(cyb.t6, yxbVar));
             canvas.save();
-            if (fi6.a0) {
+            if (hi6.a0) {
                 f = 8.0f;
             } else {
                 f = bm.C;
@@ -602,9 +602,9 @@ public final class mz2 extends FrameLayout implements gt3 {
             canvas.restore();
         }
         if (this.F != null) {
-            vxb.a3.setColor(vxb.u0(vxb.D6, rxbVar));
+            cyb.a3.setColor(cyb.u0(cyb.D6, yxbVar));
             canvas.save();
-            if (!fi6.a0) {
+            if (!hi6.a0) {
                 f3 = bm.C;
             }
             canvas.translate(bm.M(f3), this.E);
@@ -615,58 +615,58 @@ public final class mz2 extends FrameLayout implements gt3 {
         RadialProgress2 radialProgress2 = this.a0;
         if (!z) {
             boolean z2 = this.b;
-            f96 f96Var = this.c;
+            h96 h96Var = this.c;
             if (z2 && !PhotoViewer.R0(this.K)) {
-                f96Var.setAlpha((int) ((1.0f - imageReceiver.i1) * 255.0f));
+                h96Var.setAlpha((int) ((1.0f - imageReceiver.i1) * 255.0f));
             } else {
-                f96Var.setAlpha(255);
+                h96Var.setAlpha(255);
             }
             byte b2 = this.Q;
             if (b2 != 3 && b2 != 5) {
                 TLRPC.BotInlineResult botInlineResult2 = this.K;
                 if (botInlineResult2 != null && botInlineResult2.type.equals("file")) {
-                    int intrinsicWidth = vxb.g4.getIntrinsicWidth();
-                    int intrinsicHeight = vxb.g4.getIntrinsicHeight();
+                    int intrinsicWidth = cyb.g4.getIntrinsicWidth();
+                    int intrinsicHeight = cyb.g4.getIntrinsicHeight();
                     int M2 = (int) (imageReceiver.L0 + ((bm.M(52.0f) - intrinsicWidth) / 2));
                     int M3 = (int) (imageReceiver.M0 + ((bm.M(52.0f) - intrinsicHeight) / 2));
                     float f5 = imageReceiver.L0;
-                    canvas.drawRect(f5, imageReceiver.M0, bm.M(52.0f) + f5, imageReceiver.M0 + bm.M(52.0f), f96.k);
-                    vxb.g4.setBounds(M2, M3, intrinsicWidth + M2, intrinsicHeight + M3);
-                    vxb.g4.draw(canvas);
+                    canvas.drawRect(f5, imageReceiver.M0, bm.M(52.0f) + f5, imageReceiver.M0 + bm.M(52.0f), h96.k);
+                    cyb.g4.setBounds(M2, M3, intrinsicWidth + M2, intrinsicHeight + M3);
+                    cyb.g4.draw(canvas);
                 } else {
                     TLRPC.BotInlineResult botInlineResult3 = this.K;
                     if (botInlineResult3 != null && (botInlineResult3.type.equals("audio") || this.K.type.equals("voice"))) {
-                        int intrinsicWidth2 = vxb.h4.getIntrinsicWidth();
-                        int intrinsicHeight2 = vxb.h4.getIntrinsicHeight();
+                        int intrinsicWidth2 = cyb.h4.getIntrinsicWidth();
+                        int intrinsicHeight2 = cyb.h4.getIntrinsicHeight();
                         int M4 = (int) (imageReceiver.L0 + ((bm.M(52.0f) - intrinsicWidth2) / 2));
                         int M5 = (int) (imageReceiver.M0 + ((bm.M(52.0f) - intrinsicHeight2) / 2));
                         float f6 = imageReceiver.L0;
-                        canvas.drawRect(f6, imageReceiver.M0, bm.M(52.0f) + f6, imageReceiver.M0 + bm.M(52.0f), f96.k);
-                        vxb.h4.setBounds(M4, M5, intrinsicWidth2 + M4, intrinsicHeight2 + M5);
-                        vxb.h4.draw(canvas);
+                        canvas.drawRect(f6, imageReceiver.M0, bm.M(52.0f) + f6, imageReceiver.M0 + bm.M(52.0f), h96.k);
+                        cyb.h4.setBounds(M4, M5, intrinsicWidth2 + M4, intrinsicHeight2 + M5);
+                        cyb.h4.draw(canvas);
                     } else {
                         TLRPC.BotInlineResult botInlineResult4 = this.K;
                         if (botInlineResult4 != null && (botInlineResult4.type.equals("venue") || this.K.type.equals("geo"))) {
-                            int intrinsicWidth3 = vxb.i4.getIntrinsicWidth();
-                            int intrinsicHeight3 = vxb.i4.getIntrinsicHeight();
+                            int intrinsicWidth3 = cyb.i4.getIntrinsicWidth();
+                            int intrinsicHeight3 = cyb.i4.getIntrinsicHeight();
                             int M6 = (int) (imageReceiver.L0 + ((bm.M(52.0f) - intrinsicWidth3) / 2));
                             int M7 = (int) (imageReceiver.M0 + ((bm.M(52.0f) - intrinsicHeight3) / 2));
                             float f7 = imageReceiver.L0;
-                            canvas.drawRect(f7, imageReceiver.M0, bm.M(52.0f) + f7, imageReceiver.M0 + bm.M(52.0f), f96.k);
-                            vxb.i4.setBounds(M6, M7, intrinsicWidth3 + M6, intrinsicHeight3 + M7);
-                            vxb.i4.draw(canvas);
+                            canvas.drawRect(f7, imageReceiver.M0, bm.M(52.0f) + f7, imageReceiver.M0 + bm.M(52.0f), h96.k);
+                            cyb.i4.setBounds(M6, M7, intrinsicWidth3 + M6, intrinsicHeight3 + M7);
+                            cyb.i4.draw(canvas);
                         } else {
-                            f96Var.draw(canvas);
+                            h96Var.draw(canvas);
                         }
                     }
                 }
             } else {
                 if (this.r) {
-                    i = vxb.Ud;
+                    i = cyb.Ud;
                 } else {
-                    i = vxb.Td;
+                    i = cyb.Td;
                 }
-                radialProgress2.d = vxb.u0(i, rxbVar);
+                radialProgress2.d = cyb.u0(i, yxbVar);
                 radialProgress2.draw(canvas);
             }
         } else {
@@ -674,17 +674,17 @@ public final class mz2 extends FrameLayout implements gt3 {
             if (botInlineResult5 != null) {
                 TLRPC.BotInlineMessage botInlineMessage = botInlineResult5.send_message;
                 if ((botInlineMessage instanceof TLRPC.TL_botInlineMessageMediaGeo) || (botInlineMessage instanceof TLRPC.TL_botInlineMessageMediaVenue)) {
-                    int intrinsicWidth4 = vxb.i4.getIntrinsicWidth();
-                    int intrinsicHeight4 = vxb.i4.getIntrinsicHeight();
+                    int intrinsicWidth4 = cyb.i4.getIntrinsicWidth();
+                    int intrinsicHeight4 = cyb.i4.getIntrinsicHeight();
                     float f8 = imageReceiver.L0;
                     float f9 = imageReceiver.N0;
                     int y = (int) ds1.y(f9, intrinsicWidth4, 2.0f, f8);
                     float f10 = imageReceiver.M0;
                     float f11 = imageReceiver.O0;
                     int y2 = (int) ds1.y(f11, intrinsicHeight4, 2.0f, f10);
-                    canvas.drawRect(f8, f10, f9 + f8, f10 + f11, f96.k);
-                    vxb.i4.setBounds(y, y2, intrinsicWidth4 + y, intrinsicHeight4 + y2);
-                    vxb.i4.draw(canvas);
+                    canvas.drawRect(f8, f10, f9 + f8, f10 + f11, h96.k);
+                    cyb.i4.setBounds(y, y2, intrinsicWidth4 + y, intrinsicHeight4 + y2);
+                    cyb.i4.draw(canvas);
                 }
             }
         }
@@ -706,15 +706,15 @@ public final class mz2 extends FrameLayout implements gt3 {
             radialProgress2.draw(canvas);
         }
         if (this.n && !this.R) {
-            if (fi6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(bm.C), getMeasuredHeight() - 1, vxb.h0);
+            if (hi6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - bm.M(bm.C), getMeasuredHeight() - 1, cyb.h0);
             } else {
-                canvas.drawLine(bm.M(bm.C), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, vxb.h0);
+                canvas.drawLine(bm.M(bm.C), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, cyb.h0);
             }
         }
         if (this.s) {
-            vxb.j4.setBounds(0, 0, getMeasuredWidth(), bm.M(3.0f));
-            vxb.j4.draw(canvas);
+            cyb.j4.setBounds(0, 0, getMeasuredWidth(), bm.M(3.0f));
+            cyb.j4.draw(canvas);
         }
     }
 
@@ -727,25 +727,25 @@ public final class mz2 extends FrameLayout implements gt3 {
         StringBuilder sb = new StringBuilder();
         switch (this.Q) {
             case 1:
-                sb.append(fi6.M0(2131753960, null));
+                sb.append(hi6.M0(2131753960, null));
                 break;
             case 2:
-                sb.append(fi6.M0(2131753956, null));
+                sb.append(hi6.M0(2131753956, null));
                 break;
             case 3:
-                sb.append(fi6.M0(2131753967, null));
+                sb.append(hi6.M0(2131753967, null));
                 break;
             case 4:
-                sb.append(fi6.M0(2131753918, null));
+                sb.append(hi6.M0(2131753918, null));
                 break;
             case 5:
-                sb.append(fi6.M0(2131753937, null));
+                sb.append(hi6.M0(2131753937, null));
                 break;
             case 6:
-                sb.append(fi6.M0(2131753921, null));
+                sb.append(hi6.M0(2131753921, null));
                 break;
             case 7:
-                sb.append(fi6.M0(2131753933, null));
+                sb.append(hi6.M0(2131753933, null));
                 break;
         }
         StaticLayout staticLayout = this.H;
@@ -762,7 +762,7 @@ public final class mz2 extends FrameLayout implements gt3 {
         }
         if (this.Q == 5 && z && z2) {
             sb.append(", ");
-            sb.append(fi6.a0("AccDescrMusicInfo", null, 2131754827, this.J.getText(), this.H.getText()));
+            sb.append(hi6.a0("AccDescrMusicInfo", null, 2131754827, this.J.getText(), this.H.getText()));
         } else {
             if (z) {
                 if (sb.length() > 0) {
@@ -791,15 +791,15 @@ public final class mz2 extends FrameLayout implements gt3 {
         if (iconForCurrentState != 1) {
             if (iconForCurrentState != 2) {
                 if (iconForCurrentState != 3) {
-                    M0 = fi6.M0(2131754925, "AccActionPlay");
+                    M0 = hi6.M0(2131754925, "AccActionPlay");
                 } else {
-                    M0 = fi6.M0(2131754937, "AccActionCancelDownload");
+                    M0 = hi6.M0(2131754937, "AccActionCancelDownload");
                 }
             } else {
-                M0 = fi6.M0(2131754934, "AccActionDownload");
+                M0 = hi6.M0(2131754934, "AccActionDownload");
             }
         } else {
-            M0 = fi6.M0(2131754926, "AccActionPause");
+            M0 = hi6.M0(2131754926, "AccActionPause");
         }
         accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, M0));
     }
@@ -817,30 +817,30 @@ public final class mz2 extends FrameLayout implements gt3 {
             int y = (int) motionEvent.getY();
             Typeface typeface = bm.a;
             byte b = this.Q;
-            f96 f96Var = this.c;
+            h96 h96Var = this.c;
             boolean z = true;
             if (b != 3 && b != 5) {
                 TLRPC.BotInlineResult botInlineResult = this.K;
                 if (botInlineResult != null && (webDocument = botInlineResult.content) != null && !TextUtils.isEmpty(webDocument.url)) {
                     if (motionEvent.getAction() == 0) {
-                        if (f96Var.getBounds().contains(x, y)) {
+                        if (h96Var.getBounds().contains(x, y)) {
                             this.r = true;
                         }
                     } else if (this.r) {
                         if (motionEvent.getAction() == 1) {
                             this.r = false;
                             playSoundEffect(0);
-                            ((i77) this.d0).a.W.b.k(getResult());
+                            ((l77) this.d0).a.W.b.k(getResult());
                         } else if (motionEvent.getAction() == 3) {
                             this.r = false;
-                        } else if (motionEvent.getAction() == 2 && !f96Var.getBounds().contains(x, y)) {
+                        } else if (motionEvent.getAction() == 2 && !h96Var.getBounds().contains(x, y)) {
                             this.r = false;
                         }
                     }
                 }
                 z = false;
             } else {
-                boolean contains = f96Var.getBounds().contains(x, y);
+                boolean contains = h96Var.getBounds().contains(x, y);
                 int action = motionEvent.getAction();
                 RadialProgress2 radialProgress2 = this.a0;
                 if (action == 0) {

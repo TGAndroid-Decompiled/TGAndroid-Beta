@@ -1,22 +1,484 @@
 package defpackage;
 
-import android.view.View;
-public final class z8c implements View.OnClickListener {
-    public final s9c a;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import j$.util.function.Consumer$CC;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.function.Consumer;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_forum;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.ActionBar.e;
+public final class z8c extends zg0 {
+    public static final int[] w = new int[5];
+    public to6 a;
+    public to6 b;
+    public LongSparseIntArray c;
+    public LongSparseIntArray d;
+    public to6 e;
+    public to6 f;
+    public LongSparseLongArray h;
+    public LongSparseIntArray n;
+    public LongSparseIntArray r;
+    public to6 s;
 
-    public z8c(s9c s9cVar) {
-        this.a = s9cVar;
+    public static long p(int i, long j) {
+        return j + (i << 12);
     }
 
-    @Override
-    public final void onClick(View view) {
-        s9c s9cVar = this.a;
-        if (s9cVar.N) {
-            dk.g0(s9cVar, -s9cVar.a, null, s9cVar.f(), null, false, s9cVar.K, new mg1(this, (byte) 7), s9cVar.getResourceProvider());
+    public final void A(int i, long j, boolean z) {
+        TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic = new TL_forum.TL_messages_editForumTopic();
+        long j2 = -j;
+        tL_messages_editForumTopic.peer = getMessagesController().j1(j2);
+        tL_messages_editForumTopic.topic_id = i;
+        tL_messages_editForumTopic.flags = 8;
+        tL_messages_editForumTopic.hidden = !z;
+        TLRPC.TL_forumTopic f = f(j, i);
+        if (f != null) {
+            boolean z2 = tL_messages_editForumTopic.hidden;
+            f.hidden = z2;
+            if (z2) {
+                f.closed = true;
+            }
+            D(j2, f, 44);
+            getMessagesStorage().l2(j2, f, 44);
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_editForumTopic, null);
+    }
+
+    public final int B(int i, long j, long j2, boolean z) {
+        long j3 = -j;
+        TLRPC.TL_forumTopic f = f(j3, j2);
+        if (f != null) {
+            if (z) {
+                i += f.unread_poll_votes_count;
+                f.unread_poll_votes_count = i;
+                if (i < 0) {
+                    i = 0;
+                    f.unread_poll_votes_count = 0;
+                }
+            } else {
+                f.unread_poll_votes_count = i;
+            }
+            y(j3, true);
+            return i;
+        }
+        return -1;
+    }
+
+    public final int C(int i, long j, long j2, boolean z) {
+        long j3 = -j;
+        TLRPC.TL_forumTopic f = f(j3, j2);
+        if (f != null) {
+            if (z) {
+                i += f.unread_reactions_count;
+                f.unread_reactions_count = i;
+                if (i < 0) {
+                    i = 0;
+                    f.unread_reactions_count = 0;
+                }
+            } else {
+                f.unread_reactions_count = i;
+            }
+            y(j3, true);
+            return i;
+        }
+        return -1;
+    }
+
+    public final void D(long j, TLRPC.TL_forumTopic tL_forumTopic, int i) {
+        long j2 = -j;
+        TLRPC.TL_forumTopic f = f(j2, tL_forumTopic.id);
+        if (f != null) {
+            if ((i & 1) != 0) {
+                f.title = tL_forumTopic.title;
+            }
+            if ((i & 2) != 0) {
+                f.icon_emoji_id = tL_forumTopic.icon_emoji_id;
+            }
+            if ((i & 8) != 0) {
+                f.closed = tL_forumTopic.closed;
+            }
+            if ((i & 4) != 0) {
+                f.pinned = tL_forumTopic.pinned;
+            }
+            if ((i & 32) != 0) {
+                f.hidden = tL_forumTopic.hidden;
+            }
+            y(j2, true);
+        }
+    }
+
+    public final void E(ArrayList arrayList, long j) {
+        if (j > 0) {
             return;
         }
-        s9cVar.getMessagesController().k(s9cVar.a, s9cVar.getUserConfig().f(), null, s9cVar, false, new ks4(s9cVar, (byte) 3), new u8c(s9cVar));
-        ov7.e().k(ov7.N4, new Object[0]);
-        s9cVar.T0(false);
+        long j2 = -j;
+        bm.f3(new p8c(this, j, arrayList, bf2.p0(getMessagesController().M0(Long.valueOf(j2))), j2, (byte) 0));
+    }
+
+    public final void a(long j, ArrayList arrayList, boolean z) {
+        boolean z2;
+        if (arrayList != null) {
+            ArrayList l = l(j);
+            boolean z3 = true;
+            if (l != null) {
+                boolean z4 = false;
+                for (int i = 0; i < l.size(); i++) {
+                    TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) l.get(i);
+                    if (tL_forumTopic != null) {
+                        int indexOf = arrayList.indexOf(Integer.valueOf(tL_forumTopic.id));
+                        if (indexOf >= 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (tL_forumTopic.pinned != z2 || (z2 && tL_forumTopic.pinnedOrder != indexOf)) {
+                            tL_forumTopic.pinned = z2;
+                            tL_forumTopic.pinnedOrder = indexOf;
+                            getMessagesStorage().l2(j, tL_forumTopic, 4);
+                            z4 = true;
+                        }
+                    }
+                }
+                z3 = z4;
+            }
+            if (z && z3) {
+                bm.f3(new o8c(this, (byte) 0));
+            }
+        }
+    }
+
+    public final void b() {
+        bm.f3(new o8c(this, (byte) 1));
+    }
+
+    public final void c(int i, int i2, long j) {
+        TL_forum.TL_messages_deleteTopicHistory tL_messages_deleteTopicHistory = new TL_forum.TL_messages_deleteTopicHistory();
+        long j2 = -j;
+        tL_messages_deleteTopicHistory.peer = getMessagesController().j1(j2);
+        tL_messages_deleteTopicHistory.top_msg_id = i;
+        if (i2 == 0) {
+            zl7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.b(new ek7(messagesStorage, j2, i, (byte) 2));
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_deleteTopicHistory, new u8c(this, j, i));
+    }
+
+    public final void d(ArrayList arrayList, long j) {
+        ArrayList arrayList2 = (ArrayList) this.a.f(j);
+        to6 to6Var = (to6) this.b.f(j);
+        if (to6Var != null && arrayList2 != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                long intValue = ((Integer) arrayList.get(i)).intValue();
+                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) to6Var.f(intValue);
+                to6Var.l(intValue);
+                if (tL_forumTopic != null) {
+                    this.e.l(p(tL_forumTopic.top_message, j));
+                    arrayList2.remove(tL_forumTopic);
+                }
+            }
+            y(j, true);
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            c(((Integer) arrayList.get(i2)).intValue(), 0, j);
+        }
+    }
+
+    public final boolean e(long j) {
+        if (this.d.get(j, 0) != 1) {
+            return false;
+        }
+        return true;
+    }
+
+    public final TLRPC.TL_forumTopic f(long j, long j2) {
+        to6 to6Var = (to6) this.b.f(j);
+        if (to6Var != null) {
+            TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) to6Var.f(j2);
+            if (tL_forumTopic == null && getMessagesController().B2(-j)) {
+                int i = os4.a;
+                return (TLRPC.TL_forumTopic) to6Var.f((int) (j2 ^ (j2 >>> 32)));
+            }
+            return tL_forumTopic;
+        }
+        return null;
+    }
+
+    public final ArrayList g(long j) {
+        ArrayList l = l(j);
+        ArrayList arrayList = new ArrayList();
+        if (l != null) {
+            for (int i = 0; i < l.size(); i++) {
+                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) l.get(i);
+                if (tL_forumTopic != null && tL_forumTopic.pinned) {
+                    arrayList.add(Integer.valueOf(tL_forumTopic.id));
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public final void h(long j) {
+        int i;
+        int i2;
+        ArrayList arrayList = (ArrayList) this.a.f(j);
+        int[] iArr = w;
+        Arrays.fill(iArr, 0);
+        if (arrayList != null) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i3);
+                int i4 = iArr[0];
+                int i5 = 1;
+                if (tL_forumTopic.unread_count > 0) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                iArr[0] = i4 + i;
+                int i6 = iArr[1];
+                if (tL_forumTopic.unread_mentions_count > 0) {
+                    i2 = 1;
+                } else {
+                    i2 = 0;
+                }
+                iArr[1] = i6 + i2;
+                int i7 = iArr[2];
+                if (tL_forumTopic.unread_reactions_count <= 0) {
+                    i5 = 0;
+                }
+                iArr[2] = i7 + i5;
+                if (!getMessagesController().p2(-j, tL_forumTopic.id, null)) {
+                    iArr[3] = iArr[3] + tL_forumTopic.unread_count;
+                }
+                iArr[4] = iArr[4] + tL_forumTopic.unread_poll_votes_count;
+            }
+        }
+    }
+
+    public final CharSequence i(TLRPC.Chat chat, ab7 ab7Var, TextPaint textPaint) {
+        return j(chat, ab7Var, textPaint, null);
+    }
+
+    public final CharSequence j(TLRPC.Chat chat, ab7 ab7Var, TextPaint textPaint, Drawable[] drawableArr) {
+        TLRPC.TL_forumTopic f;
+        TLRPC.MessageReplyHeader messageReplyHeader = ab7Var.k.reply_to;
+        if (messageReplyHeader != null) {
+            int i = messageReplyHeader.reply_to_top_id;
+            if (i == 0) {
+                i = messageReplyHeader.reply_to_msg_id;
+            }
+            if (i != 0 && (f = f(chat.id, i)) != null) {
+                return os4.j(f, textPaint, drawableArr);
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final void k(long j, long j2) {
+        TLRPC.TL_messages_getReplies tL_messages_getReplies;
+        TLRPC.TL_forumTopic f = f(-j, j2);
+        if (f != null && f.totalMessagesCount == 0) {
+            if (getMessagesController().B2(j)) {
+                TLRPC.TL_messages_getSavedHistory tL_messages_getSavedHistory = new TLRPC.TL_messages_getSavedHistory();
+                tL_messages_getSavedHistory.peer = getMessagesController().j1(j2);
+                tL_messages_getSavedHistory.parent_peer = getMessagesController().j1(j);
+                tL_messages_getSavedHistory.limit = 1;
+                tL_messages_getReplies = tL_messages_getSavedHistory;
+            } else {
+                TLRPC.TL_messages_getReplies tL_messages_getReplies2 = new TLRPC.TL_messages_getReplies();
+                tL_messages_getReplies2.peer = getMessagesController().j1(j);
+                tL_messages_getReplies2.msg_id = (int) j2;
+                tL_messages_getReplies2.limit = 1;
+                tL_messages_getReplies = tL_messages_getReplies2;
+            }
+            getConnectionsManager().sendRequest(tL_messages_getReplies, new uv6(this, f, j, j2, (byte) 3));
+        }
+    }
+
+    public final ArrayList l(long j) {
+        return (ArrayList) this.a.f(j);
+    }
+
+    public final void m(final long j, final long j2, final w40 w40Var) {
+        zl7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.b(new bh2(messagesStorage, -j, new Consumer() {
+            @Override
+            public final void accept(Object obj) {
+                z8c z8cVar = z8c.this;
+                z8cVar.getClass();
+                bm.f3(new xz4(z8cVar, j, (ArrayList) obj, j2, w40Var));
+            }
+
+            public final Consumer andThen(Consumer consumer) {
+                return Consumer$CC.$default$andThen(this, consumer);
+            }
+        }, (byte) 5));
+    }
+
+    public final void n(final int r18, final long r19, final boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z8c.n(int, long, boolean):void");
+    }
+
+    public final void o(long j) {
+        n(1, j, false);
+    }
+
+    public final void q(long j, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        to6 to6Var = this.a;
+        to6 to6Var2 = this.b;
+        long j2 = -j;
+        to6 to6Var3 = (to6) to6Var2.f(j2);
+        if (f(j2, tL_forumTopic.id) != null) {
+            return;
+        }
+        if (to6Var3 == null) {
+            to6Var3 = new to6();
+            to6Var2.k(j2, to6Var3);
+        }
+        ArrayList arrayList = (ArrayList) to6Var.f(j2);
+        if (arrayList == null) {
+            arrayList = io4.s(to6Var, j2);
+        }
+        to6Var3.k(tL_forumTopic.id, tL_forumTopic);
+        arrayList.add(tL_forumTopic);
+        if (z) {
+            getMessagesStorage().G1(getConnectionsManager().getCurrentTime(), j, Collections.singletonList(tL_forumTopic), false);
+        }
+        y(j2, true);
+    }
+
+    public final void r(long j, TL_update.TL_updateEditForumTopic tL_updateEditForumTopic) {
+        int i;
+        TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
+        tL_forumTopic.id = tL_updateEditForumTopic.topic_id;
+        int i2 = tL_updateEditForumTopic.flags;
+        if ((i2 & 1) != 0) {
+            tL_forumTopic.title = tL_updateEditForumTopic.title;
+            i = 1;
+        } else {
+            i = 0;
+        }
+        if ((i2 & 2) != 0) {
+            tL_forumTopic.icon_emoji_id = tL_updateEditForumTopic.icon_emoji_id;
+            i |= 2;
+        }
+        if ((i2 & 4) != 0) {
+            tL_forumTopic.closed = tL_updateEditForumTopic.closed;
+            i |= 8;
+        }
+        if ((i2 & 8) != 0) {
+            tL_forumTopic.hidden = tL_updateEditForumTopic.hidden;
+            i |= 32;
+        }
+        if (i == 0) {
+            return;
+        }
+        D(j, tL_forumTopic, i);
+        getMessagesStorage().l2(j, tL_forumTopic, i);
+    }
+
+    public final void s(long j, long j2) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(yl7.a(-j, j2));
+        bm.f3(new gsb(this, arrayList, (byte) 11));
+    }
+
+    public final void t(long j, int i, boolean z, e eVar) {
+        TL_forum.TL_messages_updatePinnedForumTopic tL_messages_updatePinnedForumTopic = new TL_forum.TL_messages_updatePinnedForumTopic();
+        tL_messages_updatePinnedForumTopic.peer = getMessagesController().j1(-j);
+        tL_messages_updatePinnedForumTopic.topic_id = i;
+        tL_messages_updatePinnedForumTopic.pinned = z;
+        ArrayList g = g(j);
+        ArrayList arrayList = new ArrayList(g);
+        arrayList.remove(Integer.valueOf(i));
+        if (z) {
+            arrayList.add(0, Integer.valueOf(i));
+        }
+        a(j, arrayList, true);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_updatePinnedForumTopic, new ou0(this, eVar, j, g, (byte) 7));
+    }
+
+    public final void u(long r24, java.util.ArrayList r26, defpackage.to6 r27, boolean r28, int r29, int r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z8c.u(long, java.util.ArrayList, to6, boolean, int, int):void");
+    }
+
+    public final void v(long j, ArrayList arrayList, w40 w40Var) {
+        TL_forum.TL_messages_getForumTopicsByID tL_messages_getForumTopicsByID;
+        long j2 = -j;
+        boolean B2 = getMessagesController().B2(j2);
+        HashSet hashSet = new HashSet();
+        int i = 0;
+        if (B2) {
+            TLRPC.TL_messages_getSavedDialogsByID tL_messages_getSavedDialogsByID = new TLRPC.TL_messages_getSavedDialogsByID();
+            while (i < arrayList.size()) {
+                long n = si3.n(((TLRPC.TL_forumTopic) arrayList.get(i)).from_id);
+                hashSet.add(Long.valueOf(n));
+                tL_messages_getSavedDialogsByID.ids.add(getMessagesController().j1(n));
+                i++;
+            }
+            tL_messages_getSavedDialogsByID.parent_peer = getMessagesController().j1(j2);
+            tL_messages_getForumTopicsByID = tL_messages_getSavedDialogsByID;
+        } else {
+            TL_forum.TL_messages_getForumTopicsByID tL_messages_getForumTopicsByID2 = new TL_forum.TL_messages_getForumTopicsByID();
+            while (i < arrayList.size()) {
+                i = io4.g(((TLRPC.TL_forumTopic) arrayList.get(i)).id, i, 1, tL_messages_getForumTopicsByID2.topics);
+            }
+            tL_messages_getForumTopicsByID2.peer = getMessagesController().j1(j2);
+            tL_messages_getForumTopicsByID = tL_messages_getForumTopicsByID2;
+        }
+        getConnectionsManager().sendRequest(tL_messages_getForumTopicsByID, new au0(this, B2, j, hashSet, w40Var, (byte) 5));
+    }
+
+    public final void w(ArrayList arrayList, long j) {
+        TL_forum.TL_messages_reorderPinnedForumTopics tL_messages_reorderPinnedForumTopics = new TL_forum.TL_messages_reorderPinnedForumTopics();
+        tL_messages_reorderPinnedForumTopics.peer = getMessagesController().j1(-j);
+        tL_messages_reorderPinnedForumTopics.order.addAll(arrayList);
+        tL_messages_reorderPinnedForumTopics.force = true;
+        a(j, arrayList, false);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_reorderPinnedForumTopics, null);
+    }
+
+    public final void x(int i, int i2, long j, long j2) {
+        ?? obj = new Object();
+        obj.a = i;
+        obj.b = i2;
+        obj.c = j2;
+        this.s.k(j, obj);
+    }
+
+    public final void y(long j, boolean z) {
+        ArrayList arrayList = (ArrayList) this.a.f(j);
+        if (arrayList != null) {
+            if (this.r.get(j, 0) > 0) {
+                Collections.sort(arrayList, new nna((byte) 15));
+            }
+            if (z) {
+                getNotificationCenter().k(rv7.v5, Long.valueOf(j), Boolean.TRUE);
+            }
+        }
+    }
+
+    public final void z(int i, long j, boolean z) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        TL_forum.TL_messages_editForumTopic tL_messages_editForumTopic = new TL_forum.TL_messages_editForumTopic();
+        long j2 = -j;
+        tL_messages_editForumTopic.peer = getMessagesController().j1(j2);
+        tL_messages_editForumTopic.topic_id = i;
+        tL_messages_editForumTopic.flags |= 4;
+        tL_messages_editForumTopic.closed = z;
+        to6 to6Var = (to6) this.b.f(j);
+        if (to6Var != null && (tL_forumTopic = (TLRPC.TL_forumTopic) to6Var.f(i)) != null) {
+            tL_forumTopic.closed = z;
+            getMessagesStorage().l2(j2, tL_forumTopic, 8);
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_editForumTopic, new Object());
     }
 }

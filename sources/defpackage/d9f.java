@@ -1,15 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 public abstract class d9f {
-    public static k1a a(byte[] bArr, Parcelable.Creator creator) {
-        z6f.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        k1a k1aVar = (k1a) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return k1aVar;
+    public static StaticLayout a;
+
+    public static vn9 a(int i, int i2, int i3, int i4) {
+        Rect rect = new Rect(i, i2, i3, i4);
+        StaticLayout staticLayout = a;
+        if (staticLayout == null) {
+            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            a = staticLayout2;
+            staticLayout = staticLayout2;
+        }
+        return new vn9(staticLayout, rect);
     }
 }

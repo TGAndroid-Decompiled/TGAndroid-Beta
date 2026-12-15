@@ -23,8 +23,8 @@ public final class vx2 implements Runnable {
                 Utilities.e.b(new vx2(by2Var, this.c, this.d, (byte) 1));
                 if (!by2Var.e) {
                     by2Var.e = true;
-                    wl7 messagesStorage = by2Var.getMessagesStorage();
-                    messagesStorage.a.b(new vk7(messagesStorage, false, (byte) 0));
+                    zl7 messagesStorage = by2Var.getMessagesStorage();
+                    messagesStorage.a.b(new zk7(messagesStorage, false, (byte) 0));
                     return;
                 }
                 return;

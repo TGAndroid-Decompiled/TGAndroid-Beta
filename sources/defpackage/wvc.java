@@ -1,32 +1,39 @@
 package defpackage;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-public final class wvc implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class wvc implements RequestDelegate {
     public final byte a;
-    public final VoIPService b;
-    public final HashSet c;
-    public final String d;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public wvc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+    public wvc(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = hashSet;
-        this.d = str;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        String str = this.d;
-        HashSet hashSet = this.c;
-        VoIPService voIPService = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                ((VoIPService) obj3).lambda$startConferenceGroupCall$48((TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj, tLObject, tL_error);
+                return;
+            case 1:
+                VoIPService.lambda$startConferenceGroupCall$52((ArrayList) obj3, (ArrayList) obj2, (awc) obj, tLObject, tL_error);
                 return;
             default:
-                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (awc) obj, tLObject, tL_error);
                 return;
         }
     }

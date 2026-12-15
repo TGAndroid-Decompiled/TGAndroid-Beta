@@ -1,36 +1,8 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
+import android.view.Window;
 public abstract class ocd {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
-
-    public ocd(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
-    }
-
-    public long a() {
-        return this.d;
-    }
-
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        if (interpolator != null) {
-            return interpolator.getInterpolation(f);
-        }
-        return f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
+    public static void a(Window.Callback callback, boolean z) {
+        callback.onPointerCaptureChanged(z);
     }
 }

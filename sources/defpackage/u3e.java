@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class u3e {
-    public void b() {
+public final class u3e implements fz7 {
+    public static final u3e a = new Object();
+
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
     }
 
-    public void c(qk0 qk0Var) {
-    }
-
-    public void a(int i, CharSequence charSequence) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

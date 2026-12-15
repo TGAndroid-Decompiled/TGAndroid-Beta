@@ -1,40 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ugb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final bhb b;
-    public final float c;
-    public final float d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class ugb extends FrameLayout {
+    public ef8 a;
+    public long b;
+    public ArrayList c;
+    public boolean d;
+    public final dmb e;
 
-    public ugb(bhb bhbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = bhbVar;
-        this.c = f;
-        this.d = f2;
+    public ugb(dmb dmbVar, Context context) {
+        super(context);
+        this.e = dmbVar;
+    }
+
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            invalidate();
+            this.a.setIsVisible(z);
+            this.e.A();
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        bhb bhbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bhbVar.setScrollY((int) bm.U1(f2, 0.0f, floatValue));
-                ahb ahbVar = bhbVar.b0;
-                ahbVar.x = bm.U1(f, 0.0f, floatValue);
-                ahbVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bhbVar.setScrollY((int) bm.U1(f2, Math.min((bhbVar.getMeasuredHeight() - bhbVar.u0) - bm.M(64.0f), bhbVar.r0.getBottom() - bhbVar.getMeasuredHeight()), floatValue2));
-                ahb ahbVar2 = bhbVar.b0;
-                ahbVar2.x = bm.U1(f, 1.0f, floatValue2);
-                ahbVar2.invalidate();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        if (!this.d) {
+            return;
         }
+        super.dispatchDraw(canvas);
     }
 }

@@ -24,9 +24,9 @@ public final class v10 {
             }
             this.d = false;
             this.a = textureView;
-            sm3 sm3Var = (sm3) this.b;
-            if (sm3Var != null) {
-                sm3Var.a(textureView);
+            bi3 bi3Var = (bi3) this.b;
+            if (bi3Var != null) {
+                bi3Var.a(textureView);
             }
         }
     }

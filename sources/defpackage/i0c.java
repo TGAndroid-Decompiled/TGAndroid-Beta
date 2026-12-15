@@ -1,7 +1,16 @@
 package defpackage;
-public final class i0c extends xa7 {
+
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class i0c extends p7 {
     @Override
-    public final boolean o5() {
-        return false;
+    public final void h() {
+    }
+
+    @Override
+    public final void i() {
+    }
+
+    @Override
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
     }
 }

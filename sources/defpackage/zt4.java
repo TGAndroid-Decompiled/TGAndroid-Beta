@@ -1,51 +1,45 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 public final class zt4 {
-    public static final iva b = new iva(0);
-    public final fu4 a;
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public qv4 c;
+    public final hu4 d;
 
-    public zt4(fu4 fu4Var) {
-        this.a = fu4Var;
+    public zt4(hu4 hu4Var) {
+        this.d = hu4Var;
     }
 
-    public static Class b(ClassLoader classLoader, String str) {
-        iva ivaVar = b;
-        iva ivaVar2 = (iva) ivaVar.get(classLoader);
-        if (ivaVar2 == null) {
-            ivaVar2 = new iva(0);
-            ivaVar.put(classLoader, ivaVar2);
+    public final void a() {
+        boolean K = hu4.K(3);
+        hu4 hu4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + hu4Var);
         }
-        Class cls = (Class) ivaVar2.get(str);
-        if (cls == null) {
-            Class<?> cls2 = Class.forName(str, false, classLoader);
-            ivaVar2.put(str, cls2);
-            return cls2;
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + hu4Var.h);
         }
-        return cls;
-    }
-
-    public static Class c(ClassLoader classLoader, String str) {
-        try {
-            return b(classLoader, str);
-        } catch (ClassCastException e) {
-            throw new RuntimeException(go4.x("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
-        } catch (ClassNotFoundException e2) {
-            throw new RuntimeException(go4.x("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
-        }
-    }
-
-    public final bt4 a(String str) {
-        try {
-            return (bt4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(go4.x("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
-        } catch (InstantiationException e2) {
-            throw new RuntimeException(go4.x("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
-        } catch (NoSuchMethodException e3) {
-            throw new RuntimeException(go4.x("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
-        } catch (InvocationTargetException e4) {
-            throw new RuntimeException(go4.x("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
+        te0 te0Var = hu4Var.h;
+        if (te0Var != null) {
+            te0Var.r = false;
+            te0Var.d();
+            te0 te0Var2 = hu4Var.h;
+            kl4 kl4Var = new kl4(hu4Var, (byte) 10);
+            ArrayList arrayList = te0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                te0Var2.p = arrayList;
+            }
+            arrayList.add(kl4Var);
+            hu4Var.h.e(false, true);
+            hu4Var.i = true;
+            hu4Var.A(true);
+            hu4Var.E();
+            hu4Var.i = false;
+            hu4Var.h = null;
         }
     }
 }

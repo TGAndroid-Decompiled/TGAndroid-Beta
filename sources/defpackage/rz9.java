@@ -1,12 +1,25 @@
 package defpackage;
 
-import android.view.View;
-public final class rz9 extends tm0 {
+import android.view.Surface;
+public final class rz9 implements n0a {
+    public final c0a a;
+
+    public rz9(c0a c0aVar) {
+        this.a = c0aVar;
+    }
+
     @Override
-    public final rm0 c(View view, jm0 jm0Var, boolean z) {
-        rm0 c = super.c(view, jm0Var, z);
-        c.Q = new w45(bm.O(1.1f), (Math.round(68.85f) << 24) | 16777215, bm.O(1.05f), (Math.round(58.65f) << 24) | 16777215, bm.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+    public final void a(int i, int i2) {
+        bm.f3(new gu(this, i / i2, (byte) 4));
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.a.r0;
     }
 }

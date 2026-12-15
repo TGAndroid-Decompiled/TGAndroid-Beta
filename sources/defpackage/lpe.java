@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class lpe {
-    public static final oz2 a(d03 d03Var) {
-        if (d03Var.get(xl5.c) == null) {
-            d03Var = d03Var.plus(new r16());
-        }
-        return new oz2(d03Var);
+public final class lpe implements fz7 {
+    public static final lpe a = new Object();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
     }
 
-    public static final Object b(ew4 ew4Var, qz2 qz2Var) {
-        d3a d3aVar = new d3a(qz2Var, qz2Var.getContext());
-        return bdf.a(d3aVar, d3aVar, ew4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

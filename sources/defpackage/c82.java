@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class c82 implements n44 {
+public final class c82 implements p44 {
     public final v82 a;
 
     public c82(v82 v82Var) {
@@ -65,8 +65,8 @@ public final class c82 implements n44 {
     @Override
     public final boolean l() {
         EditTextBoldCursor editField;
-        qq8 qq8Var = this.a.s1;
-        if (qq8Var == null || (editField = qq8Var.getEditField()) == null) {
+        tq8 tq8Var = this.a.s1;
+        if (tq8Var == null || (editField = tq8Var.getEditField()) == null) {
             return false;
         }
         editField.dispatchKeyEvent(new KeyEvent(0, 67));
@@ -76,8 +76,8 @@ public final class c82 implements n44 {
     @Override
     public final void m(String str) {
         EditTextBoldCursor editField;
-        qq8 qq8Var = this.a.s1;
-        if (qq8Var == null || (editField = qq8Var.getEditField()) == null) {
+        tq8 tq8Var = this.a.s1;
+        if (tq8Var == null || (editField = tq8Var.getEditField()) == null) {
             return;
         }
         int selectionEnd = editField.getSelectionEnd();
@@ -85,12 +85,12 @@ public final class c82 implements n44 {
             selectionEnd = 0;
         }
         try {
-            CharSequence m = oy3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
+            CharSequence m = qy3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
             editField.setText(editField.getText().insert(selectionEnd, m));
             int length = selectionEnd + m.length();
             editField.setSelection(length, length);
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
@@ -98,12 +98,12 @@ public final class c82 implements n44 {
     public final void n() {
         v82 v82Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, v82Var.c, v82Var.getContext());
-        String M0 = fi6.M0(2131752027, null);
+        String M0 = hi6.M0(2131752027, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
-        deVar.U = fi6.M0(2131752028, null);
-        alertDialog$Builder.j(fi6.M0(2131752058, null), new ff1(this, (byte) 18));
-        alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+        deVar.U = hi6.M0(2131752028, null);
+        alertDialog$Builder.j(hi6.M0(2131752058, null), new ff1(this, (byte) 18));
+        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
         alertDialog$Builder.o();
     }
 
@@ -116,8 +116,8 @@ public final class c82 implements n44 {
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         EditTextBoldCursor editField;
         bn bnVar;
-        qq8 qq8Var = this.a.s1;
-        if (qq8Var == null || (editField = qq8Var.getEditField()) == null) {
+        tq8 tq8Var = this.a.s1;
+        if (tq8Var == null || (editField = tq8Var.getEditField()) == null) {
             return;
         }
         int selectionEnd = editField.getSelectionEnd();
@@ -137,7 +137,7 @@ public final class c82 implements n44 {
             int length = selectionEnd + spannableString.length();
             editField.setSelection(length, length);
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
@@ -147,7 +147,7 @@ public final class c82 implements n44 {
     }
 
     @Override
-    public final void g(dgc dgcVar) {
+    public final void g(kgc kgcVar) {
     }
 
     @Override
@@ -195,6 +195,6 @@ public final class c82 implements n44 {
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, wa7 wa7Var, boolean z, int i) {
     }
 }

@@ -1,6 +1,9 @@
 package defpackage;
 
-import android.os.Binder;
-public abstract class hp5 extends Binder implements ip5 {
-    public static final int a = 0;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface hp5 {
+    void a(sob sobVar, RectF rectF);
+
+    void e(Canvas canvas, RectF rectF);
 }

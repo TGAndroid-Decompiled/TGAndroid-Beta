@@ -1,37 +1,17 @@
 package defpackage;
+public final class dvd implements fz7 {
+    public static final dvd a = new Object();
 
-import java.util.Iterator;
-public final class dvd extends ksd {
-    public final transient nvd h;
-    public final transient hvd n;
-
-    public dvd(nvd nvdVar, hvd hvdVar) {
-        super((byte) 1);
-        this.h = nvdVar;
-        this.n = hvdVar;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+        throw new ClassCastException();
     }
 }

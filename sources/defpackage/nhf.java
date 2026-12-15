@@ -1,36 +1,57 @@
 package defpackage;
-public final class nhf extends buf {
-    private static final fuf zzb = new Object();
-    private static final nhf zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private euf zzh = cuf.d;
-
-    static {
-        nhf nhfVar = new nhf();
-        zzd = nhfVar;
-        buf.e(nhf.class, nhfVar);
-    }
-
-    @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+public abstract class nhf {
+    public static String a(wsd wsdVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(wsdVar.size());
+        for (int i = 0; i < wsdVar.size(); i++) {
+            int j = wsdVar.j(i);
+            if (j != 34) {
+                if (j != 39) {
+                    if (j != 92) {
+                        switch (j) {
+                            case 7:
+                                str = "\\a";
+                                break;
+                            case 8:
+                                str = "\\b";
+                                break;
+                            case 9:
+                                str = "\\t";
+                                break;
+                            case 10:
+                                str = "\\n";
+                                break;
+                            case 11:
+                                str = "\\v";
+                                break;
+                            case 12:
+                                str = "\\f";
+                                break;
+                            case 13:
+                                str = "\\r";
+                                break;
+                            default:
+                                if (j < 32 || j > 126) {
+                                    sb.append('\\');
+                                    sb.append((char) (((j >>> 6) & 3) + 48));
+                                    sb.append((char) (((j >>> 3) & 7) + 48));
+                                    j = (j & 7) + 48;
+                                }
+                                sb.append((char) j);
+                                continue;
+                                break;
                         }
-                        return zzd;
+                    } else {
+                        str = "\\\\";
                     }
-                    return new auf(zzd);
+                } else {
+                    str = "\\'";
                 }
-                return new nhf();
+            } else {
+                str = "\\\"";
             }
-            return new yvf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", oef.E});
+            sb.append(str);
         }
-        return (byte) 1;
+        return sb.toString();
     }
 }

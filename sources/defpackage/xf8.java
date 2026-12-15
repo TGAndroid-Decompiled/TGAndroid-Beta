@@ -1,35 +1,15 @@
 package defpackage;
+public final class xf8 implements lr7, bk {
+    public final hg8 a;
 
-import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.ui.ActionBar.a;
-public final class xf8 extends NestedScrollView {
-    public View W;
-    public final eg8 a0;
-
-    public xf8(eg8 eg8Var, Activity activity) {
-        super(activity);
-        this.a0 = eg8Var;
+    public xf8(hg8 hg8Var) {
+        this.a = hg8Var;
     }
 
     @Override
-    public final int c(Rect rect) {
-        if (this.W != null && this.a0.j1.getTop() == getPaddingTop()) {
-            int c = super.c(rect);
-            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
-            if (currentActionBarHeight > 0) {
-                return zs8.C(10.0f, currentActionBarHeight, c);
-            }
-            return c;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
-        this.W = view2;
-        super.requestChildFocus(view, view2);
+    public final void H(int i, int i2, boolean z) {
+        hg8 hg8Var = this.a;
+        hg8Var.A1.b(hg8Var.D1, z, i, 0L);
+        hg8Var.dismiss();
     }
 }

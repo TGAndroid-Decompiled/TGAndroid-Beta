@@ -1,31 +1,31 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class y6c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final c7c b;
-
-    public y6c(c7c c7cVar, byte b) {
-        this.a = b;
-        this.b = c7cVar;
+public enum y6c extends a7c {
+    public y6c() {
+        super("TagOpen", 7);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        c7c c7cVar = this.b;
-        switch (b) {
-            case 0:
-                c7cVar.w = 0;
-                c7cVar.n.setVisibility(8);
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        char i = ul1Var.i();
+        if (i != '!') {
+            if (i != '/') {
+                if (i != '?') {
+                    if (ul1Var.o()) {
+                        k4cVar.d(true);
+                        k4cVar.c = a7c.r;
+                        return;
+                    }
+                    k4cVar.m(this);
+                    k4cVar.f('<');
+                    k4cVar.c = a7c.a;
+                    return;
+                }
+                k4cVar.a(a7c.g0);
                 return;
-            case 1:
-                c7cVar.w = 0;
-                return;
-            default:
-                c7cVar.G.setVisibility(8);
-                return;
+            }
+            k4cVar.a(a7c.n);
+            return;
         }
+        k4cVar.a(a7c.h0);
     }
 }

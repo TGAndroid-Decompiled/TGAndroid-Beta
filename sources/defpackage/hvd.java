@@ -1,26 +1,17 @@
 package defpackage;
-public final class hvd extends xrd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class hvd implements fz7 {
+    public static final hvd a = new Object();
 
-    public hvd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        clf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

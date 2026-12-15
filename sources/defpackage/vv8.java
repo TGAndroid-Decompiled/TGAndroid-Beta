@@ -1,35 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-public final class vv8 implements Runnable {
-    public final byte a;
-    public final PrivacyControlActivity b;
+import java.util.Arrays;
+public final class vv8 extends gs5 {
+    public final String b;
+    public final byte[] c;
 
-    public vv8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public vv8(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && vv8.class == obj.getClass()) {
+                vv8 vv8Var = (vv8) obj;
+                if (this.b.equals(vv8Var.b) && Arrays.equals(this.c, vv8Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + zu2.h(527, 31, this.b);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                return;
-            case 1:
-                privacyControlActivity.H0();
-                return;
-            case 2:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                return;
-            default:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-        }
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

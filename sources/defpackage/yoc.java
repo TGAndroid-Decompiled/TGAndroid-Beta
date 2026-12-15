@@ -1,27 +1,35 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-public abstract class yoc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+public final class yoc implements Runnable {
+    public final byte a;
+    public final VideoEncodingService b;
 
-    public yoc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
-    }
-
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override
-    public final void onDisplayAdded(int i) {
+    public yoc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
     @Override
-    public final void onDisplayRemoved(int i) {
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                return;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                yu6 yu6Var = MediaController.y().b0;
+                if (yu6Var != null) {
+                    videoEncodingService.a(yu6Var);
+                    return;
+                } else {
+                    videoEncodingService.stopSelf();
+                    return;
+                }
+        }
     }
 }

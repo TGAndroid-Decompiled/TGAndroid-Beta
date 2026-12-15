@@ -1,44 +1,36 @@
 package defpackage;
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
-public class xcd extends wcd {
-    public xcd(edd eddVar, WindowInsets windowInsets) {
-        super(eddVar, windowInsets);
+import android.view.animation.Interpolator;
+public abstract class xcd {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
+
+    public xcd(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override
-    public edd a() {
-        return edd.h(null, this.c.consumeDisplayCutout());
+    public long a() {
+        return this.d;
     }
 
-    @Override
-    public zr3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
         }
-        return new zr3(displayCutout);
+        return f;
     }
 
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xcd)) {
-            return false;
-        }
-        xcd xcdVar = (xcd) obj;
-        if (Objects.equals(this.c, xcdVar.c) && Objects.equals(this.g, xcdVar.g) && vcd.B(this.h, xcdVar.h)) {
-            return true;
-        }
-        return false;
+    public int c() {
+        return this.a;
     }
 
-    @Override
-    public int hashCode() {
-        return this.c.hashCode();
+    public void d(float f) {
+        this.b = f;
     }
 }

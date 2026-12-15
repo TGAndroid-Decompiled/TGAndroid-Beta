@@ -1,127 +1,25 @@
 package defpackage;
 
-import java.io.File;
-import java.io.Serializable;
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
-public final class lp7 extends l56 implements qv4 {
-    public final byte b;
-    public final Serializable c;
-    public final Object d;
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+public final class lp7 extends rz2 {
+    public jq7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public Object e;
+    public final mp7 f;
+    public int h;
 
-    public lp7(Serializable serializable, Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = serializable;
-        this.d = obj;
+    public lp7(mp7 mp7Var, qz2 qz2Var) {
+        super(qz2Var);
+        this.f = mp7Var;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        Object zk1Var;
-        cl1 cl1Var;
-        ryc rycVar;
-        fjc fjcVar;
-        Throwable th;
-        byte b = this.b;
-        Object obj2 = this.d;
-        Serializable serializable = this.c;
-        fjc fjcVar2 = fjc.a;
-        switch (b) {
-            case 0:
-                if (by5.a((String) obj, ((File) serializable).getName())) {
-                    kx8 kx8Var = (kx8) obj2;
-                    Object d = kx8Var.d(fjcVar2);
-                    if (!(d instanceof al1)) {
-                        fjc fjcVar3 = (fjc) d;
-                    } else {
-                        Object obj3 = ((bl1) d5e.a(new uj1(kx8Var, null, (byte) 2))).a;
-                    }
-                }
-                return fjcVar2;
-            default:
-                Throwable th2 = (Throwable) obj;
-                ((gb3) serializable).invoke(th2);
-                i21 i21Var = (i21) ((wha) obj2).d;
-                i21Var.c(th2, false);
-                do {
-                    i21Var.getClass();
-                    Unsafe unsafe = cy.a;
-                    long longVolatile = unsafe.getLongVolatile(i21Var, i21.y);
-                    long longVolatile2 = unsafe.getLongVolatile(i21Var, i21.F);
-                    if (i21Var.r(longVolatile2, true)) {
-                        zk1Var = new zk1(i21Var.k());
-                    } else {
-                        int i = (longVolatile > (longVolatile2 & 1152921504606846975L) ? 1 : (longVolatile == (longVolatile2 & 1152921504606846975L) ? 0 : -1));
-                        al1 al1Var = bl1.b;
-                        if (i < 0) {
-                            vk9 vk9Var = k21.k;
-                            cl1 cl1Var2 = (cl1) unsafe.getObjectVolatile(i21Var, i21.x);
-                            while (true) {
-                                if (i21Var.s()) {
-                                    zk1Var = new zk1(i21Var.k());
-                                } else {
-                                    long andIncrement = i21.c.getAndIncrement(i21Var);
-                                    long j = k21.b;
-                                    long j2 = andIncrement / j;
-                                    int i2 = (int) (andIncrement % j);
-                                    if (cl1Var2.d != j2) {
-                                        cl1 h = i21Var.h(j2, cl1Var2);
-                                        if (h != null) {
-                                            cl1Var = h;
-                                        } else {
-                                            continue;
-                                        }
-                                    } else {
-                                        cl1Var = cl1Var2;
-                                    }
-                                    zk1Var = i21Var.C(cl1Var, i2, andIncrement, vk9Var);
-                                    cl1Var2 = cl1Var;
-                                    if (zk1Var == k21.m) {
-                                        if (vk9Var instanceof ryc) {
-                                            rycVar = (ryc) vk9Var;
-                                        } else {
-                                            rycVar = null;
-                                        }
-                                        if (rycVar != null) {
-                                            rycVar.a(cl1Var2, i2);
-                                        }
-                                        i21Var.F(andIncrement);
-                                        cl1Var2.i();
-                                    } else if (zk1Var == k21.o) {
-                                        if (andIncrement < i21Var.o()) {
-                                            cl1Var2.b();
-                                        }
-                                    } else if (zk1Var != k21.n) {
-                                        cl1Var2.b();
-                                    } else {
-                                        irb.b("unexpected");
-                                        zk1Var = null;
-                                    }
-                                }
-                            }
-                        }
-                        zk1Var = al1Var;
-                    }
-                    if (zk1Var instanceof al1) {
-                        zk1Var = null;
-                    }
-                    if (zk1Var != null) {
-                        gs2 gs2Var = ((m97) zk1Var).b;
-                        if (th2 == null) {
-                            th = new CancellationException("DataStore scope was cancelled before updateData could complete");
-                        } else {
-                            th = th2;
-                        }
-                        gs2Var.P(th);
-                        fjcVar = fjcVar2;
-                        continue;
-                    } else {
-                        fjcVar = null;
-                        continue;
-                    }
-                } while (fjcVar != null);
-                return fjcVar2;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.e(null, this);
     }
 }

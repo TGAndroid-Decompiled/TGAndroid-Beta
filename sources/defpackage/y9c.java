@@ -1,121 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.view.View;
-import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class y9c extends e {
-    public w9c a;
-    public ag9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+public final class y9c extends v06 {
+    public boolean e;
+    public final z9c f;
 
-    public final void a0(int i) {
-        ay7 ay7Var = getNotificationsController().h0;
-        ay7Var.getClass();
-        String p = mx7.p(this.c, i, true);
-        SharedPreferences.Editor edit = ay7Var.b().edit();
-        SharedPreferences.Editor remove = edit.remove("notify2_" + p);
-        SharedPreferences.Editor remove2 = remove.remove("custom_" + p);
-        SharedPreferences.Editor remove3 = remove2.remove("notifyuntil_" + p);
-        SharedPreferences.Editor remove4 = remove3.remove("content_preview_" + p);
-        SharedPreferences.Editor remove5 = remove4.remove("silent_" + p);
-        remove5.remove("stories_" + p).apply();
-        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
-        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        updatenotifysettings.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(updatenotifysettings, new eh2((byte) 0));
+    public y9c(z9c z9cVar) {
+        this.f = z9cVar;
     }
 
-    public final void b0() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (!this.isPaused && this.a != null) {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
-        } else {
-            arrayList = null;
-        }
-        arrayList2.clear();
-        arrayList2.add(new x9c(1, null));
-        ArrayList l = getMessagesController().j4.l(-this.c);
-        int i = 0;
-        if (l != null) {
-            int i2 = 0;
-            while (i < l.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
-                    arrayList2.add(new x9c(2, (TLRPC.TL_forumTopic) l.get(i)));
-                    i2 = 1;
+    @Override
+    public final void a(RecyclerView recyclerView, eh9 eh9Var) {
+        super.a(recyclerView, eh9Var);
+        eh9Var.a.setPressed(false);
+    }
+
+    @Override
+    public final int f(RecyclerView recyclerView, eh9 eh9Var) {
+        z9c z9cVar = this.f;
+        ArrayList arrayList = z9cVar.b;
+        int m = v06.m(0, 0);
+        int b = eh9Var.b();
+        if (b >= 0 && b < arrayList.size() && ((s9c) arrayList.get(b)).c != null && bf2.y(15, z9cVar.f())) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((s9c) arrayList.get(b)).c;
+            if (z9cVar.b0.isEmpty()) {
+                View view = eh9Var.a;
+                if ((view instanceof w9c) && tL_forumTopic.id == 1) {
+                    this.e = true;
+                    ((w9c) view).setSliding(true);
+                    return v06.m(0, 4);
                 }
-                i++;
             }
-            i = i2;
+            if (tL_forumTopic.pinned) {
+                return v06.m(3, 0);
+            }
         }
-        if (i != 0) {
-            arrayList2.add(new x9c(3, null));
-            arrayList2.add(new x9c(4, null));
+        return m;
+    }
+
+    @Override
+    public final boolean l() {
+        return !this.f.b0.isEmpty();
+    }
+
+    @Override
+    public final boolean o(RecyclerView recyclerView, eh9 eh9Var, eh9 eh9Var2) {
+        int b;
+        z9c z9cVar = this.f;
+        ArrayList arrayList = z9cVar.b;
+        if (eh9Var.f == eh9Var2.f && (b = eh9Var2.b()) >= 0 && b < arrayList.size() && ((s9c) arrayList.get(b)).c != null && ((s9c) arrayList.get(b)).c.pinned) {
+            r9c r9cVar = z9cVar.r;
+            int b2 = eh9Var.b();
+            int b3 = eh9Var2.b();
+            z9c z9cVar2 = r9cVar.d;
+            ArrayList arrayList2 = z9cVar2.b;
+            arrayList2.add(b3, (s9c) arrayList2.remove(b2));
+            ng9 itemAnimator = z9cVar2.O.getItemAnimator();
+            o9c o9cVar = z9cVar2.J0;
+            if (itemAnimator != o9cVar) {
+                z9cVar2.O.setItemAnimator(o9cVar);
+            }
+            r9cVar.j(b2, b3);
+            return true;
         }
-        arrayList2.add(new x9c(3, null));
-        w9c w9cVar = this.a;
-        if (w9cVar != null) {
-            w9cVar.E(arrayList, arrayList2);
+        return false;
+    }
+
+    @Override
+    public final void q(eh9 eh9Var, int i) {
+        z9c z9cVar = this.f;
+        if (i == 0) {
+            ArrayList arrayList = z9cVar.b;
+            ArrayList arrayList2 = new ArrayList();
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TLRPC.TL_forumTopic tL_forumTopic = ((s9c) arrayList.get(i2)).c;
+                if (tL_forumTopic != null && tL_forumTopic.pinned) {
+                    arrayList2.add(Integer.valueOf(tL_forumTopic.id));
+                }
+            }
+            z9cVar.getMessagesController().j4.w(arrayList2, z9cVar.a);
+            return;
         }
+        z9cVar.O.O0(false);
+        eh9Var.a.setPressed(true);
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new lw8(this, (byte) 22));
-        this.simpleActionBar.setTitle(fi6.M0(2131747554, null));
-        ag9 ag9Var = new ag9(context, null);
-        this.b = ag9Var;
-        ag9Var.y1();
-        this.b.setSectionsDrawBackground(true);
-        ve3 ve3Var = new ve3();
-        ve3Var.C = false;
-        ve3Var.m = false;
-        this.b.setItemAnimator(ve3Var);
-        this.b.setLayoutManager(new lb6());
-        ag9 ag9Var2 = this.b;
-        w9c w9cVar = new w9c(this);
-        this.a = w9cVar;
-        ag9Var2.setAdapter(w9cVar);
-        this.b.setOnItemClickListener(new v9c(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final ag9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        b0();
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void r(eh9 eh9Var) {
+        if (eh9Var != null) {
+            w9c w9cVar = (w9c) eh9Var.a;
+            TLRPC.TL_forumTopic tL_forumTopic = w9cVar.N;
+            z9c z9cVar = this.f;
+            if (tL_forumTopic != null) {
+                z8c z8cVar = z9cVar.getMessagesController().j4;
+                long j = z9cVar.a;
+                TLRPC.TL_forumTopic tL_forumTopic2 = w9cVar.N;
+                z8cVar.A(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
+            }
+            z9cVar.d1 = w9cVar;
+            int i = x9c.p3;
+            z9cVar.O.I1(!w9cVar.N.hidden, w9cVar);
+            z9cVar.a1(true, true);
+            TLRPC.TL_forumTopic tL_forumTopic3 = w9cVar.c5;
+            if (tL_forumTopic3 != null) {
+                w9cVar.setTopicIcon(tL_forumTopic3);
+            }
+        }
     }
 }

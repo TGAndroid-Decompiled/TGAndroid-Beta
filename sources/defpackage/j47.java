@@ -1,49 +1,57 @@
 package defpackage;
-
-import android.text.TextUtils;
-public final class j47 implements q47 {
+public final class j47 implements t47 {
     public final byte a;
-    public final r47 b;
-    public final Object c;
+    public final u47 b;
+    public final int c;
 
-    public j47(r47 r47Var, Object obj, byte b) {
+    public j47(u47 u47Var, int i, byte b) {
         this.a = b;
-        this.b = r47Var;
-        this.c = obj;
+        this.b = u47Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(x27 x27Var) {
+    public final void a(a37 a37Var) {
         byte b = this.a;
-        Object obj = this.c;
-        r47 r47Var = this.b;
+        int i = 0;
+        r0 = false;
+        boolean z = false;
+        i = 0;
+        i = 0;
+        int i2 = this.c;
+        u47 u47Var = this.b;
         switch (b) {
             case 0:
-                a47 a47Var = r47Var.j;
-                a47Var.t();
-                ((np2) obj).e(a47Var.t);
-                return;
-            default:
-                String str = ((py6) obj).a;
-                if (TextUtils.isEmpty(str)) {
-                    zpd.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
-                    return;
-                }
-                a47 a47Var2 = r47Var.j;
-                a47Var2.t();
-                fp8 fp8Var = a47Var2.t;
-                if (!fp8Var.m0(17)) {
-                    zpd.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
-                    return;
-                }
-                a2c y0 = fp8Var.y0();
-                z1c z1cVar = new z1c();
-                for (int i = 0; i < y0.o(); i++) {
-                    if (TextUtils.equals(y0.m(i, z1cVar, 0L).b.a, str)) {
-                        fp8Var.O(i);
-                        return;
+                d47 d47Var = u47Var.j;
+                d47Var.t();
+                ip8 ip8Var = d47Var.t;
+                int i3 = c96.a;
+                if (i2 != -1 && i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2 && i2 != 3) {
+                            jqd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
+                        } else {
+                            i = 2;
+                        }
+                    } else {
+                        i = 1;
                     }
                 }
+                ip8Var.n0(i);
+                return;
+            default:
+                d47 d47Var2 = u47Var.j;
+                d47Var2.t();
+                ip8 ip8Var2 = d47Var2.t;
+                int i4 = c96.a;
+                if (i2 != -1 && i2 != 0) {
+                    if (i2 != 1 && i2 != 2) {
+                        gi6.j(ps9.j(i2, "Unrecognized ShuffleMode: "));
+                        return;
+                    }
+                    z = true;
+                }
+                ip8Var2.v(z);
                 return;
         }
     }

@@ -1,15 +1,46 @@
 package defpackage;
-public final class hxd {
-    public static final hxd a;
-    public static final hxd[] b;
+public final class hxd extends oxd {
+    public final transient int r;
+    public final transient int s;
+    public final oxd w;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new hxd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    public hxd(oxd oxdVar, int i, int i2) {
+        super((byte) 4);
+        this.w = oxdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static hxd[] values() {
-        return (hxd[]) b.clone();
+    @Override
+    public final Object get(int i) {
+        kgf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final oxd subList(int i, int i2) {
+        kgf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

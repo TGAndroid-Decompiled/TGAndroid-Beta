@@ -1,21 +1,24 @@
 package defpackage;
 
-import j$.util.function.IntUnaryOperator$CC;
-import java.util.function.IntUnaryOperator;
-public final class h9d implements IntUnaryOperator {
-    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
-    }
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+public interface h9d {
+    void a(boolean z, d9d d9dVar, float f, boolean z2);
 
-    @Override
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
-        }
-        return i + 1;
-    }
+    TextureView b(View view, boolean z, float f, int i, boolean z2);
 
-    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
-    }
+    void c();
+
+    void d(float f);
+
+    void e();
+
+    TextureView f(View view, boolean z, int i, int i2, boolean z2);
+
+    void g(k9d k9dVar, boolean z);
+
+    ViewGroup h();
+
+    boolean i();
 }

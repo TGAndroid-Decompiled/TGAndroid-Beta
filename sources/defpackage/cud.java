@@ -1,14 +1,5 @@
 package defpackage;
 public abstract class cud {
-    public static final Class a;
-
-    static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
-        }
-        a = cls;
-    }
+    public static final Object a = new Object();
+    public static volatile e50 b;
 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 public final class ni0 extends c4 {
-    public static final Parcelable.Creator<ni0> CREATOR = new igd((byte) 19);
+    public static final Parcelable.Creator<ni0> CREATOR = new rgd((byte) 19);
     public final boolean a;
     public final String b;
     public final String c;
@@ -20,10 +20,10 @@ public final class ni0 extends c4 {
         if (z2 && z3) {
             z4 = false;
         }
-        z6f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
+        j7f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
         this.a = z;
         if (z) {
-            z6f.i(str, "serverClientId must be provided if Google ID tokens are requested");
+            j7f.i(str, "serverClientId must be provided if Google ID tokens are requested");
         }
         this.b = str;
         this.c = str2;
@@ -41,7 +41,7 @@ public final class ni0 extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof ni0) {
             ni0 ni0Var = (ni0) obj;
-            if (this.a == ni0Var.a && x5f.a(this.b, ni0Var.b) && x5f.a(this.c, ni0Var.c) && this.d == ni0Var.d && x5f.a(this.e, ni0Var.e) && x5f.a(this.f, ni0Var.f) && this.h == ni0Var.h) {
+            if (this.a == ni0Var.a && h6f.a(this.b, ni0Var.b) && h6f.a(this.c, ni0Var.c) && this.d == ni0Var.d && h6f.a(this.e, ni0Var.e) && h6f.a(this.f, ni0Var.f) && this.h == ni0Var.h) {
                 return true;
             }
             return false;
@@ -55,17 +55,17 @@ public final class ni0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        c9f.l(parcel, 2, this.b);
-        c9f.l(parcel, 3, this.c);
-        c9f.q(parcel, 4, 4);
+        m9f.l(parcel, 2, this.b);
+        m9f.l(parcel, 3, this.c);
+        m9f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        c9f.l(parcel, 5, this.e);
-        c9f.n(parcel, 6, this.f);
-        c9f.q(parcel, 7, 4);
+        m9f.l(parcel, 5, this.e);
+        m9f.n(parcel, 6, this.f);
+        m9f.q(parcel, 7, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        c9f.s(parcel, r);
+        m9f.s(parcel, r);
     }
 }

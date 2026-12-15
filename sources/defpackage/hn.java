@@ -22,16 +22,16 @@ public final class hn implements ToIntFunction {
             case 2:
                 return ((nl0) obj).a;
             case 3:
-                return ((xa7) obj).f1();
+                return ((ab7) obj).f1();
             case 4:
                 return -((TLRPC.TL_forumTopic) obj).top_message;
             case 5:
-                return ((yz4) obj).e.bid_date;
+                return ((a05) obj).e.bid_date;
             case 6:
                 return ((String) ((Map.Entry) obj).getKey()).hashCode();
             case 7:
-                qo5 qo5Var = (qo5) obj;
-                return qo5Var.d - qo5Var.b;
+                so5 so5Var = (so5) obj;
+                return so5Var.d - so5Var.b;
             case 8:
                 return Integer.parseInt((String) obj);
             case 9:

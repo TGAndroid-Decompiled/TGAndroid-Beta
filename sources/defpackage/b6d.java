@@ -1,272 +1,284 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Matrix;
-import android.graphics.Point;
-import android.graphics.RectF;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.regex.Pattern;
-import java.util.zip.GZIPOutputStream;
-import javax.xml.parsers.SAXParserFactory;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
-public abstract class b6d {
-    public static final ConcurrentHashMap a = new ConcurrentHashMap();
-    public static volatile File b;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.CheckBox;
+public abstract class b6d extends FrameLayout implements vxb {
+    public int a;
+    public boolean b;
+    public final a6d[] c;
+    public byte d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final Paint n;
+    public final Paint r;
+    public final Paint s;
+    public final Drawable w;
 
-    public static ArrayList a(String str) {
-        byte[] v = Utilities.v(str);
-        int length = v.length / 52;
-        SerializedData serializedData = new SerializedData(v);
-        ArrayList arrayList = new ArrayList(length);
-        for (int i = 0; i < length; i++) {
-            float readFloat = serializedData.readFloat(true);
-            float readFloat2 = serializedData.readFloat(true);
-            RectF rectF = new RectF(readFloat, readFloat2, serializedData.readFloat(true) + readFloat, serializedData.readFloat(true) + readFloat2);
-            Matrix matrix = new Matrix();
-            matrix.setValues(new float[]{serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true)});
-            arrayList.add(new w5d(rectF, matrix));
-        }
-        serializedData.cleanup();
-        return arrayList;
-    }
-
-    public static File b(wo5 wo5Var) {
-        File file = b;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/mask");
-            b = file;
-            Pattern pattern = t5d.a;
-            SharedPreferences e1 = ij7.e1();
-            if (e1.getInt("wallpaperFilesCleanup", 0) < 1) {
-                Utilities.e.b(new q2d(e1, (byte) 5));
-            }
-        }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, wo5Var.a());
-    }
-
-    public static n5d c() {
-        Point point = bm.q;
-        return e(new wo5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new gfc((byte) 18));
-    }
-
-    public static n5d d(String str) {
-        n5d g;
-        Object putIfAbsent;
-        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-            return c();
-        }
-        wo5 c = wo5.c(str);
-        String a2 = c.a();
-        ConcurrentHashMap concurrentHashMap = a;
-        Object obj = concurrentHashMap.get(a2);
-        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
-            obj = putIfAbsent;
-        }
-        synchronized (obj) {
-            g = g(b(c));
-        }
-        return g;
-    }
-
-    public static n5d e(wo5 wo5Var, a6d a6dVar) {
-        Object putIfAbsent;
-        String a2 = wo5Var.a();
-        ConcurrentHashMap concurrentHashMap = a;
-        Object obj = concurrentHashMap.get(a2);
-        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
-            obj = putIfAbsent;
-        }
-        synchronized (obj) {
-            File b2 = b(wo5Var);
-            n5d g = g(b2);
-            if (g != null) {
-                return g;
-            }
-            n5d f = f(wo5Var, a6dVar);
-            if (f != null) {
-                i(b2, f);
-            }
-            return f;
-        }
-    }
-
-    public static n5d f(wo5 wo5Var, a6d a6dVar) {
-        ypb ypbVar;
-        Bitmap bitmap;
-        boolean z;
-        Bitmap extractAlpha;
-        n5d n5dVar;
-        try {
-            InputStream a2 = a6dVar.a();
-            if (a2 == null) {
-                if (a2 != null) {
-                    a2.close();
-                    return null;
-                }
+    public b6d(Context context, int i) {
+        super(context);
+        this.b = true;
+        this.d = (byte) 3;
+        this.c = new a6d[i];
+        final int i2 = 0;
+        while (true) {
+            a6d[] a6dVarArr = this.c;
+            if (i2 < a6dVarArr.length) {
+                final a6d a6dVar = new a6d(this, context);
+                a6dVarArr[i2] = a6dVar;
+                a6dVar.setClipToOutline(true);
+                addView(a6dVar);
+                a6dVar.setOnClickListener(new ue(this, a6dVar, i2, (byte) 22));
+                a6dVar.setOnLongClickListener(new View.OnLongClickListener() {
+                    @Override
+                    public final boolean onLongClick(View view) {
+                        int i3 = i2;
+                        return b6d.this.b(a6dVar.h, i3);
+                    }
+                });
+                i2++;
             } else {
-                BufferedInputStream bufferedInputStream = new BufferedInputStream(a2, 65536);
-                byte[] bArr = new byte[4];
-                bufferedInputStream.mark(4);
-                int read = bufferedInputStream.read(bArr);
-                bufferedInputStream.reset();
-                if (read >= 4) {
-                    boolean z2 = false;
-                    byte b2 = bArr[0];
-                    if (b2 == -119 && bArr[1] == 80 && bArr[2] == 78 && bArr[3] == 71) {
-                        z = true;
+                Paint paint = new Paint();
+                this.n = paint;
+                paint.setColor(855638016);
+                this.r = new Paint(1);
+                this.w = o40.e(context, 2131230883);
+                Paint paint2 = new Paint();
+                this.s = paint2;
+                paint2.setColor(cyb.v0(null, cyb.ui, false));
+                return;
+            }
+        }
+    }
+
+    public abstract void a(int i, Object obj);
+
+    public boolean b(Object obj, int i) {
+        return false;
+    }
+
+    public final void c(int i, boolean z, boolean z2) {
+        float f;
+        float f2;
+        a6d a6dVar = this.c[i];
+        vc0 vc0Var = a6dVar.a;
+        CheckBox checkBox = a6dVar.c;
+        if (checkBox.getVisibility() != 0) {
+            checkBox.setVisibility(0);
+        }
+        checkBox.b(z, z2);
+        AnimatorSet animatorSet = a6dVar.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            a6dVar.f = null;
+        }
+        float f3 = 1.0f;
+        if (z2) {
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            a6dVar.f = animatorSet2;
+            if (z) {
+                f2 = 0.8875f;
+            } else {
+                f2 = 1.0f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(vc0Var, "scaleX", f2);
+            if (z) {
+                f3 = 0.8875f;
+            }
+            animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(vc0Var, "scaleY", f3));
+            a6dVar.f.setDuration(200L);
+            a6dVar.f.addListener(new haa((byte) 15, a6dVar, z));
+            a6dVar.f.start();
+        } else {
+            if (z) {
+                f = 0.8875f;
+            } else {
+                f = 1.0f;
+            }
+            vc0Var.setScaleX(f);
+            if (z) {
+                f3 = 0.8875f;
+            }
+            vc0Var.setScaleY(f3);
+        }
+        a6dVar.invalidate();
+    }
+
+    public final void d(int i, boolean z, boolean z2) {
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        int i2;
+        this.d = i;
+        this.e = z;
+        this.f = z2;
+        int i3 = 0;
+        while (true) {
+            a6d[] a6dVarArr = this.c;
+            if (i3 < a6dVarArr.length) {
+                gsc gscVar = null;
+                if ((!z && !z2) || (i3 != 0 && i3 != i - 1)) {
+                    a6dVarArr[i3].setOutlineProvider(null);
+                    z5 = z;
+                    z6 = z2;
+                } else {
+                    a6d a6dVar = a6dVarArr[i3];
+                    int M = bm.M(16.0f);
+                    if (i3 == 0) {
+                        z3 = true;
                     } else {
-                        z = false;
+                        z3 = false;
                     }
-                    if (b2 == -1 && bArr[1] == -40) {
-                        z2 = true;
+                    if (i3 == i - 1) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
                     }
-                    if (z || z2) {
-                        int i = wo5Var.b;
-                        Bitmap decodeStream = BitmapFactory.decodeStream(bufferedInputStream);
-                        if (decodeStream == null) {
-                            extractAlpha = null;
-                        } else {
-                            if (decodeStream.getWidth() != i) {
-                                Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeStream, i, Math.max(1, Math.round((i / decodeStream.getWidth()) * decodeStream.getHeight())), true);
-                                if (createScaledBitmap != decodeStream) {
-                                    decodeStream.recycle();
-                                    decodeStream = createScaledBitmap;
-                                }
-                            }
-                            extractAlpha = decodeStream.extractAlpha();
-                            decodeStream.recycle();
-                        }
-                        if (extractAlpha != null) {
-                            n5dVar = new n5d(extractAlpha, 1, null);
-                        } else {
-                            n5dVar = null;
-                        }
-                        a2.close();
-                        return n5dVar;
+                    sj sjVar = hsc.a;
+                    if ((!z3 && !z4) || (!z && !z2)) {
+                        z5 = z;
+                        z6 = z2;
+                    } else {
+                        z5 = z;
+                        z6 = z2;
+                        gscVar = new gsc(M, z3, z5, z4, z6);
                     }
+                    a6dVar.setOutlineProvider(gscVar);
                 }
-                int i2 = wo5Var.b;
-                double[] dArr = bqb.a;
-                try {
-                    XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-                    ypbVar = new ypb(i2, i2, null, false, 1.0f, 2);
-                    ypbVar.F = true;
-                    xMLReader.setContentHandler(ypbVar);
-                    xMLReader.parse(new InputSource(bufferedInputStream));
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    ypbVar = null;
-                }
-                if (ypbVar != null) {
-                    bitmap = ypbVar.b;
+                a6d a6dVar2 = a6dVarArr[i3];
+                if (i3 < i) {
+                    i2 = 0;
                 } else {
-                    bitmap = null;
+                    i2 = 8;
                 }
-                if (bitmap == null) {
-                    a2.close();
-                } else {
-                    n5d n5dVar2 = new n5d(bitmap, 1, ypbVar.K);
-                    a2.close();
-                    return n5dVar2;
-                }
-            }
-            return null;
-        } catch (Throwable th) {
-            zf4.g(th, true);
-            return null;
-        }
-    }
-
-    public static defpackage.n5d g(java.io.File r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b6d.g(java.io.File):n5d");
-    }
-
-    public static String h(List list) {
-        SerializedData serializedData = new SerializedData(list.size() * 52);
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            w5d w5dVar = (w5d) list.get(i);
-            RectF rectF = w5dVar.a;
-            serializedData.writeFloat(rectF.left);
-            serializedData.writeFloat(rectF.top);
-            serializedData.writeFloat(rectF.width());
-            serializedData.writeFloat(rectF.height());
-            float[] fArr = new float[9];
-            w5dVar.b.getValues(fArr);
-            for (int i2 = 0; i2 < 9; i2++) {
-                serializedData.writeFloat(fArr[i2]);
-            }
-        }
-        String f = Utilities.f(serializedData.toByteArray());
-        serializedData.cleanup();
-        return f;
-    }
-
-    public static void i(File file, n5d n5dVar) {
-        Bitmap bitmap;
-        Bitmap bitmap2 = n5dVar.a;
-        File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
-        Bitmap bitmap3 = null;
-        r3 = null;
-        List singletonList = null;
-        try {
-            List list = n5dVar.b;
-            if (bitmap2.getConfig() == Bitmap.Config.ALPHA_8) {
-                bitmap = null;
+                a6dVar2.setVisibility(i2);
+                a6dVarArr[i3].clearAnimation();
+                i3++;
+                z = z5;
+                z2 = z6;
             } else {
-                bitmap2 = bitmap2.extractAlpha();
-                bitmap = bitmap2;
+                return;
             }
-            if (list != null) {
-                try {
-                    if (!list.isEmpty()) {
-                        singletonList = Collections.singletonList("patterns = ".concat(h(list)));
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    bitmap3 = bitmap;
-                    try {
-                        zf4.g(th, true);
-                    } finally {
-                        if (bitmap3 != null) {
-                            bitmap3.recycle();
-                        }
-                        file2.delete();
-                    }
-                }
-            }
-            FileOutputStream fileOutputStream = new FileOutputStream(file2);
-            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
-            g6f.e(bitmap2, gZIPOutputStream, singletonList);
-            gZIPOutputStream.finish();
-            gZIPOutputStream.flush();
-            fileOutputStream.getFD().sync();
-            fileOutputStream.close();
-            boolean renameTo = file2.renameTo(file);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-            if (renameTo) {
-            }
-        } catch (Throwable th2) {
-            th = th2;
         }
+    }
+
+    public final void e(Object obj, int i, int i2, Object obj2) {
+        this.h = i;
+        a6d[] a6dVarArr = this.c;
+        if (obj == null) {
+            a6dVarArr[i2].setVisibility(8);
+            a6dVarArr[i2].clearAnimation();
+            return;
+        }
+        a6dVarArr[i2].setVisibility(0);
+        a6dVarArr[i2].a(obj, obj2);
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        for (int i = 0; i < this.d; i++) {
+            this.c[i].invalidate();
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        if (this.d == 1) {
+            super.onLayout(z, i, i2, i3, i4);
+            return;
+        }
+        int M = bm.M(12.0f);
+        if (this.e) {
+            i5 = bm.M(12.0f);
+        } else {
+            i5 = 0;
+        }
+        for (int i6 = 0; i6 < this.d; i6++) {
+            a6d[] a6dVarArr = this.c;
+            int measuredWidth = a6dVarArr[i6].getMeasuredWidth();
+            a6d a6dVar = a6dVarArr[i6];
+            a6dVar.layout(M, i5, M + measuredWidth, a6dVar.getMeasuredHeight() + i5);
+            M = ps9.v(3.0f, measuredWidth, M);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int i3;
+        int i4;
+        float f = 3.0f;
+        int i5 = 0;
+        if (this.d == 1) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.a, 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(3.0f) + this.a, 1073741824));
+            setPadding(0, 0, 0, bm.M(3.0f));
+            return;
+        }
+        int size = View.MeasureSpec.getSize(i);
+        int M2 = size - bm.M(ds1.l(this.d, 1, 3, 24));
+        int i6 = M2 / this.d;
+        boolean z = this.h;
+        if (z && !z && !z) {
+            M = i6;
+        } else {
+            M = bm.M(180.0f);
+        }
+        if (this.e) {
+            i3 = bm.M(12.0f);
+        } else {
+            i3 = 0;
+        }
+        int i7 = i3 + M;
+        if (this.f) {
+            f = 12.0f;
+        }
+        setMeasuredDimension(size, bm.M(f) + i7);
+        while (true) {
+            byte b = this.d;
+            if (i5 < b) {
+                a6d a6dVar = this.c[i5];
+                if (i5 == b - 1) {
+                    i4 = M2;
+                } else {
+                    i4 = i6;
+                }
+                a6dVar.measure(View.MeasureSpec.makeMeasureSpec(i4, 1073741824), View.MeasureSpec.makeMeasureSpec(M, 1073741824));
+                M2 -= i6;
+                i5++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public void setSize(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.s.setColor(cyb.v0(null, cyb.ui, false));
+            invalidate();
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

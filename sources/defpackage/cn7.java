@@ -1,34 +1,38 @@
 package defpackage;
-public enum cn7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
 
-    cn7(int[] iArr, int i) {
-        this.a = iArr;
+import java.util.Arrays;
+public final class cn7 extends gs5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+
+    public cn7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
         this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    public final int a(ync yncVar) {
-        char c;
-        byte b = yncVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
-        } else {
-            c = 2;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && cn7.class == obj.getClass()) {
+                cn7 cn7Var = (cn7) obj;
+                if (this.b == cn7Var.b && this.c == cn7Var.c && this.d == cn7Var.d && Arrays.equals(this.e, cn7Var.e) && Arrays.equals(this.f, cn7Var.f)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return this.a[c];
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.e);
+        return Arrays.hashCode(this.f) + ((hashCode + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

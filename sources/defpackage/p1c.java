@@ -1,21 +1,13 @@
 package defpackage;
+public final class p1c implements kq4 {
+    public final Throwable a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class p1c extends c4 {
-    public static final Parcelable.Creator<p1c> CREATOR = new xwe((byte) 23);
-    public long a;
-    public long b;
+    public p1c(Throwable th) {
+        this.a = th;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        long j = this.a;
-        c9f.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        c9f.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        c9f.s(parcel, r);
+    public final Object c(Object obj, qz2 qz2Var) {
+        throw this.a;
     }
 }

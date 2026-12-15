@@ -21,9 +21,9 @@ public final class ce3 implements Callable {
         String byteArrayOutputStream;
         de3 de3Var = this.b;
         synchronized (de3Var) {
-            bm5 bm5Var = (bm5) de3Var.a.get();
-            ArrayList b = bm5Var.b();
-            bm5Var.a();
+            dm5 dm5Var = (dm5) de3Var.a.get();
+            ArrayList b = dm5Var.b();
+            dm5Var.a();
             JSONArray jSONArray = new JSONArray();
             for (int i = 0; i < b.size(); i++) {
                 fb0 fb0Var = (fb0) b.get(i);
@@ -63,7 +63,7 @@ public final class ce3 implements Callable {
             default:
                 de3 de3Var = this.b;
                 synchronized (de3Var) {
-                    ((bm5) de3Var.a.get()).i(System.currentTimeMillis(), ((ig3) de3Var.c.get()).a());
+                    ((dm5) de3Var.a.get()).i(System.currentTimeMillis(), ((ig3) de3Var.c.get()).a());
                 }
                 return null;
         }

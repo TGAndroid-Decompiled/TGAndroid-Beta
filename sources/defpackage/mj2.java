@@ -6,40 +6,40 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class mj2 extends mjc {
-    public final blc e;
+public final class mj2 extends tjc {
+    public final ilc e;
     public final long f;
-    public final ykc h;
+    public final flc h;
     public String n;
-    public fva r;
+    public iva r;
     public boolean s = false;
 
-    public mj2(blc blcVar, long j, ykc ykcVar) {
-        this.e = blcVar;
+    public mj2(ilc ilcVar, long j, flc flcVar) {
+        this.e = ilcVar;
         this.f = j;
-        this.h = ykcVar;
+        this.h = flcVar;
         lj2 lj2Var = new lj2(this, (byte) 0);
-        if (blcVar.b) {
+        if (ilcVar.b) {
             lj2Var.run();
         } else {
-            blcVar.e.add(lj2Var);
+            ilcVar.e.add(lj2Var);
         }
     }
 
     @Override
-    public final void a0(ArrayList arrayList, kjc kjcVar) {
+    public final void a0(ArrayList arrayList, rjc rjcVar) {
         int i;
         boolean z;
         boolean isEmpty = TextUtils.isEmpty(this.n);
         long j = this.f;
         if (isEmpty && j != 0) {
-            zhc c = zhc.c(1, 2131232063, fi6.M0(2131751194, null));
+            gic c = gic.c(1, 2131232063, hi6.M0(2131751194, null));
             c.s = true;
             arrayList.add(c);
-            arrayList.add(zhc.E(null));
+            arrayList.add(gic.E(null));
         }
         if (TextUtils.isEmpty(this.n)) {
-            arrayList.add(zhc.v(fi6.M0(2131751193, null)));
+            arrayList.add(gic.v(hi6.M0(2131751193, null)));
         }
         ArrayList arrayList2 = this.e.d;
         int size = arrayList2.size();
@@ -56,73 +56,73 @@ public final class mj2 extends mjc {
                     String L3 = bm.L3(lowerCase);
                     String lowerCase2 = chat.title.toLowerCase();
                     String L32 = bm.L3(lowerCase2);
-                    if (!lowerCase2.startsWith(lowerCase) && !ms9.s(" ", lowerCase, lowerCase2) && !L32.startsWith(L3) && !L32.contains(" ".concat(L3))) {
+                    if (!lowerCase2.startsWith(lowerCase) && !ps9.s(" ", lowerCase, lowerCase2) && !L32.startsWith(L3) && !L32.contains(" ".concat(L3))) {
                     }
                 }
                 long j2 = chat.id;
-                zhc zhcVar = new zhc(11);
-                zhcVar.x = true;
-                zhcVar.y = -j2;
+                gic gicVar = new gic(11);
+                gicVar.x = true;
+                gicVar.y = -j2;
                 if (j == j2) {
                     z = true;
                 } else {
                     z = false;
                 }
-                zhcVar.N(z);
-                arrayList.add(zhcVar);
+                gicVar.N(z);
+                arrayList.add(gicVar);
             }
         }
         if (TextUtils.isEmpty(this.n) && i2 == 0) {
-            zhc c2 = zhc.c(2, 2131232099, fi6.M0(2131751191, null));
+            gic c2 = gic.c(2, 2131232099, hi6.M0(2131751191, null));
             c2.r = true;
             arrayList.add(c2);
         }
-        arrayList.add(zhc.E(null));
-        fva fvaVar = this.r;
-        if (fvaVar != null) {
+        arrayList.add(gic.E(null));
+        iva ivaVar = this.r;
+        if (ivaVar != null) {
             if (i2 > 5) {
                 i = 0;
             } else {
                 i = 8;
             }
-            fvaVar.setVisibility(i);
+            ivaVar.setVisibility(i);
         }
     }
 
     @Override
     public final CharSequence b0() {
-        return fi6.M0(2131751190, null);
+        return hi6.M0(2131751190, null);
     }
 
     @Override
-    public final void c0(zhc zhcVar, View view) {
-        int i = zhcVar.d;
-        ykc ykcVar = this.h;
+    public final void c0(gic gicVar, View view) {
+        int i = gicVar.d;
+        flc flcVar = this.h;
         if (i == 1) {
-            ykcVar.a(null);
+            flcVar.a(null);
             finishFragment();
         } else if (i == 2) {
             this.s = true;
-            SharedPreferences e1 = ij7.e1();
+            SharedPreferences e1 = lj7.e1();
             boolean z = o21.a;
             presentFragment(new x8(0));
             e1.edit().putBoolean("channel_intro", true).apply();
-        } else if (zhcVar.a == 12) {
+        } else if (gicVar.a == 12) {
             finishFragment();
-            ykcVar.a(getMessagesController().M0(Long.valueOf(-zhcVar.y)));
+            flcVar.a(getMessagesController().M0(Long.valueOf(-gicVar.y)));
         }
     }
 
     @Override
     public final View createView(Context context) {
-        eva D = this.simpleActionBar.D();
+        hva D = this.simpleActionBar.D();
         getResourceProvider();
-        fva a = D.a(0, 2131232512);
+        iva a = D.a(0, 2131232512);
         a.N();
         a.E0 = new y20(this, (byte) 6);
         this.r = a;
-        a.setSearchFieldHint(fi6.M0(2131745476, null));
-        this.r.setContentDescription(fi6.M0(2131745476, null));
+        a.setSearchFieldHint(hi6.M0(2131745476, null));
+        this.r.setContentDescription(hi6.M0(2131745476, null));
         this.r.setVisibility(8);
         setHasOwnBackground(true);
         super.createView(context);
@@ -132,12 +132,12 @@ public final class mj2 extends mjc {
     }
 
     @Override
-    public final boolean d0(zhc zhcVar, View view) {
+    public final boolean d0(gic gicVar, View view) {
         return false;
     }
 
     @Override
-    public final ag9 getListViewForSimpleGlass() {
+    public final dg9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -150,9 +150,9 @@ public final class mj2 extends mjc {
     public final void onResume() {
         super.onResume();
         if (this.s) {
-            blc blcVar = this.e;
-            blcVar.b = false;
-            blcVar.e.add(new lj2(this, (byte) 1));
+            ilc ilcVar = this.e;
+            ilcVar.b = false;
+            ilcVar.e.add(new lj2(this, (byte) 1));
             this.s = false;
         }
     }

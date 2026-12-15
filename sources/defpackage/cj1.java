@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class cj1 implements qmc {
+public final class cj1 implements xmc {
     public final byte a;
     public final gj1 b;
 
@@ -19,20 +19,20 @@ public final class cj1 implements qmc {
         View view = (View) obj;
         switch (b) {
             case 0:
-                if (view instanceof a1c) {
-                    view.setBackgroundColor(vxb.u0(vxb.c5, gj1Var.b));
+                if (view instanceof h1c) {
+                    view.setBackgroundColor(cyb.u0(cyb.c5, gj1Var.b));
                     return;
                 }
                 return;
             default:
-                if (view instanceof a1c) {
-                    a1c a1cVar = (a1c) view;
-                    if (a1cVar.H.a.b) {
+                if (view instanceof h1c) {
+                    h1c h1cVar = (h1c) view;
+                    if (h1cVar.H.a.b) {
                         wallPaper = null;
                     } else {
                         wallPaper = gj1Var.w;
                     }
-                    a1cVar.setFallbackWallpaper(wallPaper);
+                    h1cVar.setFallbackWallpaper(wallPaper);
                     return;
                 }
                 return;

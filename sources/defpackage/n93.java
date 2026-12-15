@@ -1,5 +1,5 @@
 package defpackage;
-public enum n93 implements ny7 {
+public enum n93 implements qy7 {
     COLLECTION_UNKNOWN(0),
     COLLECTION_SDK_NOT_INSTALLED(1),
     COLLECTION_ENABLED(2),

@@ -18,10 +18,10 @@ public final class w0 implements View.OnClickListener {
     public final int b;
     public final Object c;
 
-    public w0(int i, xa7 xa7Var) {
+    public w0(int i, ab7 ab7Var) {
         this.a = (byte) 18;
         this.b = i;
-        this.c = xa7Var;
+        this.c = ab7Var;
     }
 
     @Override
@@ -36,7 +36,7 @@ public final class w0 implements View.OnClickListener {
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((qmc) obj).a(Integer.valueOf(i3));
+                ((xmc) obj).a(Integer.valueOf(i3));
                 return;
             case 1:
                 ((m) obj).a(Integer.valueOf(i3));
@@ -54,142 +54,142 @@ public final class w0 implements View.OnClickListener {
                 boolean z4 = ChatAttachAlertPhotoLayout.W1;
                 b32 b32Var = ((ChatAttachAlertPhotoLayout) obj).d;
                 b32Var.g2.getActionBarMenuOnItemClick().b(i3);
-                b32Var.h2.v(true);
+                b32Var.h2.w(true);
                 return;
             case 5:
                 ((ActionBarPopupWindow$ActionBarPopupWindowLayout) obj).getSwipeBack().e(i3);
                 return;
             case 6:
-                e64 e64Var = (e64) obj;
-                if (e64Var.n != null && i3 != e64Var.s) {
-                    zhc zhcVar = e64Var.r;
-                    if (zhcVar != null) {
-                        zhcVar.A = i3;
+                g64 g64Var = (g64) obj;
+                if (g64Var.n != null && i3 != g64Var.s) {
+                    gic gicVar = g64Var.r;
+                    if (gicVar != null) {
+                        gicVar.A = i3;
                     }
-                    e64Var.b(i3, true);
-                    e64Var.n.a(Integer.valueOf(i3));
+                    g64Var.b(i3, true);
+                    g64Var.n.a(Integer.valueOf(i3));
                     return;
                 }
                 return;
             case 7:
-                ((oc4) obj).c.a(Integer.valueOf(i3));
+                ((qc4) obj).c.a(Integer.valueOf(i3));
                 return;
             case 8:
-                sd4 sd4Var = (sd4) obj;
-                qd4 qd4Var = sd4Var.L;
-                if (qd4Var != null && i3 < qd4Var.l.size()) {
-                    ((md4) sd4Var.L.l.get(i3)).getClass();
-                    ((md4) sd4Var.L.l.get(i3)).c.run();
+                ud4 ud4Var = (ud4) obj;
+                sd4 sd4Var = ud4Var.L;
+                if (sd4Var != null && i3 < sd4Var.l.size()) {
+                    ((od4) ud4Var.L.l.get(i3)).getClass();
+                    ((od4) ud4Var.L.l.get(i3)).c.run();
                     return;
                 }
                 return;
             case 9:
-                ((pe5) obj).h1.x(i3, true);
+                ((re5) obj).h1.x(i3, true);
                 return;
             case 10:
-                pe5 pe5Var = (pe5) ((oh5) obj).d;
-                pe5Var.z0(i3);
-                pe5Var.dismiss();
+                re5 re5Var = (re5) ((qh5) obj).d;
+                re5Var.z0(i3);
+                re5Var.dismiss();
                 return;
             case 11:
-                wp6 wp6Var = (wp6) obj;
-                if (!wp6Var.c.r() && !wp6Var.c.I) {
-                    int o0 = wp6Var.o0(i3);
-                    if (wp6Var.c.getCurrentPosition() == o0) {
-                        e d0 = wp6Var.d0();
-                        if (d0 instanceof vp6) {
-                            ((vp6) d0).v();
+                yp6 yp6Var = (yp6) obj;
+                if (!yp6Var.c.r() && !yp6Var.c.I) {
+                    int o0 = yp6Var.o0(i3);
+                    if (yp6Var.c.getCurrentPosition() == o0) {
+                        e d0 = yp6Var.d0();
+                        if (d0 instanceof xp6) {
+                            ((xp6) d0).w();
                             return;
                         }
                         return;
                     }
-                    wp6Var.v0(o0, true);
-                    wp6Var.c.E(o0);
+                    yp6Var.v0(o0, true);
+                    yp6Var.c.E(o0);
                     return;
                 }
                 return;
             case 12:
-                ((us6) obj).S.j1(i3 + 8);
+                ((ws6) obj).S.j1(i3 + 8);
                 return;
             case 13:
-                jkb jkbVar = (jkb) obj;
-                boolean contains = jkbVar.e.contains(Integer.valueOf(i3));
-                ArrayList arrayList = jkbVar.e;
+                qkb qkbVar = (qkb) obj;
+                boolean contains = qkbVar.e.contains(Integer.valueOf(i3));
+                ArrayList arrayList = qkbVar.e;
                 if (contains) {
                     if (arrayList.size() > 1) {
-                        jkbVar.e.remove(Integer.valueOf(i3));
+                        qkbVar.e.remove(Integer.valueOf(i3));
                     } else {
                         return;
                     }
                 } else {
                     arrayList.add(Integer.valueOf(i3));
                 }
-                bm.e0(jkbVar.b, new lc7(jkbVar, (byte) 2));
+                bm.e0(qkbVar.b, new lb7(qkbVar, (byte) 3));
                 return;
             case 14:
-                ((jt7) obj).z1(i3);
+                ((mt7) obj).z1(i3);
                 return;
             case 15:
-                g38 g38Var = (g38) obj;
-                if (g38Var.e.getAdapter() instanceof g44) {
-                    m54 m54Var = ((g44) g38Var.e.getAdapter()).c;
-                    if ((i3 == 1 || i3 == 2) && m54Var.x1) {
+                k38 k38Var = (k38) obj;
+                if (k38Var.e.getAdapter() instanceof i44) {
+                    o54 o54Var = ((i44) k38Var.e.getAdapter()).c;
+                    if ((i3 == 1 || i3 == 2) && o54Var.x1) {
                         if (i3 == 1) {
                             z = true;
                         } else {
                             z = false;
                         }
-                        m54Var.P(true, false, z);
+                        o54Var.P(true, false, z);
                         return;
-                    } else if (i3 == 0 && m54Var.w1) {
-                        m54Var.P(true, true, false);
+                    } else if (i3 == 0 && o54Var.w1) {
+                        o54Var.P(true, true, false);
                         return;
                     }
                 }
-                g38Var.e.x(i3, false);
+                k38Var.e.x(i3, false);
                 return;
             case 16:
-                jg8 jg8Var = (jg8) obj;
-                o8 o8Var = jg8Var.L;
+                mg8 mg8Var = (mg8) obj;
+                o8 o8Var = mg8Var.L;
                 if (o8Var != null && o8Var.isShowing()) {
-                    jg8Var.L.d(true);
+                    mg8Var.L.d(true);
                 }
                 if (i3 == 0) {
-                    dk.J(jg8Var.getParentActivity(), jg8Var.I.a(), new fg8(jg8Var, (byte) 4));
+                    dk.J(mg8Var.getParentActivity(), mg8Var.I.a(), new ig8(mg8Var, (byte) 4));
                     return;
                 }
-                jg8Var.b0(jg8Var.b, jg8Var.c, true, 0);
-                jg8Var.finishFragment();
+                mg8Var.b0(mg8Var.b, mg8Var.c, true, 0);
+                mg8Var.finishFragment();
                 return;
             case 17:
-                wh8 wh8Var = (wh8) obj;
-                o8 o8Var2 = wh8Var.n0;
+                zh8 zh8Var = (zh8) obj;
+                o8 o8Var2 = zh8Var.n0;
                 if (o8Var2 != null && o8Var2.isShowing()) {
-                    wh8Var.n0.d(true);
+                    zh8Var.n0.d(true);
                 }
                 if (i3 == 0) {
-                    dk.J(wh8Var.getParentActivity(), wh8Var.V.a(), new ph8(wh8Var, (byte) 2));
+                    dk.J(zh8Var.getParentActivity(), zh8Var.V.a(), new sh8(zh8Var, (byte) 2));
                     return;
                 } else {
-                    wh8Var.k0(0, true);
+                    zh8Var.k0(0, true);
                     return;
                 }
             case 18:
-                xa7 xa7Var = (xa7) obj;
+                ab7 ab7Var = (ab7) obj;
                 int i4 = PopupNotificationActivity.c0;
                 TL_keyboard.KeyboardButtonProto keyboardButtonProto = (TL_keyboard.KeyboardButtonProto) view.getTag();
                 if (keyboardButtonProto != null) {
-                    bm.f3(new de7(nga.B(i3), xa7.B0(xa7Var.k), xa7Var.f1(), keyboardButtonProto.getData(), (byte) 17));
+                    bm.f3(new ge7(qga.B(i3), ab7.B0(ab7Var.k), ab7Var.f1(), keyboardButtonProto.getData(), (byte) 17));
                     return;
                 }
                 return;
             case 19:
-                ((rw8) obj).b.x(i3, true);
+                ((uw8) obj).b.x(i3, true);
                 return;
             case 20:
-                iuc iucVar = (iuc) obj;
-                if (iucVar.V == null && view.getAlpha() != 0.0f) {
-                    iucVar.c(i3, true);
+                quc qucVar = (quc) obj;
+                if (qucVar.V == null && view.getAlpha() != 0.0f) {
+                    qucVar.c(i3, true);
                     return;
                 }
                 return;
@@ -197,28 +197,28 @@ public final class w0 implements View.OnClickListener {
                 ProfileActivity profileActivity = (ProfileActivity) obj;
                 RectF rectF = ProfileActivity.s7;
                 if (i3 == 0) {
-                    sy8 sy8Var = profileActivity.O;
-                    if (!sy8Var.F1) {
-                        if (nsa.x0(sy8Var.getClosestTab())) {
-                            sy8 sy8Var2 = profileActivity.O;
-                            profileActivity.O.Y0(sy8Var2.x1(sy8Var2.getClosestTab()), profileActivity.a(), profileActivity);
+                    wy8 wy8Var = profileActivity.O;
+                    if (!wy8Var.F1) {
+                        if (qsa.x0(wy8Var.getClosestTab())) {
+                            wy8 wy8Var2 = profileActivity.O;
+                            profileActivity.O.Y0(wy8Var2.x1(wy8Var2.getClosestTab()), profileActivity.a(), profileActivity);
                             return;
                         } else if (!profileActivity.getMessagesController().l5()) {
-                            profileActivity.showDialog(new ot8((e) profileActivity, 14, true));
+                            profileActivity.showDialog(new rt8((e) profileActivity, 14, true));
                             return;
                         } else {
                             profileActivity.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                            nlb D = nlb.D(profileActivity.getParentActivity(), profileActivity.getCurrentAccount());
-                            D.y = new ry8(profileActivity);
+                            ulb D = ulb.D(profileActivity.getParentActivity(), profileActivity.getCurrentAccount());
+                            D.y = new vy8(profileActivity);
                             D.R(null);
                             return;
                         }
                     }
                 }
-                if (nsa.x0(profileActivity.O.getClosestTab())) {
+                if (qsa.x0(profileActivity.O.getClosestTab())) {
                     long a = profileActivity.a();
-                    sy8 sy8Var3 = profileActivity.O;
-                    int x1 = sy8Var3.x1(sy8Var3.getClosestTab());
+                    wy8 wy8Var3 = profileActivity.O;
+                    int x1 = wy8Var3.x1(wy8Var3.getClosestTab());
                     String v = profileActivity.getMessagesController().O1().v(x1, a);
                     v71 v71Var = profileActivity.D5;
                     if (v71Var != null) {
@@ -227,7 +227,7 @@ public final class w0 implements View.OnClickListener {
                     }
                     e41.e();
                     ArrayList arrayList2 = new ArrayList();
-                    SparseArray<xa7> actionModeSelected = profileActivity.O.getActionModeSelected();
+                    SparseArray<ab7> actionModeSelected = profileActivity.O.getActionModeSelected();
                     if (actionModeSelected != null) {
                         for (int i5 = 0; i5 < actionModeSelected.size(); i5++) {
                             TL_stories.StoryItem storyItem = actionModeSelected.valueAt(i5).l;
@@ -238,9 +238,9 @@ public final class w0 implements View.OnClickListener {
                     }
                     profileActivity.O.F(false);
                     if (!arrayList2.isEmpty()) {
-                        de7 de7Var = new de7(profileActivity, a, x1, arrayList2, (byte) 16);
+                        ge7 ge7Var = new ge7(profileActivity, a, x1, arrayList2, (byte) 16);
                         profileActivity.getMessagesController().O1().e0(x1, a, arrayList2);
-                        m41.b0(profileActivity).K(2131623980, bm.V2(fi6.G(arrayList2.size(), "StoryRemovedFromAlbumTitle", v)), fi6.M0(2131743443, null), de7Var).j();
+                        m41.b0(profileActivity).K(2131623980, bm.V2(hi6.G(arrayList2.size(), "StoryRemovedFromAlbumTitle", v)), hi6.M0(2131743443, null), ge7Var).j();
                         return;
                     }
                     return;
@@ -258,7 +258,7 @@ public final class w0 implements View.OnClickListener {
                     z2 = false;
                 }
                 ArrayList arrayList3 = new ArrayList();
-                SparseArray<xa7> actionModeSelected2 = profileActivity.O.getActionModeSelected();
+                SparseArray<ab7> actionModeSelected2 = profileActivity.O.getActionModeSelected();
                 if (actionModeSelected2 != null) {
                     i = 0;
                     for (int i6 = 0; i6 < actionModeSelected2.size(); i6++) {
@@ -286,38 +286,38 @@ public final class w0 implements View.OnClickListener {
                     boolean[] zArr3 = {false};
                     boolean z5 = z2;
                     profileActivity.D5 = new v71(profileActivity, e, arrayList3, z2, (byte) 9);
-                    qg7 qg7Var = new qg7(profileActivity, zArr3, arrayList3, zArr2, e, (byte) 13);
+                    tg7 tg7Var = new tg7(profileActivity, zArr3, arrayList3, zArr2, e, (byte) 13);
                     if (z5) {
-                        j = m41.b0(profileActivity).L(2131623990, fi6.G(i, "StorySavedTitle", new Object[0]), fi6.M0(2131744041, null), fi6.M0(2131743443, null), qg7Var).j();
+                        j = m41.b0(profileActivity).L(2131623990, hi6.G(i, "StorySavedTitle", new Object[0]), hi6.M0(2131744041, null), hi6.M0(2131743443, null), tg7Var).j();
                     } else {
-                        j = m41.b0(profileActivity).J(2131623980, fi6.G(i, "StoryArchived", new Object[0]), fi6.M0(2131743443, null), 5000, false, qg7Var).j();
+                        j = m41.b0(profileActivity).J(2131623980, hi6.G(i, "StoryArchived", new Object[0]), hi6.M0(2131743443, null), 5000, false, tg7Var).j();
                     }
-                    j.w = new bl8(profileActivity, zArr3, (byte) 25);
+                    j.w = new el8(profileActivity, zArr3, (byte) 26);
                     return;
                 }
                 return;
             case 22:
-                q89 q89Var = ((c89) obj).h;
-                yb5 yb5Var = q89Var.d;
-                ArrayList arrayList4 = q89Var.n;
+                t89 t89Var = ((f89) obj).h;
+                ac5 ac5Var = t89Var.d;
+                ArrayList arrayList4 = t89Var.n;
                 if (i3 >= 0 && i3 < arrayList4.size()) {
-                    q89Var.w = true;
-                    q89Var.h.a(i3, true);
-                    int i8 = ((a89) arrayList4.get(i3)).d;
-                    int K0 = yb5Var.K0();
-                    if ((yb5Var.m(i8) == null && Math.abs(i8 - K0) > q89Var.r * 9) || !doa.c()) {
-                        q89Var.c.H0();
-                        h27 h27Var = q89Var.f;
+                    t89Var.w = true;
+                    t89Var.h.a(i3, true);
+                    int i8 = ((d89) arrayList4.get(i3)).d;
+                    int K0 = ac5Var.K0();
+                    if ((ac5Var.m(i8) == null && Math.abs(i8 - K0) > t89Var.r * 9) || !goa.c()) {
+                        t89Var.c.H0();
+                        k27 k27Var = t89Var.f;
                         if (K0 < i8) {
                             i2 = 0;
                         }
-                        h27Var.b = i2;
-                        h27Var.d(i8, 0, false, false);
+                        k27Var.b = i2;
+                        k27Var.d(i8, 0, false, false);
                         return;
                     }
-                    mb6 mb6Var = new mb6(q89Var.getContext());
-                    mb6Var.a = ((a89) arrayList4.get(i3)).d;
-                    yb5Var.v0(mb6Var);
+                    ob6 ob6Var = new ob6(t89Var.getContext());
+                    ob6Var.a = ((d89) arrayList4.get(i3)).d;
+                    ac5Var.v0(ob6Var);
                     return;
                 }
                 return;
@@ -329,7 +329,7 @@ public final class w0 implements View.OnClickListener {
                 rjVar.dismiss();
                 return;
             case 24:
-                ((pp9) obj).Q.f4(i3);
+                ((tp9) obj).Q.f4(i3);
                 return;
             case 25:
                 ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
@@ -337,17 +337,17 @@ public final class w0 implements View.OnClickListener {
                 scrollSlidingTextTabStrip.h(view, i3, scrollSlidingTextTabStrip.a.indexOfChild(view));
                 return;
             case 26:
-                t0b t0bVar = ((u0b) obj).a2;
-                int i10 = t0b.w;
-                t0bVar.a(i3);
+                w0b w0bVar = ((x0b) obj).a2;
+                int i10 = w0b.w;
+                w0bVar.a(i3);
                 return;
             case 27:
-                ((t0b) obj).a(i3);
+                ((w0b) obj).a(i3);
                 return;
             default:
-                pbb pbbVar = (pbb) obj;
-                pbbVar.i0.E(i3);
-                pbbVar.q0(i3, true);
+                sbb sbbVar = (sbb) obj;
+                sbbVar.i0.E(i3);
+                sbbVar.q0(i3, true);
                 return;
         }
     }

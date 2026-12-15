@@ -1,172 +1,107 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-public final class iy9 {
-    public static final float[] n = {-1.0f, -1.0f, 0.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
-    public final short a;
-    public final FloatBuffer d;
-    public final HandlerThread e;
-    public int i;
-    public int j;
-    public SurfaceTexture k;
-    public Surface l;
-    public boolean m;
-    public final Object b = new Object();
-    public final float[] c = new float[16];
-    public EGLDisplay f = EGL14.EGL_NO_DISPLAY;
-    public EGLContext g = EGL14.EGL_NO_CONTEXT;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Locale;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class iy9 extends e {
+    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+    public final byte a;
+    public dg9 b;
+    public cg9 c;
 
-    public iy9(Surface surface, int i) {
-        this.a = i;
-        FloatBuffer asFloatBuffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asFloatBuffer();
-        this.d = asFloatBuffer;
-        asFloatBuffer.put(n).position(0);
-        HandlerThread handlerThread = new HandlerThread("RoundVideoTranscoderFrames");
-        this.e = handlerThread;
-        handlerThread.start();
-        try {
-            c(surface);
-            this.i = b();
-            int[] iArr = new int[1];
-            GLES20.glGenTextures(1, iArr, 0);
-            int i2 = iArr[0];
-            this.j = i2;
-            GLES20.glBindTexture(36197, i2);
-            GLES20.glTexParameteri(36197, 10241, 9729);
-            GLES20.glTexParameteri(36197, 10240, 9729);
-            GLES20.glTexParameteri(36197, 10242, 33071);
-            GLES20.glTexParameteri(36197, 10243, 33071);
-            SurfaceTexture surfaceTexture = new SurfaceTexture(this.j);
-            this.k = surfaceTexture;
-            surfaceTexture.setOnFrameAvailableListener(new dc1(this, (byte) 2), new Handler(handlerThread.getLooper()));
-            this.l = new Surface(this.k);
-        } catch (RuntimeException e) {
-            d();
-            throw e;
+    public iy9(Bundle bundle, byte b) {
+        super(bundle);
+        this.a = b;
+    }
+
+    public static String a0(int i) {
+        if (i % 1000000 == 0) {
+            return (i / 1000000) + " Mbps";
+        } else if (i > 1000000) {
+            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
+        } else {
+            return (i / 1000) + " kbps";
         }
     }
 
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        irb.b(o40.j("Unable to compile shader: ", glGetShaderInfoLog));
-        return 0;
+    public final void b0(int i, CharSequence[] charSequenceArr, hy9 hy9Var) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        String M0 = hi6.M0(i, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        alertDialog$Builder.e(charSequenceArr, new ii(this, hy9Var, (byte) 10));
+        showDialog(deVar);
     }
 
-    public static int b() {
-        int a = a(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * aTextureCoord).xy;\n}\n");
-        int a2 = a(35632, "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, a);
-        GLES20.glAttachShader(glCreateProgram, a2);
-        GLES20.glLinkProgram(glCreateProgram);
-        GLES20.glDeleteShader(a);
-        GLES20.glDeleteShader(a2);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateProgram;
+    @Override
+    public final View createView(Context context) {
+        switch (this.a) {
+            case 0:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(2131231246);
+                this.simpleActionBar.setTitle(hi6.M0(2131745624, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new ow8(this, (byte) 10));
+                FrameLayout frameLayout = new FrameLayout(context);
+                this.fragmentView = frameLayout;
+                dg9 dg9Var = new dg9(context, null);
+                this.b = dg9Var;
+                dg9Var.y1();
+                this.b.setSectionsDrawBackground(true);
+                this.b.setLayoutManager(new nb6());
+                this.b.setVerticalScrollBarEnabled(false);
+                dg9 dg9Var2 = this.b;
+                z30 z30Var = new z30(context, (byte) 1);
+                this.c = z30Var;
+                dg9Var2.setAdapter(z30Var);
+                this.b.setOnItemClickListener(new gc9(this, (byte) 4));
+                frameLayout.addView(this.b, h3f.c(-1.0f, -1));
+                return this.fragmentView;
+            default:
+                setHasOwnBackground(true);
+                this.simpleActionBar.setBackButtonImage(2131231246);
+                this.simpleActionBar.setTitle(hi6.M0(2131753904, null));
+                this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 4));
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                this.fragmentView = frameLayout2;
+                dg9 dg9Var3 = new dg9(context, null);
+                this.b = dg9Var3;
+                dg9Var3.setSectionsDrawBackground(true);
+                this.b.y1();
+                this.b.setLayoutManager(new nb6());
+                this.b.setVerticalScrollBarEnabled(false);
+                dg9 dg9Var4 = this.b;
+                z30 z30Var2 = new z30(context, (byte) 0);
+                this.c = z30Var2;
+                dg9Var4.setAdapter(z30Var2);
+                this.b.setOnItemClickListener(new u(this, (byte) 5));
+                frameLayout2.addView(this.b, h3f.c(-1.0f, -1));
+                return this.fragmentView;
         }
-        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-        GLES20.glDeleteProgram(glCreateProgram);
-        irb.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
-        return 0;
     }
 
-    public final void c(Surface surface) {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.f = eglGetDisplay;
-        int[] iArr = new int[2];
-        if (eglGetDisplay != EGL14.EGL_NO_DISPLAY && EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            int[] iArr2 = new int[1];
-            if (EGL14.eglChooseConfig(this.f, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
-                EGLContext eglCreateContext = EGL14.eglCreateContext(this.f, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
-                this.g = eglCreateContext;
-                if (eglCreateContext != EGL14.EGL_NO_CONTEXT) {
-                    EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.f, eGLConfigArr[0], surface, new int[]{12344}, 0);
-                    this.h = eglCreateWindowSurface;
-                    if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
-                        if (EGL14.eglMakeCurrent(this.f, eglCreateWindowSurface, eglCreateWindowSurface, this.g)) {
-                            return;
-                        }
-                        irb.b("Unable to make EGL context current");
-                        return;
-                    }
-                    irb.b("Unable to create EGL surface");
-                    return;
-                }
-                irb.b("Unable to create EGL context");
-                return;
-            }
-            irb.b("Unable to choose EGL config");
-            return;
+    @Override
+    public final dg9 getListViewForSimpleGlass() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            default:
+                return this.b;
         }
-        irb.b("Unable to initialize EGL");
     }
 
-    public final void d() {
-        EGLDisplay eGLDisplay = this.f;
-        if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
-            EGLSurface eGLSurface = this.h;
-            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.g);
-            int i = this.i;
-            if (i != 0) {
-                GLES20.glDeleteProgram(i);
-            }
-            int i2 = this.j;
-            if (i2 != 0) {
-                GLES20.glDeleteTextures(1, new int[]{i2}, 0);
-            }
-            EGLDisplay eGLDisplay2 = this.f;
-            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
-            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
-            EGLSurface eGLSurface3 = this.h;
-            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.f, eGLSurface3);
-            }
-            EGLContext eGLContext = this.g;
-            if (eGLContext != EGL14.EGL_NO_CONTEXT) {
-                EGL14.eglDestroyContext(this.f, eGLContext);
-            }
-            EGL14.eglReleaseThread();
-        }
-        this.f = EGL14.EGL_NO_DISPLAY;
-        this.g = EGL14.EGL_NO_CONTEXT;
-        this.h = EGL14.EGL_NO_SURFACE;
-        this.i = 0;
-        this.j = 0;
-        Surface surface = this.l;
-        if (surface != null) {
-            surface.release();
-            this.l = null;
-        }
-        SurfaceTexture surfaceTexture = this.k;
-        if (surfaceTexture != null) {
-            surfaceTexture.release();
-            this.k = null;
-        }
-        this.e.quitSafely();
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        byte b = this.a;
+        return true;
     }
 }

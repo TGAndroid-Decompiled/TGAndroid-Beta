@@ -1,60 +1,14 @@
 package defpackage;
+public interface gi3 {
+    void k(ki3 ki3Var);
 
-import org.telegram.messenger.Utilities;
-public final class gi3 {
-    public long a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
-    public int f;
-    public Integer g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public float l;
-    public boolean m;
-    public int n;
-    public boolean o = false;
-    public long p;
-    public final ji3 q;
+    boolean l();
 
-    public gi3(ji3 ji3Var) {
-        this.q = ji3Var;
-    }
+    void o(ki3 ki3Var);
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gi3.a():boolean");
-    }
+    void r();
 
-    public final void b() {
-        boolean z = this.o;
-        ji3 ji3Var = this.q;
-        if (!z) {
-            Integer num = this.g;
-            if (num != null && ji3Var.f3 != null) {
-                float f = this.l;
-                if (f != 1.0f) {
-                    this.l = f + 0.08f;
-                    ji3Var.invalidate();
-                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
-                    return;
-                }
-            }
-            if (num == null) {
-                float f2 = this.l;
-                if (f2 != 0.0f) {
-                    this.l = f2 - 0.08f;
-                    ji3Var.invalidate();
-                }
-            }
-            this.l = Utilities.i(this.l, 1.0f, 0.0f);
-            return;
-        }
-        if (System.currentTimeMillis() - this.p > 100) {
-            this.o = false;
-        }
-        ji3Var.invalidate();
-    }
+    void v(ki3 ki3Var);
+
+    void w(ki3 ki3Var);
 }

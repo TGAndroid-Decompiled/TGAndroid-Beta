@@ -1,169 +1,67 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
 import android.view.View;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class o3c extends View implements lo4 {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public boolean d;
-    public final gn e;
-    public Drawable f;
-    public Bitmap h;
-    public int n;
-    public ValueAnimator r;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class o3c implements View.OnClickListener {
+    public final lc7 a;
+    public final gw1 b;
+    public final dg9 c;
+    public final LinearLayout d;
+    public final s06 e;
+    public final s06 f;
+    public final s3c h;
 
-    public o3c(Activity activity) {
-        super(activity);
-        this.a = new Path();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(3);
-        this.c = paint2;
-        this.e = new gn(this, 0L, 380L, f73.h);
-        paint.setColor(-1);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-    }
-
-    public final void a(nn2 nn2Var, boolean z) {
-        if (this.f == nn2Var) {
-            return;
-        }
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
-        }
-        if (z) {
-            this.r = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-            this.r.addUpdateListener(new hl(this, new AtomicBoolean(), nn2Var, (byte) 7));
-            this.r.start();
-            return;
-        }
-        setDrawable(nn2Var);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        this.d = z;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.e.e(true, f);
-        }
-        invalidate();
+    public o3c(s3c s3cVar, lc7 lc7Var, gw1 gw1Var, dg9 dg9Var, LinearLayout linearLayout, s06 s06Var, s06 s06Var2) {
+        this.h = s3cVar;
+        this.a = lc7Var;
+        this.b = gw1Var;
+        this.c = dg9Var;
+        this.d = linearLayout;
+        this.e = s06Var;
+        this.f = s06Var2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f != null) {
-            float d = this.e.d(this.d);
-            int intrinsicWidth = this.f.getIntrinsicWidth();
-            int intrinsicHeight = this.f.getIntrinsicHeight();
-            Rect rect = bm.Q;
-            rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
-            if (d <= 0.0f) {
-                this.f.setBounds(rect);
-                this.f.draw(canvas);
-            } else if (d < 1.0f) {
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, bm.M(16.0f) * d, Path.Direction.CW);
-                canvas.clipPath(this.a, Region.Op.DIFFERENCE);
-                this.f.setBounds(rect);
-                this.f.draw(canvas);
-                canvas.restore();
-            }
-            if (d > 0.0f) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, bm.M(16.0f) * d, this.b);
-                canvas.save();
-                Bitmap bitmap = this.h;
-                if (bitmap != null) {
-                    canvas.drawBitmap(bitmap, (Rect) null, rect, this.c);
+    public final void onClick(View view) {
+        lc7 lc7Var = this.a;
+        ArrayList arrayList = lc7Var.b;
+        ArrayList arrayList2 = lc7Var.c;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            s3c s3cVar = this.h;
+            gw1 gw1Var = this.b;
+            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+                TLObject tLObject = (TLObject) arrayList2.get(0);
+                if (tLObject == null) {
+                    return;
                 }
-                canvas.restore();
-                canvas.restore();
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                gw1Var.presentFragment(new ProfileActivity(bundle, null));
+                s3cVar.b(false);
+                return;
             }
+            if (goa.Y0 > 0 && gw1Var.m1.getKeyboardHeight() < bm.M(20.0f)) {
+                e41 t = new m41(x21.a(s3cVar.getContext()), s3cVar.a).t(bm.V2(hi6.M0(2131748206, null)), null);
+                gw1Var.C1 = t;
+                t.j = 4000;
+                t.j();
+                goa.O(goa.Y0 - 1);
+            }
+            dg9 dg9Var = this.c;
+            dg9Var.requestLayout();
+            this.d.requestLayout();
+            dg9Var.getAdapter().f();
+            this.e.N(this.f);
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.h == null && this.n != 0) {
-            this.h = BitmapFactory.decodeResource(getResources(), this.n);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-    }
-
-    public void setDrawable(Drawable drawable) {
-        this.f = drawable;
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-        if (this.h == null && drawable != null && drawable.getIntrinsicWidth() > 0 && drawable.getIntrinsicHeight() > 0) {
-            Bitmap createBitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
-            this.h = createBitmap;
-            drawable.setBounds(0, 0, createBitmap.getWidth(), this.h.getHeight());
-            drawable.draw(new Canvas(this.h));
-        }
-        invalidate();
-    }
-
-    @Override
-    public void setInvert(float f) {
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(hp2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        }
-        this.b.setColor(hp2.f(f, -1, -16777216));
-        invalidate();
-    }
-
-    @Override
-    public void setSelected(boolean z) {
-        this.d = z;
-        invalidate();
-    }
-
-    public void setDrawable(int i) {
-        this.f = getContext().getResources().getDrawable(i).mutate();
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-        if (this.h == null && i != 0) {
-            this.h = BitmapFactory.decodeResource(getResources(), i);
-        }
-        invalidate();
     }
 }

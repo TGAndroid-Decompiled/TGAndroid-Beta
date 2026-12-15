@@ -1,11 +1,16 @@
 package defpackage;
-public enum w4c extends t6c {
+public enum w4c extends a7c {
     public w4c() {
-        super("ScriptDataEscapedEndTagName", 26);
+        super("ScriptDataEscapeStart", 19);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        t6c.b(d4cVar, ul1Var, t6c.L);
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        if (ul1Var.m('-')) {
+            k4cVar.f('-');
+            k4cVar.a(a7c.K);
+            return;
+        }
+        k4cVar.c = a7c.f;
     }
 }

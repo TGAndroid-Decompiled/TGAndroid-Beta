@@ -1,75 +1,200 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class gz3 extends ma4 {
-    public final ewa X;
-    public final hz3 Y;
-
-    public gz3(hz3 hz3Var) {
-        super(100, true);
-        this.Y = hz3Var;
-        this.X = new Object();
-        this.O = new is1(this, (byte) 3);
+public final class gz3 implements gz2 {
+    @Override
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final ewa B1(int i) {
-        TLRPC.Document document;
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.PhotoSize x;
-        int i2;
-        int i3;
-        ewa ewaVar = this.X;
-        ewaVar.c = false;
-        Object E = this.Y.c.E(i);
-        if (E instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    if (webDocument2 != null) {
-                        arrayList = webDocument2.attributes;
-                    } else {
-                        arrayList = null;
-                    }
-                }
-            }
-        } else if (E instanceof TLRPC.Document) {
-            document = (TLRPC.Document) E;
-            arrayList = document.attributes;
-        } else {
-            ewaVar.c = true;
-            return ewaVar;
-        }
-        ewaVar.b = 100.0f;
-        ewaVar.a = 100.0f;
-        ewaVar.c = false;
-        if (document != null && (x = uf4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
-            ewaVar.a = i2;
-            ewaVar.b = i3;
-        }
-        if (arrayList != null) {
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    ewaVar.a = documentAttribute.w;
-                    ewaVar.b = documentAttribute.h;
-                    break;
-                }
-            }
-        }
-        return ewaVar;
+    public final boolean B(TLRPC.Document document) {
+        return false;
     }
 
     @Override
-    public final int z() {
-        return A();
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final s06 G(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean L() {
+        return false;
+    }
+
+    @Override
+    public final boolean Q(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean S(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean T() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
+    }
+
+    @Override
+    public final boolean k(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final boolean u() {
+        return true;
+    }
+
+    @Override
+    public final ab7 x() {
+        return null;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void J(jga jgaVar) {
+    }
+
+    @Override
+    public final void M() {
+    }
+
+    @Override
+    public final void O() {
+    }
+
+    @Override
+    public final void R(String str) {
+    }
+
+    @Override
+    public final void m(String str) {
+    }
+
+    @Override
+    public final void n(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void p(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void s(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void w(String str) {
+    }
+
+    @Override
+    public final void z(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void t(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void i(CharSequence charSequence, String str, ux1 ux1Var) {
+    }
+
+    @Override
+    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

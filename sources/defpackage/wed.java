@@ -1,94 +1,42 @@
 package defpackage;
+public final class wed extends igd {
+    public final byte h;
+    public final Object n;
 
-import java.util.Iterator;
-import java.util.Set;
-public final class wed extends red implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final wed x;
-    public transient ved n;
-    public final transient Object[] r;
-    public final transient Object[] s;
-
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new wed(objArr, objArr);
-    }
-
-    public wed(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
+    public wed(Object obj, byte b) {
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            int length = this.s.length;
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    if (containsAll(set)) {
-                        return true;
+    public final void b() {
+        switch (this.h) {
+            case 0:
+                xed xedVar = (xed) ((wha) this.n).b;
+                xedVar.b.b("unlinkToDeath", new Object[0]);
+                xedVar.n.asBinder().unlinkToDeath(xedVar.k, 0);
+                xedVar.n = null;
+                xedVar.g = false;
+                return;
+            default:
+                synchronized (((xed) this.n).f) {
+                    if (((xed) this.n).l.get() > 0 && ((xed) this.n).l.decrementAndGet() > 0) {
+                        ((xed) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
+                        return;
                     }
-                    return false;
+                    xed xedVar2 = (xed) this.n;
+                    if (xedVar2.n != null) {
+                        xedVar2.b.b("Unbind from service.", new Object[0]);
+                        xed xedVar3 = (xed) this.n;
+                        xedVar3.a.unbindService(xedVar3.m);
+                        xedVar2 = (xed) this.n;
+                        xedVar2.g = false;
+                        xedVar2.n = null;
+                        xedVar2.m = null;
+                    }
+                    xedVar2.e();
+                    return;
                 }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public final int i() {
-        return 0;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        ved vedVar = this.n;
-        if (vedVar == null) {
-            sed sedVar = ued.n;
-            vedVar = ved.s;
-            this.n = vedVar;
-        }
-        return vedVar.listIterator(0);
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return 0;
     }
 }

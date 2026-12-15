@@ -13,7 +13,7 @@ import android.view.View;
 import java.util.HashSet;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
-public final class ey0 extends jwa implements nz0 {
+public final class ey0 extends mwa implements nz0 {
     public final Paint U;
     public boolean V;
     public final RectF W;
@@ -33,14 +33,14 @@ public final class ey0 extends jwa implements nz0 {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.X5));
-        hashSet.add(Integer.valueOf(vxb.U6));
-        hashSet.add(Integer.valueOf(vxb.A6));
-        hashSet.add(Integer.valueOf(vxb.o8));
-        hashSet.add(Integer.valueOf(vxb.A8));
-        hashSet.add(Integer.valueOf(vxb.y8));
-        hashSet.add(Integer.valueOf(vxb.z8));
-        hashSet.add(Integer.valueOf(vxb.C5));
+        hashSet.add(Integer.valueOf(cyb.X5));
+        hashSet.add(Integer.valueOf(cyb.U6));
+        hashSet.add(Integer.valueOf(cyb.A6));
+        hashSet.add(Integer.valueOf(cyb.o8));
+        hashSet.add(Integer.valueOf(cyb.A8));
+        hashSet.add(Integer.valueOf(cyb.y8));
+        hashSet.add(Integer.valueOf(cyb.z8));
+        hashSet.add(Integer.valueOf(cyb.C5));
     }
 
     @Override
@@ -49,16 +49,16 @@ public final class ey0 extends jwa implements nz0 {
         Paint paint;
         float f;
         fy0 fy0Var = this.b0;
-        q78 q78Var = fy0Var.u0;
+        t78 t78Var = fy0Var.u0;
         Rect rect = fy0Var.n;
         Rect rect2 = fy0Var.h;
         if (!this.V) {
-            int visibility = q78Var.getVisibility();
+            int visibility = t78Var.getVisibility();
             Paint paint2 = this.U;
             if (visibility != 0) {
                 float f2 = fy0Var.h0;
                 if (f2 < 1.0f && f2 > 0.0f) {
-                    paint2.setColor(vxb.p1(fy0Var.S0, fy0Var.T));
+                    paint2.setColor(cyb.p1(fy0Var.S0, fy0Var.T));
                     int i = rect2.left;
                     if (i > 0) {
                         canvas.drawRect(0.0f, 0.0f, i, getHeight(), paint2);
@@ -90,8 +90,8 @@ public final class ey0 extends jwa implements nz0 {
             if (z) {
                 canvas.restore();
             }
-            if (q78Var.getVisibility() != 0) {
-                paint2.setColor(vxb.p1(fy0Var.S0, fy0Var.T));
+            if (t78Var.getVisibility() != 0) {
+                paint2.setColor(cyb.p1(fy0Var.S0, fy0Var.T));
                 int i2 = rect2.left;
                 if (i2 > 0) {
                     paint = paint2;
@@ -114,7 +114,7 @@ public final class ey0 extends jwa implements nz0 {
                     canvas.drawRect(0.0f, height - (f3 * f), getWidth(), getHeight(), paint);
                 }
                 if (rect2.right > 0) {
-                    canvas.drawRect(a37.z(1.0f, fy0Var.h0, rect2.right, getWidth()), 0.0f, getWidth(), getHeight(), paint);
+                    canvas.drawRect(d37.z(1.0f, fy0Var.h0, rect2.right, getWidth()), 0.0f, getWidth(), getHeight(), paint);
                 }
             }
         }
@@ -240,7 +240,7 @@ public final class ey0 extends jwa implements nz0 {
                     canvas2 = canvas;
                 }
                 if (!fy0Var.X) {
-                    int u0 = vxb.u0(vxb.X5, fy0Var.G);
+                    int u0 = cyb.u0(cyb.X5, fy0Var.G);
                     paint2.setColor(u0);
                     fy0Var.E.setFlickerViewColor(u0);
                     zw zwVar = fy0Var.Z0;
@@ -311,16 +311,16 @@ public final class ey0 extends jwa implements nz0 {
         Paint paint = fy0Var.R;
         ey0 ey0Var = fy0Var.f;
         cy0 cy0Var = fy0Var.Y;
-        rxb rxbVar = fy0Var.G;
+        yxb yxbVar = fy0Var.G;
         if (cy0Var != null && ey0Var != null) {
             try {
                 if (fy0Var.E != null && paint != null) {
                     if (!fy0Var.W) {
                         int i = fy0Var.w0;
                         if (i < 0) {
-                            i = vxb.X5;
+                            i = cyb.X5;
                         }
-                        int u02 = vxb.u0(i, rxbVar);
+                        int u02 = cyb.u0(i, yxbVar);
                         int i2 = fy0Var.S;
                         if (u02 != i2) {
                             fy0Var.S = u02;
@@ -329,18 +329,18 @@ public final class ey0 extends jwa implements nz0 {
                             }
                         }
                     }
-                    if (fy0Var.J0 && fy0Var.n0 != null && (u0 = vxb.u0(vxb.U6, rxbVar)) != fy0Var.T) {
+                    if (fy0Var.J0 && fy0Var.n0 != null && (u0 = cyb.u0(cyb.U6, yxbVar)) != fy0Var.T) {
                         fy0Var.D(u0, false);
                         fy0Var.J0 = true;
                     }
                     if (fy0Var.a == fy0Var.b) {
-                        int v0 = vxb.v0(null, vxb.rj, false);
+                        int v0 = cyb.v0(null, cyb.rj, false);
                         fy0Var.b = v0;
                         fy0Var.a = v0;
                     }
                     int color = paint.getColor();
                     if (!fy0Var.W) {
-                        color = (((((((((((color * 31) + vxb.u0(vxb.A6, rxbVar)) * 31) + vxb.u0(vxb.o8, rxbVar)) * 31) + vxb.u0(vxb.A8, rxbVar)) * 31) + vxb.u0(vxb.y8, rxbVar)) * 31) + vxb.u0(vxb.z8, rxbVar)) * 31) + vxb.u0(vxb.C5, rxbVar);
+                        color = (((((((((((color * 31) + cyb.u0(cyb.A6, yxbVar)) * 31) + cyb.u0(cyb.o8, yxbVar)) * 31) + cyb.u0(cyb.A8, yxbVar)) * 31) + cyb.u0(cyb.y8, yxbVar)) * 31) + cyb.u0(cyb.z8, yxbVar)) * 31) + cyb.u0(cyb.C5, yxbVar);
                     }
                     if (!fy0Var.K0 || color != fy0Var.L0) {
                         fy0Var.K0 = true;
@@ -351,7 +351,7 @@ public final class ey0 extends jwa implements nz0 {
                     ey0Var.invalidate();
                 }
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
     }

@@ -1,37 +1,45 @@
 package defpackage;
 
-import java.util.List;
-public final class y47 implements n57, o57, ew2 {
-    public final t57 a;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class y47 {
+    public final String a;
     public final int b;
     public final int c;
 
-    public y47(t57 t57Var, int i, int i2) {
-        this.a = t57Var;
+    public y47(String str, int i, int i2) {
+        this.a = str;
         this.b = i;
         this.c = i2;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        fp8 fp8Var = (fp8) obj;
-        t57 t57Var = this.a;
-        ((a47) t57Var.a.get()).getClass();
-        r57 r57Var = t57Var.n;
-        if (r57Var != null) {
-            r57Var.setFixedSize(this.b, this.c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof y47)) {
+            return false;
+        }
+        y47 y47Var = (y47) obj;
+        int i = y47Var.c;
+        String str = y47Var.a;
+        int i2 = y47Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
         }
     }
 
-    @Override
-    public final void b(fp8 fp8Var, x27 x27Var, List list) {
-        t57 t57Var = this.a;
-        fp8Var.r0(list, t57Var.f(x27Var, fp8Var, this.b), t57Var.f(x27Var, fp8Var, this.c));
-    }
-
-    @Override
-    public final void f(fp8 fp8Var, x27 x27Var) {
-        t57 t57Var = this.a;
-        fp8Var.P(t57Var.f(x27Var, fp8Var, this.b), t57Var.f(x27Var, fp8Var, this.c));
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

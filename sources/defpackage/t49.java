@@ -1,32 +1,44 @@
 package defpackage;
+public final class t49 implements Runnable {
+    public final byte a;
+    public final x49 b;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-public final class t49 extends View {
-    public final u49 a;
-
-    public t49(u49 u49Var, Context context) {
-        super(context);
-        this.a = u49Var;
+    public t49(x49 x49Var, byte b) {
+        this.a = b;
+        this.b = x49Var;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        u49 u49Var = this.a;
-        RectF rectF = u49Var.E;
-        Bitmap bitmap = u49Var.H;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawBitmap(u49Var.H, (Rect) null, rectF, u49Var.y);
+    public final void run() {
+        byte b = this.a;
+        x49 x49Var = this.b;
+        switch (b) {
+            case 0:
+                if (!x49Var.T && !x49Var.S) {
+                    x49Var.a(1.0f);
+                    return;
+                }
+                return;
+            default:
+                if (!x49Var.T && !x49Var.S) {
+                    em0.d(x49Var.F, x49Var.h);
+                    x49Var.G.d();
+                    u1d u1dVar = x49Var.r;
+                    t49 t49Var = new t49(x49Var, (byte) 0);
+                    o1d o1dVar = u1dVar.E;
+                    if (o1dVar != null) {
+                        if (o1dVar.b != null) {
+                            t49Var.run();
+                            return;
+                        } else {
+                            o1dVar.d = t49Var;
+                            return;
+                        }
+                    }
+                    t49Var.run();
+                    return;
+                }
+                return;
         }
     }
 }

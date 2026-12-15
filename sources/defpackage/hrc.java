@@ -1,23 +1,18 @@
 package defpackage;
 
-import android.view.ContentInfo;
 import android.view.View;
-import j$.util.Objects;
+import android.view.WindowInsets;
 public abstract class hrc {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = trc.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
     }
 
-    public static ry2 b(View view, ry2 ry2Var) {
-        ContentInfo e = ry2Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
-        }
-        if (performReceiveContent == e) {
-            return ry2Var;
-        }
-        return new ry2(new py2(performReceiveContent));
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
+    }
+
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

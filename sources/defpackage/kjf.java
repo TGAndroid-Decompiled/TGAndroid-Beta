@@ -1,66 +1,111 @@
 package defpackage;
-public final class kjf extends buf {
-    private static final kjf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
 
-    static {
-        ?? bufVar = new buf();
-        zzb = bufVar;
-        buf.e(kjf.class, bufVar);
-    }
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+public final class kjf implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final Object c;
+    public final Object d;
 
-    public static ijf l() {
-        return (ijf) zzb.j();
-    }
-
-    public static void m(kjf kjfVar, int i) {
-        kjfVar.zzd |= 2;
-        kjfVar.zzf = i;
-    }
-
-    public static void n(kjf kjfVar, int i) {
-        kjfVar.zzd |= 4;
-        kjfVar.zzg = i;
-    }
-
-    public static void o(kjf kjfVar, int i) {
-        kjfVar.zzd |= 8;
-        kjfVar.zzh = i;
-    }
-
-    public static void p(kjf kjfVar, int i) {
-        kjfVar.zzd |= 16;
-        kjfVar.zzi = i;
-    }
-
-    public static void q(kjf kjfVar, int i) {
-        kjfVar.zze = i - 1;
-        kjfVar.zzd |= 1;
+    public kjf(iuf iufVar, z7e z7eVar, long j) {
+        flf flfVar = flf.UNKNOWN_EVENT;
+        this.c = iufVar;
+        this.d = z7eVar;
+        this.b = j;
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
+    public final void run() {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                qjf qjfVar = (qjf) obj2;
+                t4e t4eVar = (t4e) obj;
+                HashMap hashMap = qjfVar.j;
+                u8f u8fVar = u8f.AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION;
+                if (!hashMap.containsKey(u8fVar)) {
+                    wr2 wr2Var = new wr2((byte) 2);
+                    ?? obj3 = new Object();
+                    if (wr2Var.isEmpty()) {
+                        obj3.c = wr2Var;
+                        hashMap.put(u8fVar, obj3);
+                    } else {
+                        id8.h();
+                        throw null;
                     }
-                    return new auf(zzb);
                 }
-                return new buf();
-            }
-            return new yvf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", iuf.y, "zzf", "zzg", "zzh", "zzi"});
+                cnd cndVar = (cnd) hashMap.get(u8fVar);
+                Long valueOf = Long.valueOf(j);
+                wr2 wr2Var2 = cndVar.c;
+                Collection collection = (Collection) wr2Var2.get(t4eVar);
+                if (collection == null) {
+                    ArrayList arrayList = new ArrayList(3);
+                    if (arrayList.add(valueOf)) {
+                        cndVar.d++;
+                        wr2Var2.put(t4eVar, arrayList);
+                    } else {
+                        i57.a("New Collection violated the Collection spec");
+                        return;
+                    }
+                } else if (collection.add(valueOf)) {
+                    cndVar.d++;
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (qjfVar.c(u8fVar, elapsedRealtime)) {
+                    qjfVar.i.put(u8fVar, Long.valueOf(elapsedRealtime));
+                    j4c.c(1, new t3e(qjfVar, (byte) 4));
+                    return;
+                }
+                return;
+            default:
+                iuf iufVar = (iuf) obj2;
+                flf flfVar = flf.AGGREGATED_ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE;
+                z7e z7eVar = (z7e) obj;
+                HashMap hashMap2 = iufVar.j;
+                if (!hashMap2.containsKey(flfVar)) {
+                    wr2 wr2Var3 = new wr2((byte) 1);
+                    ?? obj4 = new Object();
+                    if (wr2Var3.isEmpty()) {
+                        obj4.c = wr2Var3;
+                        hashMap2.put(flfVar, obj4);
+                    } else {
+                        id8.h();
+                        throw null;
+                    }
+                }
+                Long valueOf2 = Long.valueOf(j);
+                wr2 wr2Var4 = ((lxf) hashMap2.get(flfVar)).c;
+                Collection collection2 = (Collection) wr2Var4.get(z7eVar);
+                if (collection2 == null) {
+                    ArrayList arrayList2 = new ArrayList(3);
+                    if (arrayList2.add(valueOf2)) {
+                        wr2Var4.put(z7eVar, arrayList2);
+                    } else {
+                        i57.a("New Collection violated the Collection spec");
+                        return;
+                    }
+                } else {
+                    collection2.add(valueOf2);
+                }
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                if (iufVar.d(flfVar, elapsedRealtime2)) {
+                    iufVar.i.put(flfVar, Long.valueOf(elapsedRealtime2));
+                    j4c.c(1, new t3e(iufVar));
+                    return;
+                }
+                return;
         }
-        return (byte) 1;
+    }
+
+    public kjf(qjf qjfVar, t4e t4eVar, long j) {
+        this.c = qjfVar;
+        this.d = t4eVar;
+        this.b = j;
     }
 }

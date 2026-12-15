@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class sfd extends afd implements tfd {
-    public static final int i = 0;
+public final class sfd extends ued implements ufd {
 }

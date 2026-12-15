@@ -1,8 +1,12 @@
 package defpackage;
-public abstract class lrc {
-    public static final int a = 0;
 
-    static {
-        edd.b.g();
+import android.view.View;
+public abstract class lrc {
+    public static int a(View view) {
+        return view.getImportantForAutofill();
+    }
+
+    public static void b(View view, int i) {
+        view.setImportantForAutofill(i);
     }
 }

@@ -1,129 +1,205 @@
 package defpackage;
-public final class m55 {
-    public static final m55 E;
-    public static final m55 F;
-    public static final m55 G;
-    public static final m55 H;
-    public static final m55 I;
-    public static final m55 J;
-    public static final m55 K;
-    public static final m55 L;
-    public static final m55 M;
-    public static final m55 N;
-    public static final m55 O;
-    public static final m55 P;
-    public static final m55 Q;
-    public static final m55 R;
-    public static final m55 S;
-    public static final m55 T;
-    public static final m55[] U;
-    public static final m55 f;
-    public static final m55 h;
-    public static final m55 n;
-    public static final m55 r;
-    public static final m55 s;
-    public static final m55 w;
-    public static final m55 x;
-    public static final m55 y;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    m55 EF9;
-    m55 EF1;
 
-    static {
-        m55 m55Var = new m55("CONTACTS", 0, 2131624257);
-        f = m55Var;
-        m55 m55Var2 = new m55("NEWS", 1, 2131624272);
-        h = m55Var2;
-        m55 m55Var3 = new m55("CALLS", 2, 2131624251);
-        n = m55Var3;
-        m55 m55Var4 = new m55("CHATS", 3, 2131624252);
-        r = m55Var4;
-        m55 m55Var5 = new m55("SETTINGS", 4, 2131624277);
-        s = m55Var5;
-        m55 m55Var6 = new m55(5, 2131624253, 2131624254, "CHECKLIST");
-        w = m55Var6;
-        m55 m55Var7 = new m55(6, 2131624255, 2131624256, "COLORS");
-        x = m55Var7;
-        m55 m55Var8 = new m55(7, 2131624260, 2131624261, "FILES");
-        y = m55Var8;
-        m55 m55Var9 = new m55(8, 2131624262, 2131624263, "GALLERY");
-        E = m55Var9;
-        m55 m55Var10 = new m55(9, 2131624264, 2131624265, "GIFT");
-        m55 m55Var11 = new m55(10, 2131624266, 2131624267, "LOCATION");
-        F = m55Var11;
-        m55 m55Var12 = new m55(11, 2131624278, 2131624279, "STICKER");
-        G = m55Var12;
-        m55 m55Var13 = new m55(12, 2131624258, 2131624259, "EMOJI");
-        H = m55Var13;
-        m55 m55Var14 = new m55(13, 2131624268, 2131624269, "MODELS");
-        I = m55Var14;
-        m55 m55Var15 = new m55(14, 2131624270, 2131624271, "MUSIC");
-        J = m55Var15;
-        m55 m55Var16 = new m55(15, 2131624273, 2131624274, "POLL");
-        K = m55Var16;
-        m55 m55Var17 = new m55(16, 2131624280, 2131624281, "SYMBOLS");
-        L = m55Var17;
-        m55 m55Var18 = new m55(17, 2131624275, 2131624276, "REPLIES");
-        M = m55Var18;
-        m55 m55Var19 = new m55(18, 2131624282, 2131624283, "WALLET");
-        m55 m55Var20 = new m55();
-        N = m55Var20;
-        m55 m55Var21 = new m55(20, 2131624249, 2131624250, "ARTICLE");
-        O = m55Var21;
-        m55 m55Var22 = new m55(21, 2131624042, 2131624043, "GRAM");
-        P = m55Var22;
-        m55 m55Var23 = new m55(22, 2131623944, 25, 49, "BOOSTS");
-        Q = m55Var23;
-        m55 m55Var24 = new m55(23, 2131624092, 19, 45, "MONETIZATION");
-        R = m55Var24;
-        m55 m55Var25 = new m55(24, 2131624103, 20, 40, "STORIES_SAVED");
-        S = m55Var25;
-        m55 m55Var26 = new m55("STORIES_ARCHIVE", 25, 2131624102);
-        T = m55Var26;
-        U = new m55[]{m55Var, m55Var2, m55Var3, m55Var4, m55Var5, m55Var6, m55Var7, m55Var8, m55Var9, m55Var10, m55Var11, m55Var12, m55Var13, m55Var14, m55Var15, m55Var16, m55Var17, m55Var18, m55Var19, m55Var20, m55Var21, m55Var22, m55Var23, m55Var24, m55Var25, m55Var26};
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
+public final class m55 implements d55, sm0, m45 {
+    public final d55 a;
+    public fj9 c;
+    public st3 d;
+    public int e;
+    public d55 f;
+    public z35 h;
+    public boolean n;
+    public boolean r;
+    public RecordingCanvas s;
+    public final qh9 w = new qh9(0, false);
+    public final RenderNode b = iw1.k();
+
+    public m55(d55 d55Var) {
+        this.a = d55Var;
     }
 
-    public m55() {
-        this.c = 2131232806;
-        this.a = -1;
-        this.b = -1;
-        this.d = -1;
-        this.e = -1;
+    @Override
+    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
+        if (!canvas.isHardwareAccelerated()) {
+            d55 d55Var = this.a;
+            if (d55Var != null) {
+                d55Var.J(f, f2, f3, f4, canvas);
+            }
+        } else if (!this.r) {
+            d55 d55Var2 = this.f;
+            if (d55Var2 != null) {
+                d55Var2.J(f, f2, f3, f4, canvas);
+            }
+            canvas.save();
+            if (!this.n) {
+                canvas.clipRect(f, f2, f3, f4);
+            }
+            if (Build.VERSION.SDK_INT >= 31) {
+                z35 z35Var = this.h;
+                if (z35Var != null) {
+                    z35Var.J(f, f2, f3, f4, canvas);
+                } else {
+                    st3 st3Var = this.d;
+                    if (st3Var != null) {
+                        st3Var.c(canvas, this.e);
+                    }
+                }
+                canvas.restore();
+            }
+            canvas.drawRenderNode(this.b);
+            canvas.restore();
+        } else {
+            prb.a();
+        }
     }
 
-    public static m55 valueOf(String str) {
-        return (m55) Enum.valueOf(m55.class, str);
+    @Override
+    public final int a() {
+        z35 z35Var = this.h;
+        if (z35Var == null) {
+            z35Var = null;
+        }
+        if (z35Var != null) {
+            return z35Var.a();
+        }
+        return 0;
     }
 
-    public static m55[] values() {
-        return (m55[]) U.clone();
+    @Override
+    public final rm0 b() {
+        rm0 rm0Var = new rm0(this, this, this);
+        c(rm0Var);
+        return rm0Var;
     }
 
-    public m55(int i, int i2, int i3, int i4, String str) {
-        this.a = i2;
-        this.b = i2;
-        this.d = i3;
-        this.e = i4;
-        this.c = -1;
+    @Override
+    public final void c(rm0 rm0Var) {
+        this.w.add(rm0Var);
     }
 
-    public m55(String str, int i, int i2) {
-        this.a = i2;
-        this.b = i2;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        st3 st3Var;
+        z35 z35Var = this.h;
+        if (z35Var == null) {
+            z35Var = null;
+        }
+        if (this.f != null || z35Var == null) {
+            canvas.save();
+            float f3 = 1.0f / i;
+            canvas.scale(f3, f3);
+            canvas.translate(-f, -f2);
+            d55 d55Var = this.f;
+            if (d55Var != null) {
+                float f4 = i << 1;
+                d55Var.J(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
+            }
+            if (z35Var == null && Build.VERSION.SDK_INT >= 31 && (st3Var = this.d) != null) {
+                st3Var.c(canvas, this.e);
+            }
+            canvas.restore();
+        }
+        if (z35Var != null) {
+            z35Var.d(f, f2, i, canvas, rectF);
+        }
     }
 
-    public m55(int i, int i2, int i3, String str) {
-        this.a = i2;
-        this.b = i3;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
+    @Override
+    public final int e() {
+        st3 st3Var;
+        qt3 qt3Var;
+        z35 z35Var = this.h;
+        if (z35Var == null) {
+            z35Var = null;
+        }
+        if (z35Var != null) {
+            return z35Var.e();
+        }
+        if (Build.VERSION.SDK_INT >= 31 && (st3Var = this.d) != null) {
+            int i = this.e;
+            if (st3Var.a && st3Var.k != 0) {
+                rt3 rt3Var = (rt3) st3Var.j.get(0);
+                if ((i == -2 || i == -4) && (qt3Var = rt3Var.c) != null) {
+                    return qt3Var.e;
+                }
+                return rt3Var.b.e;
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    @Override
+    public final int f() {
+        z35 z35Var = this.h;
+        if (z35Var == null) {
+            z35Var = null;
+        }
+        if (z35Var != null) {
+            return z35Var.f();
+        }
+        return 0;
+    }
+
+    @Override
+    public final boolean g() {
+        if (e() > 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final RecordingCanvas h(int i, int i2) {
+        if (!this.r) {
+            this.r = true;
+            this.b.setPosition(0, 0, i, i2);
+            RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
+            this.s = beginRecording;
+            return beginRecording;
+        }
+        prb.a();
+        return null;
+    }
+
+    public final void i() {
+        if (this.r) {
+            this.b.endRecording();
+            this.r = false;
+            this.s = null;
+            return;
+        }
+        prb.a();
+    }
+
+    public final boolean j(int i, int i2) {
+        if (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void k(float f) {
+        RenderEffect renderEffect;
+        RenderNode renderNode = this.b;
+        if (f > 0.0f) {
+            renderEffect = RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP);
+        } else {
+            renderEffect = null;
+        }
+        renderNode.setRenderEffect(renderEffect);
+    }
+
+    public final void l(float f, RenderEffect renderEffect) {
+        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
+    }
+
+    public final void m(int i, int i2) {
+        this.b.setPosition(0, 0, i, i2);
     }
 }

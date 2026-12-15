@@ -1,18 +1,17 @@
 package defpackage;
+public final class y6e implements fz7 {
+    public static final y6e a = new Object();
 
-import java.io.Closeable;
-public abstract class y6e {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                kve.a(th, th2);
-            }
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

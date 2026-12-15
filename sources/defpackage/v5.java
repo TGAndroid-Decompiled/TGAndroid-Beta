@@ -53,11 +53,11 @@ public final class v5 extends AnimatorListenerAdapter {
                     actionBarLayout.p0 = 0;
                     actionBarLayout.q0 = null;
                     actionBarLayout.l0 = null;
-                    vxb.em = null;
+                    cyb.em = null;
                     actionBarLayout.j0 = null;
                     actionBarLayout.h0 = null;
                     actionBarLayout.r0 = null;
-                    yv1 yv1Var = ((cr5) this.b).j;
+                    yv1 yv1Var = ((er5) this.b).j;
                     if (yv1Var != null) {
                         yv1Var.run();
                         return;
@@ -73,9 +73,9 @@ public final class v5 extends AnimatorListenerAdapter {
                 }
                 return;
             case 22:
-                m54 m54Var = (m54) obj;
-                if (animator.equals(m54Var.N0)) {
-                    m54Var.N0 = null;
+                o54 o54Var = (o54) obj;
+                if (animator.equals(o54Var.N0)) {
+                    o54Var.N0 = null;
                     return;
                 }
                 return;
@@ -98,9 +98,9 @@ public final class v5 extends AnimatorListenerAdapter {
                 AnimatorSet animatorSet = aVar.Q;
                 if (animatorSet != null && animatorSet.equals(animator)) {
                     aVar.Q = null;
-                    sva svaVar = aVar.n[0];
-                    if (svaVar != null) {
-                        svaVar.setVisibility(4);
+                    vva vvaVar = aVar.n[0];
+                    if (vvaVar != null) {
+                        vvaVar.setVisibility(4);
                     }
                     if (aVar.r != null && !TextUtils.isEmpty(aVar.B0)) {
                         aVar.r.setVisibility(4);
@@ -139,11 +139,11 @@ public final class v5 extends AnimatorListenerAdapter {
                     actionBarLayout.p0 = 0;
                     actionBarLayout.q0 = null;
                     actionBarLayout.l0 = null;
-                    vxb.em = null;
+                    cyb.em = null;
                     actionBarLayout.j0 = null;
                     actionBarLayout.h0 = null;
                     actionBarLayout.r0 = null;
-                    yv1 yv1Var = ((cr5) obj).j;
+                    yv1 yv1Var = ((er5) obj).j;
                     if (yv1Var != null) {
                         yv1Var.run();
                         return;
@@ -201,7 +201,7 @@ public final class v5 extends AnimatorListenerAdapter {
                 yd2Var.getTransitionParams().y0 = false;
                 pn pnVar = new pn("alpha", (byte) 7);
                 AnimatorSet animatorSet2 = new AnimatorSet();
-                animatorSet2.playTogether(ObjectAnimator.ofFloat((gx5) obj, View.ALPHA, 0.0f), ObjectAnimator.ofFloat(yd2Var, pnVar, 1.0f));
+                animatorSet2.playTogether(ObjectAnimator.ofFloat((ix5) obj, View.ALPHA, 0.0f), ObjectAnimator.ofFloat(yd2Var, pnVar, 1.0f));
                 animatorSet2.setDuration(100L);
                 animatorSet2.setInterpolator(new DecelerateInterpolator());
                 animatorSet2.addListener(new o91(this, (byte) 9));
@@ -209,7 +209,7 @@ public final class v5 extends AnimatorListenerAdapter {
                 return;
             case 10:
                 ((ChatActivityEnterView) obj2).q4 = null;
-                ((uw1) obj).run();
+                ((vw1) obj).run();
                 return;
             case 11:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
@@ -235,8 +235,8 @@ public final class v5 extends AnimatorListenerAdapter {
                 return;
             case 12:
                 ChatActivityEnterView chatActivityEnterView2 = ((oz1) obj2).d;
-                zga zgaVar = chatActivityEnterView2.q0;
-                if (zgaVar != null && zgaVar.getTag() == ((ValueAnimator) obj)) {
+                cha chaVar = chatActivityEnterView2.q0;
+                if (chaVar != null && chaVar.getTag() == ((ValueAnimator) obj)) {
                     chatActivityEnterView2.q0.setTag(null);
                     return;
                 }
@@ -245,10 +245,10 @@ public final class v5 extends AnimatorListenerAdapter {
                 ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) obj2;
                 chatActivityEnterView3.W0 = null;
                 chatActivityEnterView3.z4.e();
-                ((mx1) obj).run();
+                ((nx1) obj).run();
                 return;
             case 14:
-                ((nx1) obj).run();
+                ((ox1) obj).run();
                 ((ChatActivityEnterView) obj2).z4.e();
                 return;
             case 15:
@@ -258,14 +258,14 @@ public final class v5 extends AnimatorListenerAdapter {
                     b32Var.U3 = null;
                     b32Var.f3.t = 0.0f;
                     p22Var.setTranslationY(0.0f);
-                    p22Var.u();
+                    p22Var.v();
                     return;
                 }
                 return;
             case 16:
                 boolean z = ChatAttachAlertPhotoLayout.W1;
-                if (((ChatAttachAlertPhotoLayout) ((rjd) obj2).a).D0()) {
-                    ((hf9) obj).setIsVisible(false);
+                if (((ChatAttachAlertPhotoLayout) ((akd) obj2).a).D0()) {
+                    ((kf9) obj).setIsVisible(false);
                     return;
                 }
                 return;
@@ -289,90 +289,90 @@ public final class v5 extends AnimatorListenerAdapter {
                 return;
             case 19:
                 super.onAnimationEnd(animator);
-                ((jj3) obj2).c0.k0 = null;
-                bm.E2((sva) obj);
+                ((kj3) obj2).c0.k0 = null;
+                bm.E2((vva) obj);
                 return;
             case 20:
                 yb3 yb3Var = (yb3) obj;
                 if (yb3Var.getParent() != null) {
                     ((ViewGroup) yb3Var.getParent()).removeView(yb3Var);
                 }
-                ((nm3) obj2).X3 = null;
+                ((om3) obj2).X3 = null;
                 return;
             case 21:
-                hy3 hy3Var = ((ey3) obj2).a;
-                if (hy3Var.k1.getVisibility() == 0) {
-                    hy3Var.k1.setAlpha(1.0f);
-                    hy3Var.k1.setVisibility(4);
+                jy3 jy3Var = ((gy3) obj2).a;
+                if (jy3Var.k1.getVisibility() == 0) {
+                    jy3Var.k1.setAlpha(1.0f);
+                    jy3Var.k1.setVisibility(4);
                 }
-                ((u8d) obj).run();
+                ((d9d) obj).run();
                 return;
             case 22:
-                ag9 ag9Var = (ag9) obj;
-                m54 m54Var = (m54) obj2;
-                if (animator.equals(m54Var.N0)) {
-                    ag9Var.setTranslationY(0.0f);
-                    if (ag9Var == m54Var.E0) {
-                        ag9Var.setPadding(0, 0, 0, m54Var.q2);
-                    } else if (ag9Var == m54Var.Q) {
-                        ag9Var.setPadding(bm.M(5.0f), 0, bm.M(5.0f), m54Var.q2);
-                    } else if (ag9Var == m54Var.i0) {
-                        ag9Var.setPadding(0, m54Var.c1, 0, m54Var.q2);
+                dg9 dg9Var = (dg9) obj;
+                o54 o54Var = (o54) obj2;
+                if (animator.equals(o54Var.N0)) {
+                    dg9Var.setTranslationY(0.0f);
+                    if (dg9Var == o54Var.E0) {
+                        dg9Var.setPadding(0, 0, 0, o54Var.q2);
+                    } else if (dg9Var == o54Var.Q) {
+                        dg9Var.setPadding(bm.M(5.0f), 0, bm.M(5.0f), o54Var.q2);
+                    } else if (dg9Var == o54Var.i0) {
+                        dg9Var.setPadding(0, o54Var.c1, 0, o54Var.q2);
                     }
-                    m54Var.N0 = null;
+                    o54Var.N0 = null;
                     return;
                 }
                 return;
             case 23:
-                ((rp4) obj2).f((dl8) obj);
+                ((tp4) obj2).f((gl8) obj);
                 return;
             case 24:
-                pu4 pu4Var = (pu4) obj2;
-                pu4Var.removeView((gj5) obj);
-                pu4Var.e.clear();
-                pu4Var.a = null;
-                pu4Var.b = false;
+                ru4 ru4Var = (ru4) obj2;
+                ru4Var.removeView((ij5) obj);
+                ru4Var.e.clear();
+                ru4Var.a = null;
+                ru4Var.b = false;
                 return;
             case 25:
-                pu4 pu4Var2 = (pu4) obj2;
+                ru4 ru4Var2 = (ru4) obj2;
                 ArrayList arrayList3 = (ArrayList) obj;
                 for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                    pu4Var2.removeView((View) arrayList3.get(i2));
+                    ru4Var2.removeView((View) arrayList3.get(i2));
                 }
-                pu4Var2.e.clear();
-                pu4Var2.a = null;
-                pu4Var2.b = false;
+                ru4Var2.e.clear();
+                ru4Var2.a = null;
+                ru4Var2.b = false;
                 return;
             case 26:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
                 if (editTextBoldCursor != null) {
                     editTextBoldCursor.setVisibility(4);
                 }
-                ((yx4) ((ln0) obj2).c).h.setVisibility(8);
+                ((ay4) ((ln0) obj2).c).h.setVisibility(8);
                 return;
             case 27:
-                gy4 gy4Var = (gy4) obj2;
-                gy4Var.i1 = null;
-                gy4Var.k1 = null;
-                dy4 dy4Var = (dy4) obj;
-                if (dy4Var != null) {
-                    dy4Var.run();
+                iy4 iy4Var = (iy4) obj2;
+                iy4Var.i1 = null;
+                iy4Var.k1 = null;
+                fy4 fy4Var = (fy4) obj;
+                if (fy4Var != null) {
+                    fy4Var.run();
                     return;
                 }
                 return;
             case 28:
-                py5 py5Var = (py5) obj2;
-                py5Var.removeView((gj5) obj);
-                py5Var.d = null;
-                py5Var.a = null;
-                py5Var.b = false;
+                ry5 ry5Var = (ry5) obj2;
+                ry5Var.removeView((ij5) obj);
+                ry5Var.d = null;
+                ry5Var.a = null;
+                ry5Var.b = false;
                 return;
             default:
-                tz5 tz5Var = (tz5) obj2;
-                tz5Var.removeView((gj5) obj);
-                tz5Var.c = null;
-                tz5Var.e.T1 = null;
-                tz5Var.a = false;
+                vz5 vz5Var = (vz5) obj2;
+                vz5Var.removeView((ij5) obj);
+                vz5Var.c = null;
+                vz5Var.e.T1 = null;
+                vz5Var.a = false;
                 return;
         }
     }

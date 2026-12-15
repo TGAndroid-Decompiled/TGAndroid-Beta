@@ -1,8 +1,12 @@
 package defpackage;
 public final class ir3 {
-    public int a;
+    public final int a;
     public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
+    public final boolean c;
+
+    public ir3(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+    }
 }

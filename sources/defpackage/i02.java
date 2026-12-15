@@ -14,7 +14,7 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public abstract class i02 extends View implements p06 {
+public abstract class i02 extends View implements r06 {
     public final io E;
     public final gn F;
     public final Paint G;
@@ -32,13 +32,13 @@ public abstract class i02 extends View implements p06 {
     public final gn S;
     public final e61 T;
     public boolean U;
-    public final sb4 V;
+    public final ub4 V;
     public boolean W;
     public boolean a;
     public float a0;
     public final gn b;
     public final gn b0;
-    public final rxb c;
+    public final yxb c;
     public final gn c0;
     public int d;
     private final Path d0;
@@ -73,7 +73,7 @@ public abstract class i02 extends View implements p06 {
     public boolean y;
     public final RectF y0;
 
-    public i02(int i, rxb rxbVar, Context context, boolean z) {
+    public i02(int i, yxb yxbVar, Context context, boolean z) {
         super(context);
         f73 f73Var = f73.h;
         this.b = new gn(this, 0L, 260L, f73Var);
@@ -85,7 +85,7 @@ public abstract class i02 extends View implements p06 {
         this.R = new ip2[1];
         this.S = new gn(this, 0L, 420L, f73Var);
         this.T = new e61(this);
-        this.V = new sb4((byte) 1);
+        this.V = new ub4((byte) 1);
         this.b0 = new gn(this, 0L, 420L, f73Var);
         this.c0 = new gn(this, 0L, 500L, f73Var);
         this.d0 = new Path();
@@ -98,7 +98,7 @@ public abstract class i02 extends View implements p06 {
         this.q0 = new gn(1.0f, this, 0L, 320L, f73Var);
         this.y0 = new RectF();
         this.d = i;
-        this.c = rxbVar;
+        this.c = yxbVar;
         this.H = z;
         io ioVar2 = new io(false, false, false);
         this.E = ioVar2;
@@ -164,7 +164,7 @@ public abstract class i02 extends View implements p06 {
         float M = bm.M(18.0f) / 2.0f;
         float M2 = (rectF.left + M) - bm.M(6.0f);
         float M3 = (rectF.top + M) - bm.M(6.0f);
-        canvas.drawCircle(M2, M3, bm.M(2.0f) + M, vxb.ym);
+        canvas.drawCircle(M2, M3, bm.M(2.0f) + M, cyb.ym);
         canvas.drawCircle(M2, M3, M, this.G);
         if (this.J == null) {
             Drawable mutate = getContext().getResources().getDrawable(2131231985).mutate();
@@ -275,7 +275,7 @@ public abstract class i02 extends View implements p06 {
     }
 
     public int getFillColor() {
-        return vxb.u0(vxb.Je, this.c);
+        return cyb.u0(cyb.Je, this.c);
     }
 
     public final void h(boolean z) {
@@ -313,7 +313,7 @@ public abstract class i02 extends View implements p06 {
         boolean z2 = false;
         io ioVar = this.E;
         if (i2 > 0) {
-            ioVar.t(g9b.a1(false, "⭐️".concat(fi6.E(j * Math.max(1, i), ',')), this.R), z, true);
+            ioVar.t(j9b.a1(false, "⭐️".concat(hi6.E(j * Math.max(1, i), ',')), this.R), z, true);
         } else {
             ioVar.t("", z, true);
         }
@@ -334,14 +334,14 @@ public abstract class i02 extends View implements p06 {
     public final void k() {
         int u0;
         boolean z = this.H;
-        rxb rxbVar = this.c;
+        yxb yxbVar = this.c;
         if (z) {
             u0 = -1;
         } else {
-            u0 = vxb.u0(vxb.Je, rxbVar);
+            u0 = cyb.u0(cyb.Je, yxbVar);
         }
-        int u02 = vxb.u0(vxb.Fl, rxbVar);
-        int u03 = vxb.u0(vxb.Nf, rxbVar);
+        int u02 = cyb.u0(cyb.Fl, yxbVar);
+        int u03 = cyb.u0(cyb.Nf, yxbVar);
         if (u0 != this.u0 || u02 != this.v0 || u03 != this.w0) {
             this.u0 = u0;
             this.v0 = u02;
@@ -355,7 +355,7 @@ public abstract class i02 extends View implements p06 {
         boolean z2 = this.H;
         Paint paint = this.G;
         if (z2) {
-            paint.setColor(vxb.u0(vxb.Je, rxbVar));
+            paint.setColor(cyb.u0(cyb.Je, yxbVar));
         } else if (j()) {
             paint.setColor(getFillColor());
         } else {
@@ -412,14 +412,14 @@ public abstract class i02 extends View implements p06 {
     }
 
     public void setEffect(long j) {
-        ky3 ky3Var;
-        TLRPC.TL_availableEffect Z0 = ij7.s1(wkc.t0).Z0(j);
+        my3 my3Var;
+        TLRPC.TL_availableEffect Z0 = lj7.s1(dlc.t0).Z0(j);
         if (Z0 != null) {
-            ky3Var = oy3.g(Z0.emoticon);
+            my3Var = qy3.g(Z0.emoticon);
         } else {
-            ky3Var = null;
+            my3Var = null;
         }
-        setEmoji(ky3Var);
+        setEmoji(my3Var);
     }
 
     public void setEmoji(Drawable drawable) {
@@ -473,7 +473,7 @@ public abstract class i02 extends View implements p06 {
 
     @Override
     public void setScrimHidden(boolean z) {
-        go4.a(this, z);
+        io4.a(this, z);
     }
 
     public void setScrimViewBackgroundColor(int i) {

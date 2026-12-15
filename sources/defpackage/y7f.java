@@ -1,17 +1,6 @@
 package defpackage;
-public final class y7f implements cz7 {
-    public static final y7f a = new Object();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class y7f {
+    public static final java.lang.Object a(defpackage.nx8 r4, defpackage.ah4 r5, defpackage.rz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y7f.a(nx8, ah4, rz2):java.lang.Object");
     }
 }

@@ -27,7 +27,7 @@ public final class uf implements vd {
                     eVar.getParentActivity().startActivityForResult(intent, 500);
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             default:
@@ -35,7 +35,7 @@ public final class uf implements vd {
                     eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
                     return;
                 } catch (Exception e2) {
-                    zf4.g(e2, true);
+                    bg4.g(e2, true);
                     return;
                 }
         }

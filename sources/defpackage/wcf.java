@@ -1,67 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 public abstract class wcf {
-    public static bs4 e(bs4[] bs4VarArr, int i) {
-        int i2;
-        boolean z;
-        int i3;
-        if ((i & 1) == 0) {
-            i2 = 400;
-        } else {
-            i2 = 700;
+    public static long a;
+    public static Method b;
+
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, 127);
         }
-        if ((i & 2) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        bs4 bs4Var = null;
-        int i4 = Integer.MAX_VALUE;
-        for (bs4 bs4Var2 : bs4VarArr) {
-            int abs = Math.abs(bs4Var2.c - i2) << 1;
-            if (bs4Var2.d == z) {
-                i3 = 0;
-            } else {
-                i3 = 1;
-            }
-            int i5 = abs + i3;
-            if (bs4Var == null || i4 > i5) {
-                bs4Var = bs4Var2;
-                i4 = i5;
-            }
-        }
-        return bs4Var;
+        Trace.beginSection(str);
     }
 
-    public abstract Typeface a(Context context, xr4 xr4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, bs4[] bs4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
-    }
-
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = xcf.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return sbc.a();
         }
         try {
-            if (xcf.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
             }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (e instanceof InvocationTargetException) {
+                Throwable cause = e.getCause();
+                if (!(cause instanceof RuntimeException)) {
+                    prb.c(cause);
+                    return false;
+                }
+                throw ((RuntimeException) cause);
+            }
+            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+            return false;
         }
-        c.delete();
-        return typeface;
     }
 }

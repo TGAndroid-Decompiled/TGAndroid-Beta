@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.ComponentName;
 public final class qj2 implements Comparable {
-    public final ota a;
+    public final rta a;
     public final ComponentName b;
 
-    public qj2(ota otaVar, ComponentName componentName) {
-        this.a = otaVar;
+    public qj2(rta rtaVar, ComponentName componentName) {
+        this.a = rtaVar;
         this.b = componentName;
     }
 

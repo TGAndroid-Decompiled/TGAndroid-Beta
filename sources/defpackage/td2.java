@@ -18,9 +18,9 @@ public final class td2 {
     public StaticLayout h;
     public boolean i;
     public int j;
-    public tv9 k;
+    public wv9 k;
     public int l;
-    public lh6 m;
+    public nh6 m;
     public boolean n;
     public final float[] o;
     public final yd2 p;
@@ -29,7 +29,7 @@ public final class td2 {
         this.p = yd2Var;
         ImageReceiver imageReceiver = new ImageReceiver(yd2Var);
         this.b = imageReceiver;
-        this.c = new ad0((rxb) null);
+        this.c = new ad0((yxb) null);
         this.d = new RectF();
         this.e = new e61(yd2Var);
         this.o = new float[8];
@@ -49,12 +49,12 @@ public final class td2 {
         TLRPC.UserProfilePhoto userProfilePhoto;
         int M2 = i - bm.M(22.0f);
         this.j = bm.M(16.0f);
-        StaticLayout X2 = yd2.X2(M2, yd2.he, str);
-        this.f = X2;
-        if (X2 != null) {
-            int M3 = bm.M(4.0f) + yd2.M1(X2);
+        StaticLayout Y2 = yd2.Y2(M2, yd2.he, str);
+        this.f = Y2;
+        if (Y2 != null) {
+            int M3 = bm.M(4.0f) + yd2.M1(Y2);
             M2 -= M3;
-            this.j = ms9.v(6.0f, M3, this.j);
+            this.j = ps9.v(6.0f, M3, this.j);
         }
         int i4 = 0;
         if (tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(!(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null) : !((userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null))) {
@@ -76,21 +76,21 @@ public final class td2 {
             } else {
                 i3 = 0;
             }
-            this.j = ms9.v(21.0f, i3, i5);
+            this.j = ps9.v(21.0f, i3, i5);
         } else {
             imageReceiver.f();
         }
-        SpannableStringBuilder S3 = yd2.S3(charSequence2);
+        SpannableStringBuilder T3 = yd2.T3(charSequence2);
         int i6 = i / 2;
-        if (S3 == null) {
+        if (T3 == null) {
             M = 0;
         } else {
-            M = bm.M(4.0f) + Math.min(i6, (int) Math.ceil(yd2.ie.measureText(S3, 0, S3.length())));
+            M = bm.M(4.0f) + Math.min(i6, (int) Math.ceil(yd2.ie.measureText(T3, 0, T3.length())));
         }
-        StaticLayout X22 = yd2.X2(M2 - M, textPaint, charSequence);
-        this.g = X22;
-        if (X22 != null) {
-            int M4 = bm.M(4.0f) + yd2.M1(X22);
+        StaticLayout Y22 = yd2.Y2(M2 - M, textPaint, charSequence);
+        this.g = Y22;
+        if (Y22 != null) {
+            int M4 = bm.M(4.0f) + yd2.M1(Y22);
             M2 -= M4;
             int i7 = this.j;
             if (this.f == null && !this.i) {
@@ -105,7 +105,7 @@ public final class td2 {
             if (this.p.N6 == null) {
                 M2 = Math.min(i6, M2);
             }
-            staticLayout = yd2.X2(M2, textPaint2, S3);
+            staticLayout = yd2.Y2(M2, textPaint2, T3);
         }
         this.h = staticLayout;
         if (staticLayout != null) {

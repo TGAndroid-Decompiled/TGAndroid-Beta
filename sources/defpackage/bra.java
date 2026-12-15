@@ -1,111 +1,137 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class bra extends zf9 {
+import org.telegram.ui.ActionBar.e;
+public final class bra extends cg9 {
     public final Context c;
-    public final nsa d;
+    public final ArrayList d = new ArrayList();
+    public int e;
+    public final qsa f;
 
-    public bra(nsa nsaVar, Context context) {
-        this.d = nsaVar;
+    public bra(qsa qsaVar, Context context) {
+        this.f = qsaVar;
         this.c = context;
+        E(false);
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        csa[] csaVarArr = this.d.w1;
-        if (csaVarArr[5].a.size() == 0 && !csaVarArr[5].g) {
-            return false;
-        }
+    public final boolean D(eh9 eh9Var) {
         return true;
+    }
+
+    public final void E(boolean z) {
+        qsa qsaVar = this.f;
+        long j = qsaVar.m1;
+        e eVar = qsaVar.y1;
+        if (eVar != null) {
+            if (si3.y(j)) {
+                TLRPC.Chat M0 = lj7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                if (M0 == null || !bf2.V(M0)) {
+                    return;
+                }
+            } else if (lj7.s1(eVar.getCurrentAccount()).X1(Long.valueOf(j)) == null) {
+                return;
+            }
+            li7 L0 = lj7.s1(eVar.getCurrentAccount()).L0(j);
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            int i = 0;
+            if (L0 != null) {
+                ArrayList arrayList2 = L0.b;
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    TLObject tLObject = (TLObject) arrayList2.get(i2);
+                    if ((tLObject instanceof TLRPC.Chat) && bf2.r0((TLRPC.Chat) tLObject)) {
+                        arrayList.add(tLObject);
+                    } else {
+                        arrayList.add(tLObject);
+                    }
+                }
+            }
+            if (!arrayList.isEmpty() && !dlc.h(eVar.getCurrentAccount()).p()) {
+                i = L0.c;
+            }
+            this.e = i;
+            if (z) {
+                f();
+            }
+        }
     }
 
     @Override
     public final int b() {
-        csa[] csaVarArr = this.d.w1;
-        if (csaVarArr[5].a.size() == 0 && !csaVarArr[5].g) {
-            return 1;
-        }
-        return csaVarArr[5].a.size();
-    }
-
-    @Override
-    public final long c(int i) {
-        return i;
+        return this.d.size();
     }
 
     @Override
     public final int d(int i) {
-        csa[] csaVarArr = this.d.w1;
-        if (csaVarArr[5].a.size() == 0 && !csaVarArr[5].g) {
-            return 11;
+        if (this.e > 0 && i == this.d.size() - 1) {
+            return 18;
         }
-        return 12;
+        return 17;
     }
 
     @Override
-    public final void t(bh9 bh9Var, int i) {
-        char c;
-        if (bh9Var.f == 12) {
-            nsa nsaVar = this.d;
-            xa7 xa7Var = (xa7) nsaVar.w1[5].a.get(i);
-            TLRPC.Document F0 = xa7Var.F0();
-            if (F0 != null) {
-                View view = bh9Var.a;
-                if (view instanceof mz2) {
-                    mz2 mz2Var = (mz2) view;
-                    mz2Var.d(xa7Var.k.date, xa7Var, F0);
-                    boolean z = false;
-                    if (nsaVar.F1) {
-                        SparseArray[] sparseArrayArr = nsaVar.c1;
-                        if (xa7.B0(xa7Var.k) == nsaVar.m1) {
-                            c = 0;
-                        } else {
-                            c = 1;
-                        }
-                        if (sparseArrayArr[c].indexOfKey(xa7Var.f1()) >= 0) {
-                            z = true;
-                        }
-                        mz2Var.c(z, !nsaVar.e1);
-                        return;
-                    }
-                    mz2Var.c(false, !nsaVar.e1);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        nsa nsaVar = this.d;
-        rxb rxbVar = nsaVar.I1;
-        Context context = this.c;
-        if (i == 11) {
-            wi H = nsa.H(5, nsaVar.m1, rxbVar, context);
-            H.setLayoutParams(new ng9(-1, -1));
-            return new bh9(H);
-        }
-        mz2 mz2Var = new mz2(rxbVar, context, true);
-        mz2Var.setCanPreviewGif(true);
-        return new bh9(mz2Var);
-    }
-
-    @Override
-    public final void y(bh9 bh9Var) {
-        View view = bh9Var.a;
-        if (view instanceof mz2) {
-            ImageReceiver photoImage = ((mz2) view).getPhotoImage();
-            if (this.d.n0[0].F == 5) {
-                photoImage.u0 = true;
-                photoImage.w0(false);
+    public final void t(eh9 eh9Var, int i) {
+        g49 g49Var;
+        int i2 = eh9Var.f;
+        View view = eh9Var.a;
+        if (i2 == 17) {
+            if (view instanceof g49) {
+                g49Var = (g49) view;
+            } else {
                 return;
             }
-            photoImage.u0 = false;
-            photoImage.x0();
+        } else if (i2 == 18) {
+            if (view instanceof nra) {
+                g49Var = ((nra) view).b;
+            } else {
+                return;
+            }
+        } else {
+            g49Var = null;
         }
+        g49 g49Var2 = g49Var;
+        if (g49Var2 != null) {
+            ArrayList arrayList = this.d;
+            g49Var2.z(arrayList.get(i), null, null, null, false, false);
+            boolean z = true;
+            if (i == arrayList.size() - 1) {
+                z = false;
+            }
+            g49Var2.M = z;
+        }
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        int currentAccount;
+        boolean z = true;
+        qsa qsaVar = this.f;
+        if (i == 18) {
+            e eVar = qsaVar.y1;
+            if (eVar == null) {
+                currentAccount = dlc.t0;
+            } else {
+                currentAccount = eVar.getCurrentAccount();
+            }
+            int i2 = currentAccount;
+            if (qsaVar.m1 <= 0) {
+                z = false;
+            }
+            boolean z2 = z;
+            view = new nra(i2, this.c, z2, qsaVar.I1, new zea(this, (byte) 9));
+        } else {
+            g49 g49Var = new g49(this.c, qsaVar.I1);
+            g49Var.F0 = true;
+            view = g49Var;
+        }
+        view.setLayoutParams(new qg9(-1, -2));
+        return new eh9(view);
     }
 }

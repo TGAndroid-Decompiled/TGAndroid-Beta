@@ -1,37 +1,20 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class tvd {
-    static {
-        tvd.class.getClassLoader();
+public final class tvd extends c4 {
+    public static final Parcelable.Creator<tvd> CREATOR = new zvd((byte) 0);
+    public final int a;
+
+    public tvd(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
-    }
-
-    public static void c(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
-        sb.append("Parcel data not fully consumed, unread size: ");
-        sb.append(dataAvail);
-        throw new BadParcelableException(sb.toString());
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.s(parcel, r);
     }
 }

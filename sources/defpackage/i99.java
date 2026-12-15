@@ -1,3 +1,11 @@
 package defpackage;
-public @interface i99 {
+
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public final class i99 {
+    public om a;
+    public long b;
+    public Bitmap c;
+    public Paint d;
+    public int e;
 }

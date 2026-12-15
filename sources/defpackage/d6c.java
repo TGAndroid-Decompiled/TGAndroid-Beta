@@ -1,35 +1,42 @@
 package defpackage;
-public enum d6c extends t6c {
+public enum d6c extends a7c {
     public d6c() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+        super("CommentEndBang", 49);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        t3c t3cVar = d4cVar.m;
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        z3c z3cVar = k4cVar.n;
         char d = ul1Var.d();
+        z5c z5cVar = a7c.k0;
         if (d != 0) {
-            if (d != '\"') {
-                o4c o4cVar = t6c.a;
+            if (d != '-') {
+                v4c v4cVar = a7c.a;
                 if (d != '>') {
                     if (d != 65535) {
-                        t3cVar.f.append(d);
+                        StringBuilder sb = z3cVar.e;
+                        sb.append("--!");
+                        sb.append(d);
+                        k4cVar.c = z5cVar;
                         return;
                     }
-                    d4cVar.l(this);
-                    d4cVar.j();
-                    d4cVar.c = o4cVar;
+                    k4cVar.l(this);
+                    k4cVar.i();
+                    k4cVar.c = v4cVar;
                     return;
                 }
-                d4cVar.m(this);
-                d4cVar.j();
-                d4cVar.c = o4cVar;
+                k4cVar.i();
+                k4cVar.c = v4cVar;
                 return;
             }
-            d4cVar.c = t6c.w0;
+            z3cVar.e.append("--!");
+            k4cVar.c = a7c.l0;
             return;
         }
-        d4cVar.m(this);
-        t3cVar.f.append((char) 65533);
+        k4cVar.m(this);
+        StringBuilder sb2 = z3cVar.e;
+        sb2.append("--!");
+        sb2.append((char) 65533);
+        k4cVar.c = z5cVar;
     }
 }

@@ -3,19 +3,19 @@ public abstract class qt {
     public static final int a;
 
     static {
-        Object xm9Var;
+        Object an9Var;
         int i;
         try {
             String property = System.getProperty("kotlinx.serialization.json.pool.size");
             property.getClass();
-            xm9Var = fnb.b(property);
+            an9Var = mnb.b(property);
         } catch (Throwable th) {
-            xm9Var = new xm9(th);
+            an9Var = new an9(th);
         }
-        if (xm9Var instanceof xm9) {
-            xm9Var = null;
+        if (an9Var instanceof an9) {
+            an9Var = null;
         }
-        Integer num = (Integer) xm9Var;
+        Integer num = (Integer) an9Var;
         if (num != null) {
             i = num.intValue();
         } else {

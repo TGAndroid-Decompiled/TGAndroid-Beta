@@ -19,18 +19,18 @@ public final class s11 implements DialogInterface.OnCancelListener {
         int i = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.getInstance(wkc.t0).cancelRequest(i, true);
+                ConnectionsManager.getInstance(dlc.t0).cancelRequest(i, true);
                 return;
             default:
-                fi6 D0 = fi6.D0();
+                hi6 D0 = hi6.D0();
                 if (i != 0) {
                     Iterator it = D0.T.entrySet().iterator();
                     while (it.hasNext()) {
-                        bi6 bi6Var = (bi6) ((Map.Entry) it.next()).getValue();
-                        if (bi6Var.c == i) {
-                            ConnectionsManager.getInstance(bi6Var.d).cancelRequest(i, true);
+                        di6 di6Var = (di6) ((Map.Entry) it.next()).getValue();
+                        if (di6Var.c == i) {
+                            ConnectionsManager.getInstance(di6Var.d).cancelRequest(i, true);
                             it.remove();
-                            bi6Var.a();
+                            di6Var.a();
                             return;
                         }
                     }

@@ -1,11 +1,22 @@
 package defpackage;
+public final class yu7 implements ds3, hj2 {
+    public static final yu7 a = new Object();
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class yu7 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    @Override
+    public final boolean a(Throwable th) {
+        return false;
+    }
+
+    @Override
+    public final r16 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override
+    public final void dispose() {
+    }
 }

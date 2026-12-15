@@ -1,277 +1,70 @@
 package defpackage;
-public abstract class ahf {
-    public static int a(byte[] bArr, int i, fs6 fs6Var) {
-        int f = f(bArr, i, fs6Var);
-        int i2 = fs6Var.b;
-        if (i2 >= 0) {
-            if (i2 <= bArr.length - f) {
-                if (i2 == 0) {
-                    fs6Var.d = gae.c;
-                    return f;
-                }
-                fs6Var.d = gae.l(f, i2, bArr);
-                return f + i2;
-            }
-            oad.i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-            return 0;
-        }
-        oad.i("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-        return 0;
+public enum ahf {
+    DEVELOPER_FEATURE_FLAG_UNKNOWN(0),
+    CAF_CAST_BUTTON(1),
+    CAF_EXPANDED_CONTROLLER(2),
+    CAF_MINI_CONTROLLER(3),
+    CAF_CONTAINER_CONTROLLER(4),
+    CAST_CONTEXT(5),
+    IMAGE_CACHE(6),
+    IMAGE_PICKER(7),
+    AD_BREAK_PARSER(8),
+    UI_STYLE(9),
+    HARDWARE_VOLUME_BUTTON(10),
+    NON_CAST_DEVICE_PROVIDER(11),
+    PAUSE_CONTROLLER(12),
+    SEEK_CONTROLLER(13),
+    STREAM_VOLUME(14),
+    UI_MEDIA_CONTROLLER(15),
+    PLAYBACK_RATE_CONTROLLER(16),
+    PRECACHE(17),
+    INSTRUCTIONS_VIEW(18),
+    OPTION_SUSPEND_SESSIONS_WHEN_BACKGROUNDED(19),
+    OPTION_STOP_RECEIVER_APPLICATION_WHEN_ENDING_SESSION(20),
+    OPTION_DISABLE_DISCOVERY_AUTOSTART(21),
+    OPTION_DISABLE_ANALYTICS_LOGGING(22),
+    OPTION_PHYSICAL_VOLUME_BUTTONS_WILL_CONTROL_DEVICE_VOLUME(23),
+    CAF_EXPANDED_CONTROLLER_HIDE_STREAM_POSITION_CONTROLS_FOR_LIVE_CONTENT(24),
+    CAF_EXPANDED_CONTROLLER_WITH_LIVE_CONTENT(25),
+    REMOTE_MEDIA_CLIENT_LOAD_MEDIA_WITH_OPTIONS(26),
+    REMOTE_MEDIA_CLIENT_QUEUE_LOAD_ITEMS_WITH_OPTIONS(27),
+    REMOTE_MEDIA_CLIENT_LOAD_MEDIA_WITH_LOAD_REQUEST_DATA(28),
+    LAUNCH_OPTION_ANDROID_RECEIVER_COMPATIBLE(29),
+    CAST_CONTEXT_SET_LAUNCH_CREDENTIALS_DATA(30),
+    START_DISCOVERY_AFTER_FIRST_TAP_ON_CAST_BUTTON(31),
+    CAST_UNAVAILABLE_BUTTON_VISIBLE(32),
+    CAST_DEFAULT_MEDIA_ROUTER_DIALOG(33),
+    CAST_CUSTOM_MEDIA_ROUTER_DIALOG(34),
+    CAST_OUTPUT_SWITCHER_ENABLED(35),
+    CAST_TRANSFER_TO_LOCAL_ENABLED(36),
+    CAST_BUTTON_IS_TRIGGERED_DEFAULT_CAST_DIALOG_FALSE(37),
+    CAST_BUTTON_DELEGATE(38),
+    CAST_BUTTON_DELEGATE_PRESENT_LNA_PERMISSION_CUSTOM_DIALOG(39),
+    CAST_BUTTON_DELEGATE_PRESENT_CAST_STATE_CUSTOM_DIALOG(40),
+    CAST_TRANSFER_TO_LOCAL_USED(41),
+    MEDIA_REQUEST_ITEM_MAP_HLS_SEGMENT_FORMAT_TO_STRING(42),
+    MEDIA_REQUEST_ITEM_MAP_HLS_SEGMENT_FORMAT_STRING_TO_ENUM(43),
+    HLS_SEGMENT_MAP_HLS_SEGMENT_FORMAT_TO_STRING(44),
+    HLS_SEGMENT_MAP_HLS_SEGMENT_FORMAT_STRING_TO_ENUM(45),
+    HLS_VIDEO_SEGMENT_MAP_HLS_VIDEO_SEGMENT_FORMAT_TO_STRING(46),
+    HLS_VIDEO_SEGMENT_MAP_HLS_VIDEO_SEGMENT_FORMAT_STRING_TO_ENUM(47),
+    CAST_SLIDER_SET_AD_BLOCK_POSITIONS(48),
+    CAF_NOTIFICATION_SERVICE(49),
+    HARDWARE_VOLUME_BUTTON_PRESS(50),
+    CAST_SDK_DEFAULT_DEVICE_DIALOG(51),
+    CAST_SDK_CUSTOM_DEVICE_DIALOG(52),
+    PERSISTENT_CAST_BUTTON_DISCOVERY_DISABLED_WITH_CONFLICT_TYPES(53),
+    CAST_DEVICE_DIALOG_FACTORY_INSTANTIATED(54),
+    CAF_MEDIA_NOTIFICATION_PROXY(55);
+    
+    public final byte a;
+
+    ahf(int i) {
+        this.a = i;
     }
 
-    public static int b(byte[] bArr, int i) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
-
-    public static int c(hqe hqeVar, int i, byte[] bArr, int i2, int i3, hie hieVar, fs6 fs6Var) {
-        jhe zze = hqeVar.zze();
-        hqe hqeVar2 = hqeVar;
-        byte[] bArr2 = bArr;
-        int i4 = i3;
-        fs6 fs6Var2 = fs6Var;
-        int k = k(zze, hqeVar2, bArr2, i2, i4, fs6Var2);
-        hqeVar2.zzf(zze);
-        fs6Var2.d = zze;
-        hieVar.add(zze);
-        while (k < i4) {
-            fs6 fs6Var3 = fs6Var2;
-            int i5 = i4;
-            int f = f(bArr2, k, fs6Var3);
-            if (i != fs6Var3.b) {
-                break;
-            }
-            byte[] bArr3 = bArr2;
-            hqe hqeVar3 = hqeVar2;
-            jhe zze2 = hqeVar3.zze();
-            k = k(zze2, hqeVar3, bArr3, f, i5, fs6Var3);
-            hqeVar2 = hqeVar3;
-            bArr2 = bArr3;
-            i4 = i5;
-            fs6Var2 = fs6Var3;
-            hqeVar2.zzf(zze2);
-            fs6Var2.d = zze2;
-            hieVar.add(zze2);
-        }
-        return k;
-    }
-
-    public static int d(byte[] bArr, int i, hie hieVar, fs6 fs6Var) {
-        ohe oheVar = (ohe) hieVar;
-        int f = f(bArr, i, fs6Var);
-        int i2 = fs6Var.b + f;
-        while (f < i2) {
-            f = f(bArr, f, fs6Var);
-            oheVar.j(fs6Var.b);
-        }
-        if (f == i2) {
-            return f;
-        }
-        oad.i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-        return 0;
-    }
-
-    public static int e(int i, byte[] bArr, int i2, int i3, ote oteVar, fs6 fs6Var) {
-        if ((i >>> 3) != 0) {
-            int i4 = i & 7;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            if (i4 == 5) {
-                                oteVar.c(i, Integer.valueOf(b(bArr, i2)));
-                                return i2 + 4;
-                            }
-                            oad.i("Protocol message contained an invalid tag (zero).");
-                            return 0;
-                        }
-                        int i5 = (i & (-8)) | 4;
-                        ote b = ote.b();
-                        int i6 = fs6Var.c + 1;
-                        fs6Var.c = i6;
-                        if (i6 < 100) {
-                            int i7 = 0;
-                            while (true) {
-                                if (i2 >= i3) {
-                                    break;
-                                }
-                                int f = f(bArr, i2, fs6Var);
-                                int i8 = fs6Var.b;
-                                if (i8 == i5) {
-                                    i7 = i8;
-                                    i2 = f;
-                                    break;
-                                }
-                                i2 = e(i8, bArr, f, i3, b, fs6Var);
-                                i7 = i8;
-                            }
-                            fs6Var.c--;
-                            if (i2 <= i3 && i7 == i5) {
-                                oteVar.c(i, b);
-                                return i2;
-                            }
-                            oad.i("Failed to parse the message.");
-                            return 0;
-                        }
-                        oad.i("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-                        return 0;
-                    }
-                    int f2 = f(bArr, i2, fs6Var);
-                    int i9 = fs6Var.b;
-                    if (i9 >= 0) {
-                        if (i9 <= bArr.length - f2) {
-                            if (i9 == 0) {
-                                oteVar.c(i, gae.c);
-                            } else {
-                                oteVar.c(i, gae.l(f2, i9, bArr));
-                            }
-                            return f2 + i9;
-                        }
-                        oad.i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-                        return 0;
-                    }
-                    oad.i("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-                    return 0;
-                }
-                oteVar.c(i, Long.valueOf(l(i2, bArr)));
-                return i2 + 8;
-            }
-            int i10 = i(bArr, i2, fs6Var);
-            oteVar.c(i, Long.valueOf(fs6Var.a));
-            return i10;
-        }
-        oad.i("Protocol message contained an invalid tag (zero).");
-        return 0;
-    }
-
-    public static int f(byte[] bArr, int i, fs6 fs6Var) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b >= 0) {
-            fs6Var.b = b;
-            return i2;
-        }
-        return g(b, bArr, i2, fs6Var);
-    }
-
-    public static int g(int i, byte[] bArr, int i2, fs6 fs6Var) {
-        byte b = bArr[i2];
-        int i3 = i2 + 1;
-        int i4 = i & 127;
-        if (b >= 0) {
-            fs6Var.b = i4 | (b << 7);
-            return i3;
-        }
-        int i5 = i4 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i3];
-        if (b2 >= 0) {
-            fs6Var.b = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            fs6Var.b = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            fs6Var.b = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] < 0) {
-                i10 = i12;
-            } else {
-                fs6Var.b = i11;
-                return i12;
-            }
-        }
-    }
-
-    public static int h(int i, byte[] bArr, int i2, int i3, hie hieVar, fs6 fs6Var) {
-        ohe oheVar = (ohe) hieVar;
-        int f = f(bArr, i2, fs6Var);
-        oheVar.j(fs6Var.b);
-        while (f < i3) {
-            int f2 = f(bArr, f, fs6Var);
-            if (i != fs6Var.b) {
-                break;
-            }
-            f = f(bArr, f2, fs6Var);
-            oheVar.j(fs6Var.b);
-        }
-        return f;
-    }
-
-    public static int i(byte[] bArr, int i, fs6 fs6Var) {
-        byte b;
-        long j = bArr[i];
-        int i2 = i + 1;
-        if (j >= 0) {
-            fs6Var.a = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b2 = bArr[i2];
-        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b2 < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (b & Byte.MAX_VALUE) << i4;
-            b2 = bArr[i3];
-            i3 = i5;
-        }
-        fs6Var.a = j2;
-        return i3;
-    }
-
-    public static int j(Object obj, hqe hqeVar, byte[] bArr, int i, int i2, int i3, fs6 fs6Var) {
-        roe roeVar = (roe) hqeVar;
-        int i4 = fs6Var.c + 1;
-        fs6Var.c = i4;
-        if (i4 < 100) {
-            int o = roeVar.o(obj, bArr, i, i2, i3, fs6Var);
-            fs6Var.c--;
-            fs6Var.d = obj;
-            return o;
-        }
-        oad.i("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-        return 0;
-    }
-
-    public static int k(Object obj, hqe hqeVar, byte[] bArr, int i, int i2, fs6 fs6Var) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = g(i4, bArr, i3, fs6Var);
-            i4 = fs6Var.b;
-        }
-        int i5 = i3;
-        if (i4 >= 0 && i4 <= i2 - i5) {
-            int i6 = fs6Var.c + 1;
-            fs6Var.c = i6;
-            if (i6 < 100) {
-                int i7 = i5 + i4;
-                hqeVar.a(obj, bArr, i5, i7, fs6Var);
-                fs6Var.c--;
-                fs6Var.d = obj;
-                return i7;
-            }
-            oad.i("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
-        }
-        oad.i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-        return 0;
-    }
-
-    public static long l(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    @Override
+    public final String toString() {
+        return Integer.toString(this.a);
     }
 }

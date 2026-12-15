@@ -1,27 +1,3 @@
 package defpackage;
-
-import android.os.Build;
-import android.os.Bundle;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
-public final class lw5 extends InputConnectionWrapper {
-    public final nw5 a;
-
-    public lw5(InputConnection inputConnection, nw5 nw5Var) {
-        super(inputConnection, false);
-        this.a = nw5Var;
-    }
-
-    @Override
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        ul4 ul4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            ul4Var = new ul4(new ow5(inputContentInfo), (byte) 10);
-        }
-        if (this.a.d(ul4Var, i, bundle)) {
-            return true;
-        }
-        return super.commitContent(inputContentInfo, i, bundle);
-    }
+public interface lw5 {
 }

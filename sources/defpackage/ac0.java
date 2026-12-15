@@ -12,11 +12,11 @@ public final class ac0 {
                 this.a = z;
                 return;
             } else {
-                oad.f("Null osCodeName");
+                xad.f("Null osCodeName");
                 throw null;
             }
         }
-        oad.f("Null osRelease");
+        xad.f("Null osRelease");
         throw null;
     }
 

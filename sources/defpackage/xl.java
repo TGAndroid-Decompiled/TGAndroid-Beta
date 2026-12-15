@@ -23,7 +23,7 @@ public final class xl extends LinkMovementMethod {
                     }
                     return onTouchEvent;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return false;
                 }
             case 1:
@@ -34,14 +34,14 @@ public final class xl extends LinkMovementMethod {
                     }
                     return onTouchEvent2;
                 } catch (Exception e2) {
-                    zf4.g(e2, true);
+                    bg4.g(e2, true);
                     return false;
                 }
             case 2:
                 try {
                     return super.onTouchEvent(textView, spannable, motionEvent);
                 } catch (Exception e3) {
-                    zf4.g(e3, true);
+                    bg4.g(e3, true);
                     return false;
                 }
             default:
@@ -52,7 +52,7 @@ public final class xl extends LinkMovementMethod {
                     }
                     return onTouchEvent3;
                 } catch (Exception e4) {
-                    zf4.g(e4, true);
+                    bg4.g(e4, true);
                     return false;
                 }
         }

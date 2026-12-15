@@ -15,15 +15,15 @@ public abstract class em0 {
     public static final Matrix e = new Matrix();
     public static int f;
 
-    public static void a(fp5 fp5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
-        b(fp5Var, canvas, rectF, view, viewGroup, 255);
+    public static void a(hp5 hp5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(hp5Var, canvas, rectF, view, viewGroup, 255);
     }
 
-    public static void b(fp5 fp5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+    public static void b(hp5 hp5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
         boolean z;
-        if (i > 0 && fp5Var != null) {
+        if (i > 0 && hp5Var != null) {
             RectF rectF2 = c;
-            if (ysc.c(view, viewGroup, rectF2)) {
+            if (gtc.c(view, viewGroup, rectF2)) {
                 float f2 = rectF2.left;
                 float f3 = rectF2.top;
                 RectF rectF3 = b;
@@ -45,7 +45,7 @@ public abstract class em0 {
                 if (z2) {
                     canvas.saveLayerAlpha(rectF3, i);
                 }
-                fp5Var.e(canvas, rectF3);
+                hp5Var.e(canvas, rectF3);
                 if (z2) {
                     canvas.restore();
                 }
@@ -97,13 +97,13 @@ public abstract class em0 {
         }
     }
 
-    public static void d(f55 f55Var, View view) {
+    public static void d(h55 h55Var, View view) {
         Bitmap bitmap;
-        if (f55Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = f55Var.f) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
+        if (h55Var != null && view != null && view.getWidth() != 0 && view.getHeight() != 0 && (bitmap = h55Var.f) != null && !bitmap.isRecycled() && bitmap.getWidth() != 0 && bitmap.getHeight() != 0) {
             Matrix matrix = a;
             matrix.reset();
             matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
-            f55Var.d(matrix);
+            h55Var.d(matrix);
         }
     }
 

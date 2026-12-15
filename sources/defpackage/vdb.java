@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.StickersActivity;
-public final class vdb implements omc, pmc {
-    public final StickersActivity a;
+public final class vdb implements Runnable {
+    public final byte a;
+    public final StickersActivity b;
 
-    @Override
-    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (zhcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.s0((kdb) view);
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    public vdb(StickersActivity stickersActivity, byte b) {
+        this.a = b;
+        this.b = stickersActivity;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.m0((zhc) obj, (View) obj2);
+    public final void run() {
+        byte b = this.a;
+        StickersActivity stickersActivity = this.b;
+        switch (b) {
+            case 0:
+                stickersActivity.q0();
+                return;
+            default:
+                stickersActivity.n--;
+                return;
+        }
     }
 }

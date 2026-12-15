@@ -1,41 +1,51 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class rh5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final uh5 b;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public abstract class rh5 extends vy0 {
+    public nsc h1;
+    public ph5 i1;
+    public LinearLayout j1;
+    public TextView[] k1;
+    public float l1;
+    public int m1;
 
-    public rh5(uh5 uh5Var, byte b) {
-        this.a = b;
-        this.b = uh5Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        byte b = this.a;
-        uh5 uh5Var = this.b;
-        switch (b) {
-            case 0:
-                uh5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uh5Var.invalidate();
-                return;
-            default:
-                uh5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uh5Var.c = floatValue;
-                sf5 sf5Var = uh5Var.k0;
-                sf5Var.q3.setAlpha(1.0f - floatValue);
-                me5 me5Var = sf5Var.D1;
-                if (me5Var.getTag() != null) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                me5Var.setAlpha((1.0f - sf5Var.P3.c) * f);
-                sf5Var.t1(sf5Var.o2);
-                uh5Var.j();
-                return;
+    public final void y0() {
+        TextView textView;
+        TextView[] textViewArr = this.k1;
+        int i = this.m1;
+        TextView textView2 = textViewArr[i];
+        if (i < textViewArr.length - 1) {
+            textView = textViewArr[i + 1];
+        } else {
+            textView = null;
         }
+        this.b.getMeasuredWidth();
+        float measuredWidth = (textView2.getMeasuredWidth() / 2) + textView2.getLeft();
+        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
+        if (textView != null) {
+            measuredWidth2 -= (((textView.getMeasuredWidth() / 2) + textView.getLeft()) - measuredWidth) * this.l1;
+        }
+        for (int i2 = 0; i2 < textViewArr.length; i2++) {
+            int i3 = this.m1;
+            float f = 0.9f;
+            float f2 = 0.7f;
+            if (i2 >= i3 && i2 <= i3 + 1) {
+                float f3 = this.l1;
+                float f4 = 0.3f * f3;
+                if (i2 == i3) {
+                    f2 = 1.0f - f4;
+                    f = 1.0f - (f3 * 0.1f);
+                } else {
+                    f2 = 0.7f + f4;
+                    f = 0.9f + (f3 * 0.1f);
+                }
+            }
+            textViewArr[i2].setAlpha(f2);
+            textViewArr[i2].setScaleX(f);
+            textViewArr[i2].setScaleY(f);
+        }
+        this.j1.setTranslationX(measuredWidth2);
+        this.i1.invalidate();
     }
 }

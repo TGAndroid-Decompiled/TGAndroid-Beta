@@ -1,6 +1,9 @@
 package defpackage;
 public abstract class qif {
-    public static int a(int i) {
-        return (i >>> 1) ^ (-(i & 1));
+    public static boolean a(byte b) {
+        if (b > -65) {
+            return true;
+        }
+        return false;
     }
 }

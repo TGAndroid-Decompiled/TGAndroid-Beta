@@ -87,7 +87,7 @@ public final class oz0 {
         Paint paint2 = this.l;
         if (z) {
             paint2.setColor(0);
-            paint2.setShadowLayer(bm.M(30.0f), 0.0f, bm.M(10.0f), vxb.p1(f2 * i * 1.0f, 536870912));
+            paint2.setShadowLayer(bm.M(30.0f), 0.0f, bm.M(10.0f), cyb.p1(f2 * i * 1.0f, 536870912));
             canvas.drawRoundRect(rectF, X1, X1, paint2);
             paint.setAlpha((int) (i * 255.0f));
             canvas.drawRoundRect(rectF, X1, X1, paint);
@@ -98,7 +98,7 @@ public final class oz0 {
         this.n.addRoundRect(rectF, X1, X1, Path.Direction.CW);
         canvas.save();
         paint2.setColor(0);
-        paint2.setShadowLayer(bm.M(30.0f), 0.0f, bm.M(10.0f), vxb.p1(i * f2 * 1.0f, 536870912));
+        paint2.setShadowLayer(bm.M(30.0f), 0.0f, bm.M(10.0f), cyb.p1(i * f2 * 1.0f, 536870912));
         canvas.drawPath(this.n, paint2);
         canvas.clipPath(this.n);
         float f5 = i * 255.0f * f2;

@@ -28,7 +28,7 @@ public final class q63 implements ValueAnimator.AnimatorUpdateListener {
         w63 w63Var = this.b;
         switch (b) {
             case 0:
-                float z = go4.z(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                float z = io4.z(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
                 float f4 = fArr[0];
                 float f5 = z / f4;
                 fArr[0] = f4 * f5;

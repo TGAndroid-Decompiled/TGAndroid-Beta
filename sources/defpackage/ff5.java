@@ -1,102 +1,78 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import org.telegram.ui.LaunchActivity;
-public final class ff5 extends Dialog {
-    public final ls1 a;
-    public final wb b;
-    public Bitmap c;
-    public Paint d;
-    public BitmapShader e;
-    public final Matrix f;
-    public float h;
-    public ValueAnimator n;
-    public boolean r;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class ff5 implements hu5 {
+    public float a;
+    public TLRPC.FileLocation b;
+    public TLRPC.FileLocation c;
+    public st5 d;
+    public final long e;
+    public final uf5 f;
 
-    public ff5(LaunchActivity launchActivity, wb wbVar) {
-        super(launchActivity, 2131755352);
-        this.f = new Matrix();
-        this.b = wbVar;
-        wbVar.setVisibility(4);
-        bm.m2(new j85(this, wbVar, (byte) 7), 14.0f);
-        ls1 ls1Var = new ls1(this, launchActivity, wbVar);
-        this.a = ls1Var;
-        ls1Var.setOnClickListener(new vh3(this, (byte) 29));
-    }
-
-    public final void a(float f, ef5 ef5Var) {
-        ValueAnimator valueAnimator = this.n;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.n = null;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
-        this.n = ofFloat;
-        ofFloat.addUpdateListener(new kd4(this, (byte) 15));
-        this.n.addListener(new jo4(this, f, ef5Var, (byte) 1));
-        this.n.setDuration(420L);
-        this.n.setInterpolator(f73.h);
-        this.n.start();
-    }
-
-    public final void b() {
-        super.dismiss();
+    public ff5(uf5 uf5Var, long j) {
+        this.f = uf5Var;
+        this.e = j;
     }
 
     @Override
-    public final void dismiss() {
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        a(0.0f, new ef5(this, (byte) 0));
-        try {
-            WindowManager.LayoutParams attributes = getWindow().getAttributes();
-            attributes.flags |= 16;
-            getWindow().setAttributes(attributes);
-        } catch (Exception e) {
-            zf4.g(e, true);
+    public final void J(float f) {
+        this.f.h1.O(this.d, f);
+        a(f);
+    }
+
+    @Override
+    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        bm.f3(new nj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
+    }
+
+    public final void a(float f) {
+        this.a = f;
+        df5 df5Var = this.f.F1;
+        if (df5Var != null) {
+            for (int i = 0; i < df5Var.getChildCount(); i++) {
+                View childAt = df5Var.getChildAt(i);
+                if (childAt instanceof ji5) {
+                    ji5 ji5Var = (ji5) childAt;
+                    if (ji5Var.c()) {
+                        fi5 fi5Var = ji5Var.y;
+                        fi5Var.setProgress(f);
+                        if (f < 1.0f) {
+                            bm.W3(fi5Var, true, 1.0f, true, true);
+                        } else {
+                            bm.W3(fi5Var, false, 1.0f, true, true);
+                        }
+                    }
+                }
+            }
         }
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.softInputMode = 48;
-        attributes.flags = (-2013069056) | i;
-        boolean z = o21.a;
-        attributes.flags = i | (-2013060864);
-        bm.i2();
-        attributes.flags |= 1152;
-        if (Build.VERSION.SDK_INT >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
+    public final boolean e() {
+        return true;
     }
 
     @Override
-    public final void show() {
-        super.show();
-        a(1.0f, null);
-        bm.g3(new ef5(this, (byte) 1), 16L);
+    public final yl8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void U() {
+    }
+
+    @Override
+    public final void P(boolean z, boolean z2) {
     }
 }

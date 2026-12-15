@@ -1,4 +1,3 @@
 package defpackage;
-public interface stf {
-    void a(oy oyVar);
+public abstract class stf {
 }

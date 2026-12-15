@@ -9,8 +9,8 @@ public final class ak {
     public final int g;
     public final int h;
 
-    public ak(defpackage.rxb r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ak.<init>(rxb):void");
+    public ak(defpackage.yxb r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ak.<init>(yxb):void");
     }
 
     public ak(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {

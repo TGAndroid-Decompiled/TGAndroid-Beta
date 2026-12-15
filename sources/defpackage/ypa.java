@@ -1,40 +1,34 @@
 package defpackage;
 
-import android.graphics.Point;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ypa implements rf9 {
-    public final npa a;
-    public final nsa b;
+public final class ypa implements fj5 {
+    public final qsa a;
 
-    public ypa(nsa nsaVar, npa npaVar) {
-        this.b = nsaVar;
-        this.a = npaVar;
+    public ypa(qsa qsaVar) {
+        this.a = qsaVar;
     }
 
     @Override
-    public final void e() {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
-            }
+    public final void a(gj5 gj5Var, long j) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", j);
+        bundle.putBoolean("just_created_chat", true);
+        gj5Var.presentFragment(new gw1(bundle), true);
+        dra draVar = this.a.S;
+        e eVar = draVar.r.y1;
+        if (draVar.n != 0) {
+            eVar.getConnectionsManager().cancelRequest(draVar.n, true);
+            draVar.n = 0;
         }
-    }
-
-    @Override
-    public final boolean mo23g(float r17, float r18, int r19, android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ypa.mo23g(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void h(float f) {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
-            }
+        draVar.d.clear();
+        draVar.e = false;
+        draVar.h = false;
+        draVar.E(0L);
+        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(draVar.F()));
+        if (X1 != null) {
+            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
         }
     }
 }

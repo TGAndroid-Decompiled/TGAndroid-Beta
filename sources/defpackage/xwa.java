@@ -1,259 +1,196 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RLottieNative;
-public final class xwa extends za9 {
-    public int c1;
-    public int d1;
-    public int e1;
-    public Bitmap f1;
-    public final RLottieNative[] g1;
-    public final int[] h1;
-    public final int[] i1;
-    public final RLottieNative[] j1;
-    public final int[] k1;
-    public final int[] l1;
-    public boolean m1;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class xwa extends zm9 implements gw4 {
+    public Object b;
+    public Iterator c;
+    public int d;
+    public int e;
+    public byte f;
+    public Object h;
+    public final Iterator n;
 
-    public xwa(String str, int i, int i2) {
-        super(str, i, i2);
-        this.g1 = new RLottieNative[5];
-        this.h1 = new int[5];
-        this.i1 = new int[5];
-        this.j1 = new RLottieNative[3];
-        this.k1 = new int[3];
-        this.l1 = new int[3];
-    }
-
-    public static int T(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        if (i == 1) {
-            return 2;
-        }
-        if (i != 2) {
-            return 4;
-        }
-        return 3;
-    }
-
-    public final void S(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            RLottieNative[] rLottieNativeArr = this.g1;
-            if (i2 >= rLottieNativeArr.length) {
-                break;
-            }
-            RLottieNative rLottieNative = rLottieNativeArr[i2];
-            if (rLottieNative != null) {
-                if (z && rLottieNative == this.n0) {
-                    this.n0 = null;
-                }
-                this.g1[i2].d();
-                this.g1[i2] = null;
-            }
-            i2++;
-        }
-        while (true) {
-            RLottieNative[] rLottieNativeArr2 = this.j1;
-            if (i < rLottieNativeArr2.length) {
-                RLottieNative rLottieNative2 = rLottieNativeArr2[i];
-                if (rLottieNative2 != null) {
-                    if (z && rLottieNative2 == this.V0) {
-                        this.V0 = null;
-                    }
-                    this.j1[i].d();
-                    this.j1[i] = null;
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
+    public xwa(Iterator it, qz2 qz2Var) {
+        super(2, qz2Var);
+        this.n = it;
     }
 
     @Override
-    public final int e() {
-        if (this.m0) {
-            return 3;
-        }
-        if (this.n0 == null || (this.K == 2 && this.V0 == null)) {
-            return 2;
-        }
-        return 1;
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        xwa xwaVar = new xwa(this.n, qz2Var);
+        xwaVar.h = obj;
+        return xwaVar;
     }
 
     @Override
-    public final void l() {
-        if (this.W) {
-            i();
-            if (this.Q == null) {
-                S(false);
-            }
-        }
-        if (this.n0 == null && this.V0 == null) {
-            A();
-            return;
-        }
-        this.U = true;
-        if (!r()) {
-            stop();
-        }
-        E();
+    public final Object invoke(Object obj, Object obj2) {
+        return ((xwa) create((gha) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     @Override
-    public final int x(Bitmap bitmap, boolean z) {
-        Runnable runnable;
-        boolean z2;
-        if (this.f1 == null) {
-            try {
-                this.f1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
-            } catch (Throwable th) {
-                zf4.g(th, true);
-                return 2;
-            }
-        }
-        int i = -1;
-        if (this.K == 1) {
-            int i2 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr = this.g1;
-                if (i2 >= rLottieNativeArr.length) {
-                    break;
-                }
-                RLottieNative rLottieNative = rLottieNativeArr[i2];
-                int i3 = this.i1[i2];
-                Bitmap bitmap2 = this.f1;
-                if (i2 == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                i = rLottieNative.c(i3, bitmap2, z2);
-                if (i2 != 0) {
-                    int[] iArr = this.i1;
-                    int i4 = iArr[i2] + 1;
-                    if (i4 < this.h1[i2]) {
-                        iArr[i2] = i4;
-                    } else if (i2 != 4) {
-                        iArr[i2] = 0;
-                        this.O = false;
-                        if (this.V0 != null) {
-                            this.K = (byte) 2;
-                        }
-                    }
-                }
-                i2++;
-            }
-        } else {
-            if (this.Y0) {
-                int i5 = 0;
-                while (true) {
-                    int[] iArr2 = this.l1;
-                    if (i5 >= iArr2.length) {
-                        break;
-                    }
-                    iArr2[i5] = this.k1[i5] - 1;
-                    i5++;
-                }
-            }
-            if (this.m1) {
-                int[] iArr3 = this.i1;
-                int i6 = iArr3[0] + 1;
-                if (i6 < this.h1[0]) {
-                    iArr3[0] = i6;
-                } else {
-                    iArr3[0] = -1;
-                }
-            }
-            this.g1[0].c(Math.max(this.i1[0], 0), this.f1, true);
-            int i7 = 0;
-            while (true) {
-                RLottieNative[] rLottieNativeArr2 = this.j1;
-                if (i7 >= rLottieNativeArr2.length) {
-                    break;
-                }
-                RLottieNative rLottieNative2 = rLottieNativeArr2[i7];
-                int i8 = this.l1[i7];
-                if (i8 < 0) {
-                    i8 = this.k1[i7] - 1;
-                }
-                rLottieNative2.c(i8, this.f1, false);
-                if (!this.O) {
-                    int[] iArr4 = this.l1;
-                    int i9 = iArr4[i7] + 1;
-                    if (i9 < this.k1[i7]) {
-                        iArr4[i7] = i9;
-                    } else {
-                        iArr4[i7] = -1;
-                    }
-                }
-                i7++;
-            }
-            int c = this.g1[4].c(this.i1[4], this.f1, false);
-            int[] iArr5 = this.i1;
-            int i10 = iArr5[4] + 1;
-            if (i10 < this.h1[4]) {
-                iArr5[4] = i10;
-            }
-            int[] iArr6 = this.l1;
-            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
-                this.O = true;
-                this.N++;
-            }
-            int i11 = this.c1;
-            int i12 = this.e1;
-            if (i11 == i12 && i12 == this.d1) {
-                if (this.l1[0] == this.k1[0] - 100) {
-                    this.m1 = true;
-                    if (i11 == 5) {
-                        WeakReference weakReference = this.I;
-                        if (weakReference == null) {
-                            runnable = null;
+    public final Object invokeSuspend(Object obj) {
+        byte b;
+        int i;
+        int i2;
+        ArrayList arrayList;
+        Iterator it;
+        int i3;
+        int i4;
+        int i5;
+        qv9 qv9Var;
+        Object[] array;
+        gha ghaVar = (gha) this.h;
+        byte b2 = this.f;
+        boolean z = true;
+        m03 m03Var = m03.a;
+        if (b2 != 0) {
+            if (b2 != 1) {
+                if (b2 != 2) {
+                    if (b2 != 3) {
+                        if (b2 != 4) {
+                            if (b2 == 5) {
+                                qv9 qv9Var2 = (qv9) this.b;
+                            } else {
+                                prb.b("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
                         } else {
-                            runnable = (Runnable) weakReference.get();
+                            i4 = this.e;
+                            i5 = this.d;
+                            qv9Var = (qv9) this.b;
+                            a9f.b(obj);
+                            qv9Var.i();
                         }
-                        if (runnable != null) {
-                            bm.f3(runnable);
+                    } else {
+                        i4 = this.e;
+                        int i6 = this.d;
+                        Iterator it2 = this.c;
+                        qv9 qv9Var3 = (qv9) this.b;
+                        a9f.b(obj);
+                        qv9Var3.i();
+                        while (true) {
+                            int i7 = qv9Var3.b;
+                            Object[] objArr = qv9Var3.a;
+                            if (it2.hasNext()) {
+                                Object next = it2.next();
+                                boolean z2 = z;
+                                if (qv9Var3.h() != i7) {
+                                    int i8 = qv9Var3.c;
+                                    int i9 = qv9Var3.d;
+                                    objArr[(i8 + i9) % i7] = next;
+                                    qv9Var3.d = i9 + 1;
+                                    if (qv9Var3.h() == i7) {
+                                        if (qv9Var3.d < 20) {
+                                            int i10 = i7 + (i7 >> 1) + 1;
+                                            if (i10 > 20) {
+                                                i10 = 20;
+                                            }
+                                            if (qv9Var3.c == 0) {
+                                                array = Arrays.copyOf(objArr, i10);
+                                            } else {
+                                                array = qv9Var3.toArray(new Object[i10]);
+                                            }
+                                            qv9Var3 = new qv9(qv9Var3.d, array);
+                                        } else {
+                                            ArrayList arrayList2 = new ArrayList(qv9Var3);
+                                            this.h = ghaVar;
+                                            this.b = qv9Var3;
+                                            this.c = it2;
+                                            this.d = i6;
+                                            this.e = i4;
+                                            this.f = (byte) 3;
+                                            ghaVar.c(arrayList2, this);
+                                            return m03Var;
+                                        }
+                                    }
+                                    z = z2;
+                                } else {
+                                    prb.b("ring buffer is full");
+                                    return null;
+                                }
+                            } else {
+                                i5 = i6;
+                                qv9Var = qv9Var3;
+                                break;
+                            }
                         }
                     }
+                    if (qv9Var.d > 20) {
+                        ArrayList arrayList3 = new ArrayList(qv9Var);
+                        this.h = ghaVar;
+                        this.b = qv9Var;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 4;
+                        ghaVar.c(arrayList3, this);
+                        return m03Var;
+                    }
+                    if (!qv9Var.isEmpty()) {
+                        this.h = null;
+                        this.b = null;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 5;
+                        ghaVar.c(qv9Var, this);
+                        return m03Var;
+                    }
+                    return mjc.a;
                 }
+                ArrayList arrayList4 = (ArrayList) this.b;
+                a9f.b(obj);
+                return mjc.a;
+            }
+            b = 1;
+            i = this.e;
+            int i11 = this.d;
+            Iterator it3 = this.c;
+            ArrayList arrayList5 = (ArrayList) this.b;
+            a9f.b(obj);
+            arrayList = new ArrayList(20);
+            it = it3;
+            i3 = i11;
+            i2 = i;
+        } else {
+            b = 1;
+            a9f.b(obj);
+            i = 0;
+            i2 = 0;
+            arrayList = new ArrayList(20);
+            it = this.n;
+            i3 = 20;
+        }
+        while (it.hasNext()) {
+            Object next2 = it.next();
+            if (i > 0) {
+                i--;
             } else {
-                this.i1[0] = -1;
+                arrayList.add(next2);
+                if (arrayList.size() == 20) {
+                    this.h = ghaVar;
+                    this.b = arrayList;
+                    this.c = it;
+                    this.d = i3;
+                    this.e = i2;
+                    this.f = b;
+                    ghaVar.c(arrayList, this);
+                    return m03Var;
+                }
             }
-            i = c;
         }
-        if (i < 0) {
-            return 2;
+        if (!arrayList.isEmpty()) {
+            this.h = null;
+            this.b = null;
+            this.c = null;
+            this.d = i3;
+            this.e = i2;
+            this.f = (byte) 2;
+            ghaVar.c(arrayList, this);
+            return m03Var;
         }
-        Utilities.copyBitmaps(this.f1, bitmap);
-        return 1;
-    }
-
-    @Override
-    public final void y(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (!this.Z0 && !this.W0) {
-            if (this.Q == null) {
-                S(true);
-                A();
-                return;
-            }
-            this.W = true;
-            return;
-        }
-        this.X0 = true;
-    }
-
-    @Override
-    public final void d() {
+        return mjc.a;
     }
 }

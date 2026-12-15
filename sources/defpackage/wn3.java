@@ -1,14 +1,14 @@
 package defpackage;
 public final class wn3 implements Runnable {
     public final byte a;
-    public final z5a b;
+    public final c6a b;
     public final int c;
     public final String d;
     public final String e;
 
-    public wn3(z5a z5aVar, int i, String str, String str2) {
+    public wn3(c6a c6aVar, int i, String str, String str2) {
         this.a = (byte) 1;
-        this.b = z5aVar;
+        this.b = c6aVar;
         this.c = i;
         this.d = str;
         this.e = str2;
@@ -19,9 +19,9 @@ public final class wn3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.wn3.run():void");
     }
 
-    public wn3(z5a z5aVar, String str, int i, String str2, byte b) {
+    public wn3(c6a c6aVar, String str, int i, String str2, byte b) {
         this.a = b;
-        this.b = z5aVar;
+        this.b = c6aVar;
         this.d = str;
         this.c = i;
         this.e = str2;

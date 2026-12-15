@@ -1,92 +1,63 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class v3d implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
+public final class v3d extends fic {
+    public static final int b = 0;
 
-    public v3d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        fic.h(new fic());
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((j4d) obj).z0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                i4d i4dVar = (i4d) obj;
-                i4dVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i4dVar.c();
-                return;
-            case 2:
-                v4d v4dVar = (v4d) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                RectF rectF = v4dVar.n;
-                RectF rectF2 = v4dVar.o;
-                if (!v4dVar.s) {
-                    v4dVar.e();
-                    float interpolation = v4dVar.k.getInterpolation(Math.min(1.0f, floatValue * 2.0f));
-                    b32 b32Var = v4dVar.a;
-                    if (b32Var != null) {
-                        b32Var.V0(interpolation);
-                    } else {
-                        View view = v4dVar.c;
-                        view.setTranslationY(view.getHeight() * interpolation);
-                    }
-                    if (v4dVar.p != null && !rectF2.isEmpty()) {
-                        f2d pendingDiamond = v4dVar.p.getPendingDiamond();
-                        if (pendingDiamond != null) {
-                            kcc kccVar = v4dVar.p;
-                            TL_wallet.walletTransaction wallettransaction = v4dVar.f;
-                            TL_wallet.walletTransaction wallettransaction2 = kccVar.W;
-                            if (wallettransaction2 != null && icc.j(wallettransaction2, wallettransaction) && pendingDiamond.isAttachedToWindow()) {
-                                rectF2.set(v4dVar.d(pendingDiamond));
-                            }
-                        }
-                        float f = 1.0f - floatValue;
-                        float centerX = ((rectF2.centerX() - rectF.centerX()) * 0.35f) + rectF.centerX();
-                        float min = Math.min(rectF.centerY(), rectF2.centerY()) - bm.M(150.0f);
-                        float f2 = f * f;
-                        float f3 = f * 2.0f * floatValue;
-                        float f4 = floatValue * floatValue;
-                        float centerX2 = (rectF2.centerX() * f4) + (centerX * f3) + (rectF.centerX() * f2);
-                        float f5 = f3 * min;
-                        float centerY = (rectF2.centerY() * f4) + f5 + (rectF.centerY() * f2);
-                        v4dVar.c(centerX2, centerY, ((rectF2.width() - rectF.width()) * floatValue) + rectF.width());
-                        if (floatValue < 0.92f) {
-                            v4dVar.j.g(centerX2, centerY);
-                        }
-                        v4dVar.h.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                u7d u7dVar = (u7d) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u7dVar.V = floatValue2;
-                u7dVar.W.setAlpha(floatValue2);
-                u7dVar.invalidate();
-                return;
-            default:
-                tu tuVar = (tu) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tuVar.b0 = floatValue3;
-                tuVar.j(floatValue3);
-                tuVar.c0.setAlpha(tuVar.b0);
-                tuVar.S.setTranslationX(bm.M(56.0f) * tuVar.b0);
-                tuVar.P.setTranslationX(bm.M(112.0f) * tuVar.b0);
-                tuVar.invalidate();
-                return;
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        float f;
+        float f2;
+        w3d w3dVar = (w3d) view;
+        String charSequence = gicVar.m.toString();
+        long j = gicVar.C;
+        int i = gicVar.A;
+        boolean z2 = gicVar.r;
+        TextView textView = w3dVar.c;
+        TextView textView2 = w3dVar.b;
+        textView2.setText(r3d.b0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) hi6.M0(2131748497, null));
+            spannableStringBuilder.setSpan(new qh6(bm.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
+        } else {
+            spannableStringBuilder.append((CharSequence) c.w(j, false));
         }
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(hi6.V(null, null, 2131742583, spannableStringBuilder, hi6.Q(i)));
+        }
+        textView.setText(spannableStringBuilder);
+        float f3 = 1.0f;
+        if (z2) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        textView2.setAlpha(f);
+        if (z2) {
+            f2 = 0.5f;
+        } else {
+            f2 = 1.0f;
+        }
+        textView.setAlpha(f2);
+        ImageView imageView = w3dVar.d;
+        if (z2) {
+            f3 = 0.5f;
+        }
+        imageView.setAlpha(f3);
+    }
+
+    @Override
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new w3d(context, yxbVar);
     }
 }

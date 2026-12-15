@@ -216,10 +216,10 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             if (asList.contains(this.cameraName)) {
                 return;
             }
-            ei6.j(o40.l(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
+            gi6.j(o40.l(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
             throw null;
         }
-        im4.j("No cameras attached.");
+        km4.j("No cameras attached.");
         throw null;
     }
 
@@ -228,7 +228,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             return;
         }
         Logging.e("CameraCapturer", "Check is on camera thread failed.");
-        im4.j("Not on camera thread.");
+        km4.j("Not on camera thread.");
     }
 
     public void createSessionInternal(int i) {
@@ -393,7 +393,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
                 return;
             }
         }
-        im4.j("CameraCapturer must be initialized before calling startCapture.");
+        km4.j("CameraCapturer must be initialized before calling startCapture.");
     }
 
     @Override

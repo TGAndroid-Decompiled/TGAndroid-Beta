@@ -1,50 +1,49 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class b75 extends o61 {
-    public final RectF m0;
-    public boolean n0;
-    public float o0;
-    public final tf1 p0;
+import android.content.pm.PackageInfo;
+import android.content.pm.Signature;
+import android.util.Log;
+public final class b75 {
+    public static b75 b;
+    public final Context a;
 
-    public b75(Context context, rxb rxbVar) {
-        super(rxbVar, context, true);
-        this.m0 = new RectF();
-        tf1 tf1Var = new tf1();
-        this.p0 = tf1Var;
-        tf1Var.n = 1.2f;
-        tf1Var.k = false;
-        tf1Var.m = 4.0f;
+    public b75(Context context) {
+        this.a = context.getApplicationContext();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.n0;
-        float f = this.o0;
-        if (z) {
-            float f2 = f + 0.016f;
-            this.o0 = f2;
-            if (f2 > 3.0f) {
-                this.n0 = false;
-            }
-        } else {
-            float f3 = f - 0.016f;
-            this.o0 = f3;
-            if (f3 < 1.0f) {
-                this.n0 = true;
+    public static b75 a(Context context) {
+        b75 b75Var;
+        j7f.h(context);
+        synchronized (b75.class) {
+            b75Var = b;
+            if (b75Var == null) {
+                wkf.a(context);
+                b75Var = new b75(context);
+                b = b75Var;
             }
         }
-        RectF rectF = this.m0;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        st8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), st8.d().e());
-        int measuredWidth = getMeasuredWidth();
-        tf1 tf1Var = this.p0;
-        tf1Var.f = measuredWidth;
-        tf1Var.a(bm.M(8.0f), canvas, rectF, null);
-        super.onDraw(canvas);
-        invalidate();
+        return b75Var;
+    }
+
+    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b75.b(android.content.pm.PackageInfo, boolean):boolean");
+    }
+
+    public static m2f c(PackageInfo packageInfo, m2f... m2fVarArr) {
+        Signature[] signatureArr = packageInfo.signatures;
+        if (signatureArr != null) {
+            if (signatureArr.length != 1) {
+                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
+                return null;
+            }
+            t7f t7fVar = new t7f(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < m2fVarArr.length; i++) {
+                if (m2fVarArr[i].equals(t7fVar)) {
+                    return m2fVarArr[i];
+                }
+            }
+        }
+        return null;
     }
 }

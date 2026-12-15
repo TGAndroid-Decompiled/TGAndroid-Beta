@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.View;
 public final class lz1 extends View {
     public final byte a;
-    public final nxc b;
+    public final vxc b;
 
-    public lz1(Context context, nxc nxcVar, byte b) {
+    public lz1(Context context, vxc vxcVar, byte b) {
         super(context);
         this.a = b;
-        this.b = nxcVar;
+        this.b = vxcVar;
     }
 
     @Override

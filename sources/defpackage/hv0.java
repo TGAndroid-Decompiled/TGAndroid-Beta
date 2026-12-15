@@ -2,7 +2,7 @@ package defpackage;
 
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-public final class hv0 implements jmc {
+public final class hv0 implements qmc {
     public final byte a;
     public final zw0 b;
     public final ww0 c;
@@ -64,7 +64,7 @@ public final class hv0 implements jmc {
                     zw0Var.u(ww0Var, "biometry_auth_requested", jSONObject);
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             default:

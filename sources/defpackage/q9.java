@@ -15,7 +15,7 @@ public abstract class q9 extends td {
                     hashSet.add(Integer.valueOf(i2));
                 }
             } else {
-                ei6.j(o40.l(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
+                gi6.j(o40.l(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
                 return;
             }
         }

@@ -1,45 +1,68 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class c1b implements RequestDelegate {
-    public final byte a = 1;
-    public final p4b b;
+public final class c1b implements Runnable {
+    public final byte a;
+    public final s4b b;
     public final long c;
-    public final long d;
-    public final long e;
-    public final Object f;
 
-    public c1b(p4b p4bVar, long j, long j2, qmc qmcVar, long j3) {
-        this.b = p4bVar;
+    public c1b(s4b s4bVar, long j, byte b) {
+        this.a = b;
+        this.b = s4bVar;
         this.c = j;
-        this.d = j2;
-        this.f = qmcVar;
-        this.e = j3;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
+        long j = this.c;
+        s4b s4bVar = this.b;
         switch (b) {
             case 0:
-                p4b p4bVar = this.b;
-                p4bVar.getClass();
-                bm.f3(new p1b(p4bVar, (de) obj, tLObject, this.c, this.d, this.e, tL_error));
+                s4bVar.V1(j);
+                return;
+            case 1:
+                s4bVar.V1(j);
+                return;
+            case 2:
+                a1b a1bVar = s4bVar.s3;
+                s4bVar.w2(1, true, null);
+                if (j > 0) {
+                    bm.r(a1bVar);
+                    bm.f3(a1bVar);
+                    return;
+                }
+                return;
+            case 3:
+                s4bVar.V1(j);
+                return;
+            case 4:
+                s4bVar.V1(j);
+                return;
+            case 5:
+                s4bVar.R1(j);
+                return;
+            case 6:
+                y8b y8bVar = new y8b(s4bVar.getContext(), s4bVar.H0, this.c, 10, null, new ara(s4bVar, new boolean[]{false}, (byte) 16), 0L);
+                y8bVar.setOnDismissListener(new i2b(s4bVar, (byte) 0));
+                y8bVar.show();
+                return;
+            case 7:
+                s4bVar.V1(j);
+                return;
+            case 8:
+                s4bVar.R1(j);
+                return;
+            case 9:
+                s4bVar.V1(j);
+                return;
+            case 10:
+                s4bVar.R1(j);
+                return;
+            case 11:
+                s4bVar.V1(j);
                 return;
             default:
-                bm.f3(new p1b(this.b, tLObject, this.c, this.d, (qmc) obj, tL_error, this.e));
+                s4bVar.R1(j);
                 return;
         }
-    }
-
-    public c1b(p4b p4bVar, de deVar, long j, long j2, long j3) {
-        this.b = p4bVar;
-        this.f = deVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
     }
 }

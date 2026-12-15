@@ -41,7 +41,7 @@ public final class es implements IntSupplier {
                 }
                 return 30;
             default:
-                return hp2.f(((zz9) obj).U, -1290001879, 1375731712);
+                return hp2.f(((c0a) obj).U, -1290001879, 1375731712);
         }
     }
 }

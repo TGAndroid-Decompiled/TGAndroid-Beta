@@ -1,12 +1,72 @@
 package defpackage;
 
-import android.app.Notification;
 import android.app.PendingIntent;
-public abstract class sv7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+public final class sv7 {
+    public final IconCompat a;
+    public final CharSequence b;
+    public final PendingIntent c;
+    public boolean d;
+    public final Bundle e;
+    public ArrayList f;
+    public byte g;
+    public boolean h;
+
+    public sv7(int i, PendingIntent pendingIntent, String str) {
+        IconCompat e;
+        if (i == 0) {
+            e = null;
+        } else {
+            e = IconCompat.e(null, "", i);
         }
-        return mediaStyle;
+        Bundle bundle = new Bundle();
+        this.d = true;
+        this.h = true;
+        this.a = e;
+        this.b = ew7.c(str);
+        this.c = pendingIntent;
+        this.e = bundle;
+        this.f = null;
+        this.d = true;
+        this.g = (byte) 0;
+        this.h = true;
+    }
+
+    public final void a(si9 si9Var) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
+        }
+        arrayList.add(si9Var);
+    }
+
+    public final tv7 b() {
+        si9[] si9VarArr;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = this.f;
+        if (arrayList3 != null) {
+            int size = arrayList3.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList3.get(i);
+                i++;
+                si9 si9Var = (si9) obj;
+                si9Var.getClass();
+                arrayList2.add(si9Var);
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            si9[] si9VarArr2 = (si9[]) arrayList.toArray(new si9[arrayList.size()]);
+        }
+        if (arrayList2.isEmpty()) {
+            si9VarArr = null;
+        } else {
+            si9VarArr = (si9[]) arrayList2.toArray(new si9[arrayList2.size()]);
+        }
+        return new tv7(this.a, this.b, this.c, this.e, si9VarArr, this.d, this.g, this.h);
     }
 }

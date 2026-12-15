@@ -1,87 +1,165 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
-import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewTreeObserver;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class ef9 {
-    public final ag9 a;
-    public boolean d;
-    public final boolean e;
-    public final SparseArray b = new SparseArray();
-    public final HashSet c = new HashSet();
-    public final boolean f = true;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import java.util.HashMap;
+public final class ef9 implements View.OnLayoutChangeListener {
+    public final ig9 a;
+    public final ArrayList b;
+    public final boolean c;
+    public final ff9 d;
+    public final k27 e;
 
-    public ef9(ag9 ag9Var, boolean z) {
-        this.a = ag9Var;
-        this.e = z;
-        ag9Var.setItemsEnterAnimator(this);
+    public ef9(k27 k27Var, ig9 ig9Var, ArrayList arrayList, boolean z, ff9 ff9Var) {
+        this.e = k27Var;
+        this.a = ig9Var;
+        this.b = arrayList;
+        this.c = z;
+        this.d = ff9Var;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.g;
-        int i = 0;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                ((AnimatorSet) arrayList2.get(i2)).end();
-                ((AnimatorSet) arrayList2.get(i2)).cancel();
-            }
-        }
-        arrayList.clear();
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        ArrayList arrayList;
+        int i9;
+        int height;
+        int i10;
+        long min;
+        View view2;
+        k27 k27Var = this.e;
+        HashMap hashMap = (HashMap) k27Var.k;
+        dg9 dg9Var = (dg9) k27Var.e;
+        dg9Var.removeOnLayoutChangeListener(this);
+        ArrayList arrayList2 = new ArrayList();
+        dg9Var.H0();
+        int childCount = dg9Var.getChildCount();
+        int i11 = 0;
+        int i12 = 0;
+        int i13 = 0;
+        int i14 = 0;
+        boolean z = false;
         while (true) {
-            ArrayList arrayList3 = this.h;
-            int size = arrayList3.size();
-            ag9 ag9Var = this.a;
-            if (i < size) {
-                ag9Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
-                i++;
+            arrayList = this.b;
+            if (i11 >= childCount) {
+                break;
+            }
+            View childAt = dg9Var.getChildAt(i11);
+            arrayList2.add(childAt);
+            if (childAt.getTop() < i12) {
+                i12 = childAt.getTop();
+            }
+            if (childAt.getBottom() > i13) {
+                i13 = childAt.getBottom();
+            }
+            if (childAt instanceof yq5) {
+                ((yq5) childAt).b(true, false);
+            }
+            ig9 ig9Var = this.a;
+            if (ig9Var != null && (ig9Var.b || k27Var.c)) {
+                dg9Var.getClass();
+                long c = ig9Var.c(RecyclerView.T(childAt));
+                if (hashMap.containsKey(Long.valueOf(c)) && (view2 = (View) hashMap.get(Long.valueOf(c))) != null) {
+                    if (view2 instanceof yq5) {
+                        ((yq5) view2).b(false, false);
+                    }
+                    arrayList.remove(view2);
+                    s8f s8fVar = (s8f) k27Var.i;
+                    if (s8fVar != null) {
+                        s8fVar.d(view2);
+                    }
+                    int top = childAt.getTop() - view2.getTop();
+                    if (top != 0) {
+                        i14 = top;
+                    }
+                    z = true;
+                }
+            }
+            i11++;
+        }
+        hashMap.clear();
+        int size = arrayList.size();
+        int i15 = 0;
+        int i16 = 0;
+        int i17 = Integer.MAX_VALUE;
+        while (i16 < size) {
+            Object obj = arrayList.get(i16);
+            i16++;
+            View view3 = (View) obj;
+            int bottom = view3.getBottom();
+            int top2 = view3.getTop();
+            if (bottom > i15) {
+                i15 = bottom;
+            }
+            if (top2 < i17) {
+                i17 = top2;
+            }
+            if (view3.getParent() == null) {
+                dg9Var.addView(view3);
+                ((nb6) k27Var.f).L(view3);
+            }
+            if (view3 instanceof yq5) {
+                ((yq5) view3).b(true, true);
+            }
+        }
+        if (i17 == Integer.MAX_VALUE) {
+            i9 = 0;
+        } else {
+            i9 = i17;
+        }
+        s8f s8fVar2 = (s8f) k27Var.i;
+        if (s8fVar2 != null) {
+            s8fVar2.b();
+        }
+        if (arrayList.isEmpty()) {
+            i10 = Math.abs(i14);
+        } else {
+            if (this.c) {
+                height = -i12;
             } else {
-                arrayList3.clear();
-                this.b.clear();
-                ag9Var.invalidate();
-                this.d = true;
-                return;
+                i15 = dg9Var.getHeight() - i9;
+                height = i13 - dg9Var.getHeight();
             }
+            i10 = height + i15;
         }
-    }
-
-    public final void b(int i) {
-        Animator ofFloat;
-        ag9 ag9Var = this.a;
-        int childCount = ag9Var.getChildCount();
-        oo4 oo4Var = null;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = ag9Var.getChildAt(i2);
-            if (RecyclerView.T(childAt) >= 0 && (childAt instanceof oo4)) {
-                oo4Var = childAt;
-            }
+        int paddingBottom = dg9Var.getPaddingBottom();
+        ValueAnimator valueAnimator = (ValueAnimator) k27Var.g;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            ((ValueAnimator) k27Var.g).cancel();
         }
-        mg9 layoutManager = ag9Var.getLayoutManager();
-        if (oo4Var != null && layoutManager != null) {
-            ag9Var.removeView(oo4Var);
-            this.c.add(oo4Var);
-            ag9Var.addView(oo4Var);
-            layoutManager.L(oo4Var);
-            if (this.f) {
-                ofFloat = ObjectAnimator.ofFloat(oo4Var, View.ALPHA, oo4Var.getAlpha(), 0.0f);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        k27Var.g = ofFloat;
+        int i18 = i10;
+        ofFloat.addUpdateListener(new p12(this, arrayList, this.c, i18, paddingBottom, arrayList2));
+        ((ValueAnimator) k27Var.g).addListener(new z88(this, arrayList2, (byte) 8));
+        long j = 300;
+        if (k27Var.d) {
+            if (z) {
+                ((ValueAnimator) k27Var.g).setDuration(150L);
+                ((ValueAnimator) k27Var.g).setInterpolator(f73.g);
             } else {
-                ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                long measuredHeight = ((i18 / dg9Var.getMeasuredHeight()) + 1.0f) * 200.0f;
+                if (measuredHeight >= 300) {
+                    j = measuredHeight;
+                }
+                ((ValueAnimator) k27Var.g).setDuration(Math.min(j, 1300L));
+                ((ValueAnimator) k27Var.g).setInterpolator(f73.h);
             }
-            ofFloat.addListener(new w88(this, oo4Var, layoutManager));
-            ofFloat.start();
-            i--;
+        } else {
+            if (z) {
+                min = 600;
+            } else {
+                long measuredHeight2 = ((i18 / dg9Var.getMeasuredHeight()) + 1.0f) * 200.0f;
+                if (measuredHeight2 >= 300) {
+                    j = measuredHeight2;
+                }
+                min = Math.min(j, 1300L);
+            }
+            ((ValueAnimator) k27Var.g).setDuration(min);
+            ((ValueAnimator) k27Var.g).setInterpolator(f73.h);
         }
-        e52 e52Var = new e52(this, oo4Var, i, (byte) 3);
-        this.h.add(e52Var);
-        ag9Var.getViewTreeObserver().addOnPreDrawListener(e52Var);
+        ((ValueAnimator) k27Var.g).start();
     }
 }

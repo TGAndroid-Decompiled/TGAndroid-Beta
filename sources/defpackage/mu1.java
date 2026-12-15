@@ -4,8 +4,8 @@ import android.content.Context;
 public final class mu1 extends xp0 {
     public final pu1 f;
 
-    public mu1(pu1 pu1Var, Context context, int i, rxb rxbVar) {
-        super(i, rxbVar, context);
+    public mu1(pu1 pu1Var, Context context, int i, yxb yxbVar) {
+        super(i, yxbVar, context);
         this.f = pu1Var;
     }
 

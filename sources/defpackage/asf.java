@@ -1,17 +1,17 @@
 package defpackage;
-public final class asf extends ekf {
-    public final otf n;
-
-    public asf(otf otfVar) {
-        this.n = otfVar;
+public final class asf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof asf)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final String a() {
-        nmf nmfVar = (nmf) this.n.a.get();
-        if (nmfVar == null) {
-            return "Completer object has been garbage collected, future will fail soon";
-        }
-        return go4.x("tag=[", String.valueOf(nmfVar.a), "]");
+    public final int hashCode() {
+        return -228219804;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
     }
 }

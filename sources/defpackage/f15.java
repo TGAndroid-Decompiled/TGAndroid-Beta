@@ -1,70 +1,97 @@
 package defpackage;
 
-import android.graphics.Color;
-public final class f15 implements jm0 {
-    public float a;
-    public final Object b;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class f15 extends Drawable {
+    public final Paint a;
+    private final Path b;
+    public float c;
+    public ValueAnimator d;
+    public boolean e;
 
-    public f15(xm0 xm0Var) {
-        this.a = 1.0f;
-        this.b = xm0Var;
+    public f15() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(1.33f));
     }
 
-    @Override
-    public final int A0() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.d);
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.rewind();
+        float f5 = f3 * 4.0f;
+        float f6 = (f2 - f5) * f;
+        this.b.moveTo((27.0f - f4) * f, f6);
+        this.b.lineTo(27.0f * f, (f2 + f5) * f);
+        this.b.lineTo((27.0f + f4) * f, f6);
+        canvas.drawPath(this.b, this.a);
     }
 
-    @Override
-    public final float J0() {
-        return ((xm0) this.b).r;
-    }
-
-    @Override
-    public final float K0() {
-        return ((xm0) this.b).n;
-    }
-
-    @Override
-    public final int K1() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.e);
-    }
-
-    @Override
-    public final int M() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.c);
-    }
-
-    @Override
-    public final float c1() {
-        return 0.0f;
-    }
-
-    @Override
-    public final int g1() {
-        return 0;
-    }
-
-    @Override
-    public final int h1() {
-        xm0 xm0Var = (xm0) this.b;
-        int a = xm0Var.a(xm0Var.b);
-        if (this.a >= 1.0f) {
-            return a;
+    public final void b(boolean z) {
+        float f;
+        if (this.e == z) {
+            return;
         }
-        return hp2.o(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
+        this.e = z;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = this.c;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new md4(this, (byte) 12));
+        this.d.setDuration(200L);
+        this.d.setInterpolator(f73.g);
+        this.d.start();
     }
 
     @Override
-    public final int j0() {
-        return 0;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        float width = bounds.width() / 54.0f;
+        float f = this.c;
+        float U1 = bm.U1(8.75f, 7.75f, f);
+        a(width, bm.U1(15.5f, 18.5f, f), bm.U1(-1.0f, 1.0f, f), U1, canvas);
+        a(width, bm.U1(38.5f, 35.5f, f), bm.U1(1.0f, -1.0f, f), U1, canvas);
+        canvas.restore();
     }
 
-    public f15(hq5 hq5Var, float f) {
-        this.b = hq5Var;
-        this.a = f;
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

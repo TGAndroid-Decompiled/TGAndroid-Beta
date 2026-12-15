@@ -45,7 +45,7 @@ public final class ku2 extends ou2 {
         try {
             this.f = sharedPreferences.getBoolean(e(), this.d);
         } catch (ClassCastException e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
             this.f = this.d;
         }
     }

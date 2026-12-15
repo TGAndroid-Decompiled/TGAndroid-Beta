@@ -1,98 +1,76 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class dnd extends led implements ond {
-    public final Bundle Z(String str, String str2, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(9);
-        X.writeString(str);
-        X.writeString(str2);
-        int i = lod.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 12);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) lod.a(Y);
-        Y.recycle();
-        return bundle2;
+import java.util.Map;
+public final class dnd extends n3 {
+    public final Object b;
+    public int c;
+    public final wr2 d;
+
+    public dnd(wr2 wr2Var, int i) {
+        super((byte) 2, false);
+        this.d = wr2Var;
+        Object[] objArr = wr2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
     }
 
-    public final Bundle a0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        Parcel Y = Y(X, 3);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) lod.a(Y);
-        Y.recycle();
-        return bundle;
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        wr2 wr2Var = this.d;
+        if (i != -1 && i < wr2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = wr2Var.d;
+            objArr.getClass();
+            if (lhf.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = wr2.w;
+        this.c = wr2Var.s(obj);
     }
 
-    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        int i2 = lod.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 8);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) lod.a(Y);
-        Y.recycle();
-        return bundle2;
+    @Override
+    public final Object getKey() {
+        return this.b;
     }
 
-    public final Bundle c0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        Parcel Y = Y(X, 4);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) lod.a(Y);
-        Y.recycle();
-        return bundle;
+    @Override
+    public final Object getValue() {
+        wr2 wr2Var = this.d;
+        Map m = wr2Var.m();
+        if (m != null) {
+            return m.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = wr2Var.e;
+        objArr.getClass();
+        return objArr[i];
     }
 
-    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        int i2 = lod.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 11);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) lod.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        int i2 = lod.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        X.writeInt(1);
-        bundle2.writeToParcel(X, 0);
-        Parcel Y = Y(X, 901);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle3 = (Bundle) lod.a(Y);
-        Y.recycle();
-        return bundle3;
+    @Override
+    public final Object setValue(Object obj) {
+        wr2 wr2Var = this.d;
+        Map m = wr2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            wr2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = wr2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
     }
 }

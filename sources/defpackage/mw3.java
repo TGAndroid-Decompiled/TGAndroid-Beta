@@ -1,180 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.text.Editable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public abstract class mw3 extends FrameLayout implements oxb {
-    public boolean E;
-    public boolean a;
-    public final jw3 b;
-    public final rxb c;
-    public final int d;
-    public boolean e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public final fm w;
-    public int x;
-    public final io y;
+import android.text.TextWatcher;
+public final class mw3 implements TextWatcher {
+    public final int a;
+    public final xw3 b;
+    public final boolean c;
+    public final ow3 d;
 
-    public mw3(Context context, jwa jwaVar, String str, boolean z, int i, rxb rxbVar) {
-        super(context);
-        int i2;
-        this.f = -1;
-        this.r = true;
-        io ioVar = new io(false, true, true);
-        this.y = ioVar;
-        ioVar.n(0.2f, 160L, f73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.b = 5;
-        this.d = i;
-        jw3 jw3Var = new jw3(this, context, jwaVar, rxbVar, z);
-        this.b = jw3Var;
-        vw3 editText = jw3Var.getEditText();
-        editText.setDelegate(new r37(this, editText, (byte) 22));
-        jw3Var.setWillNotDraw(false);
-        this.w = new fm(jw3Var);
-        ioVar.setCallback(jw3Var);
-        editText.setTextSize(1, 17.0f);
-        xyb.D(editText, vxb.B6, rxbVar);
-        int i3 = vxb.A6;
-        xyb.X(editText, i3, rxbVar);
-        editText.setBackground(null);
-        if (z) {
-            editText.setMaxLines(5);
-            editText.setSingleLine(false);
-        } else {
-            editText.setMaxLines(1);
-            editText.setSingleLine(true);
-        }
-        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), bm.M(0.0f), editText.getPaddingBottom());
-        editText.setGravity((fi6.a0 ? 5 : 3) | 48);
-        if (z) {
-            i2 = 131072;
-        } else {
-            i2 = 0;
-        }
-        editText.setInputType(i2 | 573441);
-        editText.setRawInputType(573441);
-        editText.setHint(str);
-        xyb.l(editText, 30, i3, rxbVar);
-        this.c = rxbVar;
-        editText.setCursorSize(bm.M(19.0f));
-        editText.setCursorWidth(1.5f);
-        editText.addTextChangedListener(new kw3(this, i, editText, z));
-        editText.setOnFocusChangeListener(new lw3(this, (byte) 0));
-        addView(jw3Var, x2f.e(-1, -1, 48));
-        c();
-    }
-
-    public int a() {
-        return qm.f();
-    }
-
-    public final void c() {
-        int i;
-        String valueOf;
-        jw3 jw3Var = this.b;
-        if (jw3Var != null && jw3Var.getEditText() != null) {
-            this.x = this.d - getText().length();
-            if ((TextUtils.isEmpty(getText()) && !this.e) || ((this.h && !this.n) || ((i = this.f) != -1 && this.x > i))) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.x);
-            }
-            this.y.t(valueOf, true, true);
-        }
-    }
-
-    public CharSequence getText() {
-        return this.b.getText();
+    public mw3(ow3 ow3Var, int i, xw3 xw3Var, boolean z) {
+        this.d = ow3Var;
+        this.a = i;
+        this.b = xw3Var;
+        this.c = z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.E) {
-            if (fi6.a0) {
-                M = 0.0f;
-            } else {
-                M = bm.M(22.0f);
+    public final void afterTextChanged(Editable editable) {
+        ow3 ow3Var = this.d;
+        boolean z = ow3Var.a;
+        int i = this.a;
+        if (!z) {
+            if (i > 0 && editable != null && editable.length() > i) {
+                ow3Var.a = true;
+                CharSequence subSequence = editable.subSequence(0, i);
+                xw3 xw3Var = this.b;
+                xw3Var.setText(subSequence);
+                xw3Var.setSelection(xw3Var.length());
+                ow3Var.a = false;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (fi6.a0) {
-                i = bm.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, vxb.h0);
+            ow3Var.b(editable);
         }
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setDivider(boolean z) {
-        this.E = z;
-        setWillNotDraw(!z);
-    }
-
-    public void setEmojiViewCacheType(int i) {
-        this.b.setEmojiViewCacheType(i);
-    }
-
-    public void setShowLimitOnFocus(boolean z) {
-        this.h = z;
-    }
-
-    public void setShowLimitWhenEmpty(boolean z) {
-        this.e = z;
-        if (z) {
-            c();
-        }
-    }
-
-    public void setShowLimitWhenNear(int i) {
-        this.f = i;
-        c();
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a = true;
-        jw3 jw3Var = this.b;
-        jw3Var.setText(charSequence);
-        jw3Var.setSelection(jw3Var.getText().length());
-        this.a = false;
-    }
-
-    @Override
-    public final void updateColors() {
-        jw3 jw3Var = this.b;
-        if (jw3Var != null) {
-            try {
-                if (jw3Var.getEditText() != null) {
-                    jw3Var.getEditText().setCursorColor(vxb.u0(vxb.A6, this.c));
+        if (this.c) {
+            while (true) {
+                int indexOf = editable.toString().indexOf("\n");
+                if (indexOf < 0) {
+                    break;
                 }
-            } catch (Exception e) {
-                zf4.g(e, true);
+                editable.delete(indexOf, indexOf + 1);
             }
+        }
+        io ioVar = ow3Var.y;
+        if (ioVar != null && i > 0) {
+            ioVar.a();
+            ow3Var.c();
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    public void b(Editable editable) {
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

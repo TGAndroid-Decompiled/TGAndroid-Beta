@@ -33,7 +33,7 @@ public final class pg1 implements Function {
                     }
                     return M0.title;
                 }
-                return klc.l(ih1Var.getMessagesController().X1(l));
+                return rlc.l(ih1Var.getMessagesController().X1(l));
             default:
                 ca0 ca0Var = (ca0) obj2;
                 x13 x13Var = (x13) obj;
@@ -51,7 +51,7 @@ public final class pg1 implements Function {
                     if (list2 == null) {
                         sb.append(" binaries");
                     }
-                    irb.b(zu2.m("Missing required properties:", sb));
+                    prb.b(zu2.m("Missing required properties:", sb));
                     return null;
                 }
                 a2.a = new fa0(list, ha0Var, s13Var, x13Var, ia0Var, list2);

@@ -1,16 +1,13 @@
 package defpackage;
 public abstract class sgf {
-    public static int a(uxd uxdVar) {
-        int i;
-        int i2 = 0;
-        for (Object obj : uxdVar) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
             }
-            i2 += i;
+            xad.f(io4.x("null value in entry: ", obj.toString(), "=null"));
+            return;
         }
-        return i2;
+        xad.f("null key in entry: null=".concat(String.valueOf(obj2)));
     }
 }

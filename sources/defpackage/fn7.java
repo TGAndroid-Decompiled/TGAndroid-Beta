@@ -1,17 +1,34 @@
 package defpackage;
+public enum fn7 {
+    TERMINATOR(new int[]{0, 0, 0}, 0),
+    NUMERIC(new int[]{10, 12, 14}, 1),
+    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
+    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
+    BYTE(new int[]{8, 16, 16}, 4),
+    ECI(new int[]{0, 0, 0}, 7),
+    KANJI(new int[]{8, 10, 12}, 8),
+    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
+    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
+    HANZI(new int[]{8, 10, 12}, 13);
+    
+    public final int[] a;
+    public final byte b;
 
-import java.util.concurrent.Callable;
-public final class fn7 implements Callable {
-    public final byte a;
-    public final Object b;
-
-    public fn7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    fn7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override
-    public final java.lang.Object call() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn7.call():java.lang.Object");
+    public final int a(foc focVar) {
+        char c;
+        byte b = focVar.a;
+        if (b <= 9) {
+            c = 0;
+        } else if (b <= 26) {
+            c = 1;
+        } else {
+            c = 2;
+        }
+        return this.a[c];
     }
 }

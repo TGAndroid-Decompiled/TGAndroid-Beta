@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class m62 implements bk, qf9, ged {
+public final class m62 implements bk, tf9, ped {
     public final byte a;
     public final ChatAttachAlertPhotoLayout b;
 
@@ -55,11 +55,11 @@ public final class m62 implements bk, qf9, ged {
                     v22Var.C1(0, false, true, 0, 0, 0L, b32Var.w0(), false, 0L);
                 }
                 return true;
-            } else if (view instanceof qg8) {
-                fh9 fh9Var = chatAttachAlertPhotoLayout.U;
-                boolean z2 = !((qg8) view).c();
+            } else if (view instanceof tg8) {
+                ih9 ih9Var = chatAttachAlertPhotoLayout.U;
+                boolean z2 = !((tg8) view).c();
                 chatAttachAlertPhotoLayout.W = z2;
-                fh9Var.d(i, view, z2);
+                ih9Var.d(i, view, z2);
             }
         }
         return false;

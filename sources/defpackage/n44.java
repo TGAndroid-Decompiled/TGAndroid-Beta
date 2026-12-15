@@ -1,60 +1,22 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public interface n44 {
-    boolean A();
+import java.util.LinkedHashSet;
+public final class n44 implements Runnable {
+    public final o44 a;
 
-    long a();
+    public n44(o44 o44Var) {
+        this.a = o44Var;
+    }
 
-    boolean b();
-
-    boolean c();
-
-    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    void e(Object obj, Object obj2);
-
-    int f();
-
-    void g(dgc dgcVar);
-
-    boolean h();
-
-    void i(TLRPC.StickerSetCovered stickerSetCovered);
-
-    void j(int i);
-
-    boolean k();
-
-    boolean l();
-
-    void m(String str);
-
-    void n();
-
-    float o();
-
-    void p();
-
-    void q(TLRPC.StickerSetCovered stickerSetCovered);
-
-    void r(int i);
-
-    void s(ArrayList arrayList);
-
-    void t();
-
-    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
-
-    void v();
-
-    void w(long j, TLRPC.Document document, String str, boolean z);
-
-    void x(View view, TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, int i);
-
-    void y(long j);
-
-    boolean z();
+    @Override
+    public final void run() {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        String str = this.a.w;
+        z24 z24Var = new z24(this, str, (byte) 3);
+        if (qy3.d(str)) {
+            qcb.H3.c(dlc.t0, str, new ux1(linkedHashSet, z24Var, (byte) 18));
+        } else {
+            z24Var.run();
+        }
+    }
 }

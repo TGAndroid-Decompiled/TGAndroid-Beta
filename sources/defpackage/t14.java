@@ -1,18 +1,18 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.MotionEvent;
-public final class t14 extends s14 {
-    public final u14 P;
-
-    public t14(u14 u14Var, Context context, int i) {
-        super(u14Var.s, context, i);
-        this.P = u14Var;
+public final class t14 extends wt8 {
+    @Override
+    public final void invalidate() {
+        if (ap5.b(this)) {
+            return;
+        }
+        super.invalidate();
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.P.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (ap5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

@@ -1,81 +1,100 @@
 package defpackage;
 
 import android.view.View;
-public final class wq9 extends bbf {
-    public final er9 a;
-    public final gr9 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class wq9 implements ls9 {
+    public final u67 a;
+    public final wl0 b;
+    public final jr9 c;
 
-    public wq9(gr9 gr9Var, er9 er9Var) {
-        this.b = gr9Var;
-        this.a = er9Var;
+    public wq9(jr9 jr9Var, u67 u67Var, wl0 wl0Var) {
+        this.c = jr9Var;
+        this.a = u67Var;
+        this.b = wl0Var;
     }
 
     @Override
-    public final void a(boolean z) {
-        this.a.n();
-        gr9 gr9Var = this.b;
-        if (z) {
-            uq9 uq9Var = gr9Var.w3;
-            gr9Var.y3 = uq9Var.B0;
-            gr9Var.z3 = uq9Var.C0;
-            gr9Var.A3 = uq9Var.D0;
-            gr9Var.setEditTextsLocked(true);
-            gr9Var.q3();
-            gr9Var.Y2();
-            return;
+    public final void a() {
+        u67 u67Var = this.a;
+        u67Var.a = (byte) 3;
+        jr9 jr9Var = this.c;
+        jr9Var.i4.remove(u67Var);
+        jr9Var.y4(this.b, u67Var);
+        jr9Var.q3.onContentChanged();
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        if (i > 0 && i2 > 0) {
+            u67 u67Var = this.a;
+            u67Var.j = i;
+            u67Var.k = i2;
         }
-        final int i = gr9Var.y3;
-        final int i2 = gr9Var.z3;
-        final int i3 = gr9Var.A3;
-        gr9Var.y3 = -1;
-        gr9Var.z3 = -1;
-        gr9Var.A3 = 0;
-        boolean z2 = gr9Var.B3;
-        final float f = gr9Var.C3;
-        final float f2 = gr9Var.D3;
-        gr9Var.B3 = false;
-        gr9Var.setEditTextsLocked(false);
-        gr9Var.Y2();
-        if (z2) {
-            gr9Var.post(new Runnable() {
-                @Override
-                public final void run() {
-                    gr9 gr9Var2 = wq9.this.b;
-                    for (int i4 = 0; i4 < gr9Var2.getChildCount(); i4++) {
-                        View childAt = gr9Var2.getChildAt(i4);
-                        boolean z3 = childAt instanceof cv9;
-                        float f3 = f;
-                        float f4 = f2;
-                        if (z3) {
-                            cv9 cv9Var = (cv9) childAt;
-                            if (!gr9.o4(cv9Var.getEditText(), f3, f4)) {
-                                if (cv9Var.l() && gr9.o4(cv9Var.getAuthorEditText(), f3, f4)) {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else if (childAt instanceof bo9) {
-                            if (gr9.o4(((bo9) childAt).getCaptionEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if ((childAt instanceof io9) && gr9.o4(((io9) childAt).getEditText(), f3, f4)) {
-                            return;
-                        }
-                    }
-                    int i5 = i;
-                    if (i5 >= 0) {
-                        gr9Var2.F4(i5, i3, i2);
-                    }
-                }
-            });
-        } else if (i >= 0) {
-            gr9Var.post(new tn2(this, i, i3, i2, (byte) 3));
-        } else {
-            View findFocus = gr9Var.findFocus();
-            if (findFocus instanceof vo9) {
-                gr9Var.post(new po9((vo9) findFocus, (byte) 2));
-            }
+        View J1 = this.c.J1(this.b);
+        if (J1 instanceof gs9) {
+            J1.requestLayout();
+            J1.invalidate();
         }
+    }
+
+    @Override
+    public final void c(TLRPC.Photo photo) {
+        int i;
+        int i2;
+        u67 u67Var = this.a;
+        u67Var.g = photo;
+        u67Var.a = (byte) 2;
+        TLRPC.PhotoSize x = wf4.x(photo.sizes, bm.a1(false), false, null, false);
+        if (x != null && (i = x.w) > 0 && (i2 = x.h) > 0) {
+            u67Var.j = i;
+            u67Var.k = i2;
+        }
+        wl0 wl0Var = this.b;
+        TL_iv.PageBlock Q3 = jr9.Q3(wl0Var, u67Var);
+        if (Q3 instanceof TL_iv.pageBlockPhoto) {
+            ((TL_iv.pageBlockPhoto) Q3).photo_id = photo.id;
+        }
+        jr9 jr9Var = this.c;
+        jr9Var.i4.remove(u67Var);
+        jr9Var.v4(wl0Var);
+        jr9Var.q3.onContentChanged();
+    }
+
+    @Override
+    public final void d(TLRPC.Document document) {
+        u67 u67Var = this.a;
+        u67Var.h = document;
+        u67Var.a = (byte) 2;
+        wl0 wl0Var = this.b;
+        TL_iv.PageBlock Q3 = jr9.Q3(wl0Var, u67Var);
+        if (Q3 instanceof TL_iv.pageBlockVideo) {
+            ((TL_iv.pageBlockVideo) Q3).video_id = document.id;
+        }
+        jr9 jr9Var = this.c;
+        jr9Var.i4.remove(u67Var);
+        jr9Var.v4(wl0Var);
+        jr9Var.q3.onContentChanged();
+    }
+
+    @Override
+    public final void g(float f) {
+        this.a.f = f;
+        wl0 wl0Var = this.b;
+        jr9 jr9Var = this.c;
+        View J1 = jr9Var.J1(wl0Var);
+        if (J1 instanceof gs9) {
+            J1.requestLayout();
+            J1.invalidate();
+        }
+        jr9Var.q3.onContentChanged();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void f(TLRPC.Document document) {
     }
 }

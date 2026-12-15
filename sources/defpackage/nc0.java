@@ -12,8 +12,8 @@ import android.view.ViewGroup;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class nc0 extends jwa {
-    public final l99 U;
+public final class nc0 extends mwa {
+    public final o99 U;
     public final xc0 V;
     public boolean W;
     public boolean a0;
@@ -25,16 +25,16 @@ public final class nc0 extends jwa {
         super(context, null);
         this.d0 = xc0Var;
         this.V = xc0Var;
-        this.U = new l99((byte) 3);
+        this.U = new o99((byte) 3);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         float f;
-        yua yuaVar;
-        yua yuaVar2;
-        j45 j45Var;
-        yua yuaVar3;
+        bva bvaVar;
+        bva bvaVar2;
+        l45 l45Var;
+        bva bvaVar3;
         int save = canvas.save();
         super.dispatchDraw(canvas);
         xc0 xc0Var = this.d0;
@@ -42,11 +42,11 @@ public final class nc0 extends jwa {
             float f2 = xc0Var.N;
             Paint paint = xc0Var.O;
             if (f2 > 0.0f) {
-                paint.setColor(xc0Var.getThemedColor(vxb.U6));
+                paint.setColor(xc0Var.getThemedColor(cyb.U6));
                 paint.setAlpha((int) (xc0Var.N * 255.0f));
                 float measuredWidth = getMeasuredWidth();
-                yuaVar3 = ((e) xc0Var).simpleActionBar;
-                canvas.drawRect(0.0f, 0.0f, measuredWidth, yuaVar3.getMeasuredHeight(), paint);
+                bvaVar3 = ((e) xc0Var).simpleActionBar;
+                canvas.drawRect(0.0f, 0.0f, measuredWidth, bvaVar3.getMeasuredHeight(), paint);
             }
             if (!xc0Var.h) {
                 canvas.save();
@@ -69,8 +69,8 @@ public final class nc0 extends jwa {
                     oc0Var.M = f3;
                     oc0Var.N = oc0Var.f;
                     oc0Var.O = oc0Var.h;
-                    j45Var = ((e) xc0Var2).glassEngine;
-                    j45Var.g();
+                    l45Var = ((e) xc0Var2).glassEngine;
+                    l45Var.g();
                 }
                 xc0Var2.v0();
                 RectF rectF = bm.P;
@@ -99,11 +99,11 @@ public final class nc0 extends jwa {
                 int i2 = (f8 > 1.0f ? 1 : (f8 == 1.0f ? 0 : -1));
                 if (i2 < 0) {
                     float measuredWidth2 = getMeasuredWidth();
-                    yuaVar2 = ((e) xc0Var).simpleActionBar;
-                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, yuaVar2.getBottom(), (int) (f8 * 255.0f));
+                    bvaVar2 = ((e) xc0Var).simpleActionBar;
+                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, bvaVar2.getBottom(), (int) (f8 * 255.0f));
                 }
-                yuaVar = ((e) xc0Var).simpleActionBar;
-                super.drawChild(canvas, yuaVar, getDrawingTime());
+                bvaVar = ((e) xc0Var).simpleActionBar;
+                super.drawChild(canvas, bvaVar, getDrawingTime());
                 if (i2 < 0) {
                     canvas.restore();
                 }
@@ -116,10 +116,10 @@ public final class nc0 extends jwa {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        yua yuaVar;
+        bva bvaVar;
         xc0 xc0Var = this.d0;
-        yuaVar = ((e) xc0Var).simpleActionBar;
-        if (view == yuaVar && !xc0Var.T) {
+        bvaVar = ((e) xc0Var).simpleActionBar;
+        if (view == bvaVar && !xc0Var.T) {
             return false;
         }
         return super.drawChild(canvas, view, j);
@@ -144,7 +144,7 @@ public final class nc0 extends jwa {
         boolean z2;
         int i3;
         float f;
-        yua yuaVar;
+        bva bvaVar;
         J();
         if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2) + this.f) {
             z = true;
@@ -160,9 +160,9 @@ public final class nc0 extends jwa {
             if (xc0Var.T) {
                 xc0Var.q0(false, 0.0f);
                 xc0Var.a.setExpanded(false);
-                addView(xc0Var.a, 0, x2f.c(-1.0f, -1));
+                addView(xc0Var.a, 0, h3f.c(-1.0f, -1));
             } else {
-                xc0Var.r.addView(xc0Var.a, 0, x2f.c(-2.0f, -1));
+                xc0Var.r.addView(xc0Var.a, 0, h3f.c(-2.0f, -1));
             }
             bm.Y2(xc0Var.getParentActivity(), xc0Var.getClassGuid());
         }
@@ -192,13 +192,13 @@ public final class nc0 extends jwa {
         if (z3 != z2) {
             super.onMeasure(i, i2);
             if (xc0Var.L) {
-                yuaVar = ((e) xc0Var).simpleActionBar;
-                i3 = bm.M(8.0f) + yuaVar.getMeasuredHeight() + (-xc0Var.b.getTop());
+                bvaVar = ((e) xc0Var).simpleActionBar;
+                i3 = bm.M(8.0f) + bvaVar.getMeasuredHeight() + (-xc0Var.b.getTop());
             } else {
                 i3 = 0;
             }
-            jyb jybVar = xc0Var.r;
-            jybVar.setTranslationY((jybVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).topMargin) - i3);
+            qyb qybVar = xc0Var.r;
+            qybVar.setTranslationY((qybVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).topMargin) - i3);
             ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).topMargin = i3;
             boolean z4 = xc0Var.L;
             if (!xc0Var.T) {

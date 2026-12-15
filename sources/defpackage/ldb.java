@@ -1,28 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ldb extends LinearLayout {
-    public TextView a;
-    public boolean b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ldb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final ndb c;
+
+    public ldb(ndb ndbVar, boolean z, byte b) {
+        this.a = b;
+        this.c = ndbVar;
+        this.b = z;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - bm.M(24.0f))) {
-            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ndb ndbVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    ndbVar.h.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    ndbVar.y.setVisibility(4);
+                    return;
+                }
+                return;
         }
     }
 
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        ndb ndbVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    ndbVar.h.setVisibility(0);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    ndbVar.y.setVisibility(0);
+                    return;
+                }
+                return;
+        }
     }
 }

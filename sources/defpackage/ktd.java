@@ -1,54 +1,18 @@
 package defpackage;
+public abstract class ktd {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ktd extends fqd {
-    public final transient pmd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public ktd(pmd pmdVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = pmdVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
             }
+            c = true;
+            Thread thread = new Thread(new gxa((byte) 24), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        kpd kpdVar = this.f;
-        if (kpdVar == null) {
-            kpdVar = new ftd(this);
-            this.f = kpdVar;
-        }
-        return kpdVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        kpd kpdVar = this.f;
-        if (kpdVar == null) {
-            kpdVar = new ftd(this);
-            this.f = kpdVar;
-        }
-        return kpdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
     }
 }

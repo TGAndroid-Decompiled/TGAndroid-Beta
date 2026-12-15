@@ -1,113 +1,135 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-public final class zwc extends sm5 {
-    public final byte l1 = 1;
-    public final Object m1;
-    public final Object n1;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.TextView;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class zwc extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
 
-    public zwc(Activity activity) {
-        super(activity, 3);
+    public zwc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
         int i;
         int i2;
-        this.m1 = new ab9[2];
-        this.n1 = new int[2];
-        q(true);
-        this.L = Layout.Alignment.ALIGN_NORMAL;
-        this.d = 3200L;
-        this.U = true;
-        this.e = true;
-        n(8.0f, 6.0f, 10.0f, 6.0f);
-        this.v0 = 0.0f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        for (int i3 = 0; i3 < 2; i3++) {
-            ab9[] ab9VarArr = (ab9[]) this.m1;
-            if (i3 == 0) {
-                i = 2131624289;
-            } else {
-                i = 2131624288;
-            }
-            ab9VarArr[i3] = new ab9(i, bm.M(24.0f), bm.M(24.0f));
-            ((ab9[]) this.m1)[i3].setCallback(this);
-            if (i3 > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
-            }
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) "x");
-            spannableStringBuilder.setSpan(new ej2(((ab9[]) this.m1)[i3]), length, spannableStringBuilder.length(), 33);
-            if (i3 == 0) {
-                i2 = 2131749019;
-            } else {
-                i2 = 2131749020;
-            }
-            spannableStringBuilder.append((CharSequence) fi6.M0(i2, null));
-        }
-        u(spannableStringBuilder);
-    }
-
-    @Override
-    public final void c(Canvas canvas, float f) {
-        switch (this.l1) {
+        int i3 = 4;
+        switch (this.a) {
             case 0:
-                Paint paint = (Paint) this.m1;
-                ktc ktcVar = (ktc) this.n1;
-                paint.setShader(ktcVar.b().getShader());
-                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), ktcVar.b().getAlpha()) * f), 31);
-                canvas.drawPath(this.F0, paint);
-                if (ktcVar.e) {
-                    paint.setShader(((Paint) ktcVar.d.a).getShader());
-                    canvas.drawPath(this.F0, paint);
+                ((axc) this.b).c.e();
+                bm.N3(((axc) this.b).a);
+                if (((axc) this.b).getParent() != null) {
+                    WindowManager windowManager = (WindowManager) ((axc) this.b).a.getSystemService("window");
+                    ((axc) this.b).setVisibility(8);
+                    try {
+                        windowManager.removeView((axc) this.b);
+                    } catch (Exception unused) {
+                    }
+                    OrientationHelper.cameraRotationDisabled = false;
+                    return;
                 }
-                canvas.restore();
                 return;
-            default:
-                super.c(canvas, f);
-                return;
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.l1) {
-            case 0:
-                ((ktc) this.n1).d(getX(), getY());
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.l1) {
             case 1:
-                ab9[] ab9VarArr = (ab9[]) this.m1;
-                if ((ab9VarArr != null && (drawable == ab9VarArr[0] || drawable == ab9VarArr[1])) || super.verifyDrawable(drawable)) {
-                    return true;
+                gxc gxcVar = (gxc) this.b;
+                AnimatorSet animatorSet = gxcVar.R;
+                gxcVar.K = false;
+                gxcVar.U.e = false;
+                if (gxcVar.V && animatorSet != null) {
+                    animatorSet.cancel();
+                    animatorSet.start();
                 }
-                return false;
+                gxcVar.c();
+                return;
+            case 2:
+                ((oxc) this.b).e.setVisibility(8);
+                return;
+            case 3:
+                ((mzc) this.b).o();
+                return;
+            case 4:
+                i1d i1dVar = (i1d) this.b;
+                if (i1dVar.S0 == animator) {
+                    i1dVar.S0 = null;
+                    return;
+                }
+                return;
+            case 5:
+                g1d g1dVar = (g1d) this.b;
+                g1dVar.n = false;
+                g1dVar.r = null;
+                g1dVar.c.setLayerType(0, null);
+                return;
+            case 6:
+                o1d o1dVar = (o1d) this.b;
+                o1dVar.O = 0.0f;
+                o1dVar.P = 0.0f;
+                o1dVar.c0 = null;
+                return;
+            case 7:
+                o2d o2dVar = (o2d) this.b;
+                o2dVar.J = null;
+                o2dVar.j0 = 1.0f;
+                o2dVar.i0 = 0.0f;
+                o2dVar.h0 = 0.0f;
+                o2dVar.b();
+                return;
+            case 8:
+                c4d c4dVar = (c4d) this.b;
+                EditTextBoldCursor editTextBoldCursor = c4dVar.b;
+                if (c4dVar.s == animator) {
+                    c4dVar.s = null;
+                    View view = c4dVar.a;
+                    if (c4dVar.E) {
+                        i = 4;
+                    } else {
+                        i = 0;
+                    }
+                    view.setVisibility(i);
+                    if (c4dVar.E) {
+                        i3 = 0;
+                    }
+                    editTextBoldCursor.setVisibility(i3);
+                    if (c4dVar.E && !c4dVar.F) {
+                        editTextBoldCursor.requestFocus();
+                        bm.H3(editTextBoldCursor);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 9:
+                s4d s4dVar = (s4d) this.b;
+                s4dVar.n = null;
+                o2d o2dVar2 = s4dVar.d;
+                if (s4dVar.x) {
+                    i2 = 4;
+                } else {
+                    i2 = 0;
+                }
+                o2dVar2.setVisibility(i2);
+                TextView textView = s4dVar.f;
+                if (s4dVar.y) {
+                    i3 = 0;
+                }
+                textView.setVisibility(i3);
+                return;
+            case 10:
+                ((k9d) this.b).f0 = null;
+                return;
+            case 11:
+                ((lad) ((pv) this.b).b).c.setVisibility(4);
+                return;
             default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    public zwc(Activity activity, int i, ktc ktcVar, boolean z) {
-        super(activity, i);
-        Paint paint = new Paint(1);
-        this.m1 = paint;
-        this.n1 = ktcVar;
-        ktcVar.a(this);
-        paint.setPathEffect(new CornerPathEffect(this.w));
-        if (z) {
-            j(true);
+                ((qed) this.b).L = null;
+                return;
         }
     }
 }

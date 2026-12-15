@@ -1,45 +1,18 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.view.View;
-import java.util.ArrayList;
-public final class dxb {
-    public final View a;
-    public final ArrayList b;
-    public final Runnable c;
-    public Runnable d;
-    public final Bitmap e;
-    public final Matrix f;
-    public float g;
+import org.telegram.messenger.voip.OrientationHelper;
+public final class dxb extends OrientationHelper {
+    public final fxb a;
 
-    public dxb(View view, Runnable runnable) {
-        this.g = 1.0f;
-        this.a = view;
-        this.b = null;
-        this.c = null;
-        this.d = runnable;
-        this.e = null;
-        this.f = null;
+    public dxb(fxb fxbVar) {
+        this.a = fxbVar;
     }
 
-    public dxb(ArrayList arrayList, ip1 ip1Var) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = arrayList;
-        this.c = null;
-        this.d = ip1Var;
-        this.e = null;
-        this.f = null;
-    }
-
-    public dxb(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = null;
-        this.c = runnable;
-        this.d = runnable2;
-        this.f = matrix;
-        this.e = bitmap;
+    @Override
+    public final void onOrientationUpdate(int i) {
+        fxb fxbVar = this.a;
+        if (!fxbVar.x) {
+            fxbVar.f();
+        }
     }
 }

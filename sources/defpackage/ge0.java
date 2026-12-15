@@ -13,11 +13,11 @@ public final class ge0 implements fc1 {
 
     public final void b() {
         for (fe0 fe0Var : this.a) {
-            bs3 bs3Var = fe0Var.f;
-            if (bs3Var != null) {
-                bs3Var.dispose();
+            ds3 ds3Var = fe0Var.f;
+            if (ds3Var != null) {
+                ds3Var.dispose();
             } else {
-                by5.e("handle");
+                dy5.e("handle");
                 throw null;
             }
         }

@@ -1,37 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class yub extends dd6 {
-    public final byte M;
-    public final zub N;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class yub extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final avb c;
 
-    public yub(zub zubVar, Context context, rxb rxbVar, byte b) {
-        super(context, rxbVar);
-        this.M = b;
-        this.N = zubVar;
+    public yub(avb avbVar, int i, byte b) {
+        this.a = b;
+        this.c = avbVar;
+        this.b = i;
     }
 
     @Override
-    public final int c() {
-        byte b = this.M;
-        zub zubVar = this.N;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        avb avbVar = this.c;
         switch (b) {
             case 0:
-                return zubVar.a(super.c());
+                avbVar.r = 0;
+                avbVar.setBackgroundColor(i);
+                avbVar.invalidate();
+                return;
             default:
-                return zubVar.a(super.c());
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        byte b = this.M;
-        zub zubVar = this.N;
-        switch (b) {
-            case 0:
-                return zubVar.a(i);
-            default:
-                return zubVar.a(i);
+                avbVar.setBackgroundColor(i);
+                avbVar.r = 0;
+                avbVar.invalidate();
+                return;
         }
     }
 }

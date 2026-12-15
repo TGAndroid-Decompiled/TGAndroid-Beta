@@ -1,17 +1,16 @@
 package defpackage;
-public final class zwd implements cz7 {
-    public static final zwd a = new Object();
 
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class zwd implements s8e, IInterface {
+    public final IBinder a;
+
+    public zwd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -1,42 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-public final class dl6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final io6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
-    public final boolean f;
+import android.animation.ValueAnimator;
+public final class dl6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ko6 b;
 
-    public dl6(io6 io6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = io6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public dl6(ko6 ko6Var, byte b) {
+        this.a = b;
+        this.b = ko6Var;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ko6 ko6Var = this.b;
+        switch (b) {
             case 0:
-                this.b.u1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ko6Var.c.setAlpha(floatValue);
+                ko6Var.c.setTranslationY((1.0f - floatValue) * bm.M(230.0f));
+                return;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ko6Var.c.setAlpha(floatValue2);
+                ko6Var.c.setTranslationY((1.0f - floatValue2) * bm.M(230.0f));
                 return;
             default:
-                this.b.v1(this.c, this.d, this.e, this.f, (n1a) obj);
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                ko6Var.W.setScaleX(f);
+                ko6Var.W.setScaleY(f);
+                ko6Var.W.setAlpha(floatValue3);
                 return;
         }
-    }
-
-    public dl6(io6 io6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = io6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
     }
 }

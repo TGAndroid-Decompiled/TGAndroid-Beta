@@ -1,24 +1,29 @@
 package defpackage;
-public final class bt5 implements Runnable {
-    public final byte a;
-    public final ct5 b;
 
-    public bt5(ct5 ct5Var, byte b) {
-        this.a = b;
-        this.b = ct5Var;
+import android.os.SystemClock;
+public final class bt5 {
+    public final int a;
+    public final rt5 b;
+
+    public bt5(rt5 rt5Var, int i) {
+        this.b = rt5Var;
+        this.a = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ct5 ct5Var = this.b;
-        switch (b) {
-            case 0:
-                ct5Var.e.Q(true);
-                return;
-            default:
-                ct5Var.e.Q(true);
-                return;
+    public final void a(nh4 nh4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = nh4Var.S;
+        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
+            return;
         }
+        nh4Var.S = elapsedRealtime;
+        final int i = this.a;
+        bm.f3(new Runnable() {
+            @Override
+            public final void run() {
+                rv7.f(i).k(rv7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+            }
+        });
     }
 }

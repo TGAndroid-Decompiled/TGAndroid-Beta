@@ -1,16 +1,18 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class pwd implements i8e, IInterface {
-    public final IBinder a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class pwd {
+    public static final int a = 0;
 
-    public pwd(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        pwd.class.getClassLoader();
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

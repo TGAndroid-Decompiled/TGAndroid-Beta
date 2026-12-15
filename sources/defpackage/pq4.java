@@ -2,13 +2,14 @@ package defpackage;
 public final class pq4 extends rz2 {
     public Object a;
     public int b;
-    public final r37 c;
-    public r37 d;
-    public iq4 e;
+    public final qq4 c;
+    public qq4 d;
+    public kq4 e;
+    public d1a f;
 
-    public pq4(r37 r37Var, qz2 qz2Var) {
+    public pq4(qq4 qq4Var, qz2 qz2Var) {
         super(qz2Var);
-        this.c = r37Var;
+        this.c = qq4Var;
     }
 
     @Override

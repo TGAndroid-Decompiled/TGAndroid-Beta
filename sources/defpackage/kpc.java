@@ -1,22 +1,48 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-public interface kpc {
-    void onError(mpc mpcVar, Exception exc);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class kpc extends c4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public static final bl6 d = new bl6("VideoInfo", null);
+    public static final Parcelable.Creator<kpc> CREATOR = new i5e((byte) 9);
 
-    void onRenderedFirstFrame();
+    public kpc(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
 
-    void onRenderedFirstFrame(ok okVar);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof kpc)) {
+            return false;
+        }
+        kpc kpcVar = (kpc) obj;
+        if (this.b == kpcVar.b && this.a == kpcVar.a && this.c == kpcVar.c) {
+            return true;
+        }
+        return false;
+    }
 
-    void onSeekFinished(ok okVar);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
+    }
 
-    void onSeekStarted(ok okVar);
-
-    void onStateChanged(boolean z, int i);
-
-    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
-
-    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
-
-    void onVideoSizeChanged(int i, int i2, int i3, float f);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        m9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        m9f.s(parcel, r);
+    }
 }

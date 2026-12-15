@@ -1,16 +1,12 @@
 package defpackage;
-public abstract class x3f {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
-    }
+public final class x3f {
+    public final zue a;
+    public final cwe b;
+    public final x2f c;
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
-        }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+    public x3f(zxd zxdVar) {
+        this.a = (zue) zxdVar.b;
+        this.b = (cwe) zxdVar.c;
+        this.c = (x2f) zxdVar.d;
     }
 }

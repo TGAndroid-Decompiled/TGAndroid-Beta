@@ -1,87 +1,83 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class zca extends FrameLayout implements mr7 {
-    public final l99 a;
-    public final bda b;
+import android.view.MotionEvent;
+public final class zca extends nsc {
+    public boolean x0;
+    public final eda y0;
+    public final eda z0;
 
-    public zca(bda bdaVar, Context context) {
+    public zca(eda edaVar, Context context) {
         super(context);
-        this.b = bdaVar;
-        this.a = new l99((byte) 3);
+        this.z0 = edaVar;
+        this.y0 = edaVar;
     }
 
-    @Override
-    public final void k(int i, View view) {
-        this.a.b = 0;
-    }
-
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        bda bdaVar = this.b;
-        gmb gmbVar = bdaVar.r;
-        if (bdaVar.y <= 0 && i4 != 0 && i2 == 0) {
-            float f = gmbVar.f0;
-            float f2 = i4 + f;
-            if (f2 <= f) {
-                f = f2;
-            }
-            bdaVar.setOffset(f);
-            gmbVar.f0 = f;
-            bf8 currentPeerView = gmbVar.o0.getCurrentPeerView();
-            if (currentPeerView != null) {
-                currentPeerView.invalidate();
-            }
-            vlb vlbVar = gmbVar.w;
-            if (vlbVar != null) {
-                vlbVar.invalidate();
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (this.x0 && this.y0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
             }
         }
+        return false;
     }
 
-    @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        if (this.b.y <= 0 && i == 2) {
-            return true;
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (this.x0 && this.y0.y <= 0) {
+            return super.onTouchEvent(motionEvent);
         }
         return false;
     }
 
     @Override
-    public final void q(View view, View view2, int i, int i2) {
-        this.a.b = i;
-    }
-
-    @Override
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        bda bdaVar = this.b;
-        gmb gmbVar = bdaVar.r;
-        if (bdaVar.y <= 0) {
-            float f = gmbVar.f0;
-            float f2 = bdaVar.c;
-            if (f < f2 && i2 > 0) {
-                float f3 = f + i2;
-                iArr[1] = i2;
-                if (f3 <= f2) {
-                    f2 = f3;
-                }
-                bdaVar.setOffset(f2);
-                gmbVar.f0 = f2;
-                bf8 currentPeerView = gmbVar.o0.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                }
-                vlb vlbVar = gmbVar.w;
-                if (vlbVar != null) {
-                    vlbVar.invalidate();
-                }
-            }
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.z0.getCurrentTopOffset();
+        if (y < currentTopOffset && motionEvent.getAction() == 0) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        eda edaVar = this.z0;
+        currentTopOffset = edaVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = edaVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - edaVar.d) > bm.M(1.0f)) {
+                return false;
+            }
+            return A(motionEvent);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        eda edaVar = this.z0;
+        currentTopOffset = edaVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = edaVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - edaVar.d) > bm.M(1.0f)) {
+                return false;
+            }
+            return B(motionEvent);
+        }
+        return false;
     }
 }

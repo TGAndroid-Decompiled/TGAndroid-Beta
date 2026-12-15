@@ -1,13 +1,8 @@
 package defpackage;
-public final class t36 {
-    public static final t36[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
-    t36 EF5;
+public interface t36 {
+    void b(k40 k40Var, Object obj);
 
-    public static t36 valueOf(String str) {
-        return (t36) Enum.valueOf(t36.class, str);
-    }
+    Object c(yvf yvfVar);
 
-    public static t36[] values() {
-        return (t36[]) a.clone();
-    }
+    oha d();
 }

@@ -1,103 +1,38 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
-public final class zt7 implements RequestDelegate {
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
+public final class zt7 implements Runnable {
     public final byte a;
-    public final int b;
-    public final qmc c;
+    public final bu7 b;
+    public final long c;
 
-    public zt7(int i, qmc qmcVar, byte b) {
+    public zt7(bu7 bu7Var, long j, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = qmcVar;
+        this.b = bu7Var;
+        this.c = j;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final qmc qmcVar = this.c;
-        final int i = this.b;
+        long j = this.c;
+        bu7 bu7Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        TL_feed.FeedSettings feedSettings;
-                        boolean z;
-                        byte b2 = r4;
-                        qmc qmcVar2 = qmcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_feed.FeedMessages) {
-                                    feedSettings = bu7.p((TL_feed.FeedMessages) tLObject2);
-                                } else {
-                                    feedSettings = null;
-                                }
-                                bu7.a(i2, feedSettings);
-                                if (feedSettings != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                qmcVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z2) {
-                                    bu7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (qmcVar2 != null) {
-                                    qmcVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                bu7Var.a.presentFragment(gw1.da(j));
+                return;
+            case 1:
+                bu7Var.a.presentFragment(ProfileActivity.b3(j));
                 return;
             default:
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        TL_feed.FeedSettings feedSettings;
-                        boolean z;
-                        byte b2 = r4;
-                        qmc qmcVar2 = qmcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_feed.FeedMessages) {
-                                    feedSettings = bu7.p((TL_feed.FeedMessages) tLObject2);
-                                } else {
-                                    feedSettings = null;
-                                }
-                                bu7.a(i2, feedSettings);
-                                if (feedSettings != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                qmcVar2.a(Boolean.valueOf(z));
-                                return;
-                            default:
-                                boolean z2 = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z2) {
-                                    bu7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (qmcVar2 != null) {
-                                    qmcVar2.a(Boolean.valueOf(z2));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                mt7 mt7Var = bu7Var.a;
+                Activity parentActivity = mt7Var.getParentActivity();
+                int i = cyb.oj;
+                yxb yxbVar = bu7Var.b;
+                e41 v = m41.v(parentActivity, mt7Var, null, 1, this.c, 1, cyb.u0(i, yxbVar), cyb.u0(cyb.qj, yxbVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
                 return;
         }
     }

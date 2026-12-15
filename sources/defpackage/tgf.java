@@ -1,15 +1,28 @@
 package defpackage;
+public final class tgf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final zud e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-import android.os.StrictMode;
-import java.util.concurrent.Callable;
-public abstract class tgf {
-    public static Object a(Callable callable) {
-        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
-        try {
-            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
-            return callable.call();
-        } finally {
-            StrictMode.setThreadPolicy(threadPolicy);
-        }
+    public tgf(f8f f8fVar) {
+        this.a = f8fVar.a;
+        this.b = f8fVar.b;
+        this.c = f8fVar.c;
+        this.d = f8fVar.d;
+        this.e = (zud) f8fVar.k;
+        this.f = f8fVar.e;
+        this.g = f8fVar.f;
+        this.h = f8fVar.g;
+        this.i = f8fVar.h;
+        this.j = f8fVar.i;
+        this.k = f8fVar.j;
     }
 }

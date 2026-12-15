@@ -1,15 +1,27 @@
 package defpackage;
-public final class ise implements cz7 {
-    public static final ise a = new Object();
-    public static final pe4 b = new pe4("maxLabels", o40.o(c4c.q(szd.class, new kyd(1))));
-    public static final pe4 c = new pe4("confidenceThreshold", o40.o(c4c.q(szd.class, new kyd(2))));
-    public static final pe4 d = new pe4("customLocalModelOptions", o40.o(c4c.q(szd.class, new kyd(3))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ise extends c4 {
+    public static final Parcelable.Creator<ise> CREATOR = new hee((byte) 26);
+    public final int a;
+    public final int b;
+    public final byte[] c;
+
+    public ise(int i, int i2, byte[] bArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = bArr;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, null);
-        dz7Var.a(c, ((qcf) obj).a);
-        dz7Var.a(d, null);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        m9f.c(parcel, 3, this.c);
+        m9f.s(parcel, r);
     }
 }

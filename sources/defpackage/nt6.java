@@ -1,3 +1,4 @@
 package defpackage;
-public final class nt6 extends ct6 {
+public interface nt6 {
+    int a(Object obj);
 }

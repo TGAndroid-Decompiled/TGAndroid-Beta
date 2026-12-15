@@ -4,7 +4,7 @@ import java.util.ArrayDeque;
 public final class ud3 {
     public final byte[] a = new byte[8];
     public final ArrayDeque b = new ArrayDeque();
-    public final dnc c = new dnc();
+    public final knc c = new knc();
     public pd3 d;
     public byte e;
     public int f;

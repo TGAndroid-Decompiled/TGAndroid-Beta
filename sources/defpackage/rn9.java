@@ -1,83 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-public abstract class rn9 extends FrameLayout {
-    public wl0 a;
-    public final gf1 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
+import android.view.View;
+public final class rn9 extends fic {
+    public static final int b = 0;
 
-    public rn9(Context context) {
-        super(context);
-        ?? obj = new Object();
-        obj.b = Long.MIN_VALUE;
-        obj.a = -1;
-        this.b = obj;
+    static {
+        fic.h(new fic());
     }
 
-    public final void c(wl0 wl0Var) {
-        this.b.a(wl0Var, new qn9(this, (byte) 0));
+    @Override
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        ((sn9) view).h((wl0) gicVar.H, (dr9) gicVar.I);
     }
 
-    public int d() {
-        return 0;
+    @Override
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        sn9 sn9Var = new sn9(i, yxbVar, context);
+        sn9Var.setBackground(new qp9(cyb.u0(cyb.X5, yxbVar)));
+        return sn9Var;
     }
 
-    public void e(int i) {
-        int d;
-        int i2;
-        int i3;
-        int i4;
-        int d2 = s8f.d(this.a);
-        int i5 = 0;
-        if (i <= 0 && d2 <= 0) {
-            d = 0;
-        } else {
-            d = d();
-        }
-        wl0 wl0Var = this.a;
-        if (wl0Var != null && wl0Var.n) {
-            if (wl0Var.l <= 0) {
-                i2 = 0;
-            } else {
-                i2 = bm.M(((i4 - 1) << 4) + 10);
-            }
-        } else {
-            i2 = this.e;
-        }
-        wl0 wl0Var2 = this.a;
-        if (wl0Var2 != null && wl0Var2.o) {
-            if (wl0Var2.m > 0) {
-                i5 = bm.M(((i3 - 1) << 4) + 10);
-            }
-        } else {
-            i5 = this.h;
-        }
-        int i6 = i + d;
-        int i7 = d2 + d;
-        int i8 = this.d;
-        int i9 = this.f;
-        if (fi6.a0) {
-            setPadding(i8 + i7, i2, i9 + i6, i5);
-        } else {
-            setPadding(i8 + i6, i2, i9 + i7, i5);
-        }
-    }
-
-    public final void f(int i, int i2, int i3, int i4) {
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
-        int i5 = this.c;
-        if (fi6.a0) {
-            setPadding(i, i2, i3 + i5, i4);
-        } else {
-            setPadding(i + i5, i2, i3, i4);
-        }
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

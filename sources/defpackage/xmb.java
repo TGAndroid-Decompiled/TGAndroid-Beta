@@ -1,10 +1,3 @@
 package defpackage;
-
-import java.util.regex.Pattern;
-public abstract class xmb {
-    public static final int a = 0;
-
-    static {
-        Pattern.compile("\\$\\{(.*?)\\}");
-    }
+public final class xmb extends b83 {
 }

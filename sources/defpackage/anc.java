@@ -1,6 +1,6 @@
 package defpackage;
-public interface anc {
-    anc b(String str);
 
-    anc c(boolean z);
+import org.telegram.tgnet.TLObject;
+public interface anc {
+    void b(int i, TLObject tLObject);
 }

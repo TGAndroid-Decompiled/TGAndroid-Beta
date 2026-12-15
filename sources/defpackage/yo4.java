@@ -1,25 +1,39 @@
 package defpackage;
+
+import android.view.View;
 public final class yo4 {
-    public final String a;
-    public final int b = 2;
-    public final Runnable c;
-    public final float d;
-    public final float e;
-    public final so f;
+    public final iq4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public yo4(String str, float f, float f2, so soVar) {
-        this.a = str;
-        this.d = f;
-        this.e = f2;
-        this.f = soVar;
+    public yo4(iq4 iq4Var) {
+        this.a = iq4Var;
     }
 
-    public yo4(String str) {
-        this.a = str;
-    }
-
-    public yo4(String str, Runnable runnable) {
-        this.a = str;
-        this.c = runnable;
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            iq4 iq4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = iq4Var.a;
+                vp4 vp4Var = iq4Var.l;
+                view.removeOnLayoutChangeListener(vp4Var);
+                iq4Var.a.addOnLayoutChangeListener(vp4Var);
+                iq4Var.c();
+                this.g = System.currentTimeMillis();
+                return;
+            }
+            gq4 gq4Var = iq4Var.b;
+            if (!gq4Var.e()) {
+                return;
+            }
+            gq4Var.G = true;
+            gq4Var.x.start();
+            gq4Var.D.setEmpty();
+        }
     }
 }

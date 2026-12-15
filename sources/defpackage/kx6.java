@@ -1,31 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class kx6 implements qmc {
-    public final byte a;
-    public final my6 b;
-    public final TLRPC.StickerSet c;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+public final class kx6 implements Runnable {
+    public final py6 a;
+    public final long b;
+    public final byte c;
 
-    public kx6(my6 my6Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = my6Var;
-        this.c = stickerSet;
+    public kx6(py6 py6Var, long j, int i) {
+        this.a = py6Var;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        my6 my6Var = this.b;
-        ArrayList arrayList = (ArrayList) obj;
-        switch (b) {
-            case 0:
-                my6Var.h1(stickerSet.id, false);
-                return;
-            default:
-                my6Var.i1(stickerSet.id, false);
-                return;
+    public final void run() {
+        py6 py6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = py6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
     }
 }

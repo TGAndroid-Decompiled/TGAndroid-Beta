@@ -4,89 +4,165 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class vu8 extends FrameLayout {
-    public float a;
-    public final uu8 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final it8 w;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class vu8 extends eu8 {
+    public final ArrayList H2;
 
-    public vu8(it8 it8Var, Context context) {
-        super(context);
-        this.w = it8Var;
-        this.f = true;
-        uu8 uu8Var = new uu8(this, context);
-        this.b = uu8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(uu8Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(uu8Var);
-        this.d = imageReceiver2;
-        imageReceiver.u0 = false;
-        imageReceiver2.u0 = false;
-        setClipChildren(false);
-        addView(uu8Var, x2f.e(-1, -2, 21));
+    public vu8(e eVar, int i, ArrayList arrayList, yxb yxbVar) {
+        super(eVar, i, null, null, null, yxbVar);
+        ArrayList arrayList2 = new ArrayList();
+        this.H2 = arrayList2;
+        arrayList2.addAll(arrayList);
+        a1();
+        this.R0 = false;
+        this.t0 = false;
+        this.r0 = 0;
+        p8 p8Var = new p8(getContext(), this.H0);
+        p8Var.setOnClickListener(new pu8(this, (byte) 1));
+        p8Var.setCloseStyle(true);
+        this.b.addView(p8Var, h3f.d(-1, 64.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        dg9 dg9Var = this.j1;
+        int i2 = this.s0;
+        dg9Var.setPadding(i2, 0, i2, bm.M(64.0f));
+        Context context = getContext();
+        int i3 = uu8.f;
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setClipChildren(false);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setClipChildren(false);
+        if (arrayList2.size() == 1) {
+            frameLayout.addView(frameLayout2, h3f.d(-1, 94.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            uu8 uu8Var = new uu8(context, 47.0f);
+            uu8Var.d = false;
+            TLRPC.User user = (TLRPC.User) arrayList2.get(0);
+            ad0 ad0Var = uu8Var.e;
+            ad0Var.q(user);
+            uu8Var.a.g(user, ad0Var);
+            frameLayout2.addView(uu8Var, 0, h3f.e(94, 94, 17));
+        } else {
+            frameLayout.addView(frameLayout2, h3f.d(-1, 83.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
+            int i4 = 0;
+            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                TLRPC.User user2 = (TLRPC.User) arrayList2.get(i5);
+                uu8 uu8Var2 = new uu8(context, 41.5f);
+                ad0 ad0Var2 = uu8Var2.e;
+                ad0Var2.q(user2);
+                uu8Var2.a.g(user2, ad0Var2);
+                frameLayout2.addView(uu8Var2, 0, h3f.e(83, 83, 17));
+                uu8Var2.setTranslationX(bm.M(29.0f) * (-i5));
+                if (i5 == 0 && arrayList2.size() > 3) {
+                    tu8 tu8Var = uu8Var2.b;
+                    tu8Var.setAlpha(1.0f);
+                    tu8Var.b = arrayList2.size() - 3;
+                }
+                i4++;
+                if (i5 == 2) {
+                    break;
+                }
+            }
+            frameLayout.setTranslationX((i4 - 1) * bm.M(14.5f));
+        }
+        this.s2 = frameLayout;
+        G();
     }
 
-    public final void a(boolean z, boolean z2, boolean z3) {
+    public static void b1(ArrayList arrayList) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        vu8 vu8Var = new vu8(Q, dlc.t0, arrayList, Q.getResourceProvider());
+        vu8Var.A2 = true;
+        vu8Var.B2 = true;
+        vu8Var.show();
+    }
+
+    @Override
+    public final void T0(int i, View view) {
+        if (i == 0) {
+            view.setOutlineProvider(new sj((byte) 11));
+            view.setClipToOutline(true);
+            ezb.h(cyb.U6, this.H0, view);
+            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).topMargin = -bm.M(6.0f);
+        }
+    }
+
+    @Override
+    public final void U0(qyb qybVar) {
+        int i;
         float f;
-        boolean z4 = this.e;
-        uu8 uu8Var = this.b;
-        float f2 = 0.0f;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                if (z2) {
-                    f = 1.0f;
+        float f2;
+        View view = this.s2;
+        ArrayList arrayList = this.H2;
+        if (arrayList.size() == 1) {
+            i = 94;
+        } else {
+            i = 83;
+        }
+        int i2 = i;
+        if (arrayList.size() == 1) {
+            f = 28.0f;
+        } else {
+            f = 34.0f;
+        }
+        float f3 = f;
+        if (arrayList.size() == 1) {
+            f2 = 9.0f;
+        } else {
+            f2 = 14.0f;
+        }
+        qybVar.addView(view, h3f.k(0.0f, f3, 0.0f, f2, -1, i2));
+    }
+
+    @Override
+    public final void Z0(boolean z) {
+        String a0;
+        this.F2[0].setTextSize(1, 20.0f);
+        this.G2.setPadding(bm.M(30.0f), 0, bm.M(30.0f), 0);
+        this.G2.setLineSpacing(bm.M(2.0f), 1.0f);
+        fd6 fd6Var = this.F2[0];
+        ArrayList arrayList = this.H2;
+        fd6Var.setText(hi6.J0(arrayList.size(), "GiftPremiumGiftsSent"));
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).bottomMargin = bm.M(16.0f);
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).topMargin = bm.M(4.0f);
+        int size = arrayList.size();
+        if (size != 1) {
+            if (size != 2) {
+                if (size != 3) {
+                    a0 = hi6.G(arrayList.size() - 3, "GiftPremiumUsersPurchasedMany", hi6.a0("GiftPremiumUsersThree", null, 2131749405, rlc.k((TLRPC.User) arrayList.get(0), true), rlc.k((TLRPC.User) arrayList.get(1), true), rlc.k((TLRPC.User) arrayList.get(2), true)));
                 } else {
-                    f = 0.0f;
+                    a0 = hi6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749409, hi6.a0("GiftPremiumUsersThree", null, 2131749405, rlc.k((TLRPC.User) arrayList.get(0), true), rlc.k((TLRPC.User) arrayList.get(1), true), rlc.k((TLRPC.User) arrayList.get(2), true)));
                 }
-                this.h = f;
+            } else {
+                a0 = hi6.a0("GiftPremiumUsersPurchasedManyZero", null, 2131749409, hi6.a0("GiftPremiumUsersTwo", null, 2131749404, rlc.k((TLRPC.User) arrayList.get(0), true), rlc.k((TLRPC.User) arrayList.get(1), true)));
             }
-            uu8Var.invalidate();
+        } else {
+            a0 = hi6.a0(null, null, 2131749409, hi6.a0(null, null, 2131749411, rlc.k((TLRPC.User) arrayList.get(0), true)));
         }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                if (z) {
-                    f2 = 1.0f;
-                }
-                this.n = f2;
-            }
-            uu8Var.invalidate();
+        this.G2.setText(bm.V2(a0));
+        this.G2.append("\n");
+        this.G2.append("\n");
+        int size2 = arrayList.size();
+        fd6 fd6Var2 = this.G2;
+        if (size2 == 1) {
+            fd6Var2.append(bm.V2(hi6.a0("GiftPremiumGiftsSentStatusForUser", null, 2131749424, rlc.k((TLRPC.User) arrayList.get(0), true))));
+        } else {
+            fd6Var2.append(bm.V2(hi6.M0(2131749425, "GiftPremiumGiftsSentStatus")));
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-        this.d.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-        this.d.K();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.t3 * 0.6f);
-        uu8 uu8Var = this.b;
-        ViewGroup.LayoutParams layoutParams = uu8Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = uu8Var.getLayoutParams();
-        int M = i3 - bm.M(16.0f);
-        layoutParams2.height = M;
-        layoutParams.width = M;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
+    public final void a1() {
+        this.W1 = 1;
+        this.X1 = 0;
+        this.a2 = 1;
+        int size = this.O1.size();
+        int i = 1 + size;
+        this.b2 = i;
+        this.W1 = size + 2;
+        this.e2 = i;
     }
 }

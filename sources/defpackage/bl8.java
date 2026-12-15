@@ -1,23 +1,61 @@
 package defpackage;
-public final class bl8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public bl8(qna qnaVar, ro6 ro6Var, int i, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.PhotoViewer;
+public final class bl8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final cl8 b;
+
+    public bl8(cl8 cl8Var, byte b) {
         this.a = b;
-        this.b = qnaVar;
-        this.c = ro6Var;
+        this.b = cl8Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl8.run():void");
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        cl8 cl8Var = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) cl8Var.b;
+                photoViewer.R1.getNextView().setText((CharSequence) null);
+                zk8 zk8Var = photoViewer.U1;
+                zk8Var.l0 = false;
+                if (zk8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) zk8Var.o0.getLayoutParams()).topMargin = zk8Var.m0;
+                    zk8Var.m0 = -1;
+                    zk8Var.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                ((PhotoViewer) cl8Var.b).R1.setTranslationY(0.0f);
+                return;
+        }
     }
 
-    public bl8(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                zk8 zk8Var = ((PhotoViewer) this.b.b).U1;
+                Method method = zk8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(zk8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        bg4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

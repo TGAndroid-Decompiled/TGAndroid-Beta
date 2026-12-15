@@ -1,35 +1,38 @@
 package defpackage;
-public enum a5c extends t6c {
+public enum a5c extends a7c {
     public a5c() {
-        super("ScriptDataDoubleEscapedDash", 29);
+        super("ScriptDataEscapedDashDash", 23);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        if (ul1Var.j()) {
+            k4cVar.l(this);
+            k4cVar.c = a7c.a;
+            return;
+        }
         char d = ul1Var.d();
-        y4c y4cVar = t6c.S;
+        y4c y4cVar = a7c.L;
         if (d != 0) {
             if (d != '-') {
                 if (d != '<') {
-                    if (d != 65535) {
-                        d4cVar.f(d);
-                        d4cVar.c = y4cVar;
+                    if (d != '>') {
+                        k4cVar.f(d);
+                        k4cVar.c = y4cVar;
                         return;
                     }
-                    d4cVar.l(this);
-                    d4cVar.c = t6c.a;
+                    k4cVar.f(d);
+                    k4cVar.c = a7c.f;
                     return;
                 }
-                d4cVar.f(d);
-                d4cVar.c = t6c.V;
+                k4cVar.c = a7c.O;
                 return;
             }
-            d4cVar.f(d);
-            d4cVar.c = t6c.U;
+            k4cVar.f(d);
             return;
         }
-        d4cVar.m(this);
-        d4cVar.f((char) 65533);
-        d4cVar.c = y4cVar;
+        k4cVar.m(this);
+        k4cVar.f((char) 65533);
+        k4cVar.c = y4cVar;
     }
 }

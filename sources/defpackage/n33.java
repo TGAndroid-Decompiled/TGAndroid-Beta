@@ -19,7 +19,7 @@ public final class n33 extends o33 {
         if (str.length() > 0) {
             return;
         }
-        ei6.j("type must not be empty");
+        gi6.j("type must not be empty");
         throw null;
     }
 }

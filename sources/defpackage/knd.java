@@ -1,40 +1,41 @@
 package defpackage;
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-public final class knd extends qld {
-    public final Object i;
-    public String j;
-    public mqe k;
+import java.util.Set;
+public abstract class knd extends afd implements Set, j$.util.Set {
+    public transient kmd n;
 
-    public knd(ym9 ym9Var, String str, mqe mqeVar) {
-        super(ym9Var, str, mqeVar);
-        this.i = new Object();
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
     @Override
-    public final Object d(String str) {
-        mqe mqeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    mqe g = mqe.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                mqeVar = this.k;
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
             }
-            return mqeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
+            i2 += i;
         }
+        return i2;
     }
 }

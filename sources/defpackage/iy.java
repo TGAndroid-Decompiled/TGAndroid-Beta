@@ -104,7 +104,7 @@ public final class iy extends ah0 {
                 }
             }
             InputStream inputStream = this.c;
-            String str = gmc.a;
+            String str = nmc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.d;

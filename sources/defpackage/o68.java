@@ -1,17 +1,7 @@
 package defpackage;
-
-import android.app.ActivityManager;
-import android.os.Build;
-public abstract class o68 {
-    public static final boolean a;
-
-    static {
-        ClassLoader classLoader;
-        char[] cArr = p68.d;
-        boolean z = true;
-        if (!f2e.a("robolectric", Build.FINGERPRINT) && (((classLoader = p68.class.getClassLoader()) == null || (classLoader.getResource("androidx/test/espresso/Espresso.class") == null && classLoader.getResource("org/junit/runner/Runner.class") == null && classLoader.getResource("androidx/test/platform/app/InstrumentationRegistry.class") == null)) && !ActivityManager.isRunningInTestHarness())) {
-            z = false;
-        }
-        a = z;
+public final class o68 extends rl0 {
+    @Override
+    public final void a(j1e j1eVar) {
+        j1eVar.n(this);
     }
 }

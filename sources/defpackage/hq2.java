@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class hq2 extends FrameLayout implements oxb {
+public final class hq2 extends FrameLayout implements vxb {
     public final mf0 a;
 
     public hq2(Context context) {
@@ -14,15 +14,15 @@ public final class hq2 extends FrameLayout implements oxb {
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(20.0f));
-        addView(mf0Var, x2f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+        addView(mf0Var, h3f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        Drawable drawable = vxb.P0;
+        Drawable drawable = cyb.P0;
         mf0 mf0Var = this.a;
-        yt3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
+        au3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
     }
 
     @Override

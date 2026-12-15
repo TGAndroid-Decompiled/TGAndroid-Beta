@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class qu extends k4e {
+public final class qu extends u4e {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class qu extends k4e {
     public final void a() {
         switch (this.a) {
             case 3:
-                ((qna) this.b).P1 = true;
+                ((tna) this.b).P1 = true;
                 return;
             default:
                 return;
@@ -29,17 +29,17 @@ public final class qu extends k4e {
         switch (b) {
             case 0:
                 o oVar = (o) obj;
-                yvb yvbVar = oVar.R0;
-                if (yvbVar == null || !yvbVar.w()) {
+                fwb fwbVar = oVar.R0;
+                if (fwbVar == null || !fwbVar.w()) {
                     return true;
                 }
                 oVar.R0.e(false);
                 return false;
             case 1:
-                z = ((ya5) obj).m;
+                z = ((ab5) obj).m;
                 break;
             case 2:
-                z = ((qb5) obj).d;
+                z = ((sb5) obj).d;
                 break;
             default:
                 return super.b();

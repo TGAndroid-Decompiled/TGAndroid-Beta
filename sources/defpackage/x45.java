@@ -1,17 +1,16 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
 public final class x45 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
+    public final w45 a;
+    public final w45 b;
+    public float c;
+    public float d;
 
-    public x45(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
+    static {
+        w45 w45Var = w45.c;
+    }
+
+    public x45(w45 w45Var, w45 w45Var2) {
+        this.a = w45Var;
+        this.b = w45Var2;
     }
 }

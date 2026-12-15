@@ -40,9 +40,9 @@ public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
                 if (measuredHeight2 > measuredHeight) {
                     measuredHeight2 = i2 + measuredHeight;
                 }
-                View view2 = ((bh9) obj).a;
+                View view2 = ((eh9) obj).a;
                 if (view2 instanceof yd2) {
-                    ((yd2) view).H3(i2, measuredHeight2 - i2, (ih1Var.Y.getHeightWithKeyboard() - bm.M(48.0f)) - ih1Var.w.getTop(), 0.0f, (view.getY() + ih1.x0(ih1Var).getMeasuredHeight()) - ih1Var.Y.getBackgroundTranslationY(), ih1Var.Y.getMeasuredWidth(), ih1Var.Y.getBackgroundSizeY(), 0, 0, 0);
+                    ((yd2) view).I3(i2, measuredHeight2 - i2, (ih1Var.Y.getHeightWithKeyboard() - bm.M(48.0f)) - ih1Var.w.getTop(), 0.0f, (view.getY() + ih1.x0(ih1Var).getMeasuredHeight()) - ih1Var.Y.getBackgroundTranslationY(), ih1Var.Y.getMeasuredWidth(), ih1Var.Y.getBackgroundSizeY(), 0, 0, 0);
                 } else if ((view2 instanceof lm1) && ih1.y0(ih1Var) != null && ih1Var.Y != null) {
                     ((lm1) view).g0((view.getY() + ih1.z0(ih1Var).getMeasuredHeight()) - ih1Var.Y.getBackgroundTranslationY(), ih1Var.Y.getBackgroundSizeY());
                 }
@@ -61,7 +61,7 @@ public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
                     }
                     int currentItemTop = p22Var.getCurrentItemTop();
                     if (currentItemTop != Integer.MAX_VALUE) {
-                        if (ms9.f(13.0f, b32Var.q0(), currentItemTop) <= p22Var.getButtonsHideOffset()) {
+                        if (ps9.f(13.0f, b32Var.q0(), currentItemTop) <= p22Var.getButtonsHideOffset()) {
                             z = true;
                         }
                     } else {
@@ -73,10 +73,10 @@ public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
                     } else {
                         f = 0.0f;
                     }
-                    jza jzaVar = new jza(new so4(0.0f));
-                    jzaVar.b(new ov3() {
+                    mza mzaVar = new mza(new uo4(0.0f));
+                    mzaVar.b(new qv3() {
                         @Override
-                        public final void a(jza jzaVar2, float f3, float f4) {
+                        public final void a(mza mzaVar2, float f3, float f4) {
                             float f5 = f3 / 500.0f;
                             b32 b32Var2 = b32.this;
                             h22 h22Var = b32Var2.j1;
@@ -89,13 +89,13 @@ public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
                             b32Var2.q1(b32Var2.I1, 0);
                         }
                     });
-                    jzaVar.a(new g31(b32Var, es0Var, (byte) 1));
-                    kza kzaVar = new kza(500.0f);
-                    jzaVar.m = kzaVar;
-                    kzaVar.a(1.0f);
-                    jzaVar.m.b(1000.0f);
-                    jzaVar.h();
-                    b32Var.z2 = jzaVar;
+                    mzaVar.a(new g31(b32Var, es0Var, (byte) 1));
+                    nza nzaVar = new nza(500.0f);
+                    mzaVar.m = nzaVar;
+                    nzaVar.a(1.0f);
+                    mzaVar.m.b(1000.0f);
+                    mzaVar.h();
+                    b32Var.z2 = mzaVar;
                 }
                 return true;
         }

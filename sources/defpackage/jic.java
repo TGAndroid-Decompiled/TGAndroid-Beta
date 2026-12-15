@@ -1,30 +1,56 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class jic implements Executor {
-    public static final jic a;
-    public static final Handler b;
-    public static final jic[] c;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class jic extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final vwb e;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        c = new jic[]{r0};
-        b = new Handler(Looper.getMainLooper());
+    public jic(CharSequence charSequence, int i, int i2, byte b, vwb vwbVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = vwbVar;
     }
 
-    public static jic valueOf(String str) {
-        return (jic) Enum.valueOf(jic.class, str);
-    }
-
-    public static jic[] values() {
-        return (jic[]) c.clone();
+    public final void a() {
+        bm.g(this.a.subSequence(this.b, this.c).toString());
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        b.post(runnable);
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(bm.M(goa.S0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(cyb.v0(null, cyb.Qc, false));
+        } else {
+            textPaint.setColor(cyb.v0(null, cyb.Pc, false));
+        }
+        vwb vwbVar = this.e;
+        if (vwbVar != null) {
+            vwbVar.a(textPaint);
+            return;
+        }
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(bm.M(goa.S0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        vwb vwbVar = this.e;
+        if (vwbVar != null) {
+            vwbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+        }
     }
 }

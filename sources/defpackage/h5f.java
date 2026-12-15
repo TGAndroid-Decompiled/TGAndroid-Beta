@@ -1,49 +1,36 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
+import j$.util.Objects;
+import java.util.ArrayList;
 public abstract class h5f {
-    public static Intent a(Context context, ComponentName componentName) {
-        String b = b(context, componentName);
-        if (b == null) {
-            return null;
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((ecc) obj).a.g.t;
+            if (tm7.m(str2)) {
+                return "video/mp4";
+            }
+            if (tm7.i(str2)) {
+                z = true;
+            } else if (tm7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
         }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
-        if (b(context, componentName2) == null) {
-            return Intent.makeMainActivity(componentName2);
+        if (z) {
+            return "audio/mp4";
         }
-        return new Intent().setComponent(componentName2);
-    }
-
-    public static String b(Context context, ComponentName componentName) {
-        int i;
-        String string;
-        PackageManager packageManager = context.getPackageManager();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29) {
-            i = 269222528;
-        } else if (i2 >= 24) {
-            i = 787072;
-        } else {
-            i = 640;
-        }
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i);
-        String str = activityInfo.parentActivityName;
         if (str != null) {
             return str;
         }
-        Bundle bundle = activityInfo.metaData;
-        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
-            return null;
-        }
-        if (string.charAt(0) == '.') {
-            return context.getPackageName() + string;
-        }
-        return string;
+        return "application/mp4";
     }
 }

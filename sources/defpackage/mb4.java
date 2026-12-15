@@ -1,71 +1,15 @@
 package defpackage;
+public final class mb4 {
+    public final int a;
+    public final long b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class mb4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final Object d;
-
-    public mb4(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
+    public mb4(long j, int i, long j2) {
+        this.a = i;
+        this.b = j2;
     }
 
-    public final void a() {
-        ob4 ob4Var = (ob4) this.d;
-        if (ob4Var.h) {
-            ob4Var.d(this.b + this.c, 1.0f);
-            if (ob4Var.h) {
-                ob4Var.h = false;
-            }
-            ob4Var.b.F(ob4Var.f, ob4Var.a);
-        }
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                wtc wtcVar = (wtc) this.d;
-                wtcVar.P = false;
-                wtcVar.N = true;
-                wtcVar.a0 = this.b;
-                wtcVar.b0 = this.c;
-                wtcVar.requestLayout();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
-    }
-
-    private final void b(Animator animator) {
+    public final int hashCode() {
+        long j = this.b;
+        return (int) (j ^ (j >>> 32));
     }
 }

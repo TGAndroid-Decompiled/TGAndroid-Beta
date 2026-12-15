@@ -1,11 +1,21 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class bq4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
+public final class bq4 extends ImageButton {
+    public final gq4 a;
+
+    public bq4(gq4 gq4Var, Context context) {
+        super(context);
+        this.a = gq4Var;
+    }
 
     @Override
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

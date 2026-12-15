@@ -1,5 +1,5 @@
 package defpackage;
-public final class s32 implements nv3 {
+public final class s32 implements pv3 {
     public final byte a;
     public final float b;
     public final Object c;
@@ -11,7 +11,7 @@ public final class s32 implements nv3 {
     }
 
     @Override
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
+    public final void a(mza mzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         float f3 = this.b;
         Object obj = this.c;
@@ -27,24 +27,24 @@ public final class s32 implements nv3 {
                 v32Var.h = f3;
                 return;
             case 1:
-                yz9 yz9Var = (yz9) obj;
-                zz9 zz9Var = yz9Var.P;
-                if (zz9Var.l0 == jzaVar) {
-                    zz9Var.l0 = null;
+                b0a b0aVar = (b0a) obj;
+                c0a c0aVar = b0aVar.P;
+                if (c0aVar.l0 == mzaVar) {
+                    c0aVar.l0 = null;
                     if (!z) {
-                        yz9Var.k(f3);
+                        b0aVar.k(f3);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                nlb nlbVar = (nlb) obj;
+                ulb ulbVar = (ulb) obj;
                 if (!z) {
-                    nlbVar.N0.setTranslationY(f3);
-                    nlbVar.N0.L = false;
-                    nlbVar.p2 = null;
-                    nlbVar.q2 = null;
+                    ulbVar.N0.setTranslationY(f3);
+                    ulbVar.N0.L = false;
+                    ulbVar.p2 = null;
+                    ulbVar.q2 = null;
                     return;
                 }
                 return;

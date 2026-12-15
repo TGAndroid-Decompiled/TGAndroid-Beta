@@ -27,10 +27,10 @@ public final class iy0 implements Runnable {
                 return;
             case 2:
                 try {
-                    vy0Var.E();
+                    vy0Var.F();
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 3:
@@ -43,8 +43,8 @@ public final class iy0 implements Runnable {
                 return;
             case 4:
                 vy0Var.dismiss();
-                ov7.f(wkc.t0).k(193, new Object[0]);
-                bm.g3(new in6((byte) 18), 220L);
+                rv7.f(dlc.t0).k(193, new Object[0]);
+                bm.g3(new kn6((byte) 18), 220L);
                 return;
             default:
                 vy0Var.b0 = true;

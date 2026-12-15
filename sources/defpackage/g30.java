@@ -24,37 +24,37 @@ public final class g30 extends j30 {
         Context context = this.F;
         switch (b) {
             case 0:
-                xr6 xr6Var = new xr6((Activity) context);
-                xyb.X(xr6Var, vxb.xj, ((p30) callback).H0);
-                xr6Var.setTextSize(1, 17.0f);
-                xr6Var.setTypeface(bm.o());
-                xr6Var.setEllipsize(TextUtils.TruncateAt.END);
-                xr6Var.setSingleLine(true);
-                return xr6Var;
+                zr6 zr6Var = new zr6((Activity) context);
+                ezb.X(zr6Var, cyb.xj, ((p30) callback).H0);
+                zr6Var.setTextSize(1, 17.0f);
+                zr6Var.setTypeface(bm.o());
+                zr6Var.setEllipsize(TextUtils.TruncateAt.END);
+                zr6Var.setSingleLine(true);
+                return zr6Var;
             case 1:
-                xr6 xr6Var2 = new xr6((Activity) context);
+                zr6 zr6Var2 = new zr6((Activity) context);
                 p30 p30Var = (p30) callback;
-                xyb.X(xr6Var2, vxb.Bj, p30Var.H0);
-                xr6Var2.setTextSize(1, 13.0f);
-                xr6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                xr6Var2.setSingleLine(true);
-                xr6Var2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), bm.M(1.0f));
-                int i = vxb.c6;
-                tv9 V = vxb.V(vxb.u0(i, p30Var.H0), bm.M(4.0f), bm.M(4.0f));
-                tyb M = xyb.M(i);
-                rxb rxbVar = p30Var.H0;
-                xr6Var2.setBackground(V);
-                xyb.j(xr6Var2, V, null, M, rxbVar);
-                xr6Var2.setOnClickListener(new t(this, xr6Var2, (byte) 21));
-                return xr6Var2;
+                ezb.X(zr6Var2, cyb.Bj, p30Var.H0);
+                zr6Var2.setTextSize(1, 13.0f);
+                zr6Var2.setEllipsize(TextUtils.TruncateAt.END);
+                zr6Var2.setSingleLine(true);
+                zr6Var2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), bm.M(1.0f));
+                int i = cyb.c6;
+                wv9 V = cyb.V(cyb.u0(i, p30Var.H0), bm.M(4.0f), bm.M(4.0f));
+                azb M = ezb.M(i);
+                yxb yxbVar = p30Var.H0;
+                zr6Var2.setBackground(V);
+                ezb.j(zr6Var2, V, null, M, yxbVar);
+                zr6Var2.setOnClickListener(new t(this, zr6Var2, (byte) 21));
+                return zr6Var2;
             default:
-                xr6 xr6Var3 = new xr6(context);
-                xyb.X(xr6Var3, vxb.Bj, ((p7a) callback).O);
-                xr6Var3.setTextSize(1, 12.0f);
-                xr6Var3.setEllipsize(TextUtils.TruncateAt.END);
-                xr6Var3.setSingleLine(true);
-                xr6Var3.setPadding(bm.M(0.0f), 0, bm.M(0.0f), bm.M(0.0f));
-                return xr6Var3;
+                zr6 zr6Var3 = new zr6(context);
+                ezb.X(zr6Var3, cyb.Bj, ((s7a) callback).O);
+                zr6Var3.setTextSize(1, 12.0f);
+                zr6Var3.setEllipsize(TextUtils.TruncateAt.END);
+                zr6Var3.setSingleLine(true);
+                zr6Var3.setPadding(bm.M(0.0f), 0, bm.M(0.0f), bm.M(0.0f));
+                return zr6Var3;
         }
     }
 }

@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-import android.view.KeyEvent;
-import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class ufa implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final byte a = 0;
+    public final qga b;
+    public final boolean c;
+    public final TLRPC.TL_error d;
+    public final TLRPC.Message e;
+    public final TLObject f;
+    public final ab7 h;
+    public final HashMap n;
+    public final String r;
+    public final TLObject s;
 
-    public ufa(m54 m54Var, us4 us4Var, TLObject tLObject, TLRPC.StickerSet stickerSet, TLRPC.Document document, boolean z) {
-        this.a = (byte) 8;
-        this.c = m54Var;
-        this.e = us4Var;
-        this.d = tLObject;
-        this.f = stickerSet;
-        this.h = document;
-        this.b = z;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ufa.a():void");
+    public ufa(qga qgaVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, ab7 ab7Var, String str, HashMap hashMap, boolean z, TLObject tLObject2) {
+        this.b = qgaVar;
+        this.d = tL_error;
+        this.e = message;
+        this.f = tLObject;
+        this.h = ab7Var;
+        this.r = str;
+        this.n = hashMap;
+        this.c = z;
+        this.s = tLObject2;
     }
 
     @Override
@@ -36,103 +32,15 @@ public final class ufa implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ufa.run():void");
     }
 
-    public ufa(gw1 gw1Var, yd2 yd2Var, boolean z, String str, TLRPC.User[] userArr, CharacterStyle characterStyle) {
-        this.a = (byte) 3;
-        this.f = gw1Var;
-        this.c = yd2Var;
-        this.b = z;
-        this.h = str;
-        this.d = userArr;
-        this.e = characterStyle;
-    }
-
-    public ufa(rb2 rb2Var, TLRPC.TL_channels_toggleUsername tL_channels_toggleUsername, TLObject tLObject, TLRPC.TL_username tL_username, boolean z, TLRPC.TL_error tL_error) {
-        this.a = (byte) 5;
-        this.c = rb2Var;
-        this.e = tL_channels_toggleUsername;
-        this.d = tLObject;
-        this.f = tL_username;
-        this.b = z;
-        this.h = tL_error;
-    }
-
-    public ufa(by2 by2Var, boolean z, ArrayList arrayList, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2) {
-        this.a = (byte) 6;
-        this.c = by2Var;
-        this.b = z;
-        this.d = arrayList;
-        this.e = hashMap;
-        this.f = hashMap2;
-        this.h = arrayList2;
-    }
-
-    public ufa(c43 c43Var, TLObject tLObject, o61 o61Var, boolean z, HashSet hashSet, TLRPC.TL_error tL_error) {
-        this.a = (byte) 7;
-        this.c = c43Var;
-        this.d = tLObject;
-        this.e = o61Var;
-        this.b = z;
-        this.f = hashSet;
-        this.h = tL_error;
-    }
-
-    public ufa(gw1 gw1Var, de deVar, boolean[] zArr, boolean z, xa7 xa7Var, TLRPC.TL_webPage tL_webPage) {
-        this.a = (byte) 4;
-        this.f = gw1Var;
-        this.c = deVar;
-        this.d = zArr;
-        this.b = z;
-        this.e = xa7Var;
-        this.h = tL_webPage;
-    }
-
-    public ufa(yt7 yt7Var, dd6 dd6Var, boolean z, String str, TLRPC.User[] userArr, CharacterStyle characterStyle) {
-        this.a = (byte) 13;
-        this.c = yt7Var;
-        this.d = dd6Var;
-        this.b = z;
-        this.h = str;
-        this.e = userArr;
-        this.f = characterStyle;
-    }
-
-    public ufa(KeyEvent.Callback callback, TLRPC.TL_error tL_error, Object obj, Object obj2, boolean z, TLObject tLObject, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.e = tL_error;
-        this.f = obj;
-        this.h = obj2;
-        this.b = z;
-        this.d = tLObject;
-    }
-
-    public ufa(Object obj, Object obj2, Object obj3, Object obj4, Serializable serializable, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = serializable;
-        this.b = z;
-    }
-
-    public ufa(Object obj, Object obj2, Object obj3, Object obj4, boolean z, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.b = z;
-        this.h = obj5;
-    }
-
-    public ufa(String str, String str2, boolean z, HashSet hashSet, c8 c8Var, rxb rxbVar) {
-        this.a = (byte) 12;
-        this.h = str;
-        this.c = str2;
-        this.b = z;
-        this.d = hashSet;
-        this.e = c8Var;
-        this.f = rxbVar;
+    public ufa(qga qgaVar, boolean z, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, ab7 ab7Var, HashMap hashMap, String str, TLObject tLObject2) {
+        this.b = qgaVar;
+        this.c = z;
+        this.d = tL_error;
+        this.e = message;
+        this.f = tLObject;
+        this.h = ab7Var;
+        this.n = hashMap;
+        this.r = str;
+        this.s = tLObject2;
     }
 }

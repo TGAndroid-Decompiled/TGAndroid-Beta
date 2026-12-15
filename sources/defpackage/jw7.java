@@ -1,99 +1,13 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.TextAppearanceSpan;
-import java.util.ArrayList;
-import java.util.Locale;
-public final class jw7 extends kw7 {
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final of8 g;
-    public String h;
-    public Boolean i;
-
-    public jw7() {
-        ?? obj = new Object();
-        obj.a = "";
-        obj.b = null;
-        obj.c = null;
-        obj.d = null;
-        obj.e = false;
-        obj.f = false;
-        this.g = obj;
+import android.app.Notification;
+import android.net.Uri;
+public abstract class jw7 {
+    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
+        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
     }
 
-    @Override
-    public final void a(Bundle bundle) {
-        super.a(bundle);
-        of8 of8Var = this.g;
-        bundle.putCharSequence("android.selfDisplayName", of8Var.a);
-        bundle.putBundle("android.messagingStyleUser", of8Var.b());
-        bundle.putCharSequence("android.hiddenConversationTitle", this.h);
-        if (this.h != null && this.i.booleanValue()) {
-            bundle.putCharSequence("android.conversationTitle", this.h);
-        }
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            bundle.putParcelableArray("android.messages", iw7.a(arrayList));
-        }
-        ArrayList arrayList2 = this.f;
-        if (!arrayList2.isEmpty()) {
-            bundle.putParcelableArray("android.messages.historic", iw7.a(arrayList2));
-        }
-        Boolean bool = this.i;
-        if (bool != null) {
-            bundle.putBoolean("android.isGroupConversation", bool.booleanValue());
-        }
-    }
-
-    @Override
-    public final void b(defpackage.z41 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jw7.b(z41):void");
-    }
-
-    @Override
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$MessagingStyle";
-    }
-
-    public final SpannableStringBuilder d(iw7 iw7Var) {
-        cj0 cj0Var;
-        String str = cj0.b;
-        if (TextUtils.getLayoutDirectionFromLocale(Locale.getDefault()) == 1) {
-            cj0Var = cj0.e;
-        } else {
-            cj0Var = cj0.d;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        CharSequence charSequence = iw7Var.c.a;
-        int i = -16777216;
-        if (TextUtils.isEmpty(charSequence)) {
-            charSequence = this.g.a;
-            int i2 = this.a.w;
-            if (i2 != 0) {
-                i = i2;
-            }
-        }
-        SpannableStringBuilder c = cj0Var.c(charSequence);
-        spannableStringBuilder.append((CharSequence) c);
-        spannableStringBuilder.setSpan(new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null), spannableStringBuilder.length() - c.length(), spannableStringBuilder.length(), 33);
-        CharSequence charSequence2 = iw7Var.a;
-        if (charSequence2 == null) {
-            charSequence2 = "";
-        }
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) cj0Var.c(charSequence2));
-        return spannableStringBuilder;
-    }
-
-    public jw7(of8 of8Var) {
-        if (!TextUtils.isEmpty(of8Var.a)) {
-            this.g = of8Var;
-        } else {
-            ei6.j("User's name must not be empty.");
-            throw null;
-        }
+    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
+        return message.setData(str, uri);
     }
 }

@@ -33,16 +33,16 @@ public final class yg2 implements Runnable {
         this.b = str;
     }
 
-    public yg2(n95 n95Var, long j, String str, boolean z, qmc qmcVar) {
-        this.e = n95Var;
+    public yg2(p95 p95Var, long j, String str, boolean z, xmc xmcVar) {
+        this.e = p95Var;
         this.c = j;
         this.b = str;
         this.d = z;
-        this.f = qmcVar;
+        this.f = xmcVar;
     }
 
-    public yg2(wl7 wl7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = wl7Var;
+    public yg2(zl7 zl7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = zl7Var;
         this.d = z;
         this.c = j;
         this.f = numArr;

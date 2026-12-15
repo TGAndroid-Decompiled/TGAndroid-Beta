@@ -1,17 +1,52 @@
 package defpackage;
-public final class khe implements cz7 {
-    public static final khe a = new Object();
+public final class khe extends d3f {
+    private static final khe zzf;
+    private static volatile tbf zzg;
+    private int zzc;
+    private long zzd;
+    private long zze;
 
     static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+        ?? d3fVar = new d3f();
+        zzf = d3fVar;
+        d3f.g(khe.class, d3fVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final Object d(int i) {
+        tbf tbfVar;
+        switch (cie.a[i - 1]) {
+            case 1:
+                return new d3f();
+            case 2:
+                return new z2f(zzf);
+            case 3:
+                return new icf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                tbf tbfVar2 = zzg;
+                if (tbfVar2 == null) {
+                    synchronized (khe.class) {
+                        tbf tbfVar3 = zzg;
+                        tbfVar = tbfVar3;
+                        if (tbfVar3 == null) {
+                            ?? obj = new Object();
+                            zzg = obj;
+                            tbfVar = obj;
+                        }
+                    }
+                    return tbfVar;
+                }
+                return tbfVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                xad.b();
+                break;
         }
-        throw new ClassCastException();
+        return null;
     }
 }

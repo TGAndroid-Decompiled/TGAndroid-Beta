@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.os.Bundle;
-public interface o2a {
-    Bundle c();
+import java.util.LinkedHashMap;
+public final class o2a extends wrc {
+    public final LinkedHashMap b = new LinkedHashMap();
 }

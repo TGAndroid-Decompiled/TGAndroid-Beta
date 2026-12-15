@@ -1,17 +1,12 @@
 package defpackage;
-public final class zpe implements cz7 {
-    public static final zpe a = new Object();
 
-    static {
-        c4c.y(c4c.q(szd.class, new kyd(1)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class zpe {
+    public static final zpe c = new zpe();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final pv2 a = new pv2((byte) 1);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.rqe a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zpe.a(java.lang.Class):rqe");
     }
 }

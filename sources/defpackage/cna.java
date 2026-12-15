@@ -1,47 +1,76 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class cna extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final qna c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class cna extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final tna c;
 
-    public cna(qna qnaVar) {
-        this.c = qnaVar;
+    public cna(tna tnaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = tnaVar;
+        this.b = z;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = bm.M(25.0f);
-        qna qnaVar = this.c;
-        float min = Math.min(bounds.top, qnaVar.n1 - qnaVar.h1.getY());
-        int u0 = vxb.u0(vxb.b5, qnaVar.H0);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        tna tnaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = tnaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                if (animator.equals(tnaVar.u1)) {
+                    tnaVar.u1 = null;
+                    return;
+                }
+                return;
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        tna tnaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = tnaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        tnaVar.J1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = tnaVar.m1;
+                if (animator.equals(tnaVar.u1)) {
+                    if (!z) {
+                        tnaVar.i1.setVisibility(4);
+                        FrameLayout frameLayout2 = tnaVar.T1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        tnaVar.l1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    tnaVar.u1 = null;
+                    return;
+                }
+                return;
+        }
     }
 }

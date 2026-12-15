@@ -1,53 +1,72 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.Components.d;
-public final class qp3 implements yp3, l15 {
-    public final byte a;
-    public final xp3 b;
+import android.media.AudioRecord;
+import java.util.Arrays;
+public final class qp3 {
+    public final Object a = new Object();
+    public byte[] b = new byte[320000];
+    public int c;
+    public boolean d;
+    public AudioRecord e;
+    public Thread f;
+    public volatile wq3 g;
+    public double h;
+    public int i;
 
-    public qp3(xp3 xp3Var, byte b) {
-        this.a = b;
-        this.b = xp3Var;
-    }
-
-    public final int a(float f, float f2) {
-        xp3 xp3Var = this.b;
-        RectF rectF = xp3Var.y;
-        if (xp3Var.p(rectF)) {
-            return xp3Var.x.a(f, f2, rectF);
+    public final void a(int i, byte[] bArr) {
+        synchronized (this.a) {
+            int i2 = this.c + i;
+            if (i2 > 19200000) {
+                return;
+            }
+            byte[] bArr2 = this.b;
+            if (i2 > bArr2.length) {
+                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
+                this.b = bArr2;
+            }
+            System.arraycopy(bArr, 0, bArr2, this.c, i);
+            this.c += i;
+            this.a.notifyAll();
         }
-        return 0;
     }
 
-    @Override
-    public final void b(Canvas canvas) {
-        byte b = this.a;
-        xp3 xp3Var = this.b;
-        switch (b) {
-            case 3:
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                d dVar = xp3Var.f;
-                dVar.a.b2.getLocationInWindow(iArr);
-                xp3Var.w.getLocationInWindow(iArr2);
-                canvas.save();
-                canvas.translate(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
-                dVar.a(canvas);
-                canvas.restore();
-                return;
-            default:
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                d dVar2 = xp3Var.f;
-                dVar2.a.b2.getLocationInWindow(iArr3);
-                xp3Var.w.getLocationInWindow(iArr4);
-                canvas.save();
-                canvas.translate(iArr3[0] - iArr4[0], iArr3[1] - iArr4[1]);
-                dVar2.a(canvas);
-                canvas.restore();
-                return;
+    public final byte[] b(int i, int i2) {
+        byte[] copyOfRange;
+        synchronized (this.a) {
+            int max = Math.max(0, Math.min(i, this.c));
+            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
+        }
+        return copyOfRange;
+    }
+
+    public final int c() {
+        int i;
+        synchronized (this.a) {
+            i = this.c;
+        }
+        return i;
+    }
+
+    public final void d() {
+        synchronized (this.a) {
+            this.d = true;
+            this.a.notifyAll();
+        }
+        AudioRecord audioRecord = this.e;
+        if (audioRecord != null) {
+            try {
+                audioRecord.stop();
+            } catch (Exception unused) {
+            }
+            try {
+                Thread thread = this.f;
+                if (thread != null) {
+                    thread.join(300L);
+                }
+            } catch (InterruptedException unused2) {
+            }
+            this.e.release();
+            this.e = null;
         }
     }
 }

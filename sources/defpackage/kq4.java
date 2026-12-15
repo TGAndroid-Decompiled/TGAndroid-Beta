@@ -1,13 +1,4 @@
 package defpackage;
-public final class kq4 extends rz2 {
-    public Throwable a;
-    public Object b;
-    public int c;
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return oxe.a(null, null, null, this);
-    }
+public interface kq4 {
+    Object c(Object obj, qz2 qz2Var);
 }

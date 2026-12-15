@@ -1,121 +1,96 @@
 package defpackage;
-public final class eed implements z7a {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
 
-    public eed(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = c5f.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class eed implements ServiceConnection {
+    public final Context a;
+    public final Intent b;
+    public final ScheduledThreadPoolExecutor c;
+    public final ArrayDeque d;
+    public ced e;
+    public boolean f;
+
+    public eed(Context context) {
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new ry7("Firebase-FirebaseInstanceIdServiceConnection"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = new ArrayDeque();
+        this.f = false;
+        Context applicationContext = context.getApplicationContext();
+        this.a = applicationContext;
+        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
+        this.c = scheduledThreadPoolExecutor;
     }
 
-    @Override
-    public final long a() {
-        return this.f;
-    }
-
-    @Override
-    public final long b() {
-        return this.a + this.b;
-    }
-
-    @Override
-    public final long c(long j) {
-        long j2;
-        double d;
-        long j3 = j - this.a;
-        if (d() && j3 > this.b) {
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d2 = (j3 * 256.0d) / this.e;
-            int f = gmc.f(jArr, (long) d2, true);
-            long j4 = this.c;
-            long j5 = (f * j4) / 100;
-            long j6 = jArr[f];
-            int i = f + 1;
-            long j7 = (j4 * i) / 100;
-            if (f == 99) {
-                j2 = 256;
-            } else {
-                j2 = jArr[i];
+    public final synchronized void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "flush queue called");
+        }
+        while (!this.d.isEmpty()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "found intent to be delivered");
             }
-            if (j6 == j2) {
-                d = 0.0d;
+            ced cedVar = this.e;
+            if (cedVar != null && cedVar.isBinderAlive()) {
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
+                }
+                this.e.a((ded) this.d.poll());
             } else {
-                d = (d2 - j6) / (j2 - j6);
+                c();
+                return;
             }
-            return Math.round(d * (j7 - j5)) + j5;
         }
-        return 0L;
+    }
+
+    public final synchronized Task b(Intent intent) {
+        ded dedVar;
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
+        }
+        dedVar = new ded(intent);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
+        dedVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new d3c(scheduledThreadPoolExecutor.schedule(new z2d(dedVar, (byte) 15), 20L, TimeUnit.SECONDS), (byte) 27));
+        this.d.add(dedVar);
+        a();
+        return dedVar.b.getTask();
+    }
+
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eed.c():void");
     }
 
     @Override
-    public final boolean d() {
-        if (this.g != null) {
-            return true;
+    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final t7a f(long j) {
-        double d;
-        double d2;
-        boolean d3 = d();
-        int i = this.b;
-        long j2 = this.a;
-        if (!d3) {
-            w7a w7aVar = new w7a(0L, j2 + i);
-            return new t7a(w7aVar, w7aVar);
-        }
-        long j3 = gmc.j(j, 0L, this.c);
-        double d4 = (j3 * 100.0d) / this.c;
-        double d5 = 0.0d;
-        if (d4 <= 0.0d) {
-            d = 256.0d;
-        } else if (d4 >= 100.0d) {
-            d = 256.0d;
-            d5 = 256.0d;
-        } else {
-            int i2 = (int) d4;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d6 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
+        this.f = false;
+        if (!(iBinder instanceof ced)) {
+            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
+            ArrayDeque arrayDeque = this.d;
+            while (!arrayDeque.isEmpty()) {
+                ((ded) arrayDeque.poll()).b.trySetResult(null);
             }
-            d5 = ((d2 - d6) * (d4 - i2)) + d6;
+            return;
         }
-        long j4 = this.e;
-        w7a w7aVar2 = new w7a(j3, j2 + gmc.j(Math.round((d5 / d) * j4), i, j4 - 1));
-        return new t7a(w7aVar2, w7aVar2);
+        this.e = (ced) iBinder;
+        a();
     }
 
     @Override
-    public final int g() {
-        return this.d;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+        }
+        a();
     }
 }

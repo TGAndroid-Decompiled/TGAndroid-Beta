@@ -1,135 +1,144 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.transition.Transition;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SecretMediaViewer;
-public final class zk8 extends Transition {
-    public final byte a;
-    public final Object b;
+public final class zk8 extends ml8 {
+    public final byte p0;
+    public final nv7 q0;
 
-    public zk8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zk8(nv7 nv7Var, Context context, pl8 pl8Var, FrameLayout frameLayout, byte b) {
+        super(context, pl8Var, frameLayout);
+        this.p0 = b;
+        this.q0 = nv7Var;
     }
 
     @Override
-    public final void captureEndValues(TransitionValues transitionValues) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final boolean D() {
+        switch (this.p0) {
             case 0:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (transitionValues.view == photoViewer.R1) {
-                    transitionValues.values.put("translationY", Integer.valueOf(photoViewer.U1.getPendingMarginTopDiff()));
-                    return;
-                }
-                return;
+                return !((PhotoViewer) this.q0).s;
+            default:
+                return super.D();
+        }
+    }
+
+    @Override
+    public final void E() {
+        switch (this.p0) {
             case 1:
-                return;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                if (transitionValues.view == secretMediaViewer.Y) {
-                    transitionValues.values.put("translationY", Integer.valueOf(secretMediaViewer.Z.getPendingMarginTopDiff()));
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.K && getScrollY() <= 0) {
+                    bm.g3(secretMediaViewer.q1, 3000L);
                     return;
                 }
                 return;
             default:
-                transitionValues.values.put("start", Boolean.FALSE);
-                meb mebVar = (meb) obj;
-                transitionValues.values.put("offset", Integer.valueOf(mebVar.b.getTop() + mebVar.U1));
                 return;
         }
     }
 
     @Override
-    public final void captureStartValues(TransitionValues transitionValues) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                View view = transitionValues.view;
-                wk8 wk8Var = ((PhotoViewer) obj).U1;
-                if (view == wk8Var) {
-                    transitionValues.values.put("scrollY", Integer.valueOf(wk8Var.getScrollY()));
-                    return;
-                }
-                return;
+    public final void F() {
+        switch (this.p0) {
             case 1:
-                return;
-            case 2:
-                View view2 = transitionValues.view;
-                wk8 wk8Var2 = ((SecretMediaViewer) obj).Z;
-                if (view2 == wk8Var2) {
-                    transitionValues.values.put("scrollY", Integer.valueOf(wk8Var2.getScrollY()));
-                    return;
-                }
+                bm.r(((SecretMediaViewer) this.q0).q1);
                 return;
             default:
-                transitionValues.values.put("start", Boolean.TRUE);
-                meb mebVar = (meb) obj;
-                transitionValues.values.put("offset", Integer.valueOf(mebVar.b.getTop() + mebVar.U1));
                 return;
         }
     }
 
     @Override
-    public final Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        int intValue;
-        int intValue2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (transitionValues.view == photoViewer.U1) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
-                    ofInt.addListener(new yk8(this, (byte) 0));
-                    ofInt.addUpdateListener(new qf6(this, (byte) 16));
-                    return ofInt;
-                } else if (transitionValues2.view != photoViewer.R1 || (intValue = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
-                    return null;
-                } else {
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(photoViewer.R1, View.TRANSLATION_Y, 0.0f, intValue);
-                    ofFloat.addListener(new yk8(this, (byte) 1));
-                    return ofFloat;
-                }
+    public final void G() {
+        boolean z;
+        switch (this.p0) {
             case 1:
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat2.addUpdateListener(new b29(this, (byte) 21));
-                return ofFloat2;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
-                if (transitionValues.view == secretMediaViewer.Z) {
-                    ValueAnimator ofInt2 = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
-                    ofInt2.addListener(new u6a(this, (byte) 0));
-                    ofInt2.addUpdateListener(new b29(this, (byte) 26));
-                    return ofInt2;
-                } else if (transitionValues2.view != secretMediaViewer.Y || (intValue2 = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
-                    return null;
-                } else {
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(secretMediaViewer.Y, View.TRANSLATION_Y, 0.0f, intValue2);
-                    ofFloat3.addListener(new u6a(this, (byte) 1));
-                    return ofFloat3;
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.J0 == null) {
+                    if (getScrollY() < getMeasuredHeight() / 3.0f && secretMediaViewer.j0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    secretMediaViewer.l(z, true);
+                    return;
                 }
+                return;
             default:
-                int i = ((meb) obj).U1;
-                int intValue3 = ((Integer) transitionValues.values.get("offset")).intValue() - ((Integer) transitionValues2.values.get("offset")).intValue();
-                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat4.setDuration(250L);
-                ofFloat4.addUpdateListener(new co(this, intValue3, i, (byte) 5));
-                return ofFloat4;
+                return;
         }
     }
 
-    private final void a(TransitionValues transitionValues) {
-    }
-
-    private final void b(TransitionValues transitionValues) {
+    @Override
+    public final void invalidate() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        switch (this.p0) {
+            case 0:
+                super.invalidate();
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                bk8[] bk8VarArr = photoViewer.X0;
+                ImageView[] imageViewArr = photoViewer.y3;
+                if (photoViewer.K) {
+                    int scrollY = getScrollY();
+                    float translationY = photoViewer.R1.getTranslationY();
+                    float f = 0.0f;
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (!z) {
+                        int b = bk8VarArr[0].b() + bk8VarArr[0].j;
+                        if (D()) {
+                            i = bm.m;
+                        } else {
+                            i = 0;
+                        }
+                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + i)) - bm.M(12.0f);
+                        if (top > bm.M(32.0f) + ((int) imageViewArr[0].getY())) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (top > b) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        z2 = z3;
+                    }
+                    if (photoViewer.z3) {
+                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
+                            imageViewArr[0].setTag(2);
+                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new b48(this, (byte) 15)).start();
+                        } else if (imageViewArr[0].getTag() == null && !z2) {
+                            imageViewArr[0].setTag(3);
+                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
+                        }
+                    }
+                    bk8 bk8Var = bk8VarArr[0];
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    bk8Var.e(2, f, true);
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 }

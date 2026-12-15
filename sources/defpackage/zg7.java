@@ -1,38 +1,32 @@
 package defpackage;
-public final class zg7 implements Runnable {
-    public final byte a;
-    public final ij7 b;
-    public final long c;
-    public final Runnable d;
 
-    public zg7(ij7 ij7Var, long j, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = ij7Var;
-        this.c = j;
-        this.d = runnable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class zg7 implements Runnable {
+    public final lj7 a;
+    public final TLRPC.TL_messages_dialogs b;
+    public final ArrayList c;
+    public final TLRPC.TL_messages_dialogs d;
+    public final byte e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public final Runnable r;
+
+    public zg7(lj7 lj7Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, ArrayList arrayList, TLRPC.TL_messages_dialogs tL_messages_dialogs2, int i, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, Runnable runnable) {
+        this.a = lj7Var;
+        this.b = tL_messages_dialogs;
+        this.c = arrayList;
+        this.d = tL_messages_dialogs2;
+        this.e = i;
+        this.f = arrayList2;
+        this.h = arrayList3;
+        this.n = arrayList4;
+        this.r = runnable;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        long j = this.c;
-        ij7 ij7Var = this.b;
-        switch (b) {
-            case 0:
-                ij7Var.e3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                ij7Var.e3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zg7.run():void");
     }
 }

@@ -1,35 +1,3 @@
 package defpackage;
-public final class p4f extends jhe {
-    private static final p4f zzb;
-    private int zzd;
-    private int zzf;
-    private hie zze = vpe.e;
-    private String zzg = "";
-
-    static {
-        p4f p4fVar = new p4f();
-        zzb = p4fVar;
-        jhe.k(p4f.class, p4fVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lfe(zzb);
-                }
-                return new p4f();
-            }
-            return new bqe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        return (byte) 1;
-    }
+public interface p4f extends a5f {
 }

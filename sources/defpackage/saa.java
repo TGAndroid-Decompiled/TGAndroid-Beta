@@ -1,13 +1,14 @@
 package defpackage;
-public final class saa extends ve3 {
-    public final xaa F;
 
-    public saa(xaa xaaVar) {
-        this.F = xaaVar;
-    }
-
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class saa extends EditTextBoldCursor {
     @Override
-    public final void P(bh9 bh9Var) {
-        this.F.V0();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && !bm.H3(this)) {
+            clearFocus();
+            requestFocus();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -6,12 +6,12 @@ public final class re1 implements Runnable {
     public final Object d;
     public final Object e;
 
-    public re1(vv9 vv9Var, se1 se1Var, l87 l87Var, h87 h87Var) {
+    public re1(yv9 yv9Var, se1 se1Var, o87 o87Var, k87 k87Var) {
         this.a = (byte) 0;
-        this.e = vv9Var;
+        this.e = yv9Var;
         this.b = se1Var;
-        this.c = l87Var;
-        this.d = h87Var;
+        this.c = o87Var;
+        this.d = k87Var;
     }
 
     private final void a() {

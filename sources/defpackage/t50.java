@@ -13,13 +13,13 @@ public final class t50 {
     public static int u;
     public final AudioTrack a;
     public final z10 b;
-    public final ui9 c;
+    public final xi9 c;
     public o50 d;
     public final w50 e;
     public final boolean f;
     public final int g;
     public final s50 h;
-    public final se6 i = new se6(Thread.currentThread());
+    public final ue6 i = new ue6(Thread.currentThread());
     public boolean j;
     public long k;
     public long l;
@@ -30,25 +30,25 @@ public final class t50 {
     public int q;
     public boolean r;
 
-    public t50(AudioTrack audioTrack, z10 z10Var, ui9 ui9Var, pqb pqbVar) {
+    public t50(AudioTrack audioTrack, z10 z10Var, xi9 xi9Var, wqb wqbVar) {
         int i;
         s50 s50Var;
         this.a = audioTrack;
         this.b = z10Var;
-        this.c = ui9Var;
+        this.c = xi9Var;
         int i2 = z10Var.a;
-        boolean N = gmc.N(i2);
+        boolean N = nmc.N(i2);
         this.f = N;
         if (N) {
-            i = gmc.u(i2) * Integer.bitCount(z10Var.c);
+            i = nmc.u(i2) * Integer.bitCount(z10Var.c);
             this.g = i;
         } else {
             i = -1;
             this.g = -1;
         }
-        this.e = new w50(new pv2(this), pqbVar, audioTrack, z10Var.a, i, z10Var.f);
-        if (Build.VERSION.SDK_INT >= 24 && ui9Var != null) {
-            this.d = new o50(audioTrack, ui9Var);
+        this.e = new w50(new pv2(this), wqbVar, audioTrack, z10Var.a, i, z10Var.f);
+        if (Build.VERSION.SDK_INT >= 24 && xi9Var != null) {
+            this.d = new o50(audioTrack, xi9Var);
         }
         if (c()) {
             s50Var = new s50(this);
@@ -66,7 +66,7 @@ public final class t50 {
         if (this.f) {
             long j = this.k;
             long j2 = this.g;
-            String str = gmc.a;
+            String str = nmc.a;
             return ((j + j2) - 1) / j2;
         }
         return this.l;
@@ -99,10 +99,10 @@ public final class t50 {
         }
     }
 
-    public final void f(zo8 zo8Var) {
+    public final void f(cp8 cp8Var) {
         LogSessionId logSessionId;
         if (Build.VERSION.SDK_INT >= 31) {
-            LogSessionId a = zo8Var.a();
+            LogSessionId a = cp8Var.a();
             logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
             if (!a.equals(logSessionId)) {
                 this.a.setLogSessionId(a);
@@ -113,7 +113,7 @@ public final class t50 {
     public final boolean g(long j, int i, ByteBuffer byteBuffer) {
         AudioTrack audioTrack;
         int write;
-        ui9 ui9Var;
+        xi9 xi9Var;
         v50 v50Var;
         e10 e10Var;
         boolean z;
@@ -125,10 +125,10 @@ public final class t50 {
         if (!z3 && this.p == 0) {
             this.p = ed3.k(z10Var.a, byteBuffer);
         }
-        se6 se6Var = this.i;
-        se6Var.getClass();
+        ue6 ue6Var = this.i;
+        ue6Var.getClass();
         Thread currentThread = Thread.currentThread();
-        Thread thread = se6Var.a;
+        Thread thread = ue6Var.a;
         AudioTrack audioTrack2 = this.a;
         boolean z4 = false;
         if (currentThread == thread) {
@@ -139,7 +139,7 @@ public final class t50 {
             } else {
                 boolean z5 = this.r;
                 audioTrack = audioTrack2;
-                if (b > gmc.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
+                if (b > nmc.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
                     z = true;
                 } else {
                     z = false;
@@ -158,7 +158,7 @@ public final class t50 {
             }
             this.q = i2;
             if (z2) {
-                se6Var.e(-1, new g10((byte) 2));
+                ue6Var.e(-1, new g10((byte) 2));
             }
         } else {
             audioTrack = audioTrack2;
@@ -211,7 +211,7 @@ public final class t50 {
             if ((Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32) {
                 z4 = true;
             }
-            if (z4 && (ui9Var = this.c) != null && (e10Var = (v50Var = (v50) ui9Var.a).h) != null) {
+            if (z4 && (xi9Var = this.c) != null && (e10Var = (v50Var = (v50) xi9Var.a).h) != null) {
                 b10 b10Var = b10.f;
                 v50Var.g = b10Var;
                 e10Var.n(b10Var);

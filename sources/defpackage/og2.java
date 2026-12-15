@@ -27,18 +27,18 @@ public final class og2 implements v22 {
         try {
             HashMap<Object, Object> selectedPhotos = vg2Var.N1.p1.getSelectedPhotos();
             if (!selectedPhotos.isEmpty()) {
-                qu6 qu6Var = (qu6) selectedPhotos.values().iterator().next();
-                String str = qu6Var.h;
+                tu6 tu6Var = (tu6) selectedPhotos.values().iterator().next();
+                String str = tu6Var.h;
                 if (str == null) {
-                    str = qu6Var.I;
+                    str = tu6Var.I;
                 }
                 if (str != null) {
-                    File A = uf4.A(4);
+                    File A = wf4.A(4);
                     File file = new File(A, Utilities.b.nextInt() + ".jpg");
                     Point e1 = bm.e1();
-                    Bitmap H = pt5.H(str, null, (float) e1.x, (float) e1.y, true);
+                    Bitmap H = rt5.H(str, null, (float) e1.x, (float) e1.y, true);
                     H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                    lg2 lg2Var = new lg2(new q6d(file, file, ""), H, false, (byte) 2);
+                    lg2 lg2Var = new lg2(new a7d(file, file, ""), H, false, (byte) 2);
                     lg2Var.X1 = vg2Var.U1;
                     lg2Var.H1 = false;
                     lg2Var.G1 = false;
@@ -49,7 +49,7 @@ public final class og2 implements v22 {
                 }
             }
         } catch (Throwable th) {
-            zf4.g(th, true);
+            bg4.g(th, true);
         }
     }
 

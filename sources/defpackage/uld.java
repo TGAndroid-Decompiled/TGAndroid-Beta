@@ -1,59 +1,79 @@
 package defpackage;
 
-import java.util.List;
 import java.util.ListIterator;
-public final class uld extends d3 implements ListIterator {
-    public final m3 e;
+public final class uld extends bkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final kmd d;
 
-    public uld(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
+    public uld(kmd kmdVar, int i) {
+        super((byte) 6);
+        int size = kmdVar.size();
+        plf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = kmdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
     public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((tmd) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
     }
 
     @Override
     public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        g95.p();
+        return null;
     }
 
     @Override
     public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
+        return this.c;
     }
 
     @Override
     public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        g95.p();
+        return null;
     }
 
     @Override
     public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
+        return this.c - 1;
     }
 
     @Override
     public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    public uld(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+        throw new UnsupportedOperationException();
     }
 }

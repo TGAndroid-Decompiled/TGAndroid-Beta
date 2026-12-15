@@ -1,70 +1,103 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class moa implements View.OnClickListener {
-    public final byte a;
-    public final nsa b;
+import java.util.HashSet;
+import java.util.Random;
+public final class moa extends View implements vxb {
+    public Random a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public float f;
+    public float h;
+    public float n;
 
-    public moa(nsa nsaVar, byte b) {
-        this.a = b;
-        this.b = nsaVar;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+        float f3 = 3.0f;
+        int measuredWidth = (getMeasuredWidth() / 2) - bm.M(3.0f);
+        int M = bm.M(1.0f) + ((bm.M(1.0f) + measuredWidth) * 7);
+        f73 f73Var = f73.g;
+        float f4 = this.f;
+        if (f4 > 0.4f) {
+            f = (f4 - 0.4f) / 0.6f;
+        } else {
+            f = 0.0f;
+        }
+        float interpolation = f73Var.getInterpolation(f);
+        float f5 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
+        canvas.save();
+        canvas.translate(0.0f, (-ps9.f(4.0f, getMeasuredHeight(), M)) * f5);
+        int i = 0;
+        for (int i2 = 7; i < i2; i2 = 7) {
+            int M2 = ((bm.M(1.0f) + measuredWidth) * i) + bm.M(f3);
+            RectF rectF = bm.P;
+            float f6 = M2;
+            float f7 = M2 + measuredWidth;
+            rectF.set(0.0f, f6, measuredWidth, f7);
+            canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), paint2);
+            rectF.set(bm.M(1.0f) + measuredWidth, f6, ps9.v(1.0f, measuredWidth, measuredWidth), f7);
+            canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), paint2);
+            i++;
+            f3 = f3;
+        }
+        float f8 = f3;
+        canvas.restore();
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), bm.M(4.0f), this.d);
+        canvas.translate(0.0f, getMeasuredHeight() - bm.M(4.0f));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), bm.M(4.0f), this.e);
+        canvas.restore();
+        float measuredHeight = ((getMeasuredHeight() - bm.M(21.0f)) * f5) + bm.M(f8);
+        RectF rectF2 = bm.P;
+        rectF2.set(getMeasuredWidth() - bm.M(f8), measuredHeight, getMeasuredWidth(), bm.M(15.0f) + measuredHeight);
+        canvas.drawRoundRect(rectF2, bm.M(1.5f), bm.M(1.5f), paint);
+        float centerY = rectF2.centerY();
+        float M3 = bm.M(0.5f) + measuredWidth;
+        rectF2.set(M3 - bm.M(8.0f), centerY - bm.M(f8), M3 + bm.M(8.0f), centerY + bm.M(f8));
+        canvas.drawRoundRect(rectF2, bm.M(f8), bm.M(f8), paint);
+        float f9 = this.f + 0.016f;
+        this.f = f9;
+        if (f9 > 1.0f) {
+            this.h = this.n;
+            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
+            this.n = abs;
+            if (abs > this.h) {
+                f2 = abs + 0.3f;
+                this.n = f2;
+            } else {
+                f2 = abs - 0.3f;
+                this.n = f2;
+            }
+            this.n = Math.max(0.0f, Math.min(1.0f, f2));
+            this.f = 0.0f;
+        }
+        invalidate();
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        nsa nsaVar = this.b;
-        switch (b) {
-            case 0:
-                int closestTab = nsaVar.getClosestTab();
-                q06 K = q06.K(nsaVar.y1, view);
-                K.Q = false;
-                if (nsaVar.M(closestTab, new fv8(K, (byte) 15))) {
-                    if (closestTab != 13 && closestTab != 11) {
-                        K.q0 = true;
-                    } else {
-                        K.d0(0.0f, -bm.M(52.0f));
-                    }
-                    K.s = (short) 0;
-                    K.c0();
-                    return;
-                }
-                return;
-            case 1:
-                fva fvaVar = nsaVar.J;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = fvaVar.b;
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-                }
-                if (nsaVar.M(nsaVar.getClosestTab(), new o89(nsaVar, (byte) 10))) {
-                    fvaVar.U(null, null);
-                    return;
-                }
-                return;
-            case 2:
-                nsaVar.F(true);
-                return;
-            case 3:
-                if (nsaVar.t0.getAlpha() >= 0.1f) {
-                    ipa ipaVar = nsaVar.b0;
-                    if (ipaVar != null && ipaVar.h()) {
-                        ipaVar.j();
-                    }
-                    mpa mpaVar = nsaVar.c0;
-                    if (mpaVar != null && mpaVar.f) {
-                        nsaVar.v1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                e eVar = nsaVar.y1;
-                eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                nlb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                return;
+    public final void updateColors() {
+        try {
+            Paint paint = this.b;
+            int i = cyb.ag;
+            paint.setColor(hp2.o(cyb.v0(null, i, false), 76));
+            this.c.setColor(cyb.v0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -11,7 +11,7 @@ import org.webrtc.RendererCommon;
 public final class cb1 extends ViewGroup {
     public final bb1 E;
     public final FrameLayout a;
-    public final iwc b;
+    public final qwc b;
     public final int c;
     public final int d;
     public boolean e;
@@ -37,19 +37,19 @@ public final class cb1 extends ViewGroup {
         frameLayout.setOutlineProvider(new lm0(this, (byte) 2));
         frameLayout.setClipToOutline(true);
         frameLayout.setElevation(bm.M(2.0f));
-        iwc iwcVar = new iwc(launchActivity, false, true, false, false);
-        this.b = iwcVar;
+        qwc qwcVar = new qwc(launchActivity, false, true, false, false);
+        this.b = qwcVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        hwc hwcVar = iwcVar.d;
-        hwcVar.setScalingType(scalingType);
-        hwcVar.setEnableHardwareScaler(true);
-        hwcVar.setMirror(true);
-        iwcVar.b0 = (byte) 0;
-        View view = iwcVar.h;
+        pwc pwcVar = qwcVar.d;
+        pwcVar.setScalingType(scalingType);
+        pwcVar.setEnableHardwareScaler(true);
+        pwcVar.setMirror(true);
+        qwcVar.b0 = (byte) 0;
+        View view = qwcVar.h;
         if (view != null) {
             view.setVisibility(8);
         }
-        frameLayout.addView(iwcVar);
+        frameLayout.addView(qwcVar);
         frameLayout.setAlpha(0.0f);
         frameLayout.setScaleX(0.6f);
         frameLayout.setScaleY(0.6f);

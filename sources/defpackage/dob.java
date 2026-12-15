@@ -1,4 +1,10 @@
 package defpackage;
-public interface dob extends ic3 {
-    void b(long j);
+
+import java.util.ArrayList;
+public final class dob {
+    public final ArrayList a;
+
+    public dob(ArrayList arrayList) {
+        this.a = arrayList;
+    }
 }

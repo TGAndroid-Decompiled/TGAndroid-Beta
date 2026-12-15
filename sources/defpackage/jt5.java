@@ -1,34 +1,35 @@
 package defpackage;
-
-import j$.util.concurrent.ConcurrentHashMap;
 public final class jt5 implements Runnable {
     public final byte a;
-    public final kt5 b;
-    public final long c;
-    public final long d;
+    public final mt5 b;
 
-    public jt5(kt5 kt5Var, long j, long j2, byte b) {
+    public jt5(mt5 mt5Var, byte b) {
         this.a = b;
-        this.b = kt5Var;
-        this.c = j;
-        this.d = j2;
+        this.b = mt5Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        mt5 mt5Var = this.b;
+        switch (b) {
             case 0:
-                kt5 kt5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = kt5Var.h.u;
-                String str = kt5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                bm.f3(new jt5(kt5Var, j, j2, (byte) 1));
+                rt5 rt5Var = mt5Var.h;
+                ThreadLocal threadLocal = rt5.I;
+                rt5Var.R(true);
+                return;
+            case 1:
+                mt5Var.h.u.remove(mt5Var.a.e);
+                bm.f3(new jt5(mt5Var, (byte) 3));
+                return;
+            case 2:
+                rt5 rt5Var2 = mt5Var.h;
+                ThreadLocal threadLocal2 = rt5.I;
+                rt5Var2.R(true);
                 return;
             default:
-                dt5 dt5Var = this.b.a;
-                ov7.f(dt5Var.o).k(144, dt5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                ft5 ft5Var = mt5Var.a;
+                rv7.f(ft5Var.o).k(146, ft5Var.e, 1);
                 return;
         }
     }

@@ -1,9 +1,9 @@
 package defpackage;
-public final class hf3 implements qz7 {
-    public final pz7 a;
+public final class hf3 implements tz7 {
+    public final sz7 a;
     public final long b;
     public final long c;
-    public final pmb d;
+    public final wmb d;
     public byte e;
     public long f;
     public long h;
@@ -13,15 +13,15 @@ public final class hf3 implements qz7 {
     public long w;
     public long x;
 
-    public hf3(pmb pmbVar, long j, long j2, long j3, long j4, boolean z) {
+    public hf3(wmb wmbVar, long j, long j2, long j3, long j4, boolean z) {
         boolean z2;
         if (j >= 0 && j2 > j) {
             z2 = true;
         } else {
             z2 = false;
         }
-        a7f.f(z2);
-        this.d = pmbVar;
+        k7f.f(z2);
+        this.d = wmbVar;
         this.b = j;
         this.c = j2;
         if (j3 != j2 - j && !z) {
@@ -30,12 +30,12 @@ public final class hf3 implements qz7 {
             this.f = j4;
             this.e = (byte) 4;
         }
-        this.a = new pz7();
+        this.a = new sz7();
     }
 
     @Override
     public final void T(long j) {
-        this.n = gmc.j(j, 0L, this.f - 1);
+        this.n = nmc.j(j, 0L, this.f - 1);
         this.e = (byte) 2;
         this.r = this.b;
         this.s = this.c;
@@ -49,7 +49,7 @@ public final class hf3 implements qz7 {
     }
 
     @Override
-    public final u7a j() {
+    public final x7a j() {
         if (this.f != 0) {
             return new gf3(this);
         }

@@ -1,70 +1,48 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-public final class dza extends GestureDetector.SimpleOnGestureListener {
-    public final View a;
-    public final ArrayList b;
-    public final eza c;
-    public final xl0 d;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.messenger.Utilities;
+public final class dza implements Runnable {
+    public final byte a;
+    public final fza b;
+    public final int c;
 
-    public dza(xl0 xl0Var, View view, ArrayList arrayList, eza ezaVar) {
-        this.d = xl0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = ezaVar;
+    public dza(fza fzaVar, int i, byte b) {
+        this.a = b;
+        this.b = fzaVar;
+        this.c = i;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        View view = this.a;
-        int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-        int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        xl0 xl0Var = this.d;
-        int i = x - xl0Var.b;
-        int i2 = paddingTop - xl0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((zya) obj).getBounds().contains(i, i2)) {
-                xl0Var.a = true;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        xl0 xl0Var = this.d;
-        if (xl0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            xl0Var.a = false;
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = x - xl0Var.b;
-            int i2 = paddingTop - xl0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                zya zyaVar = (zya) obj;
-                if (zyaVar.getBounds().contains(i, i2)) {
-                    this.c.e(zyaVar, i, i2);
-                    return true;
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        fza fzaVar = this.b;
+        switch (b) {
+            case 0:
+                int i2 = fzaVar.k;
+                eza[] ezaVarArr = fzaVar.c;
+                if (ezaVarArr[i] == null) {
+                    ezaVarArr[i] = new eza(i2);
                 }
-            }
+                Bitmap bitmap = fzaVar.e;
+                if (bitmap == null) {
+                    fzaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
+                    fzaVar.f = new Canvas(fzaVar.e);
+                } else {
+                    bitmap.eraseColor(0);
+                }
+                fzaVar.a(fzaVar.f);
+                Utilities.copyBitmaps(fzaVar.e, (Bitmap) ezaVarArr[i].b);
+                bm.f3(new dza(fzaVar, i, (byte) 1));
+                return;
+            default:
+                fzaVar.d = i;
+                fzaVar.g.setShader((BitmapShader) fzaVar.c[i].c);
+                fzaVar.j = false;
+                return;
         }
-        return false;
     }
 }

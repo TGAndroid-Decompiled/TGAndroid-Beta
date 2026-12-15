@@ -1,57 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
+import android.text.TextUtils;
+import android.util.Log;
 import java.util.ArrayList;
-public final class o07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+import java.util.List;
+public final class o07 extends MediaRouter2$TransferCallback {
+    public final p07 a;
 
-    public o07(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
-        this.b = u1e.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = u1e.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = u1e.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = u1e.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public o07(p07 p07Var) {
+        this.a = p07Var;
     }
 
-    @Override
-    public final boolean areAllItemsEnabled() {
-        return false;
-    }
-
-    @Override
-    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o07.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
-    }
-
-    @Override
-    public final boolean isEnabled(int i) {
-        return ((j27) getItem(i)).g;
-    }
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        j27 j27Var = (j27) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(2131296543);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        p07 p07Var = this.a;
+        e27 e27Var = (e27) p07Var.w.remove(routingController);
+        if (e27Var != null) {
+            v55 v55Var = (v55) p07Var.s.b;
+            if (e27Var == v55Var.e) {
+                m27 c = v55Var.c();
+                if (v55Var.e() != c) {
+                    v55Var.j(c, 2);
+                    return;
+                }
+                return;
+            }
+            int i = v55.F;
+            return;
         }
-        j27Var.l();
+        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+    }
+
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        m27 m27Var;
+        p07 p07Var = this.a;
+        p07Var.w.remove(routingController);
+        if (routingController2 == p07Var.r.getSystemController()) {
+            v55 v55Var = (v55) p07Var.s.b;
+            m27 c = v55Var.c();
+            if (v55Var.e() != c) {
+                v55Var.j(c, 3);
+                return;
+            }
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = gi6.g(selectedRoutes.get(0)).getId();
+        p07Var.w.put(routingController2, new l07(p07Var, routingController2, id));
+        v55 v55Var2 = (v55) p07Var.s.b;
+        ArrayList arrayList = v55Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                m27Var = (m27) obj;
+                if (m27Var.c() == v55Var2.r && TextUtils.equals(id, m27Var.b)) {
+                    break;
+                }
+            } else {
+                m27Var = null;
+                break;
+            }
+        }
+        if (m27Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            v55Var2.j(m27Var, 3);
+        }
+        p07Var.r(routingController2);
+    }
+
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

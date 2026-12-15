@@ -1,62 +1,70 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 public final class nd9 extends FrameLayout {
-    public final e a;
-    public final View b;
-    public final boolean c;
-    public final xa7 d;
-    public final gw1 e;
-    public final int f;
-    public final int h;
-    public final boolean n;
-    public final float r;
-    public final float s;
-    public final float w;
-    public final ud9 x;
-    public final qd9 y;
+    public final om a;
+    public final od9 b;
 
-    public nd9(qd9 qd9Var, Context context, e eVar, View view, boolean z, xa7 xa7Var, gw1 gw1Var, int i, int i2, boolean z2, float f, float f2, float f3, ud9 ud9Var) {
+    public nd9(od9 od9Var, Context context) {
         super(context);
-        this.y = qd9Var;
-        this.a = eVar;
-        this.b = view;
-        this.c = z;
-        this.d = xa7Var;
-        this.e = gw1Var;
-        this.f = i;
-        this.h = i2;
-        this.n = z2;
-        this.r = f;
-        this.s = f2;
-        this.w = f3;
-        this.x = ud9Var;
+        this.b = od9Var;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        ezb.X(textView, cyb.A6, od9Var.getResourceProvider());
+        textView.setText(hi6.M0(2131751309, null));
+        addView(textView, h3f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new om(bm.M(24.0f), this);
+    }
+
+    public final void a(boolean z) {
+        od9 od9Var = this.b;
+        String S = py6.d0(od9.d0(od9Var)).S();
+        om omVar = this.a;
+        if (S != null && S.startsWith("animated_")) {
+            try {
+                omVar.j(Long.parseLong(S.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) py6.d0(od9.e0(od9Var)).r.get(S);
+        if (tL_availableReaction != null) {
+            omVar.i(tL_availableReaction.static_icon, z);
+        }
+    }
+
+    public final void b() {
+        int width = getWidth();
+        om omVar = this.a;
+        omVar.setBounds((width - omVar.s) - bm.M(21.0f), (getHeight() - omVar.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + omVar.s) / 2);
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nd9.dispatchDraw(android.graphics.Canvas):void");
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
     }
 
     @Override
     public final void onAttachedToWindow() {
-        ArrayList arrayList = this.y.x;
         super.onAttachedToWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((pd9) arrayList.get(i)).a.I();
-        }
+        this.a.a();
     }
 
     @Override
     public final void onDetachedFromWindow() {
-        ArrayList arrayList = this.y.x;
         super.onDetachedFromWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((pd9) arrayList.get(i)).a.K();
-        }
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
     }
 }

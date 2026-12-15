@@ -1,57 +1,36 @@
 package defpackage;
-public abstract class xhf {
-    public static String a(gae gaeVar) {
-        StringBuilder sb = new StringBuilder(gaeVar.j());
-        for (int i = 0; i < gaeVar.j(); i++) {
-            byte h = gaeVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
+public final class xhf extends luf {
+    private static final puf zzb = new Object();
+    private static final xhf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private ouf zzh = muf.d;
+
+    static {
+        xhf xhfVar = new xhf();
+        zzd = xhfVar;
+        luf.e(xhf.class, xhfVar);
+    }
+
+    @Override
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                    } else {
-                        sb.append("\\\\");
+                        return zzd;
                     }
-                } else {
-                    sb.append("\\'");
+                    return new kuf(zzd);
                 }
-            } else {
-                sb.append("\\\"");
+                return new xhf();
             }
+            return new iwf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", yef.E});
         }
-        return sb.toString();
+        return (byte) 1;
     }
 }

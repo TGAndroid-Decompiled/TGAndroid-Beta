@@ -1,4 +1,3 @@
 package defpackage;
-public interface jfc {
-    void d(Exception exc);
+public @interface jfc {
 }

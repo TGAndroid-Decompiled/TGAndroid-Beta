@@ -1,29 +1,36 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
 public final class hx6 implements Runnable {
-    public final my6 a;
+    public final py6 a;
     public final long b;
     public final byte c;
+    public final double d;
 
-    public hx6(my6 my6Var, long j, int i) {
-        this.a = my6Var;
+    public hx6(py6 py6Var, long j, int i, double d) {
+        this.a = py6Var;
         this.b = j;
         this.c = i;
+        this.d = d;
     }
 
     @Override
     public final void run() {
-        my6 my6Var = this.a;
+        py6 py6Var = this.a;
         long j = this.b;
         byte b = this.c;
+        double d = this.d;
         try {
-            SQLiteDatabase sQLiteDatabase = my6Var.getMessagesStorage().b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+            SQLitePreparedStatement executeFast = py6Var.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
+            executeFast.requery();
+            executeFast.bindLong(1, j);
+            executeFast.bindInteger(2, b);
+            executeFast.bindDouble(3, d);
+            executeFast.bindInteger(4, ((int) System.currentTimeMillis()) / 1000);
+            executeFast.step();
+            executeFast.dispose();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 }

@@ -71,7 +71,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                     if (kbVar.r) {
                         floatValue3 = 1.0f - floatValue3;
                     }
-                    float z = (int) go4.z(1.0f, floatValue3, kbVar.q, kbVar.p * floatValue3);
+                    float z = (int) io4.z(1.0f, floatValue3, kbVar.q, kbVar.p * floatValue3);
                     if (!(kbVar instanceof na2)) {
                         kbVar.a.setTranslationY(z);
                     }
@@ -82,7 +82,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
             case 5:
                 Float f3 = (Float) valueAnimator.getAnimatedValue();
                 f3.getClass();
-                ((qmc) obj).a(f3);
+                ((xmc) obj).a(f3);
                 return;
             case 6:
                 io ioVar = (io) obj;
@@ -209,7 +209,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 dd1 dd1Var = (dd1) obj;
                 dd1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 xc1 xc1Var = dd1Var.f;
-                vw3 editText = xc1Var.getEditText();
+                xw3 editText = xc1Var.getEditText();
                 int M = bm.M(-26.0f);
                 int M2 = bm.M(2.0f);
                 editText.setTranslationX(bm.X1(dd1Var.o0, dd1Var.getEditTextLeft() + M, M2));

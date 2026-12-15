@@ -1,14 +1,5 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public interface vp6 {
-    k55 B();
-
-    void H();
-
-    boolean X(MotionEvent motionEvent, boolean z);
-
-    k55 j();
-
-    void v();
+import android.view.View;
+public final class vp6 extends View implements q06 {
 }

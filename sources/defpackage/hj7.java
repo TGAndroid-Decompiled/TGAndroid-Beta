@@ -1,5 +1,6 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public abstract class hj7 extends TLRPC.Updates {
+public final class hj7 {
+    public TLRPC.TL_channels_sendAsPeers a;
 }

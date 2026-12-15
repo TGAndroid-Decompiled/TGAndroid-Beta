@@ -6,8 +6,8 @@ public final class ss1 extends pw1 {
     public final byte f;
     public boolean h;
 
-    public ss1(Context context, dr5 dr5Var, Bundle bundle, byte b) {
-        super(context, dr5Var, bundle);
+    public ss1(Context context, fr5 fr5Var, Bundle bundle, byte b) {
+        super(context, fr5Var, bundle);
         this.f = b;
     }
 

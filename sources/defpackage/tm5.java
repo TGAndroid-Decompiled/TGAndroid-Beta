@@ -1,268 +1,338 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public class tm5 extends FrameLayout {
-    public final ac a;
-    public final ImageView b;
-    public View c;
-    public AnimatorSet d;
-    public Runnable e;
-    public final byte f;
-    public final boolean h;
-    public float n;
-    public float r;
-    public int s;
-    public long w;
-    public boolean x;
-    Path y;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import androidx.appcompat.widget.ActionBarContainer;
+import org.telegram.messenger.ImageReceiver;
+public final class tm5 extends Drawable {
+    public final byte a;
+    public final Object b;
 
-    public tm5(int i, rxb rxbVar, Context context, boolean z) {
-        super(context);
-        int i2;
-        float f;
-        float f2;
-        float f3;
-        int i3;
-        int i4;
-        float f4;
-        float f5;
-        this.w = 2000L;
-        this.f = i;
-        this.h = z;
-        ac acVar = new ac(context, (byte) 18);
-        this.a = acVar;
-        int i5 = vxb.ag;
-        xyb.X(acVar, i5, rxbVar);
-        acVar.setTextSize(1, 14.0f);
-        acVar.setMaxLines(2);
-        if (i != 7 && i != 8 && i != 9) {
-            if (i == 4) {
-                acVar.setMaxWidth(bm.M(280.0f));
-            } else {
-                acVar.setMaxWidth(bm.M(250.0f));
-            }
-        } else {
-            acVar.setMaxWidth(bm.M(310.0f));
-        }
-        if (i == 3) {
-            acVar.setGravity(19);
-            int M = bm.M(5.0f);
-            i2 = vxb.bg;
-            ShapeDrawable Y = vxb.Y(M, vxb.u0(i2, rxbVar));
-            tyb M2 = xyb.M(i2);
-            acVar.setBackground(Y);
-            xyb.j(acVar, Y, M2, null, rxbVar);
-            acVar.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-            if (z) {
-                f4 = 6.0f;
-            } else {
-                f4 = 0.0f;
-            }
-            if (z) {
-                f5 = 0.0f;
-            } else {
-                f5 = 6.0f;
-            }
-            addView(acVar, x2f.d(-2, 30.0f, 51, 0.0f, f4, 0.0f, f5));
-        } else {
-            acVar.setGravity(51);
-            int M3 = bm.M(10.0f);
-            i2 = vxb.bg;
-            ShapeDrawable Y2 = vxb.Y(M3, vxb.u0(i2, rxbVar));
-            tyb M4 = xyb.M(i2);
-            acVar.setBackground(Y2);
-            xyb.j(acVar, Y2, M4, null, rxbVar);
-            if (i == 0) {
-                f = 54.0f;
-            } else {
-                f = 12.0f;
-            }
-            acVar.setPadding(bm.M(f), bm.M(9.0f), bm.M(12.0f), bm.M(10.0f));
-            if (z) {
-                f2 = 6.0f;
-            } else {
-                f2 = 0.0f;
-            }
-            if (z) {
-                f3 = 0.0f;
-            } else {
-                f3 = 6.0f;
-            }
-            addView(acVar, x2f.d(-2, -2.0f, 51, 0.0f, f2, 0.0f, f3));
-        }
-        if (i == 0) {
-            acVar.setText(fi6.M0(2131753748, null));
-            ImageView imageView = new ImageView(context);
-            imageView.setImageResource(2131232822);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            xyb.s(imageView, i5, rxbVar, PorterDuff.Mode.MULTIPLY);
-            addView(imageView, x2f.d(38, 34.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
-        }
-        ImageView imageView2 = new ImageView(context);
-        this.b = imageView2;
-        if (z) {
-            i3 = 2131232819;
-        } else {
-            i3 = 2131232818;
-        }
-        imageView2.setImageResource(i3);
-        xyb.s(imageView2, i2, rxbVar, PorterDuff.Mode.MULTIPLY);
-        if (z) {
-            i4 = 48;
-        } else {
-            i4 = 80;
-        }
-        addView(imageView2, x2f.d(14, 6.0f, i4 | 3, 0.0f, 0.0f, 0.0f, 0.0f));
-    }
-
-    public final void a() {
-        if (getTag() == null) {
-            return;
-        }
-        setTag(null);
-        Runnable runnable = this.e;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.e = null;
-        }
-        AnimatorSet animatorSet = this.d;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.d = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.d = animatorSet2;
-        boolean z = this.x;
-        Property property = View.ALPHA;
-        if (z) {
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 1.0f, 0.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 0.5f), ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 0.5f));
-            this.d.setDuration(150L);
-            this.d.setInterpolator(f73.f);
-        } else {
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f));
-            this.d.setDuration(300L);
-        }
-        this.d.addListener(new pm5(this, (byte) 1));
-        this.d.start();
-    }
-
-    public final void b() {
-        float f;
-        ac acVar = this.a;
-        xyb.q(acVar);
-        ImageView imageView = this.b;
-        xyb.q(imageView);
-        acVar.setTextColor(-1);
-        imageView.setColorFilter(new PorterDuffColorFilter(-366530760, PorterDuff.Mode.MULTIPLY));
-        byte b = this.f;
-        if (b != 7 && b != 8) {
-            f = 3.0f;
-        } else {
-            f = 6.0f;
-        }
-        acVar.setBackground(vxb.Y(bm.M(f), -366530760));
-    }
-
-    public final void c(View view) {
-        if (this.c != view && getTag() == null) {
-            Runnable runnable = this.e;
-            if (runnable != null) {
-                bm.r(runnable);
-                this.e = null;
-            }
-            d(view);
-            this.c = view;
-            AnimatorSet animatorSet = this.d;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-                this.d = null;
-            }
-            setTag(1);
-            setVisibility(0);
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            this.d = animatorSet2;
-            boolean z = this.x;
-            Property property = View.ALPHA;
-            if (z) {
-                ImageView imageView = this.b;
-                setPivotX((imageView.getMeasuredWidth() / 2.0f) + imageView.getX());
-                setPivotY((imageView.getMeasuredHeight() / 2.0f) + imageView.getY());
-                this.d.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 0.5f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_X, 0.5f, 1.0f));
-                this.d.setDuration(350L);
-                this.d.setInterpolator(f73.h);
-            } else {
-                animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f, 1.0f));
-                this.d.setDuration(300L);
-            }
-            this.d.addListener(new pm5(this, (byte) 0));
-            this.d.start();
-        } else if (getTag() != null) {
-            d(view);
-        }
-    }
-
-    public final void d(android.view.View r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tm5.d(android.view.View):void");
+    public tm5(Context context) {
+        this.a = (byte) 4;
+        this.b = r0;
+        Drawable e = o40.e(context, 2131232826);
+        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
+        Drawable[] drawableArr = {e, context.getResources().getDrawable(2131232827).mutate()};
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    public float getBaseTranslationY() {
-        return this.n;
-    }
-
-    public yd2 getMessageCell() {
-        return null;
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                canvas.save();
+                um5 um5Var = (um5) obj;
+                canvas.drawPath(um5Var.F0, um5Var.c0);
+                canvas.restore();
+                return;
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) obj;
+                if (actionBarContainer.h) {
+                    Drawable drawable = actionBarContainer.f;
+                    if (drawable != null) {
+                        drawable.draw(canvas);
+                        return;
+                    }
+                    return;
+                }
+                Drawable drawable2 = actionBarContainer.d;
+                if (drawable2 != null) {
+                    drawable2.draw(canvas);
+                }
+                Drawable drawable3 = actionBarContainer.e;
+                if (drawable3 != null && actionBarContainer.n) {
+                    drawable3.draw(canvas);
+                    return;
+                }
+                return;
+            case 2:
+                canvas.save();
+                canvas.translate(0.0f, bm.M(1.0f));
+                fy0 fy0Var = (fy0) obj;
+                fy0Var.N0.setBounds(getBounds());
+                fy0Var.N0.draw(canvas);
+                canvas.restore();
+                return;
+            case 3:
+                Rect bounds = getBounds();
+                y05 y05Var = (y05) obj;
+                y05Var.q0.setBounds(bounds.left, bounds.top + y05Var.I1, bounds.right, bounds.bottom);
+                y05Var.q0.draw(canvas);
+                return;
+            case 4:
+                Drawable[] drawableArr = (Drawable[]) obj;
+                for (int i = 0; i < drawableArr.length; i++) {
+                    drawableArr[i].setBounds(getBounds());
+                    drawableArr[i].draw(canvas);
+                }
+                return;
+            case 5:
+                ut8 ut8Var = (ut8) obj;
+                Rect bounds2 = getBounds();
+                ut8Var.d(bounds2.left, 0.0f, bounds2.top, bounds2.right, 0.0f, bounds2.bottom);
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, ut8Var.f);
+                return;
+            case 6:
+                canvas.save();
+                my3 my3Var = (my3) obj;
+                if (my3Var.getBounds() != null) {
+                    canvas.scale(0.8333333f, 0.8333333f, my3Var.getBounds().centerX(), my3Var.getBounds().centerY());
+                }
+                my3Var.draw(canvas);
+                canvas.restore();
+                return;
+            case 7:
+                canvas.save();
+                canvas.translate(getBounds().left, getBounds().top);
+                ((jlb) obj).draw(canvas);
+                canvas.restore();
+                return;
+            case 8:
+                ImageReceiver imageReceiver = (ImageReceiver) obj;
+                imageReceiver.j0(getBounds());
+                imageReceiver.h(canvas, null);
+                return;
+            default:
+                ((tub) obj).c(getBounds().centerX() - (((tub) obj).c / 2.0f), getBounds().centerY(), 1.0f, cyb.v0(null, cyb.A6, false), canvas);
+                return;
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return bm.M(20.0f);
+            case 3:
+            case 5:
+            case 6:
+            default:
+                return super.getIntrinsicHeight();
+            case 4:
+                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
+            case 7:
+                return ((jlb) this.b).getHeight();
+            case 8:
+                return bm.M(30.0f);
+        }
     }
 
-    public void setBottomOffset(int i) {
-        this.s = i;
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return bm.M(20.0f);
+            case 3:
+            case 5:
+            case 6:
+            default:
+                return super.getIntrinsicWidth();
+            case 4:
+                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
+            case 7:
+                return ((jlb) this.b).getWidth();
+            case 8:
+                return bm.M(30.0f);
+        }
     }
 
-    public void setExtraTranslationY(float f) {
-        this.r = f;
-        setTranslationY(f + this.n);
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+                return 0;
+            case 2:
+                return -2;
+            case 3:
+                return -3;
+            case 4:
+            case 5:
+                return -2;
+            case 6:
+                return ((my3) this.b).getOpacity();
+            case 7:
+            case 8:
+            default:
+                return -2;
+        }
     }
 
-    public void setOverrideText(String str) {
-        this.a.setText(str);
+    @Override
+    public final void getOutline(Outline outline) {
+        switch (this.a) {
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
+                if (actionBarContainer.h) {
+                    if (actionBarContainer.f != null) {
+                        actionBarContainer.d.getOutline(outline);
+                        return;
+                    }
+                    return;
+                }
+                Drawable drawable = actionBarContainer.d;
+                if (drawable != null) {
+                    drawable.getOutline(outline);
+                    return;
+                }
+                return;
+            default:
+                super.getOutline(outline);
+                return;
+        }
     }
 
-    public void setShowingDuration(long j) {
-        this.w = j;
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+                return;
+            case 2:
+                ((fy0) obj).N0.setAlpha(i);
+                return;
+            case 3:
+                return;
+            case 4:
+                int i2 = 0;
+                while (true) {
+                    Drawable[] drawableArr = (Drawable[]) obj;
+                    if (i2 < drawableArr.length) {
+                        drawableArr[i2].setAlpha(i);
+                        i2++;
+                    } else {
+                        return;
+                    }
+                }
+            case 5:
+                return;
+            case 6:
+                ((my3) obj).setAlpha(i);
+                return;
+            case 7:
+                return;
+            case 8:
+                ((ImageReceiver) obj).setAlpha(i / 255.0f);
+                return;
+            default:
+                return;
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override
+    public final void setBounds(Rect rect) {
+        switch (this.a) {
+            case 6:
+                ((my3) this.b).setBounds(rect);
+                return;
+            default:
+                super.setBounds(rect);
+                return;
+        }
     }
 
-    public void setUseScale(boolean z) {
-        this.x = z;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+                return;
+            case 2:
+                ((fy0) obj).N0.setColorFilter(colorFilter);
+                return;
+            case 3:
+            case 4:
+            case 5:
+                return;
+            case 6:
+                ((my3) obj).setColorFilter(colorFilter);
+                return;
+            case 7:
+                return;
+            case 8:
+                ((ImageReceiver) obj).p1 = colorFilter;
+                return;
+            default:
+                return;
+        }
     }
 
-    public void setVisibleListener(qm5 qm5Var) {
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 6:
+                ((my3) this.b).setBounds(i, i2, i3, i4);
+                return;
+            default:
+                super.setBounds(i, i2, i3, i4);
+                return;
+        }
     }
 
-    public tm5(Context context, int i) {
-        this(i, null, context, false);
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
+    }
+
+    private final void g(ColorFilter colorFilter) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(ColorFilter colorFilter) {
+    }
+
+    private final void j(ColorFilter colorFilter) {
+    }
+
+    private final void k(ColorFilter colorFilter) {
+    }
+
+    private final void l(ColorFilter colorFilter) {
+    }
+
+    private final void m(ColorFilter colorFilter) {
+    }
+
+    public tm5(ActionBarContainer actionBarContainer) {
+        this.a = (byte) 1;
+        this.b = actionBarContainer;
+    }
+
+    public tm5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public tm5(String str) {
+        this.a = (byte) 9;
+        this.b = new tub(str.substring(0, !str.isEmpty()), 14.0f, bm.o());
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class ko1 implements pl7 {
+public final class ko1 implements sl7 {
     public final byte a;
     public final gw1 b;
 

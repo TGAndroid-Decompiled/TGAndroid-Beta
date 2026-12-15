@@ -1,35 +1,31 @@
 package defpackage;
-public final class lma implements Runnable {
-    public final byte a;
-    public final qna b;
 
-    public lma(qna qnaVar, byte b) {
+import android.view.View;
+public final class lma implements qv3 {
+    public final byte a;
+    public final int[] b;
+    public final nv7 c;
+    public final View d;
+
+    public lma(nv7 nv7Var, View view, int[] iArr, byte b) {
         this.a = b;
-        this.b = qnaVar;
+        this.c = nv7Var;
+        this.d = view;
+        this.b = iArr;
     }
 
     @Override
-    public final void run() {
+    public final void a(mza mzaVar, float f, float f2) {
         byte b = this.a;
-        qna qnaVar = this.b;
+        int[] iArr = this.b;
+        View view = this.d;
+        nv7 nv7Var = this.c;
         switch (b) {
             case 0:
-                qnaVar.r2 = true;
-                mu4 mu4Var = qnaVar.p2;
-                mu4Var.r.setText("");
-                bm.H3(mu4Var.r);
+                ((tna) nv7Var).F0((wna) view, iArr, f / 1000.0f);
                 return;
             default:
-                in6 in6Var = new in6((byte) 24);
-                if (qnaVar.d) {
-                    mu4 mu4Var2 = qnaVar.p2;
-                    if (mu4Var2 != null) {
-                        bm.w1(mu4Var2.r);
-                    }
-                    bm.g3(in6Var, 300L);
-                    return;
-                }
-                in6Var.run();
+                ((ana) nv7Var).d.F0(view, iArr, f / 1000.0f);
                 return;
         }
     }

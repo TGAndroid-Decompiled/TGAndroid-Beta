@@ -1,68 +1,233 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityEvent;
-import android.widget.ImageView;
-public final class al4 extends ImageView {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class al4 extends vy0 implements nv7 {
+    public static final int s1 = 0;
+    public int h1;
+    public final cv i1;
+    public final t82 j1;
+    public final TextView k1;
+    public AnimatorSet l1;
+    public final View m1;
+    public int n1;
+    public boolean o1;
+    public ow2 p1;
+    public final ArrayList q1;
+    public final ArrayList r1;
 
-    public al4(Object obj, Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public al4(om3 om3Var, ArrayList arrayList) {
+        super(om3Var.getParentActivity(), false);
+        G();
+        this.r1 = arrayList;
+        this.q1 = new ArrayList(om3Var.getMessagesController().I0);
+        int i = 0;
+        while (i < this.q1.size()) {
+            if (((qi7) this.q1.get(i)).d()) {
+                this.q1.remove(i);
+                i--;
+            }
+            i++;
+        }
+        Activity parentActivity = om3Var.getParentActivity();
+        rc2 rc2Var = new rc2(this, parentActivity);
+        this.b = rc2Var;
+        rc2Var.setWillNotDraw(false);
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.setPadding(i2, 0, i2, 0);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.h1(), 51);
+        layoutParams.topMargin = bm.M(48.0f);
+        View view = new View(parentActivity);
+        this.m1 = view;
+        ezb.h(cyb.P5, null, view);
+        view.setAlpha(0.0f);
+        view.setVisibility(4);
+        view.setTag(1);
+        this.b.addView(view, layoutParams);
+        cv cvVar = new cv((byte) 21, parentActivity, this);
+        this.i1 = cvVar;
+        cvVar.setTag(14);
+        getContext();
+        cvVar.setLayoutManager(new nb6(1, false));
+        t82 t82Var = new t82(this, parentActivity, (byte) 4);
+        this.j1 = t82Var;
+        cvVar.setAdapter(t82Var);
+        cvVar.setVerticalScrollBarEnabled(false);
+        cvVar.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
+        cvVar.setClipToPadding(false);
+        ezb.l(cvVar, 21, cyb.u5, null);
+        cvVar.setOnScrollListener(new br2(this, (byte) 13));
+        cvVar.setOnItemClickListener(new zk4(this, (byte) 0));
+        this.b.addView(cvVar, h3f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(parentActivity);
+        this.k1 = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        ezb.X(textView, cyb.d5, null);
+        textView.setTextSize(1, 20.0f);
+        ezb.G(textView, cyb.e5, null);
+        ezb.C(textView, cyb.f5, null);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+        textView.setGravity(16);
+        textView.setText(hi6.M0(2131750752, null));
+        textView.setTypeface(bm.o());
+        this.b.addView(textView, h3f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
+        rv7.e().b(this, rv7.n4);
+    }
+
+    public static ArrayList y0(e eVar, qi7 qi7Var, ArrayList arrayList, boolean z, boolean z2) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            long longValue = ((Long) arrayList.get(i)).longValue();
+            if (si3.B(longValue)) {
+                TLRPC.EncryptedChat a1 = eVar.getMessagesController().a1(Integer.valueOf((int) (longValue & 4294967295L)));
+                if (a1 != null) {
+                    longValue = a1.user_id;
+                    if (arrayList2.contains(Long.valueOf(longValue))) {
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+            }
+            if (qi7Var != null) {
+                if (z) {
+                    if (qi7Var.h.contains(Long.valueOf(longValue))) {
+                        continue;
+                    }
+                } else if (qi7Var.i.contains(Long.valueOf(longValue))) {
+                    continue;
+                }
+            }
+            arrayList2.add(Long.valueOf(longValue));
+            if (z2) {
+                break;
+            }
+        }
+        return arrayList2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.onDraw(canvas);
-                bl4 bl4Var = (bl4) this.c;
-                lh6 lh6Var = bl4Var.s;
-                if (bl4Var.r) {
-                    int i = this.b / 2;
-                    lh6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
-                    lh6Var.draw(canvas);
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final boolean A() {
+        return false;
+    }
+
+    public final void A0() {
+        cv cvVar = this.i1;
+        int childCount = cvVar.getChildCount();
+        View view = this.m1;
+        TextView textView = this.k1;
+        if (childCount <= 0) {
+            int paddingTop = cvVar.getPaddingTop();
+            this.n1 = paddingTop;
+            cvVar.setTopGlowOffset(paddingTop);
+            textView.setTranslationY(this.n1);
+            view.setTranslationY(this.n1);
+            this.b.invalidate();
+            return;
+        }
+        int i = 0;
+        View childAt = cvVar.getChildAt(0);
+        nf9 nf9Var = (nf9) cvVar.I(childAt);
+        int top = childAt.getTop();
+        if (top >= 0 && nf9Var != null && nf9Var.b() == 0) {
+            z0(false);
+            i = top;
+        } else {
+            z0(true);
+        }
+        if (this.n1 != i) {
+            this.n1 = i;
+            cvVar.setTopGlowOffset(i);
+            textView.setTranslationY(this.n1);
+            view.setTranslationY(this.n1);
+            this.b.invalidate();
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                if (accessibilityEvent.getEventType() == 32768) {
-                    ((pe5) ((oh5) this.c).d).h1.x(this.b, true);
-                    return;
-                }
-                return;
-            default:
-                super.onInitializeAccessibilityEvent(accessibilityEvent);
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == rv7.n4) {
+            bm.e0(this.i1, new jn0((byte) 11));
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                if (drawable != ((bl4) this.c).s && !super.verifyDrawable(drawable)) {
-                    return false;
+    public final void dismiss() {
+        super.dismiss();
+        rv7.e().n(this, rv7.n4);
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        cv cvVar = this.i1;
+        if (cvVar != null) {
+            try {
+                int u0 = cyb.u0(cyb.xi, this.H0);
+                if (u0 != this.h1) {
+                    this.h1 = u0;
+                    for (int i = 0; i < cvVar.getChildCount(); i++) {
+                        View childAt = cvVar.getChildAt(i);
+                        if ((childAt instanceof py0) && ((py0) childAt).getTextView() != null) {
+                            ((py0) childAt).getTextView().setEmojiColor(u0);
+                        }
+                    }
                 }
-                return true;
-            default:
-                return super.verifyDrawable(drawable);
+            } catch (Exception e) {
+                bg4.g(e, true);
+            }
         }
+    }
+
+    public final void z0(boolean z) {
+        Integer num;
+        float f;
+        View view = this.m1;
+        Object tag = view.getTag();
+        if (z) {
+            if (tag != null) {
+                num = null;
+            } else {
+                return;
+            }
+        } else if (tag == null) {
+            num = 1;
+        } else {
+            return;
+        }
+        view.setTag(num);
+        if (z) {
+            view.setVisibility(0);
+        }
+        AnimatorSet animatorSet = this.l1;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.l1 = animatorSet2;
+        Property property = View.ALPHA;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, property, f));
+        this.l1.setDuration(150L);
+        this.l1.addListener(new fj4((byte) 1, this, z));
+        this.l1.start();
     }
 }

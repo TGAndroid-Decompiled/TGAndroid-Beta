@@ -1,11 +1,12 @@
 package defpackage;
-public enum xx9 {
-    FPS_30(30),
-    FPS_60(60);
-    
-    public final byte a;
+public final class xx9 {
+    public final yx9 a;
+    public final int b;
+    public final float c;
 
-    xx9(int i) {
-        this.a = i;
+    public xx9(yx9 yx9Var, yx9 yx9Var2, int i, float f) {
+        this.a = yx9Var;
+        this.b = i;
+        this.c = f;
     }
 }

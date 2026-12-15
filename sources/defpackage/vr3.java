@@ -1,88 +1,31 @@
 package defpackage;
-public final class vr3 extends xr3 implements n03, qz2 {
-    public static final long n = cy.a.objectFieldOffset(vr3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile Object _reusableCancellableContinuation$volatile;
-    public final g03 d;
-    public final rz2 e;
-    public Object f;
-    public final Object h;
 
-    public vr3(g03 g03Var, rz2 rz2Var) {
-        super(-1);
-        this.d = g03Var;
-        this.e = rz2Var;
-        this.f = ohc.a;
-        this.h = usd.b(rz2Var.getContext());
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class vr3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final jz2 a;
+
+    public vr3(jz2 jz2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = jz2Var;
     }
 
     @Override
-    public final n03 getCallerFrame() {
-        return this.e;
-    }
-
-    @Override
-    public final d03 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override
-    public final Object i() {
-        Object obj = this.f;
-        this.f = ohc.a;
-        return obj;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        Object js2Var;
-        Throwable a = zm9.a(obj);
-        if (a == null) {
-            js2Var = obj;
-        } else {
-            js2Var = new js2(a, false);
-        }
-        rz2 rz2Var = this.e;
-        d03 context = rz2Var.getContext();
-        g03 g03Var = this.d;
-        if (g03Var.d(context)) {
-            this.f = js2Var;
-            this.c = 0;
-            g03Var.c(rz2Var.getContext(), this);
-            return;
-        }
-        v74 a2 = d1c.a();
-        if (a2.c >= 4294967296L) {
-            this.f = js2Var;
-            this.c = 0;
-            kt ktVar = a2.e;
-            if (ktVar == null) {
-                ktVar = new kt();
-                a2.e = ktVar;
-            }
-            ktVar.addLast(this);
-            return;
-        }
-        a2.g(true);
-        try {
-            d03 context2 = rz2Var.getContext();
-            Object c = usd.c(context2, this.h);
-            rz2Var.resumeWith(obj);
-            usd.a(context2, c);
-            do {
-            } while (a2.i());
-        } finally {
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
             try {
-            } finally {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                bg4.g(e, true);
             }
         }
     }
 
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + gc3.d(this.e) + ']';
-    }
-
     @Override
-    public final qz2 d() {
-        return this;
+    public final void close() {
+        a3.d(this);
     }
 }

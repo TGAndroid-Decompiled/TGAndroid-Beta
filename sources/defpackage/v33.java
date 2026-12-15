@@ -18,9 +18,9 @@ public final class v33 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.b(parcel, 2, this.b);
-        c9f.s(parcel, r);
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 1, this.a);
+        m9f.b(parcel, 2, this.b);
+        m9f.s(parcel, r);
     }
 }

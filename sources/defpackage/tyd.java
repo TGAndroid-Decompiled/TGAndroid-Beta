@@ -1,11 +1,17 @@
 package defpackage;
-public final class tyd {
-    public static final tyd b = new tyd(new syd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final tyd c = new tyd(new syd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+public final class tyd implements fz7 {
+    public static final tyd a = new Object();
 
-    public tyd(Throwable th) {
-        th.getClass();
-        this.a = th;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

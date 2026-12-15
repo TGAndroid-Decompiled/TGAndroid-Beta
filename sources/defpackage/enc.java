@@ -2,58 +2,73 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
 import org.json.JSONException;
-import org.json.JSONObject;
 public final class enc extends c4 {
-    public static final Parcelable.Creator<enc> CREATOR = new y4e((byte) 7);
-    public final String a;
-    public final String b;
+    public static final Parcelable.Creator<enc> CREATOR = new dpd((byte) 22);
+    public final ArrayList a;
 
-    public enc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public enc(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
+    public final JSONArray b() {
         try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    fnc fncVar = (fnc) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) fncVar.c);
+                    jSONArray2.put((int) fncVar.b);
+                    jSONArray2.put((int) fncVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
             }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
+            return jSONArray;
+        } catch (JSONException e) {
+            nfc.h("Error encoding UvmEntries to JSON object", e);
+            return null;
         }
-        return jSONObject;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof enc)) {
-            return false;
-        }
-        enc encVar = (enc) obj;
-        if (ef1.d(this.a, encVar.a) && ef1.d(this.b, encVar.b)) {
-            return true;
+        if (obj instanceof enc) {
+            ArrayList arrayList = ((enc) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                if (arrayList == null) {
+                    return true;
+                }
+                return false;
+            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
+            } else {
+                return false;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+        HashSet hashSet;
+        ArrayList arrayList = this.a;
+        if (arrayList == null) {
+            hashSet = null;
+        } else {
+            hashSet = new HashSet(arrayList);
+        }
+        return Arrays.hashCode(new Object[]{hashSet});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 2, this.a);
-        c9f.l(parcel, 3, this.b);
-        c9f.s(parcel, r);
+        int r = m9f.r(parcel, 20293);
+        m9f.p(parcel, 1, this.a);
+        m9f.s(parcel, r);
     }
 }

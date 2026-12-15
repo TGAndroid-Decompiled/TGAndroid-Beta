@@ -1,10 +1,17 @@
 package defpackage;
-public final class hcf {
-    public final qcf a;
-    public final pud b;
+public final class hcf implements fz7 {
+    public static final hcf a = new Object();
 
-    public hcf(bza bzaVar) {
-        this.a = (qcf) bzaVar.b;
-        this.b = (pud) bzaVar.c;
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

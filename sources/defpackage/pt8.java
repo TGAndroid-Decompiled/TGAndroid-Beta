@@ -2,139 +2,93 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public class pt8 extends FrameLayout {
-    public final sva a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public boolean e;
-    public ku8 f;
-    public om h;
-    public Drawable n;
+import android.widget.ScrollView;
+public final class pt8 extends FrameLayout {
+    private final Path a;
+    public final ScrollView b;
+    public final Drawable c;
+    public final rt8 d;
 
-    public pt8(Context context, rxb rxbVar) {
+    public pt8(rt8 rt8Var, Context context, ScrollView scrollView, Drawable drawable) {
         super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        setClipChildren(false);
-        linearLayout.setClipChildren(false);
-        sva svaVar = new sva(context);
-        this.a = svaVar;
-        svaVar.setTypeface(bm.o());
-        svaVar.setTextSize(15);
-        xyb.W(svaVar, vxb.A6, rxbVar);
-        linearLayout.addView(svaVar, x2f.o(-1, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 14.0f);
-        xyb.X(textView, vxb.s6, rxbVar);
-        textView.setLineSpacing(bm.M(2.0f), 1.0f);
-        linearLayout.addView(textView, x2f.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
-        addView(linearLayout, x2f.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
-        imageView.setScaleType(scaleType);
-        addView(imageView, x2f.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.d = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageResource(2131232069);
-        xyb.s(imageView2, vxb.G6, rxbVar, PorterDuff.Mode.SRC_ATOP);
-        addView(imageView2, x2f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-    }
-
-    public final void a(ku8 ku8Var, boolean z) {
-        long longValue;
-        boolean p = wkc.h(wkc.t0).p();
-        ImageView imageView = this.d;
-        if (p && ku8Var.a == 12 && ku8Var.b == 2131231155) {
-            imageView.setVisibility(8);
-            if (this.h == null) {
-                this.h = new om(bm.M(24.0f), 13, this, false);
-                if (isAttachedToWindow()) {
-                    this.h.a();
-                }
-            }
-            Long i = klc.i(wkc.h(wkc.t0).f());
-            if (i == null) {
-                longValue = 0;
-            } else {
-                longValue = i.longValue();
-            }
-            b(longValue, false);
-        } else {
-            imageView.setVisibility(0);
-            om omVar = this.h;
-            if (omVar != null) {
-                omVar.b();
-                this.h = null;
-            }
-        }
-        this.f = ku8Var;
-        this.a.l(ku8Var.c, false);
-        this.b.setText(ku8Var.d);
-        this.c.setImageResource(ku8Var.b);
-        this.e = z;
-    }
-
-    public final void b(long j, boolean z) {
-        if (this.h == null) {
-            this.h = new om(bm.M(24.0f), 13, this, false);
-            if (isAttachedToWindow()) {
-                this.h.a();
-            }
-        }
-        if (j == 0) {
-            if (this.n == null) {
-                Drawable mutate = getContext().getResources().getDrawable(2131232320).mutate();
-                this.n = mutate;
-                xyb.x(this, mutate, vxb.p6, null, PorterDuff.Mode.SRC_IN);
-            }
-            this.h.g(this.n, z);
-            return;
-        }
-        this.h.j(j, z);
-    }
-
-    public final void c() {
-        this.h.setBounds((getWidth() - this.h.s) - bm.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + this.h.s) / 2);
+        this.d = rt8Var;
+        this.b = scrollView;
+        this.c = drawable;
+        this.a = new Path();
     }
 
     @Override
-    public void dispatchDraw(Canvas canvas) {
+    public final void dispatchDraw(Canvas canvas) {
+        rt8 rt8Var = this.d;
+        rt8Var.q0.setBounds(0, ds1.k(2.0f, rt8Var.C1 + rt8Var.r0, 1), getMeasuredWidth(), getMeasuredHeight());
+        rt8Var.q0.draw(canvas);
         super.dispatchDraw(canvas);
-        if (this.h != null) {
-            c();
-            this.h.k(Integer.valueOf(vxb.v0(null, vxb.p6, false)));
-            this.h.draw(canvas);
-        }
-        if (this.e) {
-            canvas.drawRect(bm.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), vxb.h0);
+        e30 e30Var = rt8Var.D1;
+        if (e30Var != null && e30Var.getVisibility() == 0 && rt8Var.D1.getAlpha() != 0.0f) {
+            int bottom = rt8Var.D1.getBottom();
+            int measuredWidth = getMeasuredWidth();
+            int bottom2 = rt8Var.D1.getBottom();
+            Drawable drawable = this.c;
+            drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
+            drawable.setAlpha((int) (rt8Var.D1.getAlpha() * 255.0f));
+            drawable.draw(canvas);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        om omVar = this.h;
-        if (omVar != null) {
-            omVar.a();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            rt8 rt8Var = this.d;
+            if (y < bm.M(2.0f) + (rt8Var.C1 - rt8Var.r0)) {
+                rt8Var.dismiss();
+            }
         }
-        super.onAttachedToWindow();
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        om omVar = this.h;
-        if (omVar != null) {
-            omVar.b();
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.b) {
+            canvas.save();
+            this.a.rewind();
+            RectF rectF = bm.P;
+            rectF.set(getPaddingLeft(), bm.M(18.0f) + this.d.C1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
+            this.a.addRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), Path.Direction.CW);
+            canvas.clipPath(this.a);
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+            return true;
         }
-        super.onDetachedFromWindow();
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        rt8 rt8Var = this.d;
+        rt8Var.B1 = 0;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), Integer.MIN_VALUE);
+        ScrollView scrollView = this.b;
+        scrollView.measure(i, makeMeasureSpec);
+        rt8Var.B1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + rt8Var.r0;
+        super.onMeasure(i, i2);
+        rt8Var.y0();
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.a0(f);
     }
 }

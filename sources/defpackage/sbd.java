@@ -1,27 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class sbd implements ds4 {
-    public final Context a;
+import org.telegram.utils.twidget.z;
+public final class sbd implements Runnable {
+    public final byte a;
+    public final tbd b;
 
-    public sbd(Context context) {
-        this.a = context;
+    public sbd(tbd tbdVar, byte b) {
+        this.a = b;
+        this.b = tbdVar;
     }
 
     @Override
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
+    public final void run() {
+        byte b = this.a;
+        tbd tbdVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = tbdVar.e;
+                if (zVar != null) {
+                    zVar.f(tbdVar.w);
+                    return;
+                }
+                return;
+            default:
+                z zVar2 = tbdVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(tbdVar.w);
+                    return;
+                }
+                return;
         }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
-    }
-
-    @Override
-    public final void b() {
-        Utilities.e.b(new jh1(this.a, (byte) 29));
     }
 }

@@ -1,43 +1,21 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class nfd extends afd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    if (i != 5) {
-                        return false;
-                    }
-                    Parcelable.Creator creator = Bundle.CREATOR;
-                    ffd.b(parcel);
-                    b((Bundle) ffd.a(parcel));
-                    return true;
-                }
-                Parcelable.Creator creator2 = Bundle.CREATOR;
-                ffd.b(parcel);
-                d((Bundle) ffd.a(parcel));
-                return true;
-            }
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            ffd.b(parcel);
-            c((Bundle) ffd.a(parcel));
-            return true;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        ffd.b(parcel);
-        e((Bundle) ffd.a(parcel));
-        return true;
+public final class nfd extends c4 {
+    public static final Parcelable.Creator<nfd> CREATOR = new q37((byte) 21);
+    public final String a;
+
+    public nfd(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public abstract void b(Bundle bundle);
-
-    public abstract void c(Bundle bundle);
-
-    public abstract void d(Bundle bundle);
-
-    public abstract void e(Bundle bundle);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 1, this.a);
+        m9f.s(parcel, r);
+    }
 }

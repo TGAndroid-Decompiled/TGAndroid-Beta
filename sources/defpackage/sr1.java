@@ -5,8 +5,8 @@ public final class sr1 extends km0 {
     public final byte s;
     public final gw1 w;
 
-    public sr1(gw1 gw1Var, rxb rxbVar, int i, byte b) {
-        super(i, rxbVar);
+    public sr1(gw1 gw1Var, yxb yxbVar, int i, byte b) {
+        super(i, yxbVar);
         this.s = b;
         this.w = gw1Var;
     }
@@ -30,8 +30,8 @@ public final class sr1 extends km0 {
         switch (b) {
             case 0:
                 i = ((e) gw1Var).currentAccount;
-                if (!g4e.d(i, gw1Var.Ga)) {
-                    return hp2.o(gw1Var.getThemedColor(vxb.De), 255);
+                if (!q4e.d(i, gw1Var.Ga)) {
+                    return hp2.o(gw1Var.getThemedColor(cyb.De), 255);
                 }
                 ew1 ew1Var = gw1Var.Ga;
                 if (ew1Var != null && !ew1Var.a()) {
@@ -44,8 +44,8 @@ public final class sr1 extends km0 {
                 return gw1Var.x.K1();
             default:
                 i2 = ((e) gw1Var).currentAccount;
-                if (!g4e.d(i2, gw1Var.Ga)) {
-                    return hp2.o(gw1Var.getThemedColor(vxb.X5), 255);
+                if (!q4e.d(i2, gw1Var.Ga)) {
+                    return hp2.o(gw1Var.getThemedColor(cyb.X5), 255);
                 }
                 ew1 ew1Var2 = gw1Var.Ga;
                 if (ew1Var2 != null && !ew1Var2.a()) {

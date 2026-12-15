@@ -44,7 +44,7 @@ public final class av2 extends ou2 {
         try {
             this.f = sharedPreferences.getString(e(), this.d);
         } catch (ClassCastException e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
             this.f = this.d;
         }
     }

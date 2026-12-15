@@ -1,4 +1,21 @@
 package defpackage;
-public interface pr5 {
-    void a(x19 x19Var);
+
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+public abstract class pr5 extends ted {
+    public pr5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
+    }
+
+    public abstract void T(Status status);
+
+    @Override
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            uhd.d(parcel);
+            T((Status) uhd.a(parcel, Status.CREATOR));
+            return true;
+        }
+        return false;
+    }
 }

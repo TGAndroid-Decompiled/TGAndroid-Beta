@@ -1,23 +1,23 @@
 package defpackage;
-public final class xc3 implements pe6 {
-    public final byte a = 1;
-    public final iqc b;
+public final class xc3 implements re6 {
+    public final byte a = 0;
+    public final qqc b;
 
     @Override
     public final void invoke(Object obj) {
         switch (this.a) {
             case 0:
-                iqc iqcVar = this.b;
-                ((pk) obj).s(iqcVar);
-                int i = iqcVar.a;
+                qqc qqcVar = this.b;
+                ((pk) obj).s(qqcVar);
+                int i = qqcVar.a;
                 return;
             default:
-                ((so8) obj).b(this.b);
+                ((vo8) obj).b(this.b);
                 return;
         }
     }
 
-    public xc3(iqc iqcVar) {
-        this.b = iqcVar;
+    public xc3(qqc qqcVar) {
+        this.b = qqcVar;
     }
 }

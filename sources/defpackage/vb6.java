@@ -1,24 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class vb6 extends sd0 {
-    public final p91 e;
+import org.telegram.tgnet.TLRPC;
+public final class vb6 extends tna {
+    public final zb6 Q2;
 
-    public vb6(p91 p91Var, Context context) {
-        super(context, false);
-        this.e = p91Var;
+    public vb6(zb6 zb6Var, Context context, String str, String str2, yxb yxbVar) {
+        super(context, null, str, false, str2, false, yxbVar);
+        this.Q2 = zb6Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int l;
-        int min = Math.min(3, ((xb6) this.e.d).x);
-        if (min == 0) {
-            l = 0;
-        } else {
-            l = ds1.l(min, 1, 20, 32);
+    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (!z) {
+            return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(l), 1073741824), i2);
+        if (to6Var != null && to6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) to6Var.n(0)).id;
+            if (j != 0 && j != dlc.h(this.a).e()) {
+                a0 = hi6.a0(null, null, 2131748905, lj7.s1(this.a).A1(j, true));
+            } else {
+                a0 = hi6.M0(2131748906, null);
+            }
+        } else {
+            a0 = hi6.a0(null, null, 2131748908, hi6.G(i, "Chats", new Object[0]));
+        }
+        this.Q2.f(bm.V2(a0));
     }
 }

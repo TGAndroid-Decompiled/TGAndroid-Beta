@@ -58,18 +58,18 @@ public final class yf1 implements Runnable {
                         tL_username.active = z2;
                         ig1Var.o0(i2, z2, false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ig1Var.getResourceProvider(), ig1Var.getParentActivity());
-                        String M0 = fi6.M0(2131743230, null);
+                        String M0 = hi6.M0(2131743230, null);
                         de deVar = alertDialog$Builder.a;
                         deVar.S = M0;
-                        deVar.U = fi6.M0(2131743231, null);
-                        alertDialog$Builder.j(fi6.M0(2131747473, null), new vh(zf1Var, tL_username, z3, (byte) 4));
+                        deVar.U = hi6.M0(2131743231, null);
+                        alertDialog$Builder.j(hi6.M0(2131747473, null), new vh(zf1Var, tL_username, z3, (byte) 4));
                         alertDialog$Builder.o();
                     } else {
                         ig1Var.p0(tL_username, z3, true);
                     }
                 }
                 i = ((e) ig1Var).currentAccount;
-                TLRPC.User X1 = ij7.s1(i).X1(Long.valueOf(ig1Var.g0()));
+                TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(ig1Var.g0()));
                 ig1Var.getMessagesController().J5(tL_username.username, X1, tL_username.active);
                 if (ig1Var.y != 0 && arrayList2 != null) {
                     int size = arrayList2.size();
@@ -102,17 +102,17 @@ public final class yf1 implements Runnable {
                 }
                 return;
             default:
-                nga ngaVar = (nga) obj3;
-                wl7 messagesStorage = ngaVar.getMessagesStorage();
+                qga qgaVar = (qga) obj3;
+                zl7 messagesStorage = qgaVar.getMessagesStorage();
                 boolean z4 = this.b;
-                messagesStorage.m1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                bm.f3(new ox9(ngaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                messagesStorage.n1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
+                bm.f3(new rx9(qgaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
                 return;
         }
     }
 
-    public yf1(nga ngaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = ngaVar;
+    public yf1(qga qgaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = qgaVar;
         this.f = arrayList;
         this.b = z;
         this.c = z2;

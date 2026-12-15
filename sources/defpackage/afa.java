@@ -1,46 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class afa implements RequestDelegate {
+public final class afa implements Runnable {
     public final byte a;
-    public final nga b;
-    public final TLRPC.InputMedia c;
-    public final zfa d;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
+    public final nv7 f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public afa(nga ngaVar, TLRPC.InputMedia inputMedia, zfa zfaVar, byte b) {
-        this.a = b;
-        this.b = ngaVar;
-        this.c = inputMedia;
-        this.d = zfaVar;
+    public afa(qga qgaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, ab7 ab7Var, int i4) {
+        this.a = (byte) 0;
+        this.f = qgaVar;
+        this.b = i;
+        this.h = message;
+        this.d = i2;
+        this.e = i3;
+        this.n = message2;
+        this.r = ab7Var;
+        this.c = i4;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final nga ngaVar = this.b;
-                final TLRPC.InputMedia inputMedia = this.c;
-                final zfa zfaVar = this.d;
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.ofa.run():void");
-                    }
-                });
-                return;
-            default:
-                final nga ngaVar2 = this.b;
-                final TLRPC.InputMedia inputMedia2 = this.c;
-                final zfa zfaVar2 = this.d;
-                bm.f3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.ofa.run():void");
-                    }
-                });
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.afa.run():void");
+    }
+
+    public afa(ulb ulbVar, ykb ykbVar, int i, int i2, dib dibVar, boolean z, boolean z2, Runnable runnable, byte b) {
+        this.a = b;
+        this.f = ulbVar;
+        this.h = ykbVar;
+        this.b = i;
+        this.c = i2;
+        this.n = dibVar;
+        this.d = z;
+        this.e = z2;
+        this.r = runnable;
     }
 }

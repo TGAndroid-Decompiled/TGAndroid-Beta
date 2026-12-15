@@ -13,12 +13,12 @@ public final class ou0 implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public ou0(de deVar, long j, k5 k5Var, nl7 nl7Var) {
+    public ou0(de deVar, long j, k5 k5Var, ql7 ql7Var) {
         this.a = (byte) 2;
         this.d = deVar;
         this.b = j;
         this.c = k5Var;
-        this.e = nl7Var;
+        this.e = ql7Var;
     }
 
     @Override
@@ -29,19 +29,19 @@ public final class ou0 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                bm.f3(new qg7((tu0) obj3, (de) obj2, tLObject, this.b, (qmc) obj));
+                bm.f3(new tg7((tu0) obj3, (de) obj2, tLObject, this.b, (xmc) obj));
                 return;
             case 1:
-                bm.f3(new vn1((e) obj3, tLObject, (ni7) obj2, tL_error, (ty3) obj, this.b, (byte) 2));
+                bm.f3(new vn1((e) obj3, tLObject, (qi7) obj2, tL_error, (vy3) obj, this.b, (byte) 2));
                 return;
             case 2:
-                bm.f3(new qg7((de) obj2, tLObject, this.b, (k5) obj3, (nl7) obj, (byte) 8));
+                bm.f3(new tg7((de) obj2, tLObject, this.b, (k5) obj3, (ql7) obj, (byte) 8));
                 return;
             case 3:
-                bm.f3(new qg7((ij7) obj3, tLObject, this.b, (TLRPC.messages_SavedReactionTags) obj2, (TLRPC.TL_messages_getSavedReactionTags) obj, (byte) 10));
+                bm.f3(new tg7((lj7) obj3, tLObject, this.b, (TLRPC.messages_SavedReactionTags) obj2, (TLRPC.TL_messages_getSavedReactionTags) obj, (byte) 10));
                 return;
             case 4:
-                ij7 ij7Var = (ij7) obj3;
+                lj7 lj7Var = (lj7) obj3;
                 int[] iArr = (int[]) obj2;
                 TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
                 if (tL_error == null) {
@@ -49,37 +49,37 @@ public final class ou0 implements RequestDelegate {
                     int i = tL_messages_affectedHistory.offset;
                     long j = this.b;
                     if (i > 0) {
-                        ij7Var.g0(j, iArr[0], inputPeer);
+                        lj7Var.g0(j, iArr[0], inputPeer);
                     }
-                    ij7Var.X3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
-                    wl7 messagesStorage = ij7Var.getMessagesStorage();
-                    messagesStorage.a.b(new xk7(messagesStorage, j, (byte) 4));
+                    lj7Var.X3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    zl7 messagesStorage = lj7Var.getMessagesStorage();
+                    messagesStorage.a.b(new bl7(messagesStorage, j, (byte) 4));
                     return;
                 }
                 return;
             case 5:
-                bm.f3(new vn1((p4b) obj3, tLObject, (String) obj2, (TL_stars.InputSavedStarGift) obj, tL_error, this.b, (byte) 4));
+                bm.f3(new vn1((s4b) obj3, tLObject, (String) obj2, (TL_stars.InputSavedStarGift) obj, tL_error, this.b, (byte) 4));
                 return;
             case 6:
-                bm.f3(new qg7((a7b) obj3, tLObject, (xa7) obj2, this.b, (Runnable) obj, (byte) 17));
+                bm.f3(new tg7((d7b) obj3, tLObject, (ab7) obj2, this.b, (Runnable) obj, (byte) 17));
                 return;
             default:
-                s8c s8cVar = (s8c) obj3;
+                z8c z8cVar = (z8c) obj3;
                 e eVar = (e) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                s8cVar.getClass();
+                z8cVar.getClass();
                 if (tL_error != null) {
                     boolean equals = "PINNED_TOO_MUCH".equals(tL_error.text);
                     long j2 = this.b;
                     if (equals) {
                         if (eVar != null) {
-                            s8cVar.a(j2, arrayList, true);
-                            bm.f3(new ch2(s8cVar, eVar, (byte) 14));
+                            z8cVar.a(j2, arrayList, true);
+                            bm.f3(new ch2(z8cVar, eVar, (byte) 14));
                             return;
                         }
                         return;
                     } else if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
-                        bm.f3(new or2((Object) s8cVar, j2, false, (byte) 4));
+                        bm.f3(new or2((Object) z8cVar, j2, false, (byte) 4));
                         return;
                     } else {
                         return;
@@ -89,9 +89,9 @@ public final class ou0 implements RequestDelegate {
         }
     }
 
-    public ou0(ij7 ij7Var, long j, Object obj, TLObject tLObject, byte b) {
+    public ou0(lj7 lj7Var, long j, Object obj, TLObject tLObject, byte b) {
         this.a = b;
-        this.c = ij7Var;
+        this.c = lj7Var;
         this.b = j;
         this.d = obj;
         this.e = tLObject;

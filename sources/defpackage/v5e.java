@@ -1,24 +1,15 @@
 package defpackage;
+public abstract class v5e {
+    public static final p5e a;
+    public static final p5e b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class v5e extends c4 {
-    public static final Parcelable.Creator<v5e> CREATOR = new y4e((byte) 2);
-    public final int a;
-    public final ArrayList b;
-
-    public v5e(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        c9f.p(parcel, 3, this.b);
-        c9f.s(parcel, r);
+    static {
+        p5e p5eVar = null;
+        try {
+            p5eVar = (p5e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = p5eVar;
+        b = new Object();
     }
 }

@@ -1,27 +1,19 @@
 package defpackage;
-public final class ro7 implements Runnable {
-    public final byte a;
-    public final yo7 b;
-
-    public ro7(yo7 yo7Var, byte b) {
-        this.a = b;
-        this.b = yo7Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        yo7 yo7Var = this.b;
-        switch (b) {
-            case 0:
-                yo7Var.dismiss();
-                return;
-            case 1:
-                yo7Var.W0(true, false);
-                return;
-            default:
-                yo7Var.W0(true, false);
-                return;
-        }
-    }
+public final class ro7 {
+    public byte a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public String l;
+    public String m;
+    public int n;
+    public boolean o;
+    public String p;
 }

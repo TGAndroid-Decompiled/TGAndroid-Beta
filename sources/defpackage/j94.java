@@ -1,102 +1,31 @@
 package defpackage;
+public final class j94 implements re6, s57 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.SurfaceHolder;
-import android.view.TextureView;
-import java.util.ArrayList;
-public final class j94 implements xpc, x40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
-    public final o94 a;
-
-    public j94(o94 o94Var) {
-        this.a = o94Var;
+    public j94(int i, wo8 wo8Var, wo8 wo8Var2) {
+        this.a = i;
+        this.b = wo8Var;
+        this.c = wo8Var2;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        o94 o94Var = this.a;
-        wg2 wg2Var = o94Var.s0;
-        if (wg2Var != null) {
-            wg2Var.execute(new ir1(this, surfaceTexture, i, i2, (byte) 5));
-            return;
-        }
-        Surface surface = new Surface(surfaceTexture);
-        o94Var.q1(surface);
-        o94Var.U = surface;
-        o94Var.f1(i, i2);
+    public final void a(a37 a37Var, int i) {
+        ((w57) this.b).S(a37Var, i, this.a, (t57) this.c);
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        o94 o94Var = this.a;
-        ArrayList arrayList = o94Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((mpc) ((epc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
-                return false;
-            }
-        }
-        wg2 wg2Var = o94Var.s0;
-        if (wg2Var != null) {
-            wg2Var.execute(new ty3(this, surfaceTexture));
-            return true;
-        }
-        o94Var.q1(null);
-        o94Var.f1(0, 0);
-        return true;
+    public final void invoke(Object obj) {
+        vo8 vo8Var = (vo8) obj;
+        byte b = this.a;
+        vo8Var.h(b);
+        vo8Var.A(b, (wo8) this.b, (wo8) this.c);
     }
 
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        o94 o94Var = this.a;
-        wg2 wg2Var = o94Var.s0;
-        if (wg2Var != null) {
-            wg2Var.execute(new au(this, surfaceTexture, i, i2));
-        } else {
-            o94Var.f1(i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        o94 o94Var = this.a;
-        wg2 wg2Var = o94Var.s0;
-        if (wg2Var != null) {
-            wg2Var.execute(new x24(this, surfaceTexture, (byte) 8));
-            return;
-        }
-        ArrayList arrayList = o94Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((mpc) ((epc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
-        }
-    }
-
-    @Override
-    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
-        this.a.f1(i2, i3);
-    }
-
-    @Override
-    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
-        o94 o94Var = this.a;
-        if (o94Var.W) {
-            o94Var.q1(surfaceHolder.getSurface());
-        }
-    }
-
-    @Override
-    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-        o94 o94Var = this.a;
-        if (o94Var.W) {
-            o94Var.q1(null);
-        }
-        o94Var.f1(0, 0);
+    public j94(w57 w57Var, int i, t57 t57Var) {
+        this.b = w57Var;
+        this.a = i;
+        this.c = t57Var;
     }
 }

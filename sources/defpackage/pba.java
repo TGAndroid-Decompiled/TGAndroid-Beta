@@ -1,21 +1,42 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class pba extends ReplacementSpan {
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+public final class pba implements xmc {
     public final byte a;
+    public final rba b;
+    public final boolean c;
 
-    public pba(int i) {
-        this.a = i;
+    public pba(rba rbaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = rbaVar;
+        this.c = z;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.a);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        rba rbaVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = rbaVar.X1;
+                if (z) {
+                    rbaVar.Y1.addAll(list);
+                }
+                if (rbaVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    rbaVar.d1(true, true);
+                    rbaVar.Z0(true);
+                    return;
+                }
+                return;
+            default:
+                rbaVar.U0(z, (Pair) obj);
+                return;
+        }
     }
 }

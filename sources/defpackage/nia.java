@@ -1,23 +1,19 @@
 package defpackage;
-public final class nia {
-    public static final mia Companion = new Object();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
 
-    public nia(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 == (i & 31)) {
-            this.a = bool;
-            this.b = d;
-            this.c = num;
-            this.d = num2;
-            this.e = l;
-            return;
-        }
-        v6f.a(i, 31, lia.a.d());
-        throw null;
+import j$.util.Objects;
+import java.util.HashSet;
+public final class nia {
+    public static final nia b = new nia(new HashSet());
+    public static final String c;
+    public final kv5 a;
+
+    static {
+        String str = nmc.a;
+        c = "0";
+    }
+
+    public nia(HashSet hashSet) {
+        this.a = kv5.q(hashSet);
     }
 
     public final boolean equals(Object obj) {
@@ -27,63 +23,10 @@ public final class nia {
         if (!(obj instanceof nia)) {
             return false;
         }
-        nia niaVar = (nia) obj;
-        if (by5.a(this.a, niaVar.a) && by5.a(this.b, niaVar.b) && by5.a(this.c, niaVar.c) && by5.a(this.d, niaVar.d) && by5.a(this.e, niaVar.e)) {
-            return true;
-        }
-        return false;
+        return this.a.equals(((nia) obj).a);
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        Boolean bool = this.a;
-        if (bool == null) {
-            hashCode = 0;
-        } else {
-            hashCode = bool.hashCode();
-        }
-        int i2 = hashCode * 31;
-        Double d = this.b;
-        if (d == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = d.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        Integer num = this.c;
-        if (num == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = num.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = num2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Long l = this.e;
-        if (l != null) {
-            i = l.hashCode();
-        }
-        return i5 + i;
-    }
-
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public nia(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+        return Objects.hash(this.a);
     }
 }

@@ -1,15 +1,28 @@
 package defpackage;
-public final class gee implements cz7 {
-    public static final gee a = new Object();
-    public static final pe4 b = new pe4("confidence", o40.o(c4c.o(snd.class, new lmd(1))));
-    public static final pe4 c = new pe4("languageCode", o40.o(c4c.o(snd.class, new lmd(2))));
+
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class gee implements IInterface {
+    public final IBinder a;
+
+    public gee(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        k1f k1fVar = (k1f) obj;
-        dz7 dz7Var = (dz7) obj2;
-        k1fVar.getClass();
-        dz7Var.a(b, null);
-        dz7Var.a(c, k1fVar.a);
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

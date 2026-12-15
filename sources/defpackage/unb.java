@@ -1,121 +1,78 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-public final class unb extends h87 implements SubMenu {
-    public final l87 A;
-    public final h87 z;
+import java.util.Arrays;
+public final class unb extends Drawable {
+    public km0 a;
+    public int b;
+    public int c;
+    public int f;
+    public y45 j;
+    public boolean l;
+    public float m;
+    public float d = 1.0f;
+    public final RectF e = new RectF();
+    public final Paint g = new Paint(1);
+    public final b55 h = new b55();
+    public final float[] i = new float[8];
+    public int k = ezb.b;
 
-    public unb(Context context, h87 h87Var, l87 l87Var) {
-        super(context);
-        this.z = h87Var;
-        this.A = l87Var;
-    }
-
-    @Override
-    public final boolean d(l87 l87Var) {
-        return this.z.d(l87Var);
-    }
-
-    @Override
-    public final boolean e(h87 h87Var, MenuItem menuItem) {
-        if (!super.e(h87Var, menuItem) && !this.z.e(h87Var, menuItem)) {
-            return false;
+    public final void a() {
+        this.k = ezb.b;
+        km0 km0Var = this.a;
+        if (km0Var == null) {
+            return;
         }
-        return true;
+        this.b = cyb.p1(this.d, km0Var.M());
+        this.c = cyb.p1(this.d, this.a.A0());
+        this.j = new y45(bm.O(1.0f), this.b, bm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
     }
 
     @Override
-    public final boolean f(l87 l87Var) {
-        return this.z.f(l87Var);
-    }
-
-    @Override
-    public final MenuItem getItem() {
-        return this.A;
-    }
-
-    @Override
-    public final String j() {
-        int i = this.A.a;
-        if (i == 0) {
-            return null;
+    public final void draw(Canvas canvas) {
+        if (this.k != ezb.b) {
+            try {
+                a();
+            } catch (Exception e) {
+                bg4.g(e, true);
+            }
         }
-        return ms9.j(i, "android:menu:actionviewstates:");
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
+        RectF rectF = this.e;
+        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
+        if (this.l) {
+            rectF.set(getBounds());
+            min = this.m;
+        }
+        Paint paint = this.g;
+        if (Color.alpha(paint.getColor()) > 0) {
+            canvas.drawCircle(centerX, centerY, min, paint);
+        }
+        if (this.j != null) {
+            Arrays.fill(this.i, min);
+            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
+        }
     }
 
     @Override
-    public final h87 k() {
-        return this.z.k();
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final boolean m() {
-        return this.z.m();
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        a();
     }
 
     @Override
-    public final boolean n() {
-        return this.z.n();
-    }
-
-    @Override
-    public final boolean o() {
-        return this.z.o();
-    }
-
-    @Override
-    public final void setGroupDividerEnabled(boolean z) {
-        this.z.setGroupDividerEnabled(z);
-    }
-
-    @Override
-    public final SubMenu setHeaderIcon(Drawable drawable) {
-        u(0, null, 0, drawable, null);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setHeaderTitle(CharSequence charSequence) {
-        u(0, charSequence, 0, null, null);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setHeaderView(View view) {
-        u(0, null, 0, null, view);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setIcon(Drawable drawable) {
-        this.A.setIcon(drawable);
-        return this;
-    }
-
-    @Override
-    public final void setQwertyMode(boolean z) {
-        this.z.setQwertyMode(z);
-    }
-
-    @Override
-    public final SubMenu setIcon(int i) {
-        this.A.setIcon(i);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setHeaderIcon(int i) {
-        u(0, null, i, null, null);
-        return this;
-    }
-
-    @Override
-    public final SubMenu setHeaderTitle(int i) {
-        u(i, null, 0, null, null);
-        return this;
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,10 +1,8 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public abstract class rg9 {
-    public void a(RecyclerView recyclerView, int i) {
-    }
+import android.view.View;
+public interface rg9 {
+    void b(View view);
 
-    public void b(RecyclerView recyclerView, int i, int i2) {
-    }
+    void c(View view);
 }

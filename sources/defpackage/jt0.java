@@ -33,8 +33,8 @@ public final class jt0 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.jt0.run():void");
     }
 
-    public jt0(zs5 zs5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = zs5Var;
+    public jt0(bt5 bt5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = bt5Var;
         this.d = i;
         this.e = str;
         this.f = inputFile;
@@ -44,13 +44,13 @@ public final class jt0 implements Runnable {
         this.c = j;
     }
 
-    public jt0(TLObject tLObject, int i, de deVar, Context context, long j, rxb rxbVar, kv0 kv0Var, p pVar) {
+    public jt0(TLObject tLObject, int i, de deVar, Context context, long j, yxb yxbVar, kv0 kv0Var, p pVar) {
         this.b = tLObject;
         this.d = i;
         this.e = deVar;
         this.f = context;
         this.c = j;
-        this.h = rxbVar;
+        this.h = yxbVar;
         this.n = kv0Var;
         this.r = pVar;
     }

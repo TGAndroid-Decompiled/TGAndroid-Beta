@@ -1,49 +1,17 @@
 package defpackage;
-public abstract class toe {
-    public static final d03 a(d03 d03Var, d03 d03Var2, boolean z) {
-        Boolean bool = Boolean.FALSE;
-        boolean booleanValue = ((Boolean) d03Var.fold(bool, new jp2((byte) 2))).booleanValue();
-        boolean booleanValue2 = ((Boolean) d03Var2.fold(bool, new jp2((byte) 2))).booleanValue();
-        if (!booleanValue && !booleanValue2) {
-            return d03Var.plus(d03Var2);
-        }
-        jp2 jp2Var = new jp2((byte) 3);
-        s54 s54Var = s54.a;
-        d03 d03Var3 = (d03) d03Var.fold(s54Var, jp2Var);
-        d03 d03Var4 = d03Var2;
-        if (booleanValue2) {
-            d03Var4 = d03Var2.fold(s54Var, new jp2((byte) 4));
-        }
-        return d03Var3.plus(d03Var4);
+public final class toe implements fz7 {
+    public static final toe a = new Object();
+
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
     }
 
-    public static final d03 b(l03 l03Var, d03 d03Var) {
-        d03 a = a(l03Var.c(), d03Var, true);
-        mf3 mf3Var = yr3.a;
-        if (a != mf3Var && a.get(bm2.b) == null) {
-            return a.plus(mf3Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return a;
-    }
-
-    public static final wic c(qz2 qz2Var, d03 d03Var, Object obj) {
-        wic wicVar = null;
-        if ((qz2Var instanceof n03) && d03Var.get(xic.a) != null) {
-            n03 n03Var = (n03) qz2Var;
-            while (true) {
-                if (!(n03Var instanceof wr3) && (n03Var = n03Var.getCallerFrame()) != null) {
-                    if (n03Var instanceof wic) {
-                        wicVar = (wic) n03Var;
-                        break;
-                    }
-                } else {
-                    break;
-                }
-            }
-            if (wicVar != null) {
-                wicVar.T(d03Var, obj);
-            }
-        }
-        return wicVar;
+        throw new ClassCastException();
     }
 }

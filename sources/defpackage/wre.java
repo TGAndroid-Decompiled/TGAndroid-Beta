@@ -1,17 +1,14 @@
 package defpackage;
-public final class wre implements cz7 {
-    public static final wre a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
-    }
+import java.util.concurrent.Executor;
+public final class wre {
+    public static final wre d = new wre(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public wre c;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public wre(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

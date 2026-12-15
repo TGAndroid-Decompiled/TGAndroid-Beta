@@ -1,8 +1,6 @@
 package defpackage;
-public final class so4 {
-    public float a;
+public abstract class so4 {
+    public abstract float a(Object obj);
 
-    public so4(float f) {
-        this.a = f;
-    }
+    public abstract void b(Object obj, float f);
 }

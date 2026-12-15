@@ -1,63 +1,40 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class gqa extends yp {
-    public final byte c;
-    public final Object d;
-    public final ViewGroup e;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+public final class gqa extends eoa {
+    public final qsa m0;
 
-    public gqa(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    public gqa(qsa qsaVar, Context context, yxb yxbVar) {
+        super(0, yxbVar, context);
+        this.m0 = qsaVar;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ViewGroup viewGroup = this.e;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                gra graVar = (gra) obj;
-                fg9 adapter = graVar.n.getAdapter();
-                nsa nsaVar = (nsa) viewGroup;
-                hsa hsaVar = nsaVar.L;
-                if (adapter == hsaVar) {
-                    if (hsaVar.d(i) != 2) {
-                        return 1;
-                    }
-                    return graVar.r.J;
-                } else if (nsaVar.D1(adapter) == -1) {
-                    return 1;
-                } else {
-                    ((ksa) adapter).getClass();
-                    return 1;
-                }
-            case 1:
-                njc njcVar = (njc) obj;
-                kjc kjcVar = ((pjc) viewGroup).h3;
-                if (kjcVar == null) {
-                    return njcVar.J;
-                }
-                zhc G = kjcVar.G(i);
-                if (G != null && (i2 = G.v) != -1) {
-                    return i2;
-                }
-                return njcVar.J;
-            default:
-                njc njcVar2 = (njc) obj;
-                kjc kjcVar2 = ((pjc) viewGroup).h3;
-                if (kjcVar2 == null) {
-                    return njcVar2.J;
-                }
-                zhc G2 = kjcVar2.G(i);
-                if (G2 != null && (i3 = G2.v) != -1) {
-                    return i3;
-                }
-                return njcVar2.J;
+    public final boolean d(ab7 ab7Var) {
+        ArrayList arrayList;
+        long playlistTopicId;
+        qsa qsaVar = this.m0;
+        fsa[] fsaVarArr = qsaVar.w1;
+        if (!ab7.T4(ab7Var.k) && !ab7Var.i4()) {
+            if (!ab7Var.K3()) {
+                return false;
+            }
+            MediaController y = MediaController.y();
+            ArrayList arrayList2 = fsaVarArr[4].a;
+            long j = qsaVar.f1;
+            playlistTopicId = qsaVar.getPlaylistTopicId();
+            return y.m0(arrayList2, ab7Var, j, true, null, playlistTopicId);
         }
+        boolean Q = MediaController.y().Q(ab7Var);
+        MediaController y2 = MediaController.y();
+        if (Q) {
+            arrayList = fsaVarArr[4].a;
+        } else {
+            arrayList = null;
+        }
+        y2.q0(arrayList, false);
+        return Q;
     }
 }

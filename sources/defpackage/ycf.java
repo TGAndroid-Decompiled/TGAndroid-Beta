@@ -1,17 +1,28 @@
 package defpackage;
-public final class ycf implements cz7 {
-    public static final ycf a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, new ivd(1)));
+import java.util.concurrent.Callable;
+public final class ycf implements Callable {
+    public final byte a;
+    public final vsa b;
+
+    public ycf(vsa vsaVar, byte b) {
+        this.a = b;
+        this.b = vsaVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
         }
-        throw new ClassCastException();
     }
 }

@@ -1,36 +1,28 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-public final class xv3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
-    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
-    public final Handler a;
-    public final int[] b = new int[1];
-    public EGLDisplay c;
-    public EGLContext d;
-    public EGLSurface e;
-    public SurfaceTexture f;
+import java.nio.charset.Charset;
+import java.nio.charset.CharsetEncoder;
+import java.nio.charset.UnsupportedCharsetException;
+import java.util.ArrayList;
+public final class xv3 {
+    public static final ArrayList c = new ArrayList();
+    public final CharsetEncoder[] a;
+    public final int b;
 
-    public xv3(Handler handler) {
-        this.a = handler;
-    }
-
-    @Override
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        this.a.post(this);
-    }
-
-    @Override
-    public final void run() {
-        SurfaceTexture surfaceTexture = this.f;
-        if (surfaceTexture != null) {
-            try {
-                surfaceTexture.updateTexImage();
-            } catch (RuntimeException unused) {
+    static {
+        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
+        for (int i = 0; i < 20; i++) {
+            String str = strArr[i];
+            if (((vl1) vl1.d.get(str)) != null) {
+                try {
+                    c.add(Charset.forName(str).newEncoder());
+                } catch (UnsupportedCharsetException unused) {
+                }
             }
         }
+    }
+
+    public xv3(java.lang.String r12, java.nio.charset.Charset r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xv3.<init>(java.lang.String, java.nio.charset.Charset):void");
     }
 }

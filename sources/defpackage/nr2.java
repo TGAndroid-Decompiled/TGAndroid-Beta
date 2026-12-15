@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class nr2 implements jmc {
+public final class nr2 implements qmc {
     public final byte a;
     public final qr2 b;
 

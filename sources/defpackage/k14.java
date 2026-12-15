@@ -1,7 +1,5 @@
 package defpackage;
-public final class k14 {
-    public String a;
-    public float b;
-    public float c;
-    public boolean d;
+
+import android.view.View;
+public final class k14 extends View {
 }

@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public final class fo3 extends ji3 {
+public final class fo3 extends ki3 {
     public final byte a5;
 
-    public fo3(nm3 nm3Var, Context context, boolean z, int i, rxb rxbVar) {
-        super(nm3Var, context, z, i, rxbVar);
+    public fo3(om3 om3Var, Context context, boolean z, int i, yxb yxbVar) {
+        super(om3Var, context, z, i, yxbVar);
         this.a5 = (byte) 2;
     }
 

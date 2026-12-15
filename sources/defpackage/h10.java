@@ -34,9 +34,9 @@ public final class h10 implements Function {
             case 0:
                 return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
             case 1:
-                return Long.valueOf(ri3.n((TLRPC.Peer) obj));
+                return Long.valueOf(si3.n((TLRPC.Peer) obj));
             case 2:
-                return Long.valueOf(((xa7) obj).a1());
+                return Long.valueOf(((ab7) obj).a1());
             case 3:
                 lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
                 return lambda$poll$9;
@@ -78,7 +78,7 @@ public final class h10 implements Function {
                     return Optional.empty();
                 }
             case 6:
-                return Integer.valueOf(((xa7) obj).f1());
+                return Integer.valueOf(((ab7) obj).f1());
             case 7:
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
                 if (channelParticipant == null) {
@@ -86,9 +86,9 @@ public final class h10 implements Function {
                 }
                 return channelParticipant.banned_rights;
             case 8:
-                return Long.valueOf(ri3.n(((TLRPC.GroupCallParticipant) obj).peer));
+                return Long.valueOf(si3.n(((TLRPC.GroupCallParticipant) obj).peer));
             case 9:
-                return Long.valueOf(ri3.n(((TLRPC.GroupCallParticipant) obj).peer));
+                return Long.valueOf(si3.n(((TLRPC.GroupCallParticipant) obj).peer));
             case 10:
                 return ((x03) obj).a;
             case 11:
@@ -106,11 +106,11 @@ public final class h10 implements Function {
             case 13:
                 return String.valueOf((Long) obj);
             case 14:
-                return ij7.V2((int[]) obj);
+                return lj7.V2((int[]) obj);
             case 15:
                 return ((x03) obj).a;
             default:
-                return ((sec) obj).b;
+                return ((zec) obj).b;
         }
     }
 

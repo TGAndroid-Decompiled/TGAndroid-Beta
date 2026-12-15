@@ -12,10 +12,10 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 public final class vf1 extends e {
     public n51 a;
-    public xw3 b;
-    public bva c;
-    public g7a d;
-    public rxb e;
+    public zw3 b;
+    public eva c;
+    public j7a d;
+    public yxb e;
     public int f;
 
     public final void a0() {
@@ -28,7 +28,7 @@ public final class vf1 extends e {
             bm.D3(i, n51Var, null);
             return;
         }
-        TLRPC.User f = wkc.h(this.currentAccount).f();
+        TLRPC.User f = dlc.h(this.currentAccount).f();
         if (f != null && this.b.getText() != null && this.a.getText() != null) {
             String charSequence = this.a.getText().toString();
             String charSequence2 = this.b.getText().toString();
@@ -40,14 +40,14 @@ public final class vf1 extends e {
                 f.first_name = charSequence;
                 updateprofile.last_name = charSequence2;
                 f.last_name = charSequence2;
-                TLRPC.User X1 = ij7.s1(this.currentAccount).X1(Long.valueOf(wkc.h(this.currentAccount).e()));
+                TLRPC.User X1 = lj7.s1(this.currentAccount).X1(Long.valueOf(dlc.h(this.currentAccount).e()));
                 if (X1 != null) {
                     X1.first_name = updateprofile.first_name;
                     X1.last_name = updateprofile.last_name;
                 }
-                wkc.h(this.currentAccount).u(true);
-                ov7.f(this.currentAccount).k(ov7.l0, new Object[0]);
-                ov7.f(this.currentAccount).k(2, 1);
+                dlc.h(this.currentAccount).u(true);
+                rv7.f(this.currentAccount).k(rv7.l0, new Object[0]);
+                rv7.f(this.currentAccount).k(2, 1);
                 ConnectionsManager.getInstance(this.currentAccount).sendRequest(updateprofile, new eh2((byte) 0));
             }
         }
@@ -57,72 +57,72 @@ public final class vf1 extends e {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(vxb.U6));
-        hashSet.add(Integer.valueOf(vxb.X5));
-        hashSet.add(Integer.valueOf(vxb.A6));
-        hashSet.add(Integer.valueOf(vxb.B6));
+        hashSet.add(Integer.valueOf(cyb.U6));
+        hashSet.add(Integer.valueOf(cyb.X5));
+        hashSet.add(Integer.valueOf(cyb.A6));
+        hashSet.add(Integer.valueOf(cyb.B6));
     }
 
     @Override
     public final View createView(Context context) {
         n51 n51Var;
-        rxb rxbVar = this.e;
+        yxb yxbVar = this.e;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(fi6.M0(2131751223, null));
+        this.simpleActionBar.setTitle(hi6.M0(2131751223, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 19));
-        this.c = this.simpleActionBar.C(1, fi6.M0(2131751313, null), null, null);
-        TLRPC.User X1 = ij7.s1(this.currentAccount).X1(Long.valueOf(wkc.h(this.currentAccount).e()));
+        this.c = this.simpleActionBar.C(1, hi6.M0(2131751313, null), null, null);
+        TLRPC.User X1 = lj7.s1(this.currentAccount).X1(Long.valueOf(dlc.h(this.currentAccount).e()));
         if (X1 == null) {
-            X1 = wkc.h(this.currentAccount).f();
+            X1 = dlc.h(this.currentAccount).f();
         }
         TLRPC.User user = X1;
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         u1 u1Var = new u1(context, (byte) 9);
         u1Var.setOrientation(1);
-        g7a g7aVar = new g7a(context, u1Var, rxbVar, false);
-        this.d = g7aVar;
-        g7aVar.setFillViewport(true);
+        j7a j7aVar = new j7a(context, u1Var, yxbVar, false);
+        this.d = j7aVar;
+        j7aVar.setFillViewport(true);
         this.d.setVerticalScrollBarEnabled(false);
-        xyb.h(vxb.U6, rxbVar, this.d);
+        ezb.h(cyb.U6, yxbVar, this.d);
         this.d.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
-        frameLayout.addView(this.d, x2f.c(-1.0f, -1));
-        n51 n51Var2 = new n51(this, context, fi6.M0(2131750648, null), rxbVar);
+        frameLayout.addView(this.d, h3f.c(-1.0f, -1));
+        n51 n51Var2 = new n51(this, context, hi6.M0(2131750648, null), yxbVar);
         this.a = n51Var2;
-        int i = vxb.X5;
-        xyb.h(i, rxbVar, n51Var2);
+        int i = cyb.X5;
+        ezb.h(i, yxbVar, n51Var2);
         this.a.setDivider(true);
         this.a.d.setInputType(49153);
         this.a.d.setImeOptions(5);
         this.a.d.setOnEditorActionListener(new t6(this, (byte) 3));
-        u1Var.addView(this.a, x2f.o(-1, -2));
-        xw3 xw3Var = new xw3(context, fi6.M0(2131748750, null), false, false, -1, this.e);
-        this.b = xw3Var;
-        xyb.h(i, rxbVar, xw3Var);
+        u1Var.addView(this.a, h3f.o(-1, -2));
+        zw3 zw3Var = new zw3(context, hi6.M0(2131748750, null), false, false, -1, this.e);
+        this.b = zw3Var;
+        ezb.h(i, yxbVar, zw3Var);
         this.b.d.setInputType(49153);
         this.b.d(new uf1(this, (byte) 1));
-        u1Var.addView(this.b, x2f.o(-1, -2));
+        u1Var.addView(this.b, h3f.o(-1, -2));
         if (user != null) {
             this.a.setText(user.first_name);
-            ww3 ww3Var = this.a.d;
-            ww3Var.setSelection(ww3Var.length());
+            yw3 yw3Var = this.a.d;
+            yw3Var.setSelection(yw3Var.length());
             this.b.setText(user.last_name);
         }
-        bva bvaVar = this.c;
-        if (bvaVar != null && (n51Var = this.a) != null) {
-            bvaVar.a(!TextUtils.isEmpty(n51Var.getText()), false);
+        eva evaVar = this.c;
+        if (evaVar != null && (n51Var = this.a) != null) {
+            evaVar.a(!TextUtils.isEmpty(n51Var.getText()), false);
         }
         return this.fragmentView;
     }
 
     @Override
-    public final rxb getResourceProvider() {
+    public final yxb getResourceProvider() {
         return this.e;
     }
 
     @Override
-    public final g7a getScrollViewForSimpleGlass() {
+    public final j7a getScrollViewForSimpleGlass() {
         return this.d;
     }
 
@@ -137,12 +137,12 @@ public final class vf1 extends e {
     }
 
     @Override
-    public final edd onInsetsInternal(View view, edd eddVar) {
-        edd onInsetsInternal = super.onInsetsInternal(view, eddVar);
-        int i = eddVar.a.f(8).d;
-        g7a g7aVar = this.d;
-        if (g7aVar != null && i > this.mSystemInsets.d) {
-            g7aVar.setPadding(g7aVar.getPaddingLeft(), this.d.getPaddingTop(), this.d.getPaddingRight(), (this.d.getPaddingBottom() + i) - this.mSystemInsets.d);
+    public final ndd onInsetsInternal(View view, ndd nddVar) {
+        ndd onInsetsInternal = super.onInsetsInternal(view, nddVar);
+        int i = nddVar.a.f(8).d;
+        j7a j7aVar = this.d;
+        if (j7aVar != null && i > this.mSystemInsets.d) {
+            j7aVar.setPadding(j7aVar.getPaddingLeft(), this.d.getPaddingTop(), this.d.getPaddingRight(), (this.d.getPaddingBottom() + i) - this.mSystemInsets.d);
         }
         return onInsetsInternal;
     }
@@ -150,7 +150,7 @@ public final class vf1 extends e {
     @Override
     public final void onResume() {
         super.onResume();
-        if (!ij7.e1().getBoolean("view_animations", true)) {
+        if (!lj7.e1().getBoolean("view_animations", true)) {
             this.a.d.requestFocus();
             bm.H3(this.a.d);
         }

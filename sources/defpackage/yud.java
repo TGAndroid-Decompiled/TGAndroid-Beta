@@ -1,54 +1,17 @@
 package defpackage;
+public final class yud implements fz7 {
+    public static final yud a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class yud extends ksd {
-    public final transient pmd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public yud(pmd pmdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = pmdVar;
-        this.n = objArr;
-        this.r = true;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        xrd xrdVar = this.f;
-        if (xrdVar == null) {
-            xrdVar = new uud(this);
-            this.f = xrdVar;
-        }
-        return xrdVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        xrd xrdVar = this.f;
-        if (xrdVar == null) {
-            xrdVar = new uud(this);
-            this.f = xrdVar;
-        }
-        return xrdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+        throw new ClassCastException();
     }
 }

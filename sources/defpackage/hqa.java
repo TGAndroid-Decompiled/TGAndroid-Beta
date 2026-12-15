@@ -1,31 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class hqa implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gra b;
-    public final nsa c;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class hqa extends FragmentContextView {
+    public final qsa X0;
 
-    public hqa(nsa nsaVar, gra graVar, byte b) {
-        this.a = b;
-        this.c = nsaVar;
-        this.b = graVar;
+    public hqa(qsa qsaVar, Context context, e eVar, qsa qsaVar2, yxb yxbVar) {
+        super(context, eVar, qsaVar2, false, yxbVar);
+        this.X0 = qsaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gra graVar = this.b;
-        nsa nsaVar = this.c;
-        switch (b) {
-            case 0:
-                nsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                graVar.h.invalidate();
-                return;
-            default:
-                nsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                graVar.h.invalidate();
-                return;
+    public final void setVisibility(int i) {
+        boolean z;
+        qsa qsaVar = this.X0;
+        rm3 rm3Var = qsaVar.S0;
+        FrameLayout frameLayout = qsaVar.T0;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        rm3Var.j(frameLayout, z, true);
     }
 }

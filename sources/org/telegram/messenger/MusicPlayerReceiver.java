@@ -94,7 +94,7 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
         }
         switch (c) {
             case 0:
-                doa.D((doa.O0 + 1) % 3);
+                goa.D((goa.O0 + 1) % 3);
                 return;
             case 1:
                 MediaController.y().l(true, true, false, false);
@@ -113,7 +113,7 @@ public class MusicPlayerReceiver extends BroadcastReceiver {
                 MediaController.y().T();
                 return;
             case 7:
-                if (doa.J0) {
+                if (goa.J0) {
                     MediaController.y().j0(0);
                     return;
                 } else {

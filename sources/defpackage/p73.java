@@ -17,38 +17,38 @@ public final class p73 extends DataSetObserver {
         Object obj = this.b;
         switch (b) {
             case 0:
-                apb apbVar = (apb) obj;
-                apbVar.a = true;
-                apbVar.notifyDataSetChanged();
+                hpb hpbVar = (hpb) obj;
+                hpbVar.a = true;
+                hpbVar.notifyDataSetChanged();
                 return;
             case 1:
-                ge6 ge6Var = (ge6) obj;
-                if (ge6Var.P.isShowing()) {
-                    ge6Var.f();
+                ie6 ie6Var = (ie6) obj;
+                if (ie6Var.P.isShowing()) {
+                    ie6Var.f();
                     return;
                 }
                 return;
             case 2:
-                y09 y09Var = (y09) obj;
-                ProfileActivity profileActivity = y09Var.n;
+                b19 b19Var = (b19) obj;
+                ProfileActivity profileActivity = b19Var.n;
                 int realCount = profileActivity.o0.getRealCount();
                 if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
                     profileActivity.B0 = (byte) 1;
                 }
-                y09Var.a(false);
-                y09Var.b(1.0f);
+                b19Var.a(false);
+                b19Var.b(1.0f);
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        bm.g3(new dl8(y09Var, (byte) 24), 500L);
+                        bm.g3(new gl8(b19Var, (byte) 24), 500L);
                         return;
                     } else {
-                        y09Var.c();
+                        b19Var.c();
                         return;
                     }
                 }
                 return;
             default:
-                ((fsc) obj).f();
+                ((nsc) obj).f();
                 return;
         }
     }
@@ -59,19 +59,19 @@ public final class p73 extends DataSetObserver {
         Object obj = this.b;
         switch (b) {
             case 0:
-                apb apbVar = (apb) obj;
-                apbVar.a = false;
-                apbVar.notifyDataSetInvalidated();
+                hpb hpbVar = (hpb) obj;
+                hpbVar.a = false;
+                hpbVar.notifyDataSetInvalidated();
                 return;
             case 1:
-                ((ge6) obj).dismiss();
+                ((ie6) obj).dismiss();
                 return;
             case 2:
             default:
                 super.onInvalidated();
                 return;
             case 3:
-                ((fsc) obj).f();
+                ((nsc) obj).f();
                 return;
         }
     }

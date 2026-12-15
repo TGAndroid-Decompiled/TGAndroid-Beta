@@ -1,36 +1,87 @@
 package defpackage;
 
-import android.view.View;
+import android.graphics.Rect;
+import android.util.Log;
 import android.view.WindowInsets;
-public class zcd extends ycd {
-    public static final edd r;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+public final class zcd extends ddd {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public uw5 d;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = edd.h(null, windowInsets);
+    public zcd() {
+        this.c = k();
     }
 
-    public zcd(edd eddVar, WindowInsets windowInsets) {
-        super(eddVar, windowInsets);
+    private static WindowInsets k() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
+        }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
     }
 
     @Override
-    public sw5 f(int i) {
-        return sw5.c(this.c.getInsets(cdd.a(i)));
+    public ndd b() {
+        a();
+        ndd h2 = ndd.h(null, this.c);
+        uw5[] uw5VarArr = this.b;
+        kdd kddVar = h2.a;
+        kddVar.q(uw5VarArr);
+        kddVar.s(this.d);
+        return h2;
     }
 
     @Override
-    public sw5 g(int i) {
-        return sw5.c(this.c.getInsetsIgnoringVisibility(cdd.a(i)));
+    public void f(uw5 uw5Var) {
+        this.d = uw5Var;
     }
 
     @Override
-    public boolean p(int i) {
-        return this.c.isVisible(cdd.a(i));
+    public void h(uw5 uw5Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(uw5Var.a, uw5Var.b, uw5Var.c, uw5Var.d);
+        }
     }
 
-    @Override
-    public final void d(View view) {
+    public zcd(ndd nddVar) {
+        super(nddVar);
+        this.c = nddVar.g();
     }
 }

@@ -1,106 +1,160 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.os.Handler;
+import java.util.concurrent.ExecutorService;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
-public final class tp3 implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+import org.telegram.ui.Dictation.DictationLid;
+public final class tp3 implements Runnable {
+    public final byte a;
+    public final zp3 b;
 
-    public tp3(o61 o61Var, boolean z, int i, c81 c81Var, Runnable runnable, Context context, rxb rxbVar) {
-        this.d = o61Var;
-        this.b = z;
-        this.c = i;
-        this.e = c81Var;
-        this.f = runnable;
-        this.h = context;
-        this.n = rxbVar;
+    public tp3(zp3 zp3Var, byte b) {
+        this.a = b;
+        this.b = zp3Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
+    public final void run() {
+        cq3 cq3Var;
+        cq3 cq3Var2;
+        cq3 cq3Var3;
         byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        boolean z3 = this.b;
-        Object obj5 = this.d;
+        boolean z = false;
+        zp3 zp3Var = this.b;
         switch (b) {
             case 0:
-                xp3 xp3Var = (xp3) obj5;
-                String str = (String) obj3;
-                String[] strArr = (String[]) obj2;
-                m15 m15Var = (m15) obj;
-                xp3Var.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                String x0 = DictationAsr.x0((hp3) obj4, str);
-                int length = strArr.length;
-                int i = 0;
-                while (i < length) {
-                    String str2 = strArr[i];
-                    Context context = xp3Var.h;
-                    String R = xp3.R(str2);
-                    if (z3 && str2.equals(x0)) {
-                        z = true;
-                    } else {
-                        z = z2;
-                    }
-                    arrayList.add(new m7(context, R, null, this.c, z));
-                    arrayList2.add(new g33(xp3Var, str, str2, (byte) 8));
-                    i++;
-                    z2 = false;
-                }
-                m15Var.h(arrayList, arrayList2);
-                return;
-            default:
-                o61 o61Var = (o61) obj5;
-                c81 c81Var = (c81) obj4;
-                Runnable runnable = (Runnable) obj3;
-                Context context2 = (Context) obj2;
-                rxb rxbVar = (rxb) obj;
-                o61Var.setLoading(true);
-                int i2 = this.c;
-                if (z3) {
-                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
-                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
-                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new uc5(o61Var, c81Var, runnable, (byte) 13));
+                byte b2 = zp3Var.r;
+                if ((b2 == 3 || b2 == 4) && !si3.B(zp3Var.f.a.F3)) {
+                    zp3Var.w.setIsland(true);
                     return;
                 }
-                TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
-                TLRPC.GlobalPrivacySettings globalPrivacySettings = by2.r(i2).Y;
-                setglobalprivacysettings.settings = globalPrivacySettings;
-                if (globalPrivacySettings == null) {
-                    globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
-                    setglobalprivacysettings.settings = globalPrivacySettings;
+                return;
+            case 1:
+                zp3Var.getClass();
+                DictationAsr.r0(true);
+                if (zp3Var.r == 1 && zp3Var.G != null) {
+                    zp3Var.w.setLanguage(null);
+                    br3 br3Var = zp3Var.G;
+                    zq3 zq3Var = br3Var.I;
+                    Handler handler = br3Var.f;
+                    if (!br3Var.i && !br3Var.h && br3Var.n && br3Var.l != null) {
+                        br3Var.t = true;
+                        br3Var.x = false;
+                        br3Var.w = false;
+                        br3Var.H = null;
+                        br3Var.G = null;
+                        br3Var.D = 0;
+                        br3Var.E = 0;
+                        br3Var.z = 0;
+                        br3Var.y = 0;
+                        br3Var.F = 0L;
+                        br3Var.C = null;
+                        boolean z2 = br3Var.A;
+                        Context context = br3Var.a;
+                        if (z2) {
+                            if (context == null) {
+                                ExecutorService executorService = DictationLid.a;
+                            } else {
+                                DictationLid.a(context, true, true);
+                            }
+                        } else {
+                            ExecutorService executorService2 = DictationLid.a;
+                            if (DictationAsr.G()) {
+                                jp3[] Z = DictationAsr.Z();
+                                int length = Z.length;
+                                int i = 0;
+                                while (true) {
+                                    if (i < length) {
+                                        jp3 jp3Var = Z[i];
+                                        if (DictationAsr.C(jp3Var) && DictationAsr.K(jp3Var)) {
+                                            z = true;
+                                        } else {
+                                            i++;
+                                        }
+                                    }
+                                }
+                                DictationLid.a(context, z, true);
+                            }
+                        }
+                        bg4.b("Dictation: tinyasr: Auto-Detect picked, tinylid on (route " + br3Var.m + ")");
+                        handler.removeCallbacks(zq3Var);
+                        handler.post(zq3Var);
+                        return;
+                    }
+                    return;
                 }
-                globalPrivacySettings.hide_read_marks = false;
-                ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new ro0(context2, rxbVar, o61Var, c81Var, runnable, (byte) 9));
+                return;
+            case 2:
+                az1 az1Var = zp3Var.f.a.F0;
+                if (az1Var != null) {
+                    az1Var.requestFocus();
+                    return;
+                }
+                return;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = zp3Var.f.a;
+                chatActivityEnterView.F1 = 0L;
+                chatActivityEnterView.G1 = null;
+                return;
+            case 4:
+                d dVar = zp3Var.f;
+                String B = zp3Var.B();
+                bi3 bi3Var = new bi3(zp3Var, (byte) 4);
+                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
+                int i2 = ChatActivityEnterView.U7;
+                chatActivityEnterView2.m1(B, bi3Var);
+                return;
+            case 5:
+                az1 az1Var2 = zp3Var.f.a.F0;
+                if (az1Var2 != null) {
+                    az1Var2.requestFocus();
+                    return;
+                }
+                return;
+            case 6:
+                if (zp3Var.r == 3 && (cq3Var = zp3Var.s) != null) {
+                    cq3Var.e();
+                    return;
+                }
+                return;
+            case 7:
+                if (zp3Var.r == 1) {
+                    zp3Var.Q(true);
+                    return;
+                }
+                return;
+            case 8:
+                if (zp3Var.r == 1) {
+                    zp3Var.Q(false);
+                    return;
+                }
+                return;
+            case 9:
+                zp3Var.b(0.0f, 320L, f73.h);
+                bm.g3(new tp3(zp3Var, (byte) 12), 360L);
+                return;
+            case 10:
+                if (!zp3Var.s()) {
+                    zp3Var.f.d(null);
+                    zp3Var.b(0.0f, 240L, f73.g);
+                    return;
+                }
+                return;
+            case 11:
+                if (!zp3Var.s() && (cq3Var2 = zp3Var.s) != null) {
+                    cq3Var2.setShown(false);
+                    return;
+                }
+                return;
+            default:
+                if (!zp3Var.s() && (cq3Var3 = zp3Var.s) != null) {
+                    cq3Var3.e();
+                    return;
+                }
                 return;
         }
-    }
-
-    public tp3(xp3 xp3Var, hp3 hp3Var, String str, String[] strArr, int i, boolean z, m15 m15Var) {
-        this.d = xp3Var;
-        this.e = hp3Var;
-        this.f = str;
-        this.h = strArr;
-        this.c = i;
-        this.b = z;
-        this.n = m15Var;
     }
 }

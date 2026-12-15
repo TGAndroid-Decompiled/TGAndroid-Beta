@@ -1,21 +1,85 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class kg8 extends View {
-    public int a;
+public final class kg8 extends mwa {
+    public int U;
+    public boolean V;
+    public final mg8 W;
+
+    public kg8(mg8 mg8Var, Context context) {
+        super(context, null);
+        this.W = mg8Var;
+    }
+
+    @Override
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kg8.onLayout(boolean, int, int, int, int):void");
+    }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        kg8 kg8Var;
         int i3;
-        if (View.MeasureSpec.getMode(i) == 1073741824) {
-            i3 = View.MeasureSpec.getSize(i);
+        float f;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = bm.M(20.0f);
+        int i4 = 0;
+        mg8 mg8Var = this.W;
+        if (M >= 0) {
+            if (!bm.E) {
+                size2 -= mg8Var.P.getEmojiPadding();
+                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
+            }
         } else {
-            i3 = this.a;
+            this.V = true;
+            mg8Var.P.k();
+            this.V = false;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                lx3 lx3Var = mg8Var.P;
+                if (lx3Var != null && lx3Var.n(childAt)) {
+                    if (!bm.E && !bm.R1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                    } else if (bm.R1()) {
+                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        if (bm.R1()) {
+                            f = 200.0f;
+                        } else {
+                            f = 320.0f;
+                        }
+                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(f), this.getPaddingTop() + (size2 - bm.m)), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - bm.m), 1073741824));
+                    }
+                } else {
+                    kg8Var = this;
+                    i3 = i;
+                    kg8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = kg8Var;
+                    i = i3;
+                }
+            }
+            kg8Var = this;
+            i3 = i;
+            i4++;
+            this = kg8Var;
+            i = i3;
+        }
     }
 
-    public void setItemSize(int i) {
-        this.a = i;
+    @Override
+    public final void requestLayout() {
+        if (this.V) {
+            return;
+        }
+        super.requestLayout();
     }
 }

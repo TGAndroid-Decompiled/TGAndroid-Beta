@@ -1,106 +1,94 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AlphaAnimation;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class b17 extends ArrayAdapter {
-    public final float a;
-    public final c17 b;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class b17 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public long d;
+    public final f17 e;
 
-    public b17(c17 c17Var, Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.b = c17Var;
-        this.a = j4f.c(context);
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        int i3 = 0;
-        c17 c17Var = this.b;
-        if (view == null) {
-            view = LayoutInflater.from(viewGroup.getContext()).inflate(2131492931, viewGroup, false);
+    public b17(f17 f17Var) {
+        Bitmap bitmap;
+        this.e = f17Var;
+        MediaDescriptionCompat mediaDescriptionCompat = f17Var.m0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
         } else {
-            c17.o(c17Var.f0, (LinearLayout) view.findViewById(2131296736));
-            View findViewById = view.findViewById(2131296577);
-            ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
-            int i4 = c17Var.e0;
-            layoutParams.width = i4;
-            layoutParams.height = i4;
-            findViewById.setLayoutParams(layoutParams);
+            bitmap = mediaDescriptionCompat.e;
         }
-        j27 j27Var = (j27) getItem(i);
-        if (j27Var != null) {
-            boolean z = j27Var.g;
-            TextView textView = (TextView) view.findViewById(2131296566);
-            textView.setEnabled(z);
-            textView.setText(j27Var.d);
-            MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(2131296578);
-            Context context = viewGroup.getContext();
-            OverlayListView overlayListView = c17Var.V;
-            int b = j4f.b(context);
-            int i5 = 255;
-            if (Color.alpha(b) != 255) {
-                b = hp2.k(b, ((Integer) overlayListView.getTag()).intValue());
-            }
-            mediaRouteVolumeSlider.a(b, b);
-            mediaRouteVolumeSlider.setTag(j27Var);
-            c17Var.i0.put(j27Var, mediaRouteVolumeSlider);
-            mediaRouteVolumeSlider.b(!z);
-            mediaRouteVolumeSlider.setEnabled(z);
-            if (z) {
-                if (c17Var.P) {
-                    if (j27Var.e() && !l27.g()) {
-                        i2 = 0;
-                    } else {
-                        i2 = j27Var.o;
-                    }
-                    if (i2 == 1) {
-                        mediaRouteVolumeSlider.setMax(j27Var.q);
-                        mediaRouteVolumeSlider.setProgress(j27Var.p);
-                        mediaRouteVolumeSlider.setOnSeekBarChangeListener(c17Var.c0);
-                    }
-                }
-                mediaRouteVolumeSlider.setMax(100);
-                mediaRouteVolumeSlider.setProgress(100);
-                mediaRouteVolumeSlider.setEnabled(false);
-            }
-            ImageView imageView = (ImageView) view.findViewById(2131296577);
-            if (!z) {
-                i5 = (int) (this.a * 255.0f);
-            }
-            imageView.setAlpha(i5);
-            LinearLayout linearLayout = (LinearLayout) view.findViewById(2131296736);
-            if (c17Var.a0.contains(j27Var)) {
-                i3 = 4;
-            }
-            linearLayout.setVisibility(i3);
-            HashSet hashSet = c17Var.Y;
-            if (hashSet != null && hashSet.contains(j27Var)) {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                alphaAnimation.setDuration(0L);
-                alphaAnimation.setFillEnabled(true);
-                alphaAnimation.setFillAfter(true);
-                view.clearAnimation();
-                view.startAnimation(alphaAnimation);
-            }
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
         }
-        return view;
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = f17Var.m0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    }
+
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            short s = f17.G0;
+            openConnection.setConnectTimeout(s);
+            openConnection.setReadTimeout(s);
+            openInputStream = openConnection.getInputStream();
+        } else {
+            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
+        }
+        if (openInputStream == null) {
+            return null;
+        }
+        return new BufferedInputStream(openInputStream);
     }
 
     @Override
-    public final boolean isEnabled(int i) {
-        return false;
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b17.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        f17 f17Var = this.e;
+        f17Var.n0 = null;
+        Bitmap bitmap2 = f17Var.o0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(f17Var.p0, uri)) {
+            return;
+        }
+        f17Var.o0 = bitmap3;
+        f17Var.r0 = bitmap;
+        f17Var.p0 = uri;
+        f17Var.s0 = this.c;
+        boolean z = true;
+        f17Var.q0 = true;
+        if (SystemClock.uptimeMillis() - this.d <= 120) {
+            z = false;
+        }
+        f17Var.q(z);
+    }
+
+    @Override
+    public final void onPreExecute() {
+        this.d = SystemClock.uptimeMillis();
+        f17 f17Var = this.e;
+        f17Var.q0 = false;
+        f17Var.r0 = null;
+        f17Var.s0 = 0;
     }
 }

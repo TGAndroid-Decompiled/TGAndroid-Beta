@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class ma extends rte {
+public final class ma extends bue {
     public final byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -38,9 +38,9 @@ public final class ma extends rte {
                 }
                 return naVar.equals(naVar2);
             default:
-                iac iacVar = (iac) this.b.get(i);
-                iac iacVar2 = (iac) this.c.get(i2);
-                if (iacVar.a != iacVar2.a || !Objects.equals(iacVar.b, iacVar2.b)) {
+                pac pacVar = (pac) this.b.get(i);
+                pac pacVar2 = (pac) this.c.get(i2);
+                if (pacVar.a != pacVar2.a || !Objects.equals(pacVar.b, pacVar2.b)) {
                     return false;
                 }
                 return true;

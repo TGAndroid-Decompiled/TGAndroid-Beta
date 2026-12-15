@@ -1,76 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class hdd extends eef {
-    public final WindowInsetsController a;
-    public final Window b;
+import android.view.WindowInsets;
+public class hdd extends gdd {
+    public uw5 o;
+    public uw5 p;
+    public uw5 q;
 
-    public hdd(Window window, hx8 hx8Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public hdd(ndd nddVar, WindowInsets windowInsets) {
+        super(nddVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
     @Override
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
-            return false;
+    public uw5 h() {
+        uw5 uw5Var = this.p;
+        if (uw5Var == null) {
+            uw5 c = uw5.c(this.c.getMandatorySystemGestureInsets());
+            this.p = c;
+            return c;
         }
-        return true;
+        return uw5Var;
     }
 
     @Override
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
-            return false;
+    public uw5 j() {
+        uw5 uw5Var = this.o;
+        if (uw5Var == null) {
+            uw5 c = uw5.c(this.c.getSystemGestureInsets());
+            this.o = c;
+            return c;
         }
-        return true;
+        return uw5Var;
     }
 
     @Override
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void e(boolean z) {
-        if (z) {
-            h(8192);
-            this.a.setSystemBarsAppearance(8, 8);
-            return;
+    public uw5 l() {
+        uw5 uw5Var = this.q;
+        if (uw5Var == null) {
+            uw5 c = uw5.c(this.c.getTappableElementInsets());
+            this.q = c;
+            return c;
         }
-        i(8192);
-        this.a.setSystemBarsAppearance(0, 8);
+        return uw5Var;
     }
 
     @Override
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(4096);
+    public ndd m(int i, int i2, int i3, int i4) {
+        return ndd.h(null, this.c.inset(i, i2, i3, i4));
     }
 
     @Override
-    public final void g() {
-        this.a.show(519);
-    }
-
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public void s(uw5 uw5Var) {
     }
 }

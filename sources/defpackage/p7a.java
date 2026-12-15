@@ -1,143 +1,234 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
+import android.graphics.Typeface;
+import android.os.SystemClock;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.StaticLayout;
 import android.text.TextPaint;
-import android.text.TextUtils;
 import android.util.Pair;
-import android.util.StateSet;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import org.telegram.messenger.Utilities;
-public class p7a extends FrameLayout implements oxb {
-    public static float[] l0;
-    private static Path m0;
-    public boolean E;
-    public float F;
-    public final tv9 G;
-    public float H;
-    public final int[] I;
-    public float J;
-    public int K;
-    public int L;
-    public int M;
-    public boolean N;
-    public final rxb O;
-    public final g30 P;
-    public boolean Q;
-    public float R;
-    public float S;
-    public int T;
-    public ArrayList U;
-    public CharSequence V;
-    public long W;
-    public int a;
-    public float a0;
-    public final w7 b;
-    public int b0;
-    public final Paint c;
-    public StaticLayout[] c0;
-    public final Paint d;
-    public TextPaint d0;
-    public final int e;
-    public float e0;
-    public final int f;
-    public int f0;
-    public long g0;
-    public int h;
-    public float h0;
-    public final RectF i0;
-    public int j0;
-    public int k0;
-    public final gn n;
-    public int r;
-    public float s;
-    public float w;
-    public boolean x;
-    public o7a y;
+public class p7a {
+    public static Paint D;
+    public static int E;
+    public static float[] F;
+    private static Path G;
+    public TextPaint A;
+    public long C;
+    public float a;
+    public int f;
+    public int g;
+    public o7a h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public boolean p;
+    public float q;
+    public float r;
+    public View s;
+    public ArrayList u;
+    public CharSequence v;
+    public long w;
+    public StaticLayout[] z;
+    public int b = 0;
+    public int c = 0;
+    public int d = 0;
+    public boolean e = false;
+    public final RectF n = new RectF();
+    public final int o = bm.M(2.0f);
+    public float t = 1.0f;
+    public float x = 0.0f;
+    public int y = -1;
+    public float B = 1.0f;
 
-    public p7a(rxb rxbVar, Context context, boolean z) {
-        super(context);
-        this.n = new gn(this, 0L, 60L, f73.g);
-        this.s = -100.0f;
-        this.w = -1.0f;
-        this.I = new int[]{16842910, 16842919};
-        this.J = 1.0f;
-        this.M = 3;
-        this.a0 = 0.0f;
-        this.b0 = -1;
-        this.e0 = 1.0f;
-        this.h0 = -1.0f;
-        this.i0 = new RectF();
-        this.j0 = -1;
-        this.O = rxbVar;
-        setWillNotDraw(false);
-        this.c = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        int i = vxb.Ej;
-        int u0 = vxb.u0(i, rxbVar);
-        this.a = u0;
-        paint.setColor(u0);
-        this.f = bm.M(32.0f);
-        this.e = bm.M(24.0f);
-        this.H = bm.M(6.0f);
-        tv9 c0 = vxb.c0(hp2.o(vxb.u0(i, rxbVar), 40), 1, bm.M(16.0f));
-        this.G = c0;
-        c0.setCallback(this);
-        c0.setVisible(true, false);
-        g30 g30Var = new g30(this, context, context, (byte) 2);
-        this.P = g30Var;
-        g30Var.y = true;
-        addView(g30Var, x2f.c(-2.0f, -1));
-        setImportantForAccessibility(1);
-        w7 w7Var = new w7(this, z);
-        this.b = w7Var;
-        setAccessibilityDelegate(w7Var);
+    public p7a(View view) {
+        if (D == null) {
+            D = new Paint(1);
+        }
+        this.s = view;
+        E = bm.M(24.0f);
+        this.r = bm.M(6.0f);
     }
 
-    private int getTimestampLabelWidth() {
+    public final void a() {
+        this.u = null;
+        this.y = -1;
+        this.x = 0.0f;
+        StaticLayout[] staticLayoutArr = this.z;
+        if (staticLayoutArr != null) {
+            staticLayoutArr[1] = null;
+            staticLayoutArr[0] = null;
+        }
+        this.v = null;
+        this.w = -1L;
+    }
+
+    public final void b(Canvas canvas) {
+        Canvas canvas2;
         int i;
-        int i2 = this.f;
-        float f = i2 / 2.0f;
-        int i3 = 0;
-        if (this.W > 600000) {
-            i = bm.M(42.0f);
-        } else {
-            i = 0;
-        }
-        float f2 = f + i;
-        float measuredWidth = getMeasuredWidth() - (i2 / 2.0f);
-        if (this.W > 600000) {
-            i3 = bm.M(42.0f);
-        }
-        return (int) (Math.abs(f2 - (measuredWidth - i3)) - bm.M(66.0f));
-    }
-
-    private void setTimestampIndex(int i) {
-        if (this.j0 != i) {
-            this.j0 = i;
-            if (i >= 0 && i < this.U.size()) {
-                this.P.setText((CharSequence) ((Pair) this.U.get(this.j0)).second);
+        int i2;
+        int i3;
+        int i4;
+        float f;
+        int i5;
+        int i6;
+        float f2;
+        int i7;
+        int i8;
+        float f3 = this.t;
+        if (f3 > 0.0f) {
+            if (f3 < 1.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, this.f, this.g, (int) (f3 * 255.0f), 31);
+            } else {
+                canvas2 = canvas;
+            }
+            int i9 = E / 2;
+            int i10 = this.g / 2;
+            int i11 = this.o / 2;
+            RectF rectF = this.n;
+            rectF.set(i9, i10 - i11, this.f - i9, i10 + i11);
+            Paint paint = D;
+            if (this.p) {
+                i = this.m;
+            } else {
+                i = this.i;
+            }
+            paint.setColor(i);
+            c(canvas2, rectF, D);
+            if (this.q > 0.0f) {
+                Paint paint2 = D;
+                if (this.p) {
+                    i7 = this.m;
+                } else {
+                    i7 = this.j;
+                }
+                paint2.setColor(i7);
+                float f4 = E / 2;
+                int i12 = this.g / 2;
+                rectF.set(f4, i12 - i11, (this.q * (this.f - i8)) + f4, i12 + i11);
+                c(canvas2, rectF, D);
+            }
+            float f5 = E / 2;
+            float f6 = (this.g / 2) - i11;
+            if (this.e) {
+                i4 = this.c;
+            } else {
+                i4 = this.b;
+            }
+            rectF.set(f5, f6, i2 + i4, i11 + i3);
+            D.setColor(this.l);
+            c(canvas2, rectF, D);
+            D.setColor(this.k);
+            if (this.e) {
+                f = 8.0f;
+            } else {
+                f = 6.0f;
+            }
+            float M = bm.M(f);
+            if (this.r != M) {
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (elapsedRealtime > 18) {
+                    elapsedRealtime = 16;
+                }
+                float f7 = this.r;
+                if (f7 < M) {
+                    float B = o40.B((float) elapsedRealtime, 60.0f, bm.M(1.0f), f7);
+                    this.r = B;
+                    if (B > M) {
+                        this.r = M;
+                    }
+                } else {
+                    float w = ps9.w((float) elapsedRealtime, 60.0f, bm.M(1.0f), f7);
+                    this.r = w;
+                    if (w < M) {
+                        this.r = M;
+                    }
+                }
+                View view = this.s;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+            if (this.e) {
+                i5 = this.c;
+            } else {
+                i5 = this.b;
+            }
+            canvas2.drawCircle((E / 2) + i5, this.g / 2, this.r, D);
+            if (this.t < 1.0f) {
+                canvas2.restore();
+            }
+            ArrayList arrayList = this.u;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                if (this.e) {
+                    i6 = this.c;
+                } else {
+                    i6 = this.b;
+                }
+                float f8 = i6 / (this.f - E);
+                int size = this.u.size() - 1;
+                while (true) {
+                    if (size >= 0) {
+                        if (((Float) ((Pair) this.u.get(size)).first).floatValue() - 0.001f <= f8) {
+                            break;
+                        }
+                        size--;
+                    } else {
+                        size = -1;
+                        break;
+                    }
+                }
+                if (this.z == null) {
+                    this.z = new StaticLayout[2];
+                }
+                Typeface typeface = bm.a;
+                if (size != this.y) {
+                    if (this.e) {
+                        bm.Z3(this.s);
+                    }
+                    this.y = size;
+                    if (size >= 0 && size < this.u.size()) {
+                        d((kic) ((Pair) this.u.get(this.y)).second);
+                    }
+                }
+                if (this.B < 1.0f) {
+                    long min = Math.min(17L, Math.abs(SystemClock.elapsedRealtime() - this.C));
+                    if (this.u.size() > 8) {
+                        f2 = 160.0f;
+                    } else {
+                        f2 = 220.0f;
+                    }
+                    this.B = Math.min((((float) min) / f2) + this.B, 1.0f);
+                    View view2 = this.s;
+                    if (view2 != null) {
+                        view2.invalidate();
+                    }
+                    this.C = SystemClock.elapsedRealtime();
+                }
+                if (this.x < 1.0f) {
+                    this.x = Math.min((((float) Math.min(17L, Math.abs(SystemClock.elapsedRealtime() - this.C))) / 200.0f) + this.x, 1.0f);
+                    View view3 = this.s;
+                    if (view3 != null) {
+                        view3.invalidate();
+                    }
+                    SystemClock.elapsedRealtime();
+                }
             }
         }
     }
 
-    public final void a(Canvas canvas, RectF rectF, Paint paint) {
+    public final void c(Canvas canvas, RectF rectF, Paint paint) {
         int i;
         char c;
         float floatValue;
@@ -146,44 +237,42 @@ public class p7a extends FrameLayout implements oxb {
         float f;
         char c3;
         float f2;
-        float M = bm.M(2.0f);
-        ArrayList arrayList = this.U;
+        float f3 = E / 2.0f;
+        ArrayList arrayList = this.u;
         if (arrayList != null && !arrayList.isEmpty()) {
-            float f3 = rectF.bottom;
-            int i2 = this.f;
-            float f4 = i2 / 2.0f;
-            float measuredWidth = getMeasuredWidth() - (i2 / 2.0f);
+            float f4 = E / 2.0f;
+            float f5 = this.f - f4;
             bm.P.set(rectF);
-            float M2 = bm.M(this.a0 * 1.0f) / 2.0f;
-            Path path = m0;
+            float M = bm.M(this.x * 1.0f) / 2.0f;
+            Path path = G;
             if (path == null) {
                 path = new Path();
-                m0 = path;
+                G = path;
             }
             path.reset();
-            float M3 = bm.M(4.0f) / (measuredWidth - f4);
-            int i3 = 0;
+            float M2 = bm.M(4.0f) / (f5 - f4);
+            int i2 = 0;
             while (true) {
                 i = -1;
-                if (i3 < this.U.size()) {
-                    if (((Float) ((Pair) this.U.get(i3)).first).floatValue() >= M3) {
+                if (i2 < this.u.size()) {
+                    if (((Float) ((Pair) this.u.get(i2)).first).floatValue() >= M2) {
                         break;
                     }
-                    i3++;
+                    i2++;
                 } else {
-                    i3 = -1;
+                    i2 = -1;
                     break;
                 }
             }
-            if (i3 < 0) {
-                i3 = 0;
+            if (i2 < 0) {
+                i2 = 0;
             }
             char c4 = 1;
-            int size = this.U.size() - 1;
+            int size = this.u.size() - 1;
             while (true) {
                 if (size < 0) {
                     break;
-                } else if (1.0f - ((Float) ((Pair) this.U.get(size)).first).floatValue() >= M3) {
+                } else if (1.0f - ((Float) ((Pair) this.u.get(size)).first).floatValue() >= M2) {
                     i = size + 1;
                     break;
                 } else {
@@ -191,534 +280,292 @@ public class p7a extends FrameLayout implements oxb {
                 }
             }
             if (i < 0) {
-                i = this.U.size();
+                i = this.u.size();
             }
-            int i4 = i3;
-            while (i4 <= i) {
-                float f5 = 0.0f;
-                if (i4 == i3) {
+            int i3 = i2;
+            while (i3 <= i) {
+                float f6 = 0.0f;
+                if (i3 == i2) {
                     floatValue = 0.0f;
                     c = 0;
                 } else {
                     c = 0;
-                    floatValue = ((Float) ((Pair) this.U.get(i4 - 1)).first).floatValue();
+                    floatValue = ((Float) ((Pair) this.u.get(i3 - 1)).first).floatValue();
                 }
-                if (i4 == i) {
+                if (i3 == i) {
                     floatValue2 = 1.0f;
                 } else {
-                    floatValue2 = ((Float) ((Pair) this.U.get(i4)).first).floatValue();
+                    floatValue2 = ((Float) ((Pair) this.u.get(i3)).first).floatValue();
                 }
-                while (i4 != i && i4 != 0) {
+                while (i3 != i && i3 != 0) {
                     c2 = c4;
-                    if (i4 >= this.U.size() - 1 || ((Float) ((Pair) this.U.get(i4)).first).floatValue() - floatValue > M3) {
+                    if (i3 >= this.u.size() - 1 || ((Float) ((Pair) this.u.get(i3)).first).floatValue() - floatValue > M2) {
                         break;
                     }
-                    i4++;
-                    floatValue2 = ((Float) ((Pair) this.U.get(i4)).first).floatValue();
+                    i3++;
+                    floatValue2 = ((Float) ((Pair) this.u.get(i3)).first).floatValue();
                     c4 = c2;
                 }
                 c2 = c4;
                 RectF rectF2 = bm.P;
-                float U1 = bm.U1(f4, measuredWidth, floatValue);
-                if (i4 > 0) {
-                    f = M2;
+                float U1 = bm.U1(f4, f5, floatValue);
+                if (i3 > 0) {
+                    f = M;
                 } else {
                     f = 0.0f;
                 }
                 rectF2.left = U1 + f;
-                float U12 = bm.U1(f4, measuredWidth, floatValue2);
-                if (i4 < i) {
-                    f5 = M2;
+                float U12 = bm.U1(f4, f5, floatValue2);
+                if (i3 < i) {
+                    f6 = M;
                 }
-                float f6 = U12 - f5;
-                rectF2.right = f6;
-                float f7 = rectF.right;
-                if (f6 > f7) {
+                float f7 = U12 - f6;
+                rectF2.right = f7;
+                float f8 = rectF.right;
+                if (f7 > f8) {
                     c3 = c2;
                 } else {
                     c3 = c;
                 }
                 if (c3 != 0) {
-                    rectF2.right = f7;
-                    f6 = f7;
+                    rectF2.right = f8;
+                    f7 = f8;
                 }
-                float f8 = rectF.left;
-                if (f6 < f8) {
-                    f2 = M3;
+                float f9 = rectF.left;
+                if (f7 < f9) {
+                    f2 = M2;
                 } else {
-                    float f9 = rectF2.left;
-                    if (f9 < f8) {
-                        rectF2.left = f8;
+                    float f10 = rectF2.left;
+                    if (f10 < f9) {
+                        rectF2.left = f9;
                     } else {
-                        f8 = f9;
+                        f9 = f10;
                     }
-                    float[] fArr = l0;
+                    float[] fArr = F;
                     if (fArr == null) {
                         fArr = new float[8];
-                        l0 = fArr;
+                        F = fArr;
                     }
-                    f2 = M3;
-                    if (i4 != i3 && (c3 == 0 || f8 < rectF.left)) {
-                        float f10 = 0.7f * M * this.a0;
-                        if (i4 >= i) {
-                            fArr[7] = f10;
-                            fArr[6] = f10;
-                            fArr[c2] = f10;
-                            fArr[c] = f10;
-                            fArr[5] = M;
-                            fArr[4] = M;
-                            fArr[3] = M;
-                            fArr[2] = M;
+                    f2 = M2;
+                    if (i3 != i2 && (c3 == 0 || f9 < rectF.left)) {
+                        float f11 = 0.7f * f3 * this.x;
+                        if (i3 >= i) {
+                            fArr[7] = f11;
+                            fArr[6] = f11;
+                            fArr[c2] = f11;
+                            fArr[c] = f11;
+                            fArr[5] = f3;
+                            fArr[4] = f3;
+                            fArr[3] = f3;
+                            fArr[2] = f3;
                         } else {
-                            fArr[5] = f10;
-                            fArr[4] = f10;
-                            fArr[3] = f10;
-                            fArr[2] = f10;
-                            fArr[7] = f10;
-                            fArr[6] = f10;
-                            fArr[c2] = f10;
-                            fArr[c] = f10;
+                            fArr[5] = f11;
+                            fArr[4] = f11;
+                            fArr[3] = f11;
+                            fArr[2] = f11;
+                            fArr[7] = f11;
+                            fArr[6] = f11;
+                            fArr[c2] = f11;
+                            fArr[c] = f11;
                         }
                     } else {
-                        fArr[7] = M;
-                        fArr[6] = M;
-                        fArr[c2] = M;
-                        fArr[c] = M;
-                        float f11 = 0.7f * M * this.a0;
-                        fArr[5] = f11;
-                        fArr[4] = f11;
-                        fArr[3] = f11;
-                        fArr[2] = f11;
+                        fArr[7] = f3;
+                        fArr[6] = f3;
+                        fArr[c2] = f3;
+                        fArr[c] = f3;
+                        float f12 = 0.7f * f3 * this.x;
+                        fArr[5] = f12;
+                        fArr[4] = f12;
+                        fArr[3] = f12;
+                        fArr[2] = f12;
                     }
-                    m0.addRoundRect(rectF2, fArr, Path.Direction.CW);
+                    G.addRoundRect(rectF2, fArr, Path.Direction.CW);
                     if (c3 != 0) {
                         break;
                     }
                 }
-                i4++;
+                i3++;
                 c4 = c2;
-                M3 = f2;
+                M2 = f2;
             }
-            canvas.drawPath(m0, paint);
+            canvas.drawPath(G, paint);
             return;
         }
-        canvas.drawRoundRect(rectF, M, M, paint);
+        canvas.drawRoundRect(rectF, f3, f3, paint);
     }
 
-    public final StaticLayout b(int i, CharSequence charSequence) {
-        if (this.d0 == null) {
-            TextPaint textPaint = new TextPaint(1);
-            this.d0 = textPaint;
-            textPaint.setTextSize(bm.M(12.0f));
-        }
-        this.d0.setColor(vxb.u0(vxb.Bj, this.O));
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.d0, i).setMaxLines(1).setAlignment(Layout.Alignment.ALIGN_CENTER).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(Math.min(bm.M(400.0f), i)).build();
-    }
-
-    public final int c() {
-        return Math.max((int) (this.w * (getMeasuredWidth() - this.f)), 0);
-    }
-
-    public boolean d(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.R = motionEvent.getX();
-            this.S = motionEvent.getY();
-            return true;
-        }
-        int action = motionEvent.getAction();
-        tv9 tv9Var = this.G;
-        int i = this.e;
-        int i2 = this.f;
-        if (action != 1 && motionEvent.getAction() != 3) {
-            if (motionEvent.getAction() == 2) {
-                if (!this.Q) {
-                    ViewConfiguration viewConfiguration = ViewConfiguration.get(getContext());
-                    if (Math.abs(motionEvent.getY() - this.S) <= viewConfiguration.getScaledTouchSlop() && Math.abs(motionEvent.getX() - this.R) > viewConfiguration.getScaledTouchSlop()) {
-                        this.Q = true;
-                        getParent().requestDisallowInterceptTouchEvent(true);
-                        int measuredHeight = (getMeasuredHeight() - i) / 2;
-                        if (motionEvent.getY() >= 0.0f && motionEvent.getY() <= getMeasuredHeight()) {
-                            if (this.h - measuredHeight > motionEvent.getX() || motionEvent.getX() > this.h + i + measuredHeight) {
-                                int x = ((int) motionEvent.getX()) - (i / 2);
-                                this.h = x;
-                                if (x < c()) {
-                                    this.h = c();
-                                } else if (this.h > getMeasuredWidth() - i2) {
-                                    this.h = getMeasuredWidth() - i2;
-                                }
-                            }
-                            this.r = (int) (motionEvent.getX() - this.h);
-                            this.x = true;
-                            this.y.A();
-                            if (tv9Var != null) {
-                                tv9Var.setState(this.I);
-                                tv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-                            }
-                            invalidate();
-                            return true;
-                        }
-                    }
-                } else if (this.x) {
-                    int x2 = (int) (motionEvent.getX() - this.r);
-                    this.h = x2;
-                    if (x2 < c()) {
-                        this.h = c();
-                    } else if (this.h > getMeasuredWidth() - i2) {
-                        this.h = getMeasuredWidth() - i2;
-                    }
-                    if (this.E) {
-                        if (this.N) {
-                            float measuredWidth = (getMeasuredWidth() - i2) / 2;
-                            float f = this.h;
-                            if (f >= measuredWidth) {
-                                f(false, (f - measuredWidth) / measuredWidth);
-                            } else {
-                                f(false, -Math.max(0.01f, 1.0f - ((measuredWidth - f) / measuredWidth)));
-                            }
+    public final boolean e(float f, float f2, int i) {
+        o7a o7aVar;
+        int i2 = 0;
+        if (i == 0) {
+            int i3 = this.g;
+            int i4 = E;
+            int i5 = (i3 - i4) / 2;
+            if (f >= (-i5)) {
+                int i6 = this.f;
+                if (f <= i6 + i5 && f2 >= 0.0f && f2 <= i3) {
+                    int i7 = this.b;
+                    if (i7 - i5 > f || f > i7 + i4 + i5) {
+                        i7 = ((int) f) - (i4 / 2);
+                        this.b = i7;
+                        if (i7 < 0) {
+                            this.b = 0;
                         } else {
-                            f(false, this.h / (getMeasuredWidth() - i2));
+                            i2 = i6 - i4;
+                            if (i7 > i2) {
+                                this.b = i2;
+                            }
                         }
+                        this.e = true;
+                        this.c = i2;
+                        this.d = (int) (f - i2);
+                        return true;
                     }
-                    if (tv9Var != null) {
-                        tv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-                    }
-                    invalidate();
+                    i2 = i7;
+                    this.e = true;
+                    this.c = i2;
+                    this.d = (int) (f - i2);
                     return true;
                 }
             }
-        } else {
-            this.Q = false;
-            if (motionEvent.getAction() == 1) {
-                if (Math.abs(motionEvent.getY() - this.S) < ViewConfiguration.get(getContext()).getScaledTouchSlop()) {
-                    int measuredHeight2 = (getMeasuredHeight() - i) / 2;
-                    if (this.h - measuredHeight2 > motionEvent.getX() || motionEvent.getX() > this.h + i + measuredHeight2) {
-                        int x3 = ((int) motionEvent.getX()) - (i / 2);
-                        this.h = x3;
-                        if (x3 < c()) {
-                            this.h = c();
-                        } else if (this.h > getMeasuredWidth() - i2) {
-                            this.h = getMeasuredWidth() - i2;
-                        }
-                    }
-                    this.r = (int) (motionEvent.getX() - this.h);
-                    this.x = true;
-                }
-            }
-            if (this.x) {
-                if (motionEvent.getAction() == 1) {
-                    if (this.N) {
-                        float measuredWidth2 = (getMeasuredWidth() - i2) / 2;
-                        float f2 = this.h;
-                        if (f2 >= measuredWidth2) {
-                            f(false, (f2 - measuredWidth2) / measuredWidth2);
-                        } else {
-                            f(false, -Math.max(0.01f, 1.0f - ((measuredWidth2 - f2) / measuredWidth2)));
-                        }
+        } else if (i != 1 && i != 3) {
+            if (i == 2 && this.e) {
+                int i8 = (int) (f - this.d);
+                this.c = i8;
+                if (i8 < 0) {
+                    this.c = 0;
+                } else {
+                    i2 = this.f - E;
+                    if (i8 > i2) {
+                        this.c = i2;
                     } else {
-                        f(true, this.h / (getMeasuredWidth() - i2));
+                        i2 = i8;
                     }
                 }
-                if (tv9Var != null) {
-                    tv9Var.setState(StateSet.NOTHING);
+                o7a o7aVar2 = this.h;
+                if (o7aVar2 != null) {
+                    o7aVar2.h(i2 / (this.f - E));
                 }
-                this.y.A();
-                this.x = false;
-                bm.g3(new in6(this, (byte) 23), 50L);
-                invalidate();
                 return true;
             }
+        } else if (this.e) {
+            int i9 = this.c;
+            this.b = i9;
+            if (i == 1 && (o7aVar = this.h) != null) {
+                o7aVar.f(i9 / (this.f - E));
+            }
+            this.e = false;
+            return true;
         }
         return false;
     }
 
-    public final void e(boolean z, float f) {
-        double ceil;
-        if (getMeasuredWidth() == 0) {
-            this.s = f;
+    public final void f(int i, int i2, int i3, int i4, int i5) {
+        this.i = i;
+        this.j = i2;
+        this.k = i4;
+        this.l = i3;
+        this.m = i5;
+    }
+
+    public final void g(float f) {
+        this.a = f;
+        int ceil = (int) Math.ceil((this.f - E) * f);
+        this.b = ceil;
+        if (ceil < 0) {
+            this.b = 0;
             return;
         }
-        this.s = -100.0f;
-        boolean z2 = this.N;
         int i = this.f;
-        if (z2) {
-            float measuredWidth = (getMeasuredWidth() - i) / 2;
-            if (f < 0.0f) {
-                ceil = Math.ceil(((-(f + 1.0f)) * measuredWidth) + measuredWidth);
-            } else {
-                ceil = Math.ceil((f * measuredWidth) + measuredWidth);
-            }
-        } else {
-            ceil = Math.ceil((getMeasuredWidth() - i) * f);
-        }
-        int i2 = (int) ceil;
-        int i3 = this.h;
-        if (i3 != i2) {
-            if (z) {
-                this.K = i3;
-                this.J = 0.0f;
-            }
-            this.h = i2;
-            if (i2 < c()) {
-                this.h = c();
-            } else if (this.h > getMeasuredWidth() - i) {
-                this.h = getMeasuredWidth() - i;
-            }
-            invalidate();
+        int i2 = E;
+        if (ceil > i - i2) {
+            this.b = i - i2;
         }
     }
 
-    public final void f(boolean z, float f) {
-        o7a o7aVar = this.y;
-        if (o7aVar != null) {
-            o7aVar.k(z, f);
+    public final void h(int i, int i2) {
+        if (this.f == i && this.g == i2) {
+            return;
         }
-        int i = this.L;
-        if (i > 1) {
-            int round = Math.round((i - 1) * f);
-            if (!z && round != this.T) {
-                bm.Z3(this);
-            }
-            this.T = round;
-        }
+        this.f = i;
+        this.g = i2;
+        g(this.a);
     }
 
-    public final void g(xa7 xa7Var) {
-        boolean z;
-        Integer z2;
+    public final void i(ab7 ab7Var) {
+        Integer z;
         String str;
-        if (xa7Var == null) {
-            this.U = null;
-            this.b0 = -1;
-            this.a0 = 0.0f;
-            StaticLayout[] staticLayoutArr = this.c0;
-            if (staticLayoutArr != null) {
-                staticLayoutArr[1] = null;
-                staticLayoutArr[0] = null;
-            }
-            this.V = null;
-            this.W = -1L;
+        if (ab7Var == null) {
+            a();
             return;
         }
-        Long valueOf = Long.valueOf(((long) xa7Var.M0()) * 1000);
+        Long valueOf = Long.valueOf(((long) ab7Var.M0()) * 1000);
         if (valueOf.longValue() < 0) {
-            this.U = null;
-            this.b0 = -1;
-            this.a0 = 0.0f;
-            StaticLayout[] staticLayoutArr2 = this.c0;
-            if (staticLayoutArr2 != null) {
-                staticLayoutArr2[1] = null;
-                staticLayoutArr2[0] = null;
-            }
-            this.V = null;
-            this.W = -1L;
+            a();
             return;
         }
-        CharSequence charSequence = xa7Var.z;
-        if (xa7Var.g5()) {
-            if (xa7Var.B == null && (str = xa7Var.k.media.webpage.description) != null) {
-                xa7Var.B = SpannableString.valueOf(str);
-                xa7.h(xa7Var.P3(), xa7Var.B, false, 3, (int) valueOf.longValue(), false);
+        CharSequence charSequence = ab7Var.z;
+        if (ab7Var.g5()) {
+            if (ab7Var.B == null && (str = ab7Var.k.media.webpage.description) != null) {
+                ab7Var.B = SpannableString.valueOf(str);
+                ab7.h(ab7Var.P3(), ab7Var.B, false, 3, (int) valueOf.longValue(), false);
             }
-            charSequence = xa7Var.B;
+            charSequence = ab7Var.B;
         }
-        if (charSequence != this.V) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z || this.W != valueOf.longValue()) {
-            this.V = charSequence;
-            this.W = valueOf.longValue() * 10;
-            if (getTimestampLabelWidth() != this.k0) {
-                requestLayout();
-            }
+        if (charSequence != this.v || this.w != valueOf.longValue()) {
+            this.v = charSequence;
+            this.w = valueOf.longValue();
             if (!(charSequence instanceof Spanned)) {
-                this.U = null;
-                this.b0 = -1;
-                this.a0 = 0.0f;
-                StaticLayout[] staticLayoutArr3 = this.c0;
-                if (staticLayoutArr3 != null) {
-                    staticLayoutArr3[1] = null;
-                    staticLayoutArr3[0] = null;
+                this.u = null;
+                this.y = -1;
+                this.x = 0.0f;
+                StaticLayout[] staticLayoutArr = this.z;
+                if (staticLayoutArr != null) {
+                    staticLayoutArr[1] = null;
+                    staticLayoutArr[0] = null;
                     return;
                 }
                 return;
             }
             Spanned spanned = (Spanned) charSequence;
             try {
-                dic[] dicVarArr = (dic[]) spanned.getSpans(0, spanned.length(), dic.class);
-                this.U = new ArrayList();
-                if (z) {
-                    this.a0 = 0.0f;
-                }
-                if (this.d0 == null) {
+                kic[] kicVarArr = (kic[]) spanned.getSpans(0, spanned.length(), kic.class);
+                this.u = new ArrayList();
+                this.x = 0.0f;
+                if (this.A == null) {
                     TextPaint textPaint = new TextPaint(1);
-                    this.d0 = textPaint;
+                    this.A = textPaint;
                     textPaint.setTextSize(bm.M(12.0f));
-                    this.d0.setColor(-1);
+                    this.A.setColor(-1);
                 }
-                for (dic dicVar : dicVarArr) {
-                    if (dicVar != null && dicVar.getURL() != null && dicVar.d != null && dicVar.getURL().startsWith("audio?")) {
-                        if (Utilities.z(dicVar.getURL().substring(6)).intValue() >= 0) {
-                            float intValue = ((float) (z2.intValue() * 1000)) / ((float) valueOf.longValue());
-                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(dicVar.d);
-                            oy3.l(spannableStringBuilder, this.d0.getFontMetricsInt(), false);
-                            this.U.add(new Pair(Float.valueOf(intValue), spannableStringBuilder));
+                for (kic kicVar : kicVarArr) {
+                    try {
+                        if (kicVar != null && kicVar.getURL() != null && kicVar.d != null && kicVar.getURL().startsWith("audio?")) {
+                            if (Utilities.z(kicVar.getURL().substring(6)).intValue() >= 0) {
+                                float intValue = ((float) (z.intValue() * 1000)) / ((float) valueOf.longValue());
+                                qy3.l(new SpannableStringBuilder(kicVar.d), this.A.getFontMetricsInt(), false);
+                                this.u.add(new Pair(Float.valueOf(intValue), kicVar));
+                            }
                         }
+                    } catch (Exception e) {
+                        bg4.g(e, true);
                     }
                 }
-                Collections.sort(this.U, new ks7((byte) 27));
-            } catch (Exception e) {
-                zf4.g(e, true);
-                this.U = null;
-                this.b0 = -1;
-                this.a0 = 0.0f;
-                StaticLayout[] staticLayoutArr4 = this.c0;
-                if (staticLayoutArr4 != null) {
-                    staticLayoutArr4[1] = null;
-                    staticLayoutArr4[0] = null;
+                Collections.sort(this.u, new ns7((byte) 26));
+            } catch (Exception e2) {
+                bg4.g(e2, true);
+                this.u = null;
+                this.y = -1;
+                this.x = 0.0f;
+                StaticLayout[] staticLayoutArr2 = this.z;
+                if (staticLayoutArr2 != null) {
+                    staticLayoutArr2[1] = null;
+                    staticLayoutArr2[0] = null;
                 }
             }
         }
     }
 
-    public float getProgress() {
-        if (getMeasuredWidth() == 0) {
-            return this.s;
-        }
-        return this.h / (getMeasuredWidth() - this.f);
-    }
-
-    public n7a getSeekBarAccessibilityDelegate() {
-        return this.b;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p7a.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return d(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        int M = bm.M(14.0f) + (getMeasuredHeight() / 2);
-        g30 g30Var = this.P;
-        int measuredHeight = (g30Var.getMeasuredHeight() / 2) + M;
-        int i6 = this.f / 2;
-        if (this.W > 600000) {
-            i5 = bm.M(42.0f);
-        } else {
-            i5 = 0;
-        }
-        int M2 = bm.M(8.0f) + bm.M(25.0f) + i6 + i5;
-        g30Var.layout(M2, measuredHeight - g30Var.getMeasuredHeight(), g30Var.getMeasuredWidth() + M2, measuredHeight);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int timestampLabelWidth = getTimestampLabelWidth();
-        this.k0 = timestampLabelWidth;
-        this.P.measure(View.MeasureSpec.makeMeasureSpec(timestampLabelWidth, 1073741824), 0);
-        if (this.s != -100.0f && getMeasuredWidth() > 0) {
-            setProgress(this.s);
-            this.s = -100.0f;
-        }
-    }
-
-    @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        return d(motionEvent);
-    }
-
-    public void setBufferedProgress(float f) {
-        this.F = f;
-        invalidate();
-    }
-
-    public void setDelegate(o7a o7aVar) {
-        this.y = o7aVar;
-    }
-
-    public void setInnerColor(int i) {
-        this.c.setColor(i);
-    }
-
-    public void setLineWidth(int i) {
-        this.M = i;
-    }
-
-    public void setMinProgress(float f) {
-        this.w = f;
-        float progress = getProgress();
-        float f2 = this.w;
-        if (progress < f2) {
-            e(false, f2);
-        }
-        invalidate();
-    }
-
-    public void setOuterColor(int i) {
-        this.d.setColor(i);
-        tv9 tv9Var = this.G;
-        if (tv9Var != null) {
-            vxb.F1(tv9Var, hp2.o(i, 40), true);
-        }
-    }
-
-    public void setProgress(float f) {
-        e(false, f);
-    }
-
-    public void setReportChanges(boolean z) {
-        this.E = z;
-    }
-
-    public void setSeparatorsCount(int i) {
-        this.L = i;
-    }
-
-    public void setTwoSided(boolean z) {
-        this.N = z;
-    }
-
-    @Override
-    public final void updateColors() {
-        int u0;
-        try {
-            Paint paint = this.d;
-            if (paint != null && paint.getColor() == this.a && (u0 = vxb.u0(vxb.Ej, this.O)) != this.a) {
-                this.a = u0;
-                setOuterColor(u0);
-                invalidate();
-            }
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.G) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public p7a(Context context) {
-        this(null, context, false);
+    public void d(kic kicVar) {
     }
 }

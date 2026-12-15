@@ -1,180 +1,151 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Timer;
-public abstract class f4a extends zf9 {
-    public boolean E;
-    public int F;
-    public int G;
-    public ArrayList H;
-    public ArrayList I;
-    public String J;
-    public int K;
-    public Context c;
-    public ArrayList d;
-    public ArrayList e;
-    public m4a f;
-    public ro6 h;
-    public Timer n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public long y;
+import android.app.IntentService;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.util.Log;
+public abstract class f4a extends IntentService {
+    public final boolean a;
+    public final short b;
+    public final Intent c;
+    public final Intent d;
+    public e4a e;
+    public e4a f;
 
-    @Override
-    public final boolean D(bh9 bh9Var) {
-        int i = bh9Var.f;
-        if (i != 0 && i != 2 && i != 3) {
+    public f4a() {
+        super("SearchActionVerificationClientService");
+        this.c = new Intent("com.google.android.googlequicksearchbox.SEARCH_ACTION_VERIFICATION_SERVICE").setPackage("com.google.android.googlequicksearchbox");
+        this.d = new Intent("com.google.android.apps.assistant.go.verification.VERIFICATION_SERVICE").setPackage("com.google.android.apps.assistant");
+        this.a = !"user".equals(Build.TYPE);
+        this.b = (short) 1000;
+    }
+
+    public final boolean a(String str) {
+        ApplicationInfo applicationInfo;
+        try {
+            PackageInfo packageInfo = getPackageManager().getPackageInfo(str, 0);
+            if (packageInfo != null && (applicationInfo = packageInfo.applicationInfo) != null) {
+                if (applicationInfo.enabled) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("SAVerificationClientS", "Couldn't find package name ".concat(str), e);
             return false;
         }
-        return true;
     }
 
-    public final Object E(int i) {
-        int size = this.d.size();
-        int size2 = this.I.size();
-        m4a m4aVar = this.f;
-        int size3 = m4aVar.e.size();
-        ArrayList arrayList = m4aVar.j;
-        int size4 = arrayList.size();
-        if (i >= 0 && i < size) {
-            return this.d.get(i);
+    public final boolean b(java.lang.String r11, android.content.Intent r12, defpackage.e4a r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f4a.b(java.lang.String, android.content.Intent, e4a):boolean");
+    }
+
+    @Override
+    public final void onCreate() {
+        if (this.a) {
+            Log.d("SAVerificationClientS", "onCreate");
         }
-        int i2 = i - size;
-        if (size2 > 0) {
-            if (i2 != 0) {
-                if (i2 > 0 && i2 <= size2) {
-                    return this.I.get(i2 - 1);
-                }
-                i2 -= size2 + 1;
+        super.onCreate();
+        this.e = new e4a(this);
+        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || s9f.a(this, "com.google.android.googlequicksearchbox"))) {
+            bindService(this.c, this.e, 1);
+        }
+        this.f = new e4a(this);
+        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || s9f.a(this, "com.google.android.apps.assistant"))) {
+            bindService(this.d, this.f, 1);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            al.g();
+            NotificationChannel notificationChannel = new NotificationChannel("Assistant_verifier", getApplicationContext().getResources().getString(2131230720), 2);
+            notificationChannel.enableVibration(false);
+            notificationChannel.enableLights(false);
+            notificationChannel.setShowBadge(false);
+            ((NotificationManager) getApplicationContext().getSystemService(NotificationManager.class)).createNotificationChannel(notificationChannel);
+            ew7 ew7Var = new ew7(getApplicationContext(), "Assistant_verifier");
+            ew7Var.q = "Assistant_verifier";
+            ew7Var.e = ew7.c(getApplicationContext().getResources().getString(2131230721));
+            ew7Var.F.icon = 17301545;
+            ew7Var.j = -2;
+            ew7Var.x = 1;
+            startForeground(10000, ew7Var.b());
+        }
+    }
+
+    @Override
+    public final void onDestroy() {
+        if (this.a) {
+            Log.d("SAVerificationClientS", "onDestroy");
+        }
+        super.onDestroy();
+        if (this.e.a()) {
+            unbindService(this.e);
+        }
+        if (this.f.a()) {
+            unbindService(this.f);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            stopForeground(true);
+        }
+    }
+
+    @Override
+    public final void onHandleIntent(Intent intent) {
+        boolean z;
+        boolean z2 = this.a;
+        if (intent == null) {
+            if (z2) {
+                Log.d("SAVerificationClientS", "Unable to verify null intent");
+                return;
+            }
+            return;
+        }
+        long nanoTime = System.nanoTime();
+        while (true) {
+            boolean a = a("com.google.android.googlequicksearchbox");
+            boolean z3 = true;
+            if (a && !this.e.a()) {
+                z = false;
             } else {
-                return null;
+                z = true;
             }
-        }
-        if (i2 >= 0 && i2 < size4) {
-            return arrayList.get(i2);
-        }
-        int i3 = i2 - size4;
-        if (i3 > 0 && i3 <= size3) {
-            return m4aVar.e.get(i3 - 1);
-        }
-        return null;
-    }
-
-    public abstract void F();
-
-    public final void G(String str) {
-        try {
-            Timer timer = this.n;
-            if (timer != null) {
-                timer.cancel();
+            if (z2) {
+                Log.d("SAVerificationClientS", "GSA app com.google.android.googlequicksearchbox installed: " + a + " connected " + this.e.a());
             }
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-        this.d.clear();
-        this.I.clear();
-        this.e.clear();
-        if (this.r) {
-            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
-        }
-        f();
-        if (!TextUtils.isEmpty(str)) {
-            Timer timer2 = new Timer();
-            this.n = timer2;
-            timer2.schedule(new z03(this, str, (byte) 3), 200L, 300L);
-        }
-    }
-
-    @Override
-    public final int b() {
-        m4a m4aVar = this.f;
-        this.K = -1;
-        int size = this.d.size();
-        if (!this.I.isEmpty()) {
-            this.K = size;
-            size += this.I.size() + 1;
-        }
-        int size2 = m4aVar.e.size();
-        if (size2 != 0) {
-            size += size2 + 1;
-        }
-        int size3 = m4aVar.j.size();
-        if (size3 != 0) {
-            return size + size3;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        Object E = E(i);
-        if (E == null) {
-            return 1;
-        }
-        if (E instanceof String) {
-            if ("section".equals((String) E)) {
-                return 1;
+            boolean a2 = a("com.google.android.apps.assistant");
+            if (a2 && !this.f.a()) {
+                z3 = false;
             }
-            return 2;
-        } else if (E instanceof yx2) {
-            return 3;
-        } else {
-            return 0;
-        }
-    }
-
-    @Override
-    public final void t(defpackage.bh9 r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f4a.t(bh9, int):void");
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        d49 d49Var;
-        View view;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            view = new pub(16, context, false);
-                        } else {
-                            oo4 oo4Var = new oo4(context, null);
-                            oo4Var.setIsSingleCell(true);
-                            oo4Var.setViewType(29);
-                            xyb.h(vxb.X5, null, oo4Var);
-                            d49Var = oo4Var;
-                        }
-                    } else {
-                        view = new n82(context, (byte) 23);
-                        view.setId(9);
-                        view.setTag(-33024);
+            if (z2) {
+                Log.d("SAVerificationClientS", "AssistantGo app com.google.android.apps.assistant installed: " + a2 + " connected " + this.f.a());
+            }
+            if ((!z || !z3) && System.nanoTime() - nanoTime < this.b * 1000000) {
+                try {
+                    Thread.sleep(50L);
+                } catch (InterruptedException e) {
+                    if (z2) {
+                        String valueOf = String.valueOf(e);
+                        StringBuilder sb = new StringBuilder(valueOf.length() + 33);
+                        sb.append("Unexpected InterruptedException: ");
+                        sb.append(valueOf);
+                        Log.d("SAVerificationClientS", sb.toString());
                     }
-                    return new bh9(view);
                 }
-                d49 d49Var2 = new d49(context, null);
-                d49Var2.N0 = true;
-                d49Var2.F0 = true;
-                d49Var = d49Var2;
-            } else {
-                sb5 sb5Var = new sb5(26, null, context);
-                sb5Var.setNoBackground(true);
-                d49Var = sb5Var;
             }
-        } else {
-            d49 d49Var3 = new d49(context, null);
-            d49Var3.N0 = true;
-            d49Var3.F0 = true;
-            d49Var = d49Var3;
         }
-        view = d49Var;
-        return new bh9(view);
+        if (b("com.google.android.googlequicksearchbox", intent, this.e)) {
+            Log.i("SAVerificationClientS", "Verified the intent with GSA.");
+            return;
+        }
+        Log.i("SAVerificationClientS", "Unable to verify the intent with GSA.");
+        if (b("com.google.android.apps.assistant", intent, this.f)) {
+            Log.i("SAVerificationClientS", "Verified the intent with Assistant Go.");
+        } else {
+            Log.i("SAVerificationClientS", "Unable to verify the intent with Assistant Go.");
+        }
     }
 }

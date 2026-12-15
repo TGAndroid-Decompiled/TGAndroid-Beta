@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.media.MediaFormat;
-public final class jg3 implements uoc {
+public final class jg3 implements bpc {
     @Override
-    public final void b(long j, long j2, fs4 fs4Var, MediaFormat mediaFormat) {
+    public final void b(long j, long j2, hs4 hs4Var, MediaFormat mediaFormat) {
     }
 }

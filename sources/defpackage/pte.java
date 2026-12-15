@@ -1,32 +1,16 @@
 package defpackage;
+
+import android.os.Build;
 public abstract class pte {
-    public static final Class a;
-    public static final boolean b;
-
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
+    public static boolean a(int i) {
+        if (i == 8 || i == 7) {
+            return true;
         }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 31 && (i == 26 || i == 27)) {
+            return true;
         }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
-    }
-
-    public static boolean a() {
-        if (a != null && !b) {
+        if (i2 >= 33 && i == 30) {
             return true;
         }
         return false;

@@ -1,44 +1,52 @@
 package defpackage;
 
-import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class gz8 extends ProfileStoriesView {
-    public final Context u0;
-    public final ProfileActivity v0;
+public final class gz8 implements uf2 {
+    public final TLRPC.Chat a;
+    public final xf2 b;
+    public final ProfileActivity c;
 
-    public gz8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, q86 q86Var, dz8 dz8Var, rxb rxbVar, Context context2) {
-        super(context, i, j, z, q86Var, dz8Var, rxbVar);
-        this.v0 = profileActivity;
-        this.u0 = context2;
+    public gz8(ProfileActivity profileActivity, TLRPC.Chat chat, xf2 xf2Var) {
+        this.c = profileActivity;
+        this.a = chat;
+        this.b = xf2Var;
     }
 
     @Override
-    public final void e(fv8 fv8Var) {
-        TL_stories.PeerStories peerStories;
-        TL_stories.PeerStories peerStories2;
-        ProfileActivity profileActivity = this.v0;
-        long a = profileActivity.a();
-        yfb O1 = profileActivity.getMessagesController().O1();
-        boolean J = O1.J(a);
-        Context context = this.u0;
-        if (!J && !O1.L(a) && !O1.P(a)) {
-            TLRPC.UserFull userFull = profileActivity.w2;
-            if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.e1 != profileActivity.getUserConfig().n) {
-                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.w2.stories, fv8Var);
-                return;
-            }
-            TLRPC.ChatFull chatFull = profileActivity.v2;
-            if (chatFull != null && (peerStories = chatFull.stories) != null && !peerStories.stories.isEmpty()) {
-                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.v2.stories, fv8Var);
-                return;
-            } else {
-                profileActivity.a2();
-                return;
+    public final void a(TLRPC.User user) {
+        int i;
+        ProfileActivity profileActivity = this.c;
+        UndoView undoView = profileActivity.M;
+        long j = -profileActivity.f1;
+        if (profileActivity.F2.megagroup) {
+            i = 10;
+        } else {
+            i = 9;
+        }
+        undoView.m(j, user, i);
+    }
+
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.Chat chat;
+        ProfileActivity profileActivity = this.c;
+        profileActivity.removeSelfFromStack();
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
+        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
+            xf2 xf2Var = this.b;
+            if (xf2Var.R && xf2Var.getParentLayout() != null) {
+                for (e eVar : xf2Var.getParentLayout().getFragmentStack()) {
+                    if (eVar instanceof ih1) {
+                        ih1 ih1Var = (ih1) eVar;
+                        ih1Var.a1();
+                        bm.f3(new ua8(ih1Var, X1, chat, (byte) 18));
+                        return;
+                    }
+                }
             }
         }
-        profileActivity.getOrCreateStoryViewer().H(context, a, fv8Var);
     }
 }

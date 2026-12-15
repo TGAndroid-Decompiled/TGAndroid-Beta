@@ -1,52 +1,193 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class mp9 extends Drawable {
-    public boolean c;
-    public final Paint a = new Paint(1);
-    public final gn b = new gn(new f49(this, (byte) 23), 420, f73.h, 0);
-    public int d = 255;
+import android.text.SpannableString;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class mp9 implements p44 {
+    public final tp9 a;
 
-    public mp9(int i) {
-        a(i);
-    }
-
-    public final void a(int i) {
-        this.a.setColor(i);
+    public mp9(tp9 tp9Var) {
+        this.a = tp9Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float d = this.b.d(this.c);
-        if (d <= 0.0f) {
-            return;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        yo9 focusedEditTextOrNull;
+        boolean z = false;
+        tp9 tp9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = tp9Var.Q.getFocusedEditTextOrNull()) != null) {
+            tp9Var.S0 = focusedEditTextOrNull;
+            tp9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * d));
-        paint.setShadowLayer(bm.M(12.0f) * d, 0.0f, bm.M(3.0f), vxb.p1(d, 805306368));
-        Rect bounds = getBounds();
-        float M = bm.M(8.0f) * d;
-        float M2 = bm.M(0.0f) * d;
-        float M3 = bm.M(12.0f) * d;
-        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (bm.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
+        if (i != 0) {
+            z = true;
+        }
+        tp9Var.D0 = z;
+        tp9Var.c0(z);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean k() {
+        return false;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.d = i;
+    public final boolean l() {
+        yo9 u0 = this.a.u0();
+        if (u0 == null || u0.length() == 0) {
+            return false;
+        }
+        u0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final void m(String str) {
+        tp9 tp9Var = this.a;
+        yo9 u0 = tp9Var.u0();
+        if (u0 != null) {
+            int v0 = tp9Var.v0(u0);
+            try {
+                CharSequence m = qy3.m(str, u0.getPaint().getFontMetricsInt(), false, null, 0);
+                u0.setText(u0.getText().insert(v0, m));
+                int length = v0 + m.length();
+                u0.setSelection(length, length);
+                if (u0 == tp9Var.S0) {
+                    tp9Var.T0 = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
+    }
+
+    @Override
+    public final void v() {
+        this.a.presentFragment(new StickersActivity(0, null));
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        bn bnVar;
+        tp9 tp9Var = this.a;
+        yo9 u0 = tp9Var.u0();
+        if (u0 != null) {
+            int v0 = tp9Var.v0(u0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                if (document != null) {
+                    bnVar = new bn(document, u0.getPaint().getFontMetricsInt());
+                } else {
+                    bnVar = new bn(j, u0.getPaint().getFontMetricsInt());
+                }
+                bnVar.cacheType = qm.f();
+                spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
+                u0.setText(u0.getText().insert(v0, spannableString));
+                int length = v0 + spannableString.length();
+                u0.setSelection(length, length);
+                if (u0 == tp9Var.S0) {
+                    tp9Var.T0 = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a.D0;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void g(kgc kgcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, wa7 wa7Var, boolean z, int i) {
     }
 }

@@ -1,45 +1,24 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.VoIPService;
-public final class rd5 implements qy0 {
-    public final sf5 a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class rd5 extends bd0 {
+    public final uf5 V;
 
-    public rd5(sf5 sf5Var) {
-        this.a = sf5Var;
+    public rd5(uf5 uf5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.V = uf5Var;
     }
 
     @Override
-    public final void a() {
-        CountDownLatch groupCallBottomSheetLatch;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
-            groupCallBottomSheetLatch.countDown();
+    public final void c() {
+        uf5 uf5Var = this.V;
+        k5 k5Var = uf5Var.j1;
+        sd5 sd5Var = uf5Var.h1;
+        long dialogId = sd5Var.getDialogId();
+        if (dialogId > 0) {
+            TLRPC.User X1 = lj7.s1(k5Var.a).X1(Long.valueOf(dialogId));
+            sd5Var.H(null, st5.m(k5Var.a, 0, X1), st5.m(k5Var.a, 1, X1), false);
         }
-        sf5 sf5Var = this.a;
-        if (sf5Var.v3 == 6) {
-            SharedPreferences e1 = ij7.e1();
-            if (!e1.getBoolean("reminderhint", false)) {
-                e1.edit().putBoolean("reminderhint", true).commit();
-                if (sf5Var.c2 == null) {
-                    tm5 tm5Var = new tm5(sf5Var.getContext(), 8);
-                    sf5Var.c2 = tm5Var;
-                    tm5Var.setAlpha(0.0f);
-                    sf5Var.c2.setVisibility(4);
-                    sf5Var.c2.setShowingDuration(4000L);
-                    sf5Var.b.addView(sf5Var.c2, x2f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                    sf5Var.c2.setText(fi6.M0(2131742992, null));
-                    sf5Var.c2.b();
-                }
-                sf5Var.c2.setExtraTranslationY(-bm.m);
-                sf5Var.c2.c(sf5Var.r1);
-            }
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
     }
 }

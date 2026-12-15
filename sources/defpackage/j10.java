@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class j10 implements gpb {
+public final class j10 implements npb {
     public final byte a;
     public final Context b;
 
@@ -24,7 +24,7 @@ public final class j10 implements gpb {
             case 3:
                 return new ff3(context, new zd3());
             case 4:
-                return new hg3(context, new ukf((byte) 13));
+                return new hg3(context, new elf((byte) 13));
             default:
                 return gd3.d(context);
         }

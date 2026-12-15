@@ -1,28 +1,40 @@
 package defpackage;
-public final class yxd extends pmd {
-    public static final yxd n = new yxd(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
 
-    public yxd(Object obj, Object[] objArr, int i) {
-        super((byte) 3);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
+import java.util.Iterator;
+public final class yxd extends ovd {
+    public final transient iyd c;
+    public final transient cyd d;
 
-    public static defpackage.yxd c(int r19, java.lang.Object[] r20, defpackage.kq r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yxd.c(int, java.lang.Object[], kq):yxd");
+    public yxd(iyd iydVar, cyd cydVar) {
+        this.c = iydVar;
+        this.d = cydVar;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yxd.get(java.lang.Object):java.lang.Object");
+    public final boolean contains(Object obj) {
+        if (this.c.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.d.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override
+    public final wud k() {
+        return this.d;
     }
 
     @Override
     public final int size() {
-        return this.h;
+        return this.c.h;
     }
 }

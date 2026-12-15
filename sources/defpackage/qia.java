@@ -1,46 +1,23 @@
 package defpackage;
-
-import java.util.Map;
 public final class qia {
     public static final pia Companion = new Object();
-    public static final u86[] d = {null, null, y2f.a(new kp8())};
-    public final uia a;
-    public final o1c b;
-    public final Map c;
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    public qia(int i, uia uiaVar, o1c o1cVar, Map map) {
-        if (1 == (i & 1)) {
-            this.a = uiaVar;
-            if ((i & 2) == 0) {
-                this.b = null;
-            } else {
-                this.b = o1cVar;
-            }
-            if ((i & 4) == 0) {
-                this.c = null;
-                return;
-            } else {
-                this.c = map;
-                return;
-            }
+    public qia(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 == (i & 31)) {
+            this.a = bool;
+            this.b = d;
+            this.c = num;
+            this.d = num2;
+            this.e = l;
+            return;
         }
-        v6f.a(i, 1, oia.a.d());
+        f7f.a(i, 31, oia.a.d());
         throw null;
-    }
-
-    public static qia a(qia qiaVar, uia uiaVar, o1c o1cVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            uiaVar = qiaVar.a;
-        }
-        if ((i & 2) != 0) {
-            o1cVar = qiaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = qiaVar.c;
-        }
-        qiaVar.getClass();
-        uiaVar.getClass();
-        return new qia(uiaVar, o1cVar, map);
     }
 
     public final boolean equals(Object obj) {
@@ -51,7 +28,7 @@ public final class qia {
             return false;
         }
         qia qiaVar = (qia) obj;
-        if (by5.a(this.a, qiaVar.a) && by5.a(this.b, qiaVar.b) && by5.a(this.c, qiaVar.c)) {
+        if (dy5.a(this.a, qiaVar.a) && dy5.a(this.b, qiaVar.b) && dy5.a(this.c, qiaVar.c) && dy5.a(this.d, qiaVar.d) && dy5.a(this.e, qiaVar.e)) {
             return true;
         }
         return false;
@@ -59,30 +36,54 @@ public final class qia {
 
     public final int hashCode() {
         int hashCode;
-        int hashCode2 = this.a.hashCode() * 31;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
         int i = 0;
-        o1c o1cVar = this.b;
-        if (o1cVar == null) {
+        Boolean bool = this.a;
+        if (bool == null) {
             hashCode = 0;
         } else {
-            hashCode = o1cVar.hashCode();
+            hashCode = bool.hashCode();
         }
-        int i2 = (hashCode2 + hashCode) * 31;
-        Map map = this.c;
-        if (map != null) {
-            i = map.hashCode();
+        int i2 = hashCode * 31;
+        Double d = this.b;
+        if (d == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = d.hashCode();
         }
-        return i2 + i;
+        int i3 = (i2 + hashCode2) * 31;
+        Integer num = this.c;
+        if (num == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = num.hashCode();
+        }
+        int i4 = (i3 + hashCode3) * 31;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = num2.hashCode();
+        }
+        int i5 = (i4 + hashCode4) * 31;
+        Long l = this.e;
+        if (l != null) {
+            i = l.hashCode();
+        }
+        return i5 + i;
     }
 
     public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
     }
 
-    public qia(uia uiaVar, o1c o1cVar, Map map) {
-        uiaVar.getClass();
-        this.a = uiaVar;
-        this.b = o1cVar;
-        this.c = map;
+    public qia(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

@@ -1,20 +1,23 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-public final class prc {
-    public final xl5 a = new xl5((byte) 27);
-    public final LinkedHashMap b = new LinkedHashMap();
-    public final LinkedHashSet c = new LinkedHashSet();
-    public volatile boolean d;
+import android.view.ContentInfo;
+import android.view.View;
+import j$.util.Objects;
+public abstract class prc {
+    public static String[] a(View view) {
+        return view.getReceiveContentMimeTypes();
+    }
 
-    public static void a(AutoCloseable autoCloseable) {
-        if (autoCloseable != null) {
-            try {
-                c4c.w(autoCloseable);
-            } catch (Exception e) {
-                irb.c(e);
-            }
+    public static ry2 b(View view, ry2 ry2Var) {
+        ContentInfo e = ry2Var.a.e();
+        Objects.requireNonNull(e);
+        ContentInfo performReceiveContent = view.performReceiveContent(e);
+        if (performReceiveContent == null) {
+            return null;
         }
+        if (performReceiveContent == e) {
+            return ry2Var;
+        }
+        return new ry2(new py2(performReceiveContent));
     }
 }

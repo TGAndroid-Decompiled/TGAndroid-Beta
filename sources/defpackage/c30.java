@@ -11,10 +11,10 @@ public final class c30 extends so {
     public final byte b;
     public final Object c;
 
-    public c30(s5d s5dVar) {
+    public c30(c6d c6dVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = s5dVar;
+        this.c = c6dVar;
     }
 
     @Override
@@ -27,7 +27,7 @@ public final class c30 extends so {
                 a aVar = (a) obj;
                 p30 p30Var = (p30) obj2;
                 p30Var.G2 = f;
-                sva titleTextView = aVar.getTitleTextView();
+                vva titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f3 = 1.0f - f;
                 titleTextView.setTranslationX(bm.M(-52.0f) * f3);
@@ -72,39 +72,39 @@ public final class c30 extends so {
                 mz2Var2.invalidate();
                 return;
             case 3:
-                dk4 dk4Var = (dk4) obj2;
-                dk4Var.y0 = f;
-                int i = dk4Var.W;
-                rxb rxbVar = dk4Var.a;
-                dk4Var.V.setColor(hp2.f(f, vxb.u0(i, rxbVar), vxb.u0(dk4Var.e0, rxbVar)));
-                cv cvVar = dk4Var.G;
+                fk4 fk4Var = (fk4) obj2;
+                fk4Var.y0 = f;
+                int i = fk4Var.W;
+                yxb yxbVar = fk4Var.a;
+                fk4Var.V.setColor(hp2.f(f, cyb.u0(i, yxbVar), cyb.u0(fk4Var.e0, yxbVar)));
+                cv cvVar = fk4Var.G;
                 cvVar.m1();
                 cvVar.invalidate();
-                ((dk4) obj).invalidate();
+                ((fk4) obj).invalidate();
                 return;
             case 4:
                 ((View) obj).setAlpha(f);
-                xg8 xg8Var = ((PhotoViewer) obj2).D1;
-                if (xg8Var != null) {
-                    xg8Var.setVideoThumbFlashAlpha(f);
+                ah8 ah8Var = ((PhotoViewer) obj2).D1;
+                if (ah8Var != null) {
+                    ah8Var.setVideoThumbFlashAlpha(f);
                     return;
                 }
                 return;
             case 5:
-                s5d s5dVar = (s5d) obj;
-                s5d s5dVar2 = (s5d) obj2;
-                s5dVar2.E = f;
-                s5dVar2.invalidate();
+                c6d c6dVar = (c6d) obj;
+                c6d c6dVar2 = (c6d) obj2;
+                c6dVar2.E = f;
+                c6dVar2.invalidate();
                 return;
             default:
-                hed hedVar = (hed) obj;
-                hed hedVar2 = (hed) obj2;
-                hedVar2.F = f;
-                ged gedVar = hedVar2.M;
-                if (gedVar != null) {
-                    gedVar.b(f);
+                qed qedVar = (qed) obj;
+                qed qedVar2 = (qed) obj2;
+                qedVar2.F = f;
+                ped pedVar = qedVar2.M;
+                if (pedVar != null) {
+                    pedVar.b(f);
                 }
-                hedVar2.invalidate();
+                qedVar2.invalidate();
                 return;
         }
     }
@@ -123,16 +123,16 @@ public final class c30 extends so {
                 mz2 mz2Var = (mz2) obj;
                 return Float.valueOf(((mz2) obj2).i0);
             case 3:
-                dk4 dk4Var = (dk4) obj;
-                return Float.valueOf(((dk4) obj2).y0);
+                fk4 fk4Var = (fk4) obj;
+                return Float.valueOf(((fk4) obj2).y0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                s5d s5dVar = (s5d) obj;
-                return Float.valueOf(((s5d) obj2).E);
+                c6d c6dVar = (c6d) obj;
+                return Float.valueOf(((c6d) obj2).E);
             default:
-                hed hedVar = (hed) obj;
-                return Float.valueOf(((hed) obj2).F);
+                qed qedVar = (qed) obj;
+                return Float.valueOf(((qed) obj2).F);
         }
     }
 
@@ -142,10 +142,10 @@ public final class c30 extends so {
         this.c = frameLayout;
     }
 
-    public c30(hed hedVar) {
+    public c30(qed qedVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = hedVar;
+        this.c = qedVar;
     }
 
     public c30(PhotoViewer photoViewer) {

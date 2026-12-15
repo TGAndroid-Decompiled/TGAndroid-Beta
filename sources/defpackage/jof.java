@@ -1,5 +1,5 @@
 package defpackage;
-public final class jof extends buf {
+public final class jof extends luf {
     private static final jof zzb;
     private int zzd;
     private int zze;
@@ -7,13 +7,13 @@ public final class jof extends buf {
     private int zzg;
 
     static {
-        ?? bufVar = new buf();
-        zzb = bufVar;
-        buf.e(jof.class, bufVar);
+        ?? lufVar = new luf();
+        zzb = lufVar;
+        luf.e(jof.class, lufVar);
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
+    public final Object h(int i, luf lufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +24,11 @@ public final class jof extends buf {
                         }
                         return zzb;
                     }
-                    return new auf(zzb);
+                    return new kuf(zzb);
                 }
-                return new buf();
+                return new luf();
             }
-            return new yvf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", ukf.w, "zzg"});
+            return new iwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
         return (byte) 1;
     }

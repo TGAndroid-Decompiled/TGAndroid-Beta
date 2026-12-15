@@ -4,13 +4,13 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.widget.TextView;
-public final class n00 extends l4b {
+public final class n00 extends o4b {
     Path I0;
     public final float[] J0;
     public final p00 K0;
 
-    public n00(p00 p00Var, Context context, rxb rxbVar, f00 f00Var, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
-        super(context, rxbVar, f00Var, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
+    public n00(p00 p00Var, Context context, yxb yxbVar, f00 f00Var, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
+        super(context, yxbVar, f00Var, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
         this.K0 = p00Var;
         this.I0 = new Path();
         this.J0 = new float[8];
@@ -37,7 +37,7 @@ public final class n00 extends l4b {
     @Override
     public final void k(int i) {
         TextView textView = this.K0.S1;
-        if (textView != null && vxb.F1(textView.getBackground(), i, false)) {
+        if (textView != null && cyb.F1(textView.getBackground(), i, false)) {
             textView.invalidate();
         }
     }

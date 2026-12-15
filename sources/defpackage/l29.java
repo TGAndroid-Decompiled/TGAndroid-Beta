@@ -1,35 +1,47 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class l29 implements qmc {
+public final class l29 implements Runnable {
     public final byte a;
-    public final g39 b;
+    public final lpa b;
 
-    public l29(g39 g39Var, byte b) {
+    public l29(lpa lpaVar, byte b) {
         this.a = b;
-        this.b = g39Var;
+        this.b = lpaVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        g39 g39Var = this.b;
+        lpa lpaVar = this.b;
         switch (b) {
             case 0:
-                g39Var.f(true);
-                usc uscVar = g39Var.n;
-                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
-                uscVar.f(i, g39Var.e.f(i) + 1);
-                e eVar = g39Var.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).v3(true);
+                t6b t6bVar = lpaVar.e;
+                t6bVar.getClass();
+                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
+                int i = t6bVar.a;
+                reorderstargiftcollections.peer = lj7.s1(i).j1(t6bVar.b);
+                ArrayList arrayList = t6bVar.e;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
                 }
-                g39Var.r();
+                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
+                t6bVar.j();
+                return;
+            case 1:
+                lpaVar.setReorderingCollections(true);
+                return;
+            case 2:
+                lpaVar.a();
                 return;
             default:
-                g39Var.e.b(new l29(g39Var, (byte) 0), (String) obj);
+                lpaVar.s();
                 return;
         }
     }

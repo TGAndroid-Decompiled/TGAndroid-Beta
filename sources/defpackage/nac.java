@@ -1,61 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class nac implements Callable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class nac extends cg9 {
+    public final ArrayList c = new ArrayList();
+    public String d;
+    public final sac e;
 
-    public nac(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.g = obj6;
+    public nac(sac sacVar) {
+        this.e = sacVar;
     }
 
     @Override
-    public final Object call() {
-        mac macVar;
-        Void lambda$emulateSendNFT$23;
-        switch (this.a) {
-            case 0:
-                Context context = (Context) this.b;
-                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
-                gm7 gm7Var = (gm7) this.d;
-                gm4 gm4Var = (gm4) this.e;
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
-                pm4 pm4Var = (pm4) this.g;
-                synchronized (mac.class) {
-                    WeakReference weakReference = mac.d;
-                    if (weakReference != null) {
-                        macVar = (mac) weakReference.get();
-                    } else {
-                        macVar = null;
-                    }
-                    if (macVar == null) {
-                        mac macVar2 = new mac(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
-                        macVar2.b();
-                        mac.d = new WeakReference(macVar2);
-                        macVar = macVar2;
-                    }
-                }
-                return new oac(gm7Var, macVar, new ym9(gm4Var, firebaseMessaging, pm4Var), context, scheduledThreadPoolExecutor);
-            default:
-                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (jmc) this.g);
-                return lambda$emulateSendNFT$23;
+    public final boolean D(eh9 eh9Var) {
+        return true;
+    }
+
+    public final void E(ArrayList arrayList, boolean z) {
+        dg9 dg9Var = this.e.r;
+        if (!z) {
+            f();
+            return;
         }
+        boolean canScrollVertically = dg9Var.canScrollVertically(-1);
+        q68.a(new z62(this, arrayList, (byte) 7), true).c(this);
+        if (!canScrollVertically) {
+            dg9Var.A0(0);
+        }
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(defpackage.eh9 r34, int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nac.t(eh9, int):void");
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        rac racVar = new rac(this.e, viewGroup.getContext());
+        racVar.setLayoutParams(new qg9(-1, -2));
+        return new eh9(racVar);
     }
 }

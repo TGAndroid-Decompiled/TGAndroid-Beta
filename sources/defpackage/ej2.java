@@ -7,9 +7,9 @@ public final class ej2 extends ReplacementSpan {
     public final byte a;
     public final Object b;
 
-    public ej2(ab9 ab9Var) {
+    public ej2(db9 db9Var) {
         this.a = (byte) 0;
-        this.b = ab9Var;
+        this.b = db9Var;
     }
 
     @Override
@@ -18,11 +18,11 @@ public final class ej2 extends ReplacementSpan {
             case 0:
                 Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
                 int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
-                ab9 ab9Var = (ab9) this.b;
+                db9 db9Var = (db9) this.b;
                 int i7 = (int) f;
-                ab9Var.setBounds(i7, i6 - bm.M(12.0f), bm.M(24.0f) + i7, bm.M(12.0f) + i6);
-                ab9Var.setAlpha(paint.getAlpha());
-                ab9Var.draw(canvas);
+                db9Var.setBounds(i7, i6 - bm.M(12.0f), bm.M(24.0f) + i7, bm.M(12.0f) + i6);
+                db9Var.setAlpha(paint.getAlpha());
+                db9Var.draw(canvas);
                 return;
             case 1:
             case 2:
@@ -45,19 +45,19 @@ public final class ej2 extends ReplacementSpan {
                     int z = o40.z(12.0f, i4, i3);
                     fontMetricsInt.top = z;
                     fontMetricsInt.ascent = z;
-                    int e = a37.e(12.0f, i4, fontMetricsInt2.descent);
+                    int e = d37.e(12.0f, i4, fontMetricsInt2.descent);
                     fontMetricsInt.bottom = e;
                     fontMetricsInt.descent = e;
                 }
                 return bm.M(32.0f);
             case 1:
-                return ((s97) obj).y;
+                return ((v97) obj).y;
             case 2:
-                return (int) ((yo7) obj).e2;
+                return (int) ((bp7) obj).e2;
             case 3:
-                return ((ly3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
+                return ((ny3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
             default:
-                return (int) ((rlc) obj).j2;
+                return (int) ((ylc) obj).j2;
         }
     }
 

@@ -1,60 +1,50 @@
 package defpackage;
 
-import android.os.Handler;
-import android.view.MotionEvent;
 import android.view.View;
-public final class i44 implements View.OnTouchListener {
-    public final byte a;
-    public final Object b;
+import android.widget.FrameLayout;
+public final class i44 extends g38 {
+    public final o54 c;
 
-    public i44(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public i44(o54 o54Var) {
+        this.c = o54Var;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                m54 m54Var = ((m44) obj).G;
-                if (motionEvent.getAction() == 0) {
-                    m54Var.f = true;
-                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    m54Var.f = false;
+    public final void a(nsc nscVar, Object obj) {
+        nscVar.removeView((View) obj);
+    }
+
+    @Override
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override
+    public final CharSequence d(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
                 }
-                return false;
-            case 1:
-                m54 m54Var2 = ((a54) obj).H;
-                if (motionEvent.getAction() == 0) {
-                    m54Var2.f = true;
-                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    m54Var2.f = false;
-                }
-                return false;
-            case 2:
-                m54 m54Var3 = ((h54) obj).R;
-                if (motionEvent.getAction() == 0) {
-                    m54Var3.f = true;
-                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    m54Var3.f = false;
-                }
-                return false;
-            default:
-                ge6 ge6Var = (ge6) obj;
-                ee6 ee6Var = ge6Var.H;
-                Handler handler = ge6Var.L;
-                nq nqVar = ge6Var.P;
-                int action = motionEvent.getAction();
-                int x = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                if (action == 0 && nqVar != null && nqVar.isShowing() && x >= 0 && x < nqVar.getWidth() && y >= 0 && y < nqVar.getHeight()) {
-                    handler.postDelayed(ee6Var, 250L);
-                } else if (action == 1) {
-                    handler.removeCallbacks(ee6Var);
-                }
-                return false;
+                return hi6.M0(2131754751, null);
+            }
+            return hi6.M0(2131754875, null);
         }
+        return hi6.M0(2131751155, null);
+    }
+
+    @Override
+    public final Object e(nsc nscVar, int i) {
+        FrameLayout frameLayout = ((k54) this.c.e.get(i)).b;
+        nscVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

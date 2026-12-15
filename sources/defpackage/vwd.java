@@ -1,56 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcelable;
-public abstract class vwd {
-    public static final int[] a = new int[0];
-    public static final byte[] b = new byte[0];
+import android.os.Handler;
+import android.os.Looper;
+import android.util.SparseArray;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class vwd implements OnCompleteListener, Runnable {
+    public static final ai9 d = new Handler(Looper.getMainLooper());
+    public static final SparseArray e = new SparseArray(2);
+    public static final AtomicInteger f = new AtomicInteger();
+    public int a;
+    public y2e b;
+    public Task c;
 
-    public static Parcelable a(String str, Bundle bundle) {
-        ClassLoader classLoader = vwd.class.getClassLoader();
-        z6f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            return null;
-        }
-        bundle2.setClassLoader(classLoader);
-        return bundle2.getParcelable(str);
-    }
-
-    public static void b(Bundle bundle, Bundle bundle2) {
-        if (bundle != null && bundle2 != null) {
-            Parcelable a2 = a("MapOptions", bundle);
-            if (a2 != null) {
-                c(bundle2, "MapOptions", a2);
-            }
-            Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
-            if (a3 != null) {
-                c(bundle2, "StreetViewPanoramaOptions", a3);
-            }
-            Parcelable a4 = a("camera", bundle);
-            if (a4 != null) {
-                c(bundle2, "camera", a4);
-            }
-            if (bundle.containsKey("position")) {
-                bundle2.putString("position", bundle.getString("position"));
-            }
-            if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
-                bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
+    public final void a() {
+        if (this.c != null && this.b != null) {
+            e.delete(this.a);
+            d.removeCallbacks(this);
+            y2e y2eVar = this.b;
+            if (y2eVar != null) {
+                Task task = this.c;
+                int i = y2e.d;
+                y2eVar.a(task);
             }
         }
     }
 
-    public static void c(Bundle bundle, String str, Parcelable parcelable) {
-        ClassLoader classLoader = vwd.class.getClassLoader();
-        z6f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        Bundle bundle2 = bundle.getBundle("map_state");
-        if (bundle2 == null) {
-            bundle2 = new Bundle();
-        }
-        bundle2.setClassLoader(classLoader);
-        bundle2.putParcelable(str, parcelable);
-        bundle.putBundle("map_state", bundle2);
+    @Override
+    public final void onComplete(Task task) {
+        this.c = task;
+        a();
+    }
+
+    @Override
+    public final void run() {
+        e.delete(this.a);
     }
 }

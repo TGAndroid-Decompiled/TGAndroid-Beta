@@ -23,7 +23,7 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicMarkableReference;
 import java.util.concurrent.atomic.AtomicReference;
-public final class it2 implements bt2, mob {
+public final class it2 implements bt2, tob {
     public static final gt2 n = new gt2((byte) 0);
     public static final byte[] r = {0, 7, 8, 15};
     public static final byte[] s = {0, 119, -120, -1};
@@ -42,12 +42,12 @@ public final class it2 implements bt2, mob {
         this.c = new HashMap();
         this.d = new HashSet();
         this.f = new AtomicReference();
-        t74 t74Var = new t74(executor);
-        this.e = t74Var;
+        v74 v74Var = new v74(executor);
+        this.e = v74Var;
         this.h = ft2Var;
         ArrayList arrayList3 = new ArrayList();
         int i = 0;
-        arrayList3.add(qs2.c(t74Var, t74.class, aob.class, e79.class));
+        arrayList3.add(qs2.c(v74Var, v74.class, hob.class, h79.class));
         arrayList3.add(qs2.c(this, it2.class, new Class[0]));
         int size = arrayList2.size();
         int i2 = 0;
@@ -72,12 +72,12 @@ public final class it2 implements bt2, mob {
             Iterator it = arrayList4.iterator();
             while (it.hasNext()) {
                 try {
-                    ComponentRegistrar componentRegistrar = (ComponentRegistrar) ((x59) it.next()).get();
+                    ComponentRegistrar componentRegistrar = (ComponentRegistrar) ((a69) it.next()).get();
                     if (componentRegistrar != null) {
                         arrayList3.addAll(((ft2) this.h).e(componentRegistrar));
                         it.remove();
                     }
-                } catch (ky5 e) {
+                } catch (my5 e) {
                     it.remove();
                     Log.w("ComponentDiscovery", "Invalid component registrar.", e);
                 }
@@ -102,11 +102,11 @@ public final class it2 implements bt2, mob {
                 }
             }
             if (((HashMap) this.a).isEmpty()) {
-                tre.a(arrayList3);
+                dse.a(arrayList3);
             } else {
                 ArrayList arrayList6 = new ArrayList(((HashMap) this.a).keySet());
                 arrayList6.addAll(arrayList3);
-                tre.a(arrayList6);
+                dse.a(arrayList6);
             }
             int size3 = arrayList3.size();
             int i5 = 0;
@@ -114,7 +114,7 @@ public final class it2 implements bt2, mob {
                 Object obj4 = arrayList3.get(i5);
                 i5++;
                 qs2 qs2Var2 = (qs2) obj4;
-                ((HashMap) this.a).put(qs2Var2, new v86(new ht2(this, qs2Var2, (byte) 0)));
+                ((HashMap) this.a).put(qs2Var2, new x86(new ht2(this, qs2Var2, (byte) 0)));
             }
             arrayList5.addAll(t(arrayList3));
             arrayList5.addAll(u());
@@ -634,7 +634,7 @@ public final class it2 implements bt2, mob {
         }
     }
 
-    public static ev3 q(nf1 nf1Var, int i) {
+    public static gv3 q(nf1 nf1Var, int i) {
         int[] iArr;
         int f;
         int i2;
@@ -682,7 +682,7 @@ public final class it2 implements bt2, mob {
             double d = f3;
             double d2 = i3 - 128;
             double d3 = f - 128;
-            iArr[f5] = k((byte) (255 - (f2 & 255)), gmc.i((int) ((1.402d * d2) + d), 0, 255), gmc.i((int) ((d - (0.34414d * d3)) - (d2 * 0.71414d)), 0, 255), gmc.i((int) ((d3 * 1.772d) + d), 0, 255));
+            iArr[f5] = k((byte) (255 - (f2 & 255)), nmc.i((int) ((1.402d * d2) + d), 0, 255), nmc.i((int) ((d - (0.34414d * d3)) - (d2 * 0.71414d)), 0, 255), nmc.i((int) ((d3 * 1.772d) + d), 0, 255));
             i6 = i2;
             i7 = 0;
             f4 = f4;
@@ -690,17 +690,17 @@ public final class it2 implements bt2, mob {
             i4 = 8;
             i5 = 2;
         }
-        return new ev3(f4, iArr2, g, h);
+        return new gv3(f4, iArr2, g, h);
     }
 
-    public static gv3 r(nf1 nf1Var) {
+    public static iv3 r(nf1 nf1Var) {
         byte[] bArr;
         int f = nf1Var.f(16);
         nf1Var.n(4);
         int f2 = nf1Var.f(2);
         boolean e = nf1Var.e();
         nf1Var.n(1);
-        byte[] bArr2 = gmc.b;
+        byte[] bArr2 = nmc.b;
         if (f2 == 1) {
             nf1Var.n(nf1Var.f(8) << 4);
         } else if (f2 == 0) {
@@ -713,44 +713,44 @@ public final class it2 implements bt2, mob {
             if (f4 > 0) {
                 bArr = new byte[f4];
                 nf1Var.i(f4, bArr);
-                return new gv3(f, e, bArr2, bArr);
+                return new iv3(f, e, bArr2, bArr);
             }
         }
         bArr = bArr2;
-        return new gv3(f, e, bArr2, bArr);
+        return new iv3(f, e, bArr2, bArr);
     }
 
     @Override
     public final Object a(Class cls) {
-        return m(j99.a(cls));
+        return l(m99.a(cls));
     }
 
     @Override
-    public final Set c(j99 j99Var) {
-        x59 x59Var;
+    public final Set c(m99 m99Var) {
+        a69 a69Var;
         synchronized (this) {
-            x59Var = (x86) ((HashMap) this.c).get(j99Var);
-            if (x59Var == null) {
-                x59Var = n;
+            a69Var = (z86) ((HashMap) this.c).get(m99Var);
+            if (a69Var == null) {
+                a69Var = n;
             }
         }
-        return (Set) x59Var.get();
+        return (Set) a69Var.get();
     }
 
     public final void d(HashMap hashMap, boolean z) {
         ArrayDeque arrayDeque;
         for (Map.Entry entry : hashMap.entrySet()) {
-            x59 x59Var = (x59) entry.getValue();
+            a69 a69Var = (a69) entry.getValue();
             byte b = ((qs2) entry.getKey()).d;
             if (b == 1 || (b == 2 && z)) {
-                x59Var.get();
+                a69Var.get();
             }
         }
-        t74 t74Var = (t74) this.e;
-        synchronized (t74Var) {
-            arrayDeque = t74Var.b;
+        v74 v74Var = (v74) this.e;
+        synchronized (v74Var) {
+            arrayDeque = v74Var.b;
             if (arrayDeque != null) {
-                t74Var.b = null;
+                v74Var.b = null;
             } else {
                 arrayDeque = null;
             }
@@ -758,41 +758,50 @@ public final class it2 implements bt2, mob {
         if (arrayDeque != null) {
             Iterator it = arrayDeque.iterator();
             if (it.hasNext()) {
-                throw a37.l(it);
+                throw d37.l(it);
             }
         }
     }
 
     @Override
-    public final x59 e(Class cls) {
-        return j(j99.a(cls));
+    public final a69 e(Class cls) {
+        return i(m99.a(cls));
     }
 
     @Override
-    public final j28 f(j99 j99Var) {
-        x59 j = j(j99Var);
-        if (j == null) {
-            return new j28(j28.c, j28.d);
+    public final n28 f(m99 m99Var) {
+        a69 i = i(m99Var);
+        if (i == null) {
+            return new n28(n28.c, n28.d);
         }
-        if (j instanceof j28) {
-            return (j28) j;
+        if (i instanceof n28) {
+            return (n28) i;
         }
-        return new j28(null, j);
+        return new n28(null, i);
     }
 
     @Override
-    public final cob i(int i, int i2, byte[] bArr) {
-        return ms9.c(this, bArr, i2);
+    public final synchronized a69 i(m99 m99Var) {
+        l7f.a(m99Var, "Null interface requested.");
+        return (a69) ((HashMap) this.b).get(m99Var);
     }
 
     @Override
-    public final synchronized x59 j(j99 j99Var) {
-        b7f.a(j99Var, "Null interface requested.");
-        return (x59) ((HashMap) this.b).get(j99Var);
+    public final job j(int i, int i2, byte[] bArr) {
+        return ps9.c(this, bArr, i2);
     }
 
     @Override
-    public final void l(byte[] bArr, int i, int i2, lob lobVar, ew2 ew2Var) {
+    public final Object l(m99 m99Var) {
+        a69 i = i(m99Var);
+        if (i == null) {
+            return null;
+        }
+        return i.get();
+    }
+
+    @Override
+    public final void m(byte[] bArr, int i, int i2, sob sobVar, ew2 ew2Var) {
         k73 k73Var;
         SparseArray sparseArray;
         int i3;
@@ -803,7 +812,7 @@ public final class it2 implements bt2, mob {
         int i6;
         SparseArray sparseArray2;
         int i7;
-        iv3 iv3Var;
+        kv3 kv3Var;
         int i8;
         int i9;
         int[] iArr;
@@ -814,7 +823,7 @@ public final class it2 implements bt2, mob {
         int i11;
         Paint paint3;
         int i12;
-        iv3 iv3Var2;
+        kv3 kv3Var2;
         int i13;
         int i14;
         int i15;
@@ -824,21 +833,21 @@ public final class it2 implements bt2, mob {
         nf1Var.l(i);
         Paint paint4 = (Paint) it2Var.b;
         Canvas canvas = (Canvas) it2Var.c;
-        kv3 kv3Var = (kv3) it2Var.f;
-        SparseArray sparseArray4 = kv3Var.f;
-        SparseArray sparseArray5 = kv3Var.g;
-        int i17 = kv3Var.b;
-        SparseArray sparseArray6 = kv3Var.c;
-        SparseArray sparseArray7 = kv3Var.d;
-        SparseArray sparseArray8 = kv3Var.e;
-        int i18 = kv3Var.a;
+        mv3 mv3Var = (mv3) it2Var.f;
+        SparseArray sparseArray4 = mv3Var.f;
+        SparseArray sparseArray5 = mv3Var.g;
+        int i17 = mv3Var.b;
+        SparseArray sparseArray6 = mv3Var.c;
+        SparseArray sparseArray7 = mv3Var.d;
+        SparseArray sparseArray8 = mv3Var.e;
+        int i18 = mv3Var.a;
         while (nf1Var.b() >= 48 && nf1Var.f(8) == 15) {
             int f = nf1Var.f(8);
             int f2 = nf1Var.f(16);
             int f3 = nf1Var.f(16);
             int d = nf1Var.d() + f3;
             if ((f3 << 3) > nf1Var.b()) {
-                zpd.f("DvbParser", "Data field length exceeds limit");
+                jqd.f("DvbParser", "Data field length exceeds limit");
                 nf1Var.n(nf1Var.b());
                 sparseArray3 = sparseArray5;
                 i11 = i17;
@@ -851,7 +860,7 @@ public final class it2 implements bt2, mob {
                         i11 = i17;
                         paint3 = paint4;
                         if (f2 == i18) {
-                            cl0 cl0Var = kv3Var.i;
+                            cl0 cl0Var = mv3Var.i;
                             int i19 = 8;
                             nf1Var.f(8);
                             int f4 = nf1Var.f(4);
@@ -862,7 +871,7 @@ public final class it2 implements bt2, mob {
                             while (i20 > 0) {
                                 int f6 = nf1Var.f(i19);
                                 nf1Var.n(i19);
-                                sparseArray9.put(f6, new hv3(nf1Var.f(16), nf1Var.f(16)));
+                                sparseArray9.put(f6, new jv3(nf1Var.f(16), nf1Var.f(16)));
                                 i18 = i18;
                                 i20 -= 6;
                                 i19 = 8;
@@ -870,20 +879,20 @@ public final class it2 implements bt2, mob {
                             i12 = i18;
                             cl0 cl0Var2 = new cl0(f4, f5, sparseArray9);
                             if (f5 != 0) {
-                                kv3Var.i = cl0Var2;
+                                mv3Var.i = cl0Var2;
                                 sparseArray6.clear();
                                 sparseArray7.clear();
                                 sparseArray8.clear();
                                 break;
                             } else if (cl0Var != null && cl0Var.b != f4) {
-                                kv3Var.i = cl0Var2;
+                                mv3Var.i = cl0Var2;
                                 break;
                             }
                         }
                         i12 = i18;
                         break;
                     case 17:
-                        cl0 cl0Var3 = kv3Var.i;
+                        cl0 cl0Var3 = mv3Var.i;
                         if (f2 == i18 && cl0Var3 != null) {
                             int f7 = nf1Var.f(8);
                             nf1Var.n(4);
@@ -919,7 +928,7 @@ public final class it2 implements bt2, mob {
                                     nf1Var.f(8);
                                     i25 = i24 - 8;
                                 }
-                                sparseArray10.put(f15, new jv3(f17, f18));
+                                sparseArray10.put(f15, new lv3(f17, f18));
                                 i22 = i25;
                                 i17 = i23;
                                 paint4 = paint5;
@@ -929,14 +938,14 @@ public final class it2 implements bt2, mob {
                             sparseArray3 = sparseArray5;
                             i11 = i17;
                             paint3 = paint4;
-                            iv3 iv3Var3 = new iv3(f7, e, f8, f9, f10, f11, f12, f13, f14, sparseArray10);
-                            if (cl0Var3.c == 0 && (iv3Var2 = (iv3) sparseArray6.get(f7)) != null) {
-                                SparseArray sparseArray12 = iv3Var2.j;
+                            kv3 kv3Var3 = new kv3(f7, e, f8, f9, f10, f11, f12, f13, f14, sparseArray10);
+                            if (cl0Var3.c == 0 && (kv3Var2 = (kv3) sparseArray6.get(f7)) != null) {
+                                SparseArray sparseArray12 = kv3Var2.j;
                                 for (int i26 = 0; i26 < sparseArray12.size(); i26++) {
-                                    iv3Var3.j.put(sparseArray12.keyAt(i26), (jv3) sparseArray12.valueAt(i26));
+                                    kv3Var3.j.put(sparseArray12.keyAt(i26), (lv3) sparseArray12.valueAt(i26));
                                 }
                             }
-                            sparseArray6.put(iv3Var3.a, iv3Var3);
+                            sparseArray6.put(kv3Var3.a, kv3Var3);
                             i12 = i18;
                             break;
                         }
@@ -947,10 +956,10 @@ public final class it2 implements bt2, mob {
                         break;
                     case 18:
                         if (f2 == i18) {
-                            ev3 q = q(nf1Var, f3);
+                            gv3 q = q(nf1Var, f3);
                             sparseArray7.put(q.a, q);
                         } else if (f2 == i17) {
-                            ev3 q2 = q(nf1Var, f3);
+                            gv3 q2 = q(nf1Var, f3);
                             sparseArray4.put(q2.a, q2);
                         }
                         sparseArray3 = sparseArray5;
@@ -960,10 +969,10 @@ public final class it2 implements bt2, mob {
                         break;
                     case 19:
                         if (f2 == i18) {
-                            gv3 r2 = r(nf1Var);
+                            iv3 r2 = r(nf1Var);
                             sparseArray8.put(r2.a, r2);
                         } else if (f2 == i17) {
-                            gv3 r3 = r(nf1Var);
+                            iv3 r3 = r(nf1Var);
                             sparseArray5.put(r3.a, r3);
                         }
                         sparseArray3 = sparseArray5;
@@ -992,7 +1001,7 @@ public final class it2 implements bt2, mob {
                                 i15 = 0;
                                 i16 = 0;
                             }
-                            kv3Var.h = new fv3(f19, f20, i15, i13, i16, i14);
+                            mv3Var.h = new hv3(f19, f20, i15, i13, i16, i14);
                         }
                         sparseArray3 = sparseArray5;
                         i11 = i17;
@@ -1015,17 +1024,17 @@ public final class it2 implements bt2, mob {
         }
         SparseArray sparseArray13 = sparseArray5;
         Paint paint6 = paint4;
-        cl0 cl0Var4 = kv3Var.i;
+        cl0 cl0Var4 = mv3Var.i;
         if (cl0Var4 == null) {
-            uu5 uu5Var = wu5.b;
-            k73Var = new k73(-9223372036854775807L, -9223372036854775807L, fi9.e);
+            wu5 wu5Var = yu5.b;
+            k73Var = new k73(-9223372036854775807L, -9223372036854775807L, ii9.e);
         } else {
-            fv3 fv3Var = kv3Var.h;
-            if (fv3Var == null) {
-                fv3Var = (fv3) it2Var.d;
+            hv3 hv3Var = mv3Var.h;
+            if (hv3Var == null) {
+                hv3Var = (hv3) it2Var.d;
             }
-            int i27 = fv3Var.b;
-            int i28 = fv3Var.a;
+            int i27 = hv3Var.b;
+            int i28 = hv3Var.a;
             Bitmap bitmap = (Bitmap) it2Var.h;
             if (bitmap == null || i28 + 1 != bitmap.getWidth() || i27 + 1 != ((Bitmap) it2Var.h).getHeight()) {
                 Bitmap createBitmap = Bitmap.createBitmap(i28 + 1, i27 + 1, Bitmap.Config.ARGB_8888);
@@ -1037,55 +1046,55 @@ public final class it2 implements bt2, mob {
             int i29 = 0;
             while (i29 < sparseArray14.size()) {
                 canvas.save();
-                hv3 hv3Var = (hv3) sparseArray14.valueAt(i29);
-                iv3 iv3Var4 = (iv3) sparseArray6.get(sparseArray14.keyAt(i29));
-                int i30 = hv3Var.a + fv3Var.c;
-                int i31 = hv3Var.b + fv3Var.e;
-                int i32 = iv3Var4.c;
-                int i33 = iv3Var4.f;
+                jv3 jv3Var = (jv3) sparseArray14.valueAt(i29);
+                kv3 kv3Var4 = (kv3) sparseArray6.get(sparseArray14.keyAt(i29));
+                int i30 = jv3Var.a + hv3Var.c;
+                int i31 = jv3Var.b + hv3Var.e;
+                int i32 = kv3Var4.c;
+                int i33 = kv3Var4.f;
                 SparseArray sparseArray15 = sparseArray14;
-                int i34 = iv3Var4.d;
+                int i34 = kv3Var4.d;
                 int i35 = i27;
                 int i36 = i30 + i32;
                 int i37 = i28;
                 SparseArray sparseArray16 = sparseArray6;
                 int i38 = i31 + i34;
                 int i39 = i29;
-                canvas.clipRect(i30, i31, Math.min(i36, fv3Var.d), Math.min(i38, fv3Var.f));
-                ev3 ev3Var = (ev3) sparseArray7.get(i33);
-                if (ev3Var == null && (ev3Var = (ev3) sparseArray4.get(i33)) == null) {
-                    ev3Var = (ev3) it2Var.e;
+                canvas.clipRect(i30, i31, Math.min(i36, hv3Var.d), Math.min(i38, hv3Var.f));
+                gv3 gv3Var = (gv3) sparseArray7.get(i33);
+                if (gv3Var == null && (gv3Var = (gv3) sparseArray4.get(i33)) == null) {
+                    gv3Var = (gv3) it2Var.e;
                 }
-                int[] iArr3 = ev3Var.b;
-                int[] iArr4 = ev3Var.c;
-                int[] iArr5 = ev3Var.d;
-                fv3 fv3Var2 = fv3Var;
-                SparseArray sparseArray17 = iv3Var4.j;
+                int[] iArr3 = gv3Var.b;
+                int[] iArr4 = gv3Var.c;
+                int[] iArr5 = gv3Var.d;
+                hv3 hv3Var2 = hv3Var;
+                SparseArray sparseArray17 = kv3Var4.j;
                 SparseArray sparseArray18 = sparseArray4;
                 int i40 = 0;
                 while (i40 < sparseArray17.size()) {
                     int keyAt = sparseArray17.keyAt(i40);
                     SparseArray sparseArray19 = sparseArray17;
-                    jv3 jv3Var = (jv3) sparseArray17.valueAt(i40);
-                    gv3 gv3Var = (gv3) sparseArray8.get(keyAt);
+                    lv3 lv3Var = (lv3) sparseArray17.valueAt(i40);
+                    iv3 iv3Var = (iv3) sparseArray8.get(keyAt);
                     int i41 = i40;
                     SparseArray sparseArray20 = sparseArray13;
-                    if (gv3Var == null) {
-                        gv3Var = (gv3) sparseArray20.get(keyAt);
+                    if (iv3Var == null) {
+                        iv3Var = (iv3) sparseArray20.get(keyAt);
                     }
-                    gv3 gv3Var2 = gv3Var;
-                    if (gv3Var2 != null) {
+                    iv3 iv3Var2 = iv3Var;
+                    if (iv3Var2 != null) {
                         sparseArray13 = sparseArray20;
-                        if (gv3Var2.b) {
+                        if (iv3Var2.b) {
                             paint2 = null;
                         } else {
                             paint2 = (Paint) it2Var.a;
                         }
                         Paint paint7 = paint2;
-                        iv3 iv3Var5 = iv3Var4;
-                        int i42 = iv3Var5.e;
-                        int i43 = jv3Var.a + i30;
-                        int i44 = jv3Var.b + i31;
+                        kv3 kv3Var5 = kv3Var4;
+                        int i42 = kv3Var5.e;
+                        int i43 = lv3Var.a + i30;
+                        int i44 = lv3Var.b + i31;
                         if (i42 == 3) {
                             sparseArray2 = sparseArray8;
                             i10 = i31;
@@ -1101,18 +1110,18 @@ public final class it2 implements bt2, mob {
                         }
                         i8 = i30;
                         i9 = i32;
-                        iv3Var = iv3Var5;
+                        kv3Var = kv3Var5;
                         iArr = iArr4;
                         i6 = i34;
                         i7 = i10;
-                        o(gv3Var2.c, iArr2, i42, i43, i44, paint7, canvas);
-                        o(gv3Var2.d, iArr2, i42, i43, i44 + 1, paint7, canvas);
+                        o(iv3Var2.c, iArr2, i42, i43, i44, paint7, canvas);
+                        o(iv3Var2.d, iArr2, i42, i43, i44 + 1, paint7, canvas);
                     } else {
                         i6 = i34;
                         sparseArray13 = sparseArray20;
                         sparseArray2 = sparseArray8;
                         i7 = i31;
-                        iv3Var = iv3Var4;
+                        kv3Var = kv3Var4;
                         i8 = i30;
                         i9 = i32;
                         iArr = iArr4;
@@ -1120,7 +1129,7 @@ public final class it2 implements bt2, mob {
                     it2Var = this;
                     i30 = i8;
                     i31 = i7;
-                    iv3Var4 = iv3Var;
+                    kv3Var4 = kv3Var;
                     i40 = i41 + 1;
                     i34 = i6;
                     sparseArray17 = sparseArray19;
@@ -1131,18 +1140,18 @@ public final class it2 implements bt2, mob {
                 int i45 = i34;
                 SparseArray sparseArray21 = sparseArray8;
                 int i46 = i31;
-                iv3 iv3Var6 = iv3Var4;
+                kv3 kv3Var6 = kv3Var4;
                 int i47 = i30;
                 int i48 = i32;
                 int[] iArr6 = iArr4;
-                if (iv3Var6.b) {
-                    int i49 = iv3Var6.e;
+                if (kv3Var6.b) {
+                    int i49 = kv3Var6.e;
                     if (i49 == 3) {
-                        i5 = iArr5[iv3Var6.g];
+                        i5 = iArr5[kv3Var6.g];
                     } else if (i49 == 2) {
-                        i5 = iArr6[iv3Var6.h];
+                        i5 = iArr6[kv3Var6.h];
                     } else {
-                        i5 = iArr3[iv3Var6.i];
+                        i5 = iArr3[kv3Var6.i];
                     }
                     paint = paint6;
                     paint.setColor(i5);
@@ -1177,20 +1186,11 @@ public final class it2 implements bt2, mob {
                 sparseArray4 = sparseArray18;
                 sparseArray8 = sparseArray21;
                 i29 = i39 + 1;
-                fv3Var = fv3Var2;
+                hv3Var = hv3Var2;
             }
             k73Var = new k73(-9223372036854775807L, -9223372036854775807L, arrayList2);
         }
         ew2Var.accept(k73Var);
-    }
-
-    @Override
-    public final Object m(j99 j99Var) {
-        x59 j = j(j99Var);
-        if (j == null) {
-            return null;
-        }
-        return j.get();
     }
 
     public final void n(boolean z) {
@@ -1215,14 +1215,14 @@ public final class it2 implements bt2, mob {
 
     @Override
     public final void reset() {
-        kv3 kv3Var = (kv3) this.f;
-        kv3Var.c.clear();
-        kv3Var.d.clear();
-        kv3Var.e.clear();
-        kv3Var.f.clear();
-        kv3Var.g.clear();
-        kv3Var.h = null;
-        kv3Var.i = null;
+        mv3 mv3Var = (mv3) this.f;
+        mv3Var.c.clear();
+        mv3Var.d.clear();
+        mv3Var.e.clear();
+        mv3Var.f.clear();
+        mv3Var.g.clear();
+        mv3Var.h = null;
+        mv3Var.i = null;
     }
 
     public final void s() {
@@ -1236,24 +1236,24 @@ public final class it2 implements bt2, mob {
                 } else {
                     z = false;
                 }
-                j99 j99Var = lh3Var.a;
-                if (z && !hashMap2.containsKey(j99Var)) {
+                m99 m99Var = lh3Var.a;
+                if (z && !hashMap2.containsKey(m99Var)) {
                     Set set = Collections.EMPTY_SET;
                     ?? obj = new Object();
                     obj.b = null;
                     obj.a = Collections.newSetFromMap(new ConcurrentHashMap());
                     obj.a.addAll(set);
-                    hashMap2.put(j99Var, obj);
-                } else if (hashMap.containsKey(j99Var)) {
+                    hashMap2.put(m99Var, obj);
+                } else if (hashMap.containsKey(m99Var)) {
                     continue;
                 } else {
                     byte b = lh3Var.b;
                     if (b != 1) {
                         if (b != 2) {
-                            hashMap.put(j99Var, new j28(j28.c, j28.d));
+                            hashMap.put(m99Var, new n28(n28.c, n28.d));
                         }
                     } else {
-                        throw new RuntimeException("Unsatisfied dependency for component " + qs2Var + ": " + j99Var);
+                        throw new RuntimeException("Unsatisfied dependency for component " + qs2Var + ": " + m99Var);
                     }
                 }
             }
@@ -1270,12 +1270,12 @@ public final class it2 implements bt2, mob {
             i++;
             qs2 qs2Var = (qs2) obj;
             if (!qs2Var.e) {
-                x59 x59Var = (x59) ((HashMap) this.a).get(qs2Var);
-                for (j99 j99Var : qs2Var.b) {
-                    if (!hashMap.containsKey(j99Var)) {
-                        hashMap.put(j99Var, x59Var);
+                a69 a69Var = (a69) ((HashMap) this.a).get(qs2Var);
+                for (m99 m99Var : qs2Var.b) {
+                    if (!hashMap.containsKey(m99Var)) {
+                        hashMap.put(m99Var, a69Var);
                     } else {
-                        arrayList2.add(new kc2((j28) ((x59) hashMap.get(j99Var)), x59Var, (byte) 21));
+                        arrayList2.add(new kc2((n28) ((a69) hashMap.get(m99Var)), a69Var, (byte) 21));
                     }
                 }
             }
@@ -1290,12 +1290,12 @@ public final class it2 implements bt2, mob {
         for (Map.Entry entry : ((HashMap) this.a).entrySet()) {
             qs2 qs2Var = (qs2) entry.getKey();
             if (qs2Var.e) {
-                x59 x59Var = (x59) entry.getValue();
-                for (j99 j99Var : qs2Var.b) {
-                    if (!hashMap2.containsKey(j99Var)) {
-                        hashMap2.put(j99Var, new HashSet());
+                a69 a69Var = (a69) entry.getValue();
+                for (m99 m99Var : qs2Var.b) {
+                    if (!hashMap2.containsKey(m99Var)) {
+                        hashMap2.put(m99Var, new HashSet());
                     }
-                    ((Set) hashMap2.get(j99Var)).add(x59Var);
+                    ((Set) hashMap2.get(m99Var)).add(a69Var);
                 }
             }
         }
@@ -1305,28 +1305,28 @@ public final class it2 implements bt2, mob {
                 obj.b = null;
                 obj.a = Collections.newSetFromMap(new ConcurrentHashMap());
                 obj.a.addAll((Set) ((Collection) entry2.getValue()));
-                hashMap.put((j99) entry2.getKey(), obj);
+                hashMap.put((m99) entry2.getKey(), obj);
             } else {
-                x86 x86Var = (x86) hashMap.get(entry2.getKey());
-                for (x59 x59Var2 : (Set) entry2.getValue()) {
-                    arrayList.add(new kc2(x86Var, x59Var2, (byte) 22));
+                z86 z86Var = (z86) hashMap.get(entry2.getKey());
+                for (a69 a69Var2 : (Set) entry2.getValue()) {
+                    arrayList.add(new kc2(z86Var, a69Var2, (byte) 22));
                 }
             }
         }
         return arrayList;
     }
 
-    public it2(String str, eh4 eh4Var, s37 s37Var) {
-        this.d = new tl4(this, false);
-        this.e = new tl4(this, true);
-        this.f = new tq7((byte) 3);
+    public it2(String str, gh4 gh4Var, v37 v37Var) {
+        this.d = new vl4(this, false);
+        this.e = new vl4(this, true);
+        this.f = new wq7((byte) 3);
         this.h = new AtomicMarkableReference(null, false);
         this.c = str;
-        this.a = new dm7(eh4Var);
-        this.b = s37Var;
+        this.a = new gm7(gh4Var);
+        this.b = v37Var;
     }
 
-    public it2(Context context, rxb rxbVar) {
+    public it2(Context context, yxb yxbVar) {
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
         Paint paint = new Paint();
@@ -1343,6 +1343,6 @@ public final class it2 implements bt2, mob {
         Drawable mutate2 = context.getDrawable(2131231190).mutate();
         this.e = mutate2;
         mutate2.setBounds(0, 0, (int) (mutate2.getIntrinsicWidth() * 0.7f), (int) (mutate2.getIntrinsicHeight() * 0.7f));
-        paint.setColor(vxb.u0(vxb.ui, rxbVar));
+        paint.setColor(cyb.u0(cyb.ui, yxbVar));
     }
 }

@@ -13,7 +13,7 @@ public final class ha3 {
     public byte h;
 
     public final ia3 a() {
-        a7f.l(this.a, "The uri must be set.");
+        k7f.l(this.a, "The uri must be set.");
         return new ia3(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

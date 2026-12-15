@@ -1,64 +1,34 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class lx6 implements RequestDelegate {
+public final class lx6 implements Runnable {
     public final byte a;
     public final my6 b;
-    public final byte c;
+    public final ArrayList c;
+    public final String d;
 
-    public lx6(my6 my6Var, int i, byte b) {
+    public lx6(my6 my6Var, ArrayList arrayList, String str, byte b) {
         this.a = b;
         this.b = my6Var;
-        this.c = i;
+        this.c = arrayList;
+        this.d = str;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ArrayList<TLRPC.Document> arrayList = null;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        my6 my6Var = this.b;
+        switch (b) {
             case 0:
-                my6 my6Var = this.b;
-                Long[] lArr = my6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b = this.c;
-                lArr[b] = valueOf;
-                if (tLObject instanceof TL_account.TL_emojiStatusesNotModified) {
-                    my6Var.I0[b] = false;
-                    return;
-                } else if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                    TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                    my6Var.E0[b] = tL_emojiStatuses.hash;
-                    my6Var.F0[b] = tL_emojiStatuses.statuses;
-                    my6Var.getMessagesStorage().a.b(new pf4(my6Var, b, tL_emojiStatuses, (byte) 7));
-                    bm.f3(new lv6(my6Var, (byte) 2));
-                    return;
-                } else {
-                    return;
-                }
+                bm.f3(new lx6(my6Var, arrayList, str, (byte) 2));
+                return;
             case 1:
-                if (tLObject instanceof TLRPC.TL_messages_savedGifs) {
-                    arrayList = ((TLRPC.TL_messages_savedGifs) tLObject).gifs;
-                }
-                this.b.A1(this.c, arrayList, true, 0, true);
+                my6Var.i(str, arrayList);
                 return;
             default:
-                byte b2 = this.c;
-                if (b2 != 3 && b2 != 7) {
-                    if (b2 == 2) {
-                        if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                            arrayList = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
-                        }
-                    } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                        arrayList = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
-                    }
-                } else if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                    arrayList = ((TLRPC.TL_messages_stickers) tLObject).stickers;
-                }
-                this.b.A1(b2, arrayList, false, 0, true);
+                my6Var.i(str, arrayList);
                 return;
         }
     }

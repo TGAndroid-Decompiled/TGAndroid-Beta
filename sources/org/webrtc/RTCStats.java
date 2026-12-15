@@ -55,7 +55,7 @@ public class RTCStats {
     }
 
     public String toString() {
-        StringBuilder r = go4.r("{ timestampUs: ");
+        StringBuilder r = io4.r("{ timestampUs: ");
         r.append(this.timestampUs);
         r.append(", type: ");
         r.append(this.type);

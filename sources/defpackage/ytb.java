@@ -1,29 +1,27 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class ytb implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class ytb {
+    public final xb4[] a;
+    public final boolean b;
+    public final char c;
 
-    public ytb(VoIPService voIPService, TLRPC.TL_error tL_error, String str) {
-        this.a = (byte) 26;
-        this.b = voIPService;
-        this.d = tL_error;
-        this.c = str;
+    public ytb(xb4[] xb4VarArr, boolean z, int i) {
+        this.a = xb4VarArr;
+        boolean z2 = false;
+        if (xb4VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ytb.run():void");
+    public static xtb b() {
+        ?? obj = new Object();
+        obj.b = true;
+        obj.d = (char) 0;
+        return obj;
     }
 
-    public ytb(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
+    public abstract void c(y55 y55Var, TaskCompletionSource taskCompletionSource);
 }

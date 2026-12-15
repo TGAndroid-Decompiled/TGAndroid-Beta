@@ -3,32 +3,21 @@ package defpackage;
 import android.graphics.Canvas;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class aq8 extends qp8 {
-    public final TLRPC.Document b;
-    public final Object c;
+public final class aq8 extends tp8 {
+    public final TLRPC.MessageMedia b;
 
-    public aq8(Object obj, TLRPC.Document document) {
-        boolean z;
-        String str;
-        this.b = document;
-        this.c = obj;
-        xa7.J2(document);
+    public aq8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.q0(bm.M(7.0f));
         ImageReceiver imageReceiver = this.a;
-        if (!xa7.v4(document) && !xa7.P4(document)) {
-            z = false;
-        } else {
-            z = true;
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
+            return;
         }
-        xa7.M2(document, true);
-        aqb f = is3.f(document, vxb.Wc, 1.0f, null);
-        qt5 b = qt5.b(document);
-        long j = document.size;
-        if (z) {
-            str = "webp";
-        } else {
-            str = null;
-        }
-        imageReceiver.c0(b, "38_38", f, j, str, obj, 0);
+        int min = Math.min(2, (int) Math.ceil(bm.p));
+        int i = k8d.i;
+        imageReceiver.a0(st5.p(k8d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
     @Override

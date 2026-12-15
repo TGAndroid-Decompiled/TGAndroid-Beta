@@ -1,26 +1,12 @@
 package defpackage;
+public final class ej9 {
+    public final ok6 a;
 
-import org.webrtc.RenderSynchronizer;
-public final class ej9 implements Runnable {
-    public final byte a;
-    public final RenderSynchronizer b;
-
-    public ej9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
+    public ej9(ok6 ok6Var) {
+        this.a = ok6Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
-        switch (b) {
-            case 0:
-                RenderSynchronizer.a(renderSynchronizer);
-                return;
-            default:
-                RenderSynchronizer.c(renderSynchronizer);
-                return;
-        }
+    public final String toString() {
+        return "Removed[" + this.a + ']';
     }
 }

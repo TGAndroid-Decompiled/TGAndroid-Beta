@@ -1,30 +1,35 @@
 package defpackage;
-public final class o29 implements Runnable {
-    public final byte a;
-    public final c39 b;
-    public final int c;
 
-    public o29(c39 c39Var, int i, byte b) {
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class o29 implements xmc {
+    public final byte a;
+    public final j39 b;
+
+    public o29(j39 j39Var, byte b) {
         this.a = b;
-        this.b = c39Var;
-        this.c = i;
+        this.b = j39Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.c;
-        c39 c39Var = this.b;
+        j39 j39Var = this.b;
         switch (b) {
             case 0:
-                c39Var.f.scrollBy(0, i);
+                j39Var.f(true);
+                ctc ctcVar = j39Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                ctcVar.f(i, j39Var.e.f(i) + 1);
+                e eVar = j39Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).v3(true);
+                }
+                j39Var.r();
                 return;
             default:
-                za zaVar = c39Var.f;
-                if (zaVar != null) {
-                    zaVar.setSpanCount(i);
-                    return;
-                }
+                j39Var.e.b(new o29(j39Var, (byte) 0), (String) obj);
                 return;
         }
     }

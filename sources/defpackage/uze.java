@@ -1,20 +1,12 @@
 package defpackage;
-public enum uze implements gmd {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
 
-    uze(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+import android.content.SharedPreferences;
+public abstract class uze {
+    public static void a() {
+        SharedPreferences.Editor edit = lj7.e1().edit();
+        for (wm5 wm5Var : wm5.values()) {
+            edit.remove(wm5Var.a);
+        }
+        edit.apply();
     }
 }

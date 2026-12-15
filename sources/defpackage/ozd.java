@@ -1,30 +1,17 @@
 package defpackage;
-public final class ozd extends ujc {
-    public static final Object c = new Object();
-    public Object b;
+public final class ozd implements fz7 {
+    public static final ozd a = new Object();
 
-    public ozd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        e95.p();
-        return null;
+        throw new ClassCastException();
     }
 }

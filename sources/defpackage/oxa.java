@@ -1,64 +1,91 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class oxa extends fv8 {
-    public View c;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import javax.net.SocketFactory;
+public final class oxa extends Thread {
+    public final o9d a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final qd e;
+    public final qd f;
 
-    @Override
-    public final void P2() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
+    public oxa(o9d o9dVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, qd qdVar, qd qdVar2) {
+        this.a = o9dVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = qdVar;
+        this.f = qdVar2;
+    }
+
+    public final void a(Exception exc) {
+        boolean z;
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                return;
+            }
+            this.a.s(exc);
+            ((CountDownLatch) this.f.c).countDown();
         }
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
+    }
+
+    public final void b(Socket socket) {
+        boolean z;
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                return;
+            }
+            this.a.t(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
         }
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
-        }
-        super.P2();
     }
 
     @Override
-    public final void v2() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
-        }
-        if (windowInsetsController != null) {
-            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
-                @Override
-                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                    boolean z;
-                    AtomicBoolean atomicBoolean2 = atomicBoolean;
-                    if ((i & 8) != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    atomicBoolean2.set(z);
-                }
-            };
-            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            if (!atomicBoolean.get() && view != null) {
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+    public final void run() {
+        boolean z;
+        Socket socket = null;
+        try {
+            qd qdVar = this.e;
+            if (qdVar != null) {
+                ((CountDownLatch) qdVar.c).await(qdVar.b, TimeUnit.MILLISECONDS);
             }
-            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            windowInsetsController.hide(WindowInsets.Type.ime());
-            return;
+            o9d o9dVar = this.a;
+            synchronized (o9dVar) {
+                if (((Socket) o9dVar.c) != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z) {
+                socket = this.b.createSocket();
+                int i = w0a.a;
+                socket.connect(this.c, this.d);
+                b(socket);
+            }
+        } catch (Exception e) {
+            a(e);
+            if (socket != null) {
+                try {
+                    socket.close();
+                } catch (IOException unused) {
+                }
+            }
         }
-        super.v2();
     }
 }

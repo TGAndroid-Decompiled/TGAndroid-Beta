@@ -52,7 +52,7 @@ public final class qu2 extends ou2 {
         try {
             this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
         } catch (ClassCastException e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
             this.f = this.d;
         }
     }

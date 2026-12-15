@@ -1,4 +1,4 @@
 package defpackage;
 public interface jv2 {
-    le6 run();
+    ne6 run();
 }

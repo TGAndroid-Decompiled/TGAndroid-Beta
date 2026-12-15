@@ -2,183 +2,185 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
+import android.graphics.Shader;
+import android.os.Build;
 import android.view.View;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class vjb extends mib {
-    public final ud9 J;
-    public final ujb K;
-    public final oc9 L;
-    public final ImageReceiver M;
-    public final gn N;
-    public final io O;
-    public boolean P;
+import java.util.HashSet;
+public abstract class vjb extends ScrollView implements vxb {
+    public final gn E;
+    public final LinearGradient F;
+    public final Paint G;
+    public final Matrix H;
+    public boolean I;
+    public int J;
+    public float K;
+    public int L;
+    public boolean M;
+    public final yxb a;
+    public final n7 b;
+    public final int c;
+    public final yba d;
+    public final ArrayList e;
+    public ij5 f;
+    public final jjb h;
+    public boolean n;
+    public xmc r;
+    public final gn s;
+    public final LinearGradient w;
+    public final Paint x;
+    public final Matrix y;
 
-    public vjb(Context context, oib oibVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction, sy3 sy3Var) {
-        super(context, oibVar, tL_mediaAreaSuggestedReaction);
-        TLRPC.TL_availableReaction tL_availableReaction;
-        ArrayList arrayList;
-        ujb ujbVar = new ujb(this);
-        this.K = ujbVar;
-        oc9 oc9Var = new oc9(this);
-        this.L = oc9Var;
-        this.M = new ImageReceiver(this);
-        this.N = new gn(this);
-        this.O = new io(false, false, false);
-        ud9 d = ud9.d(tL_mediaAreaSuggestedReaction.reaction);
-        this.J = d;
-        if (tL_mediaAreaSuggestedReaction.flipped) {
-            ujbVar.b(true, false);
-        }
-        ujbVar.c(getScaleX());
-        oc9Var.e(d);
-        sy3Var.getClass();
-        String str = d.f;
-        str = str == null ? xa7.U(qm.e(sy3Var.b, d.g)) : str;
-        if (str != null && (arrayList = (ArrayList) sy3Var.e.get(str)) != null && !arrayList.isEmpty()) {
-            int min = Math.min(1, arrayList.size());
-            for (int i = 0; i < min; i++) {
-                sy3Var.m((TLRPC.Document) arrayList.get(i));
-            }
-        }
-        if (this.J.f != null && (tL_availableReaction = (TLRPC.TL_availableReaction) my6.d0(wkc.t0).r.get(this.J.f)) != null) {
-            this.M.d0(qt5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", null, "webp", tL_availableReaction, 1);
-        }
-        io ioVar = this.O;
-        ioVar.b = 17;
-        ioVar.x(bm.q1("fonts/rcondensedbold.ttf"));
-        this.O.w(bm.M(18.0f));
-        this.O.N = bm.q.x;
-        if (tL_mediaAreaSuggestedReaction.dark) {
-            this.K.a();
-            this.O.u(-1);
-        }
-    }
-
-    @Override
-    public final void a(Canvas canvas) {
-        float f;
+    public vjb(Context context, yxb yxbVar, jjb jjbVar) {
+        super(context);
         int i;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ujb ujbVar = this.K;
-        ujbVar.setBounds(0, 0, measuredWidth, measuredHeight);
-        ujbVar.draw(canvas);
-        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
-        float centerX = ujbVar.getBounds().centerX() - measuredWidth2;
-        float centerY = ujbVar.getBounds().centerY() - measuredWidth2;
-        float centerX2 = ujbVar.getBounds().centerX() + measuredWidth2;
-        float centerY2 = ujbVar.getBounds().centerY() + measuredWidth2;
-        float height = (ujbVar.getBounds().height() * 0.427f) + ujbVar.getBounds().top;
-        float f2 = height - measuredWidth2;
-        float f3 = height + measuredWidth2;
-        if (this.P) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+        this.e = new ArrayList();
+        f73 f73Var = f73.h;
+        this.s = new gn(this, 0L, 300L, f73Var);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode);
+        this.w = linearGradient;
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.y = new Matrix();
+        this.E = new gn(this, 0L, 300L, f73Var);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode);
+        this.F = linearGradient2;
+        Paint paint2 = new Paint(1);
+        this.G = paint2;
+        this.H = new Matrix();
+        paint.setShader(linearGradient);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(linearGradient2);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = yxbVar;
+        this.h = jjbVar;
+        setVerticalScrollBarEnabled(false);
+        bm.x3(this, cyb.v0(null, cyb.X5, false));
+        yba ybaVar = new yba(this, context);
+        this.d = ybaVar;
+        addView(ybaVar, h3f.c(-2.0f, -1));
+        n7 n7Var = new n7((byte) 8, context, this);
+        this.b = n7Var;
+        if (Build.VERSION.SDK_INT >= 25) {
+            n7Var.setRevealOnFocusHint(false);
         }
-        float e = this.N.e(false, f);
-        Rect rect = bm.Q;
-        rect.set((int) centerX, (int) bm.U1(centerY, f2, e), (int) centerX2, (int) bm.U1(centerY2, f3, e));
-        if (ujbVar.a == 1) {
-            i = -1;
+        n7Var.setTextSize(1, 16.0f);
+        ezb.l(n7Var, 34, cyb.Gi, yxbVar);
+        ezb.X(n7Var, cyb.A6, yxbVar);
+        int i2 = cyb.Hi;
+        ezb.l(n7Var, 30, i2, yxbVar);
+        ezb.l(n7Var, 36, i2, yxbVar);
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setInputType(n7Var.getInputType() | 176);
+        n7Var.setSingleLine(true);
+        n7Var.setBackgroundDrawable(null);
+        n7Var.setVerticalScrollBarEnabled(false);
+        n7Var.setHorizontalScrollBarEnabled(false);
+        n7Var.setTextIsSelectable(false);
+        n7Var.setPadding(0, 0, 0, 0);
+        n7Var.setImeOptions(268435462);
+        if (hi6.a0) {
+            i = 5;
         } else {
-            i = -16777216;
+            i = 3;
         }
-        oc9 oc9Var = this.L;
-        oc9Var.d(i);
-        oc9Var.c(rect);
-        oc9Var.a(canvas);
-        float height2 = (ujbVar.getBounds().height() * 0.839f) + ujbVar.getBounds().top;
-        io ioVar = this.O;
-        ioVar.setBounds(ujbVar.getBounds().left, (int) (height2 - bm.M(10.0f)), ujbVar.getBounds().right, (int) (bm.M(10.0f) + height2));
+        n7Var.setGravity(i | 16);
+        ybaVar.addView(n7Var);
+        n7Var.setHintText(hi6.M0(2131745476, null));
+        this.c = (int) n7Var.getPaint().measureText(hi6.M0(2131745476, null));
+        n7Var.addTextChangedListener(new pm6(this, (byte) 17));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int scrollY;
+        float scrollY2 = getScrollY();
+        canvas.saveLayerAlpha(0.0f, scrollY2, getWidth(), getHeight() + scrollY, 255, 31);
+        super.dispatchDraw(canvas);
         canvas.save();
-        canvas.scale(e, e, ujbVar.getBounds().centerX(), height2);
-        ioVar.draw(canvas);
+        float d = this.s.d(canScrollVertically(-1));
+        Matrix matrix = this.y;
+        matrix.reset();
+        matrix.postTranslate(0.0f, scrollY2);
+        this.w.setLocalMatrix(matrix);
+        Paint paint = this.x;
+        paint.setAlpha((int) (d * 255.0f));
+        canvas.drawRect(0.0f, scrollY2, getWidth(), bm.M(8.0f) + scrollY, paint);
+        float d2 = this.E.d(canScrollVertically(1));
+        Matrix matrix2 = this.H;
+        matrix2.reset();
+        matrix2.postTranslate(0.0f, (getHeight() + scrollY) - bm.M(8.0f));
+        this.F.setLocalMatrix(matrix2);
+        Paint paint2 = this.G;
+        paint2.setAlpha((int) (d2 * 255.0f));
+        canvas.drawRect(0.0f, (getHeight() + scrollY) - bm.M(8.0f), getWidth(), getHeight() + scrollY, paint2);
         canvas.restore();
-    }
-
-    public final void c(TL_stories.StoryViews storyViews, boolean z) {
-        boolean z2;
-        boolean z3;
-        float f = 0.0f;
-        gn gnVar = this.N;
-        if (storyViews != null) {
-            for (int i = 0; i < storyViews.reactions.size(); i++) {
-                if (xd9.c(storyViews.reactions.get(i).reaction, this.J)) {
-                    if (z && this.P) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (storyViews.reactions.get(i).count > 0) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    this.P = z3;
-                    this.O.t(bm.p0(storyViews.reactions.get(i).count, 0), z2, true);
-                    if (!z) {
-                        if (this.P) {
-                            f = 1.0f;
-                        }
-                        gnVar.e(true, f);
-                        return;
-                    }
-                    return;
-                }
-            }
-        }
-        this.P = false;
-        invalidate();
-        if (!z) {
-            if (this.P) {
-                f = 1.0f;
-            }
-            gnVar.e(true, f);
-        }
-    }
-
-    public qm getAnimatedEmojiDrawable() {
-        return this.L.b;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.L.b(true);
-        this.M.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.L.b(false);
-        this.M.K();
+        canvas.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.O.w(Math.min(bm.M(18.0f), getMeasuredHeight() * 0.156f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(150.0f), Integer.MIN_VALUE));
     }
 
     @Override
-    public void setScaleX(float f) {
-        if (getScaleX() != f) {
-            this.K.c(f);
-            super.setScaleX(f);
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        if (this.I) {
+            this.I = false;
+            return false;
         }
+        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+        rect.top = ps9.v(20.0f, this.J, rect.top);
+        rect.bottom = ps9.v(50.0f, this.J, rect.bottom);
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    public void setContainerHeight(float f) {
+        this.K = f;
+        yba ybaVar = this.d;
+        if (ybaVar != null) {
+            ybaVar.requestLayout();
+        }
+    }
+
+    public void setOnSearchTextChange(xmc xmcVar) {
+        this.r = xmcVar;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.n = true;
+        this.b.setText(charSequence);
+        this.n = false;
+    }
+
+    @Override
+    public final void updateColors() {
+        yxb yxbVar = this.a;
+        n7 n7Var = this.b;
+        if (n7Var != null) {
+            try {
+                n7Var.setHintColor(cyb.u0(cyb.Gi, yxbVar));
+                int i = cyb.Hi;
+                n7Var.setCursorColor(cyb.u0(i, yxbVar));
+                n7Var.setHandlesColor(cyb.u0(i, yxbVar));
+            } catch (Exception e) {
+                bg4.g(e, true);
+                return;
+            }
+        }
+        bm.x3(this, cyb.v0(null, cyb.X5, false));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,20 +1,23 @@
 package defpackage;
-public final class r0a extends rz2 {
-    public wha a;
-    public gq7 b;
-    public Object c;
-    public final wha d;
-    public int e;
 
-    public r0a(wha whaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.d = whaVar;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class r0a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
+
+    public r0a(List list) {
+        this.a = list;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.a0(this);
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpSender.c(j, this.a);
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-public abstract class st extends e2e {
+public abstract class st extends o2e {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -67,7 +67,7 @@ public abstract class st extends e2e {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            zmb.a(sb, obj, null);
+            gnb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -82,13 +82,13 @@ public abstract class st extends e2e {
                 ArrayList arrayList = new ArrayList(jArr.length);
                 int length2 = jArr.length;
                 while (i < length2) {
-                    i = s9f.c(i, 1, jArr[i], arrayList);
+                    i = caf.c(i, 1, jArr[i], arrayList);
                 }
                 return arrayList;
             }
             return fo2.a(Long.valueOf(jArr[0]));
         }
-        return v54.a;
+        return x54.a;
     }
 
     public static List h(Object[] objArr) {
@@ -100,6 +100,6 @@ public abstract class st extends e2e {
             }
             return fo2.a(objArr[0]);
         }
-        return v54.a;
+        return x54.a;
     }
 }

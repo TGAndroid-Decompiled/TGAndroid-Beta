@@ -1,30 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ml6 implements RequestDelegate {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ml6 extends AnimatorListenerAdapter {
     public final byte a;
-    public final vl6 b;
-    public final String c;
+    public final ko6 b;
 
-    public ml6(vl6 vl6Var, String str, byte b) {
+    public ml6(ko6 ko6Var, byte b) {
         this.a = b;
-        this.b = vl6Var;
-        this.c = str;
+        this.b = ko6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        String str = this.c;
-        vl6 vl6Var = this.b;
+        ko6 ko6Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new ol6(vl6Var, tL_error, str, tLObject));
+                if (ko6Var.d == animator) {
+                    ko6Var.d = null;
+                    return;
+                }
                 return;
             default:
-                bm.f3(new ol6(vl6Var, tL_error, tLObject, str));
+                ko6Var.c.setVisibility(8);
+                if (ko6Var.d == animator) {
+                    ko6Var.d = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
                 return;
         }
     }

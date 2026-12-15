@@ -46,7 +46,7 @@ public final class vy2 implements View.OnClickListener {
             default:
                 gz2 gz2Var2 = iz2Var.l;
                 if (gz2Var2 != null) {
-                    gz2Var2.p();
+                    gz2Var2.q();
                 }
                 iz2Var.d();
                 return;

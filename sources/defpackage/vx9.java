@@ -1,22 +1,37 @@
 package defpackage;
-public final class vx9 {
-    public static final vx9 a;
-    public static final vx9 b;
-    public static final vx9[] c;
+public final class vx9 implements Runnable {
+    public final byte a;
+    public final r89 b;
+    public final Exception c;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new vx9[]{r0, r1};
+    public vx9(r89 r89Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = r89Var;
+        this.c = exc;
     }
 
-    public static vx9 valueOf(String str) {
-        return (vx9) Enum.valueOf(vx9.class, str);
-    }
-
-    public static vx9[] values() {
-        return (vx9[]) c.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        r89 r89Var = this.b;
+        switch (b) {
+            case 0:
+                ((fy9) r89Var.b).h(exc);
+                return;
+            default:
+                fy9 fy9Var = (fy9) r89Var.b;
+                fy9Var.m.a("recording segment interrupted in state=".concat(ps9.A(fy9Var.b0)), exc);
+                int i = fy9Var.b0;
+                if (i == 3) {
+                    fy9Var.q();
+                    return;
+                } else if (i == 2) {
+                    fy9Var.E = true;
+                    return;
+                } else {
+                    return;
+                }
+        }
     }
 }

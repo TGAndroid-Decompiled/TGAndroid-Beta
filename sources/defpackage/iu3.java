@@ -1,7 +1,20 @@
 package defpackage;
 
-import android.os.Handler;
-public final class iu3 {
-    public Handler a;
-    public ku3 b;
+import java.util.UUID;
+public interface iu3 {
+    UUID a();
+
+    boolean b();
+
+    void c(lu3 lu3Var);
+
+    void d(lu3 lu3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    hu3 g();
+
+    mv4 h();
 }

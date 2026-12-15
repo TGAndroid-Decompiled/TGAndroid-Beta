@@ -1,35 +1,17 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-public final class af7 implements RequestDelegate {
+public final class af7 implements Runnable {
     public final byte a;
     public final Object b;
-    public final long c;
-    public final Object d;
+    public final Object c;
 
-    public af7(y6b y6bVar, ij7 ij7Var, long j) {
-        this.a = (byte) 18;
-        this.d = y6bVar;
-        this.b = ij7Var;
-        this.c = j;
+    public af7(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r24, org.telegram.tgnet.TLRPC.TL_error r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.af7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
-    }
-
-    public af7(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = j;
-        this.d = obj2;
-    }
-
-    public af7(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = j;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.af7.run():void");
     }
 }

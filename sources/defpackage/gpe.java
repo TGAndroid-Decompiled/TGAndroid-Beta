@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class gpe {
-    public static final void a(d03 d03Var, Throwable th) {
-        try {
-            yk ykVar = (yk) d03Var.get(xl5.b);
-            if (ykVar != null) {
-                ykVar.c(th);
-            } else {
-                yoe.a(d03Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                kve.a(runtimeException, th);
-                th = runtimeException;
-            }
-            yoe.a(d03Var, th);
+public final class gpe implements fz7 {
+    public static final gpe a = new Object();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,29 +1,66 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_keyboard;
-public abstract class yqb {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto != null) {
-            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-            if (cls.isInstance(type)) {
-                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+import android.os.Handler;
+import java.util.ArrayList;
+public final class yqb {
+    public static final ArrayList b = new ArrayList(50);
+    public final Handler a;
+
+    public yqb(Handler handler) {
+        this.a = handler;
+    }
+
+    public static xqb d() {
+        xqb xqbVar;
+        ArrayList arrayList = b;
+        synchronized (arrayList) {
+            if (arrayList.isEmpty()) {
+                xqbVar = new Object();
+            } else {
+                xqbVar = (xqb) arrayList.remove(arrayList.size() - 1);
             }
-            return null;
         }
-        return null;
+        return xqbVar;
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
-            return false;
-        }
-        return true;
+    public final xqb a(int i) {
+        xqb d = d();
+        d.a = this.a.obtainMessage(i);
+        return d;
     }
 
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (a(keyboardButtonProto, cls) != null) {
-            return true;
+    public final xqb b(int i, int i2, int i3) {
+        xqb d = d();
+        d.a = this.a.obtainMessage(i, i2, i3);
+        return d;
+    }
+
+    public final xqb c(int i, Object obj) {
+        xqb d = d();
+        d.a = this.a.obtainMessage(i, obj);
+        return d;
+    }
+
+    public final void e(Runnable runnable) {
+        this.a.post(runnable);
+    }
+
+    public final void f() {
+        this.a.removeCallbacksAndMessages(null);
+    }
+
+    public final void g(int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return false;
+        k7f.f(z);
+        this.a.removeMessages(i);
+    }
+
+    public final void h(int i) {
+        this.a.sendEmptyMessage(i);
     }
 }

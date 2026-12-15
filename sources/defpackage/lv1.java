@@ -1,5 +1,5 @@
 package defpackage;
-public final class lv1 implements wi7 {
+public final class lv1 implements zi7 {
     public final lr1 a;
     public final gw1 b;
     public final qv1 c;

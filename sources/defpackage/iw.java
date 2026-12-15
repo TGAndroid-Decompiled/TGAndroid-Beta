@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.LinearLayout;
 import org.telegram.messenger.Intro;
-public final class iw implements dsc {
+public final class iw implements lsc {
     public final byte a;
     public final Object b;
 
@@ -25,14 +25,14 @@ public final class iw implements dsc {
                 mwVar.d.invalidate();
                 return;
             case 1:
-                ((gy5) obj).I = i;
+                ((iy5) obj).I = i;
                 return;
             case 2:
-                g38 g38Var = (g38) obj;
-                LinearLayout linearLayout = g38Var.d;
-                dsc dscVar = g38Var.c;
-                if (dscVar != null) {
-                    dscVar.a(i);
+                k38 k38Var = (k38) obj;
+                LinearLayout linearLayout = k38Var.d;
+                lsc lscVar = k38Var.c;
+                if (lscVar != null) {
+                    lscVar.a(i);
                 }
                 for (int i2 = 0; i2 < linearLayout.getChildCount(); i2++) {
                     View childAt = linearLayout.getChildAt(i2);
@@ -48,7 +48,7 @@ public final class iw implements dsc {
             case 4:
                 return;
             default:
-                ((p0c) obj).c0.invalidate();
+                ((w0c) obj).c0.invalidate();
                 return;
         }
     }
@@ -73,78 +73,78 @@ public final class iw implements dsc {
                 }
                 return;
             case 1:
-                gy5 gy5Var = (gy5) obj;
-                hy0 hy0Var = gy5Var.e;
+                iy5 iy5Var = (iy5) obj;
+                hy0 hy0Var = iy5Var.e;
                 hy0Var.b = f;
                 hy0Var.c = i;
                 hy0Var.invalidate();
-                float measuredWidth2 = gy5Var.d.getMeasuredWidth();
+                float measuredWidth2 = iy5Var.d.getMeasuredWidth();
                 if (measuredWidth2 != 0.0f) {
-                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (gy5Var.I * measuredWidth2)) / measuredWidth2);
+                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (iy5Var.I * measuredWidth2)) / measuredWidth2);
                     return;
                 }
                 return;
             case 2:
-                g38 g38Var = (g38) obj;
-                g38Var.h = i;
-                g38Var.n = f;
-                if (g38Var.d.getChildAt(i) != null) {
-                    g38Var.d(i, (int) (linearLayout.getChildAt(i).getWidth() * f));
-                    g38Var.invalidate();
-                    dsc dscVar = g38Var.c;
-                    if (dscVar != null) {
-                        dscVar.b(f, i, i2);
+                k38 k38Var = (k38) obj;
+                k38Var.h = i;
+                k38Var.n = f;
+                if (k38Var.d.getChildAt(i) != null) {
+                    k38Var.d(i, (int) (linearLayout.getChildAt(i).getWidth() * f));
+                    k38Var.invalidate();
+                    lsc lscVar = k38Var.c;
+                    if (lscVar != null) {
+                        lscVar.b(f, i, i2);
                         return;
                     }
                     return;
                 }
                 return;
             case 3:
-                y19 y19Var = (y19) obj;
-                if (!y19Var.a && Math.abs(i - y19Var.x) == 1) {
-                    int i6 = y19Var.x;
+                b29 b29Var = (b29) obj;
+                if (!b29Var.a && Math.abs(i - b29Var.x) == 1) {
+                    int i6 = b29Var.x;
                     if (i > i6) {
-                        y19Var.i(0, 1, 1);
+                        b29Var.i(0, 1, 1);
                     } else if (i < i6) {
-                        y19Var.i(1, 0, 0);
-                        y19Var.i(2, 0, -1);
+                        b29Var.i(1, 0, 0);
+                        b29Var.i(2, 0, -1);
                     }
                 }
-                int i7 = y19Var.x;
-                int i8 = y19Var.y;
-                y19Var.x = i;
-                y19Var.y = i2;
+                int i7 = b29Var.x;
+                int i8 = b29Var.y;
+                b29Var.x = i;
+                b29Var.y = i2;
                 if (i7 != i || i8 != i2) {
-                    y19Var.I = true;
-                    y19Var.postInvalidateOnAnimation();
+                    b29Var.I = true;
+                    b29Var.postInvalidateOnAnimation();
                     return;
                 }
                 return;
             case 4:
-                bda bdaVar = (bda) obj;
-                if (bdaVar.x) {
-                    vca vcaVar = bdaVar.h;
-                    vcaVar.d.abortAnimation();
+                eda edaVar = (eda) obj;
+                if (edaVar.x) {
+                    yca ycaVar = edaVar.h;
+                    ycaVar.d.abortAnimation();
                     if (Math.abs(f) <= 1.0f) {
-                        ValueAnimator valueAnimator = vcaVar.N;
+                        ValueAnimator valueAnimator = ycaVar.N;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
-                            vcaVar.N = null;
+                            ycaVar.N = null;
                         }
-                        float f3 = (vcaVar.s / 2.0f) + ((-vcaVar.getMeasuredWidth()) / 2.0f) + ((i3 + vcaVar.n) * i);
+                        float f3 = (ycaVar.s / 2.0f) + ((-ycaVar.getMeasuredWidth()) / 2.0f) + ((i3 + ycaVar.n) * i);
                         if (f > 0.0f) {
-                            f2 = (vcaVar.s / 2.0f) + ((-vcaVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (i5 + vcaVar.n));
+                            f2 = (ycaVar.s / 2.0f) + ((-ycaVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (i5 + ycaVar.n));
                         } else {
-                            f2 = (vcaVar.s / 2.0f) + ((-vcaVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (i4 + vcaVar.n));
+                            f2 = (ycaVar.s / 2.0f) + ((-ycaVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (i4 + ycaVar.n));
                             f = -f;
                         }
                         if (f == 0.0f) {
-                            vcaVar.e = f3;
+                            ycaVar.e = f3;
                         } else {
-                            vcaVar.e = bm.U1(f3, f2, f);
+                            ycaVar.e = bm.U1(f3, f2, f);
                         }
-                        vcaVar.M = false;
-                        vcaVar.invalidate();
+                        ycaVar.M = false;
+                        ycaVar.invalidate();
                         return;
                     }
                     return;
@@ -163,18 +163,18 @@ public final class iw implements dsc {
             case 0:
                 return;
             case 1:
-                gy5 gy5Var = (gy5) obj;
+                iy5 iy5Var = (iy5) obj;
                 if (i == 1) {
-                    gy5Var.L = true;
-                    gy5Var.d.getCurrentItem();
-                    gy5Var.d.getMeasuredWidth();
+                    iy5Var.L = true;
+                    iy5Var.d.getCurrentItem();
+                    iy5Var.d.getMeasuredWidth();
                     return;
                 } else if (i == 0 || i == 2) {
-                    if (gy5Var.L) {
-                        gy5Var.L = false;
+                    if (iy5Var.L) {
+                        iy5Var.L = false;
                     }
-                    if (gy5Var.x != gy5Var.d.getCurrentItem()) {
-                        gy5Var.x = gy5Var.d.getCurrentItem();
+                    if (iy5Var.x != iy5Var.d.getCurrentItem()) {
+                        iy5Var.x = iy5Var.d.getCurrentItem();
                         return;
                     }
                     return;
@@ -182,22 +182,22 @@ public final class iw implements dsc {
                     return;
                 }
             case 2:
-                g38 g38Var = (g38) obj;
+                k38 k38Var = (k38) obj;
                 if (i == 0) {
-                    g38Var.d(g38Var.e.getCurrentItem(), 0);
+                    k38Var.d(k38Var.e.getCurrentItem(), 0);
                 }
-                dsc dscVar = g38Var.c;
-                if (dscVar != null) {
-                    dscVar.c(i);
+                lsc lscVar = k38Var.c;
+                if (lscVar != null) {
+                    lscVar.c(i);
                     return;
                 }
                 return;
             case 3:
                 return;
             case 4:
-                bda bdaVar = (bda) obj;
+                eda edaVar = (eda) obj;
                 if (i == 1) {
-                    bdaVar.x = true;
+                    edaVar.x = true;
                     return;
                 }
                 return;

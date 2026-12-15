@@ -32,7 +32,7 @@ public final class hx2 implements Runnable {
         synchronized (by2Var.c) {
             by2Var.b = false;
         }
-        by2Var.getNotificationCenter().k(ov7.N, new Object[0]);
+        by2Var.getNotificationCenter().k(rv7.N, new Object[0]);
     }
 
     @Override
@@ -49,7 +49,7 @@ public final class hx2 implements Runnable {
                         int i2 = 0;
                         while (true) {
                             if (i2 < 4) {
-                                if (wkc.h(i2).f() != null) {
+                                if (dlc.h(i2).f() != null) {
                                     if (account.name.equals("" + f.id)) {
                                         if (i2 == by2Var.currentAccount) {
                                             by2Var.a = account;
@@ -90,7 +90,7 @@ public final class hx2 implements Runnable {
             case 1:
                 by2 by2Var2 = this.b;
                 if (o21.a) {
-                    zf4.b("force import contacts");
+                    bg4.b("force import contacts");
                 }
                 by2Var2.F(new HashMap(), true, true, true, true, false, false);
                 return;
@@ -101,7 +101,7 @@ public final class hx2 implements Runnable {
                 by2 by2Var3 = this.b;
                 if (by2Var3.e()) {
                     if (o21.a) {
-                        zf4.b("detected contacts change");
+                        bg4.b("detected contacts change");
                     }
                     by2Var3.F(by2.q(by2Var3.Z), true, false, true, false, true, false);
                     return;
@@ -130,8 +130,8 @@ public final class hx2 implements Runnable {
                 b();
                 return;
             case 8:
-                wl7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.b(new vk7(messagesStorage, true, (byte) 0));
+                zl7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.b(new zk7(messagesStorage, true, (byte) 0));
                 return;
             default:
                 by2 by2Var6 = this.b;

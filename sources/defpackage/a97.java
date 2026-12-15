@@ -1,6 +1,8 @@
 package defpackage;
-public interface a97 {
-    boolean I(h87 h87Var);
 
-    void e(h87 h87Var, boolean z);
+import android.content.res.Configuration;
+public abstract class a97 {
+    public static int a(Configuration configuration) {
+        return configuration.getLayoutDirection();
+    }
 }

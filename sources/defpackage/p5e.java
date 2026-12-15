@@ -1,24 +1,25 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.Arrays;
-public abstract class p5e {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
+import java.util.LinkedHashMap;
+public final class p5e {
+    public static c5e a(Object obj, Object obj2) {
+        c5e c5eVar = (c5e) obj;
+        c5e c5eVar2 = (c5e) obj2;
+        if (!c5eVar2.isEmpty()) {
+            if (!c5eVar.a) {
+                if (c5eVar.isEmpty()) {
+                    c5eVar = new c5e();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(c5eVar);
+                    linkedHashMap.a = true;
+                    c5eVar = linkedHashMap;
+                }
+            }
+            c5eVar.b();
+            if (!c5eVar2.isEmpty()) {
+                c5eVar.putAll(c5eVar2);
+            }
         }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+        return c5eVar;
     }
 }

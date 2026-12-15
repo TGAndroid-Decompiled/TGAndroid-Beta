@@ -30,10 +30,10 @@ public final class hr0 extends View {
     public final gn O;
     public boolean P;
     public final gn Q;
-    public final mub R;
-    public final mub S;
-    public final jp3 T;
-    public mub U;
+    public final tub R;
+    public final tub S;
+    public final lp3 T;
+    public tub U;
     public Drawable V;
     public Drawable W;
     public final Paint a;
@@ -88,14 +88,14 @@ public final class hr0 extends View {
         this.O = new gn(this, 0L, 420L, f73Var);
         this.P = false;
         this.Q = new gn(this, 0L, 420L, f73Var);
-        this.T = new jp3((byte) 8);
+        this.T = new lp3((byte) 8);
         this.b0 = new uz(this, (byte) 24);
         this.K = System.currentTimeMillis();
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        this.R = new mub(fi6.M0(2131753050, null), 13.0f, bm.o());
-        this.S = new mub(fi6.M0(2131753049, null), 13.0f, bm.o());
+        this.R = new tub(hi6.M0(2131753050, null), 13.0f, bm.o());
+        this.S = new tub(hi6.M0(2131753049, null), 13.0f, bm.o());
         paint2.setPathEffect(new CornerPathEffect(bm.M(1.0f)));
         path.rewind();
         path.moveTo(-bm.O(1.33f), bm.O(0.16f));
@@ -176,12 +176,12 @@ public final class hr0 extends View {
         float d = this.M.d(this.L);
         float d2 = this.O.d(this.N);
         float M4 = (rectF2.left - bm.M(18.0f)) - (rectF.left + bm.M(38.0f));
-        mub mubVar = this.U;
-        if (mubVar == null) {
+        tub tubVar = this.U;
+        if (tubVar == null) {
             f = 38.0f;
             M = 0.0f;
         } else {
-            float f12 = mubVar.c;
+            float f12 = tubVar.c;
             f = 38.0f;
             if (this.V != null) {
                 f2 = 30.0f;
@@ -227,11 +227,11 @@ public final class hr0 extends View {
             canvas.translate(bm.M(8.0f), 0.0f);
             canvas.drawRenderNode(this.a0);
             canvas.restore();
-            paint3.setColor(vxb.p1(0.22f, -16777216));
+            paint3.setColor(cyb.p1(0.22f, -16777216));
             canvas.drawPaint(paint3);
             canvas.restore();
         } else {
-            paint3.setColor(vxb.p1(0.35f, -16777216));
+            paint3.setColor(cyb.p1(0.35f, -16777216));
             canvas.drawPath(this.d, paint3);
         }
         canvas.save();
@@ -253,17 +253,17 @@ public final class hr0 extends View {
         canvas2.saveLayerAlpha((rectF5.left + bm.M(30.0f)) - bm.M(10.0f), rectF5.top, rectF5.right, rectF5.bottom, 255, 31);
         if (d2 > 0.0f && this.U != null) {
             canvas2.save();
-            canvas2.translate(a37.z(1.0f, d2, min, rectF5.left + bm.M(30.0f)), rectF5.centerY());
-            mub mubVar2 = this.U;
+            canvas2.translate(d37.z(1.0f, d2, min, rectF5.left + bm.M(30.0f)), rectF5.centerY());
+            tub tubVar2 = this.U;
             float f17 = rectF5.right;
             if (this.V != null) {
                 f5 = 30.0f;
             } else {
                 f5 = 12.0f;
             }
-            mubVar2.p = ((f17 - bm.M(f5)) - (rectF5.left + bm.M(30.0f))) + 2.0f;
+            tubVar2.p = ((f17 - bm.M(f5)) - (rectF5.left + bm.M(30.0f))) + 2.0f;
             f4 = 1.0f;
-            mubVar2.c(0.0f, 0.0f, d2, -1, canvas);
+            tubVar2.c(0.0f, 0.0f, d2, -1, canvas);
             f3 = d2;
             canvas2 = canvas;
             canvas2.translate(this.U.j() + bm.M(5.0f), 0.0f);
@@ -327,7 +327,7 @@ public final class hr0 extends View {
             canvas.translate(-bm.O(8.166f), bm.O(3.5f));
             float f20 = (d3 * 0.5f) + 0.5f;
             canvas.scale(f20, f20);
-            int p1 = vxb.p1(0.4f, -1);
+            int p1 = cyb.p1(0.4f, -1);
             Paint paint4 = this.e;
             paint4.setColor(p1);
             canvas.drawPath(this.f, paint4);
@@ -335,13 +335,13 @@ public final class hr0 extends View {
             float f21 = 0.5f + currentTimeMillis;
             canvas.save();
             canvas.clipRect(-bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), currentTimeMillis), bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), f21));
-            paint4.setColor(vxb.p1(f4, -1));
+            paint4.setColor(cyb.p1(f4, -1));
             canvas.drawPath(this.f, paint4);
             canvas.restore();
             if (f21 > f4) {
                 canvas.save();
                 canvas.clipRect(-bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), 0.0f), bm.M(5.0f), bm.U1(-bm.O(3.5f), bm.O(3.5f), f21 - f4));
-                paint4.setColor(vxb.p1(f4, -1));
+                paint4.setColor(cyb.p1(f4, -1));
                 canvas.drawPath(this.f, paint4);
                 canvas.restore();
             }

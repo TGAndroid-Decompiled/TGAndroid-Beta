@@ -1,25 +1,34 @@
 package defpackage;
-
-import android.view.View;
-public final class gib implements View.OnClickListener {
+public final class gib implements Runnable {
     public final byte a;
-    public final lib b;
+    public final mib b;
 
-    public gib(lib libVar, byte b) {
+    public gib(mib mibVar, byte b) {
         this.a = b;
-        this.b = libVar;
+        this.b = mibVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        lib libVar = this.b;
+        mib mibVar = this.b;
         switch (b) {
             case 0:
-                libVar.U0();
+                mibVar.b();
+                return;
+            case 1:
+                bm.f3(new gib(mibVar, (byte) 0));
+                return;
+            case 2:
+                mibVar.dismiss();
                 return;
             default:
-                libVar.X0();
+                hp9 hp9Var = mibVar.I;
+                if (hp9Var != null) {
+                    hp9Var.a(null);
+                    mibVar.I = null;
+                }
+                mibVar.dismiss();
                 return;
         }
     }

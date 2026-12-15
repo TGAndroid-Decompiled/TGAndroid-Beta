@@ -1,25 +1,25 @@
 package defpackage;
 
 import android.view.View;
-public final class fv1 implements nmc {
+public final class fv1 implements umc {
     public final byte a;
-    public final nlb b;
+    public final ulb b;
     public final View c;
     public final vy0 d;
 
-    public fv1(vy0 vy0Var, nlb nlbVar, View view, byte b) {
+    public fv1(vy0 vy0Var, ulb ulbVar, View view, byte b) {
         this.a = b;
         this.d = vy0Var;
-        this.b = nlbVar;
+        this.b = ulbVar;
         this.c = view;
     }
 
     @Override
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        glb glbVar = null;
+        nlb nlbVar = null;
         View view = this.c;
-        nlb nlbVar = this.b;
+        ulb ulbVar = this.b;
         vy0 vy0Var = this.d;
         switch (b) {
             case 0:
@@ -30,33 +30,33 @@ public final class fv1 implements nmc {
                 if (((Boolean) obj3).booleanValue()) {
                     bm.f3(new hk1(kv1Var, l2, (byte) 22));
                     kv1Var.dismiss();
-                    nlbVar.Y(null);
+                    ulbVar.Y(null);
                 } else {
-                    if ((view instanceof tna) && view.isAttachedToWindow()) {
-                        glbVar = ilb.b((tna) view);
+                    if ((view instanceof wna) && view.isAttachedToWindow()) {
+                        nlbVar = plb.b((wna) view);
                     }
-                    nlbVar.Y(glbVar);
+                    ulbVar.Y(nlbVar);
                 }
                 bm.f3(runnable);
                 return;
             default:
-                p4b p4bVar = (p4b) vy0Var;
+                s4b s4bVar = (s4b) vy0Var;
                 Long l3 = (Long) obj;
                 Runnable runnable2 = (Runnable) obj2;
                 Long l4 = (Long) obj4;
                 if (((Boolean) obj3).booleanValue()) {
-                    bm.f3(new hra(p4bVar, l4, (byte) 9));
-                    nlbVar.Y(null);
-                    o2b o2bVar = p4bVar.U2;
-                    if (o2bVar != null) {
-                        o2bVar.dismiss();
-                        p4bVar.U2 = null;
+                    bm.f3(new ara(s4bVar, l4, (byte) 10));
+                    ulbVar.Y(null);
+                    r2b r2bVar = s4bVar.U2;
+                    if (r2bVar != null) {
+                        r2bVar.dismiss();
+                        s4bVar.U2 = null;
                     }
                 } else {
-                    if ((view instanceof tna) && view.isAttachedToWindow()) {
-                        glbVar = ilb.b((tna) view);
+                    if ((view instanceof wna) && view.isAttachedToWindow()) {
+                        nlbVar = plb.b((wna) view);
                     }
-                    nlbVar.Y(glbVar);
+                    ulbVar.Y(nlbVar);
                 }
                 bm.f3(runnable2);
                 return;

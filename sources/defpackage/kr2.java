@@ -17,19 +17,19 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class kr2 implements qmc {
+public final class kr2 implements xmc {
     public final byte a;
     public final int b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public kr2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, m1b m1bVar) {
+    public kr2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, p1b p1bVar) {
         this.a = (byte) 4;
         this.b = i;
         this.c = tL_starGiftUnique;
         this.d = str;
-        this.e = m1bVar;
+        this.e = p1bVar;
     }
 
     @Override
@@ -51,55 +51,55 @@ public final class kr2 implements qmc {
                 if (!T) {
                     de deVar = new de(3, null, eVar.getContext());
                     deVar.r(250L);
-                    ij7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new lr2(deVar, eVar, i2, j, booleanValue), null);
+                    lj7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new lr2(deVar, eVar, i2, j, booleanValue), null);
                     return;
                 }
                 long j2 = chat.id;
-                ij7.s1(i2).Z2(-j2, j, false, booleanValue, new tz(eVar, j2, (byte) 1));
+                lj7.s1(i2).Z2(-j2, j, false, booleanValue, new tz(eVar, j2, (byte) 1));
                 return;
             case 1:
-                j14 j14Var = (j14) obj4;
+                l14 l14Var = (l14) obj4;
                 int[] iArr = (int[]) obj3;
                 ArrayList arrayList = (ArrayList) obj2;
-                e eVar2 = j14Var.i1;
+                e eVar2 = l14Var.i1;
                 iArr[0] = iArr[0] + 1;
                 if (((Boolean) obj).booleanValue()) {
                     iArr[1] = iArr[1] + 1;
                 }
                 if (iArr[0] == i && iArr[1] > 0) {
-                    j14Var.dismiss();
-                    e41.g(eVar2, new gdb(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
+                    l14Var.dismiss();
+                    e41.g(eVar2, new jdb(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
                     return;
                 }
                 return;
             case 2:
                 e eVar3 = (e) obj4;
-                g18 g18Var = (g18) obj2;
-                ((qmc) obj3).a(Boolean.FALSE);
+                j18 j18Var = (j18) obj2;
+                ((xmc) obj3).a(Boolean.FALSE);
                 if (!((Boolean) obj).booleanValue()) {
-                    e41 Q = m41.Y().Q(2131624012, 36, fi6.M0(2131749247, null));
+                    e41 Q = m41.Y().Q(2131624012, 36, hi6.M0(2131749247, null));
                     Q.j = 5000;
                     Q.j();
                     return;
-                } else if (LaunchActivity.S() == eVar3 && wkc.t0 == i) {
-                    g18Var.run();
+                } else if (LaunchActivity.S() == eVar3 && dlc.t0 == i) {
+                    j18Var.run();
                     return;
                 } else {
-                    e41 Q2 = m41.Y().Q(2131623990, 36, fi6.M0(2131749248, null));
+                    e41 Q2 = m41.Y().Q(2131623990, 36, hi6.M0(2131749248, null));
                     Q2.j = 5000;
                     Q2.j();
                     return;
                 }
             case 3:
                 LaunchActivity launchActivity = (LaunchActivity) obj4;
-                x76 x76Var = (x76) obj3;
+                z76 z76Var = (z76) obj3;
                 Long l = (Long) obj2;
                 TL_stories.TL_storyAlbum tL_storyAlbum = (TL_stories.TL_storyAlbum) obj;
                 String str = LaunchActivity.D1;
                 try {
-                    x76Var.run();
+                    z76Var.run();
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                 }
                 LaunchActivity.Q();
                 if (tL_storyAlbum == null) {
@@ -113,7 +113,7 @@ public final class kr2 implements qmc {
                 Bundle bundle = new Bundle();
                 if (l.longValue() > 0) {
                     bundle.putLong("user_id", l.longValue());
-                    if (l.longValue() == wkc.h(launchActivity.P).e()) {
+                    if (l.longValue() == dlc.h(launchActivity.P).e()) {
                         z = true;
                     }
                     bundle.putBoolean("my_profile", z);
@@ -126,25 +126,25 @@ public final class kr2 implements qmc {
             case 4:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
                 String str2 = (String) obj3;
-                m1b m1bVar = (m1b) obj2;
+                p1b p1bVar = (p1b) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    s18.q(i, tL_starGiftUnique.slug, false);
-                    s18.x(tL_starGiftUnique, fi6.a0(null, null, 2131749551, str2), null);
+                    v18.q(i, tL_starGiftUnique.slug, false);
+                    v18.x(tL_starGiftUnique, hi6.a0(null, null, 2131749551, str2), null);
                     return;
                 }
-                a7b.v(i, false).O(tL_starGiftUnique.slug);
-                m1bVar.run();
-                s18.x(tL_starGiftUnique, fi6.a0(null, null, 2131749351, str2), null);
+                d7b.v(i, false).O(tL_starGiftUnique.slug);
+                p1bVar.run();
+                v18.x(tL_starGiftUnique, hi6.a0(null, null, 2131749351, str2), null);
                 return;
             case 5:
                 PhotoViewer photoViewer = (PhotoViewer) obj4;
-                afc afcVar = (afc) obj3;
-                xa7 xa7Var = (xa7) obj2;
+                hfc hfcVar = (hfc) obj3;
+                ab7 ab7Var = (ab7) obj2;
                 String str3 = (String) obj;
                 Drawable[] drawableArr = PhotoViewer.f9;
                 if (i == photoViewer.P4) {
                     photoViewer.n5 = str3;
-                    if (afcVar.s() && afcVar.b(xa7Var, photoViewer.n5)) {
+                    if (hfcVar.s() && hfcVar.b(ab7Var, photoViewer.n5)) {
                         boolean z2 = photoViewer.m5;
                         t7 t7Var = photoViewer.p0;
                         if (z2) {
@@ -162,12 +162,12 @@ public final class kr2 implements qmc {
                 }
                 return;
             case 6:
-                cv9 cv9Var = (cv9) obj4;
+                fv9 fv9Var = (fv9) obj4;
                 wl0 wl0Var = (wl0) obj3;
                 String str4 = (String) obj2;
                 SpannableString spannableString = (SpannableString) obj;
-                if (i == cv9Var.J && cv9Var.y == wl0Var) {
-                    Editable text = cv9Var.f.getText();
+                if (i == fv9Var.J && fv9Var.y == wl0Var) {
+                    Editable text = fv9Var.f.getText();
                     if (TextUtils.equals(str4, text)) {
                         for (qm2 qm2Var : (qm2[]) text.getSpans(0, text.length(), qm2.class)) {
                             text.removeSpan(qm2Var);
@@ -181,7 +181,7 @@ public final class kr2 implements qmc {
                                 text.setSpan(qm2VarArr[i3], spanStart, spanEnd, 33);
                             }
                         }
-                        cv9Var.I = str4;
+                        fv9Var.I = str4;
                         return;
                     }
                     return;
@@ -190,36 +190,36 @@ public final class kr2 implements qmc {
             case 7:
                 k61 k61Var = (k61) obj4;
                 Context context = (Context) obj3;
-                rxb rxbVar = (rxb) obj2;
+                yxb yxbVar = (yxb) obj2;
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
                 if (savedStarGift != null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k61Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l61.b(fi6.M0(2131744779, null), new mla(this.b, context, rxbVar, savedStarGift, (byte) 7), rxbVar, null));
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l61.b(hi6.M0(2131744779, null), new pla(this.b, context, yxbVar, savedStarGift, (byte) 7), yxbVar, null));
                     k61Var.setText(spannableStringBuilder);
                     return;
                 }
                 return;
             default:
-                DictationAsr.r0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
-                ((qmc) obj2).a(Integer.valueOf(i));
+                DictationAsr.t0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
+                ((xmc) obj2).a(Integer.valueOf(i));
                 return;
         }
     }
 
-    public kr2(j14 j14Var, int[] iArr, int i, ArrayList arrayList) {
+    public kr2(l14 l14Var, int[] iArr, int i, ArrayList arrayList) {
         this.a = (byte) 1;
-        this.c = j14Var;
+        this.c = l14Var;
         this.d = iArr;
         this.b = i;
         this.e = arrayList;
     }
 
-    public kr2(qmc qmcVar, e eVar, int i, g18 g18Var) {
+    public kr2(xmc xmcVar, e eVar, int i, j18 j18Var) {
         this.a = (byte) 2;
-        this.d = qmcVar;
+        this.d = xmcVar;
         this.c = eVar;
         this.b = i;
-        this.e = g18Var;
+        this.e = j18Var;
     }
 
     public kr2(Object obj, int i, Object obj2, Object obj3, byte b) {

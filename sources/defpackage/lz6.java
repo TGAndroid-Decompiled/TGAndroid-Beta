@@ -1,20 +1,23 @@
 package defpackage;
-public final class lz6 {
-    public final byte a;
-    public final int b;
-    public final fs4 c;
-    public final int d;
-    public final Object e;
-    public final long f;
-    public final long g;
 
-    public lz6(int i, int i2, fs4 fs4Var, int i3, Object obj, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = fs4Var;
-        this.d = i3;
-        this.e = obj;
-        this.f = j;
-        this.g = j2;
+import java.util.HashSet;
+public abstract class lz6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
+
+    public static synchronized void a(String str) {
+        synchronized (lz6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
+        }
+    }
+
+    public static synchronized String b() {
+        String str;
+        synchronized (lz6.class) {
+            str = b;
+        }
+        return str;
     }
 }

@@ -1,29 +1,27 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class xv9 extends ViewOutlineProvider {
-    public final byte a = 1;
-    public float b;
+import org.json.JSONObject;
+public abstract class xv9 {
+    public static final wl4 a;
 
-    public xv9(int i) {
-        this.b = i;
+    static {
+        h36 h36Var = new h36();
+        x80 x80Var = x80.a;
+        h36Var.a(xv9.class, x80Var);
+        h36Var.a(tb0.class, x80Var);
+        a = new wl4(h36Var, (byte) 12);
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), bm.O(this.b));
-                return;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                return;
+    public static tb0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
         }
-    }
-
-    public xv9(float f) {
-        this.b = f;
+        return new tb0(string, string2, string3, string4, j);
     }
 }

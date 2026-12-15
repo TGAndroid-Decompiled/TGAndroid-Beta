@@ -1,18 +1,12 @@
 package defpackage;
-
-import android.os.Looper;
 public interface mu3 {
-    public static final ktf u = new ktf((byte) 18);
+    void I(int i, z57 z57Var);
 
-    void a();
+    void N(int i, z57 z57Var, bm2 bm2Var);
 
-    gu3 c(ju3 ju3Var, fs4 fs4Var);
+    void a(int i, z57 z57Var, Exception exc);
 
-    lu3 e(ju3 ju3Var, fs4 fs4Var);
+    void n(int i, z57 z57Var, int i2);
 
-    void n(Looper looper, zo8 zo8Var);
-
-    int o(fs4 fs4Var);
-
-    void release();
+    void y(int i, z57 z57Var);
 }

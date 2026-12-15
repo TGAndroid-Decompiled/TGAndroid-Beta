@@ -1,8 +1,42 @@
 package defpackage;
-public final class ehd extends f65 {
-    public final a65 b;
 
-    public ehd(a65 a65Var) {
-        this.b = a65Var;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ehd extends y55 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        if (queryLocalInterface instanceof oid) {
+            return (oid) queryLocalInterface;
+        }
+        return new ued(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
+    }
+
+    @Override
+    public final xb4[] f() {
+        return std.c;
+    }
+
+    @Override
+    public final int i() {
+        return 253600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

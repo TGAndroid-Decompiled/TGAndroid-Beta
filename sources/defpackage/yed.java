@@ -1,3 +1,3 @@
 package defpackage;
-public interface yed extends bfd {
+public final class yed extends RuntimeException {
 }

@@ -1,54 +1,15 @@
 package defpackage;
+public final class vnd {
+    public static final vnd a;
+    public static final vnd[] b;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class vnd extends bnd {
-    public final transient pmd r;
-    public final transient Object[] s;
-    public final transient int w;
-
-    public vnd(pmd pmdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = pmdVar;
-        this.s = objArr;
-        this.w = i;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new vnd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        bmd bmdVar = this.n;
-        if (bmdVar == null) {
-            bmdVar = new rnd(this);
-            this.n = bmdVar;
-        }
-        return bmdVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        bmd bmdVar = this.n;
-        if (bmdVar == null) {
-            bmdVar = new rnd(this);
-            this.n = bmdVar;
-        }
-        return bmdVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    public static vnd[] values() {
+        return (vnd[]) b.clone();
     }
 }

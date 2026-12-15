@@ -25,7 +25,7 @@ public final class fr2 extends ve3 {
     }
 
     @Override
-    public final void P(bh9 bh9Var) {
+    public final void P(eh9 eh9Var) {
         gr2 gr2Var = this.F;
         ir2 ir2Var = gr2Var.f;
         int i = ir2.L1;
@@ -44,7 +44,7 @@ public final class fr2 extends ve3 {
     }
 
     @Override
-    public final boolean t(bh9 bh9Var) {
+    public final boolean t(eh9 eh9Var) {
         return true;
     }
 }

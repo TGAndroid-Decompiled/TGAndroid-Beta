@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-public final class j53 implements ov4 {
+public final class j53 implements qv4 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -19,25 +19,25 @@ public final class j53 implements ov4 {
         String[] names;
         String str;
         byte b = this.a;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         Object obj2 = this.c;
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((qv4) obj3).invoke(((lh9) obj2).a);
-                return fjcVar;
+                ((sv4) obj3).invoke(((oh9) obj2).a);
+                return mjcVar;
             case 1:
-                ((qv4) obj3).invoke(((lh9) obj2).a);
-                return fjcVar;
+                ((sv4) obj3).invoke(((oh9) obj2).a);
+                return mjcVar;
             default:
-                lha lhaVar = (lha) obj3;
+                oha ohaVar = (oha) obj3;
                 LinkedHashMap linkedHashMap = new LinkedHashMap();
-                vpd.a((a36) obj2, lhaVar);
-                int f = lhaVar.f();
+                fqd.a((c36) obj2, ohaVar);
+                int f = ohaVar.f();
                 for (int i = 0; i < f; i++) {
                     ArrayList arrayList = new ArrayList();
-                    for (Object obj4 : lhaVar.h(i)) {
-                        if (obj4 instanceof j36) {
+                    for (Object obj4 : ohaVar.h(i)) {
+                        if (obj4 instanceof l36) {
                             arrayList.add(obj4);
                         }
                     }
@@ -46,10 +46,10 @@ public final class j53 implements ov4 {
                     } else {
                         obj = null;
                     }
-                    j36 j36Var = (j36) obj;
-                    if (j36Var != null && (names = j36Var.names()) != null) {
+                    l36 l36Var = (l36) obj;
+                    if (l36Var != null && (names = l36Var.names()) != null) {
                         for (String str2 : names) {
-                            if (by5.a(lhaVar.e(), nha.c)) {
+                            if (dy5.a(ohaVar.e(), qha.c)) {
                                 str = "enum value";
                             } else {
                                 str = "property";
@@ -57,14 +57,14 @@ public final class j53 implements ov4 {
                             if (!linkedHashMap.containsKey(str2)) {
                                 linkedHashMap.put(str2, Integer.valueOf(i));
                             } else {
-                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + lhaVar.g(i) + " is already one of the names for " + str + ' ' + lhaVar.g(((Number) lr6.a(linkedHashMap, str2)).intValue()) + " in " + lhaVar);
+                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + ohaVar.g(i) + " is already one of the names for " + str + ' ' + ohaVar.g(((Number) nr6.a(linkedHashMap, str2)).intValue()) + " in " + ohaVar);
                             }
                         }
                         continue;
                     }
                 }
                 if (linkedHashMap.isEmpty()) {
-                    return w54.a;
+                    return y54.a;
                 }
                 return linkedHashMap;
         }

@@ -1,27 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class hu8 extends xu8 {
-    public final iu8 O;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class hu8 extends maa {
+    public final bh7 f2;
+    public final baa[] g2;
+    public final PremiumPreviewFragment h2;
 
-    public hu8(iu8 iu8Var, Context context) {
-        super(context);
-        this.O = iu8Var;
+    public hu8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, yxb yxbVar, int i2, bh7 bh7Var, baa[] baaVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, yxbVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = bh7Var;
+        this.g2 = baaVarArr;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ju8 ju8Var = this.O.d;
-        TextView textView = this.r;
-        if (textView.getVisibility() == 0) {
-            RectF rectF = bm.P;
-            rectF.set(textView.getLeft(), textView.getTop(), textView.getRight(), textView.getBottom());
-            ju8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, ju8Var.n.P);
-            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), ju8Var.n.o0.f);
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        baa baaVar = this.g2[0];
+        if (baaVar != null) {
+            this.h2.v0 = null;
+            baaVar.dismiss();
         }
-        super.dispatchDraw(canvas);
     }
 }

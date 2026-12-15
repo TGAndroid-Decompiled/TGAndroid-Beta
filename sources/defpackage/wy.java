@@ -59,7 +59,7 @@ public final class wy {
         Drawable drawable = this.a;
         drawable.setAlpha(255);
         int i5 = this.b;
-        drawable.setBounds(0, i2 - i5, i, ms9.v(45.0f, izVar.e, i5));
+        drawable.setBounds(0, i2 - i5, i, ps9.v(45.0f, izVar.e, i5));
         drawable.draw(canvas);
         if (izVar.v < 1.0f) {
             int i6 = izVar.w;

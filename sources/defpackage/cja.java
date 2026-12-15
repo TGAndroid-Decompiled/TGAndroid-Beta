@@ -1,46 +1,18 @@
 package defpackage;
-public final class cja {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final o93 e;
-    public final String f;
-    public final String g;
+public final class cja extends rz2 {
+    public Object a;
+    public final dja b;
+    public int c;
 
-    public cja(String str, String str2, int i, long j, o93 o93Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = o93Var;
-        this.f = str3;
-        this.g = str4;
+    public cja(dja djaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.b = djaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof cja) {
-                cja cjaVar = (cja) obj;
-                if (!by5.a(this.a, cjaVar.a) || !by5.a(this.b, cjaVar.b) || this.c != cjaVar.c || this.d != cjaVar.d || !this.e.equals(cjaVar.e) || !this.f.equals(cjaVar.f) || !by5.a(this.g, cjaVar.g)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.d;
-        return this.g.hashCode() + zu2.h((this.e.hashCode() + ((((zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
-    }
-
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.a(this);
     }
 }

@@ -1,44 +1,51 @@
 package defpackage;
 
 import android.graphics.RectF;
+import j$.util.function.Consumer$CC;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import java.util.function.Consumer;
 import org.telegram.ui.ProfileActivity;
-public final class py8 implements nl7, sw2 {
-    public final ProfileActivity a;
-    public final TLRPC.User b;
+public final class py8 implements Consumer {
+    public final byte a;
+    public final Object b;
 
-    public py8(ProfileActivity profileActivity, TLRPC.User user) {
-        this.a = profileActivity;
-        this.b = user;
+    public py8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a() {
-        RectF rectF = ProfileActivity.s7;
-        this.a.S2(this.b);
-    }
-
-    @Override
-    public final void n(boolean z) {
-        e eVar;
-        RectF rectF = ProfileActivity.s7;
-        ProfileActivity profileActivity = this.a;
-        if (profileActivity.getParentLayout() != null) {
-            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
-            if (fragmentStack != null && fragmentStack.size() >= 2) {
-                eVar = (e) ds1.p(2, fragmentStack);
-            } else {
-                eVar = null;
-            }
-            if (eVar instanceof gw1) {
-                ((ActionBarLayout) profileActivity.getParentLayout()).Z(fragmentStack.size() - 2);
-            }
+    public final void accept(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.s7;
+                HashSet hashSet = profileActivity.n5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().j4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.m4(true);
+                return;
+            default:
+                bm.f3(new seb((qfb) obj2, (List) obj, (byte) 3));
+                return;
         }
-        profileActivity.N1 = true;
-        profileActivity.finishFragment();
-        profileActivity.getNotificationCenter().k(ov7.L2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
+    }
+
+    public final Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

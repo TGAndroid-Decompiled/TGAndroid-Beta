@@ -1,6 +1,12 @@
 package defpackage;
-public final class zw8 {
-    public final r36 serializer() {
-        return yw8.a;
+
+import org.webrtc.RendererCommon;
+public final class zw8 implements RendererCommon.RendererEvents {
+    @Override
+    public final void onFirstFrameRendered() {
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

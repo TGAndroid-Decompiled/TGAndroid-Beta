@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class iqd {
-    public static final vk9 a = new vk9("NO_OWNER", (byte) 1);
+public final class iqd {
+    public final lqd a;
+
+    public iqd(lqd lqdVar) {
+        this.a = lqdVar;
+    }
 }

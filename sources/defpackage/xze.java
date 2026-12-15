@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class xze {
-    public static volatile xze a;
-    public static volatile xze b;
-    public static final xze c;
+public final class xze implements fz7 {
+    public static final xze a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (xze.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

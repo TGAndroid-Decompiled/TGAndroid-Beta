@@ -1,14 +1,14 @@
 package defpackage;
-public interface fi3 {
-    void k(ji3 ji3Var);
-
-    boolean l();
-
-    void o(ji3 ji3Var);
-
-    void r();
-
-    void u(ji3 ji3Var);
-
-    void v(ji3 ji3Var);
+public final class fi3 {
+    public String a;
+    public String b;
+    public byte c;
+    public byte d;
+    public boolean e;
+    public boolean f;
+    public byte g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public int k = -1;
 }

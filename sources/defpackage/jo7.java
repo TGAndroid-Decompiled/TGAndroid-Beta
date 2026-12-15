@@ -1,52 +1,32 @@
 package defpackage;
-public final class jo7 implements fm7 {
-    public final float a;
-    public final float b;
+public final class jo7 implements x7a {
+    public final long a;
+    public final ko7[] b;
+    public final int c;
 
-    public jo7(float f, float f2) {
-        boolean z;
-        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        a7f.e("Invalid latitude or longitude", z);
-        this.a = f;
-        this.b = f2;
+    public jo7(long j, ko7[] ko7VarArr, int i) {
+        this.a = j;
+        this.b = ko7VarArr;
+        this.c = i;
     }
 
     @Override
-    public final fs4 a() {
-        return null;
+    public final boolean d() {
+        return true;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jo7.class == obj.getClass()) {
-            jo7 jo7Var = (jo7) obj;
-            if (this.a == jo7Var.a && this.b == jo7Var.b) {
-                return true;
-            }
-        }
+    public final boolean e() {
         return false;
     }
 
-    public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
-    }
-
-    public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+    @Override
+    public final defpackage.w7a f(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jo7.f(long):w7a");
     }
 
     @Override
-    public final void b(nz6 nz6Var) {
+    public final long h() {
+        return this.a;
     }
 }

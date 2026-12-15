@@ -1,373 +1,325 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class oyc extends pmb {
-    public f9d n;
-    public int o;
-    public boolean p;
-    public pyc q;
-    public o89 r;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class oyc extends FrameLayout {
+    public boolean E;
+    public float F;
+    public float G;
+    public final RectF H;
+    public boolean I;
+    public String J;
+    public final TextPaint K;
+    public final yxb a;
+    public final oy1 b;
+    public final n7 c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    public final TextPaint h;
+    public final io n;
+    public final go8 r;
+    public LinearGradient s;
+    public final Matrix w;
+    public final gn x;
+    public final gn y;
+
+    public oyc(Context context, yxb yxbVar, oy1 oy1Var) {
+        super(context);
+        this.d = new Paint(1);
+        this.e = new Paint(1);
+        this.f = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        this.w = new Matrix();
+        f73 f73Var = f73.h;
+        this.x = new gn(this, 0L, 420L, f73Var);
+        this.y = new gn(this, 0L, 200L, f73Var);
+        this.F = -1.0f;
+        this.G = 1.0f;
+        this.H = new RectF();
+        this.J = "0:01";
+        this.K = new TextPaint(1);
+        this.a = yxbVar;
+        this.b = oy1Var;
+        setWillNotDraw(false);
+        setClipChildren(false);
+        setClipToPadding(false);
+        io ioVar = new io(false, false, false);
+        this.n = ioVar;
+        ioVar.n(0.35f, 260L, f73Var);
+        ioVar.setCallback(this);
+        ioVar.w(bm.M(14.0f));
+        ioVar.x(bm.q1("fonts/rmedium.ttf"));
+        ioVar.N = bm.q.x;
+        go8 go8Var = new go8(10);
+        this.r = go8Var;
+        go8Var.f = this;
+        go8Var.setCallback(this);
+        go8Var.h = 260.0f;
+        textPaint.setTextSize(bm.M(15.0f));
+        n7 n7Var = new n7((byte) 11, context, this);
+        this.c = n7Var;
+        n7Var.setBackground(null);
+        n7Var.setPadding(0, 0, 0, 0);
+        n7Var.setTextSize(1, goa.S0);
+        n7Var.setMaxLines(6);
+        n7Var.setGravity(51);
+        n7Var.setImeOptions(268435456);
+        n7Var.setInputType(147457);
+        n7Var.setCursorSize(bm.M(20.0f));
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setHint("Nothing recognised — type here");
+        n7Var.setVisibility(8);
+        n7Var.setAlpha(0.0f);
+        addView(n7Var, h3f.d(-1, -2.0f, 51, 10.0f, 40.0f, 6.0f, 11.0f));
+        int u0 = cyb.u0(cyb.Je, yxbVar);
+        int i = cyb.Fe;
+        n7Var.setTextColor(cyb.u0(i, yxbVar));
+        n7Var.setHintTextColor(cyb.u0(cyb.Ge, yxbVar));
+        n7Var.setCursorColor(u0);
+        n7Var.setHandlesColor(u0);
+        n7Var.setHighlightColor(cyb.p1(0.25f, u0));
+        textPaint.setColor(cyb.p1(0.5f, cyb.u0(i, yxbVar)));
+        this.s = null;
+        invalidate();
+        setMinimumHeight(bm.M(44.0f));
+    }
+
+    public final float a() {
+        oy1 oy1Var = this.b;
+        if (oy1Var != null) {
+            float d1 = oy1Var.a.d1(this);
+            if (!Float.isNaN(d1)) {
+                return d1;
+            }
+        }
+        if (this.F <= 0.0f) {
+            return 0.0f;
+        }
+        return getHeight() - this.F;
+    }
+
+    public final boolean b(MotionEvent motionEvent) {
+        RectF rectF = bm.P;
+        rectF.set(this.H);
+        rectF.inset(-bm.M(6.0f), -bm.M(8.0f));
+        return rectF.contains(motionEvent.getX(), motionEvent.getY());
+    }
+
+    public final void c(int i) {
+        this.J = bm.h0(Math.max(1, i), false, false);
+        TextPaint textPaint = this.K;
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setTypeface(bm.q1("fonts/rmedium.ttf"));
+        invalidate();
+    }
 
     @Override
-    public final void a(long j) {
+    public final void dispatchDraw(Canvas canvas) {
+        float M;
+        float f;
         boolean z;
-        this.g = j;
-        int i = 0;
-        if (j != 0) {
+        xe9 xe9Var;
+        int i = cyb.Je;
+        yxb yxbVar = this.a;
+        int u0 = cyb.u0(i, yxbVar);
+        gn gnVar = this.x;
+        gnVar.getClass();
+        float e = gnVar.e(false, 0.0f);
+        float a = a();
+        float d = this.y.d(this.I);
+        n7 n7Var = this.c;
+        n7Var.setTranslationY(a);
+        if (n7Var.getVisibility() == 0) {
+            M = bm.M(11.0f) + n7Var.getBottom();
+        } else {
+            M = bm.M(44.0f);
+        }
+        if (M > bm.M(44.0f) + 1) {
+            f = Math.max(0.0f, Math.min(1.0f, ((getHeight() - a) - bm.M(44.0f)) / (M - bm.M(44.0f))));
+        } else {
+            f = 1.0f;
+        }
+        boolean z2 = this.E;
+        float f2 = this.G;
+        if (z2) {
+            f2 *= f2 * f2;
+        }
+        n7Var.setAlpha(Math.min(e, f * f) * f2);
+        String str = this.J;
+        Paint paint = this.K;
+        float measureText = paint.measureText(str) + bm.M(36.0f);
+        float M2 = bm.M(8.0f);
+        float M3 = bm.M(26.0f) / 2.0f;
+        float U1 = bm.U1(bm.M(22.0f), bm.M(8.0f) + M3, e) + a;
+        float f3 = measureText + M2;
+        RectF rectF = this.H;
+        rectF.set(M2, U1 - M3, f3, U1 + M3);
+        float U12 = (1.0f - (d * 0.06f)) * bm.U1(0.7f, 1.0f, this.G);
+        canvas.save();
+        canvas.scale(U12, U12, rectF.left, rectF.centerY());
+        boolean z3 = this.E;
+        float f4 = this.G;
+        if (z3) {
+            f4 *= f4;
+        }
+        int p1 = cyb.p1(0.12f * f4, u0);
+        Paint paint2 = this.d;
+        paint2.setColor(p1);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        int M4 = bm.M(10.0f);
+        oy1 oy1Var = this.b;
+        if (oy1Var != null && (xe9Var = oy1Var.a.i1) != null && xe9Var.g()) {
             z = true;
         } else {
             z = false;
         }
-        this.p = z;
-        pyc pycVar = this.q;
-        if (pycVar != null) {
-            i = pycVar.e;
-        }
-        this.o = i;
-    }
-
-    @Override
-    public final long b(p68 p68Var) {
-        int i;
-        int i2 = 0;
-        if ((p68Var.a[0] & 1) == 1) {
-            return -1L;
-        }
-        f9d f9dVar = this.n;
-        f9dVar.getClass();
-        byte b = p68Var.a[0];
-        pyc pycVar = (pyc) f9dVar.a;
-        qv5[] qv5VarArr = (qv5[]) f9dVar.d;
-        if (qv5VarArr[(b >> 1) & (255 >>> (8 - tdf.a(qv5VarArr.length - 1)))].b) {
-            i = pycVar.f;
-        } else {
-            i = pycVar.e;
-        }
-        int i3 = this.o;
-        if (this.p) {
-            i2 = (i3 + i) / 4;
-        }
-        long j = i2;
-        byte[] bArr = p68Var.a;
-        int length = bArr.length;
-        int i4 = p68Var.c + 4;
-        if (length < i4) {
-            byte[] copyOf = Arrays.copyOf(bArr, i4);
-            p68Var.L(copyOf.length, copyOf);
-        } else {
-            p68Var.M(i4);
-        }
-        byte[] bArr2 = p68Var.a;
-        int i5 = p68Var.c;
-        bArr2[i5 - 4] = (byte) (j & 255);
-        bArr2[i5 - 3] = (byte) ((j >>> 8) & 255);
-        bArr2[i5 - 2] = (byte) ((j >>> 16) & 255);
-        bArr2[i5 - 1] = (byte) ((j >>> 24) & 255);
-        this.p = true;
-        this.o = i;
-        return j;
-    }
-
-    @Override
-    public final boolean c(p68 p68Var, long j, oq4 oq4Var) {
-        f9d f9dVar;
-        int i;
-        int i2;
-        long j2;
-        int i3;
-        int i4;
-        if (this.n != null) {
-            ((fs4) oq4Var.b).getClass();
-            return false;
-        }
-        pyc pycVar = this.q;
-        int i5 = 4;
-        if (pycVar == null) {
-            tdf.c(1, p68Var, false);
-            p68Var.s();
-            int A = p68Var.A();
-            int s = p68Var.s();
-            int o = p68Var.o();
-            if (o <= 0) {
-                i3 = -1;
-            } else {
-                i3 = o;
-            }
-            int o2 = p68Var.o();
-            if (o2 <= 0) {
-                i4 = -1;
-            } else {
-                i4 = o2;
-            }
-            p68Var.o();
-            int A2 = p68Var.A();
-            p68Var.A();
-            this.q = new pyc(A, s, i3, i4, (int) Math.pow(2.0d, A2 & 15), (int) Math.pow(2.0d, (A2 & 240) >> 4), Arrays.copyOf(p68Var.a, p68Var.c));
-        } else {
-            o89 o89Var = this.r;
-            if (o89Var == null) {
-                this.r = tdf.b(p68Var, true, true);
-            } else {
-                int i6 = p68Var.c;
-                byte[] bArr = new byte[i6];
-                System.arraycopy(p68Var.a, 0, bArr, 0, i6);
-                short s2 = pycVar.a;
-                int i7 = 5;
-                tdf.c(5, p68Var, false);
-                int A3 = p68Var.A() + 1;
-                nf1 nf1Var = new nf1(p68Var.a);
-                int i8 = 3;
-                nf1Var.n(p68Var.b << 3);
-                int i9 = 0;
-                while (true) {
-                    int i10 = 2;
-                    int i11 = 16;
-                    int i12 = i8;
-                    if (i9 < A3) {
-                        if (nf1Var.f(24) == 5653314) {
-                            int f = nf1Var.f(16);
-                            int f2 = nf1Var.f(24);
-                            if (!nf1Var.e()) {
-                                boolean e = nf1Var.e();
-                                for (int i13 = 0; i13 < f2; i13++) {
-                                    if (e) {
-                                        if (nf1Var.e()) {
-                                            nf1Var.n(5);
-                                        }
-                                    } else {
-                                        nf1Var.n(5);
-                                    }
-                                }
-                            } else {
-                                nf1Var.n(5);
-                                for (int i14 = 0; i14 < f2; i14 += nf1Var.f(tdf.a(f2 - i14))) {
-                                }
-                            }
-                            int f3 = nf1Var.f(4);
-                            if (f3 <= 2) {
-                                if (f3 == 1 || f3 == 2) {
-                                    nf1Var.n(32);
-                                    nf1Var.n(32);
-                                    int f4 = nf1Var.f(4) + 1;
-                                    nf1Var.n(1);
-                                    if (f3 == 1) {
-                                        if (f != 0) {
-                                            j2 = (long) Math.floor(Math.pow(f2, 1.0d / f));
-                                        } else {
-                                            j2 = 0;
-                                        }
-                                    } else {
-                                        j2 = f * f2;
-                                    }
-                                    nf1Var.n((int) (j2 * f4));
-                                }
-                                i9++;
-                                i8 = i12;
-                            } else {
-                                throw s68.a("lookup type greater than 2 not decodable: " + f3, null);
-                            }
-                        } else {
-                            throw s68.a("expected code book to start with [0x56, 0x43, 0x42] at " + ((nf1Var.d << 3) + nf1Var.e), null);
-                        }
-                    } else {
-                        int i15 = 6;
-                        int f5 = nf1Var.f(6) + 1;
-                        for (int i16 = 0; i16 < f5; i16++) {
-                            if (nf1Var.f(16) != 0) {
-                                throw s68.a("placeholder of time domain transforms not zeroed out", null);
-                            }
-                        }
-                        int i17 = 1;
-                        int f6 = nf1Var.f(6) + 1;
-                        int i18 = 0;
-                        while (i18 < f6) {
-                            int f7 = nf1Var.f(i11);
-                            if (f7 != 0) {
-                                if (f7 == i17) {
-                                    int f8 = nf1Var.f(i7);
-                                    int[] iArr = new int[f8];
-                                    int i19 = -1;
-                                    for (int i20 = 0; i20 < f8; i20++) {
-                                        int f9 = nf1Var.f(i5);
-                                        iArr[i20] = f9;
-                                        if (f9 > i19) {
-                                            i19 = f9;
-                                        }
-                                    }
-                                    int i21 = i19 + 1;
-                                    int[] iArr2 = new int[i21];
-                                    int i22 = 0;
-                                    while (i22 < i21) {
-                                        iArr2[i22] = nf1Var.f(i12) + 1;
-                                        int f10 = nf1Var.f(i10);
-                                        if (f10 > 0) {
-                                            nf1Var.n(8);
-                                        }
-                                        int i23 = 0;
-                                        for (int i24 = 1; i23 < (i24 << f10); i24 = 1) {
-                                            nf1Var.n(8);
-                                            i23++;
-                                        }
-                                        i22++;
-                                        i12 = 3;
-                                        i10 = 2;
-                                    }
-                                    nf1Var.n(i10);
-                                    int f11 = nf1Var.f(4);
-                                    int i25 = 0;
-                                    int i26 = 0;
-                                    for (int i27 = 0; i27 < f8; i27++) {
-                                        i25 += iArr2[iArr[i27]];
-                                        while (i26 < i25) {
-                                            nf1Var.n(f11);
-                                            i26++;
-                                        }
-                                    }
-                                } else {
-                                    throw s68.a("floor type greater than 1 not decodable: " + f7, null);
-                                }
-                            } else {
-                                int i28 = 8;
-                                nf1Var.n(8);
-                                nf1Var.n(16);
-                                nf1Var.n(16);
-                                nf1Var.n(6);
-                                nf1Var.n(8);
-                                int f12 = nf1Var.f(4) + 1;
-                                int i29 = 0;
-                                while (i29 < f12) {
-                                    nf1Var.n(i28);
-                                    i29++;
-                                    i28 = 8;
-                                }
-                            }
-                            i18++;
-                            i12 = 3;
-                            i15 = 6;
-                            i10 = 2;
-                            i5 = 4;
-                            i11 = 16;
-                            i7 = 5;
-                            i17 = 1;
-                        }
-                        int f13 = nf1Var.f(i15) + 1;
-                        int i30 = 0;
-                        while (i30 < f13) {
-                            if (nf1Var.f(16) <= 2) {
-                                nf1Var.n(24);
-                                nf1Var.n(24);
-                                nf1Var.n(24);
-                                int f14 = nf1Var.f(i15) + 1;
-                                nf1Var.n(8);
-                                int[] iArr3 = new int[f14];
-                                for (int i31 = 0; i31 < f14; i31++) {
-                                    int f15 = nf1Var.f(3);
-                                    if (nf1Var.e()) {
-                                        i2 = nf1Var.f(5);
-                                    } else {
-                                        i2 = 0;
-                                    }
-                                    iArr3[i31] = (i2 << 3) + f15;
-                                }
-                                for (int i32 = 0; i32 < f14; i32++) {
-                                    for (int i33 = 0; i33 < 8; i33++) {
-                                        if ((iArr3[i32] & (1 << i33)) != 0) {
-                                            nf1Var.n(8);
-                                        }
-                                    }
-                                }
-                                i30++;
-                                i15 = 6;
-                            } else {
-                                throw s68.a("residueType greater than 2 is not decodable", null);
-                            }
-                        }
-                        int f16 = nf1Var.f(i15) + 1;
-                        for (int i34 = 0; i34 < f16; i34++) {
-                            int f17 = nf1Var.f(16);
-                            if (f17 != 0) {
-                                zpd.c("VorbisUtil", "mapping type other than 0 not supported: " + f17);
-                            } else {
-                                if (nf1Var.e()) {
-                                    i = nf1Var.f(4) + 1;
-                                } else {
-                                    i = 1;
-                                }
-                                if (nf1Var.e()) {
-                                    int f18 = nf1Var.f(8) + 1;
-                                    for (int i35 = 0; i35 < f18; i35++) {
-                                        int i36 = s2 - 1;
-                                        nf1Var.n(tdf.a(i36));
-                                        nf1Var.n(tdf.a(i36));
-                                    }
-                                }
-                                if (nf1Var.f(2) == 0) {
-                                    if (i > 1) {
-                                        for (int i37 = 0; i37 < s2; i37++) {
-                                            nf1Var.n(4);
-                                        }
-                                    }
-                                    for (int i38 = 0; i38 < i; i38++) {
-                                        nf1Var.n(8);
-                                        nf1Var.n(8);
-                                        nf1Var.n(8);
-                                    }
-                                } else {
-                                    throw s68.a("to reserved bits must be zero after mapping coupling steps", null);
-                                }
-                            }
-                        }
-                        int f19 = nf1Var.f(6) + 1;
-                        qv5[] qv5VarArr = new qv5[f19];
-                        for (int i39 = 0; i39 < f19; i39++) {
-                            boolean e2 = nf1Var.e();
-                            nf1Var.f(16);
-                            nf1Var.f(16);
-                            nf1Var.f(8);
-                            qv5VarArr[i39] = new qv5((byte) 4, e2);
-                        }
-                        if (nf1Var.e()) {
-                            f9dVar = new f9d(pycVar, o89Var, bArr, qv5VarArr);
-                        } else {
-                            throw s68.a("framing bit after modes not set as expected", null);
-                        }
-                    }
+        go8 go8Var = this.r;
+        go8Var.a(z, true);
+        go8Var.a.setColor(u0);
+        go8Var.g = (int) (f4 * 255.0f);
+        float f5 = M4 / 2.0f;
+        go8Var.setBounds((int) (rectF.left + bm.M(10.0f)), (int) (U1 - f5), ((int) (rectF.left + bm.M(10.0f))) + M4, (int) (f5 + U1));
+        go8Var.draw(canvas);
+        paint.setColor(cyb.p1(f4, u0));
+        canvas.drawText(this.J, rectF.left + bm.M(26.0f), U1 - ((paint.ascent() + paint.descent()) / 2.0f), paint);
+        canvas.restore();
+        float f6 = (1.0f - e) * this.G;
+        if (f6 > 0.0f) {
+            float M5 = f3 + bm.M(12.0f);
+            float width = getWidth() - bm.M(12.0f);
+            float f7 = (-bm.M(6.0f)) * e;
+            Paint paint3 = this.h;
+            paint3.setAlpha((int) (127.5f * f6));
+            int i2 = cyb.Fe;
+            paint3.setColor(cyb.p1(0.5f * f6, cyb.u0(i2, yxbVar)));
+            canvas.drawText("Transcribing…", M5, bm.M(19.0f) + a + f7, paint3);
+            float M6 = a + bm.M(28.0f) + f7;
+            int u02 = cyb.u0(i2, yxbVar);
+            int p12 = cyb.p1(0.08f * f6, u02);
+            Paint paint4 = this.e;
+            paint4.setColor(p12);
+            RectF rectF2 = bm.P;
+            rectF2.set(M5, M6, width, bm.M(6.0f) + M6);
+            canvas.drawRoundRect(rectF2, bm.M(3.0f), bm.M(3.0f), paint4);
+            float f8 = width - M5;
+            if (f8 > 0.0f) {
+                LinearGradient linearGradient = this.s;
+                Paint paint5 = this.f;
+                if (linearGradient == null) {
+                    LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, bm.M(90.0f), 0.0f, new int[]{0, cyb.p1(0.14f, u02), 0}, (float[]) null, Shader.TileMode.CLAMP);
+                    this.s = linearGradient2;
+                    paint5.setShader(linearGradient2);
                 }
+                float M7 = f8 + bm.M(90.0f);
+                f73 f73Var = f73.j;
+                Matrix matrix = this.w;
+                matrix.setTranslate((f73Var.getInterpolation(((float) (SystemClock.elapsedRealtime() % 1300)) / 1300.0f) * M7) + (M5 - bm.M(90.0f)), 0.0f);
+                this.s.setLocalMatrix(matrix);
+                paint5.setAlpha((int) (f6 * 255.0f));
+                canvas.drawRoundRect(rectF2, bm.M(3.0f), bm.M(3.0f), paint5);
+                invalidate();
             }
         }
-        f9dVar = null;
-        this.n = f9dVar;
-        if (f9dVar == null) {
+        super.dispatchDraw(canvas);
+    }
+
+    public String getText() {
+        n7 n7Var = this.c;
+        if (n7Var.getText() == null) {
+            return "";
+        }
+        return n7Var.getText().toString();
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && b(motionEvent)) {
             return true;
         }
-        pyc pycVar2 = (pyc) f9dVar.a;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(pycVar2.g);
-        arrayList.add((byte[]) f9dVar.c);
-        hm7 a = qyc.a(wu5.r((String[]) ((o89) f9dVar.b).b));
-        es4 es4Var = new es4();
-        es4Var.r = qm7.n("audio/ogg");
-        es4Var.s = qm7.n("audio/vorbis");
-        es4Var.i = pycVar2.d;
-        es4Var.j = pycVar2.c;
-        es4Var.M = pycVar2.a;
-        es4Var.O = pycVar2.b;
-        es4Var.v = arrayList;
-        es4Var.l = a;
-        oq4Var.b = new fs4(es4Var);
-        return true;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = null;
-            this.q = null;
-            this.r = null;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.c.setTranslationY(a());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        setMeasuredDimension(getMeasuredWidth(), bm.M(44.0f));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        oy1 oy1Var;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            if (!b(motionEvent)) {
+                return false;
+            }
+            this.I = true;
+            invalidate();
+            return true;
+        } else if ((actionMasked == 1 || actionMasked == 3) && this.I) {
+            this.I = false;
+            if (actionMasked == 1 && (oy1Var = this.b) != null) {
+                ChatActivityEnterView chatActivityEnterView = oy1Var.a;
+                xe9 xe9Var = chatActivityEnterView.i1;
+                if (xe9Var != null) {
+                    xe9Var.setPlaying(!xe9Var.g());
+                }
+                oyc oycVar = chatActivityEnterView.S1;
+                if (oycVar != null) {
+                    oycVar.invalidate();
+                }
+            }
+            invalidate();
+            return true;
+        } else {
+            return this.I;
         }
-        this.o = 0;
-        this.p = false;
+    }
+
+    public void setCollapsing(boolean z) {
+        if (this.E != z) {
+            this.E = z;
+            requestLayout();
+        }
+    }
+
+    public void setModeProgress(float f) {
+        this.G = f;
+        invalidate();
+    }
+
+    public void setVisibleHeight(float f) {
+        if (this.F != f) {
+            this.F = f;
+            this.c.setTranslationY(a());
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.n && drawable != this.r && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

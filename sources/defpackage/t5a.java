@@ -1,53 +1,23 @@
 package defpackage;
 
-import android.app.Activity;
-public final class t5a extends tcb {
-    public final byte L;
-    public final ul3 M;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class t5a extends x1 {
+    public static final Parcelable.Creator<t5a> CREATOR = new w1((byte) 2);
+    public boolean c;
 
-    public t5a(ul3 ul3Var, Activity activity, oo4 oo4Var, byte b) {
-        super(activity, oo4Var, 1, null);
-        this.L = b;
-        this.M = ul3Var;
+    public t5a(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
+    }
+
+    public final String toString() {
+        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.L;
-        ul3 ul3Var = this.M;
-        switch (b) {
-            case 0:
-                if (ul3Var.P0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            case 1:
-                if (ul3Var.P0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            case 2:
-                if (ul3Var.P0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            default:
-                if (ul3Var.P0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeValue(Boolean.valueOf(this.c));
     }
 }

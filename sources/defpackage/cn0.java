@@ -19,7 +19,7 @@ public final class cn0 {
     public EGLContext g;
     public final Object h;
     public int i;
-    public alb j;
+    public hlb j;
     public Object k;
     public Object l;
     public hn0 m;
@@ -117,8 +117,8 @@ public final class cn0 {
         this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
     }
 
-    public final void g(alb albVar, Object obj) {
-        this.j = albVar;
+    public final void g(hlb hlbVar, Object obj) {
+        this.j = hlbVar;
         this.k = obj;
         this.i = -14737633;
         if (obj != null && Build.VERSION.SDK_INT >= 31) {

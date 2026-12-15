@@ -1,25 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class n27 {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Bundle e;
-
-    public n27(m27 m27Var) {
-        Bundle bundle;
-        this.a = m27Var.a;
-        this.b = m27Var.b;
-        this.c = m27Var.c;
-        this.d = m27Var.d;
-        Bundle bundle2 = m27Var.e;
-        if (bundle2 == null) {
-            bundle = Bundle.EMPTY;
+import android.media.MediaRoute2Info;
+import java.util.Set;
+public abstract class n27 {
+    public static void a(MediaRoute2Info.Builder builder, i17 i17Var) {
+        if (i17Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
         } else {
-            bundle = new Bundle(bundle2);
+            builder.setVisibilityRestricted(i17Var.a());
         }
-        this.e = bundle;
+    }
+
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

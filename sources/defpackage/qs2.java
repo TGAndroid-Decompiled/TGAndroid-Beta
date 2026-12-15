@@ -23,8 +23,8 @@ public final class qs2 {
         this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    public static ps2 a(j99 j99Var) {
-        return new ps2(j99Var, new j99[0]);
+    public static ps2 a(m99 m99Var) {
+        return new ps2(m99Var, new m99[0]);
     }
 
     public static ps2 b(Class cls) {
@@ -35,10 +35,10 @@ public final class qs2 {
         HashSet hashSet = new HashSet();
         HashSet hashSet2 = new HashSet();
         HashSet hashSet3 = new HashSet();
-        hashSet.add(j99.a(cls));
+        hashSet.add(m99.a(cls));
         for (Class cls2 : clsArr) {
-            b7f.a(cls2, "Null interface");
-            hashSet.add(j99.a(cls2));
+            l7f.a(cls2, "Null interface");
+            hashSet.add(m99.a(cls2));
         }
         return new qs2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new os2(obj, (byte) 0), hashSet3);
     }

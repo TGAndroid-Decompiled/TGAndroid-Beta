@@ -1,106 +1,254 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class y99 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
-    public final Object e;
+public final class y99 extends FrameLayout {
+    public final ad0 a;
+    public final ImageReceiver b;
+    public final kza c;
+    public final yi2 d;
+    public final ImageView e;
+    public final yxb f;
+    public boolean h;
+    public final int[] n;
+    public boolean r;
 
-    public y99(ljb ljbVar, TLRPC.Chat chat, wl7 wl7Var, long j) {
-        this.a = (byte) 14;
-        this.d = ljbVar;
-        this.e = chat;
-        this.b = wl7Var;
-        this.c = j;
+    public y99(yxb yxbVar, Context context, boolean z) {
+        super(context);
+        int i;
+        float f;
+        int i2;
+        this.a = new ad0((yxb) null);
+        this.b = new ImageReceiver(this);
+        this.n = new int[1];
+        this.f = yxbVar;
+        setWillNotDraw(false);
+        if (z) {
+            i = 42;
+        } else {
+            i = 16;
+        }
+        kza kzaVar = new kza(context);
+        this.c = kzaVar;
+        kzaVar.setLines(2);
+        kzaVar.setEllipsize(TextUtils.TruncateAt.END);
+        ezb.X(kzaVar, cyb.t6, yxbVar);
+        kzaVar.setTextSize(1, 14.0f);
+        boolean z2 = hi6.a0;
+        if (z2) {
+            f = i;
+        } else {
+            f = 64.0f;
+        }
+        addView(kzaVar, h3f.d(-1, -2.0f, 7, f, 7.0f, z2 ? 64.0f : i, 0.0f));
+        if (z) {
+            ImageView imageView = new ImageView(context);
+            this.e = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            imageView.setImageResource(2131231634);
+            ezb.s(imageView, cyb.Di, null, PorterDuff.Mode.MULTIPLY);
+            imageView.setAlpha(0.0f);
+            if (hi6.a0) {
+                i2 = 3;
+            } else {
+                i2 = 5;
+            }
+            addView(imageView, h3f.e(50, 50, i2 | 112));
+        } else {
+            this.e = null;
+        }
+        yi2 yi2Var = new yi2(21, yxbVar, getContext());
+        this.d = yi2Var;
+        yi2Var.b(-1, cyb.X5, cyb.e7);
+        yi2Var.setDrawUnchecked(false);
+        yi2Var.setDrawBackgroundAsArc(3);
+        addView(yi2Var, h3f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
-    private final void a() {
-        s8c s8cVar = (s8c) this.d;
-        TLObject tLObject = (TLObject) this.b;
-        aac aacVar = (aac) this.e;
-        s8cVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        Object obj = null;
-        Object obj2 = null;
-        int i = 0;
-        if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
-            TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) tLObject;
-            ro6 ro6Var = new ro6();
-            for (int i2 = 0; i2 < tL_messages_forumTopics.messages.size(); i2++) {
-                ro6Var.k(tL_messages_forumTopics.messages.get(i2).id, tL_messages_forumTopics.messages.get(i2));
-            }
-            s8cVar.getMessagesController().k4(tL_messages_forumTopics.users, false);
-            s8cVar.getMessagesController().d4(tL_messages_forumTopics.chats, false);
-            ArrayList<TLRPC.TL_forumTopic> arrayList2 = tL_messages_forumTopics.topics;
-            long j = this.c;
-            s8cVar.u(j, arrayList2, ro6Var, false, 2, -1);
-            s8cVar.getMessagesStorage().F1(s8cVar.getConnectionsManager().getCurrentTime(), -j, (List) s8cVar.a.f(j), true);
-            s8cVar.getMessagesStorage().m1(tL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
-            ArrayList<TLRPC.TL_forumTopic> arrayList3 = tL_messages_forumTopics.topics;
-            int size = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size) {
-                TLRPC.TL_forumTopic tL_forumTopic = arrayList3.get(i3);
-                i3++;
-                TLRPC.TL_forumTopic tL_forumTopic2 = tL_forumTopic;
-                TLRPC.TL_forumTopic f = s8cVar.f(j, tL_forumTopic2.id);
-                if (f != null) {
-                    tL_forumTopic2 = f;
-                }
-                arrayList.add(tL_forumTopic2);
-            }
-            int i4 = tL_messages_forumTopics.count;
-            if (!tL_messages_forumTopics.topics.isEmpty()) {
-                TLRPC.TL_forumTopic tL_forumTopic3 = (TLRPC.TL_forumTopic) o40.h(1, tL_messages_forumTopics.topics);
-                TLRPC.Message message = (TLRPC.Message) ro6Var.f(tL_forumTopic3.top_message);
-                ?? obj3 = new Object();
-                if (tL_messages_forumTopics.order_by_create_date) {
-                    i = tL_forumTopic3.date;
-                } else if (message != null) {
-                    i = message.date;
-                }
-                obj3.a = i;
-                obj3.b = tL_forumTopic3.top_message;
-                obj3.c = tL_forumTopic3.id;
-                obj2 = obj3;
-            }
-            i = i4;
-            obj = obj2;
+    public final void a(ca9 ca9Var, String str, boolean z) {
+        boolean z2;
+        TLRPC.WebPage webPage;
+        TLRPC.Photo photo;
+        long j;
+        String str2;
+        st5 st5Var;
+        int[] iArr;
+        int length;
+        String str3 = str;
+        if (ca9Var != null) {
+            z2 = ca9Var.g;
+        } else {
+            z2 = false;
         }
-        aacVar.a(arrayList, obj, Integer.valueOf(i));
+        this.h = z2;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (str3 != null && str3.length() > 0 && !str3.startsWith("/")) {
+            str3 = "/".concat(str3);
+        }
+        spannableStringBuilder.append((CharSequence) "/").append((CharSequence) ca9Var.b);
+        spannableStringBuilder.setSpan(new dic(bm.o()), 0, spannableStringBuilder.length(), 33);
+        int i = cyb.A6;
+        yxb yxbVar = this.f;
+        spannableStringBuilder.setSpan(new es4(i, yxbVar), 0, spannableStringBuilder.length(), 33);
+        if (str3 != null) {
+            es4 es4Var = new es4(cyb.i6, yxbVar);
+            if (str3.length() <= 0) {
+                length = 1;
+            } else {
+                length = str3.length();
+            }
+            spannableStringBuilder.setSpan(es4Var, 0, Math.min(length, spannableStringBuilder.length()), 33);
+        }
+        ab7 ab7Var = ca9Var.e;
+        kza kzaVar = this.c;
+        if (ab7Var != null) {
+            spannableStringBuilder.append((CharSequence) " ");
+            CharSequence charSequence = ca9Var.e.z;
+            if (TextUtils.isEmpty(charSequence)) {
+                charSequence = ca9Var.e.v;
+            }
+            CharSequence m = qy3.m(new SpannableStringBuilder(charSequence), kzaVar.getPaint().getFontMetricsInt(), false, null, 0);
+            TLRPC.Message message = ca9Var.e.k;
+            if (message != null) {
+                ab7.E5(m, message.entities, kzaVar.getPaint().getFontMetricsInt(), false);
+            }
+            spannableStringBuilder.append(m);
+        }
+        if (ca9Var.a() > 1) {
+            spannableStringBuilder.append((CharSequence) "  ");
+            int M = bm.q.x - bm.M(80.0f);
+            int i2 = t0.d;
+            SpannableString spannableString = new SpannableString("+");
+            t0 t0Var = new t0(ca9Var.a() - 1);
+            this.n[0] = (int) (t0Var.c.c + bm.M(10.0f));
+            spannableString.setSpan(t0Var, 0, spannableString.length(), 33);
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(TextUtils.ellipsize(spannableStringBuilder, kzaVar.getPaint(), (M * 1.5f) - iArr[0], TextUtils.TruncateAt.END));
+            if (spannableStringBuilder2.length() > 0 && spannableStringBuilder2.charAt(spannableStringBuilder2.length() - 1) == 8230) {
+                spannableStringBuilder2.append((CharSequence) "  ");
+            }
+            spannableStringBuilder2.append((CharSequence) spannableString);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        kzaVar.setText(spannableStringBuilder);
+        int i3 = dlc.t0;
+        TLRPC.MessageMedia n1 = ab7.n1(ca9Var.e);
+        long j2 = 0;
+        ImageReceiver imageReceiver = this.b;
+        if (n1 != null) {
+            TLRPC.Photo photo2 = n1.photo;
+            if (photo2 != null) {
+                TLRPC.PhotoSize x = wf4.x(photo2.sizes, bm.M(36.0f), true, null, true);
+                st5 f = st5.f(x, n1.photo);
+                ab7 ab7Var2 = ca9Var.e;
+                BitmapDrawable bitmapDrawable = ab7Var2.I1;
+                if (x != null) {
+                    j2 = x.size;
+                }
+                imageReceiver.c0(f, "36_36", bitmapDrawable, j2, null, ab7Var2, 0);
+                imageReceiver.q0(bm.M(4.0f));
+            } else if (n1.document != null && (ab7.N4(ca9Var.e.k) || ca9Var.e.u4())) {
+                TLRPC.PhotoSize x2 = wf4.x(n1.document.thumbs, bm.M(36.0f), true, null, true);
+                TLRPC.Document document = n1.document;
+                if (x2 == null) {
+                    st5 b = st5.b(document);
+                    j = n1.document.size;
+                    st5Var = b;
+                    str2 = "g";
+                } else {
+                    st5 f2 = st5.f(x2, document);
+                    j = x2.size;
+                    str2 = "36_36";
+                    st5Var = f2;
+                }
+                long j3 = j;
+                ab7 ab7Var3 = ca9Var.e;
+                imageReceiver.c0(st5Var, str2, ab7Var3.I1, j3, null, ab7Var3, 0);
+                imageReceiver.q0(bm.M(4.0f));
+            }
+            this.r = z;
+            invalidate();
+        }
+        if (n1 != null && (webPage = n1.webpage) != null && (photo = webPage.photo) != null) {
+            TLRPC.PhotoSize x3 = wf4.x(photo.sizes, bm.M(36.0f), true, null, true);
+            st5 f3 = st5.f(x3, n1.webpage.photo);
+            BitmapDrawable bitmapDrawable2 = ca9Var.e.I1;
+            if (x3 != null) {
+                j2 = x3.size;
+            }
+            imageReceiver.c0(f3, "36_36", bitmapDrawable2, j2, null, n1.webpage, 0);
+            imageReceiver.q0(bm.M(4.0f));
+        } else {
+            TLRPC.User f4 = dlc.h(i3).f();
+            ad0 ad0Var = this.a;
+            ad0Var.q(f4);
+            imageReceiver.U(dlc.h(i3).f(), ad0Var, null);
+            imageReceiver.q0(bm.M(36.0f));
+        }
+        this.r = z;
+        invalidate();
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y99.run():void");
+    public final void onDraw(Canvas canvas) {
+        int M;
+        float f;
+        if (hi6.a0) {
+            M = getMeasuredWidth() - bm.M(51.0f);
+        } else {
+            M = bm.M(15.0f);
+        }
+        float f2 = M;
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(f2, bm.M(7.0f), bm.M(36.0f), bm.M(36.0f));
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        if (this.r) {
+            Paint T0 = cyb.T0(this.f);
+            if (T0 == null) {
+                T0 = cyb.h0;
+            }
+            Paint paint = T0;
+            float f3 = 64.0f;
+            if (hi6.a0) {
+                f = 0.0f;
+            } else {
+                f = 64.0f;
+            }
+            float M2 = bm.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width = getWidth();
+            if (!hi6.a0) {
+                f3 = 0.0f;
+            }
+            canvas.drawRect(M2, measuredHeight, width - bm.M(f3), getMeasuredHeight(), paint);
+        }
     }
 
-    public y99(Object obj, long j, TLObject tLObject, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = tLObject;
-        this.e = obj2;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.r ? 1 : 0), 1073741824));
     }
 
-    public y99(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = j;
-        this.e = obj3;
-    }
-
-    public y99(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.e = obj3;
-        this.c = j;
+    public void setReorder(boolean z) {
+        float f;
+        ViewPropertyAnimator animate = this.e.animate();
+        if (z && !this.h) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        animate.alpha(f).start();
     }
 }

@@ -1,51 +1,33 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.res.Configuration;
-public class d17 extends oi3 {
-    public boolean B0 = false;
-    public dq C0;
-    public d27 D0;
+import android.widget.SeekBar;
+public final class d17 implements SeekBar.OnSeekBarChangeListener {
+    public final dx3 a = new dx3(this, (byte) 28);
+    public final f17 b;
 
-    public d17() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
+    public d17(f17 f17Var) {
+        this.b = f17Var;
+    }
+
+    @Override
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            short s = f17.G0;
+            ((m27) seekBar.getTag()).j(i);
         }
     }
 
     @Override
-    public final void I() {
-        super.I();
-        dq dqVar = this.C0;
-        if (dqVar != null && !this.B0) {
-            ((c17) dqVar).i(false);
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        f17 f17Var = this.b;
+        if (f17Var.d0 != null) {
+            f17Var.b0.removeCallbacks(this.a);
         }
+        f17Var.d0 = (m27) seekBar.getTag();
     }
 
     @Override
-    public final Dialog P() {
-        if (this.B0) {
-            x17 x17Var = new x17(n());
-            this.C0 = x17Var;
-            x17Var.i(this.D0);
-        } else {
-            this.C0 = new c17(n());
-        }
-        return this.C0;
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        dq dqVar = this.C0;
-        if (dqVar != null) {
-            if (this.B0) {
-                ((x17) dqVar).j();
-            } else {
-                ((c17) dqVar).s();
-            }
-        }
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.b.b0.postDelayed(this.a, 500L);
     }
 }

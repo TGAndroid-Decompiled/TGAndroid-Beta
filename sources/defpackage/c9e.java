@@ -1,17 +1,16 @@
 package defpackage;
-public final class c9e implements cz7 {
-    public static final c9e a = new Object();
+public final class c9e extends x43 {
+    public final zm7 b;
 
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)), 6)));
+    public c9e(zm7 zm7Var) {
+        super((byte) 4);
+        this.b = zm7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(Object obj) {
+        iuf b = quf.b();
+        zm7 zm7Var = this.b;
+        return new l2f(zm7Var, (fob) obj, b, new qgc(zm7Var.b()));
     }
 }

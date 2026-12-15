@@ -1,35 +1,17 @@
 package defpackage;
+public final class n2e implements fz7 {
+    public static final n2e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class n2e extends c4 {
-    public static final Parcelable.Creator<n2e> CREATOR = new y4e((byte) 15);
-    public final long a;
-    public final vk5[] b;
-    public final int c;
-    public final boolean d;
-
-    public n2e(long j, vk5[] vk5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = vk5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
-        } else {
-            this.c = -1;
-        }
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        c9f.o(parcel, 3, this.b, i);
-        c9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        c9f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        c9f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

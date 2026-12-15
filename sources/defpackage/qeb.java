@@ -1,28 +1,44 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
-public final class qeb implements TextWatcher {
-    public final NumberTextView a;
-    public final peb b;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class qeb extends cg9 {
+    public final Activity c;
+    public final reb d;
 
-    public qeb(NumberTextView numberTextView, peb pebVar) {
-        this.a = numberTextView;
-        this.b = pebVar;
+    public qeb(reb rebVar, Activity activity) {
+        this.d = rebVar;
+        this.c = activity;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
+    public final boolean D(eh9 eh9Var) {
+        return false;
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final int b() {
+        return this.d.c.size();
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void t(eh9 eh9Var, int i) {
+        dt dtVar = (dt) eh9Var.a;
+        ArrayList arrayList = this.d.c;
+        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
+        boolean z = true;
+        if (i == arrayList.size() - 1) {
+            z = false;
+        }
+        dtVar.b(stickerSetCovered, z);
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        dt dtVar = new dt(this.c, false);
+        dtVar.setLayoutParams(new qg9(-1, bm.M(82.0f)));
+        return new eh9(dtVar);
     }
 }

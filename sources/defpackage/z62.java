@@ -3,7 +3,7 @@ package defpackage;
 import j$.util.Objects;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class z62 extends rte {
+public final class z62 extends bue {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -56,8 +56,8 @@ public final class z62 extends rte {
             case 0:
                 Object obj3 = ((Object[]) obj2)[i];
                 Object obj4 = ((Object[]) obj)[i2];
-                if ((obj3 instanceof ix4) && (obj4 instanceof ix4)) {
-                    return ((ix4) obj3).d((ix4) obj4);
+                if ((obj3 instanceof kx4) && (obj4 instanceof kx4)) {
+                    return ((kx4) obj3).d((kx4) obj4);
                 }
                 if (obj3 == obj4) {
                     return true;
@@ -102,25 +102,25 @@ public final class z62 extends rte {
                 }
                 return false;
             case 2:
-                return ((Integer) ((ArrayList) obj2).get(i)).equals(((w34) obj).n.get(i2));
+                return ((Integer) ((ArrayList) obj2).get(i)).equals(((y34) obj).n.get(i2));
             case 3:
-                if (((Long) ((ArrayList) obj2).get(i)).longValue() == ((s05) ((w05) obj).j1.get(i2)).a) {
+                if (((Long) ((ArrayList) obj2).get(i)).longValue() == ((u05) ((y05) obj).j1.get(i2)).a) {
                     return true;
                 }
                 return false;
             case 4:
-                ai5 ai5Var = (ai5) obj;
+                ci5 ci5Var = (ci5) obj;
                 ArrayList arrayList = (ArrayList) obj2;
-                if (i >= arrayList.size() || i2 >= ai5Var.e.size()) {
+                if (i >= arrayList.size() || i2 >= ci5Var.e.size()) {
                     return false;
                 }
-                return ((af2) arrayList.get(i)).equals(ai5Var.e.get(i2));
+                return ((af2) arrayList.get(i)).equals(ci5Var.e.get(i2));
             case 5:
-                return Objects.equals(((ArrayList) obj2).get(i), ((vf9) obj).n.get(i2));
+                return Objects.equals(((ArrayList) obj2).get(i), ((yf9) obj).n.get(i2));
             case 6:
-                return ((Long) ((ArrayList) obj2).get(i)).equals(((jaa) obj).w0.get(i2));
+                return ((Long) ((ArrayList) obj2).get(i)).equals(((maa) obj).w0.get(i2));
             default:
-                if (((hac) ((ArrayList) obj2).get(i)).a() == ((hac) ((gac) obj).c.get(i2)).a()) {
+                if (((oac) ((ArrayList) obj2).get(i)).a() == ((oac) ((nac) obj).c.get(i2)).a()) {
                     return true;
                 }
                 return false;
@@ -137,17 +137,17 @@ public final class z62 extends rte {
             case 1:
                 return ((ArrayList) this.b).size();
             case 2:
-                return ((w34) obj).n.size();
+                return ((y34) obj).n.size();
             case 3:
-                return ((w05) obj).j1.size();
+                return ((y05) obj).j1.size();
             case 4:
-                return ((ai5) obj).e.size();
+                return ((ci5) obj).e.size();
             case 5:
-                return ((vf9) obj).n.size();
+                return ((yf9) obj).n.size();
             case 6:
-                return ((jaa) obj).w0.size();
+                return ((maa) obj).w0.size();
             default:
-                return ((gac) obj).c.size();
+                return ((nac) obj).c.size();
         }
     }
 

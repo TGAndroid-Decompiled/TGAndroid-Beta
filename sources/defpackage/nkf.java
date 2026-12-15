@@ -1,90 +1,46 @@
 package defpackage;
+public final class nkf extends vmf {
+    public final transient int h;
+    public final transient int n;
+    public final vmf r;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-public final class nkf implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final dif e;
-    public ComponentName f;
-    public final pof h;
-
-    public nkf(pof pofVar, dif difVar) {
-        this.h = pofVar;
-        this.e = difVar;
-    }
-
-    public final mv2 a(String str) {
-        try {
-            Intent a = jmd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(owd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                pof pofVar = this.h;
-                pv2 pv2Var = pofVar.d;
-                Context context = pofVar.b;
-                dif difVar = this.e;
-                boolean Y = pv2Var.Y(context, str, a, this, 4225);
-                this.c = Y;
-                if (Y) {
-                    pofVar.c.sendMessageDelayed(pofVar.c.obtainMessage(1, difVar), pofVar.f);
-                    return mv2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    pofVar.d.X(pofVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new mv2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (yld e) {
-            return e.a;
-        }
+    public nkf(vmf vmfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = vmfVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
+    public final Object get(int i) {
+        phf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        pof pofVar = this.h;
-        synchronized (pofVar.a) {
-            pofVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
-        }
+    public final int i() {
+        return this.r.j() + this.h + this.n;
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        pof pofVar = this.h;
-        synchronized (pofVar.a) {
-            pofVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
-        }
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final vmf subList(int i, int i2) {
+        phf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

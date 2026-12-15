@@ -1,13 +1,13 @@
 package defpackage;
-public final class s60 implements cz7 {
+public final class s60 implements fz7 {
     public static final s60 a = new Object();
-    public static final pe4 b = pe4.c("privacyContext");
-    public static final pe4 c = pe4.c("productIdOrigin");
+    public static final re4 b = re4.c("privacyContext");
+    public static final re4 c = re4.c("productIdOrigin");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, ((j90) ((ms2) obj)).a);
-        dz7Var.a(c, ls2.a);
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, ((j90) ((ms2) obj)).a);
+        gz7Var.a(c, ls2.a);
     }
 }

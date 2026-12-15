@@ -1,96 +1,284 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class vdd implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public tdd e;
-    public boolean f;
+import android.graphics.Typeface;
+import android.provider.Settings;
+import android.view.View;
+import org.telegram.messenger.a;
+public class vdd implements tdd, sdd, kcd {
+    public lcd E;
+    public View F;
+    public int G;
+    public int H;
+    public boolean I;
+    public final qb4 a;
+    public final inc b = new inc(0.0f);
+    public final jnc c = new jnc();
+    public final jnc d = new jnc();
+    public final qo e = new qo(new int[]{rv7.C});
+    public final on4 f;
+    public final Runnable h;
+    public boolean n;
+    public ndd r;
+    public byte s;
+    public int w;
+    public int x;
+    public final udd y;
 
-    public vdd(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new oy7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
-    }
-
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
+    public vdd(Runnable runnable) {
+        q3d q3dVar = new q3d(this, (byte) 2);
+        ?? obj = new Object();
+        obj.c = e46.a;
+        obj.d = new wb5(obj, (byte) 27);
+        obj.b = q3dVar;
+        Typeface typeface = bm.a;
+        float f = 1.0f;
+        try {
+            f = Settings.Global.getFloat(a.b.getContentResolver(), "animator_duration_scale", 1.0f);
+        } catch (Exception unused) {
         }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            tdd tddVar = this.e;
-            if (tddVar != null && tddVar.isBinderAlive()) {
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-                }
-                this.e.a((udd) this.d.poll());
-            } else {
-                c();
-                return;
-            }
-        }
-    }
-
-    public final synchronized Task b(Intent intent) {
-        udd uddVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        uddVar = new udd(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        uddVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new v2c(scheduledThreadPoolExecutor.schedule(new q2d(uddVar, (byte) 15), 20L, TimeUnit.SECONDS), (byte) 27));
-        this.d.add(uddVar);
-        a();
-        return uddVar.b.getTask();
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vdd.c():void");
+        obj.a = f * 250.0f * 1.1f;
+        this.f = obj;
+        this.s = (byte) 1;
+        this.y = new udd(this, (byte) 0);
+        this.h = runnable;
+        this.a = new qb4(0, new qgc(this, runnable, (byte) 6), kb.w, 250L);
     }
 
     @Override
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+    public final void Q() {
+        View view = this.F;
+        if (view != null) {
+            view.postOnAnimation(new udd(this, (byte) 1));
         }
-        this.f = false;
-        if (!(iBinder instanceof tdd)) {
-            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-            ArrayDeque arrayDeque = this.d;
-            while (!arrayDeque.isEmpty()) {
-                ((udd) arrayDeque.poll()).b.trySetResult(null);
-            }
+    }
+
+    @Override
+    public final View S() {
+        return this.F;
+    }
+
+    public final void a() {
+        boolean z = this.a.h;
+        boolean z2 = this.n;
+        qo qoVar = this.e;
+        if (!z2 && z) {
+            this.n = true;
+            qoVar.d();
+        }
+        if (this.n && !z) {
+            this.n = false;
+            qoVar.e();
+        }
+    }
+
+    public final float c() {
+        lcd lcdVar = this.E;
+        jnc jncVar = this.d;
+        if (lcdVar != null && this.H > 0) {
+            return Math.max(this.G, jncVar.d.a);
+        }
+        return jncVar.d.a;
+    }
+
+    public final float d() {
+        lcd lcdVar = this.E;
+        jnc jncVar = this.c;
+        if (lcdVar != null && this.H > 0) {
+            return Math.max(this.G, jncVar.d.a);
+        }
+        return jncVar.d.a;
+    }
+
+    public final int e() {
+        if (this.E != null && this.H > 0) {
+            return Math.max(this.G, Math.max(f(527).d, this.w));
+        }
+        return Math.max(f(527).d, this.w);
+    }
+
+    public final uw5 f(int i) {
+        ndd nddVar = this.r;
+        if (nddVar != null) {
+            return nddVar.a.f(i);
+        }
+        return uw5.e;
+    }
+
+    public final void g(int i) {
+        if (this.w == i && this.s == 0) {
             return;
         }
-        this.e = (tdd) iBinder;
+        bm.r(this.y);
+        this.x = Math.max(this.w, i);
+        this.w = i;
+        this.s = (byte) 0;
+        j(this.r);
+    }
+
+    public final void h(int i) {
+        if (i > 0) {
+            g(i + bm.n);
+        } else {
+            i(true);
+        }
+    }
+
+    public final void i(boolean z) {
+        byte b;
+        if (this.w != 0) {
+            udd uddVar = this.y;
+            bm.r(uddVar);
+            if (z) {
+                b = 3;
+            } else {
+                b = 2;
+            }
+            this.s = b;
+            j(this.r);
+            if (z) {
+                bm.g3(uddVar, 1000L);
+            }
+        }
+    }
+
+    public final void j(ndd nddVar) {
+        boolean z;
+        if (this.r != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        k(nddVar, z);
+    }
+
+    public final void k(ndd nddVar, boolean z) {
+        uw5 uw5Var;
+        uw5 uw5Var2;
+        boolean z2;
+        e46 e46Var;
+        float f;
+        int i;
+        qb4 qb4Var;
+        float f2;
+        ndd b = b(nddVar);
+        this.r = b;
+        if (b != null) {
+            kdd kddVar = b.a;
+            uw5Var = uw5.a(kddVar.f(647), kddVar.g(647));
+            uw5Var2 = kddVar.f(8);
+        } else {
+            uw5Var = uw5.e;
+            uw5Var2 = uw5Var;
+        }
+        on4 on4Var = this.f;
+        e46 e46Var2 = (e46) on4Var.c;
+        if (uw5Var2.d > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z) {
+            if (z2) {
+                e46Var = e46.d;
+            } else {
+                e46Var = e46.a;
+            }
+        } else if (z2) {
+            e46Var = e46.c;
+        } else {
+            e46Var = e46.b;
+        }
+        if (e46Var2 != e46Var) {
+            on4Var.a(e46Var, false);
+        }
+        byte b2 = this.s;
+        if (b2 == 2) {
+            this.w = 0;
+        }
+        if (b2 == 3 && uw5Var2.d > 0) {
+            this.w = 0;
+        }
+        uw5 a = uw5.a(uw5Var2, uw5.b(0, 0, 0, this.w));
+        int i2 = a.c;
+        int i3 = a.b;
+        int i4 = a.a;
+        int i5 = a.d;
+        uw5 a2 = uw5.a(uw5Var, a);
+        int i6 = a2.d;
+        int i7 = a2.c;
+        int i8 = a2.b;
+        int i9 = a2.a;
+        Runnable runnable = this.h;
+        qb4 qb4Var2 = this.a;
+        jnc jncVar = this.d;
+        jnc jncVar2 = this.c;
+        inc incVar = this.b;
+        if (z) {
+            if (i5 > 0) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            if (!incVar.b(f)) {
+                qb4Var = qb4Var2;
+                i = i7;
+                if (!jncVar2.b(i9, i8, i7, i6) && !jncVar.b(i4, i3, i2, i5)) {
+                    if (e46Var2 != e46Var) {
+                        runnable.run();
+                    }
+                }
+            } else {
+                i = i7;
+                qb4Var = qb4Var2;
+            }
+            qb4Var.b();
+            incVar.c(false);
+            jncVar2.c(false);
+            jncVar.c(false);
+            if (i5 > 0) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            incVar.c = f2;
+            jncVar2.e(i9, i8, i, i6);
+            jncVar.e(i4, i3, i2, i5);
+            qb4 qb4Var3 = qb4Var;
+            qb4Var3.c(0.0f);
+            qb4Var3.a(1.0f);
+        } else {
+            float f3 = 0.0f;
+            qb4Var2.b();
+            if (i5 > 0) {
+                f3 = 1.0f;
+            }
+            incVar.d(f3);
+            jncVar2.d(i9, i8, i7, i6);
+            jncVar.d(i4, i3, i2, i5);
+            runnable.run();
+        }
         a();
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+    public final void p(ndd nddVar) {
+        int i;
+        ndd b = b(nddVar);
+        if (b != null) {
+            i = b.a.f(8).d;
+        } else {
+            i = 0;
         }
-        a();
+        this.G = i;
+        this.h.run();
+    }
+
+    @Override
+    public final void x() {
+        this.H++;
+    }
+
+    public ndd b(ndd nddVar) {
+        return nddVar;
     }
 }

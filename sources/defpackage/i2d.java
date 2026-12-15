@@ -1,37 +1,24 @@
 package defpackage;
-
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class i2d implements Runnable {
+public final class i2d implements qv3 {
     public final byte a;
-    public final WalletEngine2 b;
-    public final byte[] c;
-    public final bb5 d;
-    public final String e;
-    public final jmc f;
+    public final o2d b;
 
-    public i2d(WalletEngine2 walletEngine2, byte[] bArr, bb5 bb5Var, String str, jmc jmcVar, byte b) {
+    public i2d(o2d o2dVar, byte b) {
         this.a = b;
-        this.b = walletEngine2;
-        this.c = bArr;
-        this.d = bb5Var;
-        this.e = str;
-        this.f = jmcVar;
+        this.b = o2dVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(mza mzaVar, float f, float f2) {
         byte b = this.a;
-        jmc jmcVar = this.f;
-        String str = this.e;
-        bb5 bb5Var = this.d;
-        byte[] bArr = this.c;
-        WalletEngine2 walletEngine2 = this.b;
+        o2d o2dVar = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$signMessage$14(bArr, bb5Var, str, jmcVar);
+                o2dVar.c.setScaleX(f);
+                o2dVar.c.setScaleY(f);
                 return;
             default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, bb5Var, str, jmcVar);
+                o2dVar.Q = f2;
                 return;
         }
     }

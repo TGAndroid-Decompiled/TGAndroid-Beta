@@ -1,121 +1,54 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class lwf extends bkc {
-    public final byte b;
+import java.util.Iterator;
+import java.util.Map;
+public final class lwf extends jsf {
+    public final transient ymd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public lwf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public lwf(ymd ymdVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = ymdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
+        return false;
     }
 
     @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    public final int h(Object[] objArr) {
+        vmf vmfVar = this.f;
+        if (vmfVar == null) {
+            vmfVar = new zvf(this);
+            this.f = vmfVar;
         }
+        return vmfVar.h(objArr);
     }
 
     @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (mwf.g) {
-                    mwf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    mwf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (mwf.g) {
-                    mwf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    mwf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
+    public final Iterator iterator() {
+        vmf vmfVar = this.f;
+        if (vmfVar == null) {
+            vmfVar = new zvf(this);
+            this.f = vmfVar;
         }
+        return vmfVar.listIterator(0);
     }
 
     @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (mwf.g) {
-                    mwf.c(obj, j, b);
-                    return;
-                } else {
-                    mwf.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (mwf.g) {
-                    mwf.c(obj, j, b);
-                    return;
-                } else {
-                    mwf.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (mwf.g) {
-                    return mwf.j(obj, j);
-                }
-                return mwf.k(obj, j);
-            default:
-                if (mwf.g) {
-                    return mwf.j(obj, j);
-                }
-                return mwf.k(obj, j);
-        }
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

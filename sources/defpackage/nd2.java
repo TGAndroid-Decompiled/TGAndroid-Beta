@@ -1,5 +1,5 @@
 package defpackage;
-public final class nd2 extends m7a {
+public final class nd2 extends p7a {
     public final yd2 H;
 
     public nd2(yd2 yd2Var, yd2 yd2Var2) {
@@ -8,7 +8,7 @@ public final class nd2 extends m7a {
     }
 
     @Override
-    public final void d(dic dicVar) {
-        this.H.u3(dicVar);
+    public final void d(kic kicVar) {
+        this.H.v3(kicVar);
     }
 }

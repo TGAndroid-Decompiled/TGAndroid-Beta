@@ -1,10 +1,15 @@
 package defpackage;
-public final class czd {
-    public static final czd c = new Object();
-    public volatile Thread a;
-    public volatile czd b;
+public final class czd extends Throwable {
+    public final byte a;
 
-    public czd() {
-        izd.h.d(this, Thread.currentThread());
+    public czd(String str, byte b) {
+        super(str);
+        this.a = b;
+    }
+
+    @Override
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

@@ -7,12 +7,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class pa2 extends jaa {
+public final class pa2 extends maa {
     public boolean f2;
     public final ra2 g2;
 
-    public pa2(ra2 ra2Var, ra2 ra2Var2, Activity activity, rxb rxbVar, int i) {
-        super(ra2Var2, activity, false, null, 6, false, rxbVar, 16, i);
+    public pa2(ra2 ra2Var, ra2 ra2Var2, Activity activity, yxb yxbVar, int i) {
+        super(ra2Var2, activity, false, null, 6, false, yxbVar, 16, i);
         this.g2 = ra2Var;
         this.f2 = true;
         setDrawBackground(false);
@@ -32,15 +32,15 @@ public final class pa2 extends jaa {
             ra2Var.b.x(l, true);
             ra2Var.f0(false);
         } else if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
-            m41.b0(ra2Var).t(fi6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
+            m41.b0(ra2Var).t(hi6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
         } else {
             try {
                 int editTextSelectionEnd = ra2Var.h.getEditTextSelectionEnd();
                 SpannableString spannableString = new SpannableString("b");
-                bn e = xd9.e(document, l, ra2Var.h.getFontMetricsInt());
+                bn e = ae9.e(document, l, ra2Var.h.getFontMetricsInt());
                 e.cacheType = qm.f();
                 e.setAdded();
-                arrayList.add(c4f.b(editTextSelectionEnd, 0, arrayList.size()), l);
+                arrayList.add(m4f.b(editTextSelectionEnd, 0, arrayList.size()), l);
                 linkedHashMap.put(l, e);
                 spannableString.setSpan(e, 0, spannableString.length(), 33);
                 ra2Var.h.getText().insert(editTextSelectionEnd, spannableString);
@@ -49,7 +49,7 @@ public final class pa2 extends jaa {
                 ra2Var.f0(true);
                 ra2Var.d0(e);
             } catch (Exception e2) {
-                zf4.g(e2, true);
+                bg4.g(e2, true);
             }
         }
     }

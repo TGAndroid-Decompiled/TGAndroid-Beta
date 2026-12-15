@@ -1,3 +1,5 @@
 package defpackage;
-public final class oqd extends ym9 {
+public abstract class oqd {
+    public static final nn7 a = new nn7(null, null, null);
+    public static nn7 b;
 }

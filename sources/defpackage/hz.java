@@ -33,7 +33,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.a;
 public abstract class hz extends Dialog {
     public static final DecelerateInterpolator q0 = new DecelerateInterpolator(1.5f);
-    public static final sb4 r0 = new sb4((byte) 0);
+    public static final ub4 r0 = new ub4((byte) 0);
     public byte E;
     public Interpolator F;
     public boolean G;
@@ -48,7 +48,7 @@ public abstract class hz extends Dialog {
     public boolean P;
     public int Q;
     public DialogInterface.OnDismissListener R;
-    public dnc S;
+    public knc S;
     public gz T;
     public boolean U;
     public final yy V;
@@ -56,7 +56,7 @@ public abstract class hz extends Dialog {
     public float X;
     public float Y;
     public TimeAnimator Z;
-    public final rxb a;
+    public final yxb a;
     public float a0;
     public final ez b;
     public int b0;
@@ -64,7 +64,7 @@ public abstract class hz extends Dialog {
     public int c0;
     public k22 d;
     public boolean d0;
-    public final j45 e;
+    public final l45 e;
     public final yy e0;
     public final ba f;
     public boolean f0;
@@ -86,9 +86,9 @@ public abstract class hz extends Dialog {
     public b32 x;
     public AnimatorSet y;
 
-    public hz(Context context, rxb rxbVar) {
+    public hz(Context context, yxb yxbVar) {
         super(context, 2131755352);
-        this.e = new j45();
+        this.e = new l45();
         ba baVar = new ba(new yy(this, (byte) 0));
         this.f = baVar;
         this.h = true;
@@ -106,7 +106,7 @@ public abstract class hz extends Dialog {
         this.j0 = new Rect();
         this.n0 = -1;
         this.p0 = new int[2];
-        this.a = rxbVar;
+        this.a = yxbVar;
         Window window = getWindow();
         bm.T(window);
         int i = Build.VERSION.SDK_INT;
@@ -118,7 +118,7 @@ public abstract class hz extends Dialog {
         Rect rect = new Rect();
         Drawable e = o40.e(context, 2131232755);
         this.r = e;
-        e.setColorFilter(new PorterDuffColorFilter(vxb.u0(vxb.b5, rxbVar), PorterDuff.Mode.MULTIPLY));
+        e.setColorFilter(new PorterDuffColorFilter(cyb.u0(cyb.b5, yxbVar), PorterDuff.Mode.MULTIPLY));
         e.getPadding(rect);
         this.w = rect.left;
         this.s = rect.top;
@@ -134,8 +134,8 @@ public abstract class hz extends Dialog {
         }
         baVar.setAlpha(0);
         m0 m0Var = new m0(this, (byte) 22);
-        WeakHashMap weakHashMap = jrc.a;
-        brc.i(ezVar, m0Var);
+        WeakHashMap weakHashMap = rrc.a;
+        jrc.i(ezVar, m0Var);
         az azVar = new az(this, ezVar);
         this.I = azVar;
         zyVar.E = azVar;
@@ -150,7 +150,7 @@ public abstract class hz extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            zf4.g(e, false);
+            bg4.g(e, false);
         }
     }
 
@@ -248,13 +248,13 @@ public abstract class hz extends Dialog {
 
     public abstract ArrayList h();
 
-    public final boolean i(edd eddVar) {
+    public final boolean i(ndd nddVar) {
         if (this.L) {
             if (Build.VERSION.SDK_INT < 30) {
-                bdd bddVar = eddVar.a;
-                int i = bddVar.f(8).d;
-                sw5 g = bddVar.g(2);
-                sw5 f = bddVar.f(519);
+                kdd kddVar = nddVar.a;
+                int i = kddVar.f(8).d;
+                uw5 g = kddVar.g(2);
+                uw5 f = kddVar.f(519);
                 if (i <= Math.max(Math.max(g.a, g.c), Math.max(g.d, Math.max(f.d, Math.max(f.a, f.c))))) {
                     return false;
                 }
@@ -281,7 +281,7 @@ public abstract class hz extends Dialog {
                     inputMethodManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
                 }
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
     }
@@ -353,11 +353,11 @@ public abstract class hz extends Dialog {
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
         ez ezVar = this.b;
         setContentView(ezVar, layoutParams);
-        if (vxb.v0(null, vxb.m8, true) == -1) {
+        if (cyb.v0(null, cyb.m8, true) == -1) {
             ezVar.setSystemUiVisibility(ezVar.getSystemUiVisibility() | 8192);
         }
         this.d.setVisibility(4);
-        ezVar.addView(this.d, 0, x2f.e(-1, -2, 80));
+        ezVar.addView(this.d, 0, h3f.e(-1, -2, 80));
         View view = this.c;
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
@@ -485,7 +485,7 @@ public abstract class hz extends Dialog {
         }
     }
 
-    public final void u(boolean z, boolean z2) {
+    public final void v(boolean z, boolean z2) {
         boolean z3;
         boolean z4;
         boolean z5 = this.L;
@@ -517,7 +517,7 @@ public abstract class hz extends Dialog {
         }
     }
 
-    public final void v(View view) {
+    public final void w(View view) {
         if (view == null) {
             return;
         }
@@ -617,7 +617,7 @@ public abstract class hz extends Dialog {
                 float f8 = this.c;
                 float min = Math.min(f8, Math.min((float) j6, this.d) + f7);
                 fArr2[0] = min;
-                hzVar.Y = this.g.getInterpolation(c4f.a((((min / f8) * ((float) (j7 + j8))) - ((float) j7)) / ((float) j8), 0.0f, 1.0f));
+                hzVar.Y = this.g.getInterpolation(m4f.a((((min / f8) * ((float) (j7 + j8))) - ((float) j7)) / ((float) j8), 0.0f, 1.0f));
                 if (fArr2[0] >= f8) {
                     hzVar.Z = null;
                     hzVar.W = false;

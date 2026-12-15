@@ -25,7 +25,7 @@ public final class fn2 extends hn2 {
             byte[] bArr = this.c;
             return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
         }
-        throw jy5.e();
+        throw ly5.e();
     }
 
     public final int B() {
@@ -48,10 +48,10 @@ public final class fn2 extends hn2 {
                     return j;
                 }
             } else {
-                throw jy5.e();
+                throw ly5.e();
             }
         }
-        throw jy5.c();
+        throw ly5.c();
     }
 
     public final void E() {
@@ -76,9 +76,9 @@ public final class fn2 extends hn2 {
                 this.f = i3 + i;
                 return;
             }
-            throw jy5.e();
+            throw ly5.e();
         }
-        throw jy5.d();
+        throw ly5.d();
     }
 
     @Override
@@ -119,11 +119,11 @@ public final class fn2 extends hn2 {
                     E();
                     return i2;
                 }
-                throw jy5.e();
+                throw ly5.e();
             }
             throw new IOException("Failed to parse the message.");
         }
-        throw jy5.d();
+        throw ly5.d();
     }
 
     @Override
@@ -159,12 +159,12 @@ public final class fn2 extends hn2 {
                 this.f = i5;
                 bArr = Arrays.copyOfRange(bArr2, i4, i5);
             } else {
-                throw jy5.e();
+                throw ly5.e();
             }
         } else if (B == 0) {
-            bArr = wx5.b;
+            bArr = yx5.b;
         } else {
-            throw jy5.d();
+            throw ly5.d();
         }
         z61 z61Var = z61.c;
         return new z61(bArr);
@@ -234,7 +234,7 @@ public final class fn2 extends hn2 {
             int i = this.d;
             int i2 = this.f;
             if (B <= i - i2) {
-                String str = new String(this.c, i2, B, wx5.a);
+                String str = new String(this.c, i2, B, yx5.a);
                 this.f += B;
                 return str;
             }
@@ -243,9 +243,9 @@ public final class fn2 extends hn2 {
             return "";
         }
         if (B < 0) {
-            throw jy5.d();
+            throw ly5.d();
         }
-        throw jy5.e();
+        throw ly5.e();
     }
 
     @Override
@@ -255,7 +255,7 @@ public final class fn2 extends hn2 {
             int i = this.d;
             int i2 = this.f;
             if (B <= i - i2) {
-                String a = fmc.a.a(i2, B, this.c);
+                String a = mmc.a.a(i2, B, this.c);
                 this.f += B;
                 return a;
             }
@@ -264,9 +264,9 @@ public final class fn2 extends hn2 {
             return "";
         }
         if (B <= 0) {
-            throw jy5.d();
+            throw ly5.d();
         }
-        throw jy5.e();
+        throw ly5.e();
     }
 
     @Override
@@ -308,7 +308,7 @@ public final class fn2 extends hn2 {
                             F(4);
                             return true;
                         }
-                        throw jy5.b();
+                        throw ly5.b();
                     }
                     y();
                     a(((i >>> 3) << 3) | 4);
@@ -330,7 +330,7 @@ public final class fn2 extends hn2 {
                     i3++;
                 }
             }
-            throw jy5.c();
+            throw ly5.c();
         }
         while (i3 < 10) {
             int i6 = this.f;
@@ -340,10 +340,10 @@ public final class fn2 extends hn2 {
                     i3++;
                 }
             } else {
-                throw jy5.e();
+                throw ly5.e();
             }
         }
-        throw jy5.c();
+        throw ly5.c();
         return true;
     }
 
@@ -354,6 +354,6 @@ public final class fn2 extends hn2 {
             byte[] bArr = this.c;
             return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
         }
-        throw jy5.e();
+        throw ly5.e();
     }
 }

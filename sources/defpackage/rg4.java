@@ -1,0 +1,33 @@
+package defpackage;
+
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public final class rg4 implements Runnable {
+    public final byte a;
+    public final xg4 b;
+    public final TL_ephemeral.TL_sendMessage c;
+    public final Object[] d;
+
+    public rg4(xg4 xg4Var, TL_ephemeral.TL_sendMessage tL_sendMessage, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = xg4Var;
+        this.c = tL_sendMessage;
+        this.d = objArr;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        xg4 xg4Var = this.b;
+        switch (b) {
+            case 0:
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                xg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (cga) objArr[4], booleanValue);
+                return;
+            default:
+                xg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (cga) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
+        }
+    }
+}

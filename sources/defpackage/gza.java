@@ -1,28 +1,70 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class gza implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+public final class gza extends GestureDetector.SimpleOnGestureListener {
+    public final View a;
+    public final ArrayList b;
+    public final hza c;
+    public final xl0 d;
 
-    public gza(p4b p4bVar, Runnable runnable, u11 u11Var, TwoStepVerificationActivity twoStepVerificationActivity) {
-        this.a = (byte) 5;
-        this.b = runnable;
-        this.c = u11Var;
-        this.d = twoStepVerificationActivity;
+    public gza(xl0 xl0Var, View view, ArrayList arrayList, hza hzaVar) {
+        this.d = xl0Var;
+        this.a = view;
+        this.b = arrayList;
+        this.c = hzaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gza.run():void");
+    public final boolean onDown(MotionEvent motionEvent) {
+        View view = this.a;
+        int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+        int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
+        int paddingTop = scrollY - view.getPaddingTop();
+        xl0 xl0Var = this.d;
+        int i = x - xl0Var.b;
+        int i2 = paddingTop - xl0Var.c;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            if (((cza) obj).getBounds().contains(i, i2)) {
+                xl0Var.a = true;
+                return true;
+            }
+        }
+        return false;
     }
 
-    public gza(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        xl0 xl0Var = this.d;
+        if (xl0Var.a) {
+            View view = this.a;
+            view.playSoundEffect(0);
+            xl0Var.a = false;
+            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+            int x = ((int) motionEvent.getX()) - view.getPaddingLeft();
+            int paddingTop = scrollY - view.getPaddingTop();
+            int i = x - xl0Var.b;
+            int i2 = paddingTop - xl0Var.c;
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                cza czaVar = (cza) obj;
+                if (czaVar.getBounds().contains(i, i2)) {
+                    this.c.e(czaVar, i, i2);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

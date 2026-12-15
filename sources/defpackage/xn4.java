@@ -1,23 +1,34 @@
 package defpackage;
 
-import java.util.List;
-public final class xn4 extends fi0 {
-    @Override
-    public final int d() {
-        return 0;
+import android.content.Context;
+import android.view.View;
+public final class xn4 extends View {
+    public final byte a;
+    public final byte b;
+
+    public xn4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = i;
+                super(context);
+                return;
+            default:
+                this.b = i;
+                return;
+        }
     }
 
     @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
-    }
-
-    @Override
-    public final void b(long j, long j2, long j3, List list, ws6[] ws6VarArr) {
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(this.b), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(this.b), 1073741824));
+                return;
+        }
     }
 }

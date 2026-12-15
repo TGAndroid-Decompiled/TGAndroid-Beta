@@ -1,45 +1,39 @@
 package defpackage;
-public enum i5c extends t6c {
+public enum i5c extends a7c {
     public i5c() {
-        super("AttributeValue_doubleQuoted", 37);
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        String g = ul1Var.g(t6c.G0);
-        int length = g.length();
-        x3c x3cVar = d4cVar.i;
-        if (length > 0) {
-            x3cVar.w(g);
-        } else {
-            x3cVar.j = true;
-        }
+    public final void c(k4c k4cVar, ul1 ul1Var) {
         char d = ul1Var.d();
+        f5c f5cVar = a7c.S;
         if (d != 0) {
-            if (d != '\"') {
-                if (d != '&') {
-                    if (d != 65535) {
-                        d4cVar.i.v(d);
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        if (d != 65535) {
+                            k4cVar.f(d);
+                            k4cVar.c = f5cVar;
+                            return;
+                        }
+                        k4cVar.l(this);
+                        k4cVar.c = a7c.a;
                         return;
                     }
-                    d4cVar.l(this);
-                    d4cVar.c = t6c.a;
+                    k4cVar.f(d);
+                    k4cVar.c = a7c.f;
                     return;
                 }
-                int[] c = d4cVar.c('\"', true);
-                x3c x3cVar2 = d4cVar.i;
-                if (c != null) {
-                    x3cVar2.x(c);
-                    return;
-                } else {
-                    x3cVar2.v('&');
-                    return;
-                }
+                k4cVar.f(d);
+                k4cVar.c = a7c.V;
+                return;
             }
-            d4cVar.c = t6c.e0;
+            k4cVar.f(d);
             return;
         }
-        d4cVar.m(this);
-        d4cVar.i.v((char) 65533);
+        k4cVar.m(this);
+        k4cVar.f((char) 65533);
+        k4cVar.c = f5cVar;
     }
 }

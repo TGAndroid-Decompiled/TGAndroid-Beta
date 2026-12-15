@@ -3,9 +3,8 @@ public final class nq4 extends rz2 {
     public Object a;
     public int b;
     public final oq4 c;
-    public oq4 d;
-    public iq4 e;
-    public a1a f;
+    public Object d;
+    public kq4 e;
 
     public nq4(oq4 oq4Var, qz2 qz2Var) {
         super(qz2Var);

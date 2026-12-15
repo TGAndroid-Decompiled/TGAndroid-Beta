@@ -14,11 +14,11 @@ public final class nj1 implements Runnable {
     public final TLRPC.PhotoSize f;
     public final double h;
     public final String n;
-    public final fu5 r;
+    public final hu5 r;
 
     public nj1(e eVar, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, String str, double d, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, byte b) {
         this.a = b;
-        this.r = (fu5) eVar;
+        this.r = (hu5) eVar;
         this.c = inputFile;
         this.d = inputFile2;
         this.e = videoSize;
@@ -39,15 +39,15 @@ public final class nj1 implements Runnable {
         TLRPC.InputFile inputFile2 = this.c;
         TLRPC.PhotoSize photoSize = this.f;
         TLRPC.PhotoSize photoSize2 = this.b;
-        fu5 fu5Var = this.r;
+        hu5 hu5Var = this.r;
         switch (b) {
             case 0:
-                sj1 sj1Var = (sj1) fu5Var;
+                sj1 sj1Var = (sj1) hu5Var;
                 if (inputFile2 == null && inputFile == null) {
                     TLRPC.FileLocation fileLocation = photoSize2.location;
                     sj1Var.y = fileLocation;
                     sj1Var.E = photoSize.location;
-                    sj1Var.e.n(qt5.e(fileLocation), "50_50", sj1Var.s, null);
+                    sj1Var.e.n(st5.e(fileLocation), "50_50", sj1Var.s, null);
                     sj1Var.j0(true, false);
                     return;
                 }
@@ -63,7 +63,7 @@ public final class nj1 implements Runnable {
                             deVar.dismiss();
                             sj1Var.v0 = null;
                         } catch (Exception e) {
-                            zf4.g(e, true);
+                            bg4.g(e, true);
                         }
                     }
                     sj1Var.m0(false);
@@ -74,7 +74,7 @@ public final class nj1 implements Runnable {
                 sj1Var.h.setImageDrawable(null);
                 return;
             case 1:
-                fb2 fb2Var = (fb2) fu5Var;
+                fb2 fb2Var = (fb2) hu5Var;
                 TLRPC.FileLocation fileLocation2 = photoSize2.location;
                 fb2Var.v0 = fileLocation2;
                 TLRPC.InputFile inputFile3 = this.c;
@@ -82,16 +82,16 @@ public final class nj1 implements Runnable {
                 TLRPC.VideoSize videoSize2 = this.e;
                 if (inputFile3 == null && inputFile4 == null && videoSize2 == null) {
                     vc0 vc0Var = fb2Var.e;
-                    qt5 e2 = qt5.e(fileLocation2);
+                    st5 e2 = st5.e(fileLocation2);
                     ad0 ad0Var = fb2Var.r;
                     Object obj = fb2Var.D0;
                     if (obj == null) {
                         obj = fb2Var.x0;
                     }
                     vc0Var.n(e2, "50_50", ad0Var, obj);
-                    fb2Var.c0.o(2131232057, fi6.M0(2131752172, "ChatSetNewPhoto"), true);
+                    fb2Var.c0.o(2131232057, hi6.M0(2131752172, "ChatSetNewPhoto"), true);
                     if (fb2Var.S0 == null) {
-                        fb2Var.S0 = new ab9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
+                        fb2Var.S0 = new db9(2131623965, bm.M(50.0f), bm.M(50.0f), false, null);
                     }
                     fb2Var.c0.e.setTranslationX(-bm.M(8.0f));
                     fb2Var.c0.e.setAnimation(fb2Var.S0);
@@ -146,7 +146,7 @@ public final class nj1 implements Runnable {
                             fb2Var.b = null;
                         }
                     } catch (Exception e3) {
-                        zf4.g(e3, true);
+                        bg4.g(e3, true);
                     }
                     fb2Var.O0 = false;
                     fb2Var.a.performClick();
@@ -154,14 +154,14 @@ public final class nj1 implements Runnable {
                 fb2Var.t0(false, true);
                 return;
             case 2:
-                iq2 iq2Var = (iq2) fu5Var;
+                iq2 iq2Var = (iq2) hu5Var;
                 TLRPC.FileLocation fileLocation3 = photoSize2.location;
                 iq2Var.H = fileLocation3;
                 TLRPC.InputFile inputFile5 = this.c;
                 TLRPC.InputFile inputFile6 = this.d;
                 TLRPC.VideoSize videoSize3 = this.e;
                 if (inputFile5 == null && inputFile6 == null && videoSize3 == null) {
-                    iq2Var.x.n(qt5.e(fileLocation3), "50_50", iq2Var.F, iq2Var.J);
+                    iq2Var.x.n(st5.e(fileLocation3), "50_50", iq2Var.F, iq2Var.J);
                     iq2Var.g0(true, false);
                 } else {
                     iq2Var.getMessagesController().z(iq2Var.c, null, inputFile5, inputFile6, videoSize3, this.h, this.n, photoSize2.location, photoSize.location, null);
@@ -170,21 +170,21 @@ public final class nj1 implements Runnable {
                 iq2Var.e.h3.O(true);
                 return;
             case 3:
-                df5 df5Var = (df5) fu5Var;
-                long j2 = df5Var.e;
-                sf5 sf5Var = df5Var.f;
-                k5 k5Var = sf5Var.j1;
+                ff5 ff5Var = (ff5) hu5Var;
+                long j2 = ff5Var.e;
+                uf5 uf5Var = ff5Var.f;
+                k5 k5Var = uf5Var.j1;
                 TLRPC.InputFile inputFile7 = this.c;
                 TLRPC.InputFile inputFile8 = this.d;
                 TLRPC.VideoSize videoSize4 = this.e;
                 if (inputFile7 == null && inputFile8 == null && videoSize4 == null) {
-                    df5Var.c = photoSize2.location;
+                    ff5Var.c = photoSize2.location;
                     TLRPC.FileLocation fileLocation4 = photoSize.location;
-                    df5Var.b = fileLocation4;
-                    qt5 e4 = qt5.e(fileLocation4);
-                    df5Var.d = e4;
-                    sf5Var.h1.A(e4, qt5.e(df5Var.c));
-                    bm.Y3(sf5Var.F1);
+                    ff5Var.b = fileLocation4;
+                    st5 e4 = st5.e(fileLocation4);
+                    ff5Var.d = e4;
+                    uf5Var.h1.A(e4, st5.e(ff5Var.c));
+                    bm.Y3(uf5Var.F1);
                     return;
                 }
                 int i3 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
@@ -206,38 +206,38 @@ public final class nj1 implements Runnable {
                         tL_photos_uploadProfilePhoto2.video_emoji_markup = videoSize4;
                         tL_photos_uploadProfilePhoto2.flags |= 16;
                     }
-                    ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_photos_uploadProfilePhoto2, new lz3(df5Var, str2, (byte) 9));
+                    ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_photos_uploadProfilePhoto2, new nz3(ff5Var, str2, (byte) 9));
                     return;
                 }
-                ij7.s1(k5Var.a).z(-j2, null, inputFile7, inputFile8, videoSize4, d3, str2, photoSize2.location, photoSize.location, new ub5(df5Var, (byte) 2));
+                lj7.s1(k5Var.a).z(-j2, null, inputFile7, inputFile8, videoSize4, d3, str2, photoSize2.location, photoSize.location, new wb5(ff5Var, (byte) 2));
                 return;
             case 4:
-                ej5 ej5Var = (ej5) fu5Var;
+                gj5 gj5Var = (gj5) hu5Var;
                 if (inputFile2 == null && inputFile == null && videoSize == null) {
                     TLRPC.FileLocation fileLocation5 = photoSize2.location;
-                    ej5Var.x = fileLocation5;
-                    ej5Var.y = photoSize.location;
-                    ej5Var.d.n(qt5.e(fileLocation5), "50_50", ej5Var.r, null);
-                    ej5Var.f0(true, false);
+                    gj5Var.x = fileLocation5;
+                    gj5Var.y = photoSize.location;
+                    gj5Var.d.n(st5.e(fileLocation5), "50_50", gj5Var.r, null);
+                    gj5Var.f0(true, false);
                     return;
                 }
-                ej5Var.E = inputFile2;
-                ej5Var.F = inputFile;
-                ej5Var.G = videoSize;
-                ej5Var.H = str;
-                ej5Var.I = d;
-                if (ej5Var.K) {
-                    ej5Var.getMessagesController().S(ej5Var.c.getText().toString(), ej5Var.J, null, ej5Var.O, ej5Var.R, ej5Var.T, ej5Var.S, ej5Var.V, ej5Var);
+                gj5Var.E = inputFile2;
+                gj5Var.F = inputFile;
+                gj5Var.G = videoSize;
+                gj5Var.H = str;
+                gj5Var.I = d;
+                if (gj5Var.K) {
+                    gj5Var.getMessagesController().S(gj5Var.c.getText().toString(), gj5Var.J, null, gj5Var.O, gj5Var.R, gj5Var.T, gj5Var.S, gj5Var.V, gj5Var);
                 }
-                ej5Var.f0(false, true);
-                ej5Var.f.setImageDrawable(null);
+                gj5Var.f0(false, true);
+                gj5Var.f.setImageDrawable(null);
                 return;
             case 5:
                 RectF rectF = ProfileActivity.s7;
-                ((ProfileActivity) fu5Var).N2(this.c, this.d, this.e, this.b, this.f, this.h, this.n);
+                ((ProfileActivity) hu5Var).N2(this.c, this.d, this.e, this.b, this.f, this.h, this.n);
                 return;
             default:
-                ((wka) fu5Var).g0(this.c, this.d, this.e, this.b, this.f, this.h, this.n);
+                ((zka) hu5Var).g0(this.c, this.d, this.e, this.b, this.f, this.h, this.n);
                 return;
         }
     }
@@ -254,9 +254,9 @@ public final class nj1 implements Runnable {
         this.f = photoSize2;
     }
 
-    public nj1(df5 df5Var, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2) {
+    public nj1(ff5 ff5Var, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2) {
         this.a = (byte) 3;
-        this.r = df5Var;
+        this.r = ff5Var;
         this.c = inputFile;
         this.d = inputFile2;
         this.e = videoSize;
@@ -280,7 +280,7 @@ public final class nj1 implements Runnable {
 
     public nj1(e eVar, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, double d, String str, byte b) {
         this.a = b;
-        this.r = (fu5) eVar;
+        this.r = (hu5) eVar;
         this.c = inputFile;
         this.d = inputFile2;
         this.e = videoSize;

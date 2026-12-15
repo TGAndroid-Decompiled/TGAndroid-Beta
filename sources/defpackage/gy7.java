@@ -1,24 +1,48 @@
 package defpackage;
-public final class gy7 extends n7a {
-    public final ly7 d;
 
-    public gy7(ly7 ly7Var) {
-        this.d = ly7Var;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class gy7 extends FrameLayout {
+    public TextView a;
+    public RadioButton b;
+    public yi2 c;
+    public boolean d;
+    public fy7 e;
 
     @Override
-    public final void c(boolean z) {
-        this.d.a(!z);
-    }
-
-    @Override
-    public final CharSequence d() {
-        ly7 ly7Var = this.d;
-        rmc rmcVar = ly7Var.v0;
-        int i = ly7Var.I;
-        if (rmcVar != null) {
-            return (CharSequence) rmcVar.a(Integer.valueOf(i));
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            float f2 = 60.0f;
+            if (hi6.a0) {
+                f = 0.0f;
+            } else {
+                f = 60.0f;
+            }
+            float M = bm.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (!hi6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(M, height, measuredWidth - bm.M(f2), getHeight() - 1, cyb.h0);
         }
-        return ly7Var.d(i);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), 1073741824));
     }
 }

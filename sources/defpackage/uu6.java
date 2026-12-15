@@ -1,64 +1,20 @@
 package defpackage;
+public final class uu6 {
+    public final String a;
+    public final pl4 b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class uu6 extends ju6 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
-
-    @Override
-    public final String a() {
-        if (this.L != null) {
-            uf4.H(wkc.t0);
-            return uf4.L(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            uf4.H(wkc.t0);
-            return uf4.L(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return pt5.w(this.C).getAbsolutePath();
-        }
-    }
-
-    public final uu6 clone() {
-        ?? obj = new Object();
-        obj.B = this.B;
-        obj.C = this.C;
-        obj.D = this.D;
-        obj.E = this.E;
-        obj.F = this.F;
-        obj.G = this.G;
-        obj.H = this.H;
-        obj.I = this.I;
-        obj.J = this.J;
-        obj.K = this.K;
-        obj.L = this.L;
-        obj.M = this.M;
-        obj.N = this.N;
-        obj.O = this.O;
-        return obj;
-    }
-
-    public final String g() {
-        if (this.L != null) {
-            uf4.H(wkc.t0);
-            return uf4.L(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            uf4.H(wkc.t0);
-            return uf4.L(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return this.C;
-        }
+    public uu6(String str, long j, long j2, long j3, pl4 pl4Var) {
+        this.b = pl4Var;
+        this.a = str;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

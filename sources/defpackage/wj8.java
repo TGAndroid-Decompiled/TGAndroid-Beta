@@ -1,23 +1,22 @@
 package defpackage;
 
 import org.telegram.ui.PhotoViewer;
-public final class wj8 implements ck5 {
-    public final PhotoViewer a;
+public final class wj8 extends d6 {
+    public final yxb a;
+    public final PhotoViewer b;
 
-    public wj8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public wj8(PhotoViewer photoViewer, yxb yxbVar) {
+        this.b = photoViewer;
+        this.a = yxbVar;
     }
 
-    public final void a(int i) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.O4 = -1;
-        tt5 tt5Var = photoViewer.i5;
-        if (tt5Var != null) {
-            tt5Var.a();
-            photoViewer.i5 = null;
-        }
-        photoViewer.k5 = true;
-        photoViewer.K1(i);
-        photoViewer.k5 = false;
+    @Override
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wj8.a():boolean");
+    }
+
+    @Override
+    public final void b(int r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wj8.b(int):void");
     }
 }

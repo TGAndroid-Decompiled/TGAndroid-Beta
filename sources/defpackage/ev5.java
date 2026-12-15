@@ -1,15 +1,37 @@
 package defpackage;
-public final class ev5 extends pu5 {
-    public zy7 a;
-    public boolean b;
 
-    @Override
-    public final pu5 a(Object obj) {
-        c(1, obj);
-        return this;
+import java.util.Collection;
+import java.util.Map;
+public final class ev5 extends su5 {
+    public final zu5 b;
+
+    public ev5(zu5 zu5Var) {
+        this.b = zu5Var;
     }
 
-    public final void c(int r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ev5.c(int, java.lang.Object):void");
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final bkc iterator() {
+        zu5 zu5Var = this.b;
+        zu5Var.getClass();
+        return new dv5(zu5Var);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.f;
     }
 }

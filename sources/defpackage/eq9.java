@@ -1,26 +1,26 @@
 package defpackage;
 public final class eq9 implements Runnable {
     public final byte a;
-    public final gr9 b;
-    public final int c;
-    public final int d;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public eq9(gr9 gr9Var, int i, int i2, byte b) {
+    public eq9(Object obj, Object obj2, s06 s06Var, byte b) {
         this.a = b;
-        this.b = gr9Var;
-        this.c = i;
-        this.d = i2;
+        this.b = obj;
+        this.d = obj2;
+        this.c = s06Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.b2(this.c, this.d);
-                return;
-            default:
-                this.b.n4(this.c, this.d);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eq9.run():void");
+    }
+
+    public eq9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

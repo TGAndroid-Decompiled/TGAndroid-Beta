@@ -1,61 +1,87 @@
 package defpackage;
-public final class me4 extends y1 {
-    public final le4 a;
-    public String b;
-    public final StringBuilder c;
 
-    public me4(char c, int i, int i2) {
-        ?? pp6Var = new pp6();
-        this.a = pp6Var;
-        this.c = new StringBuilder();
-        pp6Var.g = c;
-        pp6Var.h = i;
-        pp6Var.i = i2;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
+public final class me4 {
+    public final xd4 a;
+    public ge4 b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public e g;
+
+    public me4(vu3 vu3Var, xd4 xd4Var) {
+        this.a = xd4Var;
     }
 
-    @Override
-    public final void a(CharSequence charSequence) {
-        if (this.b == null) {
-            this.b = charSequence.toString();
-            return;
+    public final void a(ge4 ge4Var, boolean z, boolean z2) {
+        boolean z3;
+        b();
+        this.b = ge4Var;
+        this.c = SystemClock.uptimeMillis();
+        this.d = z;
+        if (z && z2) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        StringBuilder sb = this.c;
-        sb.append(charSequence);
-        sb.append('\n');
+        this.e = z3;
+        this.g = null;
+        this.f = true;
     }
 
-    @Override
-    public final void d() {
-        String a = r74.a(this.b.trim());
-        le4 le4Var = this.a;
-        le4Var.j = a;
-        le4Var.k = this.c.toString();
-    }
-
-    @Override
-    public final rl0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final cn2 h(js3 js3Var) {
-        int i = js3Var.e;
-        int i2 = js3Var.b;
-        String str = js3Var.a;
-        int i3 = js3Var.g;
-        le4 le4Var = this.a;
-        if (i3 < 4) {
-            char c = le4Var.g;
-            int i4 = le4Var.h;
-            int b = h6f.b(c, str, i, str.length()) - i;
-            if (b >= i4 && h6f.c(i + b, str.length(), str) == str.length()) {
-                return new cn2(-1, -1, true);
+    public final void b() {
+        Integer num;
+        ge4 ge4Var = this.b;
+        if (ge4Var != null) {
+            this.b = null;
+            if (this.e) {
+                num = Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c));
+            } else {
+                num = null;
+            }
+            String str = this.a.b;
+            if (ge4Var == de4.h) {
+                de4.h = null;
+            }
+            ge4Var.i = num;
+            if (str != null) {
+                de4.e.postRunnable(new wd4(str, ge4Var, (byte) 0));
             }
         }
-        int length = str.length();
-        for (int i5 = le4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
-            i2++;
+    }
+
+    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
+        boolean z4;
+        boolean z5 = false;
+        if (this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000) {
+            z4 = true;
+        } else {
+            z4 = false;
         }
-        return cn2.a(i2);
+        ge4 ge4Var = this.b;
+        if (ge4Var != null && (!z || z4)) {
+            this.e = true;
+        }
+        if (ge4Var != null && !z && this.g == null) {
+            this.g = eVar;
+        }
+        e eVar2 = this.g;
+        if (eVar2 != null && eVar != eVar2) {
+            z5 = true;
+        }
+        if (ge4Var != null && this.e && (z4 || (!this.d ? !((!z2 || this.f) && !z5) : !z3))) {
+            b();
+        }
+        this.f = z2;
+    }
+
+    public final void d(long j) {
+        if (this.b != null) {
+            if ((!this.d || !this.e) && j >= this.c + 1000) {
+                b();
+            }
+        }
     }
 }

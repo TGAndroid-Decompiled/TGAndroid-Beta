@@ -1,90 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.Context;
 import android.view.View;
-import android.view.accessibility.AccessibilityManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.WeakHashMap;
-public final class ha4 extends ui9 {
-    public final ia4 e;
+public final class ha4 extends fic {
+    static {
+        fic.h(new fic());
+    }
 
-    public ha4(ia4 ia4Var) {
-        super((byte) 3);
-        this.e = ia4Var;
+    public static gic i(String str, CharSequence charSequence, int i) {
+        gic M = gic.M(ha4.class);
+        M.b = false;
+        M.A = i;
+        M.m = str;
+        M.n = charSequence;
+        return M;
     }
 
     @Override
-    public final v4 H(int i) {
-        return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        ((ia4) view).a(gicVar.A, gicVar.m, gicVar.n);
     }
 
     @Override
-    public final v4 N(int i) {
-        int i2;
-        ia4 ia4Var = this.e;
-        if (i == 2) {
-            i2 = ia4Var.k;
-        } else {
-            i2 = ia4Var.l;
-        }
-        if (i2 == Integer.MIN_VALUE) {
-            return null;
-        }
-        return H(i2);
-    }
-
-    @Override
-    public final boolean Q(int i, int i2, Bundle bundle) {
-        int i3;
-        int i4;
-        ia4 ia4Var = this.e;
-        View view = ia4Var.i;
-        if (i != -1) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 64) {
-                        if (i2 != 128) {
-                            return ia4Var.k(i, i2);
-                        }
-                        if (ia4Var.k != i) {
-                            return false;
-                        }
-                        ia4Var.k = Integer.MIN_VALUE;
-                        view.invalidate();
-                        ia4Var.m(i, 65536);
-                        return true;
-                    }
-                    AccessibilityManager accessibilityManager = ia4Var.h;
-                    if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = ia4Var.k) != i) {
-                        if (i4 != Integer.MIN_VALUE) {
-                            ia4Var.k = Integer.MIN_VALUE;
-                            view.invalidate();
-                            ia4Var.m(i4, 65536);
-                        }
-                        ia4Var.k = i;
-                        view.invalidate();
-                        ia4Var.m(i, 32768);
-                        return true;
-                    }
-                } else if (ia4Var.l != i) {
-                    return false;
-                } else {
-                    ia4Var.l = Integer.MIN_VALUE;
-                    ia4Var.m(i, 8);
-                    return true;
-                }
-            } else if ((view.isFocused() || view.requestFocus()) && (i3 = ia4Var.l) != i) {
-                if (i3 != Integer.MIN_VALUE) {
-                    ia4Var.l = Integer.MIN_VALUE;
-                    ia4Var.m(i3, 8);
-                }
-                ia4Var.l = i;
-                ia4Var.m(i, 8);
-                return true;
-            }
-            return false;
-        }
-        WeakHashMap weakHashMap = jrc.a;
-        return view.performAccessibilityAction(i2, bundle);
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new ia4(0, yxbVar, context);
     }
 }

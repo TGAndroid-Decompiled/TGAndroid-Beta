@@ -1,5 +1,5 @@
 package defpackage;
-public final class bq0 extends u3e {
+public final class bq0 extends e4e {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class bq0 extends u3e {
         Object obj = this.b;
         switch (b) {
             case 0:
-                zf4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                bg4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 dq0 dq0Var = (dq0) obj;
                 xg2 xg2Var = dq0Var.j;
                 if (xg2Var != null) {
@@ -24,8 +24,8 @@ public final class bq0 extends u3e {
                 }
                 return;
             default:
-                zf4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((q78) obj).o(true);
+                bg4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((t78) obj).o(true);
                 return;
         }
     }
@@ -34,11 +34,11 @@ public final class bq0 extends u3e {
     public final void b() {
         switch (this.a) {
             case 0:
-                zf4.b("BotBiometry onAuthenticationFailed");
+                bg4.b("BotBiometry onAuthenticationFailed");
                 return;
             default:
-                zf4.b("PasscodeView onAuthenticationFailed");
-                ((q78) this.b).o(true);
+                bg4.b("PasscodeView onAuthenticationFailed");
+                ((t78) this.b).o(true);
                 return;
         }
     }
@@ -49,7 +49,7 @@ public final class bq0 extends u3e {
         Object obj = this.b;
         switch (b) {
             case 0:
-                zf4.b("BotBiometry onAuthenticationSucceeded");
+                bg4.b("BotBiometry onAuthenticationSucceeded");
                 dq0 dq0Var = (dq0) obj;
                 xg2 xg2Var = dq0Var.j;
                 if (xg2Var != null) {
@@ -59,8 +59,8 @@ public final class bq0 extends u3e {
                 }
                 return;
             default:
-                zf4.b("PasscodeView onAuthenticationSucceeded");
-                ((q78) obj).n(true);
+                bg4.b("PasscodeView onAuthenticationSucceeded");
+                ((t78) obj).n(true);
                 return;
         }
     }

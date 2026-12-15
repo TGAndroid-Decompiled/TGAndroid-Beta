@@ -1,8 +1,7 @@
 package defpackage;
-
-import java.util.HashSet;
 public final class zec {
-    public HashSet a;
-    public HashSet b;
-    public HashSet c;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

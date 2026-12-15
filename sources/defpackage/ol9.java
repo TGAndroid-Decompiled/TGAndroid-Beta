@@ -1,54 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ol9 extends yhc {
-    public static final int b = 0;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ol9 extends LinearLayout {
+    public final TextView a;
 
-    static {
-        yhc.h(new yhc());
+    public ol9(Context context, yxb yxbVar) {
+        super(context);
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setImageDrawable(new db9(2131624318, bm.M(130.0f), bm.M(130.0f)));
+        addView(mf0Var, h3f.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        ezb.X(textView, cyb.u6, yxbVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, h3f.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        pl9 pl9Var = (pl9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) zhcVar.H;
-        int i = zhcVar.A;
-        String str = (String) zhcVar.m;
-        boolean z2 = zhcVar.e;
-        db9 db9Var = pl9Var.c;
-        nl9 nl9Var = pl9Var.d0;
-        if (nl9Var == null || pl9Var.c0 != stargiftattributemodel.document.id) {
-            pl9Var.c0 = stargiftattributemodel.document.id;
-            if (nl9Var != null) {
-                nl9Var.o(db9Var);
-            }
-            pl9Var.d0 = new qm(3, pl9Var.b0, stargiftattributemodel.document);
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = bm.M(250.0f);
         }
-        if (db9Var.isAttachedToWindow()) {
-            pl9Var.d0.b(db9Var);
-        }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = bm.x1(spannableStringBuilder, str, pl9Var.P);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new whc(bm.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        pl9Var.k(spannableStringBuilder, 0, pl9Var.d0);
-        pl9Var.setChecked(z2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 
-    @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new pl9(i, rxbVar, context);
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

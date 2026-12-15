@@ -1,14 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_feed;
 public final class it7 {
-    public final xa7 a;
-    public final TLRPC.PhotoSize b;
-    public final int c;
-
-    public it7(xa7 xa7Var, TLRPC.PhotoSize photoSize, int i) {
-        this.a = xa7Var;
-        this.b = photoSize;
-        this.c = i;
-    }
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public long F;
+    public TL_feed.FeedPosition G;
+    public TL_feed.FeedPosition H;
+    public us7 I;
+    public ht7 g;
+    public k27 h;
+    public bt7 i;
+    public FrameLayout j;
+    public kt7 k;
+    public LinearLayout l;
+    public ImageView m;
+    public TextView n;
+    public Boolean o;
+    public ViewGroup p;
+    public qo4 q;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public int r = Utilities.b.nextInt(3);
+    public final HashMap J = new HashMap();
 }

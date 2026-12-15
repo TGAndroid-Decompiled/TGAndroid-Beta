@@ -1,112 +1,69 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class op9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+public final class op9 extends HorizontalScrollView {
+    public final lp3 a;
+    public final gn b;
+    public final gn c;
+    public final tp9 d;
 
-    public op9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(vxb.I.o());
+    public op9(tp9 tp9Var, Context context) {
+        super(context);
+        this.d = tp9Var;
+        this.a = new lp3((byte) 8);
+        f73 f73Var = f73.h;
+        this.b = new gn(300L, this, f73Var);
+        this.c = new gn(300L, this, f73Var);
     }
 
-    public final void a(boolean z) {
-        float f;
-        this.n = z;
-        float M = bm.M(12.0f);
-        float M2 = bm.M(4.0f);
-        if (z) {
-            f = 0.3f;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i <= 0 && d2 <= 0.0f) {
+            canvas2 = canvas;
         } else {
-            f = 0.1f;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
         }
-        this.b.setShadowLayer(M, 0.0f, M2, vxb.p1(f, -16777216));
+        super.dispatchDraw(canvas2);
+        if (i <= 0 && d2 <= 0.0f) {
+            return;
+        }
+        canvas2.save();
+        lp3 lp3Var = this.a;
+        if (i > 0) {
+            RectF rectF = bm.P;
+            rectF.set(getScrollX(), 0.0f, bm.M(48.0f) + getScrollX(), getHeight());
+            lp3Var.q(canvas2, rectF, 0, d);
+        }
+        if (d2 > 0.0f) {
+            RectF rectF2 = bm.P;
+            rectF2.set((getWidth() + getScrollX()) - bm.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+            lp3Var.q(canvas2, rectF2, 2, d2);
+        }
+        canvas2.restore();
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.op9.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

@@ -51,7 +51,7 @@ public final class lh implements View.OnClickListener {
                     animatorSet2.setDuration(j);
                     vy0Var.y0.setInterpolator(f73.g);
                     vy0Var.y0.addListener(new eo(vy0Var, intValue, (byte) 2));
-                    ov7.e().k(101, 512);
+                    rv7.e().k(101, 512);
                     vy0Var.y0.start();
                     if (vy0Var.W == 4 && (num = vy0Var.X) != null) {
                         int currentTextColor = ((py0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();

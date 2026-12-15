@@ -9,16 +9,16 @@ public final class xq1 implements View.OnTouchListener {
     public final Rect c;
     public final Object d;
 
-    public xq1(sf5 sf5Var, Rect rect) {
+    public xq1(uf5 uf5Var, Rect rect) {
         this.a = (byte) 1;
-        this.d = sf5Var;
+        this.d = uf5Var;
         this.c = rect;
         this.b = new int[2];
     }
 
     @Override
     public final boolean onTouch(View view, MotionEvent motionEvent) {
-        we5 we5Var;
+        ye5 ye5Var;
         byte b = this.a;
         Object obj = this.d;
         int[] iArr = this.b;
@@ -42,20 +42,20 @@ public final class xq1 implements View.OnTouchListener {
                 }
                 return false;
             default:
-                sf5 sf5Var = (sf5) obj;
+                uf5 uf5Var = (uf5) obj;
                 if (motionEvent.getActionMasked() == 0) {
-                    we5 we5Var2 = sf5Var.Q4;
-                    if (we5Var2 != null && we5Var2.isShowing()) {
-                        View contentView2 = sf5Var.Q4.getContentView();
+                    ye5 ye5Var2 = uf5Var.Q4;
+                    if (ye5Var2 != null && ye5Var2.isShowing()) {
+                        View contentView2 = uf5Var.Q4.getContentView();
                         contentView2.getLocationInWindow(iArr);
                         int i2 = iArr[0];
                         rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
                         if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            sf5Var.Q4.dismiss();
+                            uf5Var.Q4.dismiss();
                         }
                     }
-                } else if (motionEvent.getActionMasked() == 4 && (we5Var = sf5Var.Q4) != null && we5Var.isShowing()) {
-                    sf5Var.Q4.dismiss();
+                } else if (motionEvent.getActionMasked() == 4 && (ye5Var = uf5Var.Q4) != null && ye5Var.isShowing()) {
+                    uf5Var.Q4.dismiss();
                 }
                 return false;
         }

@@ -13,7 +13,7 @@ public final class k83 extends Binder implements IInterface {
     public final byte a = 1;
     public final Object b;
 
-    public k83(oef oefVar) {
+    public k83(yef yefVar) {
         attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
         this.b = new Handler(Looper.getMainLooper());
     }
@@ -87,20 +87,20 @@ public final class k83 extends Binder implements IInterface {
                         if (i != 4) {
                             return false;
                         }
-                        ckf ckfVar = (ckf) wvd.a(parcel, ckf.CREATOR);
+                        mkf mkfVar = (mkf) gwd.a(parcel, mkf.CREATOR);
                         return true;
                     }
-                    Status status = (Status) wvd.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) wvd.a(parcel, ParcelFileDescriptor.CREATOR);
+                    Status status = (Status) gwd.a(parcel, Status.CREATOR);
+                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) gwd.a(parcel, ParcelFileDescriptor.CREATOR);
                     return true;
                 }
-                ((nof) this.b).a((Status) wvd.a(parcel, Status.CREATOR));
+                ((xof) this.b).a((Status) gwd.a(parcel, Status.CREATOR));
                 return true;
         }
     }
 
-    public k83(nof nofVar) {
+    public k83(xof xofVar) {
         attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = nofVar;
+        this.b = xofVar;
     }
 }

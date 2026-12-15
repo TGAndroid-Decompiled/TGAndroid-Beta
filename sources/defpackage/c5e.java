@@ -1,35 +1,129 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public abstract class c5e {
-    public static RectF a;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class c5e extends LinkedHashMap {
+    public static final c5e b;
+    public boolean a = true;
 
-    public static void a(Path path, RectF rectF, float f) {
-        if (path == null) {
+    static {
+        c5e c5eVar = new c5e();
+        b = c5eVar;
+        c5eVar.a = false;
+    }
+
+    public static int c(Object obj) {
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length;
+            Charset charset = wyd.a;
+            int i = length;
+            for (byte b2 : bArr) {
+                i = (i * 31) + b2;
+            }
+            if (i == 0) {
+                return 1;
+            }
+            return i;
+        } else if (!(obj instanceof xme)) {
+            return obj.hashCode();
+        } else {
+            xad.b();
+            return 0;
+        }
+    }
+
+    public final void b() {
+        if (this.a) {
             return;
         }
-        if (a == null) {
-            a = new RectF();
+        xad.b();
+    }
+
+    @Override
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
         }
-        float f2 = 2.0f * f;
-        path.rewind();
-        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
-        path.arcTo(a, 180.0f, 90.0f);
-        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
-        path.arcTo(a, 270.0f, 90.0f);
-        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
-        path.arcTo(a, 0.0f, 90.0f);
-        path.quadTo(f, 0.0f, f, 0.0f);
-        path.cubicTo(bm.M(7.62f), bm.M(-0.5f), bm.M(5.807f), bm.M(-1.502f), bm.M(6.02f), bm.M(-1.386f));
-        path.cubicTo(bm.M(4.814f), bm.M(-0.81f), bm.M(2.706f), bm.M(-0.133f), bm.M(3.6f), bm.M(-0.44f));
-        path.cubicTo(bm.M(1.004f), bm.M(-0.206f), bm.M(-0.047f), bm.M(-0.32f), bm.M(0.247f), bm.M(-0.29f));
-        path.cubicTo(bm.M(-0.334f), bm.M(-1.571f), 0.0f, bm.M(-1.155f), bm.M(-0.06f), bm.M(-1.154f));
-        path.cubicTo(bm.M(1.083f), bm.M(-2.123f), bm.M(1.667f), bm.M(-3.667f), bm.M(1.453f), bm.M(-3.12f));
-        path.cubicTo(bm.M(2.1f), bm.M(-4.793f), bm.M(1.24f), bm.M(-6.267f), bm.M(1.67f), bm.M(-5.53f));
-        float f3 = -f;
-        path.quadTo(0.0f, bm.M(2.187f) + f3, 0.0f, f3);
-        path.close();
-        path.offset(rectF.left, rectF.bottom);
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += c(entry.getKey()) ^ c(entry.getValue());
+        }
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = wyd.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = wyd.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

@@ -1,80 +1,65 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class pk4 extends zf9 {
-    public final wk4 c;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
+public final class pk4 extends View implements vxb {
+    public final io a;
+    public rm0 b;
+    public String c;
 
-    public pk4(wk4 wk4Var) {
-        this.c = wk4Var;
+    public pk4(Activity activity) {
+        super(activity);
+        io ioVar = new io(true, false, false);
+        this.a = ioVar;
+        ioVar.u(-1);
+        ioVar.b = 17;
+        ioVar.x(bm.o());
+        ioVar.w(bm.M(14.0f));
+        ioVar.setCallback(this);
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        io ioVar = this.a;
+        int O = (int) (bm.O(30.0f) + ioVar.c());
+        int width = (getWidth() - O) / 2;
+        int i = O + width;
+        rm0 rm0Var = this.b;
+        if (rm0Var != null) {
+            rm0Var.setBounds(width, 0, i, getHeight());
+            this.b.draw(canvas);
+        }
+        ioVar.draw(canvas);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setBounds(0, 0, i, i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        rm0 rm0Var = this.b;
+        if (rm0Var != null) {
+            rm0Var.updateColors();
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && drawable != this.a) {
+            return false;
+        }
         return true;
     }
 
     @Override
-    public final int b() {
-        wk4 wk4Var = this.c;
-        ArrayList arrayList = wk4Var.f;
-        if (arrayList.isEmpty()) {
-            return 0;
-        }
-        return arrayList.size() + (!wk4Var.O ? 1 : 0);
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= this.c.f.size()) {
-            return 3;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(bh9 bh9Var, int i) {
-        boolean z;
-        boolean z2;
-        if (bh9Var.f == 0) {
-            ji3 ji3Var = (ji3) bh9Var.a;
-            wk4 wk4Var = this.c;
-            xa7 xa7Var = (xa7) wk4Var.f.get(i);
-            ji3Var.O = wk4Var.q0;
-            ji3Var.d0(xa7.B0(xa7Var.k), xa7Var, xa7Var.k.date, false, false);
-            if (i != b() - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ji3Var.s2 = z;
-            if (ji3Var.getMessage() != null && ji3Var.getMessage().f1() == xa7Var.f1()) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            ji3Var.getViewTreeObserver().addOnPreDrawListener(new f52(this, ji3Var, xa7Var, z2, (byte) 1));
-        }
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        fo3 fo3Var;
-        ?? r2;
-        if (i != 0) {
-            if (i != 3) {
-                r2 = new sb5(viewGroup.getContext(), null);
-                r2.setText(fi6.M0(2131745396, null));
-                return a37.h(r2, r2, -1, -2);
-            }
-            ?? oo4Var = new oo4(viewGroup.getContext(), null);
-            oo4Var.setIsSingleCell(true);
-            oo4Var.setViewType(1);
-            fo3Var = oo4Var;
-        } else {
-            fo3Var = new fo3((byte) 1, viewGroup.getContext(), true);
-        }
-        r2 = fo3Var;
-        return a37.h(r2, r2, -1, -2);
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

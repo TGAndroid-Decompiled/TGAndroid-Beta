@@ -9,21 +9,21 @@ public class CallReceiver extends BroadcastReceiver {
 
     public static void a() {
         String str = null;
-        String string = doa.q().getString("last_call_phone_number", null);
-        if (string != null && System.currentTimeMillis() - doa.q().getLong("last_call_time", 0L) < 54000000) {
+        String string = goa.q().getString("last_call_phone_number", null);
+        if (string != null && System.currentTimeMillis() - goa.q().getLong("last_call_time", 0L) < 54000000) {
             str = string;
         }
         if (str != null) {
-            ov7.e().k(ov7.m4, str);
+            rv7.e().k(rv7.m4, str);
         }
     }
 
     @Override
     public final void onReceive(Context context, Intent intent) {
         if (intent.getAction().equals("android.intent.action.PHONE_STATE") && TelephonyManager.EXTRA_STATE_RINGING.equals(intent.getStringExtra("state"))) {
-            String i = sf8.i(intent.getStringExtra("incoming_number"), false);
-            doa.q().edit().putString("last_call_phone_number", i).putLong("last_call_time", System.currentTimeMillis()).apply();
-            ov7.e().k(ov7.m4, i);
+            String i = vf8.i(intent.getStringExtra("incoming_number"), false);
+            goa.q().edit().putString("last_call_phone_number", i).putLong("last_call_time", System.currentTimeMillis()).apply();
+            rv7.e().k(rv7.m4, i);
         }
     }
 }

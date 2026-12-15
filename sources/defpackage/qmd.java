@@ -1,6 +1,12 @@
 package defpackage;
-public @interface qmd {
-    int zza();
 
-    imd zzb() default imd.a;
+import android.os.IBinder;
+public final class qmd extends ued {
+    public qmd(IBinder iBinder) {
+        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
+    }
+
+    public final void Z() {
+        W(R(), 1);
+    }
 }

@@ -2,11 +2,11 @@ package defpackage;
 public final class q83 extends de {
     @Override
     public final int f(int i) {
-        if (i == vxb.b5) {
+        if (i == cyb.b5) {
             return -14277082;
         }
-        if (i != vxb.d5 && i != vxb.B5 && i != vxb.u5) {
-            return vxb.u0(i, this.P0);
+        if (i != cyb.d5 && i != cyb.B5 && i != cyb.u5) {
+            return cyb.u0(i, this.P0);
         }
         return -1;
     }

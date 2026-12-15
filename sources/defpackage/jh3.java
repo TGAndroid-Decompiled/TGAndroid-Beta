@@ -1,6 +1,6 @@
 package defpackage;
 public final class jh3 {
-    public final nub a;
+    public final uub a;
     public final char b;
     public final boolean c;
     public final boolean d;
@@ -9,8 +9,8 @@ public final class jh3 {
     public int g = 1;
     public int h = 1;
 
-    public jh3(nub nubVar, char c, boolean z, boolean z2, jh3 jh3Var) {
-        this.a = nubVar;
+    public jh3(uub uubVar, char c, boolean z, boolean z2, jh3 jh3Var) {
+        this.a = uubVar;
         this.b = c;
         this.c = z;
         this.d = z2;

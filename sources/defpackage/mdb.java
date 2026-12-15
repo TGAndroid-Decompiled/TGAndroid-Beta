@@ -1,138 +1,42 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class mdb extends Drawable {
-    public final int a;
-    public final int b;
-    public final qm[] c;
-    public final boolean e;
-    public int d = 255;
-    public final RectF f = new RectF();
-    public boolean g = false;
+import android.content.Context;
+import android.view.View;
+public final class mdb extends fic {
+    public static final int b = 0;
 
-    public mdb(int i, ArrayList arrayList, boolean z) {
-        int i2;
-        this.e = z;
-        int max = (int) Math.max(1.0d, Math.sqrt(arrayList.size()));
-        this.a = max;
-        int min = Math.min(max * max, arrayList.size());
-        this.b = min;
-        this.c = new qm[min];
-        if (!arrayList.isEmpty()) {
-            xa7.J2((TLRPC.Document) arrayList.get(0));
-        }
-        if (max < 2) {
-            i2 = 1;
+    static {
+        fic.h(new fic());
+    }
+
+    @Override
+    public final void a(dg9 dg9Var, View view, gic gicVar) {
+        boolean z;
+        ndb ndbVar = (ndb) view;
+        boolean z2 = false;
+        if (gicVar != null && gicVar.e) {
+            z = true;
         } else {
-            i2 = 0;
+            z = false;
         }
-        for (int i3 = 0; i3 < this.b; i3++) {
-            this.c[i3] = qm.l(i, i2, (TLRPC.Document) arrayList.get(i3));
+        ndbVar.b(z, true);
+        if ((dg9Var instanceof wjc) && ((wjc) dg9Var).l3) {
+            z2 = true;
         }
-    }
-
-    public final void a(yd2 yd2Var) {
-        for (int i = 0; i < this.b; i++) {
-            this.c[i].o(yd2Var);
-        }
-    }
-
-    public final boolean b(ArrayList arrayList) {
-        long j;
-        qm[] qmVarArr = this.c;
-        if (qmVarArr.length == arrayList.size()) {
-            for (int i = 0; i < qmVarArr.length; i++) {
-                TLRPC.Document document = qmVarArr[i].e;
-                if (document == null) {
-                    j = 0;
-                } else {
-                    j = document.id;
-                }
-                if (j == ((TLRPC.Document) arrayList.get(i)).id) {
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public final void c() {
-        this.g = false;
-    }
-
-    public final void d() {
-        this.g = true;
+        ndbVar.c(z2);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        qm qmVar;
-        PorterDuffColorFilter porterDuffColorFilter;
-        if (this.d <= 0) {
-            return;
+    public final void b(android.view.View r4, defpackage.gic r5, boolean r6, defpackage.rjc r7, defpackage.wjc r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mdb.b(android.view.View, gic, boolean, rjc, wjc):void");
+    }
+
+    @Override
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        ndb ndbVar = new ndb(context, 1);
+        if (dg9Var instanceof wjc) {
+            ndbVar.setOnReorderButtonTouchListener(new h8((wjc) dg9Var, ndbVar, (byte) 7));
         }
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        float centerX = rectF.centerX() - (bm.M(48.0f) / 2.0f);
-        float centerY = rectF.centerY() - (bm.M(48.0f) / 2.0f);
-        int M = bm.M(48.0f);
-        int i = this.a;
-        float f = M / i;
-        float M2 = bm.M(48.0f) / i;
-        canvas.save();
-        canvas.clipRect(centerX, centerY, bm.M(48.0f) + centerX, bm.M(48.0f) + centerY);
-        for (int i2 = 0; i2 < i; i2++) {
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = (i2 * i) + i3;
-                if (i4 >= 0) {
-                    qm[] qmVarArr = this.c;
-                    if (i4 < qmVarArr.length && (qmVar = qmVarArr[i4]) != null) {
-                        qmVar.setBounds((int) ((i3 * f) + centerX), (int) ((i2 * M2) + centerY), (int) (((i3 + 1) * f) + centerX), (int) (((i2 + 1) * M2) + centerY));
-                        qmVarArr[i4].setAlpha(this.d);
-                        qm qmVar2 = qmVarArr[i4];
-                        if (this.e) {
-                            porterDuffColorFilter = vxb.q3;
-                        } else {
-                            porterDuffColorFilter = vxb.p3;
-                        }
-                        qmVar2.setColorFilter(porterDuffColorFilter);
-                        qmVarArr[i4].draw(canvas);
-                    }
-                }
-            }
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return bm.M(48.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return bm.M(48.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return ndbVar;
     }
 }

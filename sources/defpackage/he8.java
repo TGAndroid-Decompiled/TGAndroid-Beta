@@ -1,103 +1,60 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class he8 extends zo5 {
-    public final gn d;
-    public final gn e;
-    public final tf1 f;
-    public final gn h;
-    public final gn n;
-    public boolean r;
-    public boolean s;
-    public final ze8 w;
-    public final gmb x;
-    public final bf8 y;
+public final class he8 implements id9 {
+    public final ef8 a;
 
-    public he8(bf8 bf8Var, Context context, ze8 ze8Var, gmb gmbVar) {
-        super(context);
-        this.y = bf8Var;
-        this.w = ze8Var;
-        this.x = gmbVar;
-        f73 f73Var = f73.f;
-        this.d = new gn(150L, this, f73Var);
-        this.e = new gn(150L, this, f73Var);
-        this.f = new tf1(32, 102, 240);
-        gn gnVar = new gn(this);
-        this.h = gnVar;
-        gn gnVar2 = new gn(this);
-        this.n = gnVar2;
-        gnVar.g = 500L;
-        gnVar2.g = 100L;
-    }
-
-    public final void b(android.graphics.Canvas r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.he8.b(android.graphics.Canvas):void");
+    public he8(ef8 ef8Var) {
+        this.a = ef8Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.he8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        ng6 ng6Var;
-        bf8 bf8Var = this.y;
-        k40 k40Var = bf8Var.n2;
-        if (bf8Var.l1 && !bf8Var.D2 && ((gy) k40Var.e) != null && (ng6Var = (ng6) k40Var.b) != null && ng6Var.p() && ((gy) k40Var.e).dispatchTouchEvent(motionEvent)) {
-            return true;
+    public final void m(View view, xd9 xd9Var, boolean z, boolean z2) {
+        ef8 ef8Var = this.a;
+        if (!z) {
+            ef8Var.X(new ni7(this, view, xd9Var, z, z2));
+        } else {
+            dk.X(ef8Var.d2, ef8Var.c1, 1, new ex1(this, z, xd9Var, view));
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.y.K0) {
-            if (this.r) {
-                e41 e41Var = e41.x;
-                if (e41Var != null && view == e41Var.e) {
-                    if (this.s) {
-                        return super.drawChild(canvas, view, j);
-                    }
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            }
-            return super.drawChild(canvas, view, j);
-        }
+    public final boolean n() {
         return true;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y.L0.i();
-        setTag(2131296353, new dz(this, (byte) 15));
+    public final boolean o() {
+        return this.a.A0();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bf8 bf8Var = this.y;
-        bf8Var.L0.j();
-        setTag(2131296353, null);
-        xe8 xe8Var = bf8Var.r1;
-        if (xe8Var != null) {
-            gmb gmbVar = ((xlb) xe8Var).d;
-            gmbVar.Y0 = false;
-            gmbVar.U();
+    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        ef8 ef8Var = this.a;
+        Paint paint = ef8Var.O1;
+        eq eqVar = ef8Var.q1;
+        float f4 = -f2;
+        float f5 = -f3;
+        eqVar.j(f4, f5, ef8Var.getMeasuredWidth() + f4, ef8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) eqVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            return;
         }
+        canvas.drawRect(rectF, (Paint) eqVar.a);
+        canvas.drawRect(rectF, paint);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.y.W.getLayoutParams();
-        layoutParams.rightMargin = bm.M(42.0f);
-        layoutParams.topMargin = bm.M(15.0f);
-        super.onMeasure(i, i2);
+    public final void u() {
+        ((emb) this.a.r1).b(false);
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

@@ -12,19 +12,19 @@ public interface IMapsProvider {
 
     void initializeMaps(Context context);
 
-    dq5 loadRawResourceStyle(Context context, int i);
+    fq5 loadRawResourceStyle(Context context, int i);
 
-    zp5 newCameraUpdateLatLng(hq5 hq5Var);
+    bq5 newCameraUpdateLatLng(jq5 jq5Var);
 
-    zp5 newCameraUpdateLatLngBounds(bq5 bq5Var, int i);
+    bq5 newCameraUpdateLatLngBounds(dq5 dq5Var, int i);
 
-    zp5 newCameraUpdateLatLngZoom(hq5 hq5Var, float f);
+    bq5 newCameraUpdateLatLngZoom(jq5 jq5Var, float f);
 
-    aq5 onCreateCircleOptions();
+    cq5 onCreateCircleOptions();
 
-    cq5 onCreateLatLngBoundsBuilder();
+    eq5 onCreateLatLngBoundsBuilder();
 
-    eq5 onCreateMapView(Context context);
+    gq5 onCreateMapView(Context context);
 
-    fq5 onCreateMarkerOptions();
+    hq5 onCreateMarkerOptions();
 }

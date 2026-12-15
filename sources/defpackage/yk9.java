@@ -1,45 +1,60 @@
 package defpackage;
-public final class yk9 {
-    public static final Throwable a;
-    public static final yk9 b;
 
-    static {
-        try {
-            b = new Object();
-        } catch (Throwable th) {
-            a = th;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
+public final class yk9 implements znd {
+    public final byte a;
+    public final String b;
+
+    public yk9(String str, byte b) {
+        this.a = b;
+        this.b = str;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return "<" + this.b + '>';
+            default:
+                return super.toString();
         }
     }
 
-    public static yk9 a() {
-        String stringBuffer;
-        yk9 yk9Var = b;
-        if (yk9Var == null) {
-            Throwable th = a;
-            if (th == null) {
-                stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
-            } else {
-                StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-                stringBuffer2.append(th);
-                stringBuffer = stringBuffer2.toString();
-            }
-            ?? runtimeException = new RuntimeException(stringBuffer);
-            runtimeException.a = th;
-            throw runtimeException;
+    @Override
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.b;
+        ContentResolver contentResolver = zld.g.getContentResolver();
+        Uri uri = gxf.a;
+        synchronized (gxf.class) {
+            gxf.c(contentResolver);
+            obj = gxf.k;
         }
-        return yk9Var;
-    }
-
-    public static void b(wha whaVar) {
-        Object obj = whaVar.c;
-        if (obj instanceof z1) {
-            if (!((z1) obj).isParsed()) {
-                ((z1) obj).parseDetails();
-                return;
+        HashMap hashMap = gxf.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) gxf.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = gxf.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (gxf.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!gxf.d.matcher(b).matches()) {
+                    Log.w("Gservices", o40.k("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                gxf.e(obj, hashMap, str, bool);
+                z = z2;
             }
-            return;
+            bool = bool2;
+            gxf.e(obj, hashMap, str, bool);
+            z = z2;
         }
-        String name = z1.class.getName();
-        throw new RuntimeException("Only methods in subclasses of " + name + " can  be annotated with ParseDetail");
+        return Boolean.valueOf(z);
     }
 }

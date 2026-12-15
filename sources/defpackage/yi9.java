@@ -1,23 +1,19 @@
 package defpackage;
+public final class yi9 extends rz2 {
+    public jq7 a;
+    public Object b;
+    public final zi9 c;
+    public int d;
 
-import android.net.Uri;
-import java.net.URL;
-public final class yi9 {
-    public final rs a;
-    public final d03 b;
-
-    public yi9(rs rsVar, d03 d03Var) {
-        rsVar.getClass();
-        d03Var.getClass();
-        this.a = rsVar;
-        this.b = d03Var;
+    public yi9(zi9 zi9Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.c = zi9Var;
     }
 
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        rs rsVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(rsVar.a).appendPath("settings");
-        sk skVar = rsVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", skVar.c).appendQueryParameter("display_version", skVar.b).build().toString());
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
     }
 }

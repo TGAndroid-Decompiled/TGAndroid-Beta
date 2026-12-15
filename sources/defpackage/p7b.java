@@ -1,62 +1,51 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class p7b implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean[] b;
-    public final jmc c;
-    public final o61 d;
-    public final EditTextBoldCursor e;
-    public final vy0[] f;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class p7b implements Runnable {
+    public final byte a;
+    public final vy0[] b;
+    public final Context c;
 
-    public p7b(boolean[] zArr, jmc jmcVar, o61 o61Var, EditTextBoldCursor editTextBoldCursor, vy0[] vy0VarArr) {
-        this.b = zArr;
-        this.c = jmcVar;
-        this.d = o61Var;
-        this.e = editTextBoldCursor;
-        this.f = vy0VarArr;
+    public p7b(Context context, vy0[] vy0VarArr) {
+        this.a = (byte) 0;
+        this.c = context;
+        this.b = vy0VarArr;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
+        vy0 vy0Var;
+        e eVar;
         byte b = this.a;
-        long j = 0;
-        vy0[] vy0VarArr = this.f;
-        EditTextBoldCursor editTextBoldCursor = this.e;
-        o61 o61Var = this.d;
-        jmc jmcVar = this.c;
-        boolean[] zArr = this.b;
+        Context context = this.c;
+        vy0[] vy0VarArr = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    String obj = editTextBoldCursor.getText().toString();
-                    zArr[0] = true;
-                    o61Var.setLoading(true);
-                    if (!TextUtils.isEmpty(obj)) {
-                        j = Long.parseLong(obj);
-                    }
-                    jmcVar.a(Long.valueOf(j), new r7b(editTextBoldCursor, vy0VarArr, (byte) 2));
-                    return;
+                n0b n0bVar = new n0b(context);
+                if (!bm.R1() && !bm.v1(vy0VarArr[0].f1) && (vy0Var = vy0VarArr[0]) != null && (eVar = vy0Var.f1) != null) {
+                    n0bVar.U(eVar);
                 }
+                n0bVar.show();
+                return;
+            case 1:
+                vy0VarArr[0].dismiss();
+                v11.u(context, hi6.M0(2131751994, null));
+                return;
+            case 2:
+                vy0VarArr[0].dismiss();
+                v11.w(context, hi6.M0(2131751989, null), false);
                 return;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    o61Var.setLoading(true);
-                    jmcVar.a(0L, new gza(zArr, editTextBoldCursor, vy0VarArr, (byte) 12));
-                    return;
-                }
+                vy0VarArr[0].dismiss();
+                v11.u(context, hi6.M0(2131751986, null));
                 return;
         }
     }
 
-    public p7b(boolean[] zArr, jmc jmcVar, EditTextBoldCursor editTextBoldCursor, o61 o61Var, vy0[] vy0VarArr) {
-        this.b = zArr;
-        this.c = jmcVar;
-        this.e = editTextBoldCursor;
-        this.d = o61Var;
-        this.f = vy0VarArr;
+    public p7b(vy0[] vy0VarArr, Context context, byte b) {
+        this.a = b;
+        this.b = vy0VarArr;
+        this.c = context;
     }
 }

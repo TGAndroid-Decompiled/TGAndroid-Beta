@@ -1,35 +1,31 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class hc8 extends rg9 {
-    public final boolean a;
-    public final nc8 b;
+import java.io.IOException;
+public final class hc8 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
 
-    public hc8(nc8 nc8Var, int i) {
-        this.b = nc8Var;
-        this.a = i;
+    public hc8(r89 r89Var, IOException iOException, boolean z) {
+        this.a = (byte) 17;
+        this.c = r89Var;
+        this.b = z;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        r6b r6bVar;
-        nc8 nc8Var = this.b;
-        nc8Var.h();
-        if (nc8Var.L != null) {
-            if (nc8Var.K != null && nc8Var.b()) {
-                nc8Var.K.q(false);
-                return;
-            }
-            return;
-        }
-        uc8 uc8Var = nc8Var.q0;
-        if (this.a) {
-            r6bVar = uc8Var.c;
-        } else {
-            r6bVar = uc8Var.b;
-        }
-        if (r6bVar != null && nc8Var.b()) {
-            r6bVar.a();
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hc8.run():void");
+    }
+
+    public hc8(jc8 jc8Var, int i) {
+        this.a = (byte) 0;
+        this.c = jc8Var;
+        this.b = i;
+    }
+
+    public hc8(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 }

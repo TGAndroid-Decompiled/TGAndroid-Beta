@@ -1,50 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-public final class thb implements uhb, a6d {
-    public final byte a;
-    public final File b;
+import android.content.Context;
+import android.view.View;
+public final class thb extends fic {
+    public static final int c = 0;
+    public it2 b;
 
-    public thb(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    static {
+        fic.h(new fic());
     }
 
     @Override
-    public final InputStream a() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 2:
-                return new FileInputStream(file);
-            case 3:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            case 4:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            default:
-                return new FileInputStream(file);
+    public final void a(dg9 dg9Var, View view, gic gicVar) {
+        boolean z;
+        tsa tsaVar = (tsa) view;
+        if (gicVar != null && gicVar.h) {
+            z = true;
+        } else {
+            z = false;
         }
+        tsaVar.l(z, false);
     }
 
     @Override
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                return BitmapFactory.decodeFile(file.getPath(), options);
-            default:
-                return BitmapFactory.decodeFile(file.getPath(), options);
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        tsa tsaVar = (tsa) view;
+        tsaVar.k(gicVar.w, (ab7) gicVar.H, false);
+        tsaVar.i(gicVar.e, false);
+        tsaVar.l(gicVar.h, false);
+    }
+
+    @Override
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        if (this.b == null) {
+            this.b = new it2(context, yxbVar);
         }
+        tsa tsaVar = new tsa(context, this.b, i);
+        tsaVar.x0 = true;
+        tsaVar.e0 = true;
+        return tsaVar;
+    }
+
+    @Override
+    public final boolean e(gic gicVar, gic gicVar2) {
+        if (gicVar.r == gicVar2.r && gicVar.e == gicVar2.e && gicVar.C == gicVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,37 +1,43 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import java.util.ArrayList;
-public final class yob {
-    public final rxb a;
-    public StaticLayout b;
-    public final ArrayList c = new ArrayList(2);
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public final uha i;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class yob extends dg9 {
+    public boolean g3;
+    public boolean h3;
+    public final bpb i3;
 
-    public yob(rxb rxbVar, uha uhaVar) {
-        this.a = rxbVar;
-        this.i = uhaVar;
+    public yob(bpb bpbVar, Context context) {
+        super(context, null);
+        this.i3 = bpbVar;
     }
 
-    public static void b(StringBuilder sb, int i, boolean z) {
-        if (sb.length() > 0) {
-            if (z) {
-                sb.append(' ');
-                sb.append(fi6.M0(2131743901, null));
-                sb.append(' ');
-            } else {
-                sb.append(", ");
-            }
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        gz2 previewDelegate;
+        iz2 e = iz2.e();
+        bpb bpbVar = this.i3;
+        yob yobVar = bpbVar.e;
+        previewDelegate = bpbVar.getPreviewDelegate();
+        boolean h = e.h(motionEvent, yobVar, previewDelegate, this.o2);
+        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
+            return false;
         }
-        sb.append(fi6.M0(i, null));
+        return true;
     }
 
-    public final void a(defpackage.xa7 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yob.a(xa7):void");
+    @Override
+    public final void p0(int i) {
+        boolean canScrollHorizontally = canScrollHorizontally(-1);
+        boolean canScrollHorizontally2 = canScrollHorizontally(1);
+        if (this.g3 == canScrollHorizontally && this.h3 == canScrollHorizontally2) {
+            return;
+        }
+        iib iibVar = this.i3.d;
+        if (iibVar != null) {
+            iibVar.invalidate();
+        }
+        this.g3 = canScrollHorizontally;
+        this.h3 = canScrollHorizontally2;
     }
 }

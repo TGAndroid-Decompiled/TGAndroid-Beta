@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayDeque;
-public abstract class rf1 implements dob {
+public abstract class rf1 implements kob {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -12,7 +12,7 @@ public abstract class rf1 implements dob {
 
     public rf1() {
         for (int i = 0; i < 10; i++) {
-            this.a.add(new iob());
+            this.a.add(new pob());
         }
         this.b = new ArrayDeque();
         for (int i2 = 0; i2 < 2; i2++) {
@@ -44,7 +44,7 @@ public abstract class rf1 implements dob {
         } else {
             z = false;
         }
-        a7f.p(z);
+        k7f.p(z);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -57,14 +57,14 @@ public abstract class rf1 implements dob {
     @Override
     public final void e(Object obj) {
         boolean z;
-        iob iobVar = (iob) obj;
-        if (iobVar == this.d) {
+        pob pobVar = (pob) obj;
+        if (pobVar == this.d) {
             z = true;
         } else {
             z = false;
         }
-        a7f.f(z);
-        pf1 pf1Var = (pf1) iobVar;
+        k7f.f(z);
+        pf1 pf1Var = (pf1) pobVar;
         if (!pf1Var.isEndOfStream()) {
             long j = pf1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -98,7 +98,7 @@ public abstract class rf1 implements dob {
                 break;
             }
             pf1 pf1Var = (pf1) arrayDeque2.poll();
-            String str = gmc.a;
+            String str = nmc.a;
             pf1Var.clear();
             arrayDeque.add(pf1Var);
         }
@@ -113,7 +113,7 @@ public abstract class rf1 implements dob {
     public abstract void g(pf1 pf1Var);
 
     @Override
-    public job c() {
+    public qob c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -121,29 +121,29 @@ public abstract class rf1 implements dob {
         while (true) {
             ArrayDeque arrayDeque2 = this.c;
             if (!arrayDeque2.isEmpty()) {
-                String str = gmc.a;
+                String str = nmc.a;
                 if (((pf1) arrayDeque2.peek()).e <= this.e) {
                     pf1 pf1Var = (pf1) arrayDeque2.poll();
                     boolean isEndOfStream = pf1Var.isEndOfStream();
                     ArrayDeque arrayDeque3 = this.a;
                     if (isEndOfStream) {
-                        job jobVar = (job) arrayDeque.pollFirst();
-                        jobVar.addFlag(4);
+                        qob qobVar = (qob) arrayDeque.pollFirst();
+                        qobVar.addFlag(4);
                         pf1Var.clear();
                         arrayDeque3.add(pf1Var);
-                        return jobVar;
+                        return qobVar;
                     }
                     g(pf1Var);
                     if (i()) {
                         pv2 f = f();
-                        job jobVar2 = (job) arrayDeque.pollFirst();
+                        qob qobVar2 = (qob) arrayDeque.pollFirst();
                         long j = pf1Var.e;
-                        jobVar2.timeUs = j;
-                        jobVar2.a = f;
-                        jobVar2.b = j;
+                        qobVar2.timeUs = j;
+                        qobVar2.a = f;
+                        qobVar2.b = j;
                         pf1Var.clear();
                         arrayDeque3.add(pf1Var);
-                        return jobVar2;
+                        return qobVar2;
                     }
                     pf1Var.clear();
                     arrayDeque3.add(pf1Var);

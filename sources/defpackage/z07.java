@@ -1,117 +1,108 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class z07 implements IBinder.DeathRecipient {
-    public final yu6 a = new yu6(this);
-    public md3 b;
-    public zu6 c;
-    public final byte d;
-    public final dq e;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.AnimationSet;
+import android.view.animation.TranslateAnimation;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+public final class z07 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final HashMap a;
+    public final HashMap b;
+    public final f17 c;
 
-    public z07(dq dqVar, byte b) {
-        this.d = b;
-        this.e = dqVar;
-    }
-
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        MediaDescriptionCompat mediaDescriptionCompat = null;
-        dq dqVar = this.e;
-        switch (b) {
-            case 0:
-                c17 c17Var = (c17) dqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                c17Var.m0 = mediaDescriptionCompat;
-                c17Var.r();
-                c17Var.q(false);
-                return;
-            default:
-                x17 x17Var = (x17) dqVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                x17Var.c0 = mediaDescriptionCompat;
-                x17Var.f();
-                x17Var.k();
-                return;
-        }
-    }
-
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                c17 c17Var = (c17) this.e;
-                c17Var.l0 = playbackStateCompat;
-                c17Var.q(false);
-                return;
-            default:
-                return;
-        }
+    public z07(f17 f17Var, HashMap hashMap, HashMap hashMap2) {
+        this.c = f17Var;
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 
     @Override
-    public final void binderDied() {
-        e(8, null, null);
-    }
-
-    public final void d() {
-        byte b = this.d;
-        dq dqVar = this.e;
-        switch (b) {
-            case 0:
-                c17 c17Var = (c17) dqVar;
-                vt4 vt4Var = c17Var.j0;
-                if (vt4Var != null) {
-                    vt4Var.l0(c17Var.k0);
-                    c17Var.j0 = null;
-                    return;
+    public final void onGlobalLayout() {
+        HashMap hashMap;
+        HashMap hashMap2;
+        z28 z28Var;
+        int i;
+        m27 m27Var;
+        f17 f17Var = this.c;
+        f17Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        HashSet hashSet = f17Var.Y;
+        if (hashSet != null && f17Var.Z != null) {
+            int size = hashSet.size() - f17Var.Z.size();
+            boolean z = true;
+            v07 v07Var = new v07(f17Var, (byte) 1);
+            int firstVisiblePosition = f17Var.V.getFirstVisiblePosition();
+            int i2 = 0;
+            boolean z2 = false;
+            while (true) {
+                int childCount = f17Var.V.getChildCount();
+                hashMap = this.a;
+                hashMap2 = this.b;
+                if (i2 >= childCount) {
+                    break;
                 }
-                return;
-            default:
-                x17 x17Var = (x17) dqVar;
-                vt4 vt4Var2 = x17Var.a0;
-                if (vt4Var2 != null) {
-                    vt4Var2.l0(x17Var.b0);
-                    x17Var.a0 = null;
-                    return;
+                View childAt = f17Var.V.getChildAt(i2);
+                m27 m27Var2 = (m27) f17Var.W.getItem(firstVisiblePosition + i2);
+                Rect rect = (Rect) hashMap.get(m27Var2);
+                int top = childAt.getTop();
+                if (rect != null) {
+                    i = rect.top;
+                } else {
+                    i = (f17Var.f0 * size) + top;
                 }
-                return;
-        }
-    }
-
-    public final void e(int i, Object obj, Bundle bundle) {
-        md3 md3Var = this.b;
-        if (md3Var != null) {
-            Message obtainMessage = md3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
-        }
-    }
-
-    public final void f(Handler handler) {
-        if (handler == null) {
-            md3 md3Var = this.b;
-            if (md3Var != null) {
-                md3Var.b = false;
-                md3Var.removeCallbacksAndMessages(null);
-                this.b = null;
-                return;
+                AnimationSet animationSet = new AnimationSet(z);
+                HashSet hashSet2 = f17Var.Y;
+                if (hashSet2 != null && hashSet2.contains(m27Var2)) {
+                    AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
+                    m27Var = m27Var2;
+                    alphaAnimation.setDuration(f17Var.z0);
+                    animationSet.addAnimation(alphaAnimation);
+                    i = top;
+                } else {
+                    m27Var = m27Var2;
+                }
+                TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i - top, 0.0f);
+                translateAnimation.setDuration(f17Var.y0);
+                animationSet.addAnimation(translateAnimation);
+                z = true;
+                animationSet.setFillAfter(true);
+                animationSet.setFillEnabled(true);
+                animationSet.setInterpolator(f17Var.B0);
+                if (!z2) {
+                    animationSet.setAnimationListener(v07Var);
+                    z2 = true;
+                }
+                childAt.clearAnimation();
+                childAt.startAnimation(animationSet);
+                m27 m27Var3 = m27Var;
+                hashMap.remove(m27Var3);
+                hashMap2.remove(m27Var3);
+                i2++;
             }
-            return;
+            for (Map.Entry entry : hashMap2.entrySet()) {
+                m27 m27Var4 = (m27) entry.getKey();
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
+                Rect rect2 = (Rect) hashMap.get(m27Var4);
+                if (f17Var.Z.contains(m27Var4)) {
+                    z28Var = new z28(bitmapDrawable, rect2);
+                    z28Var.h = 0.0f;
+                    z28Var.e = f17Var.A0;
+                    z28Var.d = f17Var.B0;
+                } else {
+                    z28 z28Var2 = new z28(bitmapDrawable, rect2);
+                    z28Var2.g = f17Var.f0 * size;
+                    z28Var2.e = f17Var.y0;
+                    z28Var2.d = f17Var.B0;
+                    z28Var2.l = new xt4(f17Var, m27Var4, false, (byte) 8);
+                    f17Var.a0.add(m27Var4);
+                    z28Var = z28Var2;
+                }
+                f17Var.V.a.add(z28Var);
+            }
         }
-        md3 md3Var2 = new md3(this, handler.getLooper());
-        this.b = md3Var2;
-        md3Var2.b = true;
-    }
-
-    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

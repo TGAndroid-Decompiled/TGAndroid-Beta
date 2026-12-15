@@ -1,5 +1,10 @@
 package defpackage;
 
-import java.util.RandomAccess;
-public abstract class jve extends ute implements ebf, RandomAccess {
+import android.text.InputFilter;
+public abstract class jve {
+    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+
+    public abstract void b(boolean z);
+
+    public abstract void c(boolean z);
 }

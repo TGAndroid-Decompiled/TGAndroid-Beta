@@ -1,24 +1,15 @@
 package defpackage;
-public final class qc4 implements Runnable {
-    public final byte a;
-    public final cd4 b;
 
-    public qc4(cd4 cd4Var, byte b) {
-        this.a = b;
-        this.b = cd4Var;
-    }
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class qc4 {
+    public final ArrayList a;
+    public final HashSet b;
+    public final ms7 c;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        cd4 cd4Var = this.b;
-        switch (b) {
-            case 0:
-                cd4Var.C();
-                return;
-            default:
-                cd4Var.requestLayout();
-                return;
-        }
+    public qc4(ArrayList arrayList, HashSet hashSet, ms7 ms7Var) {
+        this.a = new ArrayList(arrayList);
+        this.b = new HashSet(hashSet);
+        this.c = ms7Var;
     }
 }

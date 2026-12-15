@@ -17,9 +17,9 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.UndoView;
 public final class v72 extends p22 {
     public static final HashMap k0 = new HashMap();
-    public rxb J;
+    public yxb J;
     public cv K;
-    public lb6 L;
+    public nb6 L;
     public u72 M;
     public UndoView N;
     public TextView O;
@@ -108,7 +108,7 @@ public final class v72 extends p22 {
 
     @Override
     public final void C() {
-        qu6 qu6Var;
+        tu6 tu6Var;
         this.V = null;
         UndoView undoView = this.N;
         if (undoView != null) {
@@ -127,8 +127,8 @@ public final class v72 extends p22 {
                 Object obj2 = arrayList2.get(i2);
                 i2++;
                 s72 s72Var = (s72) obj2;
-                if (s72Var.e && (qu6Var = s72Var.b) != null) {
-                    qu6Var.R = false;
+                if (s72Var.e && (tu6Var = s72Var.b) != null) {
+                    tu6Var.R = false;
                 }
             }
         }
@@ -186,13 +186,13 @@ public final class v72 extends p22 {
         }
         int i4 = this.h0;
         if (i4 != Integer.MIN_VALUE) {
-            lb6 lb6Var = this.L;
+            nb6 nb6Var = this.L;
             if (i4 == -2147483647) {
                 min = -this.g0;
             } else {
                 min = Math.min(0, (i4 - layoutParams.topMargin) - this.g0);
             }
-            lb6Var.g1(0, min);
+            nb6Var.g1(0, min);
         }
         TextView textView = this.O;
         if (b32Var.l()) {
@@ -239,7 +239,7 @@ public final class v72 extends p22 {
         ViewPropertyAnimator interpolator = this.O.animate().alpha(1.0f).setDuration(150L).setInterpolator(f73.f);
         this.d0 = interpolator;
         interpolator.start();
-        this.d.E(true);
+        this.d.F(true);
     }
 
     @Override
@@ -302,7 +302,7 @@ public final class v72 extends p22 {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
         if (chatAttachAlertPhotoLayout != null) {
             chatAttachAlertPhotoLayout.D1.setIcon(2131232430);
-            b32Var.p1.D1.setText(fi6.M0(2131753942, null));
+            b32Var.p1.D1.setText(hi6.M0(2131753942, null));
             b32Var.p1.D1.setRightIcon(2131232069);
         }
     }
@@ -315,10 +315,10 @@ public final class v72 extends p22 {
             return Integer.MAX_VALUE;
         }
         View childAt = cvVar.getChildAt(0);
-        kf9 kf9Var = (kf9) cvVar.I(childAt);
+        nf9 nf9Var = (nf9) cvVar.I(childAt);
         int top = childAt.getTop();
         int M = bm.M(8.0f);
-        if (top < bm.M(8.0f) || kf9Var == null || kf9Var.b() != 0) {
+        if (top < bm.M(8.0f) || nf9Var == null || nf9Var.b() != 0) {
             top = M;
         }
         cvVar.setTopGlowOffset(top);

@@ -1,21 +1,22 @@
 package defpackage;
-public final class hp7 extends rz2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public final jp7 e;
-    public int f;
 
-    public hp7(jp7 jp7Var, qz2 qz2Var) {
+import java.io.FileOutputStream;
+public final class hp7 extends rz2 {
+    public FileOutputStream a;
+    public long b;
+    public Object c;
+    public final ule d;
+    public int e;
+
+    public hp7(ule uleVar, qz2 qz2Var) {
         super(qz2Var);
-        this.e = jp7Var;
+        this.d = uleVar;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.c(null, this);
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.i(null, this);
     }
 }

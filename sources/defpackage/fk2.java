@@ -1,15 +1,15 @@
 package defpackage;
-public final class fk2 implements u1a {
+public final class fk2 implements x1a {
     public final gk2 a;
-    public final s1a b;
+    public final v1a b;
     public final int c;
     public boolean d;
     public final gk2 e;
 
-    public fk2(gk2 gk2Var, gk2 gk2Var2, s1a s1aVar, int i) {
+    public fk2(gk2 gk2Var, gk2 gk2Var2, v1a v1aVar, int i) {
         this.e = gk2Var;
         this.a = gk2Var2;
-        this.b = s1aVar;
+        this.b = v1aVar;
         this.c = i;
     }
 
@@ -45,13 +45,13 @@ public final class fk2 implements u1a {
             return 0;
         }
         boolean z = gk2Var.S;
-        s1a s1aVar = this.b;
-        int x = s1aVar.x(j, z);
+        v1a v1aVar = this.b;
+        int x = v1aVar.x(j, z);
         zh0 zh0Var = gk2Var.M;
         if (zh0Var != null) {
-            x = Math.min(x, zh0Var.e(this.c + 1) - s1aVar.v());
+            x = Math.min(x, zh0Var.e(this.c + 1) - v1aVar.v());
         }
-        s1aVar.L(x);
+        v1aVar.L(x);
         if (x > 0) {
             c();
         }
@@ -59,16 +59,16 @@ public final class fk2 implements u1a {
     }
 
     @Override
-    public final int t(oq4 oq4Var, nc3 nc3Var, int i) {
+    public final int t(qq4 qq4Var, nc3 nc3Var, int i) {
         gk2 gk2Var = this.e;
         if (!gk2Var.B()) {
             zh0 zh0Var = gk2Var.M;
-            s1a s1aVar = this.b;
-            if (zh0Var != null && zh0Var.e(this.c + 1) <= s1aVar.v()) {
+            v1a v1aVar = this.b;
+            if (zh0Var != null && zh0Var.e(this.c + 1) <= v1aVar.v()) {
                 return -3;
             }
             c();
-            return s1aVar.F(oq4Var, nc3Var, i, gk2Var.S);
+            return v1aVar.F(qq4Var, nc3Var, i, gk2Var.S);
         }
         return -3;
     }

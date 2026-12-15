@@ -1,48 +1,31 @@
 package defpackage;
-public final class ctd extends kpd {
-    public static final ctd r = new ctd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public ctd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+import android.util.Log;
+public final class ctd implements Runnable {
+    public final byte a;
+    public final qtd b;
+
+    public ctd(qtd qtdVar, byte b) {
+        this.a = b;
+        this.b = qtdVar;
     }
 
     @Override
-    public final Object get(int i) {
-        lif.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void run() {
+        byte b = this.a;
+        qtd qtdVar = this.b;
+        switch (b) {
+            case 0:
+                bl6 bl6Var = qtd.i;
+                Log.i(bl6Var.a, bl6Var.d("transfer with type = %d has timed out", Integer.valueOf(qtdVar.e)));
+                qtdVar.b(101);
+                return;
+            default:
+                zz8 zz8Var = new zz8(qtdVar, (byte) 29);
+                gja gjaVar = qtdVar.f;
+                j7f.h(gjaVar);
+                gjaVar.a(zz8Var);
+                return;
+        }
     }
 }

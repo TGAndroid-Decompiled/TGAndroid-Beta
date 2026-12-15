@@ -1,3 +1,5 @@
 package defpackage;
-public interface n4a {
+public final class n4a {
+    public String a;
+    public int b;
 }

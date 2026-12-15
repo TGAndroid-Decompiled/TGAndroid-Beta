@@ -1,31 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class h44 extends pjc {
-    public h44(Context context, int i, jmc jmcVar, omc omcVar, rxb rxbVar) {
-        super(context, i, -1, false, jmcVar, omcVar, null, rxbVar, -1, 0);
-        this.z2 = true;
-        setOverScrollMode(2);
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class h44 {
+    public final TLRPC.StickerSetCovered a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
+
+    public h44(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
+        }
+        this.e = document;
     }
 
-    public final void S1(View view) {
-        int i;
-        if (view != null) {
-            float M = bm.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            if (x < M) {
-                i = (int) (x - M);
-            } else if (width2 > width) {
-                i = (int) (width2 - width);
-            } else {
-                i = 0;
-            }
-            if (i != 0) {
-                bm.K(this, new ml7(this, view, i, (byte) 28));
-            }
-        }
+    public h44(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
+        this.a = stickerSetCovered;
+        this.b = null;
+        this.c = stickerSetCovered.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

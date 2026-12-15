@@ -1,124 +1,148 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.a;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.ui.ProfileActivity;
-public final class x09 extends View implements d29 {
-    public final float[] E;
-    public boolean F;
-    public float G;
-    public float H;
-    public float[] I;
-    public long J;
-    public float K;
-    public int L;
-    public float M;
-    public int N;
-    public float O;
-    public int P;
-    public final ProfileActivity Q;
-    public final int a;
-    public final Rect b;
-    public final Rect c;
-    public final RectF d;
-    public final GradientDrawable e;
-    public final GradientDrawable f;
-    public final ValueAnimator h;
-    public final float[] n;
-    public final Paint r;
-    public final Paint s;
-    public final Paint w;
-    public final GradientDrawable[] x;
-    public final boolean[] y;
+public final class x09 extends mla {
+    public final y09 h;
 
-    public x09(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x09.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
-    }
-
-    @Override
-    public final void a() {
-        Arrays.fill(this.y, false);
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        this.y[!z ? 1 : 0] = true;
-        postInvalidateOnAnimation();
-    }
-
-    @Override
-    public final void c() {
-        RectF rectF = ProfileActivity.s7;
-        this.Q.p4(false);
-    }
-
-    @Override
-    public final void d() {
-        invalidate();
-    }
-
-    public final void e(boolean z, float f) {
-        int i = (int) (255.0f * f);
-        this.e.setAlpha(i);
-        this.f.setAlpha(i);
-        this.r.setAlpha((int) (66.0f * f));
-        this.s.setAlpha((int) (85.0f * f));
-        this.w.setAlpha(i);
-        this.H = f;
-        if (!z) {
-            this.G = f;
+    public x09(y09 y09Var, Context context, k09 k09Var) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        this.h = y09Var;
+        this.f = dlc.t0;
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        zu2.r(textView, 1, 15.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (hi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        invalidate();
-    }
-
-    public final void f(boolean z, float f) {
-        if (z != this.F) {
-            this.F = z;
-            ValueAnimator valueAnimator = this.h;
-            valueAnimator.cancel();
-            float f2 = this.G;
-            float[] fArr = this.n;
-            float V1 = bm.V1(f2, fArr);
-            float f3 = 1.0f;
-            if (z) {
-                valueAnimator.setDuration(((1.0f - V1) * 250.0f) / f);
+        textView.setGravity(i | 16);
+        ezb.X(textView, cyb.F6, k09Var);
+        if (hi6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(textView, h3f.t(-1, -2, i2 | 48, 21, 15, 21, 0));
+        fd6 fd6Var = new fd6(context, k09Var);
+        this.b = fd6Var;
+        ezb.X(fd6Var, cyb.A6, k09Var);
+        fd6Var.setTextSize(1, 14.0f);
+        ezb.G(fd6Var, cyb.D6, k09Var);
+        ezb.C(fd6Var, cyb.E6, k09Var);
+        fd6Var.setMovementMethod(new xl((byte) 0));
+        if (hi6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        fd6Var.setGravity(i3);
+        if (hi6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        addView(fd6Var, h3f.t(-2, -2, i4, 21, 14, 21, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        addView(linearLayout, h3f.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
+        for (int i7 = 0; i7 < 2; i7++) {
+            TextView textView2 = new TextView(context);
+            textView2.setBackground(uxb.f(cyb.xi, 8.0f));
+            r9f.b(textView2, 0.02f, 1.5f);
+            textView2.setLines(1);
+            textView2.setSingleLine(true);
+            textView2.setGravity(1);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            textView2.setGravity(17);
+            ezb.X(textView2, cyb.Bi, k09Var);
+            textView2.setTextSize(1, 14.0f);
+            textView2.setTypeface(bm.o());
+            if (i7 == 0) {
+                i5 = 0;
             } else {
-                valueAnimator.setDuration((250.0f * V1) / f);
+                i5 = 4;
             }
-            fArr[0] = V1;
-            if (!z) {
-                f3 = 0.0f;
+            if (i7 == 0) {
+                i6 = 4;
+            } else {
+                i6 = 0;
             }
-            fArr[1] = f3;
-            valueAnimator.start();
+            linearLayout.addView(textView2, h3f.m(0.5f, 0, 44, i5, i6, 0));
+            if (i7 == 0) {
+                this.c = textView2;
+                textView2.setOnClickListener(new View.OnClickListener(this) {
+                    public final x09 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onClick(View view) {
+                        byte b = r2;
+                        x09 x09Var = this.b;
+                        switch (b) {
+                            case 0:
+                                bm.f3(new ji7(x09Var, x09Var.e, (byte) 13));
+                                return;
+                            default:
+                                int i8 = x09Var.e;
+                                ProfileActivity profileActivity = x09Var.h.f;
+                                if (i8 == 0) {
+                                    profileActivity.presentFragment(new x8(3));
+                                    return;
+                                } else {
+                                    profileActivity.presentFragment(new thc(8, null));
+                                    return;
+                                }
+                        }
+                    }
+                });
+            } else {
+                this.d = textView2;
+                textView2.setOnClickListener(new View.OnClickListener(this) {
+                    public final x09 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onClick(View view) {
+                        byte b = r2;
+                        x09 x09Var = this.b;
+                        switch (b) {
+                            case 0:
+                                bm.f3(new ji7(x09Var, x09Var.e, (byte) 13));
+                                return;
+                            default:
+                                int i8 = x09Var.e;
+                                ProfileActivity profileActivity = x09Var.h.f;
+                                if (i8 == 0) {
+                                    profileActivity.presentFragment(new x8(3));
+                                    return;
+                                } else {
+                                    profileActivity.presentFragment(new thc(8, null));
+                                    return;
+                                }
+                        }
+                    }
+                });
+            }
         }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x09.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
-        Rect rect = this.b;
-        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
-        Rect rect2 = this.c;
-        rect2.set(0, (int) (i2 - (bm.M(72.0f) * 0.5f)), i, i2);
-        this.e.setBounds(0, rect.bottom, i, bm.M(16.0f) + currentActionBarHeight);
-        RectF rectF = ProfileActivity.s7;
-        this.f.setBounds(0, ((i2 - this.Q.e2()) - bm.M(72.0f)) - bm.M(24.0f), i, rect2.top);
-        GradientDrawable[] gradientDrawableArr = this.x;
-        int i5 = i / 5;
-        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
-        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 }

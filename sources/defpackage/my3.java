@@ -1,6 +1,11 @@
 package defpackage;
-public final class my3 {
-    public int a;
-    public int b;
-    public CharSequence c;
+
+import android.graphics.drawable.Drawable;
+public abstract class my3 extends Drawable {
+    public boolean a = false;
+    public int b = 268435456;
+
+    public abstract boolean a();
+
+    public abstract void b();
 }

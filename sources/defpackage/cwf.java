@@ -1,124 +1,75 @@
 package defpackage;
+public final class cwf implements jwf {
+    public final zsf a;
+    public final twf b;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class cwf extends ika {
-    public final e3 b;
-
-    public cwf(e3 e3Var) {
-        super((byte) 2);
-        this.b = e3Var;
+    public cwf(twf twfVar, euf eufVar, zsf zsfVar) {
+        this.b = twfVar;
+        this.a = zsfVar;
     }
 
     @Override
-    public final void clear() {
-        this.b.clear();
+    public final void a(Object obj) {
+        this.b.getClass();
+        swf swfVar = ((luf) obj).zzc;
+        if (swfVar.d) {
+            swfVar.d = false;
+        }
+        obj.getClass();
+        throw new ClassCastException();
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        try {
-            return ((wr2) this.b.d).entrySet().contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
+    public final boolean b(luf lufVar, luf lufVar2) {
+        this.b.getClass();
+        if (!lufVar.zzc.equals(lufVar2.zzc)) {
             return false;
-        }
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this.b, (char) 0);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Object obj2;
-        if (!contains(obj)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        entry.getClass();
-        tmd tmdVar = (tmd) this.b.e;
-        Object key = entry.getKey();
-        wr2 wr2Var = tmdVar.c;
-        wr2Var.getClass();
-        try {
-            obj2 = wr2Var.remove(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
-        }
-        Collection collection = (Collection) obj2;
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            tmdVar.d -= size;
-            return true;
         }
         return true;
     }
 
     @Override
-    public final boolean removeAll(Collection collection) {
-        try {
-            if (collection != null) {
-                return mgf.a(this, collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            boolean z = false;
-            for (Object obj : collection) {
-                z |= remove(obj);
-            }
-            return z;
-        }
+    public final void c(Object obj, Object obj2) {
+        kwf.o(this.b, obj, obj2);
     }
 
     @Override
-    public final boolean retainAll(Collection collection) {
-        int i;
-        try {
-            if (collection != null) {
-                return super.retainAll(collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            int size = collection.size();
-            if (size < 3) {
-                if (size >= 0) {
-                    i = size + 1;
-                } else {
-                    ei6.j(ms9.j(size, "expectedSize cannot be negative but was: "));
-                    return false;
-                }
-            } else if (size < 1073741824) {
-                i = (int) Math.ceil(size / 0.75d);
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            HashSet hashSet = new HashSet(i);
-            for (Object obj : collection) {
-                if (contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
-                }
-            }
-            tmd tmdVar = (tmd) this.b.e;
-            nkd nkdVar = tmdVar.a;
-            if (nkdVar == null) {
-                nkdVar = new nkd(tmdVar, tmdVar.c);
-                tmdVar.a = nkdVar;
-            }
-            return nkdVar.retainAll(hashSet);
+    public final int d(luf lufVar) {
+        this.b.getClass();
+        swf swfVar = lufVar.zzc;
+        int i = swfVar.c;
+        if (i == -1) {
+            swfVar.c = 0;
+            return 0;
         }
+        return i;
     }
 
     @Override
-    public final int size() {
-        return ((wr2) this.b.d).size();
+    public final int e(luf lufVar) {
+        this.b.getClass();
+        lufVar.zzc.getClass();
+        return 506991;
+    }
+
+    @Override
+    public final boolean f(Object obj) {
+        zu2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final void g(Object obj, rle rleVar) {
+        zu2.t(obj);
+        throw null;
+    }
+
+    @Override
+    public final luf zzc() {
+        zsf zsfVar = this.a;
+        if (zsfVar instanceof luf) {
+            return (luf) ((luf) zsfVar).h(4, null);
+        }
+        return ((kuf) ((luf) zsfVar).h(5, null)).b();
     }
 }

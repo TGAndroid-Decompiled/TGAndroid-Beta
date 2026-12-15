@@ -1,46 +1,8 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class lg8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
+import java.util.ArrayList;
+public interface lg8 {
+    void N();
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        if (View.MeasureSpec.getMode(i) == 1073741824) {
-            i3 = View.MeasureSpec.getSize(i);
-        } else {
-            i3 = this.d;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
-    }
-
-    public void setItemSize(int i) {
-        this.d = i;
-    }
-
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(2131232540);
-            imageView.setImageResource(2131232541);
-            textView.setText(fi6.M0(2131752568, null));
-            imageView2.setLayoutParams(x2f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(x2f.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
-        }
-        imageView2.setImageResource(2131232542);
-        imageView.setImageResource(2131232543);
-        textView.setText(fi6.M0(2131750427, null));
-        imageView2.setLayoutParams(x2f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(x2f.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-    }
+    void f(ArrayList arrayList);
 }

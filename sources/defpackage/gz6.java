@@ -1,45 +1,33 @@
 package defpackage;
 
 import android.net.Uri;
+import android.os.Bundle;
 import j$.util.Objects;
-public class gz6 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
+public final class gz6 {
+    public static final gz6 d = new gz6(new lp3((byte) 17, false));
+    public static final String e;
+    public static final String f;
+    public static final String g;
     public final Uri a;
     public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public final String g;
+    public final Bundle c;
 
     static {
-        String str = gmc.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
+        String str = nmc.a;
+        e = "0";
+        f = "1";
+        g = "2";
     }
 
-    public gz6(fz6 fz6Var) {
-        this.a = fz6Var.a;
-        this.b = fz6Var.b;
-        this.c = fz6Var.c;
-        this.d = fz6Var.d;
-        this.e = fz6Var.e;
-        this.f = fz6Var.f;
-        this.g = fz6Var.g;
+    public gz6(lp3 lp3Var) {
+        this.a = (Uri) lp3Var.b;
+        this.b = (String) lp3Var.c;
+        this.c = (Bundle) lp3Var.d;
     }
 
     public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
         if (this == obj) {
             return true;
         }
@@ -47,8 +35,20 @@ public class gz6 {
             return false;
         }
         gz6 gz6Var = (gz6) obj;
-        if (this.a.equals(gz6Var.a) && Objects.equals(this.b, gz6Var.b) && Objects.equals(this.c, gz6Var.c) && this.d == gz6Var.d && this.e == gz6Var.e && Objects.equals(this.f, gz6Var.f) && Objects.equals(this.g, gz6Var.g)) {
-            return true;
+        if (Objects.equals(this.a, gz6Var.a) && Objects.equals(this.b, gz6Var.b)) {
+            if (this.c == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (gz6Var.c == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z == z2) {
+                return true;
+            }
         }
         return false;
     }
@@ -56,34 +56,24 @@ public class gz6 {
     public final int hashCode() {
         int hashCode;
         int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
+        int i = 0;
+        Uri uri = this.a;
+        if (uri == null) {
             hashCode = 0;
         } else {
-            hashCode = str.hashCode();
+            hashCode = uri.hashCode();
         }
-        int i3 = (hashCode4 + hashCode) * 31;
-        String str2 = this.c;
-        if (str2 == null) {
+        int i2 = hashCode * 31;
+        String str = this.b;
+        if (str == null) {
             hashCode2 = 0;
         } else {
-            hashCode2 = str2.hashCode();
+            hashCode2 = str.hashCode();
         }
-        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
-        String str3 = this.f;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
+        int i3 = (i2 + hashCode2) * 31;
+        if (this.c != null) {
+            i = 1;
         }
-        int i5 = (i4 + hashCode3) * 31;
-        String str4 = this.g;
-        if (str4 != null) {
-            i2 = str4.hashCode();
-        }
-        return i5 + i2;
+        return i3 + i;
     }
 }

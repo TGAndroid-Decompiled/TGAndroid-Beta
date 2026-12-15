@@ -1,46 +1,24 @@
 package defpackage;
+public final class cdd extends bdd {
+    public cdd() {
+    }
 
-import android.view.WindowInsets;
-public abstract class cdd {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 == 128) {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
-                }
-                i2 |= statusBars;
-            }
-        }
-        return i2;
+    @Override
+    public void c(int i, uw5 uw5Var) {
+        this.c.setInsets(mdd.a(i), uw5Var.d());
+    }
+
+    @Override
+    public void d(int i, uw5 uw5Var) {
+        this.c.setInsetsIgnoringVisibility(mdd.a(i), uw5Var.d());
+    }
+
+    @Override
+    public void j(int i, boolean z) {
+        this.c.setVisible(mdd.a(i), z);
+    }
+
+    public cdd(ndd nddVar) {
+        super(nddVar);
     }
 }

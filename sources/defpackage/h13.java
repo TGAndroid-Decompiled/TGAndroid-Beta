@@ -3,36 +3,36 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class h13 extends yhc {
+public final class h13 extends fic {
     public static final int b = 0;
 
     static {
-        yhc.h(new yhc());
+        fic.h(new fic());
     }
 
     @Override
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        qba qbaVar = (qba) view;
-        qbaVar.w = (TLRPC.TL_help_country) zhcVar.H;
-        qbaVar.f();
-        qbaVar.setDivider(z);
-        qbaVar.c(zhcVar.e, false);
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        tba tbaVar = (tba) view;
+        tbaVar.w = (TLRPC.TL_help_country) gicVar.H;
+        tbaVar.f();
+        tbaVar.setDivider(z);
+        tbaVar.c(gicVar.e, false);
     }
 
     @Override
-    public final boolean c(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.K(zhcVar2);
+    public final boolean c(gic gicVar, gic gicVar2) {
+        return gicVar.K(gicVar2);
     }
 
     @Override
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        qba qbaVar = new qba(context, rxbVar);
-        qbaVar.setBackground(null);
-        return qbaVar;
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        tba tbaVar = new tba(context, yxbVar);
+        tbaVar.setBackground(null);
+        return tbaVar;
     }
 
     @Override
-    public final boolean e(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.L(zhcVar2);
+    public final boolean e(gic gicVar, gic gicVar2) {
+        return gicVar.L(gicVar2);
     }
 }

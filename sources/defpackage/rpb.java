@@ -1,32 +1,37 @@
 package defpackage;
 
-import org.webrtc.SurfaceTextureHelper;
-public final class rpb implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+public class rpb extends pi3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
-    public rpb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    @Override
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog == null) {
+            this.s0 = false;
+            AlertDialog alertDialog2 = this.D0;
+            if (alertDialog2 == null) {
+                Context n = n();
+                j7f.h(n);
+                AlertDialog create = new AlertDialog.Builder(n).create();
+                this.D0 = create;
+                return create;
+            }
+            return alertDialog2;
+        }
+        return alertDialog;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
-                return;
-            case 1:
-                surfaceTextureHelper.lambda$dispose$6();
-                return;
-            case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
-                return;
-            default:
-                surfaceTextureHelper.lambda$forceFrame$3();
-                return;
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
     }
 }

@@ -469,7 +469,7 @@ public class HardwareVideoEncoder implements VideoEncoder {
     public boolean isSemiPlanar(int i) {
         if (i != 19) {
             if (i != 21 && i != 2141391872 && i != 2141391876) {
-                ei6.j(ms9.j(i, "Unsupported colorFormat: "));
+                gi6.j(ps9.j(i, "Unsupported colorFormat: "));
                 return false;
             }
             return true;

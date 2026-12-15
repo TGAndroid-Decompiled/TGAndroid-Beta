@@ -1,15 +1,32 @@
 package defpackage;
-public final class cyd {
-    static {
-        int i = jud.a;
-        Class cls = cud.a;
-        if (cls != null) {
-            try {
-                jud judVar = (jud) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        int i2 = jud.a;
+
+import j$.util.Objects;
+public final class cyd extends wud {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public cyd(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        egf.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

@@ -1,24 +1,39 @@
 package defpackage;
+public final class dqb {
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-import org.telegram.messenger.a;
-public final class dqb implements hy7, jy7 {
-    public final fqb a;
-
-    @Override
-    public final String c(int i) {
-        return this.a.n[i];
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    @Override
-    public final void k(ly7 ly7Var, int i) {
-        fqb fqbVar = this.a;
-        fqbVar.b();
-        doa.n1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", doa.n1).apply();
-        fqbVar.invalidate();
-        try {
-            ly7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    public final float a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dqb.a():float");
+    }
+
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
+        }
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
+                this.a = b();
+            } else {
+                return;
+            }
         }
     }
 }

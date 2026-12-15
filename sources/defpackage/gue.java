@@ -1,19 +1,41 @@
 package defpackage;
 public abstract class gue {
-    public static long a(double d) {
-        a7f.e("not a normal value", b(d));
-        int exponent = Math.getExponent(d);
-        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
-        if (exponent == -1023) {
-            return doubleToRawLongBits << 1;
+    public static final void a(jc1 jc1Var, qz2 qz2Var, boolean z) {
+        Object g;
+        djc djcVar;
+        Object r = jc1Var.r();
+        Throwable f = jc1Var.f(r);
+        if (f != null) {
+            g = new an9(f);
+        } else {
+            g = jc1Var.g(r);
         }
-        return doubleToRawLongBits | 4503599627370496L;
-    }
-
-    public static boolean b(double d) {
-        if (Math.getExponent(d) <= 1023) {
-            return true;
+        if (z) {
+            qz2Var.getClass();
+            xr3 xr3Var = (xr3) qz2Var;
+            rz2 rz2Var = xr3Var.e;
+            Object obj = xr3Var.h;
+            d03 context = rz2Var.getContext();
+            Object c = etd.c(context, obj);
+            if (c != etd.a) {
+                djcVar = dpe.c(rz2Var, context, c);
+            } else {
+                djcVar = null;
+            }
+            try {
+                rz2Var.resumeWith(g);
+                if (djcVar != null && !djcVar.S()) {
+                    return;
+                }
+                etd.a(context, c);
+                return;
+            } catch (Throwable th) {
+                if (djcVar == null || djcVar.S()) {
+                    etd.a(context, c);
+                }
+                throw th;
+            }
         }
-        return false;
+        qz2Var.resumeWith(g);
     }
 }

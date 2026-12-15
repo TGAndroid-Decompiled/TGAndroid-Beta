@@ -1,56 +1,87 @@
 package defpackage;
 
-import android.graphics.Point;
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.util.ArrayList;
-public final class pk3 implements dj5, rf9 {
-    public final nm3 a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class pk3 extends nb6 {
+    public boolean I;
+    public boolean J;
+    public ValueAnimator K;
+    public final nm3 L;
+    public final om3 M;
 
-    public pk3(nm3 nm3Var) {
-        this.a = nm3Var;
+    public pk3(om3 om3Var, nm3 nm3Var) {
+        this.M = om3Var;
+        this.L = nm3Var;
     }
 
     @Override
-    public final void a(ej5 ej5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(vl7.a(-j, 0L));
-        nm3 nm3Var = this.a;
-        hm3 hm3Var = nm3Var.E2;
-        if (nm3Var.D2) {
-            nm3Var.removeSelfFromStack();
+    public final int Q0() {
+        nm3 nm3Var = this.L;
+        if (nm3Var.s == 0 && this.M.y3() && nm3Var.w == 2) {
+            return 1;
         }
-        hm3Var.r(nm3Var, arrayList, null, true, nm3Var.L2, nm3Var.M2, nm3Var.N2, null);
+        return 0;
     }
 
     @Override
-    public final void e() {
-        Point point = bm.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
+    public final void a0(yj2 yj2Var, bh9 bh9Var) {
+        boolean z = o21.a;
+        try {
+            super.a0(yj2Var, bh9Var);
+        } catch (IndexOutOfBoundsException e) {
+            bg4.g(e, true);
+            bm.f3(new ok3(this.L, (byte) 0));
         }
     }
 
     @Override
-    public final boolean mo23g(float f, float f2, int i, View view) {
-        boolean z = view instanceof d49;
-        nm3 nm3Var = this.a;
-        if (z) {
-            d49 d49Var = (d49) view;
-            if (d49Var.o0) {
-                nm3Var.j5(d49Var.getDialogId(), view);
-                return true;
-            }
-        }
-        ul3 ul3Var = nm3Var.D0;
-        tc9 tc9Var = ul3Var.b0;
-        return nm3Var.E4(view, i, f, ul3Var.e0);
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
     }
 
     @Override
-    public final void h(float f) {
-        Point point = bm.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
+    public final void e0() {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.K.cancel();
         }
+        nm3 nm3Var = this.L;
+        if (nm3Var.a.getScrollState() != 1) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M.U, 0.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new fl(this, nm3Var, (byte) 14));
+            this.K.addListener(new zi2(this, (byte) 9));
+            this.K.setDuration(200L);
+            this.K.setInterpolator(f73.f);
+            this.K.start();
+        }
+    }
+
+    @Override
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.L.a.getPaddingTop();
+        }
+        super.g1(i, i2);
+    }
+
+    @Override
+    public final int n0(int r23, defpackage.yj2 r24, defpackage.bh9 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk3.n0(int, yj2, bh9):int");
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, bh9 bh9Var, int i) {
+        if (this.M.y3() && i == 1) {
+            super.u0(recyclerView, bh9Var, i);
+            return;
+        }
+        pb6 pb6Var = new pb6(recyclerView.getContext(), 0);
+        pb6Var.a = i;
+        v0(pb6Var);
     }
 }

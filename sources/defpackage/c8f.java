@@ -1,12 +1,13 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.SharedPreferences;
 public abstract class c8f {
-    public static boolean a(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            float f = fArr[0];
-            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
-                return true;
-            }
+    public static SharedPreferences a(Context context) {
+        Context applicationContext = context.getApplicationContext();
+        if (applicationContext != null) {
+            context = applicationContext;
         }
-        return false;
+        return context.getSharedPreferences("com.google.firebase.messaging", 0);
     }
 }

@@ -20,15 +20,15 @@ public final class ia1 implements RequestDelegate {
     public final Object g;
     public final Object h;
 
-    public ia1(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, dd6 dd6Var, vy0 vy0Var, rxb rxbVar) {
+    public ia1(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, fd6 fd6Var, vy0 vy0Var, yxb yxbVar) {
         this.a = (byte) 0;
         this.b = i;
         this.c = inputGroupCall;
         this.d = strArr;
         this.e = frameLayout;
-        this.f = dd6Var;
+        this.f = fd6Var;
         this.g = vy0Var;
-        this.h = rxbVar;
+        this.h = yxbVar;
     }
 
     @Override
@@ -45,17 +45,17 @@ public final class ia1 implements RequestDelegate {
                 TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
                 String[] strArr = (String[]) obj5;
                 FrameLayout frameLayout = (FrameLayout) obj4;
-                dd6 dd6Var = (dd6) obj3;
+                fd6 fd6Var = (fd6) obj3;
                 vy0 vy0Var = (vy0) obj2;
-                rxb rxbVar = (rxb) obj;
+                yxb yxbVar = (yxb) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 int i = this.b;
                 if (z) {
-                    ij7.s1(i).Z3((TLRPC.Updates) tLObject, false);
+                    lj7.s1(i).Z3((TLRPC.Updates) tLObject, false);
                 }
                 TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
                 exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new ro0(strArr, frameLayout, dd6Var, vy0Var, rxbVar, (byte) 2));
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new ro0(strArr, frameLayout, fd6Var, vy0Var, yxbVar, (byte) 2));
                 return;
             case 1:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
@@ -81,7 +81,7 @@ public final class ia1 implements RequestDelegate {
                 bm.f3(new kl0((ExternalActionActivity) obj6, (de) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
                 return;
             default:
-                bm.f3(new gz1((sn6) obj6, tLObject, tL_error, (lx8) obj5, this.b, (ox8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                bm.f3(new gz1((un6) obj6, tLObject, tL_error, (ox8) obj5, this.b, (rx8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
                 return;
         }
     }

@@ -3,16 +3,16 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class e32 implements jmc {
+public final class e32 implements qmc {
     public final byte a;
     public final l32 b;
-    public final ij7 c;
+    public final lj7 c;
     public final int d;
 
-    public e32(l32 l32Var, ij7 ij7Var, int i, byte b) {
+    public e32(l32 l32Var, lj7 lj7Var, int i, byte b) {
         this.a = b;
         this.b = l32Var;
-        this.c = ij7Var;
+        this.c = lj7Var;
         this.d = i;
     }
 
@@ -24,7 +24,7 @@ public final class e32 implements jmc {
         byte b = this.a;
         boolean z = false;
         int i = this.d;
-        ij7 ij7Var = this.c;
+        lj7 lj7Var = this.c;
         l32 l32Var = this.b;
         switch (b) {
             case 0:
@@ -33,7 +33,7 @@ public final class e32 implements jmc {
                 l32Var.p0 = -1;
                 l32Var.y0 = false;
                 if (messages_botresults != null) {
-                    ij7Var.k4(messages_botresults.users, false);
+                    lj7Var.k4(messages_botresults.users, false);
                     ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
                     int size = arrayList.size();
                     int i2 = 0;
@@ -53,7 +53,7 @@ public final class e32 implements jmc {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = wkc.h(i).e();
+                                long e = dlc.h(i).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -64,9 +64,9 @@ public final class e32 implements jmc {
                                 tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
                                 tL_message.flags |= 768;
                                 ?? obj3 = new Object();
-                                xa7 xa7Var = new xa7(i, tL_message, false, true);
-                                obj3.e = xa7Var;
-                                TLRPC.Document F0 = xa7Var.F0();
+                                ab7 ab7Var = new ab7(i, tL_message, false, true);
+                                obj3.e = ab7Var;
+                                TLRPC.Document F0 = ab7Var.F0();
                                 if (F0 != null) {
                                     int i4 = 0;
                                     while (true) {
@@ -103,8 +103,8 @@ public final class e32 implements jmc {
                 l32Var.j0 = -1;
                 l32Var.l0 = false;
                 if (messages_messages != null) {
-                    ij7Var.k4(messages_messages.users, false);
-                    ij7Var.d4(messages_messages.chats, false);
+                    lj7Var.k4(messages_messages.users, false);
+                    lj7Var.d4(messages_messages.chats, false);
                     ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                     int size2 = arrayList3.size();
                     int i5 = 0;
@@ -112,9 +112,9 @@ public final class e32 implements jmc {
                         TLRPC.Message message = arrayList3.get(i5);
                         i5++;
                         ?? obj4 = new Object();
-                        xa7 xa7Var2 = new xa7(i, message, false, true);
-                        obj4.e = xa7Var2;
-                        TLRPC.Document F02 = xa7Var2.F0();
+                        ab7 ab7Var2 = new ab7(i, message, false, true);
+                        obj4.e = ab7Var2;
+                        TLRPC.Document F02 = ab7Var2.F0();
                         if (F02 != null) {
                             int i6 = 0;
                             while (true) {

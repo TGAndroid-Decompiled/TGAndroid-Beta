@@ -1,8 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-public interface rv3 {
-    int a(Context context, String str, boolean z);
+import dalvik.system.DelegateLastClassLoader;
+public abstract class rv3 {
+    public static DelegateLastClassLoader a(ClassLoader classLoader, String str) {
+        return new DelegateLastClassLoader(str, classLoader);
+    }
 
-    int b(Context context, String str);
+    public static void b() {
+    }
 }

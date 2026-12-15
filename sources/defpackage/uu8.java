@@ -1,17 +1,62 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
 import android.view.View;
-public final class uu8 extends View {
-    public final vu8 a;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class uu8 extends FrameLayout implements vxb {
+    public static final int f = 0;
+    public final mf0 a;
+    public final tu8 b;
+    public final Paint c;
+    public boolean d;
+    public final ad0 e;
 
-    public uu8(vu8 vu8Var, Context context) {
+    public uu8(Context context, float f2) {
         super(context);
-        this.a = vu8Var;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = true;
+        this.e = new ad0((yxb) null);
+        mf0 mf0Var = new mf0(getContext());
+        this.a = mf0Var;
+        mf0Var.setRoundRadius(bm.M(f2));
+        ?? view = new View(context);
+        TextPaint textPaint = new TextPaint(1);
+        view.a = textPaint;
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        int i = cyb.U6;
+        textPaint.setColor(cyb.v0(null, i, false));
+        ps9.o(textPaint, bm.M(11.5f));
+        this.b = view;
+        view.setAlpha(0.0f);
+        addView(mf0Var, h3f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView((View) view, h3f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
+        paint.setColor(cyb.v0(null, i, false));
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uu8.draw(android.graphics.Canvas):void");
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.c.setColor(cyb.v0(null, cyb.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

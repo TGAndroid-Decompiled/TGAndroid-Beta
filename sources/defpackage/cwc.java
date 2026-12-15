@@ -1,30 +1,42 @@
 package defpackage;
 
-import android.media.AudioManager;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
-public final class cwc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final AudioManager c;
+public final class cwc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
+    public final VoIPService a;
 
-    public cwc(VoIPService voIPService, AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = audioManager;
+    public cwc(VoIPService voIPService) {
+        this.a = voIPService;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.P(voIPService, audioManager);
-                return;
-            default:
-                VoIPService.Z(voIPService, audioManager);
-                return;
-        }
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        this.a.lambda$createGroupInstance$77(z, z2);
+    }
+
+    @Override
+    public final void onMediaStateUpdated(int i, int i2) {
+        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
+    }
+
+    @Override
+    public final void onSignalBarsUpdated(int i) {
+        this.a.onSignalBarCountChanged(i);
+    }
+
+    @Override
+    public final void onSignalingData(byte[] bArr) {
+        this.a.onSignalingData(bArr);
+    }
+
+    @Override
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.onConnectionStateChanged(i, z);
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
     }
 }

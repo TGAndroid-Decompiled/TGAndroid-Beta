@@ -1,35 +1,28 @@
 package defpackage;
-public enum e6c extends t6c {
+public enum e6c extends a7c {
     public e6c() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
+        super("Doctype", 50);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        t3c t3cVar = d4cVar.m;
+    public final void c(k4c k4cVar, ul1 ul1Var) {
         char d = ul1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                o4c o4cVar = t6c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        t3cVar.f.append(d);
-                        return;
-                    }
-                    d4cVar.l(this);
-                    d4cVar.j();
-                    d4cVar.c = o4cVar;
+        f6c f6cVar = a7c.p0;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '>') {
+                if (d != 65535) {
+                    k4cVar.m(this);
+                    k4cVar.c = f6cVar;
                     return;
                 }
-                d4cVar.m(this);
-                d4cVar.j();
-                d4cVar.c = o4cVar;
-                return;
+                k4cVar.l(this);
             }
-            d4cVar.c = t6c.w0;
+            k4cVar.m(this);
+            k4cVar.m.s();
+            k4cVar.j();
+            k4cVar.c = a7c.a;
             return;
         }
-        d4cVar.m(this);
-        t3cVar.f.append((char) 65533);
+        k4cVar.c = f6cVar;
     }
 }

@@ -64,14 +64,14 @@ public final class po3 implements GLSurfaceView.Renderer {
         } else {
             try {
                 long nanoTime = System.nanoTime();
-                uw4 uw4Var = this.d.a;
+                ww4 ww4Var = this.d.a;
                 long j = this.a;
                 if (j == 0) {
                     min = 0.016666668f;
                 } else {
                     min = Math.min(0.1f, ((float) (nanoTime - j)) / 1.0E9f);
                 }
-                uw4Var.G = min;
+                ww4Var.G = min;
                 this.a = nanoTime;
                 ro3 ro3Var = this.d;
                 ro3Var.a.c.A = ro3Var.x;
@@ -120,7 +120,7 @@ public final class po3 implements GLSurfaceView.Renderer {
                 }
                 throw new IllegalStateException("Diamond GL error: " + glGetError);
             } catch (RuntimeException e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
                 this.d.r = true;
                 this.d.post(new xf3(this, (byte) 15));
             }
@@ -145,12 +145,12 @@ public final class po3 implements GLSurfaceView.Renderer {
         this.b = false;
         this.a = 0L;
         this.d.r = false;
-        uw4 uw4Var = this.d.a;
-        uw4Var.c = null;
+        ww4 ww4Var = this.d.a;
+        ww4Var.c = null;
         try {
-            uw4Var.onSurfaceCreated(gl10, eGLConfig);
+            ww4Var.onSurfaceCreated(gl10, eGLConfig);
         } catch (RuntimeException e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
             this.d.r = true;
             this.d.post(new xf3(this, (byte) 15));
         }

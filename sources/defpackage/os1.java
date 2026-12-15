@@ -5,12 +5,12 @@ import android.content.SharedPreferences;
 import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class os1 extends d87 {
+public final class os1 extends g87 {
     public boolean W;
     public final gw1 a0;
 
-    public os1(gw1 gw1Var, Context context, long j, long j2, gw1 gw1Var2, rxb rxbVar) {
-        super(context, j, j2, gw1Var2, rxbVar);
+    public os1(gw1 gw1Var, Context context, long j, long j2, gw1 gw1Var2, yxb yxbVar) {
+        super(context, j, j2, gw1Var2, yxbVar);
         this.a0 = gw1Var;
         this.W = true;
     }
@@ -45,7 +45,7 @@ public final class os1 extends d87 {
                 gw1Var.La(0, botInlineResult.content.url, null, null, false);
                 return;
             }
-            int[] h1 = xa7.h1(botInlineResult);
+            int[] h1 = ab7.h1(botInlineResult);
             sq1 sq1Var = gw1Var.lb;
             String str = botInlineResult.title;
             if (str == null) {
@@ -54,7 +54,7 @@ public final class os1 extends d87 {
             String str2 = str;
             String str3 = botInlineResult.description;
             String str4 = botInlineResult.content.url;
-            hy3.D0(gw1Var, null, sq1Var, str2, str3, str4, str4, h1[0], h1[1], -1, gw1Var.U7());
+            jy3.D0(gw1Var, null, sq1Var, str2, str3, str4, str4, h1[0], h1[1], -1, gw1Var.U7());
         }
     }
 
@@ -64,14 +64,14 @@ public final class os1 extends d87 {
         gw1 gw1Var = this.a0;
         ws1 ws1Var = gw1Var.a0;
         if (ws1Var != null) {
-            t77 adapter = getAdapter();
+            w77 adapter = getAdapter();
             TLRPC.User user = adapter.x0;
             if (user != null) {
                 str = user.bot_inline_placeholder;
             } else {
                 String str2 = adapter.r0;
                 if (str2 != null && str2.equals("gif")) {
-                    str = fi6.M0(2131745404, null);
+                    str = hi6.M0(2131745404, null);
                 } else {
                     str = null;
                 }
@@ -94,14 +94,14 @@ public final class os1 extends d87 {
     public final void m() {
         gw1 gw1Var = this.a0;
         if (gw1Var.r5 && ((getAdapter().S == null || gw1Var.s5 || gw1Var.t5) && gw1Var.h != null && getAdapter().S != null)) {
-            SharedPreferences e1 = ij7.e1();
+            SharedPreferences e1 = lj7.e1();
             if (!e1.getBoolean("secretbot", false)) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var.Ga, gw1Var.getParentActivity());
-                String M0 = fi6.M0(2131689472, null);
+                String M0 = hi6.M0(2131689472, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                deVar.U = fi6.M0(2131745334, null);
-                alertDialog$Builder.j(fi6.M0(2131747473, null), null);
+                deVar.U = hi6.M0(2131745334, null);
+                alertDialog$Builder.j(hi6.M0(2131747473, null), null);
                 gw1Var.showDialog(deVar);
                 e1.edit().putBoolean("secretbot", true).commit();
             }
@@ -114,13 +114,13 @@ public final class os1 extends d87 {
         boolean z2;
         if (this.W != z) {
             gw1 gw1Var = this.a0;
-            uob uobVar = gw1Var.s1;
+            bpb bpbVar = gw1Var.s1;
             if (!gw1Var.isInPreviewMode() && z) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            bm.S3(uobVar, z2, false);
+            bm.S3(bpbVar, z2, false);
             this.W = z;
         }
     }

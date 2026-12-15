@@ -1,98 +1,271 @@
 package defpackage;
-public final class xtf {
-    public static final xtf b;
-    public static final xtf c;
-    public static final xtf[] d;
-    public static final xtf[] e;
-    public final byte a;
-    xtf EF0;
 
-    static {
-        suf sufVar = suf.DOUBLE;
-        xtf xtfVar = new xtf("DOUBLE", 0, 0, 1, sufVar);
-        suf sufVar2 = suf.FLOAT;
-        xtf xtfVar2 = new xtf("FLOAT", 1, 1, 1, sufVar2);
-        suf sufVar3 = suf.LONG;
-        xtf xtfVar3 = new xtf("INT64", 2, 2, 1, sufVar3);
-        xtf xtfVar4 = new xtf("UINT64", 3, 3, 1, sufVar3);
-        suf sufVar4 = suf.INT;
-        xtf xtfVar5 = new xtf("INT32", 4, 4, 1, sufVar4);
-        xtf xtfVar6 = new xtf("FIXED64", 5, 5, 1, sufVar3);
-        xtf xtfVar7 = new xtf("FIXED32", 6, 6, 1, sufVar4);
-        suf sufVar5 = suf.BOOLEAN;
-        xtf xtfVar8 = new xtf("BOOL", 7, 7, 1, sufVar5);
-        suf sufVar6 = suf.STRING;
-        xtf xtfVar9 = new xtf("STRING", 8, 8, 1, sufVar6);
-        suf sufVar7 = suf.MESSAGE;
-        xtf xtfVar10 = new xtf("MESSAGE", 9, 9, 1, sufVar7);
-        suf sufVar8 = suf.BYTE_STRING;
-        xtf xtfVar11 = new xtf("BYTES", 10, 10, 1, sufVar8);
-        xtf xtfVar12 = new xtf("UINT32", 11, 11, 1, sufVar4);
-        suf sufVar9 = suf.ENUM;
-        xtf xtfVar13 = new xtf("ENUM", 12, 12, 1, sufVar9);
-        xtf xtfVar14 = new xtf("SFIXED32", 13, 13, 1, sufVar4);
-        xtf xtfVar15 = new xtf("SFIXED64", 14, 14, 1, sufVar3);
-        xtf xtfVar16 = new xtf("SINT32", 15, 15, 1, sufVar4);
-        xtf xtfVar17 = new xtf("SINT64", 16, 16, 1, sufVar3);
-        xtf xtfVar18 = new xtf("GROUP", 17, 17, 1, sufVar7);
-        xtf xtfVar19 = new xtf("DOUBLE_LIST", 18, 18, 2, sufVar);
-        xtf xtfVar20 = new xtf("FLOAT_LIST", 19, 19, 2, sufVar2);
-        xtf xtfVar21 = new xtf("INT64_LIST", 20, 20, 2, sufVar3);
-        xtf xtfVar22 = new xtf("UINT64_LIST", 21, 21, 2, sufVar3);
-        xtf xtfVar23 = new xtf("INT32_LIST", 22, 22, 2, sufVar4);
-        xtf xtfVar24 = new xtf("FIXED64_LIST", 23, 23, 2, sufVar3);
-        xtf xtfVar25 = new xtf("FIXED32_LIST", 24, 24, 2, sufVar4);
-        xtf xtfVar26 = new xtf("BOOL_LIST", 25, 25, 2, sufVar5);
-        xtf xtfVar27 = new xtf("STRING_LIST", 26, 26, 2, sufVar6);
-        xtf xtfVar28 = new xtf("MESSAGE_LIST", 27, 27, 2, sufVar7);
-        xtf xtfVar29 = new xtf("BYTES_LIST", 28, 28, 2, sufVar8);
-        xtf xtfVar30 = new xtf("UINT32_LIST", 29, 29, 2, sufVar4);
-        xtf xtfVar31 = new xtf("ENUM_LIST", 30, 30, 2, sufVar9);
-        xtf xtfVar32 = new xtf("SFIXED32_LIST", 31, 31, 2, sufVar4);
-        xtf xtfVar33 = new xtf("SFIXED64_LIST", 32, 32, 2, sufVar3);
-        xtf xtfVar34 = new xtf("SINT32_LIST", 33, 33, 2, sufVar4);
-        xtf xtfVar35 = new xtf("SINT64_LIST", 34, 34, 2, sufVar3);
-        xtf xtfVar36 = new xtf("DOUBLE_LIST_PACKED", 35, 35, 3, sufVar);
-        b = xtfVar36;
-        xtf xtfVar37 = new xtf("FLOAT_LIST_PACKED", 36, 36, 3, sufVar2);
-        xtf xtfVar38 = new xtf("INT64_LIST_PACKED", 37, 37, 3, sufVar3);
-        xtf xtfVar39 = new xtf("UINT64_LIST_PACKED", 38, 38, 3, sufVar3);
-        xtf xtfVar40 = new xtf("INT32_LIST_PACKED", 39, 39, 3, sufVar4);
-        xtf xtfVar41 = new xtf("FIXED64_LIST_PACKED", 40, 40, 3, sufVar3);
-        xtf xtfVar42 = new xtf("FIXED32_LIST_PACKED", 41, 41, 3, sufVar4);
-        xtf xtfVar43 = new xtf("BOOL_LIST_PACKED", 42, 42, 3, sufVar5);
-        xtf xtfVar44 = new xtf("UINT32_LIST_PACKED", 43, 43, 3, sufVar4);
-        xtf xtfVar45 = new xtf("ENUM_LIST_PACKED", 44, 44, 3, sufVar9);
-        xtf xtfVar46 = new xtf("SFIXED32_LIST_PACKED", 45, 45, 3, sufVar4);
-        xtf xtfVar47 = new xtf("SFIXED64_LIST_PACKED", 46, 46, 3, sufVar3);
-        xtf xtfVar48 = new xtf("SINT32_LIST_PACKED", 47, 47, 3, sufVar4);
-        xtf xtfVar49 = new xtf("SINT64_LIST_PACKED", 48, 48, 3, sufVar3);
-        c = xtfVar49;
-        e = new xtf[]{xtfVar, xtfVar2, xtfVar3, xtfVar4, xtfVar5, xtfVar6, xtfVar7, xtfVar8, xtfVar9, xtfVar10, xtfVar11, xtfVar12, xtfVar13, xtfVar14, xtfVar15, xtfVar16, xtfVar17, xtfVar18, xtfVar19, xtfVar20, xtfVar21, xtfVar22, xtfVar23, xtfVar24, xtfVar25, xtfVar26, xtfVar27, xtfVar28, xtfVar29, xtfVar30, xtfVar31, xtfVar32, xtfVar33, xtfVar34, xtfVar35, xtfVar36, xtfVar37, xtfVar38, xtfVar39, xtfVar40, xtfVar41, xtfVar42, xtfVar43, xtfVar44, xtfVar45, xtfVar46, xtfVar47, xtfVar48, xtfVar49, new xtf("GROUP_LIST", 49, 49, 2, sufVar7), new xtf("MAP", 50, 50, 4, suf.VOID)};
-        xtf[] values = values();
-        d = new xtf[values.length];
-        for (xtf xtfVar50 : values) {
-            d[xtfVar50.a] = xtfVar50;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class xtf {
+    public static final Logger e = Logger.getLogger(xtf.class.getName());
+    public static final boolean f = wwf.e;
+    public rle a;
+    public final byte[] b;
+    public final int c;
+    public int d;
+
+    public xtf(int i, byte[] bArr) {
+        int length = bArr.length;
+        if (((length - i) | i) >= 0) {
+            this.b = bArr;
+            this.d = 0;
+            this.c = i;
+            return;
+        }
+        throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(length), 0, Integer.valueOf(i)));
+    }
+
+    public static int m(int i) {
+        if (i >= 0) {
+            return o(i);
+        }
+        return 10;
+    }
+
+    public static int n(String str) {
+        int length;
+        try {
+            length = ywf.c(str);
+        } catch (xwf unused) {
+            length = str.getBytes(uuf.a).length;
+        }
+        return o(length) + length;
+    }
+
+    public static int o(int i) {
+        if ((i & (-128)) == 0) {
+            return 1;
+        }
+        if ((i & (-16384)) == 0) {
+            return 2;
+        }
+        if (((-2097152) & i) == 0) {
+            return 3;
+        }
+        if ((i & (-268435456)) == 0) {
+            return 4;
+        }
+        return 5;
+    }
+
+    public static int p(long j) {
+        int i;
+        if (((-128) & j) == 0) {
+            return 1;
+        }
+        if (j < 0) {
+            return 10;
+        }
+        if (((-34359738368L) & j) != 0) {
+            j >>>= 28;
+            i = 6;
+        } else {
+            i = 2;
+        }
+        if (((-2097152) & j) != 0) {
+            j >>>= 14;
+            i += 2;
+        }
+        if ((j & (-16384)) != 0) {
+            return i + 1;
+        }
+        return i;
+    }
+
+    public final void a(byte b) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            this.d = i + 1;
+            bArr[i] = b;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
     }
 
-    public xtf(String str, int i, int i2, int i3, suf sufVar) {
-        this.a = i2;
-        int i4 = i3 - 1;
-        if (i4 != 1) {
-            if (i4 == 3) {
-                Class cls = sufVar.a;
+    public final void b(int i, byte[] bArr) {
+        try {
+            System.arraycopy(bArr, 0, this.b, this.d, i);
+            this.d += i;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
+        }
+    }
+
+    public final void c(int i, ntf ntfVar) {
+        j((i << 3) | 2);
+        j(ntfVar.j());
+        b(ntfVar.j(), ntfVar.b);
+    }
+
+    public final void d(int i, int i2) {
+        j((i << 3) | 5);
+        e(i2);
+    }
+
+    public final void e(int i) {
+        try {
+            byte[] bArr = this.b;
+            int i2 = this.d;
+            int i3 = i2 + 1;
+            this.d = i3;
+            bArr[i2] = (byte) (i & 255);
+            int i4 = i2 + 2;
+            this.d = i4;
+            bArr[i3] = (byte) ((i >> 8) & 255);
+            int i5 = i2 + 3;
+            this.d = i5;
+            bArr[i4] = (byte) ((i >> 16) & 255);
+            this.d = i2 + 4;
+            bArr[i5] = (byte) ((i >> 24) & 255);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void f(int i, long j) {
+        j((i << 3) | 1);
+        g(j);
+    }
+
+    public final void g(long j) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            int i2 = i + 1;
+            this.d = i2;
+            bArr[i] = (byte) (((int) j) & 255);
+            int i3 = i + 2;
+            this.d = i3;
+            bArr[i2] = (byte) (((int) (j >> 8)) & 255);
+            int i4 = i + 3;
+            this.d = i4;
+            bArr[i3] = (byte) (((int) (j >> 16)) & 255);
+            int i5 = i + 4;
+            this.d = i5;
+            bArr[i4] = (byte) (((int) (j >> 24)) & 255);
+            int i6 = i + 5;
+            this.d = i6;
+            bArr[i5] = (byte) (((int) (j >> 32)) & 255);
+            int i7 = i + 6;
+            this.d = i7;
+            bArr[i6] = (byte) (((int) (j >> 40)) & 255);
+            int i8 = i + 7;
+            this.d = i8;
+            bArr[i7] = (byte) (((int) (j >> 48)) & 255);
+            this.d = i + 8;
+            bArr[i8] = (byte) (((int) (j >> 56)) & 255);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+        }
+    }
+
+    public final void h(int i, String str) {
+        j((i << 3) | 2);
+        int i2 = this.d;
+        try {
+            int o = o(str.length() * 3);
+            int o2 = o(str.length());
+            int i3 = this.c;
+            byte[] bArr = this.b;
+            if (o2 == o) {
+                int i4 = i2 + o2;
+                this.d = i4;
+                int b = ywf.b(str, bArr, i4, i3 - i4);
+                this.d = i2;
+                j((b - i2) - o2);
+                this.d = b;
+                return;
+            }
+            j(ywf.c(str));
+            int i5 = this.d;
+            this.d = ywf.b(str, bArr, i5, i3 - i5);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new in2(e2);
+        } catch (xwf e3) {
+            this.d = i2;
+            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
+            byte[] bytes = str.getBytes(uuf.a);
+            try {
+                int length = bytes.length;
+                j(length);
+                b(length, bytes);
+            } catch (IndexOutOfBoundsException e4) {
+                throw new in2(e4);
+            }
+        }
+    }
+
+    public final void i(int i, int i2) {
+        j((i << 3) | i2);
+    }
+
+    public final void j(int i) {
+        while (true) {
+            int i2 = i & (-128);
+            try {
+                byte[] bArr = this.b;
+                int i3 = this.d;
+                if (i2 == 0) {
+                    this.d = i3 + 1;
+                    bArr[i3] = (byte) i;
+                    return;
+                }
+                this.d = i3 + 1;
+                bArr[i3] = (byte) ((i & 127) | 128);
+                i >>>= 7;
+            } catch (IndexOutOfBoundsException e2) {
+                throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+            }
+        }
+    }
+
+    public final void k(int i, long j) {
+        j(i << 3);
+        l(j);
+    }
+
+    public final void l(long j) {
+        boolean z = f;
+        byte[] bArr = this.b;
+        int i = this.c;
+        if (!z || i - this.d < 10) {
+            while (true) {
+                int i2 = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
+                try {
+                    int i3 = this.d;
+                    if (i2 == 0) {
+                        this.d = i3 + 1;
+                        bArr[i3] = (byte) j;
+                        return;
+                    }
+                    this.d = i3 + 1;
+                    bArr[i3] = (byte) ((((int) j) & 127) | 128);
+                    j >>>= 7;
+                } catch (IndexOutOfBoundsException e2) {
+                    throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
+                }
             }
         } else {
-            Class cls2 = sufVar.a;
+            while (true) {
+                int i4 = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
+                int i5 = (int) j;
+                int i6 = this.d;
+                if (i4 == 0) {
+                    this.d = i6 + 1;
+                    wwf.c.u(bArr, wwf.f + i6, (byte) i5);
+                    return;
+                }
+                this.d = i6 + 1;
+                wwf.c.u(bArr, wwf.f + i6, (byte) ((i5 & 127) | 128));
+                j >>>= 7;
+            }
         }
-        if (i3 == 1) {
-            suf sufVar2 = suf.VOID;
-            sufVar.ordinal();
-        }
-    }
-
-    public static xtf[] values() {
-        return (xtf[]) e.clone();
     }
 }

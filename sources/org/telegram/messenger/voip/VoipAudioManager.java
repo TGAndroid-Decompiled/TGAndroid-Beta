@@ -44,12 +44,12 @@ public class VoipAudioManager {
         return true;
     }
 
-    public static void lambda$isBluetoothAndSpeakerOnAsync$3(jmc jmcVar, boolean z, boolean z2) {
-        jmcVar.a(Boolean.valueOf(z), Boolean.valueOf(z2));
+    public static void lambda$isBluetoothAndSpeakerOnAsync$3(qmc qmcVar, boolean z, boolean z2) {
+        qmcVar.a(Boolean.valueOf(z), Boolean.valueOf(z2));
     }
 
-    public void lambda$isBluetoothAndSpeakerOnAsync$4(jmc jmcVar) {
-        bm.f3(new k24(jmcVar, isBluetoothOn(), getAudioManager().isSpeakerphoneOn(), (byte) 4));
+    public void lambda$isBluetoothAndSpeakerOnAsync$4(qmc qmcVar) {
+        bm.f3(new m24(qmcVar, isBluetoothOn(), getAudioManager().isSpeakerphoneOn(), (byte) 4));
     }
 
     public static void lambda$stopBluetooth$2(AudioManager audioManager) {
@@ -70,8 +70,8 @@ public class VoipAudioManager {
         return null;
     }
 
-    public void isBluetoothAndSpeakerOnAsync(jmc jmcVar) {
-        Utilities.e.b(new qxc(this, jmcVar, (byte) 4));
+    public void isBluetoothAndSpeakerOnAsync(qmc qmcVar) {
+        Utilities.e.b(new xxc(this, qmcVar, (byte) 4));
     }
 
     public boolean isBluetoothOn() {
@@ -105,7 +105,7 @@ public class VoipAudioManager {
 
     public void setSpeakerphoneOn(boolean z) {
         this.isSpeakerphoneOn = Boolean.valueOf(z);
-        Utilities.e.b(new ec8((byte) 25, getAudioManager(), z));
+        Utilities.e.b(new hc8((byte) 25, getAudioManager(), z));
     }
 
     public void startBluetooth() {
@@ -116,7 +116,7 @@ public class VoipAudioManager {
                 return;
             }
             this.isSpeakerphoneOn = Boolean.FALSE;
-            Utilities.e.b(new qxc(audioManager, findBluetoothDevice, (byte) 3));
+            Utilities.e.b(new xxc(audioManager, findBluetoothDevice, (byte) 3));
             return;
         }
         audioManager.startBluetoothSco();
@@ -125,7 +125,7 @@ public class VoipAudioManager {
     public void stopBluetooth() {
         AudioManager audioManager = getAudioManager();
         if (Build.VERSION.SDK_INT >= 31) {
-            Utilities.e.b(new awc(audioManager, (byte) 1));
+            Utilities.e.b(new iwc(audioManager, (byte) 1));
         } else {
             audioManager.stopBluetoothSco();
         }

@@ -9,24 +9,24 @@ public final class zp1 implements Runnable {
     public final TLObject d;
     public final TLRPC.TL_error e;
     public final int f;
-    public final xa7 h;
+    public final ab7 h;
     public final TLRPC.TL_messages_getDiscussionMessage n;
     public final TLRPC.Chat r;
     public final int s;
-    public final xa7 w;
+    public final ab7 w;
 
-    public zp1(gw1 gw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, xa7 xa7Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, xa7 xa7Var2, byte b) {
+    public zp1(gw1 gw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, ab7 ab7Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, ab7 ab7Var2, byte b) {
         this.a = b;
         this.b = gw1Var;
         this.c = i;
         this.d = tLObject;
         this.e = tL_error;
         this.f = i2;
-        this.h = xa7Var;
+        this.h = ab7Var;
         this.n = tL_messages_getDiscussionMessage;
         this.r = chat;
         this.s = i3;
-        this.w = xa7Var2;
+        this.w = ab7Var2;
     }
 
     @Override
@@ -44,7 +44,7 @@ public final class zp1 implements Runnable {
                     if (tLObject != null) {
                         gw1Var2.td = (TLRPC.messages_Messages) tLObject;
                     } else if ("CHANNEL_PRIVATE".equals(this.e.text)) {
-                        ij7.g5(fi6.M0(2131752413, null), gw1Var2);
+                        lj7.g5(hi6.M0(2131752413, null), gw1Var2);
                         gw1Var2.pd = 0;
                         gw1Var2.qd = false;
                         gw1Var2.A0.m1();

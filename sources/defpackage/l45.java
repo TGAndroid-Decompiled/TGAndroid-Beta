@@ -1,141 +1,159 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-public final class l45 extends wye {
-    public final boolean a;
-    public final Paint b = new Paint();
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public final p45 g;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+public final class l45 {
+    public static c55 H;
+    public static int I;
+    public boolean A;
+    public int B;
+    public int C;
+    public h45 a;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
+    public int j;
+    public int k;
+    public int l;
+    public View m;
+    public e12 p;
+    public ir q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public int w;
+    public final d45 b = new d45(this);
+    public final ArrayList c = new ArrayList();
+    public final x45 d = new x45(w45.c, new w45(true, 48.0f));
+    public final RectF e = new RectF();
+    public final qh9 n = new qh9(0, false);
+    public final ArrayList o = new ArrayList();
+    public final RectF x = new RectF();
+    public final Rect y = new Rect();
+    public final Rect z = new Rect();
+    public final v45 D = new v45();
+    public final v45 E = new v45();
+    public final v45 F = new v45();
+    public final ArrayList G = new ArrayList();
 
-    public l45(p45 p45Var, boolean z) {
-        this.g = p45Var;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new Paint(1);
-        this.e = -1;
-        this.f = -1;
-        this.a = z;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    public static c55 f() {
+        boolean e = ye6.e(256);
+        boolean e2 = ye6.e(262144);
+        c55 c55Var = H;
+        if (c55Var != null && c55Var.a == e && c55Var.b == e2) {
+            return c55Var;
+        }
+        c55 c55Var2 = new c55(e, e2);
+        H = c55Var2;
+        I++;
+        return c55Var2;
     }
 
-    @Override
-    public final void b() {
-        this.e = -1;
+    public final void a(st3 st3Var) {
+        this.o.add(st3Var);
     }
 
-    @Override
-    public final void c(Canvas canvas) {
-        boolean z;
-        Paint paint;
-        float f;
-        Paint paint2;
-        float f2;
-        Paint paint3;
-        p45 p45Var;
-        float f3;
-        float f4;
-        p45 p45Var2 = this.g;
-        Rect bounds = p45Var2.getBounds();
-        int width = bounds.width();
-        int height = bounds.height();
-        float f5 = width;
-        int ceil = (int) Math.ceil(f5 / 5.0f);
-        float f6 = height;
-        int ceil2 = (int) Math.ceil(f6 / 5.0f);
-        boolean z2 = this.a;
-        if (z2) {
-            z = p45Var2.w;
-        } else {
-            z = p45Var2.x;
-        }
-        Paint paint4 = this.c;
-        Paint paint5 = this.d;
-        if (!z && this.e == width && this.f == height) {
-            p45Var = p45Var2;
-            paint2 = paint4;
-            f2 = f5;
-            paint3 = paint5;
-        } else {
-            int i = p45Var2.y;
-            if (i != 1 && i != 4) {
-                paint = paint4;
-                f = f5;
-            } else {
-                paint = paint4;
-                f = f6;
-            }
-            if (z2) {
-                q45 q45Var = p45Var2.E;
-                q45Var.getClass();
-                paint2 = paint;
-                f2 = f5;
-                paint3 = paint5;
-                paint2.setShader(p45Var2.l(q45Var, f, 0.0f, -1, 5));
-                q45 q45Var2 = p45Var2.F;
-                q45Var2.getClass();
-                paint3.setShader(p45Var2.l(q45Var2, f, 0.0f, p45Var2.I, 5));
-                p45Var = p45Var2;
-            } else {
-                paint2 = paint;
-                f2 = f5;
-                paint3 = paint5;
-                q45 q45Var3 = p45Var2.G;
-                q45Var3.getClass();
-                p45Var = p45Var2;
-                paint3.setShader(p45Var2.l(q45Var3, f, 0.0f, p45Var2.K, 1));
-            }
-            this.e = width;
-            this.f = height;
-            if (z2) {
-                p45Var.w = false;
-            } else {
-                p45Var.x = false;
-            }
-        }
-        Paint paint6 = this.b;
-        if (!z2) {
-            paint3.setAlpha(paint6.getAlpha());
-            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
+    public final void b(dg9 dg9Var) {
+        if (dg9Var == null) {
             return;
         }
-        Paint paint7 = paint3;
-        canvas.save();
-        canvas.scale(5.0f, 5.0f);
-        float f7 = ceil;
-        float f8 = ceil2;
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
-        if (z2) {
-            canvas.drawColor((p45Var.I & 16777215) | (-16777216));
-            canvas.save();
-            canvas.scale(0.2f, 0.2f);
-            float f9 = p45Var.d;
-            float f10 = bounds.left + f9;
-            float f11 = p45Var.e;
-            float f12 = bounds.top + f11;
-            canvas.translate(-f10, -f12);
-            p45Var.f.J(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
-            canvas.restore();
-            f3 = f7;
-            f4 = f8;
-            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
-        } else {
-            f3 = f7;
-            f4 = f8;
-        }
-        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
-        canvas.restoreToCount(saveLayer);
-        canvas.restore();
+        this.n.add(dg9Var);
+        dg9Var.E2.b.add(new gw3(this, (byte) 1));
+        dg9Var.j(new d72(this, (byte) 1));
+        dg9Var.k(new br2(this, (byte) 16));
     }
 
-    @Override
-    public final void e(float f) {
-        this.b.setAlpha(Math.round(f * 255.0f));
+    public final void c(dtc dtcVar) {
+        if (dtcVar != null) {
+            c45 c45Var = new c45(this);
+            ArrayList arrayList = dtcVar.S;
+            if (!arrayList.contains(c45Var)) {
+                arrayList.add(c45Var);
+            }
+        }
+    }
+
+    public final i55 d(i45 i45Var) {
+        i55 i55Var = new i55();
+        this.G.add(new j45(i55Var, i45Var));
+        i55Var.a(i45Var.h());
+        return i55Var;
+    }
+
+    public final v45 e() {
+        v45 v45Var = this.F;
+        v45 v45Var2 = this.E;
+        if (v45Var == v45Var2) {
+            v45Var.getClass();
+            return v45Var;
+        }
+        v45Var.b = 0;
+        int i = v45Var2.b;
+        for (int i2 = 0; i2 < i; i2++) {
+            RectF rectF = (RectF) v45Var2.a.get(i2);
+            v45Var.a(rectF.left, rectF.top, rectF.right, rectF.bottom);
+        }
+        return v45Var;
+    }
+
+    public final void g() {
+        this.i++;
+    }
+
+    public final void h(int i, int i2) {
+        if (i == 0 && i2 == 0) {
+            return;
+        }
+        this.g++;
+        this.k += i;
+        this.l += i2;
+    }
+
+    public final void i(View view) {
+        csc a;
+        esc escVar;
+        View view2 = this.m;
+        if (view2 != view) {
+            d45 d45Var = this.b;
+            if (view2 != null && (escVar = (esc) view2.getTag(2131296699)) != null) {
+                ArrayList arrayList = escVar.a;
+                if (arrayList.remove(d45Var)) {
+                    csc cscVar = escVar.b;
+                    if (cscVar != null) {
+                        ((qh9) cscVar.a.b).remove(d45Var);
+                    }
+                    if (arrayList.isEmpty()) {
+                        escVar.b = null;
+                        view2.removeOnAttachStateChangeListener(escVar.c);
+                        view2.setTag(2131296699, null);
+                    }
+                }
+            }
+            if (view != null) {
+                if (view.isAttachedToWindow() && view == view.getRootView()) {
+                    gi6.j("Cannot add OnPostDrawListener to root view");
+                    return;
+                }
+                esc escVar2 = (esc) view.getTag(2131296699);
+                if (escVar2 == null) {
+                    escVar2 = new esc();
+                    view.setTag(2131296699, escVar2);
+                    view.addOnAttachStateChangeListener(escVar2.c);
+                }
+                ArrayList arrayList2 = escVar2.a;
+                if (!arrayList2.contains(d45Var)) {
+                    arrayList2.add(d45Var);
+                    if (view.isAttachedToWindow() && (a = xdf.a(view, escVar2)) != null) {
+                        ((qh9) a.a.b).add(d45Var);
+                    }
+                }
+            }
+            this.m = view;
+        }
     }
 }

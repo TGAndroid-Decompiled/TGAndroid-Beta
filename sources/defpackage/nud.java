@@ -1,17 +1,26 @@
 package defpackage;
-public final class nud implements cz7 {
-    public static final nud a = new Object();
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+import java.io.Serializable;
+import java.util.Arrays;
+public final class nud implements Serializable {
+    public final Object a;
+
+    public nud(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof nud) {
+            return igf.a(this.a, ((nud) obj).a);
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return io4.x("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

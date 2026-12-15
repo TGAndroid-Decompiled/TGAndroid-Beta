@@ -1,52 +1,39 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class ee9 extends FrameLayout implements oxb {
-    public final mf0 a;
-    public final hw b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final ad0 e;
-
-    public ee9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new ad0((rxb) null);
-        mf0 mf0Var = new mf0(getContext());
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(30.0f));
-        hw hwVar = new hw(context);
-        Paint paint2 = new Paint(1);
-        hwVar.b = paint2;
-        hwVar.c = hwVar.getContext().getDrawable(2131231940);
-        int i = vxb.b5;
-        paint2.setColor(vxb.v0(null, i, false));
-        this.b = hwVar;
-        hwVar.setAlpha(0.0f);
-        addView(mf0Var, x2f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(hwVar, x2f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(vxb.v0(null, i, false));
+public final class ee9 implements a31 {
+    @Override
+    public final boolean a() {
+        return true;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
-        super.dispatchDraw(canvas);
+    public final boolean d() {
+        return true;
     }
 
     @Override
-    public final void updateColors() {
-        this.c.setColor(vxb.v0(null, vxb.b5, false));
-        invalidate();
+    public final int e(int i) {
+        return 0;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override
+    public final int h(int i) {
+        return bm.m;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(e41 e41Var) {
+    }
+
+    @Override
+    public final void g(e41 e41Var) {
     }
 }

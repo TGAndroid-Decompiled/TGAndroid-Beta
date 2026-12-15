@@ -40,7 +40,7 @@ public final class fd implements Runnable {
                     deVar.dismiss();
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 4:
@@ -50,19 +50,19 @@ public final class fd implements Runnable {
                 deVar.dismiss();
                 return;
             case 6:
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
                 try {
                     deVar.dismiss();
                     return;
                 } catch (Exception e2) {
-                    zf4.g(e2, true);
+                    bg4.g(e2, true);
                     return;
                 }
             default:
                 deVar.dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    e41 Q = m41.b0(S).Q(2131624012, 36, fi6.M0(2131748270, null));
+                    e41 Q = m41.b0(S).Q(2131624012, 36, hi6.M0(2131748270, null));
                     Q.u = true;
                     Q.j();
                     return;

@@ -1,17 +1,28 @@
 package defpackage;
-public final class mke implements cz7 {
-    public static final mke a = new Object();
+public final class mke extends bkc {
+    public boolean b;
+    public final Object c;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
+    public mke(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (!this.b) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        g95.p();
+        return null;
     }
 }

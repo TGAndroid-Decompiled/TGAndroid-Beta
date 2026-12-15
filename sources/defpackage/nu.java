@@ -2,7 +2,7 @@ package defpackage;
 
 import android.net.Uri;
 import org.telegram.ui.o;
-public final class nu implements imc {
+public final class nu implements pmc {
     public final o a;
     public final String b;
     public final boolean[] c;

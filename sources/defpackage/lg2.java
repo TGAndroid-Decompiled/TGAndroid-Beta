@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-public final class lg2 extends p0c {
+public final class lg2 extends w0c {
     public final byte m2;
 
     public lg2(Object obj, Bitmap bitmap, boolean z, byte b) {

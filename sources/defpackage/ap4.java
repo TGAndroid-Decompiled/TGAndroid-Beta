@@ -1,24 +1,25 @@
 package defpackage;
-public final class ap4 implements Runnable {
-    public final byte a;
-    public final uxb b;
+public final class ap4 {
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final so f;
 
-    public ap4(uxb uxbVar, byte b) {
-        this.a = b;
-        this.b = uxbVar;
+    public ap4(String str, float f, float f2, so soVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = soVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        uxb uxbVar = this.b;
-        switch (b) {
-            case 0:
-                ov7.e().k(276, uxbVar, Boolean.TRUE, null, -1);
-                return;
-            default:
-                uxbVar.r();
-                return;
-        }
+    public ap4(String str) {
+        this.a = str;
+    }
+
+    public ap4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

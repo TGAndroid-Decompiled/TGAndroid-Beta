@@ -4,12 +4,12 @@ import java.util.concurrent.CancellationException;
 public final class hs2 {
     public final Object a;
     public final fc1 b;
-    public final gw4 c;
+    public final iw4 c;
     public final Object d;
     public final Throwable e;
 
-    public hs2(java.lang.Object r3, defpackage.fc1 r4, defpackage.gw4 r5, java.util.concurrent.CancellationException r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hs2.<init>(java.lang.Object, fc1, gw4, java.util.concurrent.CancellationException, int):void");
+    public hs2(java.lang.Object r3, defpackage.fc1 r4, defpackage.iw4 r5, java.util.concurrent.CancellationException r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hs2.<init>(java.lang.Object, fc1, iw4, java.util.concurrent.CancellationException, int):void");
     }
 
     public static hs2 a(hs2 hs2Var, fc1 fc1Var, CancellationException cancellationException, int i) {
@@ -18,13 +18,13 @@ public final class hs2 {
             fc1Var = hs2Var.b;
         }
         fc1 fc1Var2 = fc1Var;
-        gw4 gw4Var = hs2Var.c;
+        iw4 iw4Var = hs2Var.c;
         Object obj2 = hs2Var.d;
         CancellationException cancellationException2 = cancellationException;
         if ((i & 16) != 0) {
             cancellationException2 = hs2Var.e;
         }
-        return new hs2(obj, fc1Var2, gw4Var, obj2, cancellationException2);
+        return new hs2(obj, fc1Var2, iw4Var, obj2, cancellationException2);
     }
 
     public final boolean equals(Object obj) {
@@ -35,7 +35,7 @@ public final class hs2 {
             return false;
         }
         hs2 hs2Var = (hs2) obj;
-        if (by5.a(this.a, hs2Var.a) && by5.a(this.b, hs2Var.b) && by5.a(this.c, hs2Var.c) && by5.a(this.d, hs2Var.d) && by5.a(this.e, hs2Var.e)) {
+        if (dy5.a(this.a, hs2Var.a) && dy5.a(this.b, hs2Var.b) && dy5.a(this.c, hs2Var.c) && dy5.a(this.d, hs2Var.d) && dy5.a(this.e, hs2Var.e)) {
             return true;
         }
         return false;
@@ -61,11 +61,11 @@ public final class hs2 {
             hashCode2 = fc1Var.hashCode();
         }
         int i3 = (i2 + hashCode2) * 31;
-        gw4 gw4Var = this.c;
-        if (gw4Var == null) {
+        iw4 iw4Var = this.c;
+        if (iw4Var == null) {
             hashCode3 = 0;
         } else {
-            hashCode3 = gw4Var.hashCode();
+            hashCode3 = iw4Var.hashCode();
         }
         int i4 = (i3 + hashCode3) * 31;
         Object obj2 = this.d;
@@ -86,10 +86,10 @@ public final class hs2 {
         return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
     }
 
-    public hs2(Object obj, fc1 fc1Var, gw4 gw4Var, Object obj2, Throwable th) {
+    public hs2(Object obj, fc1 fc1Var, iw4 iw4Var, Object obj2, Throwable th) {
         this.a = obj;
         this.b = fc1Var;
-        this.c = gw4Var;
+        this.c = iw4Var;
         this.d = obj2;
         this.e = th;
     }

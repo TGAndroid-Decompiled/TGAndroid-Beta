@@ -30,7 +30,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
-public class fb2 extends e implements fu5, kv7 {
+public class fb2 extends e implements hu5, nv7 {
     public TLRPC.TL_chatBannedRights A0;
     public TLRPC.TL_chatBannedRights B0;
     public final long C0;
@@ -41,75 +41,75 @@ public class fb2 extends e implements fu5, kv7 {
     public boolean F0;
     public LinearLayout G;
     public boolean G0;
-    public wla H;
+    public zla H;
     public boolean H0;
-    public pub I;
+    public wub I;
     public boolean I0;
-    public pub J;
+    public wub J;
     public boolean J0;
-    public pub K;
+    public wub K;
     public boolean K0;
-    public pub L;
+    public wub L;
     public TLRPC.ChatReactions L0;
-    public xb8 M;
+    public ac8 M;
     public TL_stories.TL_premium_boostsStatus M0;
-    public pub N;
+    public wub N;
     public boolean N0;
-    public pub O;
+    public wub O;
     public boolean O0;
-    public pub P;
+    public wub P;
     public boolean P0;
-    public fvb Q;
+    public mvb Q;
     public final ArrayList Q0;
-    public pub R;
+    public wub R;
     public final bb2 R0;
     public LinearLayout S;
-    public ab9 S0;
+    public db9 S0;
     public LinearLayout T;
     public ValueAnimator T0;
-    public pub U;
-    public pub V;
-    public pub W;
-    public pub X;
-    public pub Y;
-    public pub Z;
-    public bva a;
-    public pub a0;
+    public wub U;
+    public wub V;
+    public wub W;
+    public wub X;
+    public wub Y;
+    public wub Z;
+    public eva a;
+    public wub a0;
     public de b;
-    public pub b0;
+    public wub b0;
     public UndoView c;
     public cb2 c0;
     public LinearLayout d;
     public FrameLayout d0;
     public vc0 e;
-    public nwb e0;
+    public uwb e0;
     public n91 f;
-    public pub f0;
-    public pub g0;
+    public wub f0;
+    public wub g0;
     public AnimatorSet h;
     public kq2 h0;
-    public fvb i0;
-    public pub j0;
-    public fvb k0;
-    public pub l0;
-    public pub m0;
+    public mvb i0;
+    public wub j0;
+    public mvb k0;
+    public wub l0;
+    public wub m0;
     public RadialProgressView n;
-    public pub n0;
-    public pub o0;
-    public pub p0;
-    public pub q0;
+    public wub n0;
+    public wub o0;
+    public wub p0;
+    public wub q0;
     public final ad0 r;
-    public pub r0;
-    public final gu5 s;
-    public fvb s0;
-    public fvb t0;
-    public pub u0;
+    public wub r0;
+    public final iu5 s;
+    public mvb s0;
+    public mvb t0;
+    public wub u0;
     public TLRPC.FileLocation v0;
-    public jx3 w;
+    public lx3 w;
     public long w0;
     public u1 x;
     public TLRPC.Chat x0;
-    public g7a y;
+    public j7a y;
     public TLRPC.ChatFull y0;
     public TLRPC.TL_chatAdminRights z0;
 
@@ -118,7 +118,7 @@ public class fb2 extends e implements fu5, kv7 {
         int i;
         this.Q0 = new ArrayList();
         this.R0 = new bb2(this);
-        this.r = new ad0((rxb) null);
+        this.r = new ad0((yxb) null);
         this.w0 = bundle.getLong("chat_id", 0L);
         this.C0 = bundle.getLong("user_id", 0L);
         if (this.w0 != 0) {
@@ -128,28 +128,28 @@ public class fb2 extends e implements fu5, kv7 {
             } else {
                 i = 2;
             }
-            this.s = new gu5(i, true, true);
+            this.s = new iu5(i, true, true);
             return;
         }
-        this.s = new gu5(0, false, false);
+        this.s = new iu5(0, false, false);
     }
 
-    public static yua a0(fb2 fb2Var) {
+    public static bva a0(fb2 fb2Var) {
         return fb2Var.simpleActionBar;
     }
 
-    public static yua b0(fb2 fb2Var) {
+    public static bva b0(fb2 fb2Var) {
         return fb2Var.simpleActionBar;
     }
 
     public static SpannableStringBuilder c0(String str) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
         spannableStringBuilder.append((CharSequence) "  d");
-        ij4 ij4Var = new ij4(10);
-        ij4Var.a.setTypeface(bm.q1("fonts/num.otf"));
-        ij4Var.f = vxb.v0(null, vxb.uk, false);
-        ij4Var.n = false;
-        spannableStringBuilder.setSpan(ij4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        kj4 kj4Var = new kj4(10);
+        kj4Var.a.setTypeface(bm.q1("fonts/num.otf"));
+        kj4Var.f = cyb.v0(null, cyb.uk, false);
+        kj4Var.n = false;
+        spannableStringBuilder.setSpan(kj4Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
         return spannableStringBuilder;
     }
 
@@ -198,24 +198,24 @@ public class fb2 extends e implements fu5, kv7 {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(vxb.g6));
-        hashSet.add(Integer.valueOf(vxb.qj));
-        hashSet.add(Integer.valueOf(vxb.pj));
-        hashSet.add(Integer.valueOf(vxb.oj));
-        hashSet.add(Integer.valueOf(vxb.O7));
-        hashSet.add(Integer.valueOf(vxb.N7));
-        hashSet.add(Integer.valueOf(vxb.M7));
-        hashSet.add(Integer.valueOf(vxb.L7));
-        hashSet.add(Integer.valueOf(vxb.K7));
-        hashSet.add(Integer.valueOf(vxb.J7));
-        hashSet.add(Integer.valueOf(vxb.I7));
-        hashSet.add(Integer.valueOf(vxb.D7));
-        hashSet.add(Integer.valueOf(vxb.v6));
-        hashSet.add(Integer.valueOf(vxb.V6));
-        hashSet.add(Integer.valueOf(vxb.t6));
-        hashSet.add(Integer.valueOf(vxb.n8));
-        hashSet.add(Integer.valueOf(vxb.u8));
-        hashSet.add(Integer.valueOf(vxb.p8));
+        hashSet.add(Integer.valueOf(cyb.g6));
+        hashSet.add(Integer.valueOf(cyb.qj));
+        hashSet.add(Integer.valueOf(cyb.pj));
+        hashSet.add(Integer.valueOf(cyb.oj));
+        hashSet.add(Integer.valueOf(cyb.O7));
+        hashSet.add(Integer.valueOf(cyb.N7));
+        hashSet.add(Integer.valueOf(cyb.M7));
+        hashSet.add(Integer.valueOf(cyb.L7));
+        hashSet.add(Integer.valueOf(cyb.K7));
+        hashSet.add(Integer.valueOf(cyb.J7));
+        hashSet.add(Integer.valueOf(cyb.I7));
+        hashSet.add(Integer.valueOf(cyb.D7));
+        hashSet.add(Integer.valueOf(cyb.v6));
+        hashSet.add(Integer.valueOf(cyb.V6));
+        hashSet.add(Integer.valueOf(cyb.t6));
+        hashSet.add(Integer.valueOf(cyb.n8));
+        hashSet.add(Integer.valueOf(cyb.u8));
+        hashSet.add(Integer.valueOf(cyb.p8));
     }
 
     @Override
@@ -224,7 +224,7 @@ public class fb2 extends e implements fu5, kv7 {
     }
 
     public final boolean d0(boolean z) {
-        jx3 jx3Var;
+        lx3 lx3Var;
         EditTextBoldCursor editTextBoldCursor;
         String str;
         EditTextBoldCursor editTextBoldCursor2;
@@ -235,16 +235,16 @@ public class fb2 extends e implements fu5, kv7 {
             if (userFull != null && (str2 = userFull.about) != null) {
                 str3 = str2;
             }
-            jx3 jx3Var2 = this.w;
-            if ((jx3Var2 != null && !this.D0.first_name.equals(jx3Var2.getText().toString())) || ((editTextBoldCursor2 = this.F) != null && !str3.equals(editTextBoldCursor2.getText().toString()))) {
+            lx3 lx3Var2 = this.w;
+            if ((lx3Var2 != null && !this.D0.first_name.equals(lx3Var2.getText().toString())) || ((editTextBoldCursor2 = this.F) != null && !str3.equals(editTextBoldCursor2.getText().toString()))) {
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = fi6.M0(2131743284, null);
+                    String M0 = hi6.M0(2131743284, null);
                     de deVar = alertDialog$Builder.a;
                     deVar.S = M0;
-                    deVar.U = fi6.M0(2131752958, null);
-                    alertDialog$Builder.j(fi6.M0(2131754201, null), new ya2(this, (byte) 0));
-                    alertDialog$Builder.g(fi6.M0(2131747222, null), new ya2(this, (byte) 1));
+                    deVar.U = hi6.M0(2131752958, null);
+                    alertDialog$Builder.j(hi6.M0(2131754201, null), new ya2(this, (byte) 0));
+                    alertDialog$Builder.g(hi6.M0(2131747222, null), new ya2(this, (byte) 1));
                     showDialog(deVar);
                     return false;
                 }
@@ -256,19 +256,19 @@ public class fb2 extends e implements fu5, kv7 {
         if (chatFull != null && (str = chatFull.about) != null) {
             str3 = str;
         }
-        if ((chatFull != null && bf2.T(this.x0) && this.y0.hidden_prehistory != this.K0) || (((jx3Var = this.w) != null && !this.x0.title.equals(jx3Var.getText().toString())) || (((editTextBoldCursor = this.F) != null && !str3.equals(editTextBoldCursor.getText().toString())) || this.F0 != this.x0.forum))) {
+        if ((chatFull != null && bf2.T(this.x0) && this.y0.hidden_prehistory != this.K0) || (((lx3Var = this.w) != null && !this.x0.title.equals(lx3Var.getText().toString())) || (((editTextBoldCursor = this.F) != null && !str3.equals(editTextBoldCursor.getText().toString())) || this.F0 != this.x0.forum))) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = fi6.M0(2131743284, "UserRestrictionsApplyChanges");
+                String M02 = hi6.M0(2131743284, "UserRestrictionsApplyChanges");
                 de deVar2 = alertDialog$Builder2.a;
                 deVar2.S = M02;
                 if (this.J0) {
-                    deVar2.U = fi6.M0(2131752265, "ChannelSettingsChangedAlert");
+                    deVar2.U = hi6.M0(2131752265, "ChannelSettingsChangedAlert");
                 } else {
-                    deVar2.U = fi6.M0(2131749122, "GroupSettingsChangedAlert");
+                    deVar2.U = hi6.M0(2131749122, "GroupSettingsChangedAlert");
                 }
-                alertDialog$Builder2.j(fi6.M0(2131754201, "ApplyTheme"), new ya2(this, (byte) 2));
-                alertDialog$Builder2.g(fi6.M0(2131747222, "PassportDiscard"), new ya2(this, (byte) 3));
+                alertDialog$Builder2.j(hi6.M0(2131754201, "ApplyTheme"), new ya2(this, (byte) 2));
+                alertDialog$Builder2.g(hi6.M0(2131747222, "PassportDiscard"), new ya2(this, (byte) 3));
                 showDialog(deVar2);
             }
             return false;
@@ -309,11 +309,11 @@ public class fb2 extends e implements fu5, kv7 {
         }
         ArrayList arrayList = (ArrayList) getMessagesController().J2.f(-this.w0);
         if (arrayList != null && !arrayList.isEmpty()) {
-            xa7 xa7Var = (xa7) o40.h(1, arrayList);
-            if (!TextUtils.isEmpty(xa7Var.z)) {
-                str = xa7Var.z.toString();
-            } else if (!TextUtils.isEmpty(xa7Var.v)) {
-                str = xa7Var.v.toString();
+            ab7 ab7Var = (ab7) o40.h(1, arrayList);
+            if (!TextUtils.isEmpty(ab7Var.z)) {
+                str = ab7Var.z.toString();
+            } else if (!TextUtils.isEmpty(ab7Var.v)) {
+                str = ab7Var.v.toString();
             } else {
                 str = "";
             }
@@ -322,20 +322,20 @@ public class fb2 extends e implements fu5, kv7 {
         }
         TLRPC.ChatFull chatFull = this.y0;
         if (chatFull != null && !chatFull.has_welcome_messages && str == null) {
-            str = fi6.M0(2131742349, null);
+            str = hi6.M0(2131742349, null);
         }
-        this.f0.u(fi6.M0(2131742355, null), str, false, 2131231934, true);
+        this.f0.u(hi6.M0(2131742355, null), str, false, 2131231934, true);
     }
 
     public final void g0() {
         ij1 ij1Var = new ij1(-this.x0.id);
         ij1Var.m0 = this;
         presentFragment(ij1Var);
-        ij7.s1(this.currentAccount).a4.edit().putInt("boostingappearance", ij7.s1(this.currentAccount).a4.getInt("boostingappearance", 0) + 1).apply();
+        lj7.s1(this.currentAccount).a4.edit().putInt("boostingappearance", lj7.s1(this.currentAccount).a4.getInt("boostingappearance", 0) + 1).apply();
     }
 
     @Override
-    public final vl8 getCloseIntoObject() {
+    public final yl8 getCloseIntoObject() {
         return null;
     }
 
@@ -345,7 +345,7 @@ public class fb2 extends e implements fu5, kv7 {
     }
 
     @Override
-    public final g7a getScrollViewForSimpleGlass() {
+    public final j7a getScrollViewForSimpleGlass() {
         return this.y;
     }
 
@@ -353,42 +353,42 @@ public class fb2 extends e implements fu5, kv7 {
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
         cb2 cb2Var = this.c0;
-        int i = vxb.c6;
-        arrayList.add(new zyb(cb2Var, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.c0, 4, new Class[]{pub.class}, new String[]{"textView"}, (Drawable[]) null, (yyb) null, vxb.o6));
-        arrayList.add(new zyb(this.c0, 0, new Class[]{pub.class}, new String[]{"imageView"}, (Drawable[]) null, (yyb) null, vxb.p6));
-        arrayList.add(new zyb(this.U, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.X, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.W, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        pub pubVar = this.V;
-        if (pubVar != null) {
-            arrayList.add(new zyb(pubVar, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
+        int i = cyb.c6;
+        arrayList.add(new gzb(cb2Var, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.c0, 4, new Class[]{wub.class}, new String[]{"textView"}, (Drawable[]) null, (fzb) null, cyb.o6));
+        arrayList.add(new gzb(this.c0, 0, new Class[]{wub.class}, new String[]{"imageView"}, (Drawable[]) null, (fzb) null, cyb.p6));
+        arrayList.add(new gzb(this.U, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.X, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.W, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        wub wubVar = this.V;
+        if (wubVar != null) {
+            arrayList.add(new gzb(wubVar, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
         }
-        arrayList.add(new zyb(this.Y, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.Z, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.J, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.O, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.I, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.w, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.e6));
-        arrayList.add(new zyb(this.w, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.f6));
+        arrayList.add(new gzb(this.Y, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.Z, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.J, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.O, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.I, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.w, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.e6));
+        arrayList.add(new gzb(this.w, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.f6));
         LinearLayout linearLayout = this.E;
-        int i2 = vxb.X5;
-        arrayList.add(new zyb(linearLayout, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
-        arrayList.add(new zyb(this.G, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
-        arrayList.add(new zyb(this.d0, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
-        arrayList.add(new zyb((View) null, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
-        arrayList.add(new zyb(this.S, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
-        arrayList.add(new zyb(this.e0, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.e0, 4, new Class[]{nwb.class}, new String[]{"textView"}, (Drawable[]) null, (yyb) null, vxb.j7));
-        arrayList.add(new zyb((View) null, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.P, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        pub pubVar2 = this.L;
-        if (pubVar2 != null) {
-            arrayList.add(new zyb(pubVar2, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
+        int i2 = cyb.X5;
+        arrayList.add(new gzb(linearLayout, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i2));
+        arrayList.add(new gzb(this.G, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i2));
+        arrayList.add(new gzb(this.d0, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i2));
+        arrayList.add(new gzb((View) null, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i2));
+        arrayList.add(new gzb(this.S, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i2));
+        arrayList.add(new gzb(this.e0, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.e0, 4, new Class[]{uwb.class}, new String[]{"textView"}, (Drawable[]) null, (fzb) null, cyb.j7));
+        arrayList.add(new gzb((View) null, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.P, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        wub wubVar2 = this.L;
+        if (wubVar2 != null) {
+            arrayList.add(new gzb(wubVar2, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
         }
-        pub pubVar3 = this.b0;
-        if (pubVar3 != null) {
-            arrayList.add(new zyb(pubVar3, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
+        wub wubVar3 = this.b0;
+        if (wubVar3 != null) {
+            arrayList.add(new gzb(wubVar3, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
         }
         return arrayList;
     }
@@ -398,15 +398,15 @@ public class fb2 extends e implements fu5, kv7 {
         if (getParentActivity() == null) {
             return;
         }
-        za6 za6Var = new za6(35, this.currentAccount, getResourceProvider(), getParentActivity(), this);
-        za6Var.m1(ii1Var);
-        za6Var.l1(tL_premium_boostsStatus, true);
-        za6Var.n1(j);
+        bb6 bb6Var = new bb6(35, this.currentAccount, getResourceProvider(), getParentActivity(), this);
+        bb6Var.m1(ii1Var);
+        bb6Var.l1(tL_premium_boostsStatus, true);
+        bb6Var.n1(j);
         TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-j));
         if (M0 != null) {
-            za6Var.H2 = new kz1(this, M0, (byte) 23);
+            bb6Var.H2 = new kz1(this, M0, (byte) 23);
         }
-        showDialog(za6Var);
+        showDialog(bb6Var);
     }
 
     public final void i0(FrameLayout frameLayout, View view) {
@@ -414,9 +414,9 @@ public class fb2 extends e implements fu5, kv7 {
         if (!this.G0) {
             TLRPC.ChatFull chatFull = this.y0;
             if (chatFull != null && chatFull.linked_chat_id != 0) {
-                V2 = bm.V2(fi6.M0(2131752240, "ChannelTopicsDiscussionForbidden"));
+                V2 = bm.V2(hi6.M0(2131752240, "ChannelTopicsDiscussionForbidden"));
             } else {
-                V2 = bm.V2(fi6.G(getMessagesController().n4.x1.f(), "ChannelTopicsForbidden", new Object[0]));
+                V2 = bm.V2(hi6.G(getMessagesController().n4.x1.f(), "ChannelTopicsForbidden", new Object[0]));
             }
             m41.b0(this).Q(2131624293, 36, V2).j();
             try {
@@ -452,22 +452,22 @@ public class fb2 extends e implements fu5, kv7 {
         if (S == null) {
             return;
         }
-        Bundle j = go4.j(16, "onlySelect", "dialogsType", true);
+        Bundle j = io4.j(16, "onlySelect", "dialogsType", true);
         j.putBoolean("resetDelegate", false);
-        nm3 nm3Var = new nm3(j);
-        nm3Var.setCurrentAccount(i);
-        nm3Var.E2 = new ag(nm3Var, i, this.C0, botVerifierSettings);
-        S.presentFragment(nm3Var);
+        om3 om3Var = new om3(j);
+        om3Var.setCurrentAccount(i);
+        om3Var.E2 = new ag(om3Var, i, this.C0, botVerifierSettings);
+        S.presentFragment(om3Var);
     }
 
     public final void k0(long j, long j2) {
-        ij7.s1(this.currentAccount).Z2(j, j2, true, false, new la2(this, (byte) 1));
+        lj7.s1(this.currentAccount).Z2(j, j2, true, false, new la2(this, (byte) 1));
     }
 
     public final void l0() {
         this.P0 = true;
-        ov7 f = ov7.f(this.currentAccount);
-        int i = ij7.w5;
+        rv7 f = rv7.f(this.currentAccount);
+        int i = lj7.w5;
         f.k(2, 2);
     }
 
@@ -475,7 +475,7 @@ public class fb2 extends e implements fu5, kv7 {
         this.v0 = null;
         long j = this.C0;
         if (j == 0) {
-            ij7.s1(this.currentAccount).z(this.w0, null, null, null, null, 0.0d, null, null, null, null);
+            lj7.s1(this.currentAccount).z(this.w0, null, null, null, null, 0.0d, null, null, null, null);
         } else {
             TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
             tL_photos_updateProfilePhoto.bot = getMessagesController().o1(j);
@@ -522,10 +522,10 @@ public class fb2 extends e implements fu5, kv7 {
 
     @Override
     public final boolean onBackPressed(boolean z) {
-        jx3 jx3Var = this.w;
-        if (jx3Var != null && jx3Var.e) {
+        lx3 lx3Var = this.w;
+        if (lx3Var != null && lx3Var.e) {
             if (z) {
-                jx3Var.m(true);
+                lx3Var.m(true);
                 return false;
             }
             return false;
@@ -549,27 +549,27 @@ public class fb2 extends e implements fu5, kv7 {
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        gu5 gu5Var = this.s;
-        if (gu5Var != null) {
-            gu5Var.c();
+        iu5 iu5Var = this.s;
+        if (iu5Var != null) {
+            iu5Var.c();
         }
         if (this.x0 != null) {
-            getNotificationCenter().n(this, ov7.V);
-            getNotificationCenter().n(this, ov7.w5);
-            getNotificationCenter().n(this, ov7.c5);
-            getNotificationCenter().n(this, ov7.P3);
+            getNotificationCenter().n(this, rv7.V);
+            getNotificationCenter().n(this, rv7.w5);
+            getNotificationCenter().n(this, rv7.c5);
+            getNotificationCenter().n(this, rv7.P3);
         } else {
-            getNotificationCenter().n(this, ov7.G0);
+            getNotificationCenter().n(this, rv7.G0);
             if (this.D0.bot) {
-                getNotificationCenter().n(this, ov7.F3);
+                getNotificationCenter().n(this, rv7.F3);
             }
         }
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, ov7.A1);
-        getNotificationCenter().n(this, ov7.d1);
-        jx3 jx3Var = this.w;
-        if (jx3Var != null) {
-            jx3Var.q();
+        getNotificationCenter().n(this, rv7.A1);
+        getNotificationCenter().n(this, rv7.d1);
+        lx3 lx3Var = this.w;
+        if (lx3Var != null) {
+            lx3Var.q();
         }
     }
 
@@ -592,9 +592,9 @@ public class fb2 extends e implements fu5, kv7 {
             i++;
             ((qm) obj).n(null);
         }
-        jx3 jx3Var = this.w;
-        if (jx3Var != null) {
-            jx3Var.u();
+        lx3 lx3Var = this.w;
+        if (lx3Var != null) {
+            lx3Var.u();
         }
         UndoView undoView = this.c;
         if (undoView != null) {
@@ -611,9 +611,9 @@ public class fb2 extends e implements fu5, kv7 {
     @Override
     public final void onResume() {
         super.onResume();
-        jx3 jx3Var = this.w;
-        if (jx3Var != null) {
-            jx3Var.v();
+        lx3 lx3Var = this.w;
+        if (lx3Var != null) {
+            lx3Var.v();
             this.w.getEditText().requestFocus();
         }
         u0();
@@ -628,25 +628,25 @@ public class fb2 extends e implements fu5, kv7 {
             super.onThemeColorsChanged();
             EditTextBoldCursor editTextBoldCursor = this.F;
             if (editTextBoldCursor != null) {
-                xyb.l(editTextBoldCursor, 30, vxb.A6, null);
+                ezb.l(editTextBoldCursor, 30, cyb.A6, null);
             }
             vc0 vc0Var = this.e;
             if (vc0Var != null) {
                 vc0Var.invalidate();
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
     public final void p0() {
-        jx3 jx3Var;
+        lx3 lx3Var;
         boolean z;
         boolean z2;
         String str;
         String str2;
-        if (!this.O0 && (jx3Var = this.w) != null) {
-            if (jx3Var.a.length() == 0) {
+        if (!this.O0 && (lx3Var = this.w) != null) {
+            if (lx3Var.a.length() == 0) {
                 Vibrator vibrator = (Vibrator) getParentActivity().getSystemService("vibrator");
                 if (vibrator != null) {
                     vibrator.vibrate(200L);
@@ -707,7 +707,7 @@ public class fb2 extends e implements fu5, kv7 {
                 }
                 EditTextBoldCursor editTextBoldCursor2 = this.F;
                 if (editTextBoldCursor2 != null && !str3.equals(editTextBoldCursor2.getText().toString())) {
-                    ij7 messagesController = getMessagesController();
+                    lj7 messagesController = getMessagesController();
                     long j = this.w0;
                     String obj = this.F.getText().toString();
                     TLRPC.ChatFull chatFull3 = this.y0;
@@ -715,7 +715,7 @@ public class fb2 extends e implements fu5, kv7 {
                     TLRPC.TL_messages_editChatAbout tL_messages_editChatAbout = new TLRPC.TL_messages_editChatAbout();
                     tL_messages_editChatAbout.peer = messagesController.j1(-j);
                     tL_messages_editChatAbout.about = obj;
-                    messagesController.getConnectionsManager().sendRequest(tL_messages_editChatAbout, new uc5(messagesController, chatFull3, obj, (byte) 20), 64);
+                    messagesController.getConnectionsManager().sendRequest(tL_messages_editChatAbout, new wc5(messagesController, chatFull3, obj, (byte) 20), 64);
                 }
                 boolean z6 = this.F0;
                 TLRPC.Chat chat = this.x0;
@@ -742,9 +742,9 @@ public class fb2 extends e implements fu5, kv7 {
                                 ((ActionBarLayout) getParentLayout()).Z(i);
                                 Bundle bundle = new Bundle();
                                 bundle.putLong("chat_id", this.w0);
-                                dr5 parentLayout = getParentLayout();
-                                HashSet hashSet = s9c.s1;
-                                ((ActionBarLayout) parentLayout).b(i, s9c.G0(getMessagesController(), getMessagesStorage(), bundle));
+                                fr5 parentLayout = getParentLayout();
+                                HashSet hashSet = z9c.s1;
+                                ((ActionBarLayout) parentLayout).b(i, z9c.G0(getMessagesController(), getMessagesStorage(), bundle));
                             }
                         }
                     }
@@ -794,12 +794,12 @@ public class fb2 extends e implements fu5, kv7 {
                         i++;
                         TLRPC.Reaction reaction2 = reaction;
                         if (reaction2 instanceof TLRPC.TL_reactionEmoji) {
-                            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) my6.d0(wkc.t0).r.get(((TLRPC.TL_reactionEmoji) reaction2).emoticon);
+                            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) py6.d0(dlc.t0).r.get(((TLRPC.TL_reactionEmoji) reaction2).emoticon);
                             if (tL_availableReaction != null) {
-                                qmVar = qm.l(wkc.t0, qm.f(), tL_availableReaction.activate_animation);
+                                qmVar = qm.l(dlc.t0, qm.f(), tL_availableReaction.activate_animation);
                             }
                         } else if (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) {
-                            qmVar = qm.m(wkc.t0, ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id, null, qm.f());
+                            qmVar = qm.m(dlc.t0, ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id, null, qm.f());
                         } else {
                             qmVar = null;
                         }
@@ -809,7 +809,7 @@ public class fb2 extends e implements fu5, kv7 {
                         }
                     }
                 } else if (chatReactions instanceof TLRPC.TL_chatReactionsAll) {
-                    ArrayList arrayList4 = my6.d0(wkc.t0).n;
+                    ArrayList arrayList4 = py6.d0(dlc.t0).n;
                     int size2 = arrayList4.size();
                     int i2 = 0;
                     while (i2 < size2) {
@@ -817,7 +817,7 @@ public class fb2 extends e implements fu5, kv7 {
                         i2++;
                         TLRPC.TL_availableReaction tL_availableReaction2 = (TLRPC.TL_availableReaction) obj;
                         if (tL_availableReaction2 != null) {
-                            qm l = qm.l(wkc.t0, qm.f(), tL_availableReaction2.activate_animation);
+                            qm l = qm.l(dlc.t0, qm.f(), tL_availableReaction2.activate_animation);
                             arrayList2.add(l);
                             l.a(null);
                         }
@@ -834,9 +834,9 @@ public class fb2 extends e implements fu5, kv7 {
 
     @Override
     public final void restoreSelfArgs(Bundle bundle) {
-        gu5 gu5Var = this.s;
-        if (gu5Var != null) {
-            gu5Var.f = bundle.getString("path");
+        iu5 iu5Var = this.s;
+        if (iu5Var != null) {
+            iu5Var.f = bundle.getString("path");
         }
     }
 
@@ -859,43 +859,43 @@ public class fb2 extends e implements fu5, kv7 {
                 }
                 this.D0 = X1;
             }
-            pub pubVar = this.o0;
+            wub wubVar = this.o0;
             int i2 = 0;
-            if (pubVar != null) {
+            if (wubVar != null) {
                 if (this.E0 == null) {
                     z = true;
                 } else {
                     z = false;
                 }
-                pubVar.h(45, z, true);
+                wubVar.h(45, z, true);
                 TLRPC.UserFull userFull2 = this.E0;
                 if (userFull2 != null) {
-                    pub pubVar2 = this.o0;
+                    wub wubVar2 = this.o0;
                     if (userFull2.starref_program == null) {
-                        format = fi6.M0(2131754330, null);
+                        format = hi6.M0(2131754330, null);
                     } else {
                         format = String.format(Locale.US, "%.1f%%", Float.valueOf(starrefprogram.commission_permille / 10.0f));
                     }
-                    pubVar2.w(format, false);
+                    wubVar2.w(format, false);
                 }
             }
-            pub pubVar3 = this.u0;
-            if (pubVar3 != null) {
+            wub wubVar3 = this.u0;
+            if (wubVar3 != null) {
                 TLRPC.UserFull userFull3 = this.E0;
                 if (userFull3 != null && (botInfo2 = userFull3.bot_info) != null && botInfo2.verifier_settings != null) {
                     i = 0;
                 } else {
                     i = 8;
                 }
-                pubVar3.setVisibility(i);
+                wubVar3.setVisibility(i);
             }
-            fvb fvbVar = this.t0;
-            if (fvbVar != null) {
+            mvb mvbVar = this.t0;
+            if (mvbVar != null) {
                 TLRPC.UserFull userFull4 = this.E0;
                 if (userFull4 == null || (botInfo = userFull4.bot_info) == null || botInfo.verifier_settings == null) {
                     i2 = 8;
                 }
-                fvbVar.setVisibility(i2);
+                mvbVar.setVisibility(i2);
             }
         }
     }
@@ -903,13 +903,13 @@ public class fb2 extends e implements fu5, kv7 {
     @Override
     public final void saveSelfArgs(Bundle bundle) {
         String str;
-        gu5 gu5Var = this.s;
-        if (gu5Var != null && (str = gu5Var.f) != null) {
+        iu5 iu5Var = this.s;
+        if (iu5Var != null && (str = iu5Var.f) != null) {
             bundle.putString("path", str);
         }
-        jx3 jx3Var = this.w;
-        if (jx3Var != null) {
-            String obj = jx3Var.getText().toString();
+        lx3 lx3Var = this.w;
+        if (lx3Var != null) {
+            String obj = lx3Var.getText().toString();
             if (obj.length() != 0) {
                 bundle.putString("nameTextView", obj);
             }
@@ -960,64 +960,64 @@ public class fb2 extends e implements fu5, kv7 {
     }
 
     public final void u0() {
-        pub pubVar;
-        pub pubVar2;
+        wub wubVar;
+        wub wubVar2;
         boolean z;
-        oc8 oc8Var;
+        rc8 rc8Var;
         int u0;
         boolean o;
         int i;
         ArrayList<Integer> arrayList;
         int i2;
         int i3;
-        xb8 xb8Var = this.M;
-        if (xb8Var != null) {
+        ac8 ac8Var = this.M;
+        if (ac8Var != null) {
             TLRPC.Chat chat = this.x0;
-            pub pubVar3 = this.O;
-            if ((pubVar3 != null && pubVar3.getVisibility() == 0) || (((pubVar = this.R) != null && pubVar.getVisibility() == 0) || ((bf2.n0(this.x0) && bf2.N(this.x0)) || ((pubVar2 = this.N) != null && pubVar2.getVisibility() == 0)))) {
+            wub wubVar3 = this.O;
+            if ((wubVar3 != null && wubVar3.getVisibility() == 0) || (((wubVar = this.R) != null && wubVar.getVisibility() == 0) || ((bf2.n0(this.x0) && bf2.N(this.x0)) || ((wubVar2 = this.N) != null && wubVar2.getVisibility() == 0)))) {
                 z = true;
             } else {
                 z = false;
             }
-            Paint paint = xb8Var.n;
-            int i4 = xb8Var.a;
-            rxb rxbVar = xb8Var.d;
+            Paint paint = ac8Var.n;
+            int i4 = ac8Var.a;
+            yxb yxbVar = ac8Var.d;
             if (chat != null) {
-                xb8Var.w = z;
-                xi7 xi7Var = null;
-                xb8Var.r = new mub(oy3.m(chat.title, vxb.i2.getFontMetricsInt(), false, null, 0), 13.0f, bm.o());
-                oc8 oc8Var2 = xb8Var.x;
-                if (oc8Var2 != null) {
-                    oc8Var2.e(null);
+                ac8Var.w = z;
+                aj7 aj7Var = null;
+                ac8Var.r = new tub(qy3.m(chat.title, cyb.i2.getFontMetricsInt(), false, null, 0), 13.0f, bm.o());
+                rc8 rc8Var2 = ac8Var.x;
+                if (rc8Var2 != null) {
+                    rc8Var2.e(null);
                 }
                 TLRPC.EmojiStatus emojiStatus = chat.emoji_status;
                 if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
                     TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-                    int i5 = oc8.j;
+                    int i5 = rc8.j;
                     int i6 = tL_emojiStatusCollectible.center_color | (-16777216);
-                    oc8Var = new oc8(i6, i6, i6, tL_emojiStatusCollectible.document_id);
-                    xb8Var.x = oc8Var;
+                    rc8Var = new rc8(i6, i6, i6, tL_emojiStatusCollectible.document_id);
+                    ac8Var.x = rc8Var;
                 } else {
                     if (bf2.I(chat) >= 0) {
-                        oc8 c = oc8.c(i4, bf2.I(chat));
+                        rc8 c = rc8.c(i4, bf2.I(chat));
                         c.a = bm.M(11.0f);
                         c.d();
-                        oc8Var = c;
+                        rc8Var = c;
                     } else {
-                        oc8Var = null;
+                        rc8Var = null;
                     }
-                    xb8Var.x = oc8Var;
+                    ac8Var.x = rc8Var;
                 }
-                if (oc8Var != null) {
-                    oc8Var.e(xb8Var);
+                if (rc8Var != null) {
+                    rc8Var.e(ac8Var);
                 }
                 TLRPC.PeerColor peerColor = chat.color;
                 if (peerColor instanceof TLRPC.TL_peerColorCollectible) {
                     TLRPC.TL_peerColorCollectible tL_peerColorCollectible = (TLRPC.TL_peerColorCollectible) peerColor;
-                    if (rxbVar != null) {
-                        o = rxbVar.a();
+                    if (yxbVar != null) {
+                        o = yxbVar.a();
                     } else {
-                        o = vxb.I.o();
+                        o = cyb.I.o();
                     }
                     if (o && (tL_peerColorCollectible.flags & 1) != 0) {
                         i = tL_peerColorCollectible.dark_accent_color;
@@ -1038,41 +1038,41 @@ public class fb2 extends e implements fu5, kv7 {
                     } else {
                         i3 = intValue;
                     }
-                    xb8Var.r.m(i);
-                    paint.setColor(vxb.p1(0.1f, i));
-                    oc8 oc8Var3 = new oc8(intValue, i2, i3, tL_peerColorCollectible.gift_emoji_id);
-                    oc8Var3.a = bm.M(11.0f);
-                    oc8Var3.d();
-                    xb8Var.y = oc8Var3;
-                    oc8Var3.e(xb8Var);
+                    ac8Var.r.m(i);
+                    paint.setColor(cyb.p1(0.1f, i));
+                    rc8 rc8Var3 = new rc8(intValue, i2, i3, tL_peerColorCollectible.gift_emoji_id);
+                    rc8Var3.a = bm.M(11.0f);
+                    rc8Var3.d();
+                    ac8Var.y = rc8Var3;
+                    rc8Var3.e(ac8Var);
                     return;
                 }
                 int F = bf2.F(chat);
                 if (F < 7) {
-                    int i7 = vxb.l8[F];
-                    xb8Var.s = i7;
-                    u0 = vxb.u0(i7, rxbVar);
+                    int i7 = cyb.l8[F];
+                    ac8Var.s = i7;
+                    u0 = cyb.u0(i7, yxbVar);
                 } else {
-                    yi7 yi7Var = ij7.s1(wkc.t0).H3;
-                    if (yi7Var != null) {
-                        xi7Var = yi7Var.d(F);
+                    bj7 bj7Var = lj7.s1(dlc.t0).H3;
+                    if (bj7Var != null) {
+                        aj7Var = bj7Var.d(F);
                     }
-                    if (xi7Var != null) {
-                        xb8Var.s = -1;
-                        u0 = xi7Var.f();
+                    if (aj7Var != null) {
+                        ac8Var.s = -1;
+                        u0 = aj7Var.f();
                     } else {
-                        int i8 = vxb.l8[0];
-                        xb8Var.s = i8;
-                        u0 = vxb.u0(i8, rxbVar);
+                        int i8 = cyb.l8[0];
+                        ac8Var.s = i8;
+                        u0 = cyb.u0(i8, yxbVar);
                     }
                 }
-                xb8Var.r.m(u0);
-                paint.setColor(vxb.p1(0.1f, u0));
-                oc8 a = oc8.a(i4, F);
+                ac8Var.r.m(u0);
+                paint.setColor(cyb.p1(0.1f, u0));
+                rc8 a = rc8.a(i4, F);
                 a.a = bm.M(11.0f);
                 a.d();
-                xb8Var.y = a;
-                a.e(xb8Var);
+                ac8Var.y = a;
+                a.e(ac8Var);
             }
         }
     }
@@ -1105,60 +1105,60 @@ public class fb2 extends e implements fu5, kv7 {
         float f;
         float f2;
         int i9;
-        pub pubVar;
+        wub wubVar;
         TLRPC.ChatFull chatFull;
         String str2;
         int i10;
         String M0;
-        pub pubVar2;
-        pub pubVar3;
+        wub wubVar2;
+        wub wubVar3;
         boolean z13;
-        pub pubVar4;
-        pub pubVar5;
+        wub wubVar4;
+        wub wubVar5;
         boolean z14;
         String str3;
         int i11;
         String format;
-        pub pubVar6;
-        pub pubVar7;
+        wub wubVar6;
+        wub wubVar7;
         boolean z15;
         boolean z16;
         boolean z17;
         int i12;
         int i13;
-        pub pubVar8;
-        pub pubVar9;
-        pub pubVar10;
+        wub wubVar8;
+        wub wubVar9;
+        wub wubVar10;
         TLRPC.Chat M02;
         if (z && (M02 = getMessagesController().M0(Long.valueOf(this.w0))) != null) {
             this.x0 = M02;
         }
         boolean t0 = bf2.t0(this.x0);
-        fvb fvbVar = this.Q;
-        if (fvbVar != null) {
-            if (this.J == null && (((pubVar8 = this.K) == null || pubVar8.getVisibility() != 0) && (((pubVar9 = this.O) == null || pubVar9.getVisibility() != 0) && ((pubVar10 = this.I) == null || pubVar10.getVisibility() != 0)))) {
+        mvb mvbVar = this.Q;
+        if (mvbVar != null) {
+            if (this.J == null && (((wubVar8 = this.K) == null || wubVar8.getVisibility() != 0) && (((wubVar9 = this.O) == null || wubVar9.getVisibility() != 0) && ((wubVar10 = this.I) == null || wubVar10.getVisibility() != 0)))) {
                 i13 = 8;
             } else {
                 i13 = 0;
             }
-            fvbVar.setVisibility(i13);
+            mvbVar.setVisibility(i13);
         }
-        pub pubVar11 = this.Z;
-        if (pubVar11 != null) {
+        wub wubVar11 = this.Z;
+        if (wubVar11 != null) {
             if (bf2.T(this.x0)) {
                 i12 = 0;
             } else {
                 i12 = 8;
             }
-            pubVar11.setVisibility(i12);
+            wubVar11.setVisibility(i12);
         }
-        pub pubVar12 = this.K;
-        if (pubVar12 != null) {
+        wub wubVar12 = this.K;
+        if (wubVar12 != null) {
             TLRPC.ChatFull chatFull2 = this.y0;
             if (chatFull2 != null && (this.J0 || chatFull2.linked_chat_id != 0)) {
-                pubVar12.setVisibility(0);
+                wubVar12.setVisibility(0);
                 if (this.y0.linked_chat_id == 0) {
-                    this.K.u(fi6.M0(2131751348, "Discussion"), fi6.M0(2131751340, "DiscussionInfoShort"), false, 2131232122, true);
+                    this.K.u(hi6.M0(2131751348, "Discussion"), hi6.M0(2131751340, "DiscussionInfoShort"), false, 2131232122, true);
                 } else {
                     TLRPC.Chat M03 = getMessagesController().M0(Long.valueOf(this.y0.linked_chat_id));
                     if (M03 == null) {
@@ -1166,78 +1166,78 @@ public class fb2 extends e implements fu5, kv7 {
                     } else if (this.J0) {
                         String K = bf2.K(M03, false);
                         boolean isEmpty = TextUtils.isEmpty(K);
-                        pub pubVar13 = this.K;
+                        wub wubVar13 = this.K;
                         if (isEmpty) {
-                            pubVar13.u(fi6.M0(2131751348, "Discussion"), M03.title, false, 2131232122, true);
+                            wubVar13.u(hi6.M0(2131751348, "Discussion"), M03.title, false, 2131232122, true);
                         } else {
-                            pubVar13.u(fi6.M0(2131751348, "Discussion"), o40.j("@", K), false, 2131232122, true);
+                            wubVar13.u(hi6.M0(2131751348, "Discussion"), o40.j("@", K), false, 2131232122, true);
                         }
                     } else {
                         String K2 = bf2.K(M03, false);
                         boolean isEmpty2 = TextUtils.isEmpty(K2);
-                        pub pubVar14 = this.K;
+                        wub wubVar14 = this.K;
                         if (isEmpty2) {
-                            String M04 = fi6.M0(2131748601, "LinkedChannel");
+                            String M04 = hi6.M0(2131748601, "LinkedChannel");
                             String str4 = M03.title;
-                            pub pubVar15 = this.R;
-                            if (pubVar15 != null && pubVar15.getVisibility() == 0) {
+                            wub wubVar15 = this.R;
+                            if (wubVar15 != null && wubVar15.getVisibility() == 0) {
                                 z17 = true;
                             } else {
                                 z17 = false;
                             }
-                            pubVar14.u(M04, str4, false, 2131232098, z17);
+                            wubVar14.u(M04, str4, false, 2131232098, z17);
                         } else {
-                            String M05 = fi6.M0(2131748601, "LinkedChannel");
+                            String M05 = hi6.M0(2131748601, "LinkedChannel");
                             String j = o40.j("@", K2);
-                            pub pubVar16 = this.R;
-                            if (pubVar16 != null && pubVar16.getVisibility() == 0) {
+                            wub wubVar16 = this.R;
+                            if (wubVar16 != null && wubVar16.getVisibility() == 0) {
                                 z16 = true;
                             } else {
                                 z16 = false;
                             }
-                            pubVar14.u(M05, j, false, 2131232098, z16);
+                            wubVar14.u(M05, j, false, 2131232098, z16);
                         }
                     }
                 }
             } else {
-                pubVar12.setVisibility(8);
+                wubVar12.setVisibility(8);
             }
         }
-        pub pubVar17 = this.I;
-        if (pubVar17 != null) {
+        wub wubVar17 = this.I;
+        if (wubVar17 != null) {
             TLRPC.ChatFull chatFull3 = this.y0;
             if (chatFull3 != null && chatFull3.can_set_location) {
-                pubVar17.setVisibility(0);
+                wubVar17.setVisibility(0);
                 TLRPC.ChannelLocation channelLocation = this.y0.location;
                 boolean z18 = channelLocation instanceof TLRPC.TL_channelLocation;
-                pub pubVar18 = this.I;
+                wub wubVar18 = this.I;
                 if (z18) {
-                    pubVar18.q(fi6.M0(2131753946, "AttachLocation"), ((TLRPC.TL_channelLocation) channelLocation).address, z2, true);
+                    wubVar18.q(hi6.M0(2131753946, "AttachLocation"), ((TLRPC.TL_channelLocation) channelLocation).address, z2, true);
                 } else {
-                    pubVar18.q(fi6.M0(2131753946, "AttachLocation"), "Unknown address", z2, true);
+                    wubVar18.q(hi6.M0(2131753946, "AttachLocation"), "Unknown address", z2, true);
                 }
             } else {
-                pubVar17.setVisibility(8);
+                wubVar17.setVisibility(8);
             }
         }
         if (this.J != null) {
             TLRPC.ChatFull chatFull4 = this.y0;
             if (chatFull4 != null && (chatFull4.location instanceof TLRPC.TL_channelLocation)) {
                 if (!t0) {
-                    format = fi6.M0(2131743487, "TypeLocationGroupEdit");
+                    format = hi6.M0(2131743487, "TypeLocationGroupEdit");
                 } else {
                     format = String.format(o40.l(new StringBuilder("https://"), getMessagesController().P2, "/%s"), bf2.K(this.x0, false));
                 }
                 String str5 = format;
-                pub pubVar19 = this.J;
-                String M06 = fi6.M0(2131743488, "TypeLocationGroup");
-                pub pubVar20 = this.O;
-                if ((pubVar20 != null && pubVar20.getVisibility() == 0) || (((pubVar6 = this.K) != null && pubVar6.getVisibility() == 0) || ((pubVar7 = this.R) != null && pubVar7.getVisibility() == 0))) {
+                wub wubVar19 = this.J;
+                String M06 = hi6.M0(2131743488, "TypeLocationGroup");
+                wub wubVar20 = this.O;
+                if ((wubVar20 != null && wubVar20.getVisibility() == 0) || (((wubVar6 = this.K) != null && wubVar6.getVisibility() == 0) || ((wubVar7 = this.R) != null && wubVar7.getVisibility() == 0))) {
                     z15 = true;
                 } else {
                     z15 = false;
                 }
-                pubVar19.u(M06, str5, false, 2131232098, z15);
+                wubVar19.u(M06, str5, false, 2131232098, z15);
             } else {
                 boolean z19 = this.x0.noforwards;
                 if (this.J0) {
@@ -1253,7 +1253,7 @@ public class fb2 extends e implements fu5, kv7 {
                         str3 = "TypePublic";
                         i11 = 2131743478;
                     }
-                    M0 = fi6.M0(i11, str3);
+                    M0 = hi6.M0(i11, str3);
                 } else {
                     if (!t0) {
                         if (z19) {
@@ -1267,29 +1267,29 @@ public class fb2 extends e implements fu5, kv7 {
                         str2 = "TypePublicGroup";
                         i10 = 2131743477;
                     }
-                    M0 = fi6.M0(i10, str2);
+                    M0 = hi6.M0(i10, str2);
                 }
                 String str6 = M0;
                 boolean z20 = this.J0;
-                pub pubVar21 = this.J;
+                wub wubVar21 = this.J;
                 if (z20) {
-                    String M07 = fi6.M0(2131752236, "ChannelType");
-                    pub pubVar22 = this.O;
-                    if ((pubVar22 != null && pubVar22.getVisibility() == 0) || (((pubVar4 = this.K) != null && pubVar4.getVisibility() == 0) || ((pubVar5 = this.R) != null && pubVar5.getVisibility() == 0))) {
+                    String M07 = hi6.M0(2131752236, "ChannelType");
+                    wub wubVar22 = this.O;
+                    if ((wubVar22 != null && wubVar22.getVisibility() == 0) || (((wubVar4 = this.K) != null && wubVar4.getVisibility() == 0) || ((wubVar5 = this.R) != null && wubVar5.getVisibility() == 0))) {
                         z14 = true;
                     } else {
                         z14 = false;
                     }
-                    pubVar21.u(M07, str6, false, 2131232098, z14);
+                    wubVar21.u(M07, str6, false, 2131232098, z14);
                 } else {
-                    String M08 = fi6.M0(2131749113, "GroupType");
-                    pub pubVar23 = this.O;
-                    if ((pubVar23 != null && pubVar23.getVisibility() == 0) || (((pubVar2 = this.K) != null && pubVar2.getVisibility() == 0) || ((pubVar3 = this.R) != null && pubVar3.getVisibility() == 0))) {
+                    String M08 = hi6.M0(2131749113, "GroupType");
+                    wub wubVar23 = this.O;
+                    if ((wubVar23 != null && wubVar23.getVisibility() == 0) || (((wubVar2 = this.K) != null && wubVar2.getVisibility() == 0) || ((wubVar3 = this.R) != null && wubVar3.getVisibility() == 0))) {
                         z13 = true;
                     } else {
                         z13 = false;
                     }
-                    pubVar21.u(M08, str6, false, 2131232185, z13);
+                    wubVar21.u(M08, str6, false, 2131232185, z13);
                 }
             }
         }
@@ -1301,15 +1301,15 @@ public class fb2 extends e implements fu5, kv7 {
                 str = "ChatHistoryVisible";
                 i8 = 2131752187;
             }
-            String M09 = fi6.M0(i8, str);
-            pub pubVar24 = this.O;
-            String M010 = fi6.M0(2131752188, "ChatHistoryShort");
+            String M09 = hi6.M0(i8, str);
+            wub wubVar24 = this.O;
+            String M010 = hi6.M0(2131752188, "ChatHistoryShort");
             if (this.R != null) {
                 z11 = true;
             } else {
                 z11 = false;
             }
-            pubVar24.u(M010, M09, z2, 2131232122, z11);
+            wubVar24.u(M010, M09, z2, 2131232122, z11);
             this.O.setEnabled(!this.F0);
             if (!this.F0 && !t0 && ((chatFull = this.y0) == null || (chatFull.linked_chat_id == 0 && !(chatFull.location instanceof TLRPC.TL_channelLocation)))) {
                 z12 = true;
@@ -1358,15 +1358,15 @@ public class fb2 extends e implements fu5, kv7 {
                     }
                     if (this.O.getVisibility() != 0) {
                         this.O.setAlpha(0.0f);
-                        this.O.setTranslationY((-pubVar.getHeight()) / 2.0f);
+                        this.O.setTranslationY((-wubVar.getHeight()) / 2.0f);
                     }
                     this.O.setVisibility(0);
                     for (int i16 = 0; i16 < arrayList.size(); i16++) {
                         ((View) arrayList.get(i16)).setTranslationY((1.0f - this.O.getAlpha()) * (-this.O.getHeight()));
                     }
-                    pub pubVar25 = this.O;
+                    wub wubVar25 = this.O;
                     if (z2) {
-                        float alpha = pubVar25.getAlpha();
+                        float alpha = wubVar25.getAlpha();
                         if (z12) {
                             f3 = 1.0f;
                         }
@@ -1383,27 +1383,27 @@ public class fb2 extends e implements fu5, kv7 {
                         } else {
                             f = 0.0f;
                         }
-                        pubVar25.setAlpha(f);
-                        pub pubVar26 = this.O;
-                        float f5 = (-pubVar26.getHeight()) / 2.0f;
+                        wubVar25.setAlpha(f);
+                        wub wubVar26 = this.O;
+                        float f5 = (-wubVar26.getHeight()) / 2.0f;
                         if (z12) {
                             f2 = 0.0f;
                         } else {
                             f2 = 1.0f;
                         }
-                        pubVar26.setTranslationY(f5 * f2);
-                        pub pubVar27 = this.O;
+                        wubVar26.setTranslationY(f5 * f2);
+                        wub wubVar27 = this.O;
                         if (!z12) {
                             f4 = 0.0f;
                         }
-                        pubVar27.setScaleY((f4 * 0.8f) + 0.2f);
-                        pub pubVar28 = this.O;
+                        wubVar27.setScaleY((f4 * 0.8f) + 0.2f);
+                        wub wubVar28 = this.O;
                         if (z12) {
                             i9 = 0;
                         } else {
                             i9 = 8;
                         }
-                        pubVar28.setVisibility(i9);
+                        wubVar28.setVisibility(i9);
                         for (int i17 = 0; i17 < arrayList.size(); i17++) {
                             ((View) arrayList.get(i17)).setTranslationY(0.0f);
                         }
@@ -1414,54 +1414,54 @@ public class fb2 extends e implements fu5, kv7 {
         }
         if (this.U != null) {
             if (this.y0 != null) {
-                pub pubVar29 = this.V;
-                if (pubVar29 != null) {
-                    if (pubVar29.getParent() == null) {
+                wub wubVar29 = this.V;
+                if (wubVar29 != null) {
+                    if (wubVar29.getParent() == null) {
                         i = 0;
-                        this.S.addView(this.V, this.S.indexOfChild(this.U) + 1, x2f.o(-1, -2));
+                        this.S.addView(this.V, this.S.indexOfChild(this.U) + 1, h3f.o(-1, -2));
                     } else {
                         i = 0;
                     }
-                    pub pubVar30 = this.V;
+                    wub wubVar30 = this.V;
                     if (this.y0.requests_pending > 0) {
                         i7 = i;
                     } else {
                         i7 = 8;
                     }
-                    pubVar30.setVisibility(i7);
+                    wubVar30.setVisibility(i7);
                 } else {
                     i = 0;
                 }
                 if (this.J0 && !bf2.Y(this.x0)) {
-                    pub pubVar31 = this.U;
-                    String M011 = fi6.M0(2131752249, "ChannelSubscribers");
+                    wub wubVar31 = this.U;
+                    String M011 = hi6.M0(2131752249, "ChannelSubscribers");
                     Object[] objArr = new Object[1];
                     objArr[i] = Integer.valueOf(this.y0.participants_count);
-                    pubVar31.u(M011, String.format("%d", objArr), false, 2131232185, true);
-                    pub pubVar32 = this.Y;
-                    CharSequence M012 = fi6.M0(2131752421, null);
+                    wubVar31.u(M011, String.format("%d", objArr), false, 2131232185, true);
+                    wub wubVar32 = this.Y;
+                    CharSequence M012 = hi6.M0(2131752421, null);
                     TLRPC.ChatFull chatFull5 = this.y0;
                     Object[] objArr2 = new Object[1];
                     objArr2[i] = Integer.valueOf(Math.max(chatFull5.banned_count, chatFull5.kicked_count));
                     CharSequence format2 = String.format("%d", objArr2);
-                    pub pubVar33 = this.Z;
-                    if (pubVar33 != null && pubVar33.getVisibility() == 0) {
+                    wub wubVar33 = this.Z;
+                    if (wubVar33 != null && wubVar33.getVisibility() == 0) {
                         z10 = 1;
                     } else {
                         z10 = i;
                     }
-                    pubVar32.u(M012, format2, false, 2131232425, z10);
+                    wubVar32.u(M012, format2, false, 2131232425, z10);
                     z3 = z2;
                 } else {
                     boolean T = bf2.T(this.x0);
-                    pub pubVar34 = this.U;
+                    wub wubVar34 = this.U;
                     if (T) {
-                        CharSequence M013 = fi6.M0(2131752343, "ChannelMembers");
+                        CharSequence M013 = hi6.M0(2131752343, "ChannelMembers");
                         Object[] objArr3 = new Object[1];
                         objArr3[i] = Integer.valueOf(this.y0.participants_count);
-                        pubVar34.u(M013, String.format("%d", objArr3), false, 2131232185, true);
+                        wubVar34.u(M013, String.format("%d", objArr3), false, 2131232185, true);
                     } else {
-                        CharSequence M014 = fi6.M0(2131752343, "ChannelMembers");
+                        CharSequence M014 = hi6.M0(2131752343, "ChannelMembers");
                         Object[] objArr4 = new Object[1];
                         objArr4[i] = Integer.valueOf(this.y0.participants.participants.size());
                         CharSequence format3 = String.format("%d", objArr4);
@@ -1470,23 +1470,23 @@ public class fb2 extends e implements fu5, kv7 {
                         } else {
                             z7 = i;
                         }
-                        pubVar34.u(M014, format3, false, 2131232185, z7);
+                        wubVar34.u(M014, format3, false, 2131232185, z7);
                     }
                     TLRPC.Chat chat = this.x0;
                     if (chat.gigagroup && !bf2.Y(chat)) {
-                        pub pubVar35 = this.Y;
-                        CharSequence M015 = fi6.M0(2131752421, null);
+                        wub wubVar35 = this.Y;
+                        CharSequence M015 = hi6.M0(2131752421, null);
                         TLRPC.ChatFull chatFull6 = this.y0;
                         Object[] objArr5 = new Object[1];
                         objArr5[i] = Integer.valueOf(Math.max(chatFull6.banned_count, chatFull6.kicked_count));
                         CharSequence format4 = String.format("%d", objArr5);
-                        pub pubVar36 = this.Z;
-                        if (pubVar36 != null && pubVar36.getVisibility() == 0) {
+                        wub wubVar36 = this.Z;
+                        if (wubVar36 != null && wubVar36.getVisibility() == 0) {
                             z9 = 1;
                         } else {
                             z9 = i;
                         }
-                        pubVar35.u(M015, format4, false, 2131232425, z9);
+                        wubVar35.u(M015, format4, false, 2131232425, z9);
                         z3 = z2;
                     } else {
                         if (this.F0) {
@@ -1519,33 +1519,33 @@ public class fb2 extends e implements fu5, kv7 {
                             i4 = i3;
                             i5 = i4;
                         }
-                        pub pubVar37 = this.Y;
-                        String M016 = fi6.M0(2131752297, null);
+                        wub wubVar37 = this.Y;
+                        String M016 = hi6.M0(2131752297, null);
                         Integer valueOf = Integer.valueOf(i4);
                         Integer valueOf2 = Integer.valueOf(i5);
                         Object[] objArr6 = new Object[2];
                         objArr6[i] = valueOf;
                         objArr6[1] = valueOf2;
-                        pubVar37.u(M016, String.format("%d/%d", objArr6), z2, 2131232286, true);
+                        wubVar37.u(M016, String.format("%d/%d", objArr6), z2, 2131232286, true);
                         z3 = z2;
                     }
-                    pub pubVar38 = this.V;
-                    if (pubVar38 != null) {
-                        CharSequence M017 = fi6.M0(2131748353, "MemberRequests");
+                    wub wubVar38 = this.V;
+                    if (wubVar38 != null) {
+                        CharSequence M017 = hi6.M0(2131748353, "MemberRequests");
                         Object[] objArr7 = new Object[1];
                         objArr7[i] = Integer.valueOf(this.y0.requests_pending);
                         CharSequence format5 = String.format("%d", objArr7);
-                        pub pubVar39 = this.Z;
-                        if (pubVar39 != null && pubVar39.getVisibility() == 0) {
+                        wub wubVar39 = this.Z;
+                        if (wubVar39 != null && wubVar39.getVisibility() == 0) {
                             z8 = 1;
                         } else {
                             z8 = i;
                         }
-                        pubVar38.u(M017, format5, false, 2131232350, z8);
+                        wubVar38.u(M017, format5, false, 2131232350, z8);
                     }
                 }
-                pub pubVar40 = this.X;
-                String M018 = fi6.M0(2131752486, "ChannelAdministrators");
+                wub wubVar40 = this.X;
+                String M018 = hi6.M0(2131752486, "ChannelAdministrators");
                 boolean T2 = bf2.T(this.x0);
                 TLRPC.ChatFull chatFull7 = this.y0;
                 if (T2) {
@@ -1567,63 +1567,63 @@ public class fb2 extends e implements fu5, kv7 {
                 }
                 Object[] objArr8 = new Object[1];
                 objArr8[i] = Integer.valueOf(i6);
-                pubVar40.u(M018, String.format("%d", objArr8), false, 2131232059, true);
+                wubVar40.u(M018, String.format("%d", objArr8), false, 2131232059, true);
             } else {
                 z3 = z2;
                 i = 0;
                 if (this.J0 && !bf2.Y(this.x0)) {
-                    this.U.o(2131232185, fi6.M0(2131752249, "ChannelSubscribers"), true);
-                    pub pubVar41 = this.Y;
-                    String M019 = fi6.M0(2131752421, null);
-                    pub pubVar42 = this.Z;
-                    if (pubVar42 != null && pubVar42.getVisibility() == 0) {
+                    this.U.o(2131232185, hi6.M0(2131752249, "ChannelSubscribers"), true);
+                    wub wubVar41 = this.Y;
+                    String M019 = hi6.M0(2131752421, null);
+                    wub wubVar42 = this.Z;
+                    if (wubVar42 != null && wubVar42.getVisibility() == 0) {
                         z6 = true;
                     } else {
                         z6 = false;
                     }
-                    pubVar41.o(2131232100, M019, z6);
+                    wubVar41.o(2131232100, M019, z6);
                 } else {
-                    pub pubVar43 = this.U;
-                    String M020 = fi6.M0(2131752343, "ChannelMembers");
-                    pub pubVar44 = this.Z;
-                    if (pubVar44 != null && pubVar44.getVisibility() == 0) {
+                    wub wubVar43 = this.U;
+                    String M020 = hi6.M0(2131752343, "ChannelMembers");
+                    wub wubVar44 = this.Z;
+                    if (wubVar44 != null && wubVar44.getVisibility() == 0) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    pubVar43.o(2131232185, M020, z4);
+                    wubVar43.o(2131232185, M020, z4);
                     boolean z23 = this.x0.gigagroup;
-                    pub pubVar45 = this.Y;
+                    wub wubVar45 = this.Y;
                     if (z23) {
-                        String M021 = fi6.M0(2131752421, null);
-                        pub pubVar46 = this.Z;
-                        if (pubVar46 != null && pubVar46.getVisibility() == 0) {
+                        String M021 = hi6.M0(2131752421, null);
+                        wub wubVar46 = this.Z;
+                        if (wubVar46 != null && wubVar46.getVisibility() == 0) {
                             z5 = true;
                         } else {
                             z5 = false;
                         }
-                        pubVar45.o(2131232100, M021, z5);
+                        wubVar45.o(2131232100, M021, z5);
                     } else {
-                        pubVar45.o(2131232286, fi6.M0(2131752297, null), true);
+                        wubVar45.o(2131232286, hi6.M0(2131752297, null), true);
                     }
                 }
-                this.X.o(2131232059, fi6.M0(2131752486, "ChannelAdministrators"), true);
+                this.X.o(2131232059, hi6.M0(2131752486, "ChannelAdministrators"), true);
             }
-            pub pubVar47 = this.P;
+            wub wubVar47 = this.P;
             if (bf2.w(1, this.x0)) {
                 i2 = i;
             } else {
                 i2 = 8;
             }
-            pubVar47.setVisibility(i2);
+            wubVar47.setVisibility(i2);
             y0(z3);
             if (this.y0 != null && bf2.y(3, this.x0) && (!t0 || !this.x0.creator)) {
                 int i21 = this.y0.invitesCount;
-                pub pubVar48 = this.W;
+                wub wubVar48 = this.W;
                 if (i21 > 0) {
-                    pubVar48.u(fi6.M0(2131748861, "InviteLinks"), Integer.toString(this.y0.invitesCount), false, 2131232214, true);
+                    wubVar48.u(hi6.M0(2131748861, "InviteLinks"), Integer.toString(this.y0.invitesCount), false, 2131232214, true);
                 } else {
-                    pubVar48.u(fi6.M0(2131748861, "InviteLinks"), "1", false, 2131232214, true);
+                    wubVar48.u(hi6.M0(2131748861, "InviteLinks"), "1", false, 2131232214, true);
                 }
             } else {
                 this.W.setVisibility(8);
@@ -1635,8 +1635,8 @@ public class fb2 extends e implements fu5, kv7 {
     }
 
     public final void w0(boolean z) {
-        nm3 nm3Var;
-        fl3 fl3Var;
+        om3 om3Var;
+        gl3 gl3Var;
         if (getParentLayout() != null) {
             List fragmentStack = getParentLayout().getFragmentStack();
             int i = 0;
@@ -1647,23 +1647,23 @@ public class fb2 extends e implements fu5, kv7 {
                         ((ActionBarLayout) getParentLayout()).b0(gw1Var, false);
                         gw1Var.clearViews();
                         if (((ActionBarLayout) getParentLayout()).b(i, gw1Var)) {
-                            ov7.e().j(gw1Var.ia);
+                            rv7.e().j(gw1Var.ia);
                         }
                         if (z && !this.H0) {
                             Bundle bundle = new Bundle();
                             bundle.putLong("chat_id", this.w0);
-                            ((ActionBarLayout) getParentLayout()).b(i, new s9c(bundle));
+                            ((ActionBarLayout) getParentLayout()).b(i, new z9c(bundle));
                             i++;
                         }
                     }
-                } else if (z && this.H0 && (fragmentStack.get(i) instanceof s9c)) {
-                    s9c s9cVar = (s9c) fragmentStack.get(i);
-                    if (s9cVar.f() != null && s9cVar.f().id == this.w0) {
-                        ((ActionBarLayout) getParentLayout()).b0(s9cVar, false);
+                } else if (z && this.H0 && (fragmentStack.get(i) instanceof z9c)) {
+                    z9c z9cVar = (z9c) fragmentStack.get(i);
+                    if (z9cVar.f() != null && z9cVar.f().id == this.w0) {
+                        ((ActionBarLayout) getParentLayout()).b0(z9cVar, false);
                         i--;
                     }
-                } else if (z && this.H0 && (fragmentStack.get(i) instanceof nm3) && (nm3Var = (nm3) fragmentStack.get(i)) != null && (fl3Var = nm3Var.H3) != null && fl3Var.c()) {
-                    nm3Var.H3.a();
+                } else if (z && this.H0 && (fragmentStack.get(i) instanceof om3) && (om3Var = (om3) fragmentStack.get(i)) != null && (gl3Var = om3Var.H3) != null && gl3Var.c()) {
+                    om3Var.H3.a();
                 }
                 i++;
             }
@@ -1686,10 +1686,10 @@ public class fb2 extends e implements fu5, kv7 {
                     i++;
                 }
             }
-            this.l0.u(fi6.M0(2131752979, null), fi6.a0(null, null, 2131752978, Integer.valueOf(i), Integer.valueOf(this.D0.usernames.size())), false, 2131232214, true);
+            this.l0.u(hi6.M0(2131752979, null), hi6.a0(null, null, 2131752978, Integer.valueOf(i), Integer.valueOf(this.D0.usernames.size())), false, 2131232214, true);
             return;
         }
-        this.l0.u(fi6.M0(2131752980, null), "t.me/" + this.D0.username, false, 2131232214, true);
+        this.l0.u(hi6.M0(2131752980, null), "t.me/" + this.D0.username, false, 2131232214, true);
     }
 
     @Override
@@ -1727,32 +1727,32 @@ public class fb2 extends e implements fu5, kv7 {
                         i++;
                     }
                     if (i == 0) {
-                        str2 = fi6.M0(2131746021, null);
+                        str2 = hi6.M0(2131746021, null);
                     } else {
                         str2 = String.valueOf(i);
                     }
                 } else {
                     int min = Math.min(getMediaDataController().n.size(), i);
                     if (min == 0) {
-                        str2 = fi6.M0(2131746021, null);
+                        str2 = hi6.M0(2131746021, null);
                     } else {
-                        str2 = fi6.a0(null, null, 2131746026, Integer.valueOf(min), Integer.valueOf(getMediaDataController().n.size()));
+                        str2 = hi6.a0(null, null, 2131746026, Integer.valueOf(min), Integer.valueOf(getMediaDataController().n.size()));
                     }
                 }
             } else {
-                str2 = fi6.M0(2131746028, null);
+                str2 = hi6.M0(2131746028, null);
             }
         } else {
-            String M0 = fi6.M0(2131746021, null);
+            String M0 = hi6.M0(2131746021, null);
             if (N0 != null && N0.paid_reactions_available) {
                 str2 = "1";
             } else {
                 str = M0;
-                this.P.u(fi6.M0(2131746029, null), str, z, 2131232334, true);
+                this.P.u(hi6.M0(2131746029, null), str, z, 2131232334, true);
             }
         }
         str = str2;
-        this.P.u(fi6.M0(2131746029, null), str, z, 2131232334, true);
+        this.P.u(hi6.M0(2131746029, null), str, z, 2131232334, true);
     }
 
     public final void z0(Long l) {
@@ -1776,10 +1776,10 @@ public class fb2 extends e implements fu5, kv7 {
                 } else if (M0 != null) {
                     j = M0.send_paid_messages_stars;
                 }
-                this.L.u(fi6.M0(2131746738, null), g9b.c1(false, fi6.a0(null, null, 2131746712, Long.valueOf(j)), 0.66f, null), false, 2131232226, true);
+                this.L.u(hi6.M0(2131746738, null), j9b.c1(false, hi6.a0(null, null, 2131746712, Long.valueOf(j)), 0.66f, null), false, 2131232226, true);
                 return;
             }
-            this.L.u(fi6.M0(2131746738, null), fi6.M0(2131746728, null), false, 2131232226, true);
+            this.L.u(hi6.M0(2131746738, null), hi6.M0(2131746728, null), false, 2131232226, true);
         }
     }
 

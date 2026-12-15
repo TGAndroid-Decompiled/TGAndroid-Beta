@@ -1,70 +1,52 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-public final class nz6 {
-    public CharSequence A;
-    public CharSequence B;
-    public CharSequence C;
-    public Integer D;
-    public Integer E;
-    public CharSequence F;
-    public CharSequence G;
-    public CharSequence H;
-    public Integer I;
-    public Bundle J;
-    public wu5 K;
-    public CharSequence a;
-    public CharSequence b;
-    public CharSequence c;
-    public CharSequence d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public Long h;
-    public rb9 i;
-    public rb9 j;
-    public byte[] k;
-    public u41 l;
-    public Integer m;
-    public Uri n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Boolean r;
-    public Boolean s;
-    public Integer t;
-    public Integer u;
-    public Integer v;
-    public Integer w;
-    public Integer x;
-    public Integer y;
-    public CharSequence z;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class nz6 extends c4 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final bl6 e = new bl6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<nz6> CREATOR = new zvd((byte) 1);
 
-    public nz6() {
-        uu5 uu5Var = wu5.b;
-        this.K = fi9.e;
+    public nz6(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
-    public final void a(int i, byte[] bArr) {
-        if (this.k != null && i != 3 && Objects.equals(this.m, 3)) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.k = (byte[]) bArr.clone();
-        this.l = null;
-        this.m = Integer.valueOf(i);
+        if (!(obj instanceof nz6)) {
+            return false;
+        }
+        nz6 nz6Var = (nz6) obj;
+        if (this.a == nz6Var.a && this.b == nz6Var.b && this.c == nz6Var.c && this.d == nz6Var.d) {
+            return true;
+        }
+        return false;
     }
 
-    public final void b(byte[] bArr, Integer num) {
-        byte[] bArr2;
-        if (bArr == null) {
-            bArr2 = null;
-        } else {
-            bArr2 = (byte[]) bArr.clone();
-        }
-        this.k = bArr2;
-        this.l = null;
-        this.m = num;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        m9f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        m9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m9f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        m9f.s(parcel, r);
     }
 }

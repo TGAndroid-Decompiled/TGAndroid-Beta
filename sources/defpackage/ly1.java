@@ -36,14 +36,14 @@ public final class ly1 implements Runnable {
                 }
                 return;
             case 1:
-                nq3 nq3Var = chatActivityEnterView.y6;
-                if (nq3Var != null && nq3Var.d) {
-                    long j4 = nq3Var.e;
+                pq3 pq3Var = chatActivityEnterView.y6;
+                if (pq3Var != null && pq3Var.d) {
+                    long j4 = pq3Var.e;
                     if (j4 == 0) {
                         j3 = 0;
                     } else {
-                        long j5 = j4 + nq3Var.a;
-                        if (nq3Var.C) {
+                        long j5 = j4 + pq3Var.a;
+                        if (pq3Var.C) {
                             j2 = 180;
                         } else {
                             j2 = 0;
@@ -62,22 +62,22 @@ public final class ly1 implements Runnable {
                 chatActivityEnterView.A6 = false;
                 chatActivityEnterView.B6 = true;
                 chatActivityEnterView.D6 = SystemClock.uptimeMillis();
-                nq3 nq3Var2 = chatActivityEnterView.y6;
-                if (nq3Var2 != null) {
-                    nq3Var2.c();
+                pq3 pq3Var2 = chatActivityEnterView.y6;
+                if (pq3Var2 != null) {
+                    pq3Var2.c();
                 }
                 try {
                     chatActivityEnterView.D1();
                     return;
                 } finally {
                     chatActivityEnterView.B6 = false;
-                    bm.g3(new mx1(chatActivityEnterView, (byte) 26), 450L);
+                    bm.g3(new nx1(chatActivityEnterView, (byte) 26), 450L);
                 }
             case 2:
                 jy1 jy1Var = chatActivityEnterView.K0;
                 if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3 && chatActivityEnterView.F0 != null && jy1Var != null) {
-                    xp3 xp3Var = chatActivityEnterView.j1;
-                    if (xp3Var == null || !xp3Var.s()) {
+                    zp3 zp3Var = chatActivityEnterView.j1;
+                    if (zp3Var == null || !zp3Var.s()) {
                         if (chatActivityEnterView.F0.length() != 0) {
                             if (jy1Var.getVisibility() == 0 && jy1Var.getAlpha() >= 0.99f && chatActivityEnterView.p2.getVisibility() == 0 && chatActivityEnterView.g3 == null) {
                                 chatActivityEnterView.j1(jy1Var);

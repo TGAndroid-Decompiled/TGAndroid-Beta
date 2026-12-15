@@ -1,108 +1,68 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-public final class eu9 implements iwb {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.tl.TL_iv;
+public final class eu9 {
+    public final cu9 a;
+    public final ArrayList b;
     public final int c;
     public final int d;
+    public final fu9 e;
+    public int f;
+    public int g;
+    public fu9 h;
 
-    public eu9(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
+    public eu9(cu9 cu9Var, ArrayList arrayList, int i, int i2, fu9 fu9Var, int i3, int i4, fu9 fu9Var2) {
+        this.a = cu9Var;
+        this.b = arrayList;
         this.c = i;
         this.d = i2;
+        this.e = fu9Var;
+        this.f = i3;
+        this.g = i4;
+        this.h = fu9Var2;
     }
 
-    @Override
-    public final Layout a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return (Layout) obj;
-            case 1:
-                return (Layout) obj;
-            case 2:
-                return (Layout) obj;
-            default:
-                return ((iwb) obj).a();
+    public final TL_iv.RichText a(int i) {
+        int i2;
+        int i3;
+        if (i == this.c) {
+            i2 = this.d;
+        } else {
+            i2 = 0;
         }
-    }
-
-    @Override
-    public final Rect c() {
-        byte b = this.a;
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-                return null;
-            default:
-                return ((iwb) this.b).getPrefix();
+        if (i == this.f) {
+            i3 = this.g;
+        } else {
+            i3 = Integer.MAX_VALUE;
         }
+        if (i2 == 0 && i3 == Integer.MAX_VALUE) {
+            return (TL_iv.RichText) this.b.get(i);
+        }
+        return b(i).b(i2, i3);
     }
 
-    @Override
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return 0;
-            case 2:
-                return 1;
-            default:
-                return ((iwb) this.b).getRow();
+    public final fu9 b(int i) {
+        if (i == this.c) {
+            return this.e;
         }
-    }
-
-    @Override
-    public final CharSequence getText() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((Layout) obj).getText();
-            case 1:
-                return ((Layout) obj).getText();
-            case 2:
-                return ((Layout) obj).getText();
-            default:
-                return ((iwb) obj).getText();
+        int i2 = this.f;
+        ArrayList arrayList = this.b;
+        cu9 cu9Var = this.a;
+        if (i == i2) {
+            fu9 fu9Var = this.h;
+            if (fu9Var == null) {
+                TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
+                IdentityHashMap identityHashMap = new IdentityHashMap();
+                fu9 fu9Var2 = new fu9(richText, identityHashMap, cu9Var.o(richText, 0, identityHashMap).length(), 0);
+                this.h = fu9Var2;
+                return fu9Var2;
+            }
+            return fu9Var;
         }
-    }
-
-    @Override
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return this.c;
-            case 1:
-                return this.c;
-            case 2:
-                return this.c;
-            default:
-                return ((iwb) this.b).getX() + this.c;
-        }
-    }
-
-    @Override
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return this.d;
-            case 1:
-                return this.d;
-            case 2:
-                return this.d;
-            default:
-                return ((iwb) this.b).getY() + this.d;
-        }
+        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
+        IdentityHashMap identityHashMap2 = new IdentityHashMap();
+        return new fu9(richText2, identityHashMap2, cu9Var.o(richText2, 0, identityHashMap2).length(), 0);
     }
 }

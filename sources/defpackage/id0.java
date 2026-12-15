@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Intent;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class id0 implements kv7 {
+public final class id0 implements nv7 {
     public final byte a;
     public final Object b;
 
@@ -24,35 +24,35 @@ public final class id0 implements kv7 {
                 }
                 return;
             case 1:
-                vl6 vl6Var = (vl6) obj;
+                xl6 xl6Var = (xl6) obj;
                 int intValue = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent = (Intent) objArr[2];
-                ov7.e().n(this, 311);
+                rv7.e().n(this, 311);
                 if (intValue == 200) {
                     try {
-                        vl6Var.G = (GoogleSignInAccount) xye.b(intent).getResult(bp.class);
-                        vl6Var.h(null);
+                        xl6Var.G = (GoogleSignInAccount) hze.b(intent).getResult(bp.class);
+                        xl6Var.h(null);
                         return;
                     } catch (bp e) {
-                        zf4.g(e, true);
+                        bg4.g(e, true);
                         return;
                     }
                 }
                 return;
             default:
-                ym6 ym6Var = (ym6) obj;
+                an6 an6Var = (an6) obj;
                 int intValue2 = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent2 = (Intent) objArr[2];
-                ov7.e().n(this, 311);
+                rv7.e().n(this, 311);
                 if (intValue2 == 200) {
                     try {
-                        ym6Var.E = (GoogleSignInAccount) xye.b(intent2).getResult(bp.class);
-                        ym6Var.h(null);
+                        an6Var.E = (GoogleSignInAccount) hze.b(intent2).getResult(bp.class);
+                        an6Var.h(null);
                         return;
                     } catch (bp e2) {
-                        zf4.g(e2, true);
+                        bg4.g(e2, true);
                         return;
                     }
                 }

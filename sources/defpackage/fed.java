@@ -1,73 +1,71 @@
 package defpackage;
 
-import java.util.Random;
-public final class fed extends Random {
-    public long a;
-    public long b;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
+public final class fed {
+    public static final AtomicIntegerFieldUpdater b;
+    public static final AtomicIntegerFieldUpdater c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
+    private volatile int blockingTasksInBuffer$volatile;
+    private volatile int consumerIndex$volatile;
+    private volatile Object lastScheduledTask$volatile;
+    private volatile int producerIndex$volatile;
 
-    @Override
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
+    static {
+        Unsafe unsafe = cy.a;
+        f = unsafe.objectFieldOffset(fed.class.getDeclaredField("lastScheduledTask$volatile"));
+        b = AtomicIntegerFieldUpdater.newUpdater(fed.class, "producerIndex$volatile");
+        g = unsafe.objectFieldOffset(fed.class.getDeclaredField("producerIndex$volatile"));
+        e = unsafe.objectFieldOffset(fed.class.getDeclaredField("consumerIndex$volatile"));
+        c = AtomicIntegerFieldUpdater.newUpdater(fed.class, "blockingTasksInBuffer$volatile");
+        d = unsafe.objectFieldOffset(fed.class.getDeclaredField("blockingTasksInBuffer$volatile"));
     }
 
-    @Override
-    public final boolean nextBoolean() {
-        if (nextLong() >= 0) {
-            return true;
-        }
-        return false;
+    public final int a() {
+        return cy.a.getIntVolatile(this, g) - cy.a.getIntVolatile(this, e);
     }
 
-    @Override
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
+    public final wtb b() {
+        wtb wtbVar;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
+                return null;
+            }
+            int i = intVolatile & 127;
+            fed fedVar = this;
+            if (unsafe.compareAndSwapInt(fedVar, j, intVolatile, intVolatile + 1) && (wtbVar = (wtb) fedVar.a.getAndSet(i, null)) != null) {
+                if (wtbVar.b) {
+                    c.decrementAndGet(fedVar);
                 }
+                return wtbVar;
+            }
+            this = fedVar;
+        }
+    }
+
+    public final wtb c(int i, boolean z) {
+        int i2 = i & 127;
+        AtomicReferenceArray atomicReferenceArray = this.a;
+        wtb wtbVar = (wtb) atomicReferenceArray.get(i2);
+        if (wtbVar == null || wtbVar.b != z) {
+            return null;
+        }
+        while (!atomicReferenceArray.compareAndSet(i2, wtbVar, null)) {
+            if (atomicReferenceArray.get(i2) != wtbVar) {
+                return null;
             }
         }
-    }
-
-    @Override
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
-    }
-
-    @Override
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
-    }
-
-    @Override
-    public final int nextInt() {
-        return (int) nextLong();
-    }
-
-    @Override
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
-    }
-
-    @Override
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
+        if (z) {
+            c.decrementAndGet(this);
         }
-        im4.j("No seed set");
+        return wtbVar;
     }
 }

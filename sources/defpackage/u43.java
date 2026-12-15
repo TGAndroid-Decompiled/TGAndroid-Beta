@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class u43 implements w59 {
+public final class u43 implements z59 {
     public final byte a;
     public final pd3 b;
 
@@ -11,16 +11,16 @@ public final class u43 implements w59 {
     }
 
     @Override
-    public final Object mo21get() {
+    public final Object mo22get() {
         byte b = this.a;
         pd3 pd3Var = this.b;
         switch (b) {
             case 0:
-                return new s37((Context) pd3Var.b, new Object(), new ohf((byte) 28), false, (byte) 26);
+                return new v37((Context) pd3Var.b, new Object(), new yhf((byte) 28), false, (byte) 26);
             default:
                 String packageName = ((Context) pd3Var.b).getPackageName();
                 if (packageName == null) {
-                    oad.f("Cannot return null from a non-@Nullable @Provides method");
+                    xad.f("Cannot return null from a non-@Nullable @Provides method");
                     return null;
                 }
                 return packageName;

@@ -1,38 +1,44 @@
 package defpackage;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class w3f {
-    public static int a(cl0 cl0Var, boolean z) {
-        byte b;
-        int i = cl0Var.b;
-        int i2 = cl0Var.c;
-        if (!z) {
-            i2 = i;
-            i = i2;
-        }
-        byte[][] bArr = (byte[][]) cl0Var.d;
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            byte b2 = -1;
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                if (z) {
-                    b = bArr[i4][i6];
-                } else {
-                    b = bArr[i6][i4];
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
                 }
-                if (b == b2) {
-                    i5++;
-                } else {
-                    if (i5 >= 5) {
-                        i3 += i5 - 2;
-                    }
-                    i5 = 1;
-                    b2 = b;
-                }
+                throw v4f.a();
             }
-            if (i5 >= 5) {
-                i3 = (i5 - 2) + i3;
-            }
+            throw v4f.b();
+        } catch (v4f e) {
+            throw new IllegalArgumentException(e);
         }
-        return i3;
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static d3f b(Object obj, Object obj2) {
+        d3f d3fVar = (d3f) ((gte) obj);
+        z2f z2fVar = (z2f) d3fVar.d(5);
+        z2fVar.a(d3fVar);
+        gte gteVar = (gte) obj2;
+        if (z2fVar.a.getClass().isInstance(gteVar)) {
+            z2fVar.a((d3f) gteVar);
+            return z2fVar.e();
+        }
+        gi6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

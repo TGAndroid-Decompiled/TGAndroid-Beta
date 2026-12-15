@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface lfd extends IInterface {
+public interface lfd {
+    Object a();
 }

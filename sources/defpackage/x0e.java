@@ -1,17 +1,9 @@
 package defpackage;
-public final class x0e implements cz7 {
-    public static final x0e a = new Object();
-
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+public abstract class x0e {
+    public static final byte a(char c) {
+        if (c < '~') {
+            return jl1.b[c];
         }
-        throw new ClassCastException();
+        return (byte) 0;
     }
 }

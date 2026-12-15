@@ -1,17 +1,32 @@
 package defpackage;
 
-import android.text.Editable;
-public final class j04 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile j04 b;
-    public static Class c;
+import java.util.concurrent.ThreadPoolExecutor;
+public final class j04 extends fve {
+    public final fve a;
+    public final ThreadPoolExecutor b;
+
+    public j04(fve fveVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = fveVar;
+        this.b = threadPoolExecutor;
+    }
 
     @Override
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        if (cls != null) {
-            return new wxa(cls, charSequence);
+    public final void a(Throwable th) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.a(th);
+        } finally {
+            threadPoolExecutor.shutdown();
         }
-        return super.newEditable(charSequence);
+    }
+
+    @Override
+    public final void b(o9d o9dVar) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.b(o9dVar);
+        } finally {
+            threadPoolExecutor.shutdown();
+        }
     }
 }

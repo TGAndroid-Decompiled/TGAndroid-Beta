@@ -65,7 +65,7 @@ public abstract class dq extends ct2 {
 
     @Override
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return i2f.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return s2f.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override
@@ -99,11 +99,11 @@ public abstract class dq extends ct2 {
 
     @Override
     public final void onStop() {
-        btc btcVar;
+        jtc jtcVar;
         super.onStop();
-        icd p = ((bq) c()).p();
-        if (p != null && (btcVar = p.s) != null) {
-            btcVar.a();
+        rcd p = ((bq) c()).p();
+        if (p != null && (jtcVar = p.s) != null) {
+            jtcVar.a();
         }
     }
 
@@ -129,16 +129,16 @@ public abstract class dq extends ct2 {
             actionBarOverlayLayout.setWindowTitle(string);
             return;
         }
-        icd icdVar = bqVar.n;
-        if (icdVar != null) {
-            l7c l7cVar = (l7c) icdVar.e;
-            if (!l7cVar.g) {
-                Toolbar toolbar = l7cVar.a;
-                l7cVar.h = string;
-                if ((l7cVar.b & 8) != 0) {
+        rcd rcdVar = bqVar.n;
+        if (rcdVar != null) {
+            s7c s7cVar = (s7c) rcdVar.e;
+            if (!s7cVar.g) {
+                Toolbar toolbar = s7cVar.a;
+                s7cVar.h = string;
+                if ((s7cVar.b & 8) != 0) {
                     toolbar.setTitle(string);
-                    if (l7cVar.g) {
-                        jrc.m(toolbar.getRootView(), string);
+                    if (s7cVar.g) {
+                        rrc.m(toolbar.getRootView(), string);
                         return;
                     }
                     return;
@@ -183,18 +183,18 @@ public abstract class dq extends ct2 {
             actionBarOverlayLayout.setWindowTitle(charSequence);
             return;
         }
-        icd icdVar = bqVar.n;
-        if (icdVar != null) {
-            l7c l7cVar = (l7c) icdVar.e;
-            if (l7cVar.g) {
+        rcd rcdVar = bqVar.n;
+        if (rcdVar != null) {
+            s7c s7cVar = (s7c) rcdVar.e;
+            if (s7cVar.g) {
                 return;
             }
-            Toolbar toolbar = l7cVar.a;
-            l7cVar.h = charSequence;
-            if ((l7cVar.b & 8) != 0) {
+            Toolbar toolbar = s7cVar.a;
+            s7cVar.h = charSequence;
+            if ((s7cVar.b & 8) != 0) {
                 toolbar.setTitle(charSequence);
-                if (l7cVar.g) {
-                    jrc.m(toolbar.getRootView(), charSequence);
+                if (s7cVar.g) {
+                    rrc.m(toolbar.getRootView(), charSequence);
                     return;
                 }
                 return;

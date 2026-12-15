@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class mh2 implements ql7, vd, pf9, qf9 {
+public final class mh2 implements tl7, vd, sf9, tf9 {
     public final byte a;
     public final ji2 b;
 
@@ -14,7 +14,7 @@ public final class mh2 implements ql7, vd, pf9, qf9 {
     public final boolean c(int i, View view) {
         ji2 ji2Var = this.b;
         if (ji2Var.getParentActivity() != null) {
-            fg9 adapter = ji2Var.c.getAdapter();
+            ig9 adapter = ji2Var.c.getAdapter();
             fi2 fi2Var = ji2Var.a;
             if (adapter == fi2Var) {
                 return ji2Var.j0(fi2Var.E(i), false, view);

@@ -1,23 +1,20 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class xrc extends ViewOutlineProvider {
-    public final int a;
-    public final float b;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+public final class xrc {
+    public final zl5 a = new zl5((byte) 27);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    public xrc(int i, float f) {
-        this.a = i;
-        this.b = f;
-    }
-
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, view.getHeight() - i, f);
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                j4c.w(autoCloseable);
+            } catch (Exception e) {
+                prb.c(e);
+            }
+        }
     }
 }

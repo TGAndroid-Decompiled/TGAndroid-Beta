@@ -16,17 +16,17 @@ public final class x81 implements View.OnClickListener {
     public final byte a;
     public final Object b;
 
-    public x81(r43 r43Var, qo9 qo9Var, o61 o61Var) {
+    public x81(r43 r43Var, to9 to9Var, o61 o61Var) {
         this.a = (byte) 24;
-        this.b = qo9Var;
+        this.b = to9Var;
     }
 
     @Override
     public final void onClick(View view) {
         CameraSessionWrapper cameraSession;
         int i;
-        dr5 dr5Var;
-        dr5 dr5Var2;
+        fr5 fr5Var;
+        fr5 fr5Var2;
         byte b = this.a;
         int i2 = 0;
         Object obj = this.b;
@@ -42,13 +42,13 @@ public final class x81 implements View.OnClickListener {
                         return;
                 }
             case 1:
-                ((ml7) obj).run();
+                ((pl7) obj).run();
                 return;
             case 2:
-                db9 db9Var = (db9) ((sp0) obj).e;
-                if (!db9Var.b()) {
-                    db9Var.setProgress(0.0f);
-                    db9Var.d();
+                gb9 gb9Var = (gb9) ((sp0) obj).e;
+                if (!gb9Var.b()) {
+                    gb9Var.setProgress(0.0f);
+                    gb9Var.d();
                     return;
                 }
                 return;
@@ -99,7 +99,7 @@ public final class x81 implements View.OnClickListener {
                 return;
             case 5:
                 hd1 hd1Var = (hd1) obj;
-                ij7.e1().edit().putInt("aihintshown", 3).apply();
+                lj7.e1().edit().putInt("aihintshown", 3).apply();
                 b1 b1Var = new b1(hd1Var.getContext(), new s83());
                 b1Var.k1(hd1Var.f.getText());
                 b1Var.a2 = new ah2(hd1Var, (byte) 12);
@@ -107,10 +107,10 @@ public final class x81 implements View.OnClickListener {
                 b1Var.show();
                 return;
             case 6:
-                ((dlb) obj).B();
+                ((klb) obj).B();
                 return;
             case 7:
-                ((yf7) obj).run();
+                ((bg7) obj).run();
                 return;
             case 8:
                 ((ij1) obj).B0();
@@ -126,16 +126,16 @@ public final class x81 implements View.OnClickListener {
                 return;
             case 10:
                 gw1 gw1Var2 = ((qv1) obj).a;
-                dr5Var = ((e) gw1Var2).parentLayout;
-                if (dr5Var != null) {
-                    dr5Var2 = ((e) gw1Var2).parentLayout;
-                    ((ActionBarLayout) dr5Var2).o();
+                fr5Var = ((e) gw1Var2).parentLayout;
+                if (fr5Var != null) {
+                    fr5Var2 = ((e) gw1Var2).parentLayout;
+                    ((ActionBarLayout) fr5Var2).o();
                     return;
                 }
                 return;
             case 11:
                 int i3 = ChatActivityEnterView.U7;
-                ((ix1) obj).a(Boolean.TRUE, 0, 0);
+                ((jx1) obj).a(Boolean.TRUE, 0, 0);
                 return;
             case 12:
                 ((i62) obj).K.U(null, null);
@@ -143,9 +143,9 @@ public final class x81 implements View.OnClickListener {
             case 13:
                 q92 q92Var = (q92) obj;
                 q92Var.X(true, 0, 0, 0L, false);
-                yc7 yc7Var = q92Var.l0;
-                if (yc7Var != null) {
-                    yc7Var.f(true);
+                bd7 bd7Var = q92Var.l0;
+                if (bd7Var != null) {
+                    bd7Var.f(true);
                     q92Var.l0 = null;
                     return;
                 }
@@ -176,7 +176,7 @@ public final class x81 implements View.OnClickListener {
                         }
                         int i6 = i5;
                         ih1 ih1Var = jl2Var.r1.a;
-                        ij7 messagesController = ih1Var.getMessagesController();
+                        lj7 messagesController = ih1Var.getMessagesController();
                         TLRPC.Chat chat = ih1Var.f;
                         messagesController.W4(i2, -chat.id);
                         TLRPC.ChatFull N0 = ih1Var.getMessagesController().N0(chat.id);
@@ -227,7 +227,7 @@ public final class x81 implements View.OnClickListener {
                 o61 o61Var = ir2Var.n1;
                 if (!o61Var.R) {
                     o61Var.setLoading(true);
-                    ij7 s1 = ij7.s1(ir2Var.a);
+                    lj7 s1 = lj7.s1(ir2Var.a);
                     wq2 wq2Var = new wq2(ir2Var, (byte) 2);
                     TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
                     tL_channels_getAdminedPublicChannels.for_community_peer = true;
@@ -242,11 +242,11 @@ public final class x81 implements View.OnClickListener {
                 ((i33) obj).run();
                 return;
             case 24:
-                qo9 qo9Var = (qo9) obj;
-                ljb ljbVar = (ljb) qo9Var.b;
-                ljbVar.a0.w1 = true;
-                ((r43[]) qo9Var.c)[0].dismiss();
-                ljbVar.h(true);
+                to9 to9Var = (to9) obj;
+                sjb sjbVar = (sjb) to9Var.b;
+                sjbVar.a0.w1 = true;
+                ((r43[]) to9Var.c)[0].dismiss();
+                sjbVar.h(true);
                 return;
             case 25:
                 z73 z73Var = (z73) obj;
@@ -256,14 +256,14 @@ public final class x81 implements View.OnClickListener {
                 }
                 return;
             case 26:
-                tub tubVar = ((tub[]) obj)[0];
-                tubVar.setChecked(!tubVar.e.h);
+                avb avbVar = ((avb[]) obj)[0];
+                avbVar.setChecked(!avbVar.e.h);
                 return;
             case 27:
-                ((vy0) ((rjd) obj).a).w0.run();
+                ((vy0) ((akd) obj).a).w0.run();
                 return;
             case 28:
-                ms9.n(3, (e) obj);
+                ps9.n(3, (e) obj);
                 return;
             default:
                 ((hh3) obj).Y0(true);

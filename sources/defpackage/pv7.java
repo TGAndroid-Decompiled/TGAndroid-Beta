@@ -1,72 +1,72 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
 import java.util.ArrayList;
-public final class pv7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
+import java.util.Collection;
+import java.util.HashSet;
+public final class pv7 extends ArrayList {
+    public HashSet a;
 
-    public pv7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e;
-        if (i == 0) {
-            e = null;
-        } else {
-            e = IconCompat.e(null, "", i);
+    @Override
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
         }
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = bw7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
+        return false;
     }
 
-    public final void a(pi9 pi9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
-        }
-        arrayList.add(pi9Var);
-    }
-
-    public final qv7 b() {
-        pi9[] pi9VarArr;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                pi9 pi9Var = (pi9) obj;
-                pi9Var.getClass();
-                arrayList2.add(pi9Var);
+    @Override
+    public final boolean addAll(Collection collection) {
+        boolean z = false;
+        for (Object obj : collection) {
+            if (add(obj)) {
+                z = true;
             }
         }
-        if (!arrayList.isEmpty()) {
-            pi9[] pi9VarArr2 = (pi9[]) arrayList.toArray(new pi9[arrayList.size()]);
+        return z;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
         }
-        if (arrayList2.isEmpty()) {
-            pi9VarArr = null;
-        } else {
-            pi9VarArr = (pi9[]) arrayList2.toArray(new pi9[arrayList2.size()]);
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
         }
-        return new qv7(this.a, this.b, this.c, this.e, pi9VarArr, this.d, this.g, this.h);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

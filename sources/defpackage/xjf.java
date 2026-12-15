@@ -1,47 +1,60 @@
 package defpackage;
-public abstract class xjf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                eqf.b(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                return;
-            }
-            a = rlf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = rlf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
+public final class xjf extends luf {
+    private static final xjf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+
+    static {
+        ?? lufVar = new luf();
+        zzb = lufVar;
+        luf.e(xjf.class, lufVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = rlf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
+    public static wjf l() {
+        return (wjf) zzb.j();
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return rlf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static void m(xjf xjfVar, int i) {
+        xjfVar.zzd |= 2;
+        xjfVar.zzf = i;
+    }
+
+    public static void n(xjf xjfVar, int i) {
+        xjfVar.zzd |= 4;
+        xjfVar.zzg = i;
+    }
+
+    public static void o(xjf xjfVar, boolean z) {
+        xjfVar.zzd |= 8;
+        xjfVar.zzh = z;
+    }
+
+    public static void p(xjf xjfVar, int i) {
+        xjfVar.zze = i - 1;
+        xjfVar.zzd |= 1;
+    }
+
+    @Override
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new kuf(zzb);
+                }
+                return new luf();
+            }
+            return new iwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", bm2.x, "zzf", "zzg", "zzh"});
         }
-        if (i2 >= 0) {
-            return rlf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        eqf.b(String.valueOf(i2).length() + 15, i2, "negative size: ");
-        return null;
+        return (byte) 1;
     }
 }

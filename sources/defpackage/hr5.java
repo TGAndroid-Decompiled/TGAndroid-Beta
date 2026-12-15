@@ -1,5 +1,6 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface hr5 extends IInterface {
+import android.os.Binder;
+public abstract class hr5 extends Binder implements ir5 {
+    public static final int a = 0;
 }

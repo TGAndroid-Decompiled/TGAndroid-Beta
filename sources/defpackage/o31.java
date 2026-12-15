@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class o31 implements fd9 {
+public final class o31 implements id9 {
     public final p31 a;
 
     public o31(p31 p31Var) {
@@ -14,14 +14,14 @@ public final class o31 implements fd9 {
     }
 
     @Override
-    public final void m(View view, ud9 ud9Var, boolean z, boolean z2) {
+    public final void m(View view, xd9 xd9Var, boolean z, boolean z2) {
         boolean z3;
         p31 p31Var = this.a;
         e eVar = p31Var.f;
         if (p31Var.e == null) {
             return;
         }
-        long e = wkc.h(eVar.getCurrentAccount()).e();
+        long e = dlc.h(eVar.getCurrentAccount()).e();
         if ((eVar instanceof gw1) && ((gw1) eVar).a() == e) {
             z3 = true;
         } else {
@@ -33,15 +33,15 @@ public final class o31 implements fd9 {
             TLRPC.Message message = new TLRPC.Message();
             message.dialog_id = eVar.getUserConfig().e();
             message.id = keyAt;
-            xa7 xa7Var = new xa7(eVar.getCurrentAccount(), message, false, false);
+            ab7 ab7Var = new ab7(eVar.getCurrentAccount(), message, false, false);
             ArrayList arrayList = new ArrayList();
-            arrayList.add(ud9Var);
-            eVar.getSendMessagesHelper().r0(xa7Var, arrayList, ud9Var, false, false, p31Var.f, null);
+            arrayList.add(xd9Var);
+            eVar.getSendMessagesHelper().r0(ab7Var, arrayList, xd9Var, false, false, p31Var.f, null);
             i = message.id;
         }
         p31Var.j();
         e41.e();
-        bm.g3(new n31(this, ud9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+        bm.g3(new n31(this, xd9Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
     @Override
@@ -55,12 +55,12 @@ public final class o31 implements fd9 {
     }
 
     @Override
-    public final boolean x() {
+    public final boolean y() {
         return false;
     }
 
     @Override
-    public final void v() {
+    public final void u() {
     }
 
     @Override

@@ -1,26 +1,51 @@
 package defpackage;
-public final class zwf extends lmf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public zwf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import java.util.Set;
+public abstract class zwf extends rod implements Set {
+    public transient zuf f;
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
     @Override
-    public final Object get(int i) {
-        fhf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final zuf l() {
+        zuf zufVar = this.f;
+        if (zufVar == null) {
+            pxf pxfVar = new pxf((vkd) this);
+            this.f = pxfVar;
+            return pxfVar;
+        }
+        return zufVar;
     }
 }

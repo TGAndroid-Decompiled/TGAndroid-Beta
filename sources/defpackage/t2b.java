@@ -1,24 +1,19 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class t2b extends ClickableSpan {
-    public final long a;
-    public final p4b b;
+import org.telegram.tgnet.RequestDelegate;
+public final class t2b implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public t2b(p4b p4bVar, long j) {
-        this.b = p4bVar;
-        this.a = j;
+    public t2b(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.b.V1(this.a);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public final void run(org.telegram.tgnet.TLObject r14, org.telegram.tgnet.TLRPC.TL_error r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t2b.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface euf extends juf {
+public final class euf {
 }

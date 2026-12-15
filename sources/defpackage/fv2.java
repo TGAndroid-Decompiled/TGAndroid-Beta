@@ -9,10 +9,10 @@ public final class fv2 extends i21 {
             if (i >= 1) {
                 return;
             }
-            gja.j(go4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            jja.j(io4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
             throw null;
         }
-        String b = oh9.a(i21.class).b();
+        String b = rh9.a(i21.class).b();
         throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
     }
 
@@ -23,7 +23,7 @@ public final class fv2 extends i21 {
     @Override
     public final Object a(qz2 qz2Var, Object obj) {
         if (!(G(obj, true) instanceof zk1)) {
-            return fjc.a;
+            return mjc.a;
         }
         throw n();
     }

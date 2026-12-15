@@ -1,20 +1,35 @@
 package defpackage;
-
-import java.util.HashMap;
-public abstract class tof {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+public final class tof extends luf {
+    private static final tof zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
     static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i < 10) {
-                b.put(strArr[i], Integer.valueOf(i));
-                i++;
-            } else {
-                return;
+        ?? lufVar = new luf();
+        zzb = lufVar;
+        luf.e(tof.class, lufVar);
+    }
+
+    @Override
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new kuf(zzb);
+                }
+                return new luf();
             }
+            return new iwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", elf.w, "zzg"});
         }
+        return (byte) 1;
     }
 }

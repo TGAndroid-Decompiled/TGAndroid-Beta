@@ -55,14 +55,14 @@ public final class us2 {
                 String[] strArr = (String[]) obj;
                 strArr.getClass();
                 if (strArr.length == 0) {
-                    v9Var = new v9(w54.a);
+                    v9Var = new v9(y54.a);
                     break;
                 } else {
                     for (String str : strArr) {
                         if (td.b(at2Var, str) == 0) {
                         }
                     }
-                    int b2 = lr6.b(strArr.length);
+                    int b2 = nr6.b(strArr.length);
                     if (b2 < 16) {
                         b2 = 16;
                     }
@@ -93,24 +93,24 @@ public final class us2 {
                 putExtra.getClass();
                 break;
             case 2:
-                tx5 tx5Var = (tx5) obj;
-                tx5Var.getClass();
-                putExtra = new Intent("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST").putExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST", tx5Var);
+                vx5 vx5Var = (vx5) obj;
+                vx5Var.getClass();
+                putExtra = new Intent("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST").putExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST", vx5Var);
                 putExtra.getClass();
                 break;
             default:
-                tx5 tx5Var2 = (tx5) obj;
+                vx5 vx5Var2 = (vx5) obj;
                 putExtra = new Intent("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST");
-                Intent intent = tx5Var2.b;
+                Intent intent = vx5Var2.b;
                 if (intent != null && (bundleExtra = intent.getBundleExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE")) != null) {
                     putExtra.putExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE", bundleExtra);
                     intent.removeExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE");
                     if (intent.getBooleanExtra("androidx.fragment.extra.ACTIVITY_OPTIONS_BUNDLE", false)) {
-                        tx5Var2 = new tx5(tx5Var2.a, null, tx5Var2.c, tx5Var2.d);
+                        vx5Var2 = new vx5(vx5Var2.a, null, vx5Var2.c, vx5Var2.d);
                     }
                 }
-                putExtra.putExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST", tx5Var2);
-                if (fu4.K(2)) {
+                putExtra.putExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST", vx5Var2);
+                if (hu4.K(2)) {
                     Log.v("FragmentManager", "CreateIntent created the following intent: " + putExtra);
                     break;
                 }
@@ -131,11 +131,11 @@ public final class us2 {
             }
             q9.w(at2Var, stringArrayExtra, i);
         } else if ("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST".equals(putExtra.getAction())) {
-            tx5 tx5Var3 = (tx5) putExtra.getParcelableExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST");
+            vx5 vx5Var3 = (vx5) putExtra.getParcelableExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST");
             try {
                 i2 = i;
                 try {
-                    at2Var.startIntentSenderForResult(tx5Var3.a, i2, tx5Var3.b, tx5Var3.c, tx5Var3.d, 0, bundle2);
+                    at2Var.startIntentSenderForResult(vx5Var3.a, i2, vx5Var3.b, vx5Var3.c, vx5Var3.d, 0, bundle2);
                 } catch (IntentSender.SendIntentException e) {
                     e = e;
                     new Handler(Looper.getMainLooper()).post(new jr(this, i2, e, (byte) 2));
@@ -172,15 +172,15 @@ public final class us2 {
         if (((Integer) hashMap.get(str)) != null) {
             return;
         }
-        s3 s3Var = kb9.a;
-        int nextInt = kb9.a.a().nextInt(2147418112);
+        s3 s3Var = nb9.a;
+        int nextInt = nb9.a.a().nextInt(2147418112);
         while (true) {
             int i = nextInt + 65536;
             Integer valueOf = Integer.valueOf(i);
             HashMap hashMap2 = this.a;
             if (hashMap2.containsKey(valueOf)) {
-                s3 s3Var2 = kb9.a;
-                nextInt = kb9.a.a().nextInt(2147418112);
+                s3 s3Var2 = nb9.a;
+                nextInt = nb9.a.a().nextInt(2147418112);
             } else {
                 hashMap2.put(Integer.valueOf(i), str);
                 hashMap.put(str, Integer.valueOf(i));
@@ -197,14 +197,14 @@ public final class us2 {
         this.e.remove(str);
         HashMap hashMap = this.f;
         if (hashMap.containsKey(str)) {
-            StringBuilder p = zs8.p("Dropping pending result for request ", str, ": ");
+            StringBuilder p = ct8.p("Dropping pending result for request ", str, ": ");
             p.append(hashMap.get(str));
             Log.w("ActivityResultRegistry", p.toString());
             hashMap.remove(str);
         }
         Bundle bundle = this.g;
         if (bundle.containsKey(str)) {
-            StringBuilder p2 = zs8.p("Dropping pending result for request ", str, ": ");
+            StringBuilder p2 = ct8.p("Dropping pending result for request ", str, ": ");
             p2.append(bundle.getParcelable(str));
             Log.w("ActivityResultRegistry", p2.toString());
             bundle.remove(str);
@@ -218,7 +218,7 @@ public final class us2 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                aaVar.a.b((s96) obj);
+                aaVar.a.b((u96) obj);
             }
             arrayList.clear();
             hashMap2.remove(str);

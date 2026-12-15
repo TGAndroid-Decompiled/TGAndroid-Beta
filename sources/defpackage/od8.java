@@ -1,44 +1,38 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class od8 implements qmc {
+import android.view.View;
+public final class od8 implements View.OnLongClickListener {
     public final byte a;
-    public final bf8 b;
+    public final ef8 b;
 
-    public od8(bf8 bf8Var, byte b) {
+    public od8(ef8 ef8Var, byte b) {
         this.a = b;
-        this.b = bf8Var;
+        this.b = ef8Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        bf8 bf8Var = this.b;
+        boolean z = false;
+        ef8 ef8Var = this.b;
         switch (b) {
             case 0:
-                bf8Var.getClass();
-                bf8Var.l3 = ((Long) obj).longValue();
-                ud8 ud8Var = bf8Var.C1;
-                if (ud8Var != null) {
-                    ud8Var.Q(true);
-                    bf8Var.C1.H2();
+                if (ef8Var.p0(true)) {
+                    return false;
                 }
-                bf8Var.b0(true);
-                return;
+                s06 I = s06.I(ef8Var.k0.w, ef8Var.c0, view);
+                I.b(2131232126, hi6.M0(2131748528, null), new ld8(ef8Var, (byte) 6), false);
+                if (ef8Var.l3 > 0) {
+                    z = true;
+                }
+                I.l(2131231794, hi6.M0(2131748527, null), new ld8(ef8Var, (byte) 7), z);
+                I.Y(5);
+                I.l0 = true;
+                I.c0();
+                return true;
             default:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus == null) {
-                    gmb gmbVar = bf8Var.k0;
-                    if (gmbVar != null) {
-                        gmbVar.k1 = false;
-                        gmbVar.U();
-                        return;
-                    }
-                    return;
-                }
-                bf8Var.j3 = tL_premium_boostsStatus;
-                ij7.s1(bf8Var.d2).G0().b(bf8Var.c1, tL_premium_boostsStatus, new j85(bf8Var, tL_premium_boostsStatus, (byte) 21));
-                return;
+                ef8Var.m0.j(ef8Var.p0(false));
+                return true;
         }
     }
 }

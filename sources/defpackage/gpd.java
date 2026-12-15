@@ -1,52 +1,47 @@
 package defpackage;
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
-public abstract class gpd {
-    public static ix4[] a(ix4[] ix4VarArr, ix4[] ix4VarArr2, long[] jArr) {
-        ix4[] ix4VarArr3 = (ix4[]) ix4VarArr2.clone();
-        Arrays.sort(ix4VarArr3, new v23((byte) 22));
-        long[] jArr2 = new long[ix4VarArr3.length];
-        for (int i = 0; i < ix4VarArr3.length; i++) {
-            jArr2[i] = ix4VarArr3[i].b();
+public final class gpd extends c4 {
+    public static final Parcelable.Creator<gpd> CREATOR = new dpd((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
+
+    public gpd(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ix4[] ix4VarArr4 = new ix4[ix4VarArr.length];
-        int i2 = 0;
-        boolean z = false;
-        for (ix4 ix4Var : ix4VarArr) {
-            long b = ix4Var.b();
-            int binarySearch = Arrays.binarySearch(jArr2, b);
-            if (binarySearch >= 0) {
-                if (ix4Var.c(ix4VarArr3[binarySearch])) {
-                    ix4VarArr3[binarySearch] = ix4Var;
-                }
-                z = true;
-            } else {
-                if (Arrays.binarySearch(jArr, b) >= 0) {
-                    ix4VarArr4[i2] = ix4Var;
-                    i2++;
-                }
-                z = true;
-            }
+        if (!(obj instanceof gpd)) {
+            return false;
         }
-        ix4[] ix4VarArr5 = new ix4[ix4VarArr3.length];
-        int i3 = 0;
-        for (ix4 ix4Var2 : ix4VarArr3) {
-            if (Arrays.binarySearch(jArr, ix4Var2.b()) >= 0) {
-                ix4VarArr5[i3] = ix4Var2;
-                i3++;
-            }
+        gpd gpdVar = (gpd) obj;
+        if (this.a == gpdVar.a && this.b == gpdVar.b && this.c == gpdVar.c) {
+            return true;
         }
-        v23 v23Var = ix4.k;
-        Arrays.sort(ix4VarArr5, 0, i3, v23Var);
-        if (!z) {
-            for (int i4 = 0; i4 < i3; i4++) {
-                ix4 ix4Var3 = ix4VarArr5[i4];
-                int binarySearch2 = Arrays.binarySearch(ix4VarArr, ix4Var3, v23Var);
-                if (binarySearch2 >= 0 && ix4VarArr[binarySearch2] == ix4Var3) {
-                }
-            }
-            return ix4VarArr;
-        }
-        return jy4.e(ix4VarArr4, i2, ix4VarArr5, 0, i3);
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        m9f.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        m9f.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        m9f.s(parcel, r);
     }
 }

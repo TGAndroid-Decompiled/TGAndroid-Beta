@@ -1,26 +1,33 @@
 package defpackage;
-public final class rtd extends kpd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class rtd extends jtd {
+    public final c79 a;
 
-    public rtd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public rtd(c79 c79Var) {
+        this.a = c79Var;
     }
 
     @Override
-    public final Object get(int i) {
-        lif.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final Object a() {
+        return this.a;
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof rtd) {
+            return this.a.equals(((rtd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
+    }
+
+    public final String toString() {
+        return io4.x("Optional.of(", this.a.toString(), ")");
     }
 }

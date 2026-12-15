@@ -1,33 +1,11 @@
 package defpackage;
-public enum r4c extends t6c {
+public enum r4c extends a7c {
     public r4c() {
-        super("ScriptDataEscaped", 21);
+        super("RawtextEndTagName", 15);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        if (ul1Var.j()) {
-            d4cVar.l(this);
-            d4cVar.c = t6c.a;
-            return;
-        }
-        char i = ul1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != '<') {
-                    d4cVar.h(ul1Var.g('-', '<', 0));
-                    return;
-                } else {
-                    d4cVar.a(t6c.O);
-                    return;
-                }
-            }
-            d4cVar.f('-');
-            d4cVar.a(t6c.M);
-            return;
-        }
-        d4cVar.m(this);
-        ul1Var.a();
-        d4cVar.f((char) 65533);
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        a7c.b(k4cVar, ul1Var, a7c.e);
     }
 }

@@ -1,6 +1,11 @@
 package defpackage;
-public final class ntb extends s68 {
-    public ntb(String str) {
-        super(str, null, false, 1);
+
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class ntb extends ViewOutlineProvider {
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), bm.M(16.0f));
     }
 }

@@ -21,23 +21,23 @@ public final class bl implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = wkc.t0;
+                    int i = dlc.t0;
                     a.v();
-                    if (!bm.q2(false) && !doa.B) {
+                    if (!bm.q2(false) && !goa.B) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User X1 = ij7.s1(i).X1(Long.valueOf(parseLong));
-                            if (X1 == null && (X1 = wl7.a0(i).j0(parseLong)) != null) {
-                                ij7.s1(i).j4(X1, true, false);
+                            TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(parseLong));
+                            if (X1 == null && (X1 = zl7.a0(i).j0(parseLong)) != null) {
+                                lj7.s1(i).j4(X1, true, false);
                             }
                             if (X1 != null) {
                                 by2.r(i);
                                 if (stringExtra2 != null) {
                                     Utilities.h.b(new ix2(stringExtra2, (byte) 0));
                                 }
-                                nga.B(i).q0(lga.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                qga.B(i).q0(oga.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 return;
                             }
                             return;
@@ -46,7 +46,7 @@ public final class bl implements Runnable {
                     }
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 1:

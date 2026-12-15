@@ -1,29 +1,17 @@
 package defpackage;
+public final class vke implements fz7 {
+    public static final vke a = new Object();
 
-import java.util.AbstractMap;
-public final class vke extends bje {
-    public final ble r;
-
-    public vke(ble bleVar) {
-        super((byte) 5);
-        this.r = bleVar;
+    static {
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final Object get(int i) {
-        ble bleVar = this.r;
-        ehf.a(i, bleVar.x);
-        Object[] objArr = bleVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.x;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

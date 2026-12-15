@@ -1,112 +1,41 @@
 package defpackage;
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-import android.os.Bundle;
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class xj6 implements LocationListener {
+import java.util.ArrayList;
+public final class xj6 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final bk6 b;
+    public final ArrayList c;
 
-    public xj6(Object obj, byte b) {
+    public xj6(bk6 bk6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = bk6Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void onLocationChanged(Location location) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        bk6 bk6Var = this.b;
+        switch (b) {
             case 0:
-                zj6 zj6Var = (zj6) this.b;
-                if (location != null) {
-                    Location location2 = zj6Var.s;
-                    if (location2 != null && (this == zj6Var.h || this == zj6Var.n)) {
-                        if (!zj6Var.E && location.distanceTo(location2) > 20.0f) {
-                            zj6Var.m(location);
-                            zj6Var.w = SystemClock.elapsedRealtime() - 25000;
-                            return;
-                        }
-                        return;
-                    }
-                    zj6Var.m(location);
-                    return;
+                ArrayList arrayList2 = bk6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    ak6 ak6Var = (ak6) arrayList2.get(i);
+                    bk6Var.a.k(ak6Var.a, ak6Var);
                 }
-                return;
-            case 1:
-                eq eqVar = (eq) this.b;
-                if (location != null && ((wea) eqVar.e) != null) {
-                    if (o21.a) {
-                        zf4.b("found location " + location);
-                    }
-                    eqVar.f = location;
-                    if (location.getAccuracy() < 100.0f) {
-                        ((jga) eqVar.a).q1(location);
-                        wea weaVar = (wea) eqVar.e;
-                        if (weaVar != null) {
-                            bm.r(weaVar);
-                        }
-                        eqVar.c();
-                        return;
-                    }
-                    return;
-                }
+                bm.f3(new xj6(bk6Var, arrayList, (byte) 1));
                 return;
             default:
-                ThemeActivity themeActivity = (ThemeActivity) this.b;
-                if (location != null) {
-                    themeActivity.P0 = false;
-                    LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
-                    locationManager.removeUpdates(themeActivity.V0);
-                    locationManager.removeUpdates(themeActivity.W0);
-                    themeActivity.I0(location, false);
-                    return;
+                bk6Var.J.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ak6 ak6Var2 = (ak6) arrayList.get(i2);
+                    bk6Var.K.k(ak6Var2.a, ak6Var2);
                 }
+                bk6.q();
+                rv7.e().k(286, new Object[0]);
                 return;
         }
-    }
-
-    @Override
-    public final void onProviderDisabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onProviderEnabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onStatusChanged(String str, int i, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private final void a(String str) {
-    }
-
-    private final void b(String str) {
-    }
-
-    private final void c(String str) {
-    }
-
-    private final void d(String str) {
-    }
-
-    private final void e(String str) {
-    }
-
-    private final void f(String str) {
-    }
-
-    private final void g(String str, int i, Bundle bundle) {
-    }
-
-    private final void h(String str, int i, Bundle bundle) {
-    }
-
-    private final void i(String str, int i, Bundle bundle) {
     }
 }

@@ -1,27 +1,28 @@
 package defpackage;
-public final class ov8 {
-    public final String a;
-    public final String b;
-    public final int c;
+public final class ov8 implements Runnable {
+    public final byte a;
+    public final tv8 b;
 
-    public ov8(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.hashCode() + (str.hashCode() * 31);
+    public ov8(tv8 tv8Var, byte b) {
+        this.a = b;
+        this.b = tv8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ov8) {
-            ov8 ov8Var = (ov8) obj;
-            if (this.a.equals(ov8Var.a) && this.b.equals(ov8Var.b)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        tv8 tv8Var = this.b;
+        switch (b) {
+            case 0:
+                om2 om2Var = tv8Var.h;
+                if (om2Var != null) {
+                    om2Var.close();
+                    return;
+                }
+                return;
+            default:
+                tv8Var.a();
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.c;
     }
 }

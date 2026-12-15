@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class vue {
-    public abstract void a(Throwable th);
+public final class vue implements fz7 {
+    public static final vue a = new Object();
 
-    public abstract void b(f9d f9dVar);
+    static {
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

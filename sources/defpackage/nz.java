@@ -7,7 +7,7 @@ public enum nz implements Parcelable {
     INDIRECT("indirect"),
     DIRECT("direct");
     
-    public static final Parcelable.Creator<nz> CREATOR = new tod((byte) 10);
+    public static final Parcelable.Creator<nz> CREATOR = new dpd((byte) 10);
     public final String a;
 
     nz(String str) {
@@ -21,7 +21,7 @@ public enum nz implements Parcelable {
                 return nzVar;
             }
         }
-        throw new Exception(go4.x("Attestation conveyance preference ", str, " not supported"));
+        throw new Exception(io4.x("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override

@@ -1,3 +1,3 @@
 package defpackage;
-public final class hid extends led {
+public final class hid extends ued {
 }

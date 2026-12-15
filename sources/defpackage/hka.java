@@ -1,54 +1,34 @@
 package defpackage;
+public final class hka {
+    public final gla a;
+    public final gla b;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class hka extends gka implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+    public hka(gla glaVar, gla glaVar2) {
+        glaVar.getClass();
+        glaVar2.getClass();
+        this.a = glaVar;
+        this.b = glaVar2;
     }
 
-    @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        gs8 gs8Var = this.b;
-        gs8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (gs8Var.apply(next)) {
-                return next;
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
             }
         }
-        e95.p();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new gka(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
             }
-            sortedSet = sortedSet.headSet(last);
         }
+        return 1.0d;
     }
 
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new gka(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new gka(((SortedSet) this.a).tailSet(obj), this.b);
+    public final java.lang.Object b(defpackage.rz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hka.b(rz2):java.lang.Object");
     }
 }

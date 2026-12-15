@@ -1,37 +1,77 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class wg5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ah5 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+public final class wg5 extends AnimatorListenerAdapter {
+    public final byte a = 0;
+    public final View b;
+    public final ViewGroup c;
+    public final FrameLayout d;
+    public final Object e;
+    public final Object f;
 
-    public wg5(ah5 ah5Var, byte b) {
-        this.a = b;
-        this.b = ah5Var;
+    public wg5(ovb ovbVar, ba7 ba7Var, yd2 yd2Var, ws1 ws1Var, gw1 gw1Var) {
+        this.f = ovbVar;
+        this.b = ba7Var;
+        this.c = yd2Var;
+        this.d = ws1Var;
+        this.e = gw1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ah5 ah5Var = this.b;
+        Object obj = this.e;
+        FrameLayout frameLayout = this.d;
+        ViewGroup viewGroup = this.c;
+        View view = this.b;
+        Object obj2 = this.f;
         switch (b) {
             case 0:
-                ah5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ah5Var.i();
-                yg5 yg5Var = ah5Var.a;
-                if (yg5Var.getParent() != null) {
-                    ah5Var.n.updateViewLayout(yg5Var, ah5Var.s);
+                kd kdVar = (kd) viewGroup;
+                WindowManager windowManager = (WindowManager) obj;
+                ah5 ah5Var = (ah5) view;
+                if (ah5Var.getParent() != null) {
+                    ah5Var.setVisibility(8);
+                    kdVar.setVisibility(8);
+                    frameLayout.setVisibility(8);
+                    windowManager.removeView(ah5Var);
+                    windowManager.removeView(kdVar);
+                    windowManager.removeView(frameLayout);
+                    windowManager.removeView((m91) obj2);
                     return;
                 }
                 return;
             default:
-                ah5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yg5 yg5Var2 = ah5Var.a;
-                if (yg5Var2.getParent() != null) {
-                    ah5Var.n.updateViewLayout(yg5Var2, ah5Var.s);
-                    return;
-                }
+                ovb ovbVar = (ovb) obj2;
+                ovbVar.E.e();
+                ba7 ba7Var = (ba7) view;
+                ba7Var.a.remove(ovbVar);
+                ba7Var.a();
+                ba7Var.c.invalidate();
+                yd2 yd2Var = (yd2) viewGroup;
+                yd2Var.setEnterTransitionInProgress(false);
+                yd2Var.getTransitionParams().E0.set(yd2Var.getBackgroundDrawableLeft(), yd2Var.getBackgroundDrawableTop(), yd2Var.getBackgroundDrawableRight(), yd2Var.getBackgroundDrawableBottom());
+                ws1 ws1Var = (ws1) frameLayout;
+                ws1Var.setTextTransitionIsRunning(false);
+                ws1Var.getEditField().setAlpha(1.0f);
+                gw1 gw1Var = (gw1) obj;
+                ((nf2[]) gw1Var.c0.b)[0].c.setAlpha(1.0f);
+                ((nf2[]) gw1Var.c0.b)[0].d.setAlpha(1.0f);
+                bn.release((View) null, ovbVar.I);
                 return;
         }
+    }
+
+    public wg5(ah5 ah5Var, kd kdVar, FrameLayout frameLayout, WindowManager windowManager, m91 m91Var) {
+        this.b = ah5Var;
+        this.c = kdVar;
+        this.d = frameLayout;
+        this.e = windowManager;
+        this.f = m91Var;
     }
 }

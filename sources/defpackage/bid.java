@@ -1,32 +1,43 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class bid extends c4 implements an9 {
-    public static final Parcelable.Creator<bid> CREATOR = new igd((byte) 10);
-    public final ArrayList a;
-    public final String b;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Message;
+import android.util.Log;
+public final class bid extends ai9 {
+    public final Context a;
+    public final d65 b;
 
-    public bid(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public bid(defpackage.d65 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bid.<init>(d65, android.content.Context):void");
     }
 
     @Override
-    public final Status a() {
-        if (this.b != null) {
-            return Status.e;
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
         }
-        return Status.r;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.n(parcel, 1, this.a);
-        c9f.l(parcel, 2, this.b);
-        c9f.s(parcel, r);
+        int i2 = e65.a;
+        d65 d65Var = this.b;
+        Context context = this.a;
+        int c = d65Var.c(context, i2);
+        int i3 = x65.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
+        }
+        Intent a = d65Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
+        } else {
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
+        }
+        d65Var.g(context, c, activity);
     }
 }

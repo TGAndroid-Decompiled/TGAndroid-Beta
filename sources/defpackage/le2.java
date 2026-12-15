@@ -11,14 +11,14 @@ public final class le2 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public le2(q06 q06Var, int i, long j, long j2, gw1 gw1Var, rxb rxbVar) {
+    public le2(s06 s06Var, int i, long j, long j2, gw1 gw1Var, yxb yxbVar) {
         this.a = (byte) 0;
-        this.e = q06Var;
+        this.e = s06Var;
         this.b = i;
         this.c = j;
         this.d = j2;
         this.f = gw1Var;
-        this.h = rxbVar;
+        this.h = yxbVar;
     }
 
     @Override
@@ -36,9 +36,9 @@ public final class le2 implements Runnable {
         this.h = obj3;
     }
 
-    public le2(fg6 fg6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
+    public le2(hg6 hg6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
         this.a = (byte) 1;
-        this.e = fg6Var;
+        this.e = hg6Var;
         this.b = i;
         this.f = tL_error;
         this.c = j;
@@ -46,19 +46,19 @@ public final class le2 implements Runnable {
         this.h = tL_textWithEntities;
     }
 
-    public le2(my6 my6Var, long j, long j2, TL_bots.BotInfo botInfo, lf7 lf7Var, int i) {
+    public le2(py6 py6Var, long j, long j2, TL_bots.BotInfo botInfo, of7 of7Var, int i) {
         this.a = (byte) 2;
-        this.e = my6Var;
+        this.e = py6Var;
         this.c = j;
         this.d = j2;
         this.f = botInfo;
-        this.h = lf7Var;
+        this.h = of7Var;
         this.b = i;
     }
 
-    public le2(ij7 ij7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
+    public le2(lj7 lj7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
         this.a = (byte) 3;
-        this.e = ij7Var;
+        this.e = lj7Var;
         this.c = j;
         this.d = j2;
         this.f = inputPeer;
@@ -66,9 +66,9 @@ public final class le2 implements Runnable {
         this.h = iArr;
     }
 
-    public le2(wl7 wl7Var, int i, long j, String str, long j2, String str2) {
+    public le2(zl7 zl7Var, int i, long j, String str, long j2, String str2) {
         this.a = (byte) 5;
-        this.e = wl7Var;
+        this.e = zl7Var;
         this.b = i;
         this.c = j;
         this.f = str;
@@ -76,13 +76,13 @@ public final class le2 implements Runnable {
         this.h = str2;
     }
 
-    public le2(wl7 wl7Var, long j, String str, long j2, int i, nt7 nt7Var) {
+    public le2(zl7 zl7Var, long j, String str, long j2, int i, qt7 qt7Var) {
         this.a = (byte) 4;
-        this.e = wl7Var;
+        this.e = zl7Var;
         this.c = j;
         this.f = str;
         this.d = j2;
         this.b = i;
-        this.h = nt7Var;
+        this.h = qt7Var;
     }
 }

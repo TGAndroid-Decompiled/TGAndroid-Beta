@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPPendingCall;
-public final class dy2 implements kv7 {
+public final class dy2 implements nv7 {
     public final byte a;
     public final Object b;
 
@@ -24,9 +24,9 @@ public final class dy2 implements kv7 {
                 }
                 return;
             case 1:
-                nwb nwbVar = (nwb) obj;
+                uwb uwbVar = (uwb) obj;
                 if (i == 265) {
-                    nwbVar.getTextView().invalidate();
+                    uwbVar.getTextView().invalidate();
                     return;
                 }
                 return;
@@ -34,16 +34,16 @@ public final class dy2 implements kv7 {
                 ((ny0) obj).invalidate();
                 return;
             case 3:
-                g99 g99Var = (g99) obj;
-                if (objArr.length > 1 && objArr[1] == g99Var.k2) {
-                    g99Var.y0();
+                j99 j99Var = (j99) obj;
+                if (objArr.length > 1 && objArr[1] == j99Var.k2) {
+                    j99Var.y0();
                     return;
                 }
                 return;
             case 4:
-                aub aubVar = (aub) obj;
+                hub hubVar = (hub) obj;
                 if (i == 259) {
-                    bm.f3(new vtb(aubVar, (byte) 0));
+                    bm.f3(new cub(hubVar, (byte) 0));
                     return;
                 }
                 return;
@@ -51,8 +51,8 @@ public final class dy2 implements kv7 {
                 VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
                 return;
             default:
-                r4d r4dVar = (r4d) obj;
-                if (!r4dVar.r && (zaVar = r4dVar.a) != null) {
+                b5d b5dVar = (b5d) obj;
+                if (!b5dVar.r && (zaVar = b5dVar.a) != null) {
                     zaVar.h3.O(true);
                     return;
                 }

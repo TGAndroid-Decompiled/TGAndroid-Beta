@@ -1,42 +1,22 @@
 package defpackage;
-
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public abstract class p54 implements Application.ActivityLifecycleCallbacks {
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-    }
+public final class p54 extends rp6 {
+    public final byte g;
 
     @Override
-    public void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityResumed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final void a(j1e j1eVar) {
+        switch (this.g) {
+            case 0:
+                j1eVar.e(this);
+                return;
+            case 1:
+                j1eVar.r(this);
+                return;
+            case 2:
+                j1eVar.t(this);
+                return;
+            default:
+                j1eVar.u(this);
+                return;
+        }
     }
 }

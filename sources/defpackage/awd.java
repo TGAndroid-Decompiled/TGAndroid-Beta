@@ -1,55 +1,45 @@
 package defpackage;
 
+import android.os.BadParcelableException;
+import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
-public final class awd extends c4 {
-    public static final Parcelable.Creator<awd> CREATOR = new pvd((byte) 18);
-    public final boolean a;
-    public final long b;
-    public final long c;
+public abstract class awd {
+    public static final int a = 0;
 
-    public awd(long j, long j2, boolean z) {
-        this.a = z;
-        this.b = j;
-        this.c = j2;
+    static {
+        awd.class.getClassLoader();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        if (obj instanceof awd) {
-            awd awdVar = (awd) obj;
-            if (this.a == awdVar.a && this.b == awdVar.b && this.c == awdVar.c) {
-                return true;
-            }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        return false;
+        throw new BadParcelableException(ps9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
-        sb.append(this.a);
-        sb.append(",collectForDebugStartTimeMillis: ");
-        sb.append(this.b);
-        sb.append(",collectForDebugExpiryTimeMillis: ");
-        return a37.p(sb, this.c, "]");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        c9f.q(parcel, 2, 8);
-        parcel.writeLong(this.c);
-        c9f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        c9f.s(parcel, r);
+    public static void d(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
     }
 }

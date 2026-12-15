@@ -1,17 +1,13 @@
 package defpackage;
-public final class qle implements cz7 {
-    public static final qle a = new Object();
+public final class qle {
+    public final Throwable a;
 
     static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)));
+        new qle(new j2("Failure occurred while trying to finish a future.", (byte) 3));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public qle(Throwable th) {
+        boolean z = okf.d;
+        this.a = th;
     }
 }

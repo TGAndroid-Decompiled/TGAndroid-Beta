@@ -1,17 +1,24 @@
 package defpackage;
-public final class wle implements cz7 {
-    public static final wle a = new Object();
 
-    static {
-        c4c.y(c4c.o(snd.class, new lmd(1)));
+import android.os.Bundle;
+public final class wle extends fkd {
+    public final rh0 g;
+
+    public wle(rh0 rh0Var, int i, Bundle bundle) {
+        super(rh0Var, i, bundle);
+        this.g = rh0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(mv2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(mv2 mv2Var) {
+        rh0 rh0Var = this.g;
+        rh0Var.o.a(mv2Var);
+        rh0Var.s(mv2Var);
     }
 }

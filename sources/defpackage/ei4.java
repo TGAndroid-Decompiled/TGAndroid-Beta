@@ -1,71 +1,36 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.DialogInterface;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ei4 implements TextWatcher {
+public final class ei4 implements DialogInterface.OnShowListener {
     public final byte a;
-    public boolean b;
-    public final EditTextBoldCursor c;
+    public final EditTextBoldCursor b;
 
     public ei4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.c = editTextBoldCursor;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                if (!this.b && editable.length() > 32) {
-                    this.b = true;
-                    editable.delete(32, editable.length());
-                    bm.C3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    this.b = false;
-                    return;
-                }
+                bm.f3(new l(editTextBoldCursor, (byte) 1));
+                return;
+            case 1:
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                return;
+            case 2:
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
                 return;
             default:
-                if (!this.b && editable.length() > 40) {
-                    this.b = true;
-                    editable.delete(40, editable.length());
-                    bm.C3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                    this.b = false;
-                    return;
-                }
+                bm.f3(new l(editTextBoldCursor, (byte) 7));
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

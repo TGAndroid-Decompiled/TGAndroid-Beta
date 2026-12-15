@@ -1,4 +1,7 @@
 package defpackage;
-public interface ne6 {
-    void b(Object obj);
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+public interface ne6 extends Future {
+    void b(Runnable runnable, Executor executor);
 }

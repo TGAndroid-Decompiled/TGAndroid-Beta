@@ -1,76 +1,123 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Pattern;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import sun.misc.Unsafe;
 public abstract class wwf {
-    public static HashMap f;
-    public static Object k;
-    public static boolean l;
-    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
-    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
-    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
-    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
-    public static final AtomicBoolean e = new AtomicBoolean();
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public static final HashMap i = new HashMap();
-    public static final HashMap j = new HashMap();
-    public static final String[] m = new String[0];
+    public static final Unsafe a;
+    public static final Class b;
+    public static final ikc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public static Object a(HashMap hashMap, String str, Object obj) {
-        synchronized (wwf.class) {
-            if (hashMap.containsKey(str)) {
-                Object obj2 = hashMap.get(str);
-                if (obj2 != null) {
-                    obj = obj2;
-                }
-                return obj;
+    static {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wwf.<clinit>():void");
+    }
+
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = dtf.a;
+        try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
+        }
+        if (field == null) {
+            try {
+                field2 = Buffer.class.getDeclaredField("address");
+            } catch (Throwable unused2) {
+                field2 = null;
             }
-            return null;
-        }
-    }
-
-    public static java.lang.String b(android.content.ContentResolver r14, java.lang.String r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wwf.b(android.content.ContentResolver, java.lang.String):java.lang.String");
-    }
-
-    public static void c(ContentResolver contentResolver) {
-        HashMap hashMap = f;
-        AtomicBoolean atomicBoolean = e;
-        if (hashMap == null) {
-            atomicBoolean.set(false);
-            f = new HashMap();
-            k = new Object();
-            l = false;
-            contentResolver.registerContentObserver(a, true, new df1(null, (byte) 1));
-        } else if (atomicBoolean.getAndSet(false)) {
-            f.clear();
-            g.clear();
-            h.clear();
-            i.clear();
-            j.clear();
-            k = new Object();
-            l = false;
-        }
-    }
-
-    public static void d(Object obj, String str, String str2) {
-        synchronized (wwf.class) {
-            if (obj == k) {
-                f.put(str, str2);
+            if (field2 == null || field2.getType() != Long.TYPE) {
+                return null;
             }
+            return field2;
+        }
+        return field;
+    }
+
+    public static void c(Object obj, long j, byte b2) {
+        ikc ikcVar = c;
+        long j2 = (-4) & j;
+        int i = ikcVar.a.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        ikcVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        ikc ikcVar = c;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        ikcVar.a.putInt(obj, j2, (ikcVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static boolean j(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean k(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean l(Class cls) {
+        int i = dtf.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
     }
 
-    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
-        synchronized (wwf.class) {
-            if (obj == k) {
-                hashMap.put(str, obj2);
-                f.remove(str);
-            }
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
         }
+        return -1;
     }
 }

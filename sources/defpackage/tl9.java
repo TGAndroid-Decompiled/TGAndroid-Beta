@@ -1,13 +1,12 @@
 package defpackage;
-public enum tl9 {
-    b(2131745778, "BY_PRICE"),
-    c(2131749667, "BY_PRICE_DESC"),
-    d(2131745782, "BY_DATE"),
-    e(2131745780, "BY_NUMBER");
-    
-    public final int a;
+public final class tl9 extends qm {
+    @Override
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
 
-    tl9(int i, String str) {
-        this.a = r2;
+    @Override
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
     }
 }

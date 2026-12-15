@@ -7,7 +7,7 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Arrays;
 public final class vs extends c4 {
-    public static final Parcelable.Creator<vs> CREATOR = new pvd((byte) 27);
+    public static final Parcelable.Creator<vs> CREATOR = new zvd((byte) 27);
     public final String a;
     public final String b;
     public final ArrayList c;
@@ -57,28 +57,28 @@ public final class vs extends c4 {
             size = arrayList.size();
         }
         String valueOf = String.valueOf(this.e);
-        StringBuilder l = c4c.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        StringBuilder l = j4c.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
         l.append(size);
         l.append(", senderAppIdentifier: ");
         l.append(this.d);
         l.append(", senderAppLaunchUrl: ");
-        a37.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
+        d37.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
         l.append(this.h);
         return l.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 2, this.a);
-        c9f.l(parcel, 3, this.b);
-        c9f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        c9f.l(parcel, 6, this.d);
-        c9f.k(parcel, 7, this.e, i);
-        c9f.l(parcel, 8, this.f);
-        c9f.l(parcel, 9, this.h);
-        c9f.a(parcel, 10, this.n);
-        c9f.a(parcel, 11, this.r);
-        c9f.s(parcel, r);
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 2, this.a);
+        m9f.l(parcel, 3, this.b);
+        m9f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        m9f.l(parcel, 6, this.d);
+        m9f.k(parcel, 7, this.e, i);
+        m9f.l(parcel, 8, this.f);
+        m9f.l(parcel, 9, this.h);
+        m9f.a(parcel, 10, this.n);
+        m9f.a(parcel, 11, this.r);
+        m9f.s(parcel, r);
     }
 }

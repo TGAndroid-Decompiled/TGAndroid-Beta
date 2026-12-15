@@ -1,41 +1,17 @@
 package defpackage;
-
-import android.content.Context;
 public final class dk9 implements Runnable {
     public final byte a;
-    public final Runnable b;
-    public final m41 c;
-    public final Context d;
-    public final rxb e;
+    public final Object b;
+    public final Object c;
 
-    public dk9(Runnable runnable, m41 m41Var, Context context, rxb rxbVar, byte b) {
+    public dk9(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = m41Var;
-        this.d = context;
-        this.e = rxbVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        rxb rxbVar = this.e;
-        Context context = this.d;
-        m41 m41Var = this.c;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                m41Var.c(bm.Q2(fi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 10), rxbVar)).j();
-                return;
-            case 1:
-                runnable.run();
-                m41Var.c(bm.Q2(fi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 12), rxbVar)).j();
-                return;
-            default:
-                runnable.run();
-                m41Var.c(bm.Q2(fi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 13), rxbVar)).j();
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dk9.run():void");
     }
 }

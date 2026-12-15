@@ -1,170 +1,157 @@
 package defpackage;
-public final class zr6 implements zz6, yz6 {
-    public final w57 a;
-    public final long b;
-    public final s37 c;
-    public bi0 d;
-    public zz6 e;
-    public yz6 f;
-    public long h = -9223372036854775807L;
-    public boolean n;
 
-    public zr6(w57 w57Var, s37 s37Var, long j) {
-        this.a = w57Var;
-        this.c = s37Var;
-        this.b = j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.TextView;
+public final class zr6 extends TextView {
+    public final Matrix a;
+    public LinearGradient b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public long h;
+    public final f86 n;
+    public boolean r;
+    public int s;
+
+    public zr6(Context context) {
+        super(context);
+        this.a = new Matrix();
+        this.n = new f86(this, (byte) 19);
     }
 
-    @Override
-    public final void a(zz6 zz6Var) {
-        yz6 yz6Var = this.f;
-        String str = gmc.a;
-        yz6Var.a(this);
-    }
-
-    public final void b(w57 w57Var) {
-        long j = this.h;
-        if (j == -9223372036854775807L) {
-            j = this.b;
+    public final void a() {
+        float min = Math.min(bm.M(10.0f) / this.c, 0.49f);
+        int currentTextColor = getCurrentTextColor();
+        int i = 1048575 & currentTextColor;
+        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
+        if (this.d) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
         }
-        bi0 bi0Var = this.d;
-        bi0Var.getClass();
-        zz6 c = bi0Var.c(w57Var, this.c, j);
-        this.e = c;
-        if (this.n) {
-            c.f();
+        this.b.setLocalMatrix(this.a);
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        boolean z;
+        long j;
+        boolean z2;
+        int measuredWidth = getMeasuredWidth();
+        int M = bm.M(40.0f);
+        float f2 = this.f;
+        float f3 = measuredWidth;
+        if (f2 < f3) {
+            f = m4f.a(f2 / bm.M(10.0f), 0.0f, 1.0f);
+        } else {
+            f = 0.0f;
         }
-        if (this.f != null) {
-            this.e.q(this, j);
-        }
-    }
-
-    @Override
-    public final void c(fha fhaVar) {
-        zz6 zz6Var = (zz6) fhaVar;
-        yz6 yz6Var = this.f;
-        String str = gmc.a;
-        yz6Var.c(this);
-    }
-
-    @Override
-    public final boolean d() {
-        zz6 zz6Var = this.e;
-        if (zz6Var != null && zz6Var.d()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final long e(aa4[] aa4VarArr, boolean[] zArr, u1a[] u1aVarArr, boolean[] zArr2, long j) {
-        long j2 = this.h;
-        if (j2 != -9223372036854775807L && j == this.b) {
-            j = j2;
-        }
-        this.h = -9223372036854775807L;
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.e(aa4VarArr, zArr, u1aVarArr, zArr2, j);
-    }
-
-    @Override
-    public final void f() {
-        this.n = true;
-        zz6 zz6Var = this.e;
-        if (zz6Var != null) {
-            zz6Var.f();
-        }
-    }
-
-    @Override
-    public final long g() {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.g();
-    }
-
-    @Override
-    public final long h(long j, v7a v7aVar) {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.h(j, v7aVar);
-    }
-
-    @Override
-    public final void k() {
-        zz6 zz6Var = this.e;
-        if (zz6Var != null) {
-            zz6Var.k();
-            return;
-        }
-        bi0 bi0Var = this.d;
-        if (bi0Var != null) {
-            bi0Var.k();
-        }
-    }
-
-    @Override
-    public final long m(long j) {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.m(j);
-    }
-
-    @Override
-    public final void n(long j) {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        zz6Var.n(j);
-    }
-
-    @Override
-    public final long p() {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.p();
-    }
-
-    @Override
-    public final void q(yz6 yz6Var, long j) {
-        this.f = yz6Var;
-        zz6 zz6Var = this.e;
-        if (zz6Var != null) {
-            long j2 = this.h;
-            if (j2 == -9223372036854775807L) {
-                j2 = this.b;
+        Matrix matrix = this.a;
+        matrix.reset();
+        float f4 = this.c;
+        matrix.postScale(io4.z(1.0f, f, bm.M(10.0f) / f4, 1.0f), 1.0f, f4, 0.0f);
+        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
+        matrix.postTranslate(this.f, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        canvas.save();
+        canvas.translate(-this.f, 0.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+        if (measuredWidth > 0) {
+            float f5 = this.f;
+            if (f5 > 0.0f && f5 + getWidth() > f3 && this.d && this.e) {
+                float f6 = -this.f;
+                float f7 = M;
+                matrix.postTranslate(f6 - ((f6 + f3) + f7), 0.0f);
+                this.b.setLocalMatrix(matrix);
+                canvas.save();
+                canvas.translate((-this.f) + f3 + f7, 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
             }
-            zz6Var.q(this, j2);
+        }
+        if (this.f < 1.0E-4d) {
+            z = true;
+        } else {
+            z = false;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j2 = this.h;
+        if (j2 != 0 && !z) {
+            j = Math.min(uptimeMillis - j2, 120L);
+        } else {
+            j = 16;
+        }
+        this.h = uptimeMillis;
+        boolean z3 = this.d;
+        f86 f86Var = this.n;
+        if ((z3 && this.e) || !z) {
+            float B = o40.B((float) j, 1000.0f, bm.M(60.0f), this.f);
+            this.f = B;
+            if (B > measuredWidth + M) {
+                bm.r(f86Var);
+                this.r = false;
+                this.e = false;
+                this.f = 0.0f;
+            }
+            invalidate();
+        }
+        if (this.d && !this.e && !(z2 = this.r) && !z2) {
+            this.r = true;
+            bm.g3(f86Var, 1500L);
         }
     }
 
     @Override
-    public final tbc s() {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.s();
-    }
-
-    @Override
-    public final boolean u(nh6 nh6Var) {
-        zz6 zz6Var = this.e;
-        if (zz6Var != null && zz6Var.u(nh6Var)) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        boolean z = false;
+        super.onMeasure(0, i2);
+        this.c = View.MeasureSpec.getSize(i);
+        if (getMeasuredWidth() > this.c - this.s) {
+            z = true;
         }
-        return false;
+        this.d = z;
+        a();
+    }
+
+    public void setCustomPaddingRight(int i) {
+        boolean z;
+        this.s = i;
+        if (getMeasuredWidth() > this.c - this.s) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
+        if (z) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
+        }
+        invalidate();
     }
 
     @Override
-    public final long v() {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.v();
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        bm.r(this.n);
+        this.r = false;
+        this.e = false;
+        this.f = 0.0f;
     }
 
     @Override
-    public final void w(long j) {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        zz6Var.w(j);
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        a();
     }
 }

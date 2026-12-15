@@ -54,17 +54,17 @@ public final class ys0 extends View {
     }
 
     public final void b() {
-        yua yuaVar;
-        yua yuaVar2;
-        yua yuaVar3;
+        bva bvaVar;
+        bva bvaVar2;
+        bva bvaVar3;
         zs0 zs0Var = this.w;
-        yuaVar = ((e) zs0Var).simpleActionBar;
-        View backButton = yuaVar.getBackButton();
+        bvaVar = ((e) zs0Var).simpleActionBar;
+        View backButton = bvaVar.getBackButton();
         if (backButton != null && this.f != null) {
-            yuaVar2 = ((e) zs0Var).simpleActionBar;
-            if (yuaVar2.getHeight() != 0) {
-                yuaVar3 = ((e) zs0Var).simpleActionBar;
-                float height = (backButton.getHeight() / 2.0f) + backButton.getY() + yuaVar3.getTop();
+            bvaVar2 = ((e) zs0Var).simpleActionBar;
+            if (bvaVar2.getHeight() != 0) {
+                bvaVar3 = ((e) zs0Var).simpleActionBar;
+                float height = (backButton.getHeight() / 2.0f) + backButton.getY() + bvaVar3.getTop();
                 float max = (Math.max(this.n, this.r) + bm.M(36.0f)) / 2.0f;
                 float height2 = backButton.getHeight() / 2.0f;
                 float f = height + height2;
@@ -80,21 +80,21 @@ public final class ys0 extends View {
         String j;
         zs0 zs0Var = this.w;
         TLRPC.User X1 = zs0Var.getMessagesController().X1(Long.valueOf(zs0Var.a));
-        int themedColor = zs0Var.getThemedColor(vxb.A6);
+        int themedColor = zs0Var.getThemedColor(cyb.A6);
         TextPaint textPaint = this.b;
         textPaint.setColor(themedColor);
-        int themedColor2 = zs0Var.getThemedColor(vxb.s6);
+        int themedColor2 = zs0Var.getThemedColor(cyb.s6);
         TextPaint textPaint2 = this.c;
         textPaint2.setColor(themedColor2);
         if (X1 == null) {
             r = "";
             p = null;
         } else {
-            r = klc.r(X1);
-            p = klc.p(X1);
+            r = rlc.r(X1);
+            p = rlc.p(X1);
         }
         if (TextUtils.isEmpty(p)) {
-            j = fi6.M0(2131753143, null);
+            j = hi6.M0(2131753143, null);
         } else {
             j = o40.j("@", p);
         }
@@ -174,7 +174,7 @@ public final class ys0 extends View {
                         f3 = 2.0f;
                         rectF = rectF5;
                     }
-                    sva titleTextView = ((yr1) eqVar.f).getTitleTextView();
+                    vva titleTextView = ((yr1) eqVar.f).getTitleTextView();
                     float textSize = titleTextView.getTextPaint().getTextSize();
                     if (textSize > f4) {
                         f5 = textPaint.getTextSize() / textSize;

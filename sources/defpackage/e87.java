@@ -1,114 +1,40 @@
 package defpackage;
 
-import android.view.LayoutInflater;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
-public final class e87 extends BaseAdapter {
-    public final h87 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
+import androidx.recyclerview.widget.RecyclerView;
+public final class e87 extends og9 {
+    public final f87 a;
 
-    public e87(h87 h87Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = h87Var;
-        this.f = i;
-        a();
+    public e87(f87 f87Var) {
+        this.a = f87Var;
     }
 
-    public final void a() {
-        h87 h87Var = this.a;
-        l87 l87Var = h87Var.v;
-        if (l87Var != null) {
-            h87Var.i();
-            ArrayList arrayList = h87Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((l87) arrayList.get(i)) == l87Var) {
-                    this.b = i;
-                    return;
+    @Override
+    public final void d(Rect rect, View view, RecyclerView recyclerView, bh9 bh9Var) {
+        int T;
+        int i = 0;
+        rect.left = 0;
+        rect.right = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        pg9 layoutManager = recyclerView.getLayoutManager();
+        g87 g87Var = this.a.k3;
+        if (layoutManager == g87Var.d && (T = RecyclerView.T(view)) != 0 && !g87Var.f.N()) {
+            if (g87Var.f.I() == null && g87Var.f.V == null) {
+                rect.top = bm.M(2.0f);
+            } else {
+                T--;
+                z77 z77Var = g87Var.d;
+                z77Var.z1();
+                if (T > z77Var.U) {
+                    rect.top = bm.M(2.0f);
                 }
             }
+            if (!g87Var.d.C1(T)) {
+                i = bm.M(2.0f);
+            }
+            rect.right = i;
         }
-        this.b = -1;
-    }
-
-    @Override
-    public final l87 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        h87 h87Var = this.a;
-        if (z) {
-            h87Var.i();
-            l = h87Var.j;
-        } else {
-            l = h87Var.l();
-        }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (l87) l.get(i);
-    }
-
-    @Override
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        h87 h87Var = this.a;
-        if (z) {
-            h87Var.i();
-            l = h87Var.j;
-        } else {
-            l = h87Var.l();
-        }
-        if (this.b < 0) {
-            return l.size();
-        }
-        return l.size() - 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i3 = getItem(i).b;
-        int i4 = i - 1;
-        if (i4 >= 0) {
-            i2 = getItem(i4).b;
-        } else {
-            i2 = i3;
-        }
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i3 != i2) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        d97 d97Var = (d97) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        d97Var.a(getItem(i));
-        return view;
-    }
-
-    @Override
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
     }
 }

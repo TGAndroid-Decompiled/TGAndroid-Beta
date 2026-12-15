@@ -1,63 +1,12 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
-public final class u17 extends p17 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final h6 H;
-    public final v17 I;
-    public final View z;
+public final class u17 extends s17 {
+    public final int A;
+    public final y17 B;
+    public final TextView z;
 
-    public u17(defpackage.v17 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u17.<init>(v17, android.view.View):void");
-    }
-
-    public final boolean v(j27 j27Var) {
-        int i;
-        if (!j27Var.g()) {
-            pd3 b = this.I.x.r.b(j27Var);
-            if (b != null) {
-                z17 z17Var = (z17) b.b;
-                if (z17Var != null) {
-                    i = z17Var.b;
-                } else {
-                    i = 1;
-                }
-                if (i != 3) {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        int i = 0;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
-        if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
-        }
-        if (z2) {
-            if (z) {
-                i = this.G;
-            }
-            this.I.D(i, this.D);
-        }
+    public u17(defpackage.y17 r4, android.view.View r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u17.<init>(y17, android.view.View):void");
     }
 }

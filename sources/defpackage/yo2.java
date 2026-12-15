@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class yo2 extends nsc {
+public final class yo2 extends vsc {
     public final byte a;
     public final Object b;
 
@@ -68,14 +68,14 @@ public final class yo2 extends nsc {
                 vb3Var.e.add(sb3Var);
                 return sb3Var;
             case 3:
-                return (View) ((dr7) obj).i1.get(i);
+                return (View) ((gr7) obj).i1.get(i);
             default:
-                uc8 uc8Var = (uc8) obj;
+                xc8 xc8Var = (xc8) obj;
                 if (i == 1) {
-                    return uc8Var.h;
+                    return xc8Var.h;
                 }
                 if (i == 0) {
-                    return uc8Var.n;
+                    return xc8Var.n;
                 }
                 return null;
         }
@@ -96,7 +96,7 @@ public final class yo2 extends nsc {
             case 2:
                 return 4;
             case 3:
-                return ((dr7) obj).i1.size();
+                return ((gr7) obj).i1.size();
             default:
                 return 2;
         }
@@ -108,11 +108,11 @@ public final class yo2 extends nsc {
             case 0:
                 if (i != 1) {
                     if (i != 2) {
-                        return fi6.M0(2131747311, null).toUpperCase();
+                        return hi6.M0(2131747311, null).toUpperCase();
                     }
-                    return fi6.M0(2131747310, null).toUpperCase();
+                    return hi6.M0(2131747310, null).toUpperCase();
                 }
-                return fi6.M0(2131747305, null).toUpperCase();
+                return hi6.M0(2131747305, null).toUpperCase();
             case 1:
             default:
                 return super.g(i);
@@ -123,13 +123,13 @@ public final class yo2 extends nsc {
                             if (i != 3) {
                                 return "";
                             }
-                            return fi6.M0(2131748006, null);
+                            return hi6.M0(2131748006, null);
                         }
-                        return fi6.M0(2131748004, null);
+                        return hi6.M0(2131748004, null);
                     }
-                    return fi6.M0(2131748007, null);
+                    return hi6.M0(2131748007, null);
                 }
-                return fi6.M0(2131748008, null);
+                return hi6.M0(2131748008, null);
         }
     }
 

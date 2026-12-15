@@ -1,32 +1,17 @@
 package defpackage;
+public final class u2f implements fz7 {
+    public static final u2f a = new Object();
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
-public abstract class u2f {
-    public static boolean a(t86 t86Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(t86Var.a(context));
-        if (componentEnabledSetting == 1 || (componentEnabledSetting == 0 && t86Var == t86.DEFAULT)) {
-            return true;
-        }
-        return false;
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
     }
 
-    public static void b(t86 t86Var) {
-        t86[] values;
-        int i;
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        for (t86 t86Var2 : t86.values()) {
-            ComponentName a = t86Var2.a(context);
-            if (t86Var2 == t86Var) {
-                i = 1;
-            } else {
-                i = 2;
-            }
-            packageManager.setComponentEnabledSetting(a, i, 1);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,59 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class zwa implements fm7 {
-    public final ArrayList a;
+import org.telegram.tgnet.TLRPC;
+public final class zwa implements Runnable {
+    public final byte a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final ab7 d;
+    public final yd2 e;
+    public final TLRPC.TL_messages_stickerSet f;
 
-    public zwa(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((ywa) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                } else if (((ywa) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((ywa) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        a7f.f(!z);
+    public zwa(TLRPC.Document document, int i, ab7 ab7Var, yd2 yd2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+        this.a = b;
+        this.b = document;
+        this.c = i;
+        this.d = ab7Var;
+        this.e = yd2Var;
+        this.f = tL_messages_stickerSet;
     }
 
     @Override
-    public final fs4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
+        yd2 yd2Var = this.e;
+        ab7 ab7Var = this.d;
+        int i = this.c;
+        TLRPC.Document document = this.b;
+        switch (b) {
+            case 0:
+                kt3.q(i).a(wf4.s(null, document), ab7Var, yd2Var);
+                wf4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                return;
+            default:
+                kt3.q(i).a(wf4.s(null, document), ab7Var, yd2Var);
+                wf4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                return;
         }
-        if (obj != null && zwa.class == obj.getClass()) {
-            return this.a.equals(((zwa) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override
-    public final void b(nz6 nz6Var) {
     }
 }

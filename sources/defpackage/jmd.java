@@ -1,62 +1,58 @@
 package defpackage;
+public final class jmd extends tmd {
+    public final transient tmd r;
 
-import android.app.PendingIntent;
-import android.content.ContentProviderClient;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.RemoteException;
-import android.util.Log;
-public abstract class jmd {
-    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
+    public jmd(tmd tmdVar) {
+        super((byte) 3);
+        this.r = tmdVar;
+    }
 
-    public static Intent a(Context context, dif difVar) {
-        Bundle bundle;
-        ContentProviderClient acquireUnstableContentProviderClient;
-        String str = difVar.a;
-        Intent intent = null;
-        if (str == null) {
-            return new Intent().setComponent(null);
+    @Override
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        tmd tmdVar = this.r;
+        hkf.a(i, tmdVar.size());
+        return tmdVar.get((tmdVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        tmd tmdVar = this.r;
+        int lastIndexOf = tmdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
-        if (difVar.c) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("serviceActionBundleKey", str);
-            try {
-                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
-            } catch (RemoteException | IllegalArgumentException e) {
-                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
-                bundle = null;
-            }
-            if (acquireUnstableContentProviderClient != null) {
-                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
-                acquireUnstableContentProviderClient.release();
-                if (bundle != null) {
-                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
-                    if (intent2 != null) {
-                        intent = intent2;
-                    } else {
-                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
-                        if (pendingIntent != null) {
-                            StringBuilder sb = new StringBuilder(str.length() + 72);
-                            sb.append("Dynamic lookup for intent failed for action ");
-                            sb.append(str);
-                            sb.append(" but has possible resolution");
-                            Log.w("ServiceBindIntentUtils", sb.toString());
-                            throw new yld(new mv2(25, pendingIntent, null));
-                        }
-                    }
-                }
-                if (intent == null) {
-                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
-                }
-            } else {
-                throw new RemoteException("Failed to acquire ContentProviderClient");
-            }
+        return (tmdVar.size() - 1) - lastIndexOf;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        tmd tmdVar = this.r;
+        int indexOf = tmdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
         }
-        if (intent == null) {
-            return new Intent(str).setPackage(difVar.b);
-        }
-        return intent;
+        return (tmdVar.size() - 1) - indexOf;
+    }
+
+    @Override
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override
+    public final tmd y() {
+        return this.r;
+    }
+
+    @Override
+    public final tmd subList(int i, int i2) {
+        tmd tmdVar = this.r;
+        hkf.b(i, i2, tmdVar.size());
+        return tmdVar.subList(tmdVar.size() - i2, tmdVar.size() - i).y();
     }
 }

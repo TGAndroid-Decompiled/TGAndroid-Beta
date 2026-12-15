@@ -1,109 +1,94 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class ga7 extends d74 {
-    public final Paint n;
-    private Path r;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class ga7 extends cg9 {
+    public final Context c;
+    public final cn0 d;
+    public final v10 e;
+    public final boolean f;
+    public final i58 h;
 
-    public ga7(ha7 ha7Var, Context context) {
-        super(ha7Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public ga7(i58 i58Var, Context context, cn0 cn0Var, v10 v10Var, boolean z) {
+        this.h = i58Var;
+        this.c = context;
+        this.d = cn0Var;
+        this.e = v10Var;
+        this.f = z;
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = bm.M(19.5f);
-        float M2 = bm.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float measuredHeight = getMeasuredHeight() - f3;
-        float f4 = (measuredHeight / 2.0f) + M2;
-        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
-            return 1;
-        }
-        float f5 = M2 + measuredWidth;
-        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
-            return 2;
-        }
-        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
-            return 3;
-        }
-        return 0;
+    public final boolean D(eh9 eh9Var) {
+        return true;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    public final int b() {
+        return this.h.u0.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        ArrayList arrayList = this.h.u0;
+        return bc2.c((ab7) arrayList.get((arrayList.size() - 1) - i)).ordinal();
+    }
+
+    @Override
+    public final void t(eh9 eh9Var, int i) {
+        boolean z;
+        boolean z2;
+        sa7 d;
+        boolean z3;
+        i58 i58Var = this.h;
+        ArrayList arrayList = i58Var.u0;
+        ab7 ab7Var = (ab7) arrayList.get((arrayList.size() - 1) - i);
+        View view = eh9Var.a;
+        if (view instanceof yd2) {
+            yd2 yd2Var = (yd2) view;
+            va7 va7Var = i58Var.v0;
+            if (va7Var != null && (d = va7Var.d(ab7Var)) != null) {
+                if (d.c != 0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                z = z3;
+            } else {
+                z = false;
+            }
+            va7 va7Var2 = i58Var.v0;
+            if (va7Var2 != null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            yd2Var.B3(ab7Var, va7Var2, z2, z, false, false);
+        } else if (view instanceof lm1) {
+            ((lm1) view).setMessageObject(ab7Var);
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        ia7 ia7Var = this.h.F0;
+        bc2 bc2Var = bc2.M[i];
+        boolean b = bc2Var.b();
+        Context context = this.c;
+        if (b) {
+            lm1 D = lm1.D(context, bc2Var, false, ia7Var);
+            gn0 gn0Var = new gn0(this.d, D, 10, false);
+            TextPaint textPaint = new TextPaint(1);
+            textPaint.setTypeface(bm.o());
+            textPaint.setTextSize(bm.M(Math.max(16, goa.S0) - 2));
+            textPaint.setColor(-1);
+            D.setPaintsOverride(new lp3(this, textPaint, gn0Var, false, (byte) 20));
+            return new eh9(D);
         }
-        float O = bm.O(5.66f);
-        float M = bm.M(2.0f) + O + bm.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = bm.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = bm.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        fa7 fa7Var = new fa7(this, context, dlc.t0, ia7Var);
+        fa7Var.i6 = true;
+        return new eh9(fa7Var);
     }
 }

@@ -1,73 +1,53 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.graphics.RectF;
 import android.view.View;
-public final class vj4 extends ve3 {
-    public final dk4 F;
+public final class vj4 implements sf9, tf9 {
+    public final fk4 a;
 
-    public vj4(dk4 dk4Var) {
-        this.F = dk4Var;
+    public vj4(fk4 fk4Var) {
+        this.a = fk4Var;
     }
 
     @Override
-    public final void C(bh9 bh9Var, ue3 ue3Var) {
-        super.C(bh9Var, ue3Var);
-        View view = bh9Var.a;
-        if (view instanceof bk4) {
-            bk4 bk4Var = (bk4) view;
-            if (bk4Var.x) {
-                ValueAnimator valueAnimator = bk4Var.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    bk4Var.a.removeAllUpdateListeners();
-                    bk4Var.a.cancel();
+    public final boolean c(int i, View view) {
+        fk4 fk4Var = this.a;
+        if (fk4Var.K.b() && !fk4Var.n && fk4Var.K.f((dk4) view)) {
+            fk4Var.G.i1(true);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void g(float f, float f2, int i, View view) {
+        ak4 ak4Var;
+        fk4 fk4Var = this.a;
+        if (fk4Var.K.b()) {
+            dk4 dk4Var = (dk4) view;
+            if (fk4Var.n) {
+                if (i != 0) {
+                    int M = bm.M(6.0f);
+                    RectF rectF = dk4Var.f;
+                    float f3 = M;
+                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
+                        fk4Var.K.v(dk4Var.b.a);
+                    }
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new uj4(bk4Var, (byte) 0));
-                ofFloat.addListener(new zi2(bk4Var, (byte) 27));
-                bk4Var.a = ofFloat;
-                ofFloat.setDuration(this.e);
-                ofFloat.start();
+            } else if (i == fk4Var.L && (ak4Var = fk4Var.K) != null) {
+                ak4Var.d();
+            } else {
+                fk4Var.i(dk4Var.b, i);
             }
         }
     }
 
     @Override
-    public final void f(bh9 bh9Var) {
-        super.f(bh9Var);
-        View view = bh9Var.a;
-        view.setTranslationX(0.0f);
-        if (view instanceof bk4) {
-            ((bk4) view).a();
-        }
+    public final boolean z(View view) {
+        return false;
     }
 
     @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
-            ofFloat.addUpdateListener(new kd4(this, (byte) 5));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-        }
-        super.m();
-    }
-
-    @Override
-    public final boolean r(defpackage.bh9 r23, defpackage.l99 r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vj4.r(bh9, l99, int, int, int, int):boolean");
-    }
-
-    @Override
-    public final void x(bh9 bh9Var) {
-        bh9Var.a.setTranslationX(0.0f);
-        View view = bh9Var.a;
-        if (view instanceof bk4) {
-            ((bk4) view).a();
-        }
+    public final void l(View view, float f, float f2) {
     }
 }

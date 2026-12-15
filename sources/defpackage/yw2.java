@@ -3,7 +3,7 @@ package defpackage;
 import java.nio.charset.Charset;
 import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
-public final class yw2 implements vd, NativeLifecycleLock.NativeDisposer, xcc, pe6 {
+public final class yw2 implements vd, NativeLifecycleLock.NativeDisposer, edc, re6 {
     public final byte a;
 
     @Override
@@ -70,9 +70,5 @@ public final class yw2 implements vd, NativeLifecycleLock.NativeDisposer, xcc, p
 
     public yw2(byte b) {
         this.a = b;
-    }
-
-    public yw2(ok okVar, String str, long j, long j2) {
-        this.a = (byte) 23;
     }
 }

@@ -1,21 +1,17 @@
 package defpackage;
+public final class q3e implements fz7 {
+    public static final q3e a = new Object();
 
-import java.nio.charset.Charset;
-public final class q3e {
-    public static final ayd b = new ayd((byte) 1);
-    public final e4e a;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
+    }
 
-    public q3e() {
-        w5e w5eVar;
-        try {
-            w5eVar = (w5e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            w5eVar = b;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        w5e[] w5eVarArr = {ayd.b, w5eVar};
-        ?? obj = new Object();
-        obj.a = w5eVarArr;
-        Charset charset = myd.a;
-        this.a = obj;
+        throw new ClassCastException();
     }
 }

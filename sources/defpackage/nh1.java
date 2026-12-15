@@ -3,21 +3,21 @@ package defpackage;
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
-public final class nh1 implements qmc {
+public final class nh1 implements xmc {
     public final byte a;
     public final Object b;
     public final Context c;
     public final int d;
     public final long e;
-    public final rxb f;
+    public final yxb f;
 
-    public nh1(Object obj, Context context, int i, long j, rxb rxbVar, byte b) {
+    public nh1(Object obj, Context context, int i, long j, yxb yxbVar, byte b) {
         this.a = b;
         this.b = obj;
         this.c = context;
         this.d = i;
         this.e = j;
-        this.f = rxbVar;
+        this.f = yxbVar;
     }
 
     @Override
@@ -31,7 +31,7 @@ public final class nh1 implements qmc {
                 final Context context = this.c;
                 final int i = this.d;
                 final long j = this.e;
-                final rxb rxbVar = this.f;
+                final yxb yxbVar = this.f;
                 bm.f3(new Runnable() {
                     @Override
                     public final void run() {
@@ -42,14 +42,14 @@ public final class nh1 implements qmc {
                             case 0:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     vy0Var2.dismiss();
-                                    zh1.K0(context, i, userFull2.starref_program, j, rxbVar, true);
+                                    zh1.K0(context, i, userFull2.starref_program, j, yxbVar, true);
                                     return;
                                 }
                                 return;
                             default:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     vy0Var2.dismiss();
-                                    zh1.K0(context, i, userFull2.starref_program, j, rxbVar, true);
+                                    zh1.K0(context, i, userFull2.starref_program, j, yxbVar, true);
                                     return;
                                 }
                                 return;
@@ -63,7 +63,7 @@ public final class nh1 implements qmc {
                 final Context context2 = this.c;
                 final int i2 = this.d;
                 final long j2 = this.e;
-                final rxb rxbVar2 = this.f;
+                final yxb yxbVar2 = this.f;
                 bm.f3(new Runnable() {
                     @Override
                     public final void run() {
@@ -74,14 +74,14 @@ public final class nh1 implements qmc {
                             case 0:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     vy0Var22.dismiss();
-                                    zh1.K0(context2, i2, userFull22.starref_program, j2, rxbVar2, true);
+                                    zh1.K0(context2, i2, userFull22.starref_program, j2, yxbVar2, true);
                                     return;
                                 }
                                 return;
                             default:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     vy0Var22.dismiss();
-                                    zh1.K0(context2, i2, userFull22.starref_program, j2, rxbVar2, true);
+                                    zh1.K0(context2, i2, userFull22.starref_program, j2, yxbVar2, true);
                                     return;
                                 }
                                 return;

@@ -5,8 +5,8 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Picture;
 import android.text.TextUtils;
-public abstract class em extends yc6 implements nb4 {
-    public final ob4 R0;
+public abstract class em extends ad6 implements pb4 {
+    public final qb4 R0;
     public Picture S0;
     public float T0;
     public int U0;
@@ -14,12 +14,12 @@ public abstract class em extends yc6 implements nb4 {
 
     public em(Context context) {
         super(context);
-        this.R0 = new ob4(0, this, f73.h, 320L, 1.0f);
+        this.R0 = new qb4(0, this, f73.h, 320L, 1.0f);
         this.U0 = 0;
     }
 
     @Override
-    public final void F(float f, int i) {
+    public final void E(float f, int i) {
         if (f == 1.0f) {
             if (this.S0 != null) {
                 this.S0 = null;
@@ -52,18 +52,18 @@ public abstract class em extends yc6 implements nb4 {
         if (TextUtils.equals(text, charSequence)) {
             return l(charSequence, false);
         }
-        ob4 ob4Var = this.R0;
+        qb4 qb4Var = this.R0;
         if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
             Picture picture = new Picture();
             n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
             picture.endRecording();
-            ob4Var.c(0.0f);
+            qb4Var.c(0.0f);
             this.S0 = picture;
             this.T0 = getTranslationX();
             super.setLayerType(0, null);
-            ob4Var.a(1.0f);
+            qb4Var.a(1.0f);
         } else {
-            ob4Var.c(1.0f);
+            qb4Var.c(1.0f);
             if (this.S0 != null) {
                 this.S0 = null;
                 super.setLayerType(this.U0, this.V0);

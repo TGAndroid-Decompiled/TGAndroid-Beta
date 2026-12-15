@@ -1,20 +1,15 @@
 package defpackage;
+public final class p97 {
+    public final gw4 a;
+    public final gs2 b;
+    public final eab c;
+    public final d03 d;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class p97 extends bn {
-    public final s97 a;
-
-    public p97(s97 s97Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = s97Var;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = i5 + i3;
-        int i7 = this.measuredSize;
-        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
+    public p97(gw4 gw4Var, gs2 gs2Var, eab eabVar, d03 d03Var) {
+        d03Var.getClass();
+        this.a = gw4Var;
+        this.b = gs2Var;
+        this.c = eabVar;
+        this.d = d03Var;
     }
 }

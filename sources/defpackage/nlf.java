@@ -1,28 +1,19 @@
 package defpackage;
-public final class nlf extends buf {
+public final class nlf extends luf {
     private static final nlf zzb;
     private int zzd;
-    private String zze = "";
-    private String zzf = "";
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
 
     static {
         nlf nlfVar = new nlf();
         zzb = nlfVar;
-        buf.e(nlf.class, nlfVar);
-    }
-
-    public static llf l() {
-        return (llf) zzb.j();
-    }
-
-    public static void m(nlf nlfVar, String str) {
-        str.getClass();
-        nlfVar.zzd |= 1;
-        nlfVar.zze = str;
+        luf.e(nlf.class, nlfVar);
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
+    public final Object h(int i, luf lufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -33,11 +24,11 @@ public final class nlf extends buf {
                         }
                         return zzb;
                     }
-                    return new auf(zzb);
+                    return new kuf(zzb);
                 }
                 return new nlf();
             }
-            return new yvf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new iwf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
         }
         return (byte) 1;
     }

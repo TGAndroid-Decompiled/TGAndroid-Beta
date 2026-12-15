@@ -1,18 +1,46 @@
 package defpackage;
-public final class yke implements cz7 {
-    public static final yke a = new Object();
-    public static final pe4 b = new pe4("imageFormat", o40.o(c4c.q(szd.class, new kyd(1))));
-    public static final pe4 c = new pe4("originalImageSize", o40.o(c4c.q(szd.class, new kyd(2))));
-    public static final pe4 d = new pe4("compressedImageSize", o40.o(c4c.q(szd.class, new kyd(3))));
-    public static final pe4 e = new pe4("isOdmlImage", o40.o(c4c.q(szd.class, new kyd(4))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class yke extends c4 {
+    public static final Parcelable.Creator<yke> CREATOR = new hee((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
+    public final String d;
+
+    public yke(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
+    }
+
+    public final String toString() {
+        Object valueOf;
+        byte[] bArr = this.c;
+        if (bArr == null) {
+            valueOf = "null";
+        } else {
+            valueOf = Integer.valueOf(bArr.length);
+        }
+        String obj = valueOf.toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return o40.l(sb, obj, "]");
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        z5f z5fVar = (z5f) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, z5fVar.a);
-        dz7Var.a(c, z5fVar.b);
-        dz7Var.a(d, null);
-        dz7Var.a(e, null);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.l(parcel, 3, this.b);
+        m9f.c(parcel, 4, this.c);
+        m9f.l(parcel, 5, this.d);
+        m9f.s(parcel, r);
     }
 }

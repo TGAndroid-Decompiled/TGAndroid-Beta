@@ -1,35 +1,34 @@
 package defpackage;
-public final class r55 implements Runnable {
-    public final byte a;
-    public final m14 b;
-    public final int c;
 
-    public r55(m14 m14Var, int i, byte b) {
-        this.a = b;
-        this.b = m14Var;
-        this.c = i;
-    }
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+public final class r55 {
+    public static volatile r55 b;
+    public final HashSet a;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        m14 m14Var = this.b;
-        switch (b) {
-            case 0:
-                j27 j27Var = ((t55) ((jp3) m14Var.f).d).d;
-                if (j27Var != null) {
-                    j27Var.j(i);
-                    return;
-                }
+    public r55(byte b2) {
+        switch (b2) {
+            case 1:
+                this.a = new HashSet();
                 return;
             default:
-                j27 j27Var2 = ((t55) ((jp3) m14Var.f).d).d;
-                if (j27Var2 != null) {
-                    j27Var2.k(i);
-                    return;
-                }
+                this.a = new HashSet();
                 return;
         }
+    }
+
+    public final void a(ii9 ii9Var) {
+        for (int i = 0; i < ii9Var.d; i++) {
+            this.a.add(new mia(((Integer) ii9Var.get(i)).intValue()));
+        }
+    }
+
+    public final Set b() {
+        Set unmodifiableSet;
+        synchronized (this.a) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(this.a);
+        }
+        return unmodifiableSet;
     }
 }

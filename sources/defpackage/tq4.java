@@ -2,19 +2,18 @@ package defpackage;
 public final class tq4 extends rz2 {
     public uq4 a;
     public Object b;
-    public Object c;
-    public final uq4 d;
-    public int e;
+    public final uq4 c;
+    public int d;
 
     public tq4(uq4 uq4Var, qz2 qz2Var) {
         super(qz2Var);
-        this.d = uq4Var;
+        this.c = uq4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.c(null, this);
     }
 }

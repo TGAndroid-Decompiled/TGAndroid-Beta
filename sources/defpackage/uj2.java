@@ -3,9 +3,9 @@ package defpackage;
 import android.util.Log;
 import com.google.android.gms.cast.MediaError;
 import com.google.android.gms.cast.MediaInfo;
-public final class uj2 extends qi9 {
-    public final ri9 a;
-    public final dja b;
+public final class uj2 extends ti9 {
+    public final ui9 a;
+    public final gja b;
     public final af1 c;
     public ak2 d;
     public int e;
@@ -13,10 +13,10 @@ public final class uj2 extends qi9 {
     public int g;
     public int h;
 
-    public uj2(af1 af1Var, dja djaVar, ri9 ri9Var) {
+    public uj2(af1 af1Var, gja gjaVar, ui9 ui9Var) {
         this.c = af1Var;
-        this.b = djaVar;
-        this.a = ri9Var;
+        this.b = gjaVar;
+        this.a = ui9Var;
     }
 
     @Override
@@ -96,13 +96,13 @@ public final class uj2 extends qi9 {
         } else {
             zj2Var = xj2.l;
         }
-        mz6 mz6Var = new mz6(new MediaInfo(xj2.i(h, zj2Var.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, zj2Var.a, zj2Var.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
-        z6f.e("Must be called from the main thread.");
-        ri9 ri9Var = this.a;
-        if (!ri9Var.w()) {
-            ri9.t();
+        pz6 pz6Var = new pz6(new MediaInfo(xj2.i(h, zj2Var.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, zj2Var.a, zj2Var.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        j7f.e("Must be called from the main thread.");
+        ui9 ui9Var = this.a;
+        if (!ui9Var.w()) {
+            ui9.t();
         } else {
-            ri9.x(new yod(ri9Var, mz6Var, (byte) 1));
+            ui9.x(new ipd(ui9Var, pz6Var, (byte) 1));
         }
     }
 

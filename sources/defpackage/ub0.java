@@ -10,10 +10,10 @@ public final class ub0 {
         this.b = hashMap;
     }
 
-    public final long a(jv8 jv8Var, long j, int i) {
+    public final long a(mv8 mv8Var, long j, int i) {
         long j2;
         long c = j - this.a.c();
-        vb0 vb0Var = (vb0) this.b.get(jv8Var);
+        vb0 vb0Var = (vb0) this.b.get(mv8Var);
         long j3 = vb0Var.a;
         int i2 = i - 1;
         if (j3 > 1) {

@@ -1,3 +1,6 @@
 package defpackage;
-public final class boe extends auf {
+public interface boe {
+    lqe zzb(Class cls);
+
+    boolean zzc(Class cls);
 }

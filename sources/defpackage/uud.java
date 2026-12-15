@@ -1,29 +1,17 @@
 package defpackage;
+public final class uud implements fz7 {
+    public static final uud a = new Object();
 
-import java.util.AbstractMap;
-public final class uud extends xrd {
-    public final yud h;
-
-    public uud(yud yudVar) {
-        super((byte) 1);
-        this.h = yudVar;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final Object get(int i) {
-        yud yudVar = this.h;
-        clf.a(i, yudVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = yudVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

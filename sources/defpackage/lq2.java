@@ -11,20 +11,20 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class lq2 extends FrameLayout implements oxb {
-    public final f09 a;
+public final class lq2 extends FrameLayout implements vxb {
+    public final k09 a;
     public final mf0 b;
     public final TextView c;
     public final TextView d;
     public final ImageView e;
 
-    public lq2(Context context, f09 f09Var) {
+    public lq2(Context context, k09 k09Var) {
         super(context);
-        this.a = f09Var;
+        this.a = k09Var;
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(9.0f));
-        addView(mf0Var, x2f.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        addView(mf0Var, h3f.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(16);
@@ -35,19 +35,19 @@ public final class lq2 extends FrameLayout implements oxb {
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, x2f.o(-1, -2));
+        linearLayout.addView(textView, h3f.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setSingleLine(true);
         textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, x2f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, x2f.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        linearLayout.addView(textView2, h3f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, h3f.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(2131232199);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, x2f.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        addView(imageView, h3f.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
         updateColors();
     }
 
@@ -56,28 +56,28 @@ public final class lq2 extends FrameLayout implements oxb {
         if (chat == null) {
             return;
         }
-        TLRPC.ChatFull N0 = ij7.s1(i).N0(chat.id);
-        setTitle(ri3.t(chat));
+        TLRPC.ChatFull N0 = lj7.s1(i).N0(chat.id);
+        setTitle(si3.t(chat));
         if (N0 != null) {
             i2 = N0.linked_peers.size();
         } else {
             i2 = 0;
         }
-        setSubtitle(fi6.G(i2, "CommunityWithChats", new Object[0]));
+        setSubtitle(hi6.G(i2, "CommunityWithChats", new Object[0]));
         this.b.g(chat, new ad0(chat));
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.t6));
-        hashSet.add(Integer.valueOf(vxb.A6));
+        hashSet.add(Integer.valueOf(cyb.t6));
+        hashSet.add(Integer.valueOf(cyb.A6));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        Drawable drawable = vxb.P0;
+        Drawable drawable = cyb.P0;
         mf0 mf0Var = this.b;
-        yt3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
+        au3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
         super.dispatchDraw(canvas);
     }
 
@@ -96,10 +96,10 @@ public final class lq2 extends FrameLayout implements oxb {
 
     @Override
     public final void updateColors() {
-        int i = vxb.t6;
-        f09 f09Var = this.a;
-        this.e.setColorFilter(vxb.u0(i, f09Var));
-        this.c.setTextColor(vxb.u0(vxb.A6, f09Var));
-        this.d.setTextColor(vxb.u0(i, f09Var));
+        int i = cyb.t6;
+        k09 k09Var = this.a;
+        this.e.setColorFilter(cyb.u0(i, k09Var));
+        this.c.setTextColor(cyb.u0(cyb.A6, k09Var));
+        this.d.setTextColor(cyb.u0(i, k09Var));
     }
 }

@@ -1,34 +1,6 @@
 package defpackage;
+public @interface zmd {
+    int zza();
 
-import android.util.Log;
-public final class zmd extends qld {
-    public final byte i;
-
-    public zmd(ym9 ym9Var, String str, Object obj, byte b) {
-        super(ym9Var, str, obj);
-        this.i = b;
-    }
-
-    @Override
-    public final Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (wwf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (wwf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
-    }
+    rmd zzb() default rmd.a;
 }

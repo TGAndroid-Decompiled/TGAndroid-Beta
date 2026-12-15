@@ -1,76 +1,27 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-public final class st4 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
-    public final int m = vxb.Gh;
-    public final int n = vxb.Hh;
-    public final int o = vxb.Ih;
-    public final int p = vxb.Jh;
-    public final int q = vxb.Rh;
-    public final int r = vxb.Sh;
-    public final int s = vxb.Th;
+import android.text.TextUtils;
+import org.telegram.messenger.voip.GroupCallMessage;
+public final class st4 implements qh3 {
+    public final b6 a;
+    public final gg5 b;
 
-    public st4(int i) {
-        this.i = i;
-        a();
+    public st4(b6 b6Var, GroupCallMessage groupCallMessage) {
+        gg5 gg5Var = new gg5(b6Var.getContext());
+        this.b = gg5Var;
+        gg5Var.setBackgroundColor(hp2.o(-16777216, 34));
+        kza kzaVar = gg5Var.w;
+        kzaVar.setMaxLines(1);
+        kzaVar.setSingleLine(true);
+        kzaVar.setEllipsize(TextUtils.TruncateAt.END);
+        gg5Var.set(groupCallMessage);
+        gg5Var.setAlpha(0.0f);
+        this.a = b6Var;
+        b6Var.addView(gg5Var);
     }
 
+    @Override
     public final void a() {
-        int i = this.i;
-        if (i == 0) {
-            int v0 = vxb.v0(null, this.m, false);
-            this.j = v0;
-            int v02 = vxb.v0(null, this.n, false);
-            this.k = v02;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 1) {
-            int v03 = vxb.v0(null, this.o, false);
-            this.j = v03;
-            int v04 = vxb.v0(null, this.p, false);
-            this.k = v04;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 3) {
-            int v05 = vxb.v0(null, this.q, false);
-            this.j = v05;
-            int v06 = vxb.v0(null, this.s, false);
-            this.l = v06;
-            int v07 = vxb.v0(null, this.r, false);
-            this.k = v07;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-        }
-    }
-
-    public final void b(Paint paint) {
-        int i = this.i;
-        if (i != 0 && i != 1 && i != 3) {
-            paint.setShader(null);
-            paint.setColor(vxb.v0(null, vxb.Kh, false));
-        } else if (!we6.e(512)) {
-            paint.setShader(null);
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i == 3) {
-                paint.setColor(hp2.f(0.5f, hp2.f(0.5f, i2, i3), this.l));
-            } else {
-                paint.setColor(hp2.f(0.5f, i2, i3));
-            }
-        } else {
-            paint.setShader(this.g);
-        }
+        this.a.removeView(this.b);
     }
 }

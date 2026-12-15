@@ -26,7 +26,7 @@ public abstract class z2 implements List, Collection {
             return false;
         }
         for (Object obj2 : this) {
-            if (by5.a(obj2, obj)) {
+            if (dy5.a(obj2, obj)) {
                 return true;
             }
         }
@@ -62,7 +62,7 @@ public abstract class z2 implements List, Collection {
         }
         Iterator it = collection.iterator();
         for (Object obj2 : this) {
-            if (!by5.a(obj2, it.next())) {
+            if (!dy5.a(obj2, it.next())) {
                 return false;
             }
         }
@@ -91,7 +91,7 @@ public abstract class z2 implements List, Collection {
     public int indexOf(Object obj) {
         int i = 0;
         for (Object obj2 : this) {
-            if (by5.a(obj2, obj)) {
+            if (dy5.a(obj2, obj)) {
                 return i;
             }
             i++;
@@ -116,7 +116,7 @@ public abstract class z2 implements List, Collection {
     public int lastIndexOf(Object obj) {
         ListIterator listIterator = listIterator(size());
         while (listIterator.hasPrevious()) {
-            if (by5.a(listIterator.previous(), obj)) {
+            if (dy5.a(listIterator.previous(), obj)) {
                 return listIterator.nextIndex();
             }
         }

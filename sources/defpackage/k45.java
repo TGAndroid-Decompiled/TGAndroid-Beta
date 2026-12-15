@@ -1,15 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.RectF;
-public interface k45 {
-    int a();
+import android.view.View;
+public final class k45 {
+    public final View a;
+    public final b45 b;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public boolean h;
+    public boolean i;
 
-    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
-
-    int e();
-
-    int f();
-
-    boolean g();
+    public k45(View view, b45 b45Var) {
+        this.a = view;
+        this.b = b45Var;
+    }
 }

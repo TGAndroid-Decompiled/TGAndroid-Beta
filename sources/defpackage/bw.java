@@ -6,13 +6,13 @@ import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import org.telegram.tgnet.tl.TL_iv;
 public final class bw extends HorizontalScrollView {
-    public final ep5 a;
+    public final gp5 a;
     public final dw b;
 
-    public bw(dw dwVar, Activity activity, ep5 ep5Var) {
+    public bw(dw dwVar, Activity activity, gp5 gp5Var) {
         super(activity);
         this.b = dwVar;
-        this.a = ep5Var;
+        this.a = gp5Var;
     }
 
     @Override
@@ -20,10 +20,10 @@ public final class bw extends HorizontalScrollView {
         dw dwVar;
         TL_iv.pageBlockPreformatted pageblockpreformatted;
         super.onScrollChanged(i, i2, i3, i4);
-        ep5 ep5Var = this.a;
-        if (ep5Var.d != null) {
-            ep5Var.d = null;
-            ep5Var.f = null;
+        gp5 gp5Var = this.a;
+        if (gp5Var.d != null) {
+            gp5Var.d = null;
+            gp5Var.f = null;
         }
         dw dwVar2 = this.b;
         TL_iv.pageBlockPreformatted pageblockpreformatted2 = dwVar2.f;

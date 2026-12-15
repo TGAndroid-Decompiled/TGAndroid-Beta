@@ -1,50 +1,14 @@
 package defpackage;
 
-import android.view.View;
-import java.lang.ref.WeakReference;
+import android.text.TextPaint;
 public final class zsc {
-    public final WeakReference a;
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public zsc(View view) {
-        this.a = new WeakReference(view);
-    }
-
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(ctc ctcVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (ctcVar != null) {
-                view.animate().setListener(new w88((Object) ctcVar, view, (byte) 23));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(um5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

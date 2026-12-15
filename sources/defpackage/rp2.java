@@ -9,8 +9,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 public abstract class rp2 {
     public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
 
-    public static defpackage.r37 a(com.google.firebase.messaging.FirebaseMessagingService r18, defpackage.qz6 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rp2.a(com.google.firebase.messaging.FirebaseMessagingService, qz6):r37");
+    public static defpackage.u37 a(com.google.firebase.messaging.FirebaseMessagingService r18, defpackage.tz6 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rp2.a(com.google.firebase.messaging.FirebaseMessagingService, tz6):u37");
     }
 
     public static boolean b(Resources resources, int i) {

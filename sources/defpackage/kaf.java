@@ -1,68 +1,14 @@
 package defpackage;
-public abstract class kaf {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("American Express".equalsIgnoreCase(str)) {
-            return "American Express";
-        }
-        if ("MasterCard".equalsIgnoreCase(str)) {
-            return "MasterCard";
-        }
-        if ("Diners Club".equalsIgnoreCase(str)) {
-            return "Diners Club";
-        }
-        if ("Discover".equalsIgnoreCase(str)) {
-            return "Discover";
-        }
-        if ("JCB".equalsIgnoreCase(str)) {
-            return "JCB";
-        }
-        if ("Visa".equalsIgnoreCase(str)) {
-            return "Visa";
-        }
-        return "Unknown";
-    }
+public final class kaf implements fz7 {
+    public static final kaf a = new Object();
+    public static final re4 b = new re4("errorCode", o40.o(j4c.p(xxd.class, new svd(1))));
+    public static final re4 c = new re4("subjectSegmenterOptions", o40.o(j4c.p(xxd.class, new svd(2))));
 
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("credit".equalsIgnoreCase(str)) {
-            return "credit";
-        }
-        if ("debit".equalsIgnoreCase(str)) {
-            return "debit";
-        }
-        if ("prepaid".equalsIgnoreCase(str)) {
-            return "prepaid";
-        }
-        return "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean d(String str) {
-        if (str != null && str.trim().length() != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        nqf nqfVar = (nqf) obj;
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, nqfVar.a);
+        gz7Var.a(c, nqfVar.b);
     }
 }

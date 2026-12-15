@@ -1,17 +1,23 @@
 package defpackage;
-public final class y3f implements cz7 {
-    public static final y3f a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class y3f {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        s7e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(f1f.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public static AbstractList b(List list, cw4 cw4Var) {
+        if (list instanceof RandomAccess) {
+            return new we6(list, cw4Var);
         }
-        throw new ClassCastException();
+        return new xe6(list, cw4Var);
     }
 }

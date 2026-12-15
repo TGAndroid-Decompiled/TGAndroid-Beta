@@ -1,8 +1,12 @@
 package defpackage;
 
-import java.io.Serializable;
+import android.graphics.Canvas;
 public interface o39 {
-    void C();
+    void a(float f);
 
-    void i(int i, Serializable serializable);
+    void b(x78 x78Var, Canvas canvas);
+
+    void c(float f);
+
+    void d(int i, int i2);
 }

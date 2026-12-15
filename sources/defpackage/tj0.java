@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class tj0 extends es5 {
+public final class tj0 extends gs5 {
     public final byte[] b;
 
     public tj0(String str, byte[] bArr) {

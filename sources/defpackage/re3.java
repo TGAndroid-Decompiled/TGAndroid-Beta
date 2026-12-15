@@ -6,17 +6,17 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class re3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final bh9 b;
+    public final eh9 b;
     public final int c;
     public final View d;
     public final int e;
     public final ViewPropertyAnimator f;
-    public final qva h;
+    public final tva h;
 
-    public re3(qva qvaVar, bh9 bh9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+    public re3(tva tvaVar, eh9 eh9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
         this.a = b;
-        this.h = qvaVar;
-        this.b = bh9Var;
+        this.h = tvaVar;
+        this.b = eh9Var;
         this.c = i;
         this.d = view;
         this.e = i2;
@@ -47,8 +47,8 @@ public final class re3 extends AnimatorListenerAdapter {
                     view.setTranslationY(0.0f);
                 }
                 View view2 = this.b.a;
-                if (view2 instanceof ji3) {
-                    ((ji3) view2).setMoving(false);
+                if (view2 instanceof ki3) {
+                    ((ki3) view2).setMoving(false);
                     return;
                 } else if (view2 instanceof xm3) {
                     ((xm3) view2).a = false;
@@ -62,28 +62,28 @@ public final class re3 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        bh9 bh9Var = this.b;
-        qva qvaVar = this.h;
+        eh9 eh9Var = this.b;
+        tva tvaVar = this.h;
         ViewPropertyAnimator viewPropertyAnimator = this.f;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                ve3 ve3Var = (ve3) qvaVar;
-                ve3Var.P(bh9Var);
-                ve3Var.v(bh9Var);
-                ve3Var.z.remove(bh9Var);
+                ve3 ve3Var = (ve3) tvaVar;
+                ve3Var.P(eh9Var);
+                ve3Var.v(eh9Var);
+                ve3Var.z.remove(eh9Var);
                 ve3Var.G();
-                ve3Var.z(bh9Var);
+                ve3Var.z(eh9Var);
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
-                mk3 mk3Var = (mk3) qvaVar;
-                mk3Var.v(bh9Var);
-                mk3Var.w.remove(bh9Var);
-                mk3Var.A();
-                View view = bh9Var.a;
-                if (view instanceof ji3) {
-                    ((ji3) view).setMoving(false);
+                nk3 nk3Var = (nk3) tvaVar;
+                nk3Var.v(eh9Var);
+                nk3Var.w.remove(eh9Var);
+                nk3Var.A();
+                View view = eh9Var.a;
+                if (view instanceof ki3) {
+                    ((ki3) view).setMoving(false);
                 } else if (view instanceof xm3) {
                     ((xm3) view).a = false;
                 }

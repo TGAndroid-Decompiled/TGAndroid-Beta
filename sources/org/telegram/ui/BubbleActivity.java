@@ -11,13 +11,13 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ThemeEditorView;
-public class BubbleActivity extends di0 implements zq5 {
+public class BubbleActivity extends di0 implements br5 {
     public static BubbleActivity b0;
     public boolean Q;
     public final ArrayList R = new ArrayList();
-    public q78 S;
+    public t78 S;
     public ActionBarLayout T;
-    public au3 U;
+    public cu3 U;
     public Intent V;
     public boolean W;
     public int X;
@@ -29,7 +29,7 @@ public class BubbleActivity extends di0 implements zq5 {
         if (this.S == null) {
             return;
         }
-        doa.w = true;
+        goa.w = true;
         if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
             SecretMediaViewer.d().c(false, false);
         } else if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
@@ -38,7 +38,7 @@ public class BubbleActivity extends di0 implements zq5 {
             o.u().l(false, true);
         }
         this.S.m(false, -1, -1, null);
-        doa.B = true;
+        goa.B = true;
         this.S.setDelegate(new mh0(this, (byte) 17));
     }
 
@@ -71,8 +71,8 @@ public class BubbleActivity extends di0 implements zq5 {
     }
 
     @Override
-    public final boolean l(ActionBarLayout actionBarLayout, ar5 ar5Var) {
-        org.telegram.ui.ActionBar.e eVar = ar5Var.a;
+    public final boolean l(ActionBarLayout actionBarLayout, cr5 cr5Var) {
+        org.telegram.ui.ActionBar.e eVar = cr5Var.a;
         return true;
     }
 
@@ -82,7 +82,7 @@ public class BubbleActivity extends di0 implements zq5 {
         super.onActivityResult(i, i2, intent);
         ThemeEditorView themeEditorView = ThemeEditorView.p;
         if (themeEditorView != null && (mo2Var = themeEditorView.m) != null) {
-            mo2Var.v(i, i2, intent);
+            mo2Var.w(i, i2, intent);
         }
         if (!this.T.getFragmentStack().isEmpty()) {
             ((org.telegram.ui.ActionBar.e) this.T.getFragmentStack().get(this.T.getFragmentStack().size() - 1)).onActivityResultFragment(i, i2, intent);
@@ -98,7 +98,7 @@ public class BubbleActivity extends di0 implements zq5 {
         } else if (PhotoViewer.r0().V0()) {
             PhotoViewer.r0().A(true, false);
         } else {
-            this.T.F();
+            this.T.E();
         }
     }
 
@@ -116,39 +116,39 @@ public class BubbleActivity extends di0 implements zq5 {
         requestWindowFeature(1);
         setTheme(2131755318);
         getWindow().setBackgroundDrawable(new ba((byte) 0));
-        if (!doa.r.isEmpty() && !doa.z) {
+        if (!goa.r.isEmpty() && !goa.z) {
             try {
                 getWindow().setFlags(8192, 8192);
                 bm.i2();
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
         super.onCreate(bundle);
-        if (!doa.r.isEmpty() && doa.w) {
-            doa.A = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (!goa.r.isEmpty() && goa.w) {
+            goa.A = (int) (SystemClock.elapsedRealtime() / 1000);
         }
         Typeface typeface = bm.a;
-        vxb.P(this);
-        vxb.G(this, false);
+        cyb.P(this);
+        cyb.G(this, false);
         ActionBarLayout actionBarLayout = new ActionBarLayout(this, false);
         this.T = actionBarLayout;
         actionBarLayout.setInBubbleMode(true);
         this.T.setRemoveActionBarExtraHeight(true);
-        au3 au3Var = new au3(this);
-        this.U = au3Var;
-        setContentView(au3Var, new ViewGroup.LayoutParams(-1, -1));
+        cu3 cu3Var = new cu3(this);
+        this.U = cu3Var;
+        setContentView(cu3Var, new ViewGroup.LayoutParams(-1, -1));
         RelativeLayout relativeLayout = new RelativeLayout(this);
-        this.U.addView(relativeLayout, x2f.c(-1.0f, -1));
-        relativeLayout.addView(this.T.getView(), x2f.w(-1, -1));
+        this.U.addView(relativeLayout, h3f.c(-1.0f, -1));
+        relativeLayout.addView(this.T.getView(), h3f.w(-1, -1));
         this.U.setParentActionBarLayout(this.T);
         this.T.setDrawerLayoutContainer(this.U);
         this.T.setFragmentStack(this.R);
         this.T.setDelegate(this);
-        q78 q78Var = new q78(this);
-        this.S = q78Var;
-        this.U.addView(q78Var, x2f.c(-1.0f, -1));
-        ov7.e().k(ov7.p4, this);
+        t78 t78Var = new t78(this);
+        this.S = t78Var;
+        this.U.addView(t78Var, h3f.c(-1.0f, -1));
+        rv7.e().k(rv7.p4, this);
         this.T.Y();
         Intent intent = getIntent();
         if (bundle != null) {
@@ -156,7 +156,7 @@ public class BubbleActivity extends di0 implements zq5 {
         } else {
             z = false;
         }
-        z(intent, false, z, false, wkc.t0);
+        z(intent, false, z, false, dlc.t0);
         b0 = this;
     }
 
@@ -165,7 +165,7 @@ public class BubbleActivity extends di0 implements zq5 {
         super.onDestroy();
         int i = this.P;
         if (i != -1) {
-            mx7.l0.b(new or2((kv7) mx7.n(k5.a(i).a), false, this.a0, (byte) 1));
+            px7.l0.b(new or2((nv7) px7.n(k5.a(i).a), false, this.a0, (byte) 1));
             ConnectionsManager.getInstance(k5.a(this.P).a).setAppPaused(false, false);
         }
         if (!this.Q) {
@@ -189,7 +189,7 @@ public class BubbleActivity extends di0 implements zq5 {
     @Override
     public final void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        z(intent, true, false, false, wkc.t0);
+        z(intent, true, false, false, dlc.t0);
     }
 
     @Override
@@ -202,25 +202,25 @@ public class BubbleActivity extends di0 implements zq5 {
             bm.r(p1Var);
             this.Z = null;
         }
-        if (!doa.r.isEmpty()) {
-            doa.A = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (!goa.r.isEmpty()) {
+            goa.A = (int) (SystemClock.elapsedRealtime() / 1000);
             p1 p1Var2 = new p1(this, (byte) 11);
             this.Z = p1Var2;
-            if (doa.w) {
+            if (goa.w) {
                 bm.g3(p1Var2, 1000L);
             } else {
-                int i = doa.x;
+                int i = goa.x;
                 if (i != 0) {
                     bm.g3(p1Var2, (i * 1000) + 1000);
                 }
             }
         } else {
-            doa.A = 0;
+            goa.A = 0;
         }
-        doa.x();
-        q78 q78Var = this.S;
-        if (q78Var != null) {
-            q78Var.k();
+        goa.x();
+        t78 t78Var = this.S;
+        if (t78Var != null) {
+            t78Var.k();
         }
         b0 = null;
     }
@@ -234,7 +234,7 @@ public class BubbleActivity extends di0 implements zq5 {
         if (!this.T.getFragmentStack().isEmpty()) {
             ((org.telegram.ui.ActionBar.e) this.T.getFragmentStack().get(this.T.getFragmentStack().size() - 1)).onRequestPermissionsResultFragment(i, strArr, iArr);
         }
-        ouc.h(iArr, i);
+        wuc.h(iArr, i);
     }
 
     @Override
@@ -250,9 +250,9 @@ public class BubbleActivity extends di0 implements zq5 {
         if (bm.q2(true)) {
             A();
         }
-        if (doa.A != 0) {
-            doa.A = 0;
-            doa.x();
+        if (goa.A != 0) {
+            goa.A = 0;
+            goa.x();
         }
         int visibility = this.S.getVisibility();
         ActionBarLayout actionBarLayout = this.T;
@@ -267,18 +267,18 @@ public class BubbleActivity extends di0 implements zq5 {
 
     public final void z(Intent intent, boolean z, boolean z2, boolean z3, int i) {
         gw1 gw1Var;
-        if (!z3 && (bm.q2(true) || doa.B)) {
+        if (!z3 && (bm.q2(true) || goa.B)) {
             A();
             this.V = intent;
             this.W = z;
             this.Y = z2;
             this.X = i;
-            wkc.h(i).u(false);
+            dlc.h(i).u(false);
             return;
         }
-        int intExtra = intent.getIntExtra("currentAccount", wkc.t0);
+        int intExtra = intent.getIntExtra("currentAccount", dlc.t0);
         this.P = intExtra;
-        if (!wkc.q(intExtra)) {
+        if (!dlc.q(intExtra)) {
             finish();
             return;
         }
@@ -303,10 +303,10 @@ public class BubbleActivity extends di0 implements zq5 {
             finish();
             return;
         }
-        ov7.f(this.P).k(ov7.s, Long.valueOf(this.a0));
+        rv7.f(this.P).k(rv7.s, Long.valueOf(this.a0));
         this.T.Y();
         this.T.b(-1, gw1Var);
-        mx7.l0.b(new or2((kv7) mx7.n(k5.a(this.P).a), true, this.a0, (byte) 1));
+        px7.l0.b(new or2((nv7) px7.n(k5.a(this.P).a), true, this.a0, (byte) 1));
         ConnectionsManager.getInstance(k5.a(this.P).a).setAppPaused(false, false);
         this.T.d0();
     }

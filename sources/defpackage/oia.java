@@ -1,85 +1,93 @@
 package defpackage;
-
-import java.util.Map;
-public final class oia implements yy4 {
+public final class oia implements az4 {
     public static final oia a;
-    private static final lha descriptor;
+    private static final oha descriptor;
 
     static {
         ?? obj = new Object();
         a = obj;
-        lp8 lp8Var = new lp8("com.google.firebase.sessions.SessionData", obj, 3);
-        lp8Var.j("sessionDetails", false);
-        lp8Var.j("backgroundTime", true);
-        lp8Var.j("processDataMap", true);
-        descriptor = lp8Var;
+        op8 op8Var = new op8("com.google.firebase.sessions.settings.SessionConfigs", obj, 5);
+        op8Var.j("sessionsEnabled", false);
+        op8Var.j("sessionSamplingRate", false);
+        op8Var.j("sessionTimeoutSeconds", false);
+        op8Var.j("cacheDurationSeconds", false);
+        op8Var.j("cacheUpdatedTimeSeconds", false);
+        descriptor = op8Var;
     }
 
     @Override
-    public final r36[] a() {
-        return new r36[]{sia.a, j5e.a(m1c.a), j5e.a((r36) qia.d[2].getValue())};
+    public final t36[] a() {
+        t36 a2 = t5e.a(qn0.a);
+        t36 a3 = t5e.a(us3.a);
+        sx5 sx5Var = sx5.a;
+        return new t36[]{a2, a3, t5e.a(sx5Var), t5e.a(sx5Var), t5e.a(so6.a)};
     }
 
     @Override
     public final void b(k40 k40Var, Object obj) {
         qia qiaVar = (qia) obj;
         qiaVar.getClass();
-        lha lhaVar = descriptor;
-        k40 a2 = k40Var.a(lhaVar);
-        u86[] u86VarArr = qia.d;
-        sia siaVar = sia.a;
-        uia uiaVar = qiaVar.a;
-        Map map = qiaVar.c;
-        o1c o1cVar = qiaVar.b;
-        a2.i(lhaVar, 0, siaVar, uiaVar);
-        if (a2.p(lhaVar) || o1cVar != null) {
-            a2.h(lhaVar, 1, m1c.a, o1cVar);
-        }
-        if (a2.p(lhaVar) || map != null) {
-            a2.h(lhaVar, 2, (r36) u86VarArr[2].getValue(), map);
-        }
-        a2.l(lhaVar);
+        oha ohaVar = descriptor;
+        k40 a2 = k40Var.a(ohaVar);
+        a2.h(ohaVar, 0, qn0.a, qiaVar.a);
+        a2.h(ohaVar, 1, us3.a, qiaVar.b);
+        sx5 sx5Var = sx5.a;
+        a2.h(ohaVar, 2, sx5Var, qiaVar.c);
+        a2.h(ohaVar, 3, sx5Var, qiaVar.d);
+        a2.h(ohaVar, 4, so6.a, qiaVar.e);
+        a2.l(ohaVar);
     }
 
     @Override
-    public final Object c(ovf ovfVar) {
-        lha lhaVar = descriptor;
-        ovf a2 = ovfVar.a(lhaVar);
-        u86[] u86VarArr = qia.d;
-        uia uiaVar = null;
-        boolean z = true;
+    public final Object c(yvf yvfVar) {
+        oha ohaVar = descriptor;
+        yvf a2 = yvfVar.a(ohaVar);
         int i = 0;
-        o1c o1cVar = null;
-        Map map = null;
+        Boolean bool = null;
+        Double d = null;
+        Integer num = null;
+        Integer num2 = null;
+        Long l = null;
+        boolean z = true;
         while (z) {
-            int b = a2.b(lhaVar);
+            int b = a2.b(ohaVar);
             if (b != -1) {
                 if (b != 0) {
                     if (b != 1) {
-                        if (b == 2) {
-                            map = (Map) a2.j(lhaVar, 2, (r36) u86VarArr[2].getValue(), map);
-                            i |= 4;
+                        if (b != 2) {
+                            if (b != 3) {
+                                if (b == 4) {
+                                    l = (Long) a2.j(ohaVar, 4, so6.a, l);
+                                    i |= 16;
+                                } else {
+                                    throw new k36(b);
+                                }
+                            } else {
+                                num2 = (Integer) a2.j(ohaVar, 3, sx5.a, num2);
+                                i |= 8;
+                            }
                         } else {
-                            throw new i36(b);
+                            num = (Integer) a2.j(ohaVar, 2, sx5.a, num);
+                            i |= 4;
                         }
                     } else {
-                        o1cVar = (o1c) a2.j(lhaVar, 1, m1c.a, o1cVar);
+                        d = (Double) a2.j(ohaVar, 1, us3.a, d);
                         i |= 2;
                     }
                 } else {
-                    uiaVar = (uia) a2.k(lhaVar, 0, sia.a, uiaVar);
+                    bool = (Boolean) a2.j(ohaVar, 0, qn0.a, bool);
                     i |= 1;
                 }
             } else {
                 z = false;
             }
         }
-        a2.o(lhaVar);
-        return new qia(i, uiaVar, o1cVar, map);
+        a2.o(ohaVar);
+        return new qia(i, bool, d, num, num2, l);
     }
 
     @Override
-    public final lha d() {
+    public final oha d() {
         return descriptor;
     }
 }

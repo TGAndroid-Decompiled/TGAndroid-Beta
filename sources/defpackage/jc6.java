@@ -1,11 +1,12 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public interface jc6 {
-    void a(TLRPC.TL_chatInviteExported tL_chatInviteExported);
-
-    void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject);
-
-    void c(TLObject tLObject);
+import android.graphics.Canvas;
+public final class jc6 extends avb {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0, 0, getWidth(), getHeight());
+        super.onDraw(canvas);
+        canvas.restore();
+    }
 }

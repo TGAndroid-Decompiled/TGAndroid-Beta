@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class pk2 implements dsc {
+public final class pk2 implements lsc {
     public final byte a;
     public int b;
     public final View c;
@@ -20,22 +20,22 @@ public final class pk2 implements dsc {
             case 0:
                 return;
             default:
-                y09 y09Var = (y09) this.c;
-                ProfileActivity profileActivity = y09Var.n;
+                b19 b19Var = (b19) this.c;
+                ProfileActivity profileActivity = b19Var.n;
                 int k = profileActivity.o0.E0.k(i);
                 if (this.b != k) {
                     z = true;
                 } else {
                     z = false;
                 }
-                y09Var.a(z);
+                b19Var.a(z);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        bm.g3(new dl8(y09Var, (byte) 24), 500L);
+                        bm.g3(new gl8(b19Var, (byte) 24), 500L);
                         return;
                     } else {
-                        y09Var.c();
+                        b19Var.c();
                         return;
                     }
                 }
@@ -45,19 +45,19 @@ public final class pk2 implements dsc {
 
     @Override
     public final void b(float f, int i, int i2) {
-        j45 j45Var;
+        l45 l45Var;
         byte b = this.a;
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((h29) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((k29) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     return;
                 }
                 return;
             default:
-                j45Var = ((e) ((y09) view).n).glassEngine;
-                j45Var.g();
+                l45Var = ((e) ((b19) view).n).glassEngine;
+                l45Var.g();
                 return;
         }
     }
@@ -77,12 +77,12 @@ public final class pk2 implements dsc {
     }
 
     public final void d() {
-        h29 h29Var = (h29) this.c;
-        if (h29Var.x0 != null) {
-            int currentItem = h29Var.getCurrentItem();
-            int k = h29Var.x0.k(currentItem) + h29Var.x0.j();
+        k29 k29Var = (k29) this.c;
+        if (k29Var.x0 != null) {
+            int currentItem = k29Var.getCurrentItem();
+            int k = k29Var.x0.k(currentItem) + k29Var.x0.j();
             if (currentItem != k) {
-                h29Var.x(k, false);
+                k29Var.x(k, false);
             }
         }
     }

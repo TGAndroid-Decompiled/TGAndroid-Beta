@@ -1,192 +1,284 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.vision.face.internal.client.FaceParcel;
-import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
-import java.nio.ByteBuffer;
-public final class tqd extends c27 {
-    public final byte r = 1;
-    public final c4 s;
+import j$.util.Objects;
+import java.util.Arrays;
+public abstract class tqd {
+    public static final byte[] a = {0, 0, 0, 1};
+    public static final float[] b = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 2.1818182f, 1.8181819f, 2.909091f, 2.4242425f, 1.6363636f, 1.3636364f, 1.939394f, 1.6161616f, 1.3333334f, 1.5f, 2.0f};
+    public static final Object c = new Object();
+    public static int[] d = new int[10];
 
-    public tqd(Context context, zde zdeVar) {
-        super(context, "FaceNativeHandle", "face");
-        this.s = zdeVar;
-        m();
+    public static void a(boolean[] zArr) {
+        zArr[0] = false;
+        zArr[1] = false;
+        zArr[2] = false;
     }
 
-    @Override
-    public final Object i(tv3 tv3Var, Context context) {
-        IInterface ledVar;
-        led ledVar2;
-        byte b = this.r;
-        c4 c4Var = this.s;
-        Object obj = null;
-        switch (b) {
-            case 0:
-                if (tv3.a(context, "com.google.android.gms.vision.dynamite.face") > tv3.d(context, "com.google.android.gms.vision.dynamite", false)) {
-                    IBinder b2 = tv3Var.b("com.google.android.gms.vision.face.NativeFaceDetectorV2Creator");
-                    int i = rbf.a;
-                    if (b2 != null) {
-                        IInterface queryLocalInterface = b2.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
-                        if (queryLocalInterface instanceof ywe) {
-                            ledVar = (ywe) queryLocalInterface;
-                        } else {
-                            ledVar = new led(b2, "com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator", (byte) 11);
-                        }
-                    }
-                    ledVar = null;
-                } else {
-                    IBinder b3 = tv3Var.b("com.google.android.gms.vision.face.ChimeraNativeFaceDetectorCreator");
-                    int i2 = rbf.a;
-                    if (b3 != null) {
-                        IInterface queryLocalInterface2 = b3.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
-                        if (queryLocalInterface2 instanceof ywe) {
-                            ledVar = (ywe) queryLocalInterface2;
-                        } else {
-                            ledVar = new led(b3, "com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator", (byte) 11);
-                        }
-                    }
-                    ledVar = null;
-                }
-                if (ledVar != null) {
-                    ez7 ez7Var = new ez7(context);
-                    zde zdeVar = (zde) c4Var;
-                    z6f.h(zdeVar);
-                    h7f h7fVar = (h7f) ledVar;
-                    Parcel a = h7fVar.a();
-                    int i3 = l2e.a;
-                    a.writeStrongBinder(ez7Var);
-                    l2e.a(a, zdeVar);
-                    Parcel S = h7fVar.S(a, 1);
-                    IBinder readStrongBinder = S.readStrongBinder();
-                    if (readStrongBinder != null) {
-                        IInterface queryLocalInterface3 = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetector");
-                        if (queryLocalInterface3 instanceof a2f) {
-                            obj = (a2f) queryLocalInterface3;
-                        } else {
-                            obj = new led(readStrongBinder, "com.google.android.gms.vision.face.internal.client.INativeFaceDetector", (byte) 11);
-                        }
-                    }
-                    S.recycle();
-                }
-                return obj;
-            default:
-                IBinder b4 = tv3Var.b("com.google.android.gms.vision.barcode.ChimeraNativeBarcodeDetectorCreator");
-                if (b4 == null) {
-                    ledVar2 = null;
-                } else {
-                    IInterface queryLocalInterface4 = b4.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator");
-                    if (queryLocalInterface4 instanceof pmf) {
-                        ledVar2 = (pmf) queryLocalInterface4;
-                    } else {
-                        ledVar2 = new led(b4, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator", (byte) 11);
-                    }
-                }
-                if (ledVar2 != null) {
-                    ez7 ez7Var2 = new ez7(context);
-                    f7f f7fVar = (f7f) c4Var;
-                    z6f.h(f7fVar);
-                    Parcel a2 = ledVar2.a();
-                    int i4 = l2e.a;
-                    a2.writeStrongBinder(ez7Var2);
-                    l2e.a(a2, f7fVar);
-                    Parcel S2 = ledVar2.S(a2, 1);
-                    IBinder readStrongBinder2 = S2.readStrongBinder();
-                    if (readStrongBinder2 != null) {
-                        IInterface queryLocalInterface5 = readStrongBinder2.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector");
-                        if (queryLocalInterface5 instanceof fkf) {
-                            obj = (fkf) queryLocalInterface5;
-                        } else {
-                            obj = new led(readStrongBinder2, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector", (byte) 11);
-                        }
-                    }
-                    S2.recycle();
-                }
-                return obj;
+    public static int b(byte[] bArr, int i, int i2, boolean[] zArr) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i3 = i2 - i;
+        boolean z4 = false;
+        if (i3 >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void j() {
-        switch (this.r) {
-            case 0:
-                a2f a2fVar = (a2f) m();
-                z6f.h(a2fVar);
-                a2fVar.U(a2fVar.a());
-                return;
-            default:
-                if (k()) {
-                    fkf fkfVar = (fkf) m();
-                    z6f.h(fkfVar);
-                    fkfVar.U(fkfVar.a());
-                    return;
-                }
-                return;
+        k7f.p(z);
+        if (i3 == 0) {
+            return i2;
         }
-    }
-
-    public final db4[] n(ByteBuffer byteBuffer, bsf bsfVar) {
-        m56[] m56VarArr;
-        ktf[] ktfVarArr;
-        if (!k()) {
-            return new db4[0];
-        }
-        try {
-            ez7 ez7Var = new ez7(byteBuffer);
-            a2f a2fVar = (a2f) m();
-            z6f.h(a2fVar);
-            Parcel a = a2fVar.a();
-            int i = l2e.a;
-            a.writeStrongBinder(ez7Var);
-            l2e.a(a, bsfVar);
-            Parcel S = a2fVar.S(a, 1);
-            FaceParcel[] faceParcelArr = (FaceParcel[]) S.createTypedArray(FaceParcel.CREATOR);
-            S.recycle();
-            db4[] db4VarArr = new db4[faceParcelArr.length];
-            for (int i2 = 0; i2 < faceParcelArr.length; i2++) {
-                FaceParcel faceParcel = faceParcelArr[i2];
-                int i3 = faceParcel.b;
-                new PointF(faceParcel.c, faceParcel.d);
-                LandmarkParcel[] landmarkParcelArr = faceParcel.s;
-                if (landmarkParcelArr == null) {
-                    m56VarArr = new m56[0];
-                } else {
-                    m56[] m56VarArr2 = new m56[landmarkParcelArr.length];
-                    for (int i4 = 0; i4 < landmarkParcelArr.length; i4++) {
-                        LandmarkParcel landmarkParcel = landmarkParcelArr[i4];
-                        m56VarArr2[i4] = new m56(new PointF(landmarkParcel.b, landmarkParcel.c), landmarkParcel.d);
+        if (zArr[0]) {
+            a(zArr);
+            return i - 3;
+        } else if (i3 > 1 && zArr[1] && bArr[i] == 1) {
+            a(zArr);
+            return i - 2;
+        } else if (i3 > 2 && zArr[2] && bArr[i] == 0 && bArr[i + 1] == 1) {
+            a(zArr);
+            return i - 1;
+        } else {
+            int i4 = i2 - 1;
+            int i5 = i + 2;
+            while (i5 < i4) {
+                byte b2 = bArr[i5];
+                if ((b2 & 254) == 0) {
+                    int i6 = i5 - 2;
+                    if (bArr[i6] == 0 && bArr[i5 - 1] == 0 && b2 == 1) {
+                        a(zArr);
+                        return i6;
                     }
-                    m56VarArr = m56VarArr2;
+                    i5 -= 2;
                 }
-                ekd[] ekdVarArr = faceParcel.E;
-                if (ekdVarArr == null) {
-                    ktfVarArr = new ktf[0];
-                } else {
-                    ktf[] ktfVarArr2 = new ktf[ekdVarArr.length];
-                    for (int i5 = 0; i5 < ekdVarArr.length; i5++) {
-                        PointF[] pointFArr = ekdVarArr[i5].a;
-                        ktfVarArr2[i5] = new ktf((byte) 15);
-                    }
-                    ktfVarArr = ktfVarArr2;
-                }
-                db4VarArr[i2] = new db4(i3, m56VarArr, ktfVarArr);
+                i5 += 3;
             }
-            return db4VarArr;
-        } catch (RemoteException e) {
-            Log.e("FaceNativeHandle", "Could not call native face detector", e);
-            return new db4[0];
+            if (i3 <= 2 ? !(i3 != 2 ? !zArr[1] || bArr[i4] != 1 : !zArr[2] || bArr[i2 - 2] != 0 || bArr[i4] != 1) : !(bArr[i2 - 3] != 0 || bArr[i2 - 2] != 0 || bArr[i4] != 1)) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            zArr[0] = z2;
+            if (i3 <= 1 ? !(!zArr[2] || bArr[i4] != 0) : !(bArr[i2 - 2] != 0 || bArr[i4] != 0)) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            zArr[1] = z3;
+            if (bArr[i4] == 0) {
+                z4 = true;
+            }
+            zArr[2] = z4;
+            return i2;
         }
     }
 
-    public tqd(Context context, f7f f7fVar) {
-        super(context, "BarcodeNativeHandle", "barcode");
-        this.s = f7fVar;
-        m();
+    public static String c(hs4 hs4Var) {
+        String str = hs4Var.t;
+        String str2 = hs4Var.l;
+        if (Objects.equals(str, "video/dolby-vision") && str2 != null) {
+            if (!str2.startsWith("dva1") && !str2.startsWith("dvav")) {
+                if (str2.startsWith("dvh1") || str2.startsWith("dvhe")) {
+                    return "video/hevc";
+                }
+            } else {
+                return "video/avc";
+            }
+        }
+        return hs4Var.t;
+    }
+
+    public static boolean d(byte[] bArr, int i, hs4 hs4Var) {
+        int i2;
+        if (Objects.equals(hs4Var.t, "video/avc")) {
+            byte b2 = bArr[4];
+            if (((b2 & 96) >> 5) == 0 && ((i2 = b2 & 31) == 1 || i2 == 9 || i2 == 14)) {
+                return false;
+            }
+        } else if (Objects.equals(hs4Var.t, "video/hevc")) {
+            ae0 f = f(new ix4(bArr, 4, i + 4));
+            int i3 = f.a;
+            if (i3 != 35) {
+                if (i3 <= 14 && i3 % 2 == 0 && f.c == hs4Var.M - 1) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static int e(hs4 hs4Var) {
+        String c2 = c(hs4Var);
+        if (Objects.equals(c2, "video/avc")) {
+            return 1;
+        }
+        if (!Objects.equals(c2, "video/hevc") && !Objects.equals(c2, "video/vvc")) {
+            return 0;
+        }
+        return 2;
+    }
+
+    public static ae0 f(ix4 ix4Var) {
+        ix4Var.k();
+        return new ae0(ix4Var.f(6), ix4Var.f(6), ix4Var.f(3) - 1);
+    }
+
+    public static defpackage.mq7 g(defpackage.ix4 r19, boolean r20, int r21, defpackage.mq7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tqd.g(ix4, boolean, int, mq7):mq7");
+    }
+
+    public static p40 h(int i, int i2, byte[] bArr) {
+        int i3;
+        int max;
+        int max2;
+        int i4 = i + 2;
+        while (true) {
+            i2--;
+            if (bArr[i2] == 0) {
+                if (i2 <= i4) {
+                    return null;
+                }
+            } else if (i2 > i4) {
+                ix4 ix4Var = new ix4(bArr, i4, i2 + 1);
+                while (ix4Var.c(16)) {
+                    int f = ix4Var.f(8);
+                    int i5 = 0;
+                    while (f == 255) {
+                        i5 += 255;
+                        f = ix4Var.f(8);
+                    }
+                    int i6 = i5 + f;
+                    int f2 = ix4Var.f(8);
+                    int i7 = 0;
+                    while (f2 == 255) {
+                        i7 += 255;
+                        f2 = ix4Var.f(8);
+                    }
+                    int i8 = i7 + f2;
+                    if (i8 != 0 && ix4Var.c(i8)) {
+                        if (i6 == 176) {
+                            int g = ix4Var.g();
+                            boolean e = ix4Var.e();
+                            if (e) {
+                                i3 = ix4Var.g();
+                            } else {
+                                i3 = 0;
+                            }
+                            int g2 = ix4Var.g();
+                            int i9 = -1;
+                            for (int i10 = 0; i10 <= g2; i10++) {
+                                i9 = ix4Var.g();
+                                ix4Var.g();
+                                int f3 = ix4Var.f(6);
+                                if (f3 != 63) {
+                                    if (f3 == 0) {
+                                        max = Math.max(0, g - 30);
+                                    } else {
+                                        max = Math.max(0, (f3 + g) - 31);
+                                    }
+                                    ix4Var.f(max);
+                                    if (e) {
+                                        int f4 = ix4Var.f(6);
+                                        if (f4 != 63) {
+                                            if (f4 == 0) {
+                                                max2 = Math.max(0, i3 - 30);
+                                            } else {
+                                                max2 = Math.max(0, (f4 + i3) - 31);
+                                            }
+                                            ix4Var.f(max2);
+                                        } else {
+                                            return null;
+                                        }
+                                    }
+                                    if (ix4Var.e()) {
+                                        ix4Var.l(10);
+                                    }
+                                } else {
+                                    return null;
+                                }
+                            }
+                            return new p40(i9);
+                        }
+                        ix4Var.l(i8 << 3);
+                    } else {
+                        return null;
+                    }
+                }
+                return null;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public static defpackage.pq7 i(byte[] r32, int r33, int r34, defpackage.zha r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tqd.i(byte[], int, int, zha):pq7");
+    }
+
+    public static defpackage.zha j(int r40, int r41, byte[] r42) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tqd.j(int, int, byte[]):zha");
+    }
+
+    public static defpackage.sq7 k(int r30, int r31, byte[] r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tqd.k(int, int, byte[]):sq7");
+    }
+
+    public static void l(ix4 ix4Var) {
+        int g = ix4Var.g() + 1;
+        ix4Var.l(8);
+        for (int i = 0; i < g; i++) {
+            ix4Var.g();
+            ix4Var.g();
+            ix4Var.k();
+        }
+        ix4Var.l(20);
+    }
+
+    public static int m(int i, byte[] bArr) {
+        int i2;
+        synchronized (c) {
+            int i3 = 0;
+            int i4 = 0;
+            while (i3 < i) {
+                while (true) {
+                    if (i3 < i - 2) {
+                        if (bArr[i3] == 0 && bArr[i3 + 1] == 0 && bArr[i3 + 2] == 3) {
+                            break;
+                        }
+                        i3++;
+                    } else {
+                        i3 = i;
+                        break;
+                    }
+                }
+                if (i3 < i) {
+                    int[] iArr = d;
+                    if (iArr.length <= i4) {
+                        iArr = Arrays.copyOf(iArr, iArr.length << 1);
+                        d = iArr;
+                    }
+                    iArr[i4] = i3;
+                    i3 += 3;
+                    i4++;
+                }
+            }
+            i2 = i - i4;
+            int i5 = 0;
+            int i6 = 0;
+            for (int i7 = 0; i7 < i4; i7++) {
+                int i8 = d[i7] - i6;
+                System.arraycopy(bArr, i6, bArr, i5, i8);
+                int i9 = i5 + i8;
+                int i10 = i9 + 1;
+                bArr[i9] = 0;
+                i5 = i9 + 2;
+                bArr[i10] = 0;
+                i6 += i8 + 3;
+            }
+            System.arraycopy(bArr, i6, bArr, i5, i2 - i5);
+        }
+        return i2;
     }
 }

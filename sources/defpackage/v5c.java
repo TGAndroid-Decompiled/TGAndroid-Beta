@@ -1,17 +1,15 @@
 package defpackage;
-public enum v5c extends t6c {
+public enum v5c extends a7c {
     public v5c() {
-        super("CharacterReferenceInRcdata", 3);
+        super("BogusComment", 42);
     }
 
     @Override
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        int[] c = d4cVar.c(null, false);
-        if (c == null) {
-            d4cVar.f('&');
-        } else {
-            d4cVar.h(new String(c, 0, c.length));
-        }
-        d4cVar.c = t6c.c;
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        ul1Var.q();
+        z3c z3cVar = new z3c();
+        z3cVar.e.append(ul1Var.f('>'));
+        k4cVar.g(z3cVar);
+        k4cVar.a(a7c.a);
     }
 }

@@ -1,29 +1,14 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.app.Notification;
+import android.app.Person;
+import android.os.Parcelable;
 public abstract class kw7 {
-    public bw7 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
-
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
-        }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
+    public static Parcelable a(Person person) {
+        return person;
     }
 
-    public abstract void b(z41 z41Var);
-
-    public String c() {
-        return null;
+    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
+        return new Notification.MessagingStyle.Message(charSequence, j, person);
     }
 }

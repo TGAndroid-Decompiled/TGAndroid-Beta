@@ -1,19 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class lt7 {
-    public final int a;
-    public final boolean b;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int e = 1;
-    public int f = 10;
-    public boolean g;
-    public boolean h;
-    public boolean i;
+    public final ab7 a;
+    public final TLRPC.PhotoSize b;
+    public final int c;
 
-    public lt7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public lt7(ab7 ab7Var, TLRPC.PhotoSize photoSize, int i) {
+        this.a = ab7Var;
+        this.b = photoSize;
+        this.c = i;
     }
 }

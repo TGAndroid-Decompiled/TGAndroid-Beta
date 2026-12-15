@@ -1,15 +1,10 @@
 package defpackage;
+public interface db4 {
+    public static final yhf v = new yhf((byte) 19);
 
-import java.util.Arrays;
-import java.util.List;
-public final class db4 {
-    public final int a;
-    public final List b;
-    public final List c;
+    void C();
 
-    public db4(int i, m56[] m56VarArr, ktf[] ktfVarArr) {
-        this.a = i;
-        this.b = Arrays.asList(m56VarArr);
-        this.c = Arrays.asList(ktfVarArr);
-    }
+    dcc m0(int i, int i2);
+
+    void w0(x7a x7aVar);
 }

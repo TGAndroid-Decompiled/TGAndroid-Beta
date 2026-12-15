@@ -3,23 +3,26 @@ package defpackage;
 import android.view.View;
 public final class k15 implements View.OnClickListener {
     public final byte a;
-    public final m15 b;
+    public final o15 b;
+    public final Runnable c;
 
-    public k15(m15 m15Var, byte b) {
+    public k15(o15 o15Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = m15Var;
+        this.b = o15Var;
+        this.c = runnable;
     }
 
     @Override
     public final void onClick(View view) {
         byte b = this.a;
-        m15 m15Var = this.b;
+        Runnable runnable = this.c;
+        o15 o15Var = this.b;
         switch (b) {
             case 0:
-                m15Var.c(null);
+                o15Var.c(runnable);
                 return;
             default:
-                m15Var.d();
+                o15Var.c(runnable);
                 return;
         }
     }

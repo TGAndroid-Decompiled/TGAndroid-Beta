@@ -1,20 +1,22 @@
 package defpackage;
-public final class ryd implements Runnable {
-    public final a4e a;
-    public final g2e b;
 
-    public ryd(a4e a4eVar, g2e g2eVar) {
-        this.a = a4eVar;
-        this.b = g2eVar;
+import java.util.AbstractMap;
+public final class ryd extends oxd {
+    public final xyd r;
+
+    public ryd(xyd xydVar) {
+        super((byte) 4);
+        this.r = xydVar;
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            g2e g2eVar = this.b;
-            if (izd.h.f(this.a, this, a4e.h(g2eVar))) {
-                a4e.j(this.a);
-            }
-        }
+    public final Object get(int i) {
+        fzd fzdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(fzdVar.c.x.get(i), fzdVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

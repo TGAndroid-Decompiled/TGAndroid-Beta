@@ -1,56 +1,17 @@
 package defpackage;
+public final class w4e implements fz7 {
+    public static final w4e a = new Object();
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public abstract class w4e {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
-
-    public static ArrayList a(qmc qmcVar) {
-        boolean z;
-        if (qmcVar != null && !b) {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
-            }
-            arrayList.add(qmcVar);
-            z = true;
-        } else {
-            z = false;
-        }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)));
     }
 
-    public static void b() {
-        if (!a && !b) {
-            a = true;
-            c = new ArrayList();
-            d = new LongSparseArray();
-            Utilities.e.b(new vc((byte) 12));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-    }
-
-    public static void c(w11 w11Var) {
-        if (w11Var != null && w11Var.d != null) {
-            b();
-            w11 w11Var2 = (w11) d.get(w11Var.a);
-            if (w11Var2 != null) {
-                w11Var2.d = w11Var.d;
-            } else {
-                c.add(w11Var);
-                d.put(w11Var.a, w11Var);
-            }
-            bm.r(new vc((byte) 11));
-            bm.g3(new vc((byte) 11), 1000L);
-        }
+        throw new ClassCastException();
     }
 }

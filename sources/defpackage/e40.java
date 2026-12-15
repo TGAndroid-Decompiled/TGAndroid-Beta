@@ -16,7 +16,7 @@ public final class e40 implements Runnable {
 
     @Override
     public final void run() {
-        kjc kjcVar;
+        rjc rjcVar;
         byte b = this.a;
         long j = this.c;
         long j2 = this.b;
@@ -66,38 +66,38 @@ public final class e40 implements Runnable {
                 ((fb2) obj).k0(j2, j);
                 return;
             case 3:
-                ((xp3) obj).l(j2, Math.max(120L, j - j2));
+                ((zp3) obj).j(j2, Math.max(120L, j - j2));
                 return;
             case 4:
-                ij7 ij7Var = (ij7) obj;
-                ro6 ro6Var = ij7Var.L1;
-                HashMap hashMap = ij7Var.N1;
+                lj7 lj7Var = (lj7) obj;
+                to6 to6Var = lj7Var.L1;
+                HashMap hashMap = lj7Var.N1;
                 if (j2 != 0) {
                     String str = j + "_" + j2;
-                    aj7 aj7Var = (aj7) hashMap.get(str);
-                    if (aj7Var != null) {
-                        ij7Var.P(aj7Var);
-                        ij7Var.M1.remove(aj7Var);
+                    dj7 dj7Var = (dj7) hashMap.get(str);
+                    if (dj7Var != null) {
+                        lj7Var.P(dj7Var);
+                        lj7Var.M1.remove(dj7Var);
                         hashMap.remove(str);
                         return;
                     }
                     return;
                 }
-                aj7 aj7Var2 = (aj7) ro6Var.f(j);
-                if (aj7Var2 != null) {
-                    ij7Var.P(aj7Var2);
-                    ij7Var.K1.remove(aj7Var2);
-                    ro6Var.l(j);
+                dj7 dj7Var2 = (dj7) to6Var.f(j);
+                if (dj7Var2 != null) {
+                    lj7Var.P(dj7Var2);
+                    lj7Var.K1.remove(dj7Var2);
+                    to6Var.l(j);
                     return;
                 }
                 return;
             default:
-                a8d a8dVar = (a8d) obj;
-                a8dVar.h = j2;
-                a8dVar.n = j;
-                za zaVar = a8dVar.a;
-                if (zaVar != null && (kjcVar = zaVar.h3) != null && zaVar.H) {
-                    kjcVar.O(true);
+                j8d j8dVar = (j8d) obj;
+                j8dVar.h = j2;
+                j8dVar.n = j;
+                za zaVar = j8dVar.a;
+                if (zaVar != null && (rjcVar = zaVar.h3) != null && zaVar.H) {
+                    rjcVar.O(true);
                     return;
                 }
                 return;

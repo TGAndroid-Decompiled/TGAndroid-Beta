@@ -1,167 +1,183 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-public final class p4a implements of9 {
-    public final byte a;
-    public final int b;
-    public final FrameLayout c;
+public class p4a {
+    public o4a a;
+    public ArrayList k;
+    public ArrayList l;
+    public String n;
+    public final boolean o;
+    public ArrayList q;
+    public HashMap r;
+    public final ArrayList b = new ArrayList();
+    public String c = null;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final to6 f = new to6();
+    public final ArrayList g = new ArrayList();
+    public final to6 h = new to6();
+    public final to6 i = new to6();
+    public final ArrayList j = new ArrayList();
+    public final int m = dlc.t0;
+    public boolean p = true;
+    public boolean s = false;
 
-    public p4a(FrameLayout frameLayout, int i, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = i;
+    public p4a(boolean z) {
+        this.o = z;
     }
 
-    @Override
-    public final void c(int i, View view) {
-        boolean z;
+    public final void a(CharSequence charSequence) {
+        if (charSequence != null) {
+            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
+            boolean z = false;
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
+                    start++;
+                }
+                String charSequence2 = charSequence.subSequence(start, end).toString();
+                if (this.r == null) {
+                    this.r = new HashMap();
+                    this.q = new ArrayList();
+                }
+                n4a n4aVar = (n4a) this.r.get(charSequence2);
+                if (n4aVar == 0) {
+                    n4aVar = new Object();
+                    n4aVar.a = charSequence2;
+                    this.r.put(charSequence2, n4aVar);
+                } else {
+                    this.q.remove((Object) n4aVar);
+                }
+                n4aVar.b = (int) (System.currentTimeMillis() / 1000);
+                this.q.add(0, n4aVar);
+                z = true;
+            }
+            if (z) {
+                zl7.a0(this.m).a.b(new ty9(this, this.q, (byte) 7));
+            }
+        }
+    }
+
+    public final void b() {
+        this.e.clear();
+        this.f.b();
+        this.d.clear();
+    }
+
+    public final void c() {
+        this.q = new ArrayList();
+        this.r = new HashMap();
+        zl7.a0(this.m).a.b(new m4a(this, (byte) 1));
+    }
+
+    public boolean d(TLObject tLObject) {
+        return true;
+    }
+
+    public final boolean e() {
+        if (this.b.size() > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void f(ArrayList arrayList, ArrayList arrayList2) {
+        int size;
+        int size2;
+        Object obj;
         TLRPC.Chat chat;
-        ud9 ud9Var;
-        TLRPC.Document document;
-        byte b = this.a;
-        int i2 = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                u4a u4aVar = (u4a) frameLayout;
-                e eVar = u4aVar.H;
-                wy0 wy0Var = u4aVar.c;
-                xa7 E = wy0Var.E(i);
-                if (E != null) {
-                    boolean z2 = false;
-                    if (u4aVar.J.u()) {
-                        u4aVar.J.i(E, view, 0);
-                        ok4 ok4Var = u4aVar.K;
-                        int f1 = E.f1();
-                        ok4Var.a = xa7.B0(E.k);
-                        ok4Var.b = f1;
-                        wy0Var.g(i);
-                        if (!u4aVar.J.u()) {
-                            wy0Var.m(0, ((u4a) wy0Var.d).r);
-                            return;
-                        }
-                        return;
-                    }
-                    if (view instanceof r4a) {
-                        foa foaVar = ((r4a) view).a;
-                        xa7 message = foaVar.getMessage();
-                        TLRPC.Document F0 = message.F0();
-                        if (foaVar.H) {
-                            if (!message.i4() && !xa7.T4(message.k)) {
-                                boolean x = message.x();
-                                if (!x) {
-                                    TLRPC.Message message2 = message.k;
-                                    if (message2 != null && message2.noforwards) {
-                                        z = true;
-                                    } else {
-                                        z = false;
-                                    }
-                                    if (E.k.peer_id.channel_id != 0) {
-                                        chat = ij7.s1(wkc.t0).M0(Long.valueOf(E.k.peer_id.channel_id));
-                                    } else {
-                                        chat = null;
-                                    }
-                                    if (chat == null) {
-                                        if (E.k.peer_id.chat_id != 0) {
-                                            chat = ij7.s1(wkc.t0).M0(Long.valueOf(E.k.peer_id.chat_id));
-                                        } else {
-                                            chat = null;
-                                        }
-                                    }
-                                    if (chat != null) {
-                                        z = chat.noforwards;
-                                    }
-                                    if (x || z) {
-                                        z2 = true;
-                                    }
-                                    x = z2;
-                                }
-                                if (x) {
-                                    PhotoViewer.r0().T1(null, eVar, null);
-                                    ArrayList arrayList = new ArrayList();
-                                    arrayList.add(message);
-                                    PhotoViewer.r0().T1(null, eVar, null);
-                                    PhotoViewer.r0().n1(arrayList, 0, 0L, 0L, 0L, new Object());
-                                    return;
-                                }
-                                bm.t2(message, u4aVar.G, eVar);
-                            } else {
-                                MediaController.y().Q(message);
-                                return;
-                            }
-                        } else if (!foaVar.G) {
-                            E.P = true;
-                            uf4.H(k5.a(wkc.t0).a).Z(F0, E, 0, 0);
-                            foaVar.f(true);
-                            it3.q(i2).y();
-                        } else {
-                            uf4.H(k5.a(wkc.t0).a).g(F0);
-                            foaVar.f(true);
-                        }
-                        u4aVar.d(true);
-                    }
-                    if (view instanceof boa) {
-                        ((boa) view).a();
-                        return;
-                    }
+        this.k = arrayList;
+        this.l = arrayList2;
+        to6 to6Var = this.f;
+        if (to6Var.m() != 0) {
+            if (arrayList == null) {
+                if (arrayList2 != null) {
+                    size = 0;
+                } else {
                     return;
                 }
-                return;
-            default:
-                jaa jaaVar = (jaa) frameLayout;
-                try {
-                    if (view instanceof r9a) {
-                        r9a r9aVar = (r9a) view;
-                        if (!r9aVar.s && (((ud9Var = r9aVar.y) == null || !ud9Var.a) && i2 != 13 && i2 != 14)) {
-                            if (r9aVar.R && (document = r9aVar.d) != null) {
-                                if (jaaVar.a0 == 6) {
-                                    jaaVar.o(r9aVar, Long.valueOf(document.id), document, r9aVar.w, null);
-                                } else {
-                                    jaaVar.o(r9aVar, null, document, r9aVar.w, null);
-                                }
-                            } else {
-                                jaaVar.n(r9aVar, r9aVar.e);
-                            }
-                        } else {
-                            jaaVar.k();
-                            jaaVar.q(r9aVar, r9aVar.y);
-                        }
-                        if (i2 != 1 && i2 != 11) {
-                            jaaVar.performHapticFeedback(3, 1);
-                        } else {
-                            return;
-                        }
-                    } else if (view instanceof ImageView) {
-                        jaaVar.n(view, null);
-                        if (i2 != 1 && i2 != 11) {
-                            jaaVar.performHapticFeedback(3, 1);
-                        } else {
-                            return;
-                        }
-                    } else if (view instanceof m9a) {
-                        jaaVar.h(i, (m9a) view);
-                        if (i2 != 1 && i2 != 11) {
-                            jaaVar.performHapticFeedback(3, 1);
-                        } else {
-                            return;
-                        }
-                    } else if (view != null) {
-                        view.callOnClick();
-                        return;
-                    } else {
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    return;
+            } else {
+                size = arrayList.size();
+            }
+            if (arrayList2 == null) {
+                size2 = 0;
+            } else {
+                size2 = arrayList2.size();
+            }
+            int i = size2 + size;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (i2 < size) {
+                    obj = arrayList.get(i2);
+                } else {
+                    obj = arrayList2.get(i2 - size);
                 }
+                if (obj instanceof ko3) {
+                    obj = ((ko3) obj).a;
+                }
+                if (obj instanceof hna) {
+                    obj = ((hna) obj).b;
+                }
+                boolean z = obj instanceof TLRPC.User;
+                ArrayList arrayList3 = this.d;
+                ArrayList arrayList4 = this.e;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    TLRPC.User user2 = (TLRPC.User) to6Var.f(user.id);
+                    if (user2 != null) {
+                        arrayList4.remove(user2);
+                        arrayList3.remove(user2);
+                        to6Var.l(user2.id);
+                    }
+                    long j = user.id;
+                    to6 to6Var2 = this.h;
+                    TLObject tLObject = (TLObject) to6Var2.f(j);
+                    if (tLObject != null) {
+                        this.g.remove(tLObject);
+                        to6Var2.l(user.id);
+                    }
+                    long j2 = user.id;
+                    to6 to6Var3 = this.i;
+                    Object f = to6Var3.f(j2);
+                    if (f != null) {
+                        this.j.remove(f);
+                        to6Var3.l(user.id);
+                    }
+                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) to6Var.f(-((TLRPC.Chat) obj).id)) != null) {
+                    arrayList4.remove(chat);
+                    arrayList3.remove(chat);
+                    to6Var.l(-chat.id);
+                }
+            }
+        }
+    }
+
+    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
+        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    }
+
+    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p4a.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
+    }
+
+    public final void i() {
+        to6 to6Var = this.f;
+        if (to6Var.m() != 0) {
+            to6 to6Var2 = this.h;
+            int m = to6Var2.m();
+            for (int i = 0; i < m; i++) {
+                TLRPC.User user = (TLRPC.User) to6Var.f(to6Var2.j(i));
+                if (user != null) {
+                    this.e.remove(user);
+                    this.d.remove(user);
+                    to6Var.l(user.id);
+                }
+            }
         }
     }
 }

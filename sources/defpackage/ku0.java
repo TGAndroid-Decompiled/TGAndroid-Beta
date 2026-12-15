@@ -38,7 +38,7 @@ public final class ku0 implements RequestDelegate {
                                     hashMap.put(Long.valueOf(j2), null);
                                 }
                                 tu0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                ov7.f(tu0Var2.a).k(229, Long.valueOf(j2));
+                                rv7.f(tu0Var2.a).k(229, Long.valueOf(j2));
                                 return;
                             default:
                                 boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
@@ -49,7 +49,7 @@ public final class ku0 implements RequestDelegate {
                                     hashMap2.put(Long.valueOf(j2), null);
                                 }
                                 tu0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                ov7.f(tu0Var2.a).k(229, Long.valueOf(j2));
+                                rv7.f(tu0Var2.a).k(229, Long.valueOf(j2));
                                 return;
                         }
                     }
@@ -75,7 +75,7 @@ public final class ku0 implements RequestDelegate {
                                     hashMap.put(Long.valueOf(j22), null);
                                 }
                                 tu0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                ov7.f(tu0Var22.a).k(229, Long.valueOf(j22));
+                                rv7.f(tu0Var22.a).k(229, Long.valueOf(j22));
                                 return;
                             default:
                                 boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
@@ -86,7 +86,7 @@ public final class ku0 implements RequestDelegate {
                                     hashMap2.put(Long.valueOf(j22), null);
                                 }
                                 tu0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                ov7.f(tu0Var22.a).k(229, Long.valueOf(j22));
+                                rv7.f(tu0Var22.a).k(229, Long.valueOf(j22));
                                 return;
                         }
                     }

@@ -1,43 +1,44 @@
 package defpackage;
 public final class dx8 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+    public static final cx8 Companion = new Object();
+    public final int a;
+    public final String b;
 
-    public dx8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public dx8(int i, int i2, String str) {
+        if (3 == (i & 3)) {
+            this.a = i2;
+            this.b = str;
+            return;
+        }
+        f7f.a(i, 3, bx8.a.d());
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof dx8) {
-                dx8 dx8Var = (dx8) obj;
-                if (!this.a.equals(dx8Var.a) || this.b != dx8Var.b || this.c != dx8Var.c || this.d != dx8Var.d) {
-                    return false;
-                }
-                return true;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof dx8)) {
             return false;
         }
-        return true;
+        dx8 dx8Var = (dx8) obj;
+        if (this.a == dx8Var.a && dy5.a(this.b, dx8Var.b)) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int i;
-        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode + i;
+        return this.b.hashCode() + (this.a * 31);
     }
 
     public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public dx8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

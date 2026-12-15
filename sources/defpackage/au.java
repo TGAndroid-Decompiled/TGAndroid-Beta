@@ -26,9 +26,9 @@ public final class au implements Runnable {
     public final int c;
     public final Object d;
 
-    public au(j94 j94Var, SurfaceTexture surfaceTexture, int i, int i2) {
+    public au(l94 l94Var, SurfaceTexture surfaceTexture, int i, int i2) {
         this.a = (byte) 8;
-        this.d = j94Var;
+        this.d = l94Var;
         this.b = i;
         this.c = i2;
     }
@@ -36,7 +36,7 @@ public final class au implements Runnable {
     @Override
     public final void run() {
         int i;
-        mpc mpcVar;
+        tpc tpcVar;
         byte b = this.a;
         int i2 = 2;
         int i3 = 0;
@@ -53,7 +53,7 @@ public final class au implements Runnable {
                 return;
             case 1:
                 Bundle bundle = new Bundle();
-                bundle.putLong("user_id", wkc.h(i5).e());
+                bundle.putLong("user_id", dlc.h(i5).e());
                 bundle.putInt("message_id", i4);
                 ((e) obj).presentFragment(new gw1(bundle));
                 return;
@@ -63,7 +63,7 @@ public final class au implements Runnable {
             case 3:
                 re2 re2Var = (re2) obj;
                 if (i5 != 0) {
-                    SharedPreferences sharedPreferences = ij7.s1(i4).Z3;
+                    SharedPreferences sharedPreferences = lj7.s1(i4).Z3;
                     sharedPreferences.edit().putInt("last_selected_mute_until_time", i5).putInt("last_selected_mute_until_time2", sharedPreferences.getInt("last_selected_mute_until_time", 0)).apply();
                 }
                 re2Var.t(i5);
@@ -71,7 +71,7 @@ public final class au implements Runnable {
             case 4:
                 ke2 ke2Var = (ke2) obj;
                 if (i5 != 0) {
-                    SharedPreferences sharedPreferences2 = ij7.s1(i4).Z3;
+                    SharedPreferences sharedPreferences2 = lj7.s1(i4).Z3;
                     sharedPreferences2.edit().putInt("last_selected_mute_until_time", i5).putInt("last_selected_mute_until_time2", sharedPreferences2.getInt("last_selected_mute_until_time", 0)).apply();
                 }
                 ke2Var.a(Integer.valueOf(i5));
@@ -82,15 +82,15 @@ public final class au implements Runnable {
             case 6:
                 jo3 jo3Var = (jo3) obj;
                 try {
-                    SQLiteCursor queryFinalized = wl7.a0(i5).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
+                    SQLiteCursor queryFinalized = zl7.a0(i5).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
                     ArrayList arrayList = new ArrayList();
                     ArrayList arrayList2 = new ArrayList();
                     ArrayList arrayList3 = new ArrayList();
                     ArrayList arrayList4 = new ArrayList();
-                    ro6 ro6Var = new ro6();
+                    to6 to6Var = new to6();
                     while (queryFinalized.next()) {
                         long longValue = queryFinalized.longValue(0);
-                        if (ri3.B(longValue)) {
+                        if (si3.B(longValue)) {
                             if (i4 == 0 || i4 == 3) {
                                 int i6 = (int) (4294967295L & longValue);
                                 if (!arrayList3.contains(Integer.valueOf(i6))) {
@@ -100,11 +100,11 @@ public final class au implements Runnable {
                                     obj2.c = longValue;
                                     obj2.b = queryFinalized.intValue(1);
                                     arrayList4.add(obj2);
-                                    ro6Var.k(obj2.c, obj2);
+                                    to6Var.k(obj2.c, obj2);
                                 }
                             }
                             i = i2;
-                        } else if (ri3.D(longValue)) {
+                        } else if (si3.D(longValue)) {
                             if (i4 != i2 && !arrayList.contains(Long.valueOf(longValue))) {
                                 arrayList.add(Long.valueOf(longValue));
                                 i = i2;
@@ -112,7 +112,7 @@ public final class au implements Runnable {
                                 obj22.c = longValue;
                                 obj22.b = queryFinalized.intValue(1);
                                 arrayList4.add(obj22);
-                                ro6Var.k(obj22.c, obj22);
+                                to6Var.k(obj22.c, obj22);
                             }
                             i = i2;
                         } else {
@@ -124,7 +124,7 @@ public final class au implements Runnable {
                                 obj222.c = longValue;
                                 obj222.b = queryFinalized.intValue(1);
                                 arrayList4.add(obj222);
-                                ro6Var.k(obj222.c, obj222);
+                                to6Var.k(obj222.c, obj222);
                             }
                         }
                         i2 = i;
@@ -133,9 +133,9 @@ public final class au implements Runnable {
                     ArrayList arrayList5 = new ArrayList();
                     if (!arrayList3.isEmpty()) {
                         ArrayList arrayList6 = new ArrayList();
-                        wl7.a0(i5).V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
+                        zl7.a0(i5).V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
                         for (int i7 = 0; i7 < arrayList6.size(); i7++) {
-                            ko3 ko3Var = (ko3) ro6Var.f(ri3.E(((TLRPC.EncryptedChat) arrayList6.get(i7)).id));
+                            ko3 ko3Var = (ko3) to6Var.f(si3.E(((TLRPC.EncryptedChat) arrayList6.get(i7)).id));
                             if (ko3Var != null) {
                                 ko3Var.a = (TLObject) arrayList6.get(i7);
                             }
@@ -143,18 +143,18 @@ public final class au implements Runnable {
                     }
                     if (!arrayList2.isEmpty()) {
                         ArrayList arrayList7 = new ArrayList();
-                        wl7.a0(i5).R(TextUtils.join(",", arrayList2), arrayList7);
+                        zl7.a0(i5).R(TextUtils.join(",", arrayList2), arrayList7);
                         for (int i8 = 0; i8 < arrayList7.size(); i8++) {
                             TLRPC.Chat chat = (TLRPC.Chat) arrayList7.get(i8);
                             long j2 = -chat.id;
                             if (chat.migrated_to != null) {
-                                ko3 ko3Var2 = (ko3) ro6Var.f(j2);
-                                ro6Var.l(j2);
+                                ko3 ko3Var2 = (ko3) to6Var.f(j2);
+                                to6Var.l(j2);
                                 if (ko3Var2 != null) {
                                     arrayList4.remove(ko3Var2);
                                 }
                             } else {
-                                ko3 ko3Var3 = (ko3) ro6Var.f(j2);
+                                ko3 ko3Var3 = (ko3) to6Var.f(j2);
                                 if (ko3Var3 != null) {
                                     ko3Var3.a = chat;
                                 }
@@ -162,10 +162,10 @@ public final class au implements Runnable {
                         }
                     }
                     if (!arrayList.isEmpty()) {
-                        wl7.a0(i5).m0(arrayList, arrayList5, false);
+                        zl7.a0(i5).m0(arrayList, arrayList5, false);
                         while (i3 < arrayList5.size()) {
                             TLRPC.User user = (TLRPC.User) arrayList5.get(i3);
-                            ko3 ko3Var4 = (ko3) ro6Var.f(user.id);
+                            ko3 ko3Var4 = (ko3) to6Var.f(user.id);
                             if (ko3Var4 != null) {
                                 ko3Var4.a = user;
                             }
@@ -173,50 +173,50 @@ public final class au implements Runnable {
                         }
                     }
                     Collections.sort(arrayList4, new v23((byte) 13));
-                    bm.f3(new g33(jo3Var, arrayList4, ro6Var, (byte) 6));
+                    bm.f3(new g33(jo3Var, arrayList4, to6Var, (byte) 6));
                     return;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 7:
-                o94 o94Var = (o94) obj;
-                o94Var.m.e(24, new vm0(i5, i4, (byte) 2));
-                o94Var.m1(2, 14, new fwa(i5, i4));
+                q94 q94Var = (q94) obj;
+                q94Var.m.e(24, new vm0(i5, i4, (byte) 2));
+                q94Var.m1(2, 14, new iwa(i5, i4));
                 return;
             case 8:
-                ((j94) obj).a.f1(i5, i4);
+                ((l94) obj).a.f1(i5, i4);
                 return;
             case 9:
-                ug6 ug6Var = (ug6) obj;
-                if (ug6Var.d != i5 || ug6Var.e != i4) {
-                    ug6Var.d = i5;
-                    ug6Var.e = i4;
-                    ug6Var.requestLayout();
-                    ((og6) ug6Var.a.b).n = 0L;
+                wg6 wg6Var = (wg6) obj;
+                if (wg6Var.d != i5 || wg6Var.e != i4) {
+                    wg6Var.d = i5;
+                    wg6Var.e = i4;
+                    wg6Var.requestLayout();
+                    ((qg6) wg6Var.a.b).n = 0L;
                     return;
                 }
                 return;
             case 10:
                 MediaController mediaController = (MediaController) ((qd) obj).c;
-                if (i5 == mediaController.l0 && i4 == 4 && (mpcVar = mediaController.k0) != null) {
+                if (i5 == mediaController.l0 && i4 == 4 && (tpcVar = mediaController.k0) != null) {
                     try {
-                        mpcVar.l0();
+                        tpcVar.l0();
                         mediaController.k0 = null;
                         return;
                     } catch (Exception e2) {
-                        zf4.g(e2, true);
+                        bg4.g(e2, true);
                         return;
                     }
                 }
                 return;
             case 11:
-                ((my6) obj).Z[i5] = i4;
+                ((py6) obj).Z[i5] = i4;
                 return;
             case 12:
-                sb7 sb7Var = (sb7) ((cv) obj).h3;
-                View b2 = sb7Var.b();
-                cv cvVar = sb7Var.f;
+                wb7 wb7Var = (wb7) ((cv) obj).h3;
+                View b2 = wb7Var.b();
+                cv cvVar = wb7Var.f;
                 if (b2 != null) {
                     int top = b2.getTop() + i5;
                     int top2 = b2.getTop() + i4;
@@ -245,15 +245,15 @@ public final class au implements Runnable {
                 SurfaceViewRenderer.a((SurfaceViewRenderer) obj, i5, i4);
                 return;
             case 16:
-                ywb ywbVar = (ywb) obj;
-                ywbVar.J = null;
-                ywbVar.e = i5;
-                ywbVar.f = i4;
-                ywbVar.g();
-                ywbVar.requestLayout();
+                fxb fxbVar = (fxb) obj;
+                fxbVar.J = null;
+                fxbVar.e = i5;
+                fxbVar.f = i4;
+                fxbVar.g();
+                fxbVar.requestLayout();
                 return;
             case 17:
-                VoIPGroupNotification.decline((Context) obj, i5, i4);
+                VoIPGroupNotification.d((Context) obj, i5, i4);
                 return;
             default:
                 ((VoIPService) obj).lambda$initiateActualEncryptedCall$83(i5, i4);

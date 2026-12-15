@@ -1,41 +1,22 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class zrf extends hod implements Set {
-    public transient lmf f;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class zrf extends AbstractOwnableSynchronizer implements Runnable {
+    public final ogc a;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public zrf(ogc ogcVar) {
+        this.a = ogcVar;
+    }
+
+    public static void a(zrf zrfVar, Thread thread) {
+        zrfVar.setExclusiveOwnerThread(thread);
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    public final void run() {
     }
 }

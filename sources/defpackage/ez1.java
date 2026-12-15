@@ -22,11 +22,11 @@ public final class ez1 implements TextWatcher {
 
     @Override
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        xp3 xp3Var;
+        zp3 zp3Var;
         if (!this.d) {
             ChatActivityEnterView chatActivityEnterView = this.f;
             if (chatActivityEnterView.u3) {
-                if (chatActivityEnterView.l1 && (xp3Var = chatActivityEnterView.j1) != null && xp3Var.r()) {
+                if (chatActivityEnterView.l1 && (zp3Var = chatActivityEnterView.j1) != null && zp3Var.r()) {
                     return;
                 }
                 this.c = charSequence.toString();
@@ -48,7 +48,7 @@ public final class ez1 implements TextWatcher {
             ChatActivityEnterView chatActivityEnterView = this.f;
             tz1 tz1Var = chatActivityEnterView.V0;
             if (tz1Var == null) {
-                currentPage = ij7.d1().getInt("selected_page", 0);
+                currentPage = lj7.d1().getInt("selected_page", 0);
             } else {
                 currentPage = tz1Var.getCurrentPage();
             }

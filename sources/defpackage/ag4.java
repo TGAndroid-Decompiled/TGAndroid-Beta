@@ -1,6 +1,3 @@
 package defpackage;
-public interface ag4 {
-    void a();
-
-    String b();
+public final class ag4 extends Exception {
 }

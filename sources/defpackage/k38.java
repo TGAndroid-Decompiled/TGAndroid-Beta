@@ -3,154 +3,334 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class k38 extends View {
-    public long E;
-    public float F;
-    public final int[] G;
-    public final float H;
-    public final j38 a;
-    public final RectF b;
-    private final Path c;
-    public final r9b d;
-    public final gn e;
-    public final gn f;
-    public final io h;
-    public final Paint n;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+public final class k38 extends HorizontalScrollView implements vxb {
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public final yxb I;
+    public int J;
+    public final gn K;
+    public final gn L;
+    public final LinearLayout.LayoutParams a;
+    public final iw b;
+    public lsc c;
+    public final LinearLayout d;
+    public nsc e;
+    public int f;
+    public int h;
+    public float n;
     public final Paint r;
-    public final Drawable s;
-    public final nnb w;
-    public int x;
-    public boolean y;
+    public int s;
+    public int w;
+    public boolean x;
+    public int y;
 
-    public k38(Context context, j38 j38Var, km0 km0Var) {
+    public k38(Context context, yxb yxbVar) {
         super(context);
-        this.b = new RectF();
-        this.c = new Path();
+        this.b = new iw(this, (byte) 2);
+        this.h = 0;
+        this.n = 0.0f;
+        this.s = -10066330;
+        this.w = 436207616;
+        this.x = false;
+        this.y = bm.M(52.0f);
+        this.E = bm.M(8.0f);
+        this.F = bm.M(2.0f);
+        this.G = bm.M(12.0f);
+        this.H = bm.M(24.0f);
+        this.J = 0;
         f73 f73Var = f73.h;
-        this.e = new gn(320L, this, f73Var);
-        this.f = new gn(320L, this, f73Var);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.G = new int[2];
-        this.H = 1.0f;
-        this.a = j38Var;
-        h9f.a(this);
-        this.s = context.getResources().getDrawable(2131232782).mutate();
-        nnb nnbVar = new nnb();
-        this.w = nnbVar;
-        nnbVar.a = km0Var;
-        nnbVar.a();
-        io ioVar = new io(false, true, true);
-        this.h = ioVar;
-        ioVar.u(-9866632);
-        ioVar.w(bm.M(9.0f));
-        ioVar.setCallback(this);
-        ioVar.x(bm.q1("fonts/num.otf"));
-        ioVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        ip2 ip2Var = new ip2(2131232782, 0);
-        ip2Var.I = 1.8f;
-        ip2Var.J = 1.8f;
-        setCount(0);
-        this.d = new r9b(1, 50);
+        this.K = new gn(350L, this, f73Var);
+        this.L = new gn(350L, this, f73Var);
+        this.I = yxbVar;
+        setFillViewport(true);
+        setWillNotDraw(false);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.d = linearLayout;
+        linearLayout.setOrientation(0);
+        linearLayout.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        addView(linearLayout);
+        Paint paint = new Paint();
+        this.r = paint;
+        paint.setAntiAlias(true);
+        paint.setStyle(Paint.Style.FILL);
+        this.a = new LinearLayout.LayoutParams(-2, -1);
+    }
+
+    public final void a(int i, CharSequence charSequence) {
+        j38 j38Var = new j38(this, getContext(), i);
+        boolean z = true;
+        j38Var.setTextSize(1, 14.0f);
+        j38Var.setTypeface(bm.o());
+        j38Var.setTextColor(b(0.6f));
+        j38Var.setFocusable(true);
+        j38Var.setGravity(17);
+        j38Var.setText(charSequence);
+        r9f.b(j38Var, 0.025f, 1.2f);
+        j38Var.setOnClickListener(new w0(this, i, (byte) 15));
+        j38Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        this.d.addView(j38Var, h3f.k(10.0f, 0.0f, 10.0f, 0.0f, -2, -2));
+        if (i != this.h) {
+            z = false;
+        }
+        j38Var.setSelected(z);
+    }
+
+    public final int b(float f) {
+        return hp2.o(cyb.u0(cyb.Fl, this.I), (int) (f * 255.0f));
+    }
+
+    public final void c() {
+        this.d.removeAllViews();
+        this.f = this.e.getAdapter().b();
+        for (int i = 0; i < this.f; i++) {
+            boolean z = this.e.getAdapter() instanceof i44;
+            nsc nscVar = this.e;
+            if (z) {
+                ((i44) nscVar.getAdapter()).getClass();
+                a(i, this.e.getAdapter().d(i));
+            } else {
+                a(i, nscVar.getAdapter().d(i));
+            }
+        }
+        e();
+        getViewTreeObserver().addOnGlobalLayoutListener(new uq(this, (byte) 5));
+    }
+
+    public final void d(int i, int i2) {
+        View childAt;
+        if (this.f != 0 && (childAt = this.d.getChildAt(i)) != null) {
+            int left = childAt.getLeft() + i2;
+            if (i > 0 || i2 > 0) {
+                left -= this.y;
+            }
+            if (left != this.J) {
+                this.J = left;
+                scrollTo(left, 0);
+            }
+        }
+    }
+
+    public final void e() {
+        float f;
+        for (int i = 0; i < this.f; i++) {
+            View childAt = this.d.getChildAt(i);
+            childAt.setLayoutParams(this.a);
+            if (this.x) {
+                childAt.setPadding(0, 0, 0, 0);
+                childAt.setLayoutParams(new LinearLayout.LayoutParams(-1, -1, 1.0f));
+            } else if (this.e.getAdapter() instanceof i44) {
+                ((i44) this.e.getAdapter()).getClass();
+                if (i == 1) {
+                    f = 12.0f;
+                } else {
+                    f = 18.0f;
+                }
+                int M = bm.M(f);
+                childAt.setPadding(M, 0, M, 0);
+            } else {
+                int i2 = this.H;
+                childAt.setPadding(i2, 0, i2, 0);
+            }
+        }
+    }
+
+    public int getDividerPadding() {
+        return this.G;
+    }
+
+    public int getIndicatorColor() {
+        return this.s;
+    }
+
+    public int getIndicatorHeight() {
+        return this.E;
+    }
+
+    public int getScrollOffset() {
+        return this.y;
+    }
+
+    public boolean getShouldExpand() {
+        return this.x;
+    }
+
+    public int getTabPaddingLeftRight() {
+        return this.H;
+    }
+
+    public int getUnderlineColor() {
+        return this.w;
+    }
+
+    public int getUnderlineHeight() {
+        return this.F;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        float M = bm.M(38.0f);
-        float d = this.e.d(this.y);
-        if (this.x > 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void onDraw(Canvas canvas) {
+        float e;
+        float e2;
+        int i;
+        if (!isInEditMode() && this.f != 0) {
+            int height = getHeight();
+            int i2 = this.F;
+            LinearLayout linearLayout = this.d;
+            Paint paint = this.r;
+            if (i2 != 0) {
+                paint.setColor(this.w);
+                RectF rectF = bm.P;
+                rectF.set(0.0f, height - this.F, linearLayout.getWidth(), height);
+                float f = this.F / 2.0f;
+                canvas.drawRoundRect(rectF, f, f, paint);
+            }
+            View childAt = linearLayout.getChildAt(this.h);
+            if (childAt != null) {
+                float paddingLeft = childAt.getPaddingLeft() + childAt.getLeft();
+                float right = childAt.getRight() - childAt.getPaddingRight();
+                int i3 = (this.n > 0.0f ? 1 : (this.n == 0.0f ? 0 : -1));
+                gn gnVar = this.L;
+                gn gnVar2 = this.K;
+                if (i3 > 0 && (i = this.h) < this.f - 1) {
+                    View childAt2 = linearLayout.getChildAt(i + 1);
+                    float paddingLeft2 = childAt2.getPaddingLeft() + childAt2.getLeft();
+                    float f2 = this.n;
+                    float f3 = 1.0f - f2;
+                    e = (paddingLeft * f3) + (paddingLeft2 * f2);
+                    e2 = (f3 * right) + (f2 * (childAt2.getRight() - childAt2.getPaddingRight()));
+                    gnVar2.e(true, e);
+                    gnVar.e(true, e2);
+                    if (childAt instanceof j38) {
+                        j38 j38Var = (j38) childAt;
+                        j38Var.setTextColor(j38Var.a.b(bm.U1(0.6f, 0.8f, 1.0f - this.n)));
+                    }
+                    if (childAt2 instanceof j38) {
+                        j38 j38Var2 = (j38) childAt2;
+                        j38Var2.setTextColor(j38Var2.a.b(bm.U1(0.6f, 0.8f, this.n)));
+                    }
+                } else {
+                    e = gnVar2.e(false, paddingLeft);
+                    e2 = gnVar.e(false, right);
+                }
+                if (this.E != 0) {
+                    paint.setColor(this.s);
+                    RectF rectF2 = bm.P;
+                    rectF2.set(e - bm.M(11.0f), getPaddingTop(), e2 + bm.M(11.0f), height - getPaddingBottom());
+                    rectF2.offset(getPaddingLeft(), 0.0f);
+                    canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint);
+                }
+            }
+            super.onDraw(canvas);
+            return;
         }
-        float d2 = this.f.d(z);
-        RectF rectF = this.b;
-        rectF.set((getWidth() - M) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + M) / 2.0f, (getHeight() + M) / 2.0f);
-        int f = hp2.f(d, -14670806, -548067);
-        Paint paint = this.n;
-        paint.setColor(f);
-        nnb nnbVar = this.w;
-        nnbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        nnbVar.g.setColor(f);
-        nnbVar.invalidateSelf();
-        nnbVar.draw(canvas);
-        int M2 = bm.M(20.0f);
-        Drawable drawable = this.s;
-        drawable.setBounds((getWidth() - M2) / 2, (getHeight() - M2) / 2, (getWidth() + M2) / 2, (getHeight() + M2) / 2);
-        drawable.draw(canvas);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        float U1 = bm.U1(5.0f, 15.0f, d);
-        r9b r9bVar = this.d;
-        r9bVar.h = U1;
-        r9bVar.g(rectF);
-        r9bVar.d();
-        r9bVar.b(canvas, -1, bm.U1(0.5f, 1.0f, d));
-        invalidate();
-        canvas.restore();
-        if (d2 > 0.0f) {
-            io ioVar = this.h;
-            float max = Math.max(bm.M(12.0f), ioVar.c() + bm.M(6.0f));
-            float i = ioVar.i() * this.H * d2;
-            canvas.save();
-            RectF rectF2 = bm.P;
-            rectF2.set(getWidth() - max, 0.0f, getWidth(), bm.M(13.0f));
-            canvas.scale(i, i, rectF2.centerX(), rectF2.centerY());
-            rectF2.inset(-bm.M(2.0f), -bm.M(2.0f));
-            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, this.r);
-            rectF2.set(getWidth() - max, 0.0f, getWidth(), bm.M(13.0f));
-            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint);
-            canvas.translate(((max - ioVar.c()) / 2.0f) + rectF2.left, bm.M(6.33f));
-            ioVar.u(hp2.f(d, -9866632, -1));
-            ioVar.draw(canvas);
-            canvas.restore();
-        }
+        super.onDraw(canvas);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        this.a.c(this);
-    }
-
-    public void setCount(int i) {
-        this.x = i;
-        io ioVar = this.h;
-        if (i > 50000) {
-            ioVar.t(bm.p0(i, 0), true, true);
-        } else {
-            ioVar.t(fi6.E(i, ','), true, true);
+        if (this.x && View.MeasureSpec.getMode(i) != 0) {
+            this.d.measure(getMeasuredWidth() | 1073741824, i2);
         }
-        invalidate();
-        requestLayout();
-    }
-
-    public void setFilled(boolean z) {
-        if (this.y == z) {
-            return;
-        }
-        this.y = z;
-        invalidate();
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.h != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        if (!this.x) {
+            post(new i38(this, (byte) 0));
         }
-        return true;
+    }
+
+    public void setDividerPadding(int i) {
+        this.G = i;
+        invalidate();
+    }
+
+    public void setIndicatorColor(int i) {
+        this.s = i;
+        invalidate();
+    }
+
+    public void setIndicatorColorResource(int i) {
+        this.s = getResources().getColor(i);
+        invalidate();
+    }
+
+    public void setIndicatorHeight(int i) {
+        this.E = i;
+        invalidate();
+    }
+
+    public void setOnPageChangeListener(lsc lscVar) {
+        this.c = lscVar;
+    }
+
+    public void setScrollOffset(int i) {
+        this.y = i;
+        invalidate();
+    }
+
+    public void setShouldExpand(boolean z) {
+        this.x = z;
+        this.d.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        e();
+        requestLayout();
+    }
+
+    public void setTabPaddingLeftRight(int i) {
+        this.H = i;
+        e();
+    }
+
+    public void setUnderlineColor(int i) {
+        this.w = i;
+        invalidate();
+    }
+
+    public void setUnderlineColorResource(int i) {
+        this.w = getResources().getColor(i);
+        invalidate();
+    }
+
+    public void setUnderlineHeight(int i) {
+        this.F = i;
+        invalidate();
+    }
+
+    public void setViewPager(nsc nscVar) {
+        this.e = nscVar;
+        if (nscVar.getAdapter() != null) {
+            nscVar.setOnPageChangeListener(this.b);
+            c();
+            return;
+        }
+        prb.b("ViewPager does not have adapter instance.");
+    }
+
+    @Override
+    public final void updateColors() {
+        LinearLayout linearLayout = this.d;
+        if (linearLayout != null) {
+            for (int i = 0; i < linearLayout.getChildCount(); i++) {
+                try {
+                    View childAt = linearLayout.getChildAt(i);
+                    childAt.setSelected(childAt.isSelected());
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    return;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

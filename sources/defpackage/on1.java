@@ -34,7 +34,7 @@ public final class on1 implements Runnable {
             case 1:
                 ArrayList arrayList = gw1Var.M6;
                 for (int i = 0; i < arrayList.size(); i++) {
-                    TLRPC.Message message = ((xa7) arrayList.get(i)).k;
+                    TLRPC.Message message = ((ab7) arrayList.get(i)).k;
                     if (message.mentioned && !message.media_unread) {
                         message.media_unread = false;
                     }
@@ -52,7 +52,7 @@ public final class on1 implements Runnable {
             case 2:
                 ArrayList arrayList2 = gw1Var.M6;
                 for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    ((xa7) arrayList2.get(i2)).l5();
+                    ((ab7) arrayList2.get(i2)).l5();
                 }
                 gw1Var.A1 = 0;
                 gw1Var.kd(true);
@@ -66,7 +66,7 @@ public final class on1 implements Runnable {
             case 3:
                 ArrayList arrayList3 = gw1Var.M6;
                 for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    TLRPC.Message message2 = ((xa7) arrayList3.get(i3)).k;
+                    TLRPC.Message message2 = ((ab7) arrayList3.get(i3)).k;
                     if (message2 != null) {
                         TLRPC.MessageMedia messageMedia = message2.media;
                         if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
@@ -133,20 +133,20 @@ public final class on1 implements Runnable {
                 return;
             case 12:
                 if (gw1Var.getParentActivity() != null && gw1Var.fragmentView != null && (ws1Var = gw1Var.a0) != null && (sendButton = ws1Var.getSendButton()) != null && gw1Var.a0.getEditField() != null && gw1Var.a0.getEditField().getText().length() >= 5) {
-                    boolean z3 = doa.a;
-                    SharedPreferences.Editor edit = ij7.e1().edit();
-                    doa.K = System.currentTimeMillis();
-                    int i5 = doa.J + 1;
-                    doa.J = i5;
+                    boolean z3 = goa.a;
+                    SharedPreferences.Editor edit = lj7.e1().edit();
+                    goa.K = System.currentTimeMillis();
+                    int i5 = goa.J + 1;
+                    goa.J = i5;
                     edit.putInt("scheduledOrNoSoundHintShows", i5);
-                    edit.putLong("scheduledOrNoSoundHintSeenAt", doa.K);
+                    edit.putLong("scheduledOrNoSoundHintSeenAt", goa.K);
                     edit.apply();
                     if (gw1Var.v2 == null) {
-                        sm5 w4 = gw1Var.w4(280.0f, 3, -1, true);
+                        um5 w4 = gw1Var.w4(280.0f, 3, -1, true);
                         gw1Var.v2 = w4;
                         w4.v0 = 0.0f;
                         w4.w0 = bm.M(56.0f) / 2.0f;
-                        gw1Var.v2.u(fi6.M0(2131745487, null));
+                        gw1Var.v2.u(hi6.M0(2131745487, null));
                     }
                     gw1Var.v2.y(sendButton, true);
                     gw1Var.w2 = true;
@@ -164,19 +164,19 @@ public final class on1 implements Runnable {
                 return;
             case 15:
                 if (gw1Var.getParentActivity() != null && gw1Var.fragmentView != null && gw1Var.a0 != null && gw1Var.hb == null && gw1Var.getMessagesController().M1(gw1Var.a()) <= 0 && (sendButton2 = gw1Var.a0.getSendButton()) != null && gw1Var.a0.getEditField() != null && gw1Var.a0.getEditField().getText().length() != 0) {
-                    boolean z4 = doa.a;
-                    SharedPreferences.Editor edit2 = ij7.e1().edit();
-                    doa.M = System.currentTimeMillis();
-                    int i6 = doa.L + 1;
-                    doa.L = i6;
+                    boolean z4 = goa.a;
+                    SharedPreferences.Editor edit2 = lj7.e1().edit();
+                    goa.M = System.currentTimeMillis();
+                    int i6 = goa.L + 1;
+                    goa.L = i6;
                     edit2.putInt("scheduledHintShows", i6);
-                    edit2.putLong("scheduledHintSeenAt", doa.M);
+                    edit2.putLong("scheduledHintSeenAt", goa.M);
                     edit2.apply();
                     if (gw1Var.x2 == null) {
-                        sm5 w42 = gw1Var.w4(280.0f, 3, -1, true);
+                        um5 w42 = gw1Var.w4(280.0f, 3, -1, true);
                         gw1Var.x2 = w42;
                         w42.v0 = 0.0f;
-                        w42.u(fi6.M0(2131745489, null));
+                        w42.u(hi6.M0(2131745489, null));
                     }
                     gw1Var.x2.y(sendButton2, true);
                     gw1Var.y2 = true;
@@ -187,7 +187,7 @@ public final class on1 implements Runnable {
                 gw1Var.I7 = null;
                 r rVar = gw1Var.q3;
                 if (rVar != null) {
-                    gx5 cameraContainer = rVar.getCameraContainer();
+                    ix5 cameraContainer = rVar.getCameraContainer();
                     AnimatorSet animatorSet = new AnimatorSet();
                     ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cameraContainer, View.SCALE_X, 0.5f);
                     ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(cameraContainer, View.SCALE_Y, 0.5f);
@@ -220,7 +220,7 @@ public final class on1 implements Runnable {
                             yd2 yd2Var2 = (yd2) childAt2;
                             if (yd2Var2.getCurrentMessagesGroup() != null) {
                                 for (int i10 = 0; i10 < yd2Var2.getCurrentMessagesGroup().d.size(); i10++) {
-                                    int f1 = ((xa7) yd2Var2.getCurrentMessagesGroup().d.get(i10)).f1();
+                                    int f1 = ((ab7) yd2Var2.getCurrentMessagesGroup().d.get(i10)).f1();
                                     i7 = Math.min(i7, f1);
                                     i8 = Math.max(i8, f1);
                                 }
@@ -234,41 +234,41 @@ public final class on1 implements Runnable {
                     if (i7 <= i8) {
                         ArrayList arrayList5 = new ArrayList();
                         for (int i11 = 0; i11 < arrayList4.size(); i11++) {
-                            xa7 xa7Var = (xa7) arrayList4.get(i11);
-                            sa7 sa7Var = (sa7) gw1Var.P6.f(xa7Var.d1());
-                            if (sa7Var != null) {
-                                ArrayList arrayList6 = sa7Var.d;
-                                if (!arrayList5.contains(Long.valueOf(sa7Var.a))) {
+                            ab7 ab7Var = (ab7) arrayList4.get(i11);
+                            va7 va7Var = (va7) gw1Var.P6.f(ab7Var.d1());
+                            if (va7Var != null) {
+                                ArrayList arrayList6 = va7Var.d;
+                                if (!arrayList5.contains(Long.valueOf(va7Var.a))) {
                                     for (int i12 = 0; i12 < arrayList6.size(); i12++) {
-                                        xa7 xa7Var2 = (xa7) arrayList6.get(i12);
-                                        if (xa7Var2 != null) {
-                                            int f13 = xa7Var2.f1();
-                                            afc afcVar = gw1Var.getMessagesController().l4;
+                                        ab7 ab7Var2 = (ab7) arrayList6.get(i12);
+                                        if (ab7Var2 != null) {
+                                            int f13 = ab7Var2.f1();
+                                            hfc hfcVar = gw1Var.getMessagesController().l4;
                                             if (f13 >= i7 - 7 && f13 <= i8 + 7) {
                                                 z2 = true;
                                             } else {
                                                 z2 = false;
                                             }
-                                            afcVar.h(xa7Var2, z2, false);
+                                            hfcVar.h(ab7Var2, z2, false);
                                         }
                                     }
-                                    arrayList5.add(Long.valueOf(sa7Var.a));
+                                    arrayList5.add(Long.valueOf(va7Var.a));
                                 }
                             } else {
-                                int f14 = xa7Var.f1();
-                                afc afcVar2 = gw1Var.getMessagesController().l4;
+                                int f14 = ab7Var.f1();
+                                hfc hfcVar2 = gw1Var.getMessagesController().l4;
                                 if (f14 >= i7 - 7 && f14 <= i8 + 7) {
                                     z = true;
                                 } else {
                                     z = false;
                                 }
-                                afcVar2.h(xa7Var, z, false);
+                                hfcVar2.h(ab7Var, z, false);
                             }
                         }
                     }
                 }
                 if (gw1Var.Z4 > 0 && gw1Var.X4 != null) {
-                    gw1Var.getMessagesController().l4.h((xa7) gw1Var.X4.get(Integer.valueOf(gw1Var.Z4)), true, false);
+                    gw1Var.getMessagesController().l4.h((ab7) gw1Var.X4.get(Integer.valueOf(gw1Var.Z4)), true, false);
                 }
                 gw1Var.Fd();
                 return;

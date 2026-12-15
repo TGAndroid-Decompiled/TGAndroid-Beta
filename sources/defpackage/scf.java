@@ -1,37 +1,17 @@
 package defpackage;
+public final class scf implements fz7 {
+    public static final scf a = new Object();
 
-import java.util.Map;
-public abstract class scf {
-    public static sgc a(sgc sgcVar, String[] strArr, Map map) {
-        int i = 0;
-        if (sgcVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (sgc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                sgc sgcVar2 = new sgc();
-                int length = strArr.length;
-                while (i < length) {
-                    sgcVar2.a((sgc) map.get(strArr[i]));
-                    i++;
-                }
-                return sgcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                sgcVar.a((sgc) map.get(strArr[0]));
-                return sgcVar;
-            } else if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    sgcVar.a((sgc) map.get(strArr[i]));
-                    i++;
-                }
-            }
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
         }
-        return sgcVar;
+        throw new ClassCastException();
     }
 }

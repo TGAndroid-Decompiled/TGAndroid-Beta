@@ -1,549 +1,322 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Handler;
-import android.os.Parcel;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.util.Log;
+import android.util.LongSparseArray;
 import android.util.SparseArray;
-import android.view.WindowInsetsAnimation;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.Objects;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.ReferenceQueue;
-import java.util.Collections;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-public final class jgc implements e7a, yq3, OnCompleteListener, oi9, qnd, pod {
-    public final byte a;
-    public Object b;
-    public Object c;
+import org.telegram.tgnet.TLRPC;
+public final class jgc extends cg9 {
+    public final Context c;
+    public boolean r;
+    public boolean s;
+    public int x;
+    public final kgc y;
+    public final SparseArray d = new SparseArray();
+    public final ArrayList e = new ArrayList();
+    public final SparseArray f = new SparseArray();
+    public final HashMap h = new HashMap();
+    public final ArrayList n = new ArrayList();
+    public int w = 5;
 
-    public jgc(byte b) {
-        this.a = b;
-        switch (b) {
-            case 5:
-                this.b = new Object();
-                return;
-            case 15:
-                this.b = new ConcurrentHashMap(16, 0.75f, 10);
-                this.c = new ReferenceQueue();
-                return;
-            default:
-                this.b = new iva(0);
-                this.c = new ro6();
-                return;
-        }
+    public jgc(kgc kgcVar, Context context) {
+        this.y = kgcVar;
+        this.c = context;
     }
 
-    public static String s(jgc jgcVar) {
-        List<String> list = (List) jgcVar.c;
-        StringBuilder sb = new StringBuilder("com.google.android.gms.cast.CATEGORY_CAST");
-        String str = (String) jgcVar.b;
-        if (str != null) {
-            String upperCase = str.toUpperCase(Locale.ROOT);
-            if (upperCase.matches("[A-F0-9]+")) {
-                sb.append("/");
-                sb.append(upperCase);
-            } else {
-                ei6.j("Invalid application ID: ".concat(str));
-                return null;
+    @Override
+    public final boolean D(eh9 eh9Var) {
+        if (eh9Var.f == 5) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void E(int r19, android.view.View r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jgc.E(int, android.view.View, boolean):void");
+    }
+
+    public final void F(org.telegram.tgnet.TLRPC.StickerSetCovered r9, android.widget.FrameLayout r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jgc.F(org.telegram.tgnet.TLRPC$StickerSetCovered, android.widget.FrameLayout):void");
+    }
+
+    public final void G() {
+        int i;
+        int i2;
+        kgc kgcVar = this.y;
+        int measuredWidth = kgcVar.getMeasuredWidth();
+        int i3 = 0;
+        if (measuredWidth != 0) {
+            int max = Math.max(5, measuredWidth / bm.M(72.0f));
+            this.w = max;
+            bgc bgcVar = kgcVar.r;
+            if (bgcVar.J != max) {
+                bgcVar.x1(max);
+                kgcVar.K = false;
             }
         }
-        if (list != null) {
-            if (!list.isEmpty()) {
-                if (str == null) {
-                    sb.append("/");
+        if (kgcVar.K) {
+            return;
+        }
+        SparseArray sparseArray = this.d;
+        sparseArray.clear();
+        SparseArray sparseArray2 = this.f;
+        sparseArray2.clear();
+        HashMap hashMap = this.h;
+        hashMap.clear();
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        this.x = 0;
+        py6 d0 = py6.d0(kgcVar.a);
+        ArrayList arrayList2 = new ArrayList(d0.t0[0]);
+        int size = arrayList2.size();
+        arrayList2.addAll(this.n);
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            int i6 = 1;
+            if (i4 >= arrayList2.size()) {
+                break;
+            }
+            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList2.get(i4);
+            if (!stickerSetCovered.covers.isEmpty() || stickerSetCovered.cover != null) {
+                if (i4 == size) {
+                    int i7 = this.x;
+                    this.x = i7 + 1;
+                    sparseArray.put(i7, -1);
                 }
-                sb.append("/");
-                boolean z = true;
-                for (String str2 : list) {
-                    ef1.b(str2);
-                    if (!z) {
-                        sb.append(",");
+                arrayList.add(stickerSetCovered);
+                sparseArray2.put(this.x, stickerSetCovered);
+                hashMap.put(stickerSetCovered, Integer.valueOf(this.x));
+                int i8 = this.x;
+                this.x = i8 + 1;
+                int i9 = i5 + 1;
+                sparseArray.put(i8, Integer.valueOf(i5));
+                if (!stickerSetCovered.covers.isEmpty()) {
+                    i6 = (int) Math.ceil(stickerSetCovered.covers.size() / this.w);
+                    for (int i10 = i3; i10 < stickerSetCovered.covers.size(); i10++) {
+                        sparseArray.put(this.x + i10, stickerSetCovered.covers.get(i10));
                     }
-                    if (!ef1.a.matcher(str2).matches()) {
-                        StringBuilder sb2 = new StringBuilder(str2.length());
-                        for (int i = 0; i < str2.length(); i++) {
-                            char charAt = str2.charAt(i);
-                            if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && ((charAt < '0' || charAt > '9') && charAt != '_' && charAt != '-' && charAt != '.' && charAt != ':'))) {
-                                sb2.append(String.format("%%%04x", Integer.valueOf(charAt)));
+                } else {
+                    sparseArray.put(this.x, stickerSetCovered.cover);
+                }
+                int i11 = 0;
+                while (true) {
+                    i = this.w * i6;
+                    i2 = this.x;
+                    if (i11 >= i) {
+                        break;
+                    }
+                    sparseArray2.put(i2 + i11, stickerSetCovered);
+                    i11++;
+                }
+                this.x = i + i2;
+                i5 = i9;
+            }
+            i4++;
+            i3 = 0;
+        }
+        if (this.x != 0) {
+            kgcVar.K = true;
+            kgcVar.L = d0.Z();
+        }
+        f();
+    }
+
+    @Override
+    public final int b() {
+        return this.x + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == this.x) {
+            return 3;
+        }
+        Object obj = this.d.get(i);
+        if (obj != null) {
+            if (obj instanceof TLRPC.Document) {
+                return 0;
+            }
+            if (obj.equals(-1)) {
+                return 4;
+            }
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(eh9 eh9Var, int i) {
+        int i2 = eh9Var.f;
+        View view = eh9Var.a;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return;
+                        }
+                    } else {
+                        ((ub5) view).setText(hi6.M0(2131747406, null));
+                        return;
+                    }
+                }
+                E(i, view, false);
+                return;
+            }
+            ((t54) view).setHeight(bm.M(82.0f));
+            return;
+        }
+        ((ucb) view).d((TLRPC.Document) this.d.get(i), null, this.f.get(i), null, false, false);
+    }
+
+    @Override
+    public final void u(eh9 eh9Var, int i, List list) {
+        if (list.contains(0)) {
+            int i2 = eh9Var.f;
+            if (i2 != 2 && i2 != 5) {
+                return;
+            }
+            E(i, eh9Var.a, true);
+            return;
+        }
+        t(eh9Var, i);
+    }
+
+    @Override
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        ac4 ac4Var;
+        kgc kgcVar = this.y;
+        yxb yxbVar = kgcVar.Q;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            if (i != 5) {
+                                ac4Var = null;
                             } else {
-                                sb2.append(charAt);
+                                ac4 ac4Var2 = new ac4(context, yxbVar);
+                                ac4Var2.setAddOnClickListener(new View.OnClickListener(this) {
+                                    public final jgc b;
+
+                                    {
+                                        this.b = this;
+                                    }
+
+                                    @Override
+                                    public final void onClick(View view) {
+                                        byte b = r2;
+                                        jgc jgcVar = this.b;
+                                        switch (b) {
+                                            case 0:
+                                                ec4 ec4Var = (ec4) view.getParent();
+                                                TLRPC.StickerSetCovered stickerSet = ec4Var.getStickerSet();
+                                                kgc kgcVar2 = jgcVar.y;
+                                                LongSparseArray longSparseArray = kgcVar2.d;
+                                                LongSparseArray longSparseArray2 = kgcVar2.e;
+                                                if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
+                                                    if (ec4Var.r) {
+                                                        longSparseArray2.put(stickerSet.set.id, stickerSet);
+                                                        kgcVar2.b.h(stickerSet);
+                                                        return;
+                                                    }
+                                                    jgcVar.F(stickerSet, ec4Var);
+                                                    return;
+                                                }
+                                                return;
+                                            default:
+                                                ac4 ac4Var3 = (ac4) view.getParent();
+                                                TLRPC.StickerSetCovered stickerSet2 = ac4Var3.getStickerSet();
+                                                kgc kgcVar3 = jgcVar.y;
+                                                LongSparseArray longSparseArray3 = kgcVar3.d;
+                                                LongSparseArray longSparseArray4 = kgcVar3.e;
+                                                if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
+                                                    if (ac4Var3.w) {
+                                                        longSparseArray4.put(stickerSet2.set.id, stickerSet2);
+                                                        kgcVar3.b.h(stickerSet2);
+                                                        return;
+                                                    }
+                                                    jgcVar.F(stickerSet2, ac4Var3);
+                                                    return;
+                                                }
+                                                return;
+                                        }
+                                    }
+                                });
+                                ac4Var2.getImageView().setLayerNum(3);
+                                ac4Var = ac4Var2;
+                            }
+                        } else {
+                            ac4Var = new ub5(context, yxbVar);
+                        }
+                    } else {
+                        ac4Var = new View(context);
+                    }
+                } else {
+                    ec4 ec4Var = new ec4(17, kgcVar.Q, this.c, true, true);
+                    ec4Var.setAddOnClickListener(new View.OnClickListener(this) {
+                        public final jgc b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onClick(View view) {
+                            byte b = r2;
+                            jgc jgcVar = this.b;
+                            switch (b) {
+                                case 0:
+                                    ec4 ec4Var2 = (ec4) view.getParent();
+                                    TLRPC.StickerSetCovered stickerSet = ec4Var2.getStickerSet();
+                                    kgc kgcVar2 = jgcVar.y;
+                                    LongSparseArray longSparseArray = kgcVar2.d;
+                                    LongSparseArray longSparseArray2 = kgcVar2.e;
+                                    if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
+                                        if (ec4Var2.r) {
+                                            longSparseArray2.put(stickerSet.set.id, stickerSet);
+                                            kgcVar2.b.h(stickerSet);
+                                            return;
+                                        }
+                                        jgcVar.F(stickerSet, ec4Var2);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    ac4 ac4Var3 = (ac4) view.getParent();
+                                    TLRPC.StickerSetCovered stickerSet2 = ac4Var3.getStickerSet();
+                                    kgc kgcVar3 = jgcVar.y;
+                                    LongSparseArray longSparseArray3 = kgcVar3.d;
+                                    LongSparseArray longSparseArray4 = kgcVar3.e;
+                                    if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
+                                        if (ac4Var3.w) {
+                                            longSparseArray4.put(stickerSet2.set.id, stickerSet2);
+                                            kgcVar3.b.h(stickerSet2);
+                                            return;
+                                        }
+                                        jgcVar.F(stickerSet2, ac4Var3);
+                                        return;
+                                    }
+                                    return;
                             }
                         }
-                        str2 = sb2.toString();
-                    }
-                    sb.append(str2);
-                    z = false;
+                    });
+                    ac4Var = ec4Var;
                 }
             } else {
-                ei6.j("Must specify at least one namespace");
-                return null;
+                ac4Var = new t54(context);
             }
-        }
-        if (str == null && list == null) {
-            sb.append("/");
-        }
-        if (list == null) {
-            sb.append("/");
-        }
-        sb.append("//ALLOW_IPV6");
-        return sb.toString();
-    }
-
-    @Override
-    public final void a(String str, String str2) {
-        wxc wxcVar = (wxc) this.c;
-        zq3 zq3Var = (zq3) this.b;
-        if (!wxcVar.K) {
-            if (zq3Var == wxcVar.f) {
-                wxcVar.a(str, str2);
-            }
-        } else if (zq3Var == wxcVar.V) {
-            wxcVar.V = null;
-            if (!str.isEmpty()) {
-                wxcVar.w(zq3Var, str);
-            }
-            wxcVar.g();
-            zf4.b("VoiceLive: field: final words in (" + wxcVar.M.size() + " words)");
-            wxcVar.p();
-        } else if (zq3Var != wxcVar.f) {
         } else {
-            zf4.b("VoiceLive: field: recogniser ended by itself error=" + str2);
-            if (!str.isEmpty()) {
-                wxcVar.w(zq3Var, str);
-            }
-            wxcVar.f = null;
-            if (rdf.a == wxcVar) {
-                rdf.a = null;
-            }
-            wxcVar.d = null;
-            wxcVar.e = null;
-            wxcVar.g();
-            wxcVar.p();
+            f54 f54Var = new f54(context, false, yxbVar, (byte) 3);
+            f54Var.getImageView().m0(3);
+            ac4Var = f54Var;
         }
-    }
-
-    @Override
-    public final void accept(Object obj, Object obj2) {
-        int i;
-        switch (this.a) {
-            case 9:
-                gid gidVar = new gid((ne4) this.b, (TaskCompletionSource) obj2, (byte) 1);
-                xhd xhdVar = (xhd) ((wid) obj).k();
-                Parcel c = xhdVar.c();
-                lhd.c(c, gidVar);
-                lhd.b(c, (fp) this.c);
-                c.writeStrongBinder(null);
-                xhdVar.d(c, 2);
-                return;
-            default:
-                ne4 ne4Var = (ne4) this.b;
-                i2e i2eVar = (i2e) obj;
-                cee ceeVar = new cee(ne4Var, (TaskCompletionSource) obj2);
-                Context context = ne4Var.a;
-                try {
-                    i = ydd.a(context).b(0, context.getPackageName()).versionCode;
-                } catch (PackageManager.NameNotFoundException unused) {
-                    i = 0;
-                }
-                th9 th9Var = (th9) this.c;
-                th9Var.f = i;
-                j8e j8eVar = (j8e) i2eVar.k();
-                ip ipVar = new ip(new ns2(-1, -1, 0, true), true);
-                ipVar.c = false;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-                int i2 = svd.a;
-                obtain.writeStrongBinder(ceeVar);
-                obtain.writeInt(1);
-                th9Var.writeToParcel(obtain, 0);
-                obtain.writeInt(1);
-                ipVar.writeToParcel(obtain, 0);
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    j8eVar.a.transact(1, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                    obtain.recycle();
-                    obtain2.recycle();
-                }
-        }
-    }
-
-    @Override
-    public final void b(p68 p68Var) {
-        kgc kgcVar = (kgc) this.c;
-        SparseArray sparseArray = kgcVar.h;
-        nf1 nf1Var = (nf1) this.b;
-        if (p68Var.A() == 0 && (p68Var.A() & 128) != 0) {
-            p68Var.O(6);
-            int a = p68Var.a() / 4;
-            for (int i = 0; i < a; i++) {
-                p68Var.k(0, 4, nf1Var.b);
-                nf1Var.l(0);
-                int f = nf1Var.f(16);
-                nf1Var.n(3);
-                if (f == 0) {
-                    nf1Var.n(13);
-                } else {
-                    int f2 = nf1Var.f(13);
-                    if (sparseArray.get(f2) == null) {
-                        sparseArray.put(f2, new f7a(new ccc(kgcVar, f2)));
-                        kgcVar.n++;
-                    }
-                }
-            }
-            if (kgcVar.a != 2) {
-                sparseArray.remove(0);
-            }
-        }
-    }
-
-    @Override
-    public final void d(String[] strArr, float[] fArr, int i) {
-        zq3 zq3Var = (zq3) this.b;
-        wxc wxcVar = (wxc) this.c;
-        if (zq3Var == wxcVar.f) {
-            String[] h = xp3.h(strArr, fArr, i);
-            wxcVar.J = h;
-            zxc zxcVar = wxcVar.h;
-            if (zxcVar != null) {
-                zxcVar.setDetected(h);
-            }
-            nxc nxcVar = wxcVar.L;
-            if (nxcVar != null) {
-                nxcVar.setDetected(wxcVar.J);
-            }
-        }
-    }
-
-    @Override
-    public final void e(float f) {
-        zq3 zq3Var = (zq3) this.b;
-        wxc wxcVar = (wxc) this.c;
-        if (zq3Var == wxcVar.f) {
-            wxcVar.e(f);
-        }
-    }
-
-    @Override
-    public final void f(String str) {
-        ((wxc) this.c).o((zq3) this.b, str, -1);
-    }
-
-    @Override
-    public final void g(String str, long j, int i, bod bodVar, long j2, long j3) {
-        int i2;
-        iod iodVar = (iod) this.c;
-        if (((pod) this.b) != null) {
-            if (i == 2001) {
-                Object[] objArr = {Integer.valueOf(iodVar.i)};
-                zk6 zk6Var = iodVar.a;
-                Log.w(zk6Var.a, zk6Var.d("Possibility of local queue out of sync with receiver queue. Refetching sequence number. Current Local Sequence Number = %d", objArr));
-                Iterator it = ((ri9) iodVar.h.b).i.iterator();
-                while (it.hasNext()) {
-                    ((qi9) it.next()).o();
-                }
-                i2 = 2001;
-            } else {
-                i2 = i;
-            }
-            ((pod) this.b).g(str, j, i2, bodVar, j2, j3);
-        }
-    }
-
-    @Override
-    public final void h(String str, long j, long j2, long j3) {
-        pod podVar = (pod) this.b;
-        if (podVar != null) {
-            podVar.h(str, j, j2, j3);
-        }
-    }
-
-    @Override
-    public final void i(int i, String str) {
-        ((wxc) this.c).o((zq3) this.b, str, i);
-    }
-
-    @Override
-    public final void j(String str) {
-        zq3 zq3Var = (zq3) this.b;
-        wxc wxcVar = (wxc) this.c;
-        if (zq3Var == wxcVar.f) {
-            wxcVar.j(str);
-        }
-    }
-
-    public final void k(bh9 bh9Var, l99 l99Var) {
-        pt ptVar = (pt) this.b;
-        nrc nrcVar = (nrc) ptVar.get(bh9Var);
-        if (nrcVar == null) {
-            nrcVar = nrc.a();
-            ptVar.put(bh9Var, nrcVar);
-        }
-        nrcVar.c = l99Var;
-        nrcVar.a |= 8;
-    }
-
-    public final void l(kc3 kc3Var) {
-        synchronized (kc3Var) {
-        }
-        Handler handler = (Handler) this.b;
-        if (handler != null) {
-            handler.post(new wpc(this, kc3Var, (byte) 1));
-        }
-    }
-
-    public final l99 m(bh9 bh9Var, int i) {
-        nrc nrcVar;
-        l99 l99Var;
-        pt ptVar = (pt) this.b;
-        int d = ptVar.d(bh9Var);
-        if (d >= 0 && (nrcVar = (nrc) ptVar.i(d)) != null) {
-            int i2 = nrcVar.a;
-            if ((i2 & i) != 0) {
-                int i3 = i2 & (~i);
-                nrcVar.a = i3;
-                if (i == 4) {
-                    l99Var = nrcVar.b;
-                } else if (i == 8) {
-                    l99Var = nrcVar.c;
-                } else {
-                    ei6.j("Must provide flag PRE or POST");
-                }
-                if ((i3 & 12) == 0) {
-                    ptVar.g(d);
-                    nrcVar.a = 0;
-                    nrcVar.b = null;
-                    nrcVar.c = null;
-                    nrc.d.q0(nrcVar);
-                }
-                return l99Var;
-            }
-        }
-        return null;
-    }
-
-    public final void n(bh9 bh9Var) {
-        nrc nrcVar = (nrc) ((pt) this.b).get(bh9Var);
-        if (nrcVar == null) {
-            return;
-        }
-        nrcVar.a &= -2;
-    }
-
-    public final void o(bh9 bh9Var) {
-        pt ptVar = (pt) this.b;
-        ro6 ro6Var = (ro6) this.c;
-        int m = ro6Var.m() - 1;
-        while (true) {
-            if (m < 0) {
-                break;
-            } else if (bh9Var == ro6Var.n(m)) {
-                Object[] objArr = ro6Var.c;
-                Object obj = objArr[m];
-                Object obj2 = aqd.a;
-                if (obj != obj2) {
-                    objArr[m] = obj2;
-                    ro6Var.a = true;
-                }
-            } else {
-                m--;
-            }
-        }
-        nrc nrcVar = (nrc) ptVar.get(bh9Var);
-        if (nrcVar != null) {
-            ptVar.remove(bh9Var);
-            nrcVar.a = 0;
-            nrcVar.b = null;
-            nrcVar.c = null;
-            nrc.d.q0(nrcVar);
-        }
-    }
-
-    @Override
-    public final void onComplete(Task task) {
-        switch (this.a) {
-            case 7:
-                oed oedVar = (oed) this.b;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.c;
-                synchronized (oedVar.f) {
-                    oedVar.e.remove(taskCompletionSource);
-                }
-                return;
-            default:
-                ((Map) ((bza) this.c).c).remove((TaskCompletionSource) this.b);
-                return;
-        }
-    }
-
-    public final void p(Object obj) {
-        Handler handler = (Handler) this.b;
-        if (handler != null) {
-            handler.post(new ffb(this, obj, SystemClock.elapsedRealtime(), (byte) 14));
-        }
-    }
-
-    public final synchronized void q(boolean z, boolean z2) {
-        boolean z3 = false;
-        if (z) {
-            if (((PowerManager.WakeLock) this.c) == null) {
-                if (((Context) this.b).checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
-                    zpd.f("WakeLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
-                    return;
-                }
-                PowerManager powerManager = (PowerManager) ((Context) this.b).getSystemService("power");
-                if (powerManager == null) {
-                    zpd.f("WakeLockManager", "PowerManager is null, therefore not creating the WakeLock.");
-                    return;
-                }
-                PowerManager.WakeLock newWakeLock = powerManager.newWakeLock(1, "ExoPlayer:WakeLockManager");
-                this.c = newWakeLock;
-                newWakeLock.setReferenceCounted(false);
-            }
-        }
-        PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
-        if (wakeLock == null) {
-            return;
-        }
-        if (z && z2) {
-            z3 = true;
-        }
-        if (z3) {
-            wakeLock.acquire();
-        } else {
-            wakeLock.release();
-        }
-    }
-
-    public final void r(iqc iqcVar) {
-        Handler handler = (Handler) this.b;
-        if (handler != null) {
-            handler.post(new alc(this, iqcVar, (byte) 15));
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 6:
-                return "Bounds{lower=" + ((sw5) this.b) + " upper=" + ((sw5) this.c) + "}";
-            default:
-                return super.toString();
-        }
-    }
-
-    @Override
-    public final Object zzp() {
-        boolean z;
-        Map map;
-        qld qldVar = (qld) this.b;
-        zkd zkdVar = (zkd) this.c;
-        zkdVar.getClass();
-        if (qld.e()) {
-            z = ((Boolean) qld.c(new vk9("gms:phenotype:phenotype_flag:debug_disable_caching", (byte) 2))).booleanValue();
-        } else {
-            z = false;
-        }
-        if (z) {
-            map = zkdVar.a();
-        } else {
-            map = zkdVar.e;
-        }
-        if (map == null) {
-            synchronized (zkdVar.d) {
-                Map map2 = zkdVar.e;
-                map = map2;
-                if (map2 == null) {
-                    HashMap a = zkdVar.a();
-                    zkdVar.e = a;
-                    map = a;
-                }
-            }
-        }
-        if (map == null) {
-            map = Collections.EMPTY_MAP;
-        }
-        return (String) map.get(qldVar.b);
-    }
-
-    public jgc(Context context, byte b) {
-        this.a = b;
-        this.b = context;
-    }
-
-    public jgc(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    public jgc(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    public jgc(String str, List list) {
-        this.a = (byte) 20;
-        this.b = str;
-        this.c = list;
-    }
-
-    public jgc(bza bzaVar, TaskCompletionSource taskCompletionSource) {
-        this.a = (byte) 10;
-        this.b = taskCompletionSource;
-        Objects.requireNonNull(bzaVar);
-        this.c = bzaVar;
-    }
-
-    public jgc(c8d c8dVar) {
-        this.a = (byte) 18;
-        this.b = c8dVar == null ? null : c8dVar.b;
-    }
-
-    public jgc(byte b, boolean z) {
-        this.a = b;
-    }
-
-    @Override
-    public final void c(u2c u2cVar, bb4 bb4Var, mgc mgcVar) {
-    }
-
-    public jgc(Handler handler, xpc xpcVar) {
-        this.a = (byte) 1;
-        if (xpcVar != null) {
-            handler.getClass();
-        } else {
-            handler = null;
-        }
-        this.b = handler;
-        this.c = xpcVar;
-    }
-
-    public jgc(WindowInsetsAnimation.Bounds bounds) {
-        this.a = (byte) 6;
-        this.b = ncd.f(bounds);
-        this.c = ncd.e(bounds);
-    }
-
-    public jgc(wxc wxcVar) {
-        this.a = (byte) 3;
-        this.c = wxcVar;
-    }
-
-    public jgc(kgc kgcVar) {
-        this.a = (byte) 0;
-        this.c = kgcVar;
-        this.b = new nf1(4, new byte[4]);
+        return new eh9(ac4Var);
     }
 }

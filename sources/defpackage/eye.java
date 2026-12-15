@@ -1,17 +1,10 @@
 package defpackage;
-public final class eye implements cz7 {
-    public static final eye a = new Object();
-
-    static {
-        c4c.y(c4c.q(szd.class, new kyd(1)));
+public abstract class eye {
+    public static final java.lang.Object a(defpackage.jq4 r5, defpackage.rz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eye.a(jq4, rz2):java.lang.Object");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final java.lang.Object b(defpackage.jq4 r4, defpackage.rz2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eye.b(jq4, rz2):java.lang.Object");
     }
 }

@@ -1,30 +1,24 @@
 package defpackage;
+public enum z5f implements qzd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import java.util.Arrays;
-public final class z5f {
-    public final p5f a;
-    public final Integer b;
-
-    public z5f(jgc jgcVar) {
-        this.a = (p5f) jgcVar.b;
-        this.b = (Integer) jgcVar.c;
+    z5f(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof z5f)) {
-            return false;
-        }
-        z5f z5fVar = (z5f) obj;
-        if (x5f.a(this.a, z5fVar.a) && x5f.a(this.b, z5fVar.b) && x5f.a(null, null) && x5f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

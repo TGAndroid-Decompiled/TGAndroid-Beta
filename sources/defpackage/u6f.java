@@ -1,11 +1,12 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class u6f {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
-        }
-        return false;
-    }
+import java.util.List;
+public interface u6f extends List {
+    Object d(int i);
+
+    void e(iye iyeVar);
+
+    List zzd();
+
+    u6f zze();
 }

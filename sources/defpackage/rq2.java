@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class rq2 implements omc, sz7 {
+public final class rq2 implements vmc, vz7 {
     public final tq2 a;
 
     @Override
@@ -11,12 +11,12 @@ public final class rq2 implements omc, sz7 {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.b0((zhc) obj);
+        this.a.b0((gic) obj);
     }
 
     @Override
-    public final edd r1(View view, edd eddVar) {
-        this.a.a0(eddVar.a.f(519).d);
-        return edd.b;
+    public final ndd r1(View view, ndd nddVar) {
+        this.a.a0(nddVar.a.f(519).d);
+        return ndd.b;
     }
 }

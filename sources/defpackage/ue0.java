@@ -31,27 +31,27 @@ public final class ue0 implements Parcelable {
             this.d = new int[size];
             int i = 0;
             for (int i2 = 0; i2 < size; i2++) {
-                vu4 vu4Var = (vu4) te0Var.a.get(i2);
+                xu4 xu4Var = (xu4) te0Var.a.get(i2);
                 int i3 = i + 1;
-                this.a[i] = vu4Var.a;
+                this.a[i] = xu4Var.a;
                 ArrayList arrayList = this.b;
-                bt4 bt4Var = vu4Var.b;
-                if (bt4Var != null) {
-                    str = bt4Var.e;
+                dt4 dt4Var = xu4Var.b;
+                if (dt4Var != null) {
+                    str = dt4Var.e;
                 } else {
                     str = null;
                 }
                 arrayList.add(str);
                 int[] iArr = this.a;
-                iArr[i3] = vu4Var.c ? 1 : 0;
-                iArr[i + 2] = vu4Var.d;
-                iArr[i + 3] = vu4Var.e;
+                iArr[i3] = xu4Var.c ? 1 : 0;
+                iArr[i + 2] = xu4Var.d;
+                iArr[i + 3] = xu4Var.e;
                 int i4 = i + 5;
-                iArr[i + 4] = vu4Var.f;
+                iArr[i + 4] = xu4Var.f;
                 i += 6;
-                iArr[i4] = vu4Var.g;
-                this.c[i2] = vu4Var.h.ordinal();
-                this.d[i2] = vu4Var.i.ordinal();
+                iArr[i4] = xu4Var.g;
+                this.c[i2] = xu4Var.h.ordinal();
+                this.d[i2] = xu4Var.i.ordinal();
             }
             this.e = te0Var.f;
             this.f = te0Var.h;
@@ -65,7 +65,7 @@ public final class ue0 implements Parcelable {
             this.E = te0Var.o;
             return;
         }
-        irb.b("Not on back stack");
+        prb.b("Not on back stack");
         throw null;
     }
 

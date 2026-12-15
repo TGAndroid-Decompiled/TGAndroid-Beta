@@ -1,34 +1,28 @@
 package defpackage;
 public final class uh6 implements Runnable {
     public final byte a;
-    public final fi6 b;
-    public final int c;
+    public final rz5 b;
+    public final di6 c;
 
-    public uh6(fi6 fi6Var, int i, byte b) {
+    public uh6(rz5 rz5Var, di6 di6Var, byte b) {
         this.a = b;
-        this.b = fi6Var;
-        this.c = i;
+        this.b = rz5Var;
+        this.c = di6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        fi6 fi6Var = this.b;
+        di6 di6Var = this.c;
+        rz5 rz5Var = this.b;
         switch (b) {
             case 0:
-                fi6Var.P = false;
-                fi6Var.j(i);
-                return;
-            case 1:
-                fi6Var.P = false;
-                fi6Var.j(i);
-                return;
-            case 2:
-                fi6Var.Z0(i, null, true, null);
+                rz5Var.run();
+                di6Var.a();
                 return;
             default:
-                fi6Var.Z0(i, null, true, null);
+                rz5Var.run();
+                di6Var.a();
                 return;
         }
     }

@@ -1,67 +1,41 @@
 package defpackage;
 
-import java.util.Arrays;
-public enum pqd {
-    RESPONSE_CODE_UNSPECIFIED(-999),
-    SERVICE_TIMEOUT(-3),
-    FEATURE_NOT_SUPPORTED(-2),
-    SERVICE_DISCONNECTED(-1),
-    OK(0),
-    USER_CANCELED(1),
-    SERVICE_UNAVAILABLE(2),
-    BILLING_UNAVAILABLE(3),
-    ITEM_UNAVAILABLE(4),
-    DEVELOPER_ERROR(5),
-    ERROR(6),
-    ITEM_ALREADY_OWNED(7),
-    ITEM_NOT_OWNED(8),
-    EXPIRED_OFFER_TOKEN(11),
-    NETWORK_ERROR(12);
-    
-    public static final yxd c;
-    public final int a;
+import java.util.Set;
+public abstract class pqd extends rod implements Set {
+    public transient upd f;
 
-    static {
-        pqd[] values;
-        kq kqVar = new kq((byte) 19, false);
-        kqVar.c = new Object[8];
-        kqVar.b = 0;
-        for (pqd pqdVar : values()) {
-            Integer valueOf = Integer.valueOf(pqdVar.a);
-            Object[] objArr = (Object[]) kqVar.c;
-            int length = objArr.length;
-            int i = (kqVar.b + 1) << 1;
-            if (i > length) {
-                if (i > length) {
-                    length = length + (length >> 1) + 1;
-                    length = length < i ? Integer.highestOneBit(i - 1) << 1 : length;
-                    if (length < 0) {
-                        length = Integer.MAX_VALUE;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
                     }
+                    return false;
                 }
-                objArr = Arrays.copyOf(objArr, length);
-                kqVar.c = objArr;
+            } catch (ClassCastException | NullPointerException unused) {
             }
-            int i2 = kqVar.b;
-            int i3 = i2 << 1;
-            objArr[i3] = valueOf;
-            objArr[i3 + 1] = pqdVar;
-            kqVar.b = i2 + 1;
         }
-        qud qudVar = (qud) kqVar.d;
-        if (qudVar == null) {
-            yxd c2 = yxd.c(kqVar.b, (Object[]) kqVar.c, kqVar);
-            qud qudVar2 = (qud) kqVar.d;
-            if (qudVar2 == null) {
-                c = c2;
-                return;
-            }
-            throw qudVar2.a();
-        }
-        throw qudVar.a();
+        return false;
     }
 
-    pqd(int i) {
-        this.a = i;
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

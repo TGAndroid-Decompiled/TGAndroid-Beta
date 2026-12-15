@@ -1,87 +1,52 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
 import org.telegram.ui.ActionBar.e;
-public final class k9c extends oa {
-    public final s9c d;
+public final class k9c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final z9c c;
 
-    public k9c(s9c s9cVar) {
-        this.d = s9cVar;
+    public k9c(z9c z9cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = z9cVar;
+        this.b = z;
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        int i = bh9Var.f;
-        if (i != 0 && i != 3) {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        int i;
+        byte b = this.a;
+        z9c z9cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                z9cVar.X0(f);
+                if (z) {
+                    z9cVar.r0.setVisibility(8);
+                    return;
+                }
+                Activity parentActivity = z9cVar.getParentActivity();
+                i = ((e) z9cVar).classGuid;
+                bm.j3(parentActivity, i);
+                z9cVar.s0.setVisibility(8);
+                z9cVar.V0(true);
+                return;
+            default:
+                if (!z) {
+                    z9cVar.p0.setVisibility(8);
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.b.size() + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == b() - 1) {
-            return 2;
-        }
-        return ((l9c) this.d.b.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        this.d.c = b();
-        super.f();
-    }
-
-    @Override
-    public final void t(defpackage.bh9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9c.t(bh9, int):void");
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        boolean z;
-        int i2;
-        int i3;
-        int i4;
-        s9c s9cVar = this.d;
-        if (i != 0 && i != 3) {
-            if (i == 2) {
-                j9c j9cVar = new j9c(this, s9cVar.getParentActivity());
-                s9cVar.F0 = j9cVar;
-                return new bh9(j9cVar);
-            }
-            oo4 oo4Var = new oo4(viewGroup.getContext(), null);
-            oo4Var.setViewType(24);
-            oo4Var.setIsSingleCell(true);
-            oo4Var.x = true;
-            return new bh9(oo4Var);
-        }
-        p9c p9cVar = new p9c(s9cVar, viewGroup.getContext(), false);
-        if (i == 3) {
-            i2 = ((e) s9cVar).currentAccount;
-            boolean x = klc.x(ij7.s1(i2).X1(Long.valueOf(-s9cVar.a)));
-            p9cVar.setForumIcon(ms4.d(js4.k[0], ""));
-            if (!x) {
-                i3 = 2131753053;
-            } else {
-                i3 = 2131753055;
-            }
-            p9cVar.setTitleOverride(fi6.M0(i3, null));
-            if (!x) {
-                i4 = 2131753054;
-            } else {
-                i4 = 2131753056;
-            }
-            p9cVar.setCustomMessage(fi6.M0(i4, null));
-        }
-        z = ((e) s9cVar).inPreviewMode;
-        p9cVar.k0 = z;
-        p9cVar.setArchivedPullAnimation(s9cVar.x);
-        return new bh9(p9cVar);
     }
 }

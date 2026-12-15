@@ -13,8 +13,8 @@ public abstract class ds1 {
         return i2 - (drawable.getIntrinsicWidth() / i);
     }
 
-    public static boolean a(xa7 xa7Var) {
-        if (xa7Var != null && xa7.B0(xa7Var.k) == 1271266957) {
+    public static boolean a(ab7 ab7Var) {
+        if (ab7Var != null && ab7.B0(ab7Var.k) == 1271266957) {
             return true;
         }
         return false;
@@ -79,11 +79,11 @@ public abstract class ds1 {
         return (drawable.getIntrinsicHeight() / i) + i2;
     }
 
-    public static kza n(float f, float f2, float f3) {
-        kza kzaVar = new kza(f);
-        kzaVar.b(f2);
-        kzaVar.a(f3);
-        return kzaVar;
+    public static nza n(float f, float f2, float f3) {
+        nza nzaVar = new nza(f);
+        nzaVar.b(f2);
+        nzaVar.a(f3);
+        return nzaVar;
     }
 
     public static SharedPreferences o(StringBuilder sb, int i, Context context, int i2) {
@@ -104,13 +104,13 @@ public abstract class ds1 {
         hashMap.put(str2, Integer.valueOf(i2));
     }
 
-    public static void s(wha whaVar) {
-        yk9.a().getClass();
-        yk9.b(whaVar);
+    public static void s(zha zhaVar) {
+        bl9.a().getClass();
+        bl9.b(zhaVar);
     }
 
     public static void t(String str, String str2, String str3) {
-        zpd.f(str3, str + str2);
+        jqd.f(str3, str + str2);
     }
 
     public static boolean u(String str) {

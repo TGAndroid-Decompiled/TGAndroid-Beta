@@ -1,30 +1,17 @@
 package defpackage;
-public abstract class rpe {
-    public static fta a;
+public final class rpe implements fz7 {
+    public static final rpe a = new Object();
 
-    public static final void a() {
-        try {
-            fta ftaVar = a;
-            if (ftaVar == null) {
-                ftaVar = (fta) ((o83) ((gn4) gm4.c().b(gn4.class))).o.mo21get();
-                ftaVar.getClass();
-                a = ftaVar;
-            }
-            if (ftaVar != null) {
-                if (ftaVar.i) {
-                    if (ftaVar != null) {
-                        ftaVar.a();
-                        return;
-                    } else {
-                        by5.e("sharedSessionRepository");
-                        throw null;
-                    }
-                }
-                return;
-            }
-            by5.e("sharedSessionRepository");
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
             throw null;
-        } catch (Exception unused) {
         }
+        throw new ClassCastException();
     }
 }

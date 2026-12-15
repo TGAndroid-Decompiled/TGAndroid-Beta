@@ -1,27 +1,18 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class bg8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final eg8 b;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+public final class bg8 extends a {
+    public final hg8 I1;
 
-    public bg8(eg8 eg8Var, byte b) {
-        this.a = b;
-        this.b = eg8Var;
+    public bg8(hg8 hg8Var, Activity activity) {
+        super(activity, null);
+        this.I1 = hg8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        eg8 eg8Var = this.b;
-        switch (b) {
-            case 0:
-                eg8Var.s1 = null;
-                return;
-            default:
-                eg8Var.t1 = null;
-                return;
-        }
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.I1.b.invalidate();
     }
 }

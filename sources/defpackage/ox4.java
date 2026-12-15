@@ -1,29 +1,25 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class ox4 extends rg9 {
+import android.animation.ValueAnimator;
+public final class ox4 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final yx4 b;
+    public final ln0 b;
 
-    public ox4(yx4 yx4Var, byte b) {
+    public ox4(ln0 ln0Var, byte b) {
         this.a = b;
-        this.b = yx4Var;
+        this.b = ln0Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        yx4 yx4Var = this.b;
+        ln0 ln0Var = this.b;
         switch (b) {
             case 0:
-                yx4Var.invalidate();
+                ((ay4) ln0Var.c).invalidate();
                 return;
             default:
-                t7 t7Var = yx4Var.H;
-                if (yx4Var.n.J1 && t7Var != null && t7Var.getSearchField() != null) {
-                    bm.w1(t7Var.getSearchContainer());
-                    return;
-                }
+                ((ay4) ln0Var.c).invalidate();
                 return;
         }
     }

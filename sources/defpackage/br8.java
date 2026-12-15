@@ -1,109 +1,78 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class br8 {
-    public final TLRPC.TL_messageMediaPoll a;
-    public final TLRPC.TL_inputMediaPoll b;
-    public final long c;
-    public final String d;
-    public final ArrayList e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class br8 extends yd2 {
+    private final Path je;
+    public final Paint ke;
+    public final byte[] le;
+    public final int me;
+    public final int ne;
+    public final dr8 oe;
 
-    public br8(zp8 zp8Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, long j, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = j;
-        this.d = str;
-        this.e = arrayList;
-        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
-        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
-        tL_inputMediaPoll.poll = tL_poll;
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        tL_poll.id = poll.id;
-        tL_poll.flags = poll.flags;
-        tL_poll.closed = poll.closed;
-        tL_poll.public_voters = poll.public_voters;
-        tL_poll.multiple_choice = poll.multiple_choice;
-        tL_poll.open_answers = poll.open_answers;
-        tL_poll.revoting_disabled = poll.revoting_disabled;
-        tL_poll.shuffle_answers = poll.shuffle_answers;
-        tL_poll.subscribers_only = poll.subscribers_only;
-        tL_poll.countries_iso2 = poll.countries_iso2;
-        tL_poll.hide_results_until_close = poll.hide_results_until_close;
-        tL_poll.creator = poll.creator;
-        tL_poll.quiz = poll.quiz;
-        tL_poll.answers = new ArrayList<>(tL_messageMediaPoll.poll.answers);
-        ArrayList<TLRPC.PollAnswer> arrayList3 = tL_messageMediaPoll.poll.answers;
-        int size = arrayList3.size();
-        int i = 0;
-        while (i < size) {
-            TLRPC.PollAnswer pollAnswer = arrayList3.get(i);
-            i++;
-            new TLRPC.TL_inputPollAnswer().text = pollAnswer.text;
+    public br8(dr8 dr8Var, Context context, int i, yxb yxbVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, yxbVar);
+        this.oe = dr8Var;
+        this.le = bArr;
+        this.me = i2;
+        this.ne = i3;
+        this.je = new Path();
+        this.ke = new Paint(1);
+    }
+
+    @Override
+    public final void i1(Canvas canvas) {
+        this.V4 = 0;
+        this.W4 = this.T4.size() - 1;
+        this.X4 = (-bm.M(7.0f)) * this.oe.E;
+        super.i1(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        canvas.save();
+        int X1 = X1(this.le);
+        float W1 = W1(X1);
+        float V1 = V1(X1);
+        RectF rectF = bm.P;
+        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
+        float f2 = rectF.top;
+        float M = bm.M(3.0f);
+        dr8 dr8Var = this.oe;
+        if (dr8Var.W) {
+            f = -bm.M(3.0f);
+        } else {
+            f = 0.0f;
         }
-        TLRPC.Poll poll2 = tL_inputMediaPoll.poll;
-        TLRPC.Poll poll3 = tL_messageMediaPoll.poll;
-        poll2.question = poll3.question;
-        poll2.close_period = poll3.close_period;
-        poll2.close_date = poll3.close_date;
-        poll2.hash = poll3.hash;
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_inputMediaPoll.solution = pollResults2.solution;
-            tL_inputMediaPoll.solution_entities = pollResults2.solution_entities;
-            tL_inputMediaPoll.flags |= 2;
+        rectF.top = bm.U1(M, f, dr8Var.E) + f2;
+        float f3 = rectF.bottom;
+        boolean z = dr8Var.W;
+        float M2 = bm.M(3.0f);
+        if (!z) {
+            M2 = bm.U1(M2, 0.0f, dr8Var.E);
         }
-        if (arrayList2 != null && !arrayList2.isEmpty()) {
-            tL_inputMediaPoll.correct_answers = new ArrayList<>(arrayList2);
-            tL_inputMediaPoll.flags |= 1;
-        }
-        if (zp8Var != null) {
-            SparseArray sparseArray = zp8Var.a;
-            int size2 = sparseArray.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                int keyAt = sparseArray.keyAt(i2);
-                qp8 qp8Var = (qp8) sparseArray.valueAt(i2);
-                if (qp8Var instanceof vp8) {
-                    TLRPC.TL_inputMediaWebPage tL_inputMediaWebPage = new TLRPC.TL_inputMediaWebPage();
-                    tL_inputMediaWebPage.url = ((vp8) qp8Var).b;
-                    tL_inputMediaWebPage.optional = true;
-                    zp8.k(tL_inputMediaPoll, keyAt, tL_inputMediaWebPage);
-                } else if (qp8Var instanceof xp8) {
-                    zp8.k(tL_inputMediaPoll, keyAt, b3c.h(((xp8) qp8Var).b));
-                } else if (qp8Var instanceof aq8) {
-                    TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
-                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                    TLRPC.Document document = ((aq8) qp8Var).b;
-                    tL_inputDocument.id = document.id;
-                    tL_inputDocument.access_hash = document.access_hash;
-                    tL_inputDocument.file_reference = document.file_reference;
-                    tL_inputMediaDocument.id = tL_inputDocument;
-                    zp8.k(tL_inputMediaPoll, keyAt, tL_inputMediaDocument);
-                }
-            }
-            int size3 = sparseArray.size();
-            for (int i3 = 0; i3 < size3; i3++) {
-                int keyAt2 = sparseArray.keyAt(i3);
-                qp8 qp8Var2 = (qp8) sparseArray.valueAt(i3);
-                if (qp8Var2 instanceof vp8) {
-                    TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
-                    TLRPC.TL_webPage tL_webPage = new TLRPC.TL_webPage();
-                    tL_messageMediaWebPage.webpage = tL_webPage;
-                    String str2 = ((vp8) qp8Var2).b;
-                    tL_webPage.display_url = str2;
-                    tL_webPage.url = str2;
-                    zp8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaWebPage);
-                } else if (qp8Var2 instanceof xp8) {
-                    zp8.l(tL_messageMediaPoll, keyAt2, ((xp8) qp8Var2).b);
-                } else if (qp8Var2 instanceof aq8) {
-                    TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                    tL_messageMediaDocument.document = ((aq8) qp8Var2).b;
-                    zp8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaDocument);
-                }
-            }
-        }
-        this.a = tL_messageMediaPoll;
-        this.b = tL_inputMediaPoll;
+        rectF.bottom = f3 + M2;
+        this.je.rewind();
+        this.je.addRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.ke;
+        paint.setColor(0);
+        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), cyb.p1(dr8Var.E * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.clipPath(this.je);
+        c1(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.me, this.ne);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
     }
 }

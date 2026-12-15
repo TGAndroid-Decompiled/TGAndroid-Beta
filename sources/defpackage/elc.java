@@ -1,15 +1,38 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class elc {
-    public final mub a;
-    public mub b;
-    public final boolean c;
-    public final RectF d = new RectF();
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.UserInfoActivity;
+public final class elc implements Runnable {
+    public final byte a;
+    public final UserInfoActivity b;
 
-    public elc(CharSequence charSequence, String str, boolean z) {
-        this.a = new mub(str, 12.0f, null);
-        this.b = new mub(charSequence, 12.0f, bm.o());
-        this.c = z;
+    public elc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
+                return;
+            case 1:
+                za zaVar = userInfoActivity.y;
+                if (zaVar != null) {
+                    zaVar.h3.O(true);
+                    return;
+                }
+                return;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
+                return;
+            default:
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
+                return;
+        }
     }
 }

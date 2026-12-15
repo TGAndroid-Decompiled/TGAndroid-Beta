@@ -1,13 +1,45 @@
 package defpackage;
 
-import java.util.Map;
-public final class uo5 extends so5 {
-    public final int c;
-    public final Map d;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
+public class uo5 extends fa3 {
+    public final byte b;
 
-    public uo5(int i, fa3 fa3Var, Map map) {
-        super(ms9.j(i, "Response code: "), fa3Var, 2004);
-        this.c = i;
-        this.d = map;
+    public uo5(java.io.IOException r2, int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uo5.<init>(java.io.IOException, int, int):void");
+    }
+
+    public static uo5 a(IOException iOException, int i) {
+        int i2;
+        String message = iOException.getMessage();
+        if (iOException instanceof SocketTimeoutException) {
+            i2 = 2002;
+        } else if (iOException instanceof InterruptedIOException) {
+            i2 = 1004;
+        } else if (message != null && p2e.c(message).matches("cleartext.*not permitted.*")) {
+            i2 = 2007;
+        } else {
+            i2 = 2001;
+        }
+        if (i2 == 2007) {
+            return new uo5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
+        }
+        return new uo5(iOException, i2, i);
+    }
+
+    public uo5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
+    }
+
+    public uo5() {
+        super(2008);
+        this.b = (byte) 1;
+    }
+
+    public uo5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

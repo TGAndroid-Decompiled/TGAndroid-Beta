@@ -29,18 +29,18 @@ public abstract class yp {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (menuItem instanceof opb) {
-            opb opbVar = (opb) menuItem;
-            iva ivaVar = (iva) this.b;
-            if (ivaVar == null) {
-                ivaVar = new iva(0);
-                this.b = ivaVar;
+        if (menuItem instanceof vpb) {
+            vpb vpbVar = (vpb) menuItem;
+            lva lvaVar = (lva) this.b;
+            if (lvaVar == null) {
+                lvaVar = new lva(0);
+                this.b = lvaVar;
             }
-            MenuItem menuItem2 = (MenuItem) ivaVar.get(opbVar);
+            MenuItem menuItem2 = (MenuItem) lvaVar.get(vpbVar);
             if (menuItem2 == null) {
-                p87 p87Var = new p87((Context) this.a, opbVar);
-                ((iva) this.b).put(opbVar, p87Var);
-                return p87Var;
+                s87 s87Var = new s87((Context) this.a, vpbVar);
+                ((lva) this.b).put(vpbVar, s87Var);
+                return s87Var;
             }
             return menuItem2;
         }

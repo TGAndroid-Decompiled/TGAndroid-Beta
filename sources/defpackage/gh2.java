@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class gh2 implements xs6 {
+public final class gh2 implements zs6 {
     public long a;
     public long b;
     public boolean c;
@@ -11,30 +11,30 @@ public final class gh2 implements xs6 {
     public final void a(long j) {
         this.a = j;
         if (this.c) {
-            ((pqb) this.d).getClass();
+            ((wqb) this.d).getClass();
             this.b = SystemClock.elapsedRealtime();
         }
     }
 
     @Override
-    public final void b(fo8 fo8Var) {
+    public final void b(io8 io8Var) {
         if (this.c) {
             a(f());
         }
-        this.e = fo8Var;
+        this.e = io8Var;
     }
 
     public final void c() {
         if (!this.c) {
-            ((pqb) this.d).getClass();
+            ((wqb) this.d).getClass();
             this.b = SystemClock.elapsedRealtime();
             this.c = true;
         }
     }
 
     @Override
-    public final fo8 e() {
-        return (fo8) this.e;
+    public final io8 e() {
+        return (io8) this.e;
     }
 
     @Override
@@ -42,13 +42,13 @@ public final class gh2 implements xs6 {
         long j;
         long j2 = this.a;
         if (this.c) {
-            ((pqb) this.d).getClass();
+            ((wqb) this.d).getClass();
             long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-            fo8 fo8Var = (fo8) this.e;
-            if (fo8Var.a == 1.0f) {
-                j = gmc.T(elapsedRealtime);
+            io8 io8Var = (io8) this.e;
+            if (io8Var.a == 1.0f) {
+                j = nmc.T(elapsedRealtime);
             } else {
-                j = elapsedRealtime * fo8Var.c;
+                j = elapsedRealtime * io8Var.c;
             }
             return j + j2;
         }

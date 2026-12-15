@@ -1,17 +1,25 @@
 package defpackage;
-public final class b9e implements cz7 {
-    public static final b9e a = new Object();
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+import android.content.Context;
+public final class b9e extends x43 {
+    public final zm7 b;
+
+    public b9e(zm7 zm7Var) {
+        super((byte) 4);
+        this.b = zm7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public final Object a(Object obj) {
+        hrd z41Var;
+        us5 us5Var = (us5) obj;
+        Context b = this.b.b();
+        e65.b.getClass();
+        if (x65.a(b) >= 204700000) {
+            z41Var = new dzc(b, us5Var);
+        } else {
+            z41Var = new z41(b, us5Var);
         }
-        throw new ClassCastException();
+        return new ase(us5Var, z41Var, blf.c());
     }
 }

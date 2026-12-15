@@ -1,83 +1,28 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class uod extends ujc implements ListIterator {
-    public final int b;
-    public int c;
-    public final kpd d;
+import java.io.Serializable;
+public final class uod extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
 
-    public uod(kpd kpdVar, int i) {
-        super((byte) 7);
-        int size = kpdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = kpdVar;
-            return;
-        }
-        tu3.g(lif.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public uod(Object obj, m3 m3Var) {
+        super((byte) 2, false);
+        this.b = obj;
+        this.c = m3Var;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object getKey() {
+        return this.b;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        e95.p();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
+    public final Object getValue() {
         return this.c;
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        e95.p();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
+    public final Object setValue(Object obj) {
         throw new UnsupportedOperationException();
     }
 }

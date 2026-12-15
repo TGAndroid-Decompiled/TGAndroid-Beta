@@ -1,65 +1,106 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.media.MediaMetadataRetriever;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public final class q2c {
-    public final String b;
-    public int a = 0;
+    public long a;
+    public volatile long b;
+    public int c;
+    public volatile int f;
+    public volatile int g;
+    public final boolean h;
+    public boolean i;
+    public long j;
+    private Path m;
+    public final s2c n;
     public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
+    public boolean k = false;
+    public final Paint l = new Paint(3);
+    public MediaMetadataRetriever e = new MediaMetadataRetriever();
 
-    public q2c(String str) {
-        this.b = str;
+    public q2c(s2c s2cVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
+        this.n = s2cVar;
+        this.h = z;
+        Utilities.i.b(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.o2c.run():void");
+            }
+        });
     }
 
-    public static void a(p2c p2cVar) {
-        if (p2cVar != null) {
-            if (p2cVar.b < 0) {
-                q2c q2cVar = p2cVar.e;
-                int i = q2cVar.a;
-                q2cVar.a = i - 1;
-                p2cVar.d = i;
+    public final void a() {
+        this.i = true;
+        Utilities.i.a(new cub(this, (byte) 13));
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Bitmap bitmap = ((p2c) obj).a;
+            if (bitmap != null) {
+                bitmap.recycle();
             }
-            p2cVar.b = System.currentTimeMillis();
+        }
+        this.d.clear();
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever != null) {
+            try {
+                mediaMetadataRetriever.release();
+            } catch (Exception e) {
+                this.e = null;
+                bg4.g(e, true);
+            }
         }
     }
 
-    public static void b(q2c q2cVar) {
-        if (q2cVar != null) {
-            ArrayList arrayList = q2cVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - q2cVar.c;
-            StringBuilder sb = new StringBuilder(q2cVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((p2c) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
+    public final void b() {
+        if (!this.k && this.e != null && this.d.size() < this.c) {
+            this.k = true;
+            this.j += this.b;
+            Utilities.i.a(new cub(this, (byte) 13));
+            Utilities.i.b(new cub(this, (byte) 13));
+        }
+    }
+
+    public final void c() {
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever == null) {
+            return;
+        }
+        Bitmap bitmap = null;
+        try {
+            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
+            if (bitmap != null) {
+                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
+                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
+                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
+                if (this.h) {
+                    Path path = this.m;
+                    if (path == null) {
+                        path = new Path();
+                        this.m = path;
                     }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
+                    path.rewind();
+                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.m);
                 }
+                canvas.drawBitmap(bitmap, rect, rect2, this.l);
+                bitmap.recycle();
+                bitmap = createBitmap;
             }
-            zf4.b(sb.toString());
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
-    }
-
-    public static void c(q2c q2cVar, String str) {
-        if (q2cVar != null) {
-            q2cVar.d.add(new p2c(q2cVar, str));
-        }
-    }
-
-    public static p2c d(q2c q2cVar, String str) {
-        if (q2cVar != null) {
-            p2c p2cVar = new p2c(q2cVar, str);
-            q2cVar.d.add(p2cVar);
-            return p2cVar;
-        }
-        return null;
+        bm.f3(new gsb(this, bitmap, (byte) 8));
     }
 }

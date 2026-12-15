@@ -1,66 +1,93 @@
 package defpackage;
 
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
-public final class jx7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final String d;
-    public final TLRPC.User e;
-    public final TLRPC.Chat f;
-    public final bw7 g;
-    public final long h;
-    public final String i;
-    public final long[] j;
-    public final int k;
-    public final Uri l;
-    public final byte m;
-    public final boolean n;
-    public final boolean o;
-    public final boolean p;
-    public final byte q;
-    public final mx7 r;
+import android.util.SparseArray;
+import java.util.ArrayList;
+public final class jx7 implements Runnable {
+    public final byte a;
+    public final px7 b;
+    public final int c;
 
-    public jx7(mx7 mx7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, bw7 bw7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.r = mx7Var;
-        this.h = j2;
-        this.i = str2;
-        this.j = jArr;
-        this.k = i2;
-        this.l = uri;
-        this.m = i3;
-        this.n = z2;
-        this.o = z3;
-        this.p = z4;
-        this.q = i4;
-        this.a = i;
-        this.d = str;
-        this.e = user;
-        this.f = chat;
-        this.g = bw7Var;
-        this.b = j;
-        this.c = z;
+    public jx7(px7 px7Var, int i, byte b) {
+        this.a = b;
+        this.b = px7Var;
+        this.c = i;
     }
 
-    public final void a() {
-        bw7 bw7Var = this.g;
-        boolean z = o21.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder l = ms9.l(i, "show dialog notification with id ", " ");
-            l.append(this.b);
-            l.append(" user=");
-            l.append(this.e);
-            l.append(" chat=");
-            l.append(this.f);
-            zf4.l(l.toString());
-        }
-        try {
-            mx7.m0.e(null, i, bw7Var.b());
-        } catch (SecurityException e) {
-            zf4.g(e, true);
-            this.r.P(bw7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        px7 px7Var = this.b;
+        switch (b) {
+            case 0:
+                px7Var.getClass();
+                rv7.e().k(289, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(150, Integer.valueOf(i));
+                return;
+            case 1:
+                rv7.e().k(289, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(150, Integer.valueOf(i));
+                return;
+            case 2:
+                rv7.e().k(289, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(150, Integer.valueOf(i));
+                return;
+            case 3:
+                rv7.e().k(289, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(150, Integer.valueOf(i));
+                return;
+            case 4:
+                if (px7Var.J == 0) {
+                    px7Var.w.clear();
+                    rv7.e().k(260, new Object[0]);
+                }
+                rv7.e().k(289, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(150, Integer.valueOf(i));
+                return;
+            case 5:
+                to6 to6Var = px7Var.c;
+                ArrayList arrayList = px7Var.a;
+                int i2 = 0;
+                boolean z = false;
+                while (i2 < arrayList.size()) {
+                    ab7 ab7Var = (ab7) arrayList.get(i2);
+                    if (ab7Var.J && Math.abs(ab7Var.f1()) == i) {
+                        arrayList.remove(i2);
+                        SparseArray sparseArray = (SparseArray) to6Var.f(ab7.B0(ab7Var.k));
+                        if (sparseArray != null) {
+                            sparseArray.remove(ab7Var.f1());
+                            if (sparseArray.size() <= 0) {
+                                to6Var.l(ab7.B0(ab7Var.k));
+                            }
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        arrayList2.add(Integer.valueOf(ab7Var.f1()));
+                        px7Var.getMessagesStorage().F(arrayList2, ab7.B0(ab7Var.k));
+                        i2--;
+                        z = true;
+                    }
+                    i2++;
+                }
+                if (z) {
+                    px7Var.Z(false);
+                    return;
+                }
+                return;
+            case 6:
+                px7Var.getClass();
+                to6 to6Var2 = new to6();
+                to6Var2.k(0L, y3f.a(Integer.valueOf(i)));
+                px7Var.M(to6Var2, false);
+                return;
+            case 7:
+                if (o21.a) {
+                    bg4.b("set last online from other device = " + i);
+                }
+                px7Var.M = i;
+                return;
+            default:
+                px7Var.h(i);
+                return;
         }
     }
 }

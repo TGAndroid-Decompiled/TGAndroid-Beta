@@ -1,9 +1,11 @@
 package defpackage;
-
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-public interface a3c {
-    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
-
-    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
+public final class a3c {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
 }

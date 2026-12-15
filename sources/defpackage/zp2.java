@@ -1,14 +1,14 @@
 package defpackage;
-public final class zp2 implements ql7 {
+public final class zp2 implements tl7 {
     public final byte a;
     public final de b;
     public final long c;
     public final boolean d;
-    public final kv7 e;
+    public final nv7 e;
 
-    public zp2(kv7 kv7Var, de deVar, long j, boolean z, byte b) {
+    public zp2(nv7 nv7Var, de deVar, long j, boolean z, byte b) {
         this.a = b;
-        this.e = kv7Var;
+        this.e = nv7Var;
         this.b = deVar;
         this.c = j;
         this.d = z;
@@ -20,10 +20,10 @@ public final class zp2 implements ql7 {
         boolean z = this.d;
         long j2 = this.c;
         de deVar = this.b;
-        kv7 kv7Var = this.e;
+        nv7 nv7Var = this.e;
         switch (b) {
             case 0:
-                bq2 bq2Var = (bq2) kv7Var;
+                bq2 bq2Var = (bq2) nv7Var;
                 deVar.dismiss();
                 if (j != 0) {
                     bq2Var.b = -j;
@@ -33,10 +33,10 @@ public final class zp2 implements ql7 {
                 }
                 return;
             default:
-                ir2 ir2Var = (ir2) kv7Var;
+                ir2 ir2Var = (ir2) nv7Var;
                 deVar.dismiss();
                 if (j != 0) {
-                    ir2Var.A0(ij7.s1(ir2Var.a).M0(Long.valueOf(j)), j2, z);
+                    ir2Var.A0(lj7.s1(ir2Var.a).M0(Long.valueOf(j)), j2, z);
                     return;
                 }
                 return;

@@ -1,13 +1,31 @@
 package defpackage;
+public final class q54 implements qv5 {
+    public final boolean a;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public abstract class q54 extends e {
+    public q54(boolean z) {
+        this.a = z;
+    }
+
     @Override
-    public final View createView(Context context) {
-        jwa jwaVar = new jwa(context, null);
-        this.fragmentView = jwaVar;
-        return jwaVar;
+    public final xu7 b() {
+        return null;
+    }
+
+    @Override
+    public final boolean isActive() {
+        return this.a;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Empty{");
+        if (this.a) {
+            str = "Active";
+        } else {
+            str = "New";
+        }
+        sb.append(str);
+        sb.append('}');
+        return sb.toString();
     }
 }

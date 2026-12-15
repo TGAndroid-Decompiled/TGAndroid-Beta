@@ -1,67 +1,34 @@
 package defpackage;
+public final class nof extends luf {
+    private static final nof zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class nof extends rtb implements uh0 {
-    public TaskCompletionSource d;
-    public final mwd[] e;
-
-    public nof(mwd[] mwdVarArr) {
-        super(null, false, 9004);
-        this.e = mwdVarArr;
+    static {
+        nof nofVar = new nof();
+        zzb = nofVar;
+        luf.e(nof.class, nofVar);
     }
 
     @Override
-    public final void a(an9 an9Var) {
-        e50 e50Var;
-        Status status = (Status) an9Var;
-        boolean b = status.b();
-        TaskCompletionSource taskCompletionSource = this.d;
-        if (b) {
-            taskCompletionSource.setResult(null);
-            return;
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new kuf(zzb);
+                }
+                return new nof();
+            }
+            return new iwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        String str = status.b;
-        str = (str == null || str.isEmpty()) ? "User Action indexing error, please try again." : "User Action indexing error, please try again.";
-        switch (status.a) {
-            case 17510:
-                e50Var = new e50(str);
-                break;
-            case 17511:
-                e50Var = new e50(str);
-                break;
-            case 17512:
-            default:
-                e50Var = new e50(str);
-                break;
-            case 17513:
-                e50Var = new e50(str);
-                break;
-            case 17514:
-                e50Var = new e50(str);
-                break;
-        }
-        taskCompletionSource.setException(e50Var);
-    }
-
-    @Override
-    public final void c(w55 w55Var, TaskCompletionSource taskCompletionSource) {
-        this.d = taskCompletionSource;
-        rkd rkdVar = (rkd) ((sld) w55Var).k();
-        k83 k83Var = new k83(this);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        int i = wvd.a;
-        obtain.writeStrongBinder(k83Var);
-        obtain.writeTypedArray(this.e, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            rkdVar.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
-        }
+        return (byte) 1;
     }
 }

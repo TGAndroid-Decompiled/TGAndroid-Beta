@@ -2,21 +2,21 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Wallet.c;
-public final class p implements jmc {
+public final class p implements qmc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public p(yt7 yt7Var, String str, cj7 cj7Var, Activity activity) {
+    public p(bu7 bu7Var, String str, fj7 fj7Var, Activity activity) {
         this.a = (byte) 22;
-        this.b = yt7Var;
+        this.b = bu7Var;
         this.c = str;
-        this.d = cj7Var;
+        this.d = fj7Var;
     }
 
     @Override
-    public final void a(java.lang.Object r36, java.lang.Object r37) {
+    public final void a(java.lang.Object r37, java.lang.Object r38) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.p.a(java.lang.Object, java.lang.Object):void");
     }
 

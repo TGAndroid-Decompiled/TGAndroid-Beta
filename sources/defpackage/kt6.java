@@ -1,14 +1,44 @@
 package defpackage;
 
-import android.media.MediaCodecInfo;
-public interface kt6 {
-    boolean U();
+import android.text.TextUtils;
+public final class kt6 {
+    public final String a;
+    public final boolean b;
+    public final boolean c;
 
-    MediaCodecInfo d(int i);
+    public kt6(String str, boolean z, boolean z2) {
+        this.a = str;
+        this.b = z;
+        this.c = z2;
+    }
 
-    boolean i(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && obj.getClass() == kt6.class) {
+                kt6 kt6Var = (kt6) obj;
+                if (TextUtils.equals(this.a, kt6Var.a) && this.b == kt6Var.b && this.c == kt6Var.c) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
 
-    boolean k(String str, MediaCodecInfo.CodecCapabilities codecCapabilities);
-
-    int l();
+    public final int hashCode() {
+        int i;
+        int h = zu2.h(31, 31, this.a);
+        int i2 = 1237;
+        if (this.b) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        int i3 = (h + i) * 31;
+        if (this.c) {
+            i2 = 1231;
+        }
+        return i3 + i2;
+    }
 }

@@ -1,29 +1,85 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class na7 implements nm {
-    public final byte a;
-    public final Object b;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+public abstract class na7 {
+    public static final char[] a;
 
-    public na7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    @Override
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new lo6((xa7) obj, document, (byte) 21));
-                return;
-            case 1:
-                bm.f3(new t79((d89) obj, document));
-                return;
-            default:
-                bm.f3(new hra((kdb) obj, document, (byte) 27));
-                return;
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
+    }
+
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            a(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                z61 z61Var = z61.c;
+                sb.append(hbf.a(new z61(((String) obj).getBytes(yx5.a))));
+                sb.append('\"');
+            } else if (obj instanceof z61) {
+                sb.append(": \"");
+                sb.append(hbf.a((z61) obj));
+                sb.append('\"');
+            } else if (obj instanceof zy4) {
+                sb.append(" {");
+                c((zy4) obj, sb, i + 2);
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i3 = i + 2;
+                b(sb, i3, "key", entry2.getKey());
+                b(sb, i3, "value", entry2.getValue());
+                sb.append("\n");
+                a(i, sb);
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj);
+            }
+        }
+    }
+
+    public static void c(defpackage.zy4 r21, java.lang.StringBuilder r22, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.na7.c(zy4, java.lang.StringBuilder, int):void");
     }
 }

@@ -2,93 +2,47 @@ package defpackage;
 
 import android.content.Context;
 import android.content.Intent;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
-public final class ijd extends w55 {
-    public final GoogleSignInOptions F;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class ijd extends c65 {
+    public static final ap m = new ap("Auth.Api.Identity.SignIn.API", new ay5((byte) 8), new Object());
+    public final String l;
 
-    public ijd(Context context, Looper looper, eh4 eh4Var, GoogleSignInOptions googleSignInOptions, d65 d65Var, e65 e65Var) {
-        super(91, eh4Var, d65Var, e65Var, context, looper);
-        w65 w65Var;
-        Set<Scope> set = (Set) eh4Var.c;
-        if (googleSignInOptions != null) {
-            ?? obj = new Object();
-            obj.a = new HashSet();
-            obj.h = new HashMap();
-            obj.a = new HashSet(googleSignInOptions.b);
-            obj.b = googleSignInOptions.e;
-            obj.c = googleSignInOptions.f;
-            obj.d = googleSignInOptions.d;
-            obj.e = googleSignInOptions.h;
-            obj.f = googleSignInOptions.c;
-            obj.g = googleSignInOptions.n;
-            obj.h = GoogleSignInOptions.c(googleSignInOptions.r);
-            obj.i = googleSignInOptions.s;
-            w65Var = obj;
-        } else {
-            ?? obj2 = new Object();
-            obj2.a = new HashSet();
-            obj2.h = new HashMap();
-            w65Var = obj2;
-        }
-        w65Var.i = bjd.a();
-        if (!set.isEmpty()) {
-            for (Scope scope : set) {
-                HashSet hashSet = w65Var.a;
-                hashSet.add(scope);
-                hashSet.addAll(Arrays.asList(new Scope[0]));
+    public ijd(Context context, ckd ckdVar) {
+        super(context, m, ckdVar, b65.c);
+        this.l = kjd.a();
+    }
+
+    public static jua f(Intent intent) {
+        n1a a;
+        Status status = Status.h;
+        if (intent != null) {
+            Parcelable.Creator<Status> creator = Status.CREATOR;
+            byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+            n1a n1aVar = null;
+            if (byteArrayExtra == null) {
+                a = null;
+            } else {
+                a = n9f.a(byteArrayExtra, creator);
             }
-        }
-        HashSet hashSet2 = w65Var.a;
-        if (hashSet2.contains(GoogleSignInOptions.F)) {
-            Scope scope2 = GoogleSignInOptions.E;
-            if (hashSet2.contains(scope2)) {
-                hashSet2.remove(scope2);
+            Status status2 = (Status) a;
+            if (status2 != null) {
+                if (status2.b()) {
+                    Parcelable.Creator<jua> creator2 = jua.CREATOR;
+                    byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+                    if (byteArrayExtra2 != null) {
+                        n1aVar = n9f.a(byteArrayExtra2, creator2);
+                    }
+                    jua juaVar = (jua) n1aVar;
+                    if (juaVar != null) {
+                        return juaVar;
+                    }
+                    throw new bp(status);
+                }
+                throw new bp(status2);
             }
+            throw new bp(Status.r);
         }
-        if (w65Var.d && (w65Var.f == null || !hashSet2.isEmpty())) {
-            hashSet2.add(GoogleSignInOptions.y);
-        }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), w65Var.f, w65Var.d, w65Var.b, w65Var.c, w65Var.e, w65Var.g, w65Var.h, w65Var.i);
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
-        if (queryLocalInterface instanceof sjd) {
-            return (sjd) queryLocalInterface;
-        }
-        return new led(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
-    }
-
-    @Override
-    public final Intent m() {
-        return qjd.a(this.h, this.F);
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.signin.service.START";
+        throw new bp(status);
     }
 }

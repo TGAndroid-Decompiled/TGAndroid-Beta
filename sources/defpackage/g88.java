@@ -1,78 +1,67 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class g88 implements vd, a13 {
+public final class g88 implements Runnable {
     public final byte a;
-    public final o98 b;
+    public final r98 b;
 
-    public g88(o98 o98Var, byte b) {
+    public g88(r98 r98Var, byte b) {
         this.a = b;
-        this.b = o98Var;
+        this.b = r98Var;
     }
 
     @Override
-    public final void m(x03 x03Var) {
-        String str;
+    public final void run() {
+        ViewGroup viewGroup;
         byte b = this.a;
-        o98 o98Var = this.b;
-        switch (b) {
-            case 2:
-                o98Var.Z[5].setText(x03Var.a);
-                o98Var.s = x03Var.d;
-                return;
-            default:
-                o98Var.Z[0].setText(x03Var.a);
-                if (o98Var.V0.indexOf(x03Var.a) != -1) {
-                    o98Var.a1 = true;
-                    String str2 = (String) o98Var.W0.get(x03Var.a);
-                    o98Var.Z[1].setText(str2);
-                    String str3 = (String) o98Var.Y0.get(str2);
-                    EditTextBoldCursor editTextBoldCursor = o98Var.Z[2];
-                    if (str3 != null) {
-                        str = str3.replace('X', (char) 8211);
-                    } else {
-                        str = null;
-                    }
-                    editTextBoldCursor.setHintText(str);
-                    o98Var.a1 = false;
-                }
-                bm.g3(new d88(o98Var, (byte) 3), 300L);
-                o98Var.Z[2].requestFocus();
-                EditTextBoldCursor editTextBoldCursor2 = o98Var.Z[2];
-                editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
-                return;
-        }
-    }
-
-    @Override
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        o98 o98Var = this.b;
+        int i = 0;
+        r98 r98Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    o98Var.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    zf4.g(e, true);
+                ViewGroup[] viewGroupArr = r98Var.a0;
+                if (viewGroupArr != null && (viewGroup = viewGroupArr[0]) != null && viewGroup.getVisibility() == 0) {
+                    r98Var.Z[0].requestFocus();
+                    bm.H3(r98Var.Z[0]);
                     return;
                 }
+                return;
             case 1:
-                o98Var.finishFragment();
+                r98Var.presentFragment(r98Var.i1, true);
+                r98Var.i1 = null;
                 return;
             case 2:
+                EditTextBoldCursor[] editTextBoldCursorArr = r98Var.b0;
+                if (editTextBoldCursorArr != null) {
+                    r98Var.M1(editTextBoldCursorArr[0]);
+                    return;
+                }
+                return;
             case 3:
-            default:
-                o98Var.r1();
+                bm.H3(r98Var.Z[2]);
                 return;
             case 4:
-                o98Var.s1();
+                r98Var.B1();
+                return;
+            case 5:
+                break;
+            default:
+                r98Var.finishFragment();
                 return;
         }
+        while (i < r98Var.d0.getChildCount()) {
+            View childAt = r98Var.d0.getChildAt(i);
+            if (childAt instanceof q98) {
+                r98Var.d0.removeView(childAt);
+                i--;
+            }
+            i++;
+        }
+        r98Var.B1();
+        r98Var.r1.clear();
+        r98Var.q1.clear();
+        r98Var.E.values.clear();
+        r98Var.V1();
     }
 }

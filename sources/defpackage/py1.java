@@ -30,13 +30,13 @@ public final class py1 implements bk {
         }
         chatActivityEnterView.H5 = 0.0f;
         chatActivityEnterView.G5 = 0.0f;
-        db9 db9Var = chatActivityEnterView.h1;
-        if (db9Var != null) {
-            db9Var.setRotation(0.0f);
-            db9 db9Var2 = chatActivityEnterView.h1;
-            db9Var2.setPivotX(db9Var2.getWidth() / 2.0f);
-            db9 db9Var3 = chatActivityEnterView.h1;
-            db9Var3.setPivotY(db9Var3.getHeight() / 2.0f);
+        gb9 gb9Var = chatActivityEnterView.h1;
+        if (gb9Var != null) {
+            gb9Var.setRotation(0.0f);
+            gb9 gb9Var2 = chatActivityEnterView.h1;
+            gb9Var2.setPivotX(gb9Var2.getWidth() / 2.0f);
+            gb9 gb9Var3 = chatActivityEnterView.h1;
+            gb9Var3.setPivotY(gb9Var3.getHeight() / 2.0f);
             if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
                 chatActivityEnterView.h1.setProgress(0.0f);
             }

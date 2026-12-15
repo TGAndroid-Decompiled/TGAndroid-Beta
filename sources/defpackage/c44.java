@@ -1,7 +1,16 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class c44 extends FrameLayout {
-    public TextView a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class c44 {
+    public Long a;
+    public TLRPC.StickerSet b;
+    public ArrayList c = new ArrayList();
+    public TLRPC.TL_inputStickerSetID d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public int j;
 }

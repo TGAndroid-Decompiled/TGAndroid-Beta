@@ -1,110 +1,78 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class e3b extends Drawable {
-    public final Paint a;
-    public final LinearGradient[] b;
-    public final Matrix c;
-    public final gn d;
-    private final Path e;
-    public final r9b f;
-    public int g;
-    public int h;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class e3b implements View.OnClickListener {
+    public final byte a;
+    public final q3b b;
 
-    public e3b() {
-        Paint paint = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new LinearGradient[2];
-        this.c = new Matrix();
-        this.d = new gn(1.0f, new wea(this, (byte) 22), 0L, 420L, f73.h);
-        this.e = new Path();
-        this.f = new r9b(1, 45);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(117440511);
-        paint.setStrokeWidth(bm.O(1.0f));
-        paint2.setStyle(style);
-        paint2.setColor(301989887);
-        paint2.setStrokeWidth(bm.O(0.6666667f));
-    }
-
-    public final void a(int i, int i2) {
-        if (this.g == i && this.h == i2) {
-            return;
-        }
-        LinearGradient[] linearGradientArr = this.b;
-        linearGradientArr[0] = linearGradientArr[1];
-        this.g = i;
-        this.h = i2;
-        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.d.e(true, 0.0f);
-        invalidateSelf();
+    public e3b(q3b q3bVar, byte b) {
+        this.a = b;
+        this.b = q3bVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        bm.P.set(getBounds());
-        float M = bm.M(24.0f);
-        int i = 0;
-        float e = this.d.e(false, 1.0f);
-        while (true) {
-            LinearGradient[] linearGradientArr = this.b;
-            if (i < linearGradientArr.length) {
-                if (linearGradientArr[i] != null) {
-                    float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
-                    if (pow > 0.0f) {
-                        Matrix matrix = this.c;
-                        matrix.reset();
-                        RectF rectF = bm.P;
-                        matrix.postScale(rectF.width() / 100.0f, 1.0f);
-                        linearGradientArr[i].setLocalMatrix(matrix);
-                        LinearGradient linearGradient = linearGradientArr[i];
-                        Paint paint = this.a;
-                        paint.setShader(linearGradient);
-                        paint.setAlpha((int) (pow * 255.0f));
-                        canvas.drawRoundRect(rectF, M, M, paint);
+    public final void onClick(View view) {
+        o3b o3bVar;
+        byte b = this.a;
+        q3b q3bVar = this.b;
+        switch (b) {
+            case 0:
+                if (q3bVar.Q.getAlpha() >= 1.0f) {
+                    q3bVar.h0.run();
+                    return;
+                }
+                return;
+            case 1:
+                if (q3bVar.Q.getAlpha() >= 1.0f) {
+                    q3bVar.h0.run();
+                    return;
+                }
+                return;
+            case 2:
+                q3bVar.c((g3b) view);
+                return;
+            case 3:
+                q3bVar.c((g3b) view);
+                return;
+            default:
+                o3b o3bVar2 = (o3b) view;
+                if (o3bVar2.n) {
+                    Runnable runnable = q3bVar.i0;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                TL_stars.StarGift starGift = o3bVar2.r;
+                if (starGift == null) {
+                    starGift = null;
+                }
+                boolean z = true;
+                if (starGift != null && !o3bVar2.s) {
+                    o3bVar2.a(null, true);
+                    q3bVar.e(true);
+                    return;
+                }
+                int i = 0;
+                while (true) {
+                    o3b[] o3bVarArr = q3bVar.n;
+                    if (i < o3bVarArr.length && (o3bVar = o3bVarArr[i]) != view) {
+                        if (o3bVar != null) {
+                            TL_stars.StarGift starGift2 = o3bVar.r;
+                            if (starGift2 == null) {
+                                starGift2 = null;
+                            }
+                            if (starGift2 != null) {
+                                z = false;
+                            }
+                        }
+                        i++;
                     }
                 }
-                i++;
-            } else {
-                this.e.rewind();
-                Path path = this.e;
-                RectF rectF2 = bm.P;
-                path.addRoundRect(rectF2, M, M, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.e);
-                r9b r9bVar = this.f;
-                r9bVar.g(rectF2);
-                r9bVar.h = 30.0f;
-                r9bVar.d();
-                r9bVar.a(canvas, vxb.p1(0.6f, -1));
-                invalidateSelf();
-                canvas.restore();
-                bm.Q(canvas, rectF2, M);
+                q3bVar.g0.a(new to9(q3bVar, o3bVar2, (byte) 13), Boolean.valueOf(z));
                 return;
-            }
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

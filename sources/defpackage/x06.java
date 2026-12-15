@@ -1,92 +1,18 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class x06 extends ujc {
-    public int b;
-    public Object c;
-    public final byte d;
-    public final Iterator e;
-    public final Object f;
-
-    public x06(fka fkaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = fkaVar;
-        this.e = fkaVar.a.iterator();
-    }
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class x06 extends v06 {
+    public byte e;
 
     @Override
-    public final boolean hasNext() {
-        boolean z;
-        Object next;
-        if (this.b != 4) {
-            z = true;
+    public final int f(RecyclerView recyclerView, eh9 eh9Var) {
+        byte b;
+        ieb iebVar = (ieb) this;
+        if (eh9Var.f == 3) {
+            b = 0;
         } else {
-            z = false;
+            b = iebVar.e;
         }
-        a7f.p(z);
-        int F = zs8.F(this.b);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((gs8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((fka) obj2).b.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = 2;
-            Object obj = this.c;
-            this.c = null;
-            return obj;
-        }
-        e95.p();
-        return null;
-    }
-
-    public x06(Iterator it, gs8 gs8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = gs8Var;
-    }
-
-    public x06() {
-        super((byte) 0);
-        this.b = 2;
+        return v06.m(b, 0);
     }
 }

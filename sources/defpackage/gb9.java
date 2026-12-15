@@ -1,145 +1,206 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class gb9 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
+import android.widget.ImageView;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.ImageReceiver;
+public class gb9 extends ImageView {
+    public HashMap a;
+    public db9 b;
+    public eb9 c;
     public boolean d;
+    public boolean e;
+    public boolean f;
+    public Integer h;
+    public boolean n;
 
-    public gb9(Context context, boolean z) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(bm.M(20.0f));
-        if (z) {
-            xyb.O(radioButton, vxb.x5, vxb.y5, null);
-        } else {
-            xyb.O(radioButton, vxb.a7, vxb.b7, null);
+    public final void a() {
+        db9 db9Var = this.b;
+        if (db9Var != null) {
+            db9Var.stop();
         }
-        boolean z2 = fi6.a0;
-        if (z2) {
-            i = 5;
-        } else {
-            i = 3;
+        eb9 eb9Var = this.c;
+        if (eb9Var != null) {
+            eb9Var.K();
+            this.c = null;
         }
-        int i8 = i | 48;
-        if (z2) {
-            i2 = 0;
-        } else {
-            i2 = 20;
-        }
-        addView(radioButton, x2f.d(22, 22.0f, i8, i2, 10.0f, z2 ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        if (z) {
-            xyb.X(textView, vxb.d5, null);
-        } else {
-            xyb.X(textView, vxb.A6, null);
-        }
-        zs8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (fi6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3 | 16);
-        boolean z3 = fi6.a0;
-        if (z3) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i9 = i4 | 48;
-        if (z3) {
-            i5 = 23;
-        } else {
-            i5 = 61;
-        }
-        addView(textView, x2f.d(-2, -2.0f, i9, i5, 10.0f, z3 ? 61 : 23, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        if (z) {
-            xyb.X(textView2, vxb.k5, null);
-        } else {
-            xyb.X(textView2, vxb.t6, null);
-        }
-        textView2.setTextSize(1, 13.0f);
-        if (fi6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        textView2.setGravity(i6);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setPadding(0, 0, 0, bm.M(12.0f));
-        boolean z4 = fi6.a0;
-        int i10 = (z4 ? 5 : 3) | 48;
-        if (z4) {
-            i7 = 17;
-        } else {
-            i7 = 61;
-        }
-        addView(textView2, x2f.d(-2, -2.0f, i10, i7, 35.0f, z4 ? 61 : 17, 0.0f));
+        this.b = null;
+        setImageDrawable(null);
     }
 
-    public final void a(boolean z) {
-        this.c.a(z, true);
+    public final boolean b() {
+        db9 db9Var = this.b;
+        if (db9Var != null && db9Var.l0) {
+            return true;
+        }
+        return false;
     }
 
-    public final void b(String str, String str2, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.c.a(z2, false);
+    public final void d() {
+        db9 db9Var = this.b;
+        if (db9Var != null || this.c != null) {
+            this.f = true;
+            if (this.e) {
+                if (db9Var != null) {
+                    db9Var.start();
+                }
+                eb9 eb9Var = this.c;
+                if (eb9Var != null) {
+                    eb9Var.w0(false);
+                }
+            }
+        }
+    }
+
+    public final void e(int i, int i2, int i3) {
+        f(i, i2, i3, null);
+    }
+
+    public final void f(int i, int i2, int i3, int[] iArr) {
+        setAnimation(new db9(i, bm.M(i2), bm.M(i3), false, iArr));
+    }
+
+    public final void g(int r19, int r20, org.telegram.tgnet.TLRPC.Document r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gb9.g(int, int, org.telegram.tgnet.TLRPC$Document):void");
+    }
+
+    public db9 getAnimatedDrawable() {
+        return this.b;
+    }
+
+    public ImageReceiver getImageReceiver() {
+        return this.c;
+    }
+
+    public final void h(int i, String str) {
+        HashMap hashMap = this.a;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            this.a = hashMap;
+        }
+        hashMap.put(str, Integer.valueOf(i));
+        db9 db9Var = this.b;
+        if (db9Var != null) {
+            db9Var.M(i, str);
+        }
+    }
+
+    public final void i() {
+        db9 db9Var = this.b;
+        if (db9Var != null || this.c != null) {
+            this.f = false;
+            if (this.e) {
+                if (db9Var != null) {
+                    db9Var.stop();
+                }
+                eb9 eb9Var = this.c;
+                if (eb9Var != null) {
+                    eb9Var.x0();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        eb9 eb9Var = this.c;
+        if (eb9Var != null) {
+            eb9Var.I();
+            if (this.f) {
+                this.c.w0(false);
+            }
+        }
+        db9 db9Var = this.b;
+        if (db9Var != null) {
+            db9Var.setCallback(this);
+            if (this.f) {
+                this.b.start();
+            }
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+        db9 db9Var = this.b;
+        if (db9Var != null) {
+            db9Var.stop();
+        }
+        eb9 eb9Var = this.c;
+        if (eb9Var != null) {
+            eb9Var.K();
+        }
+    }
+
+    public void setAnimation(db9 db9Var) {
+        if (this.b == db9Var) {
+            return;
+        }
+        eb9 eb9Var = this.c;
+        if (eb9Var != null) {
+            eb9Var.K();
+            this.c = null;
+        }
+        this.b = db9Var;
+        db9Var.N(this);
+        if (this.d) {
+            this.b.G(1);
+        }
+        HashMap hashMap = this.a;
+        if (hashMap != null) {
+            this.b.a0 = true;
+            for (Map.Entry entry : hashMap.entrySet()) {
+                db9 db9Var2 = this.b;
+                Integer num = (Integer) entry.getValue();
+                num.getClass();
+                db9Var2.s.put((String) entry.getKey(), num);
+                db9Var2.C();
+            }
+            this.b.j();
+        }
+        this.b.F(true);
+        setImageDrawable(this.b);
+    }
+
+    public void setAutoRepeat(boolean z) {
         this.d = z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            float f2 = 60.0f;
-            if (fi6.a0) {
-                f = 0.0f;
-            } else {
-                f = 60.0f;
-            }
-            float M = bm.M(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (!fi6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawLine(M, height, measuredWidth - bm.M(f2), getHeight() - 1, vxb.h0);
+    public void setImageResource(int i) {
+        super.setImageResource(i);
+        this.b = null;
+    }
+
+    public void setLayerNum(Integer num) {
+        this.h = num;
+        eb9 eb9Var = this.c;
+        if (eb9Var != null) {
+            eb9Var.m0(num.intValue());
         }
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
+    public void setOnAnimationEndListener(Runnable runnable) {
+        db9 db9Var = this.b;
+        if (db9Var != null) {
+            db9Var.u0 = runnable;
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+    public void setOnlyLastFrame(boolean z) {
+        this.n = z;
+    }
+
+    public void setProgress(float f) {
+        db9 db9Var = this.b;
+        if (db9Var != null) {
+            db9Var.P(true, f);
+        }
+    }
+
+    public void c() {
     }
 }

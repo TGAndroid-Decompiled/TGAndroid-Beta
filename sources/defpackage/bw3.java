@@ -1,8 +1,46 @@
 package defpackage;
-public abstract class bw3 {
-    public static final f73 a = new f73(0.39d, 0.575d, 0.565d, 1.0d);
-    public static final f73 b = new f73(0.445d, 0.05d, 0.55d, 0.95d);
-    public static final f73 c = new f73(0.55d, 0.085d, 0.68d, 0.53d);
-    public static final f73 d = new f73(0.25d, 0.46d, 0.45d, 0.94d);
-    public static final f73 e = new f73(0.455d, 0.03d, 0.515d, 0.955d);
+
+import java.nio.ByteBuffer;
+public final class bw3 extends f2 {
+    public static final xl4 n;
+    public static final xl4 r;
+
+    static {
+        rb4 rb4Var = new rb4(bw3.class, "ESDescriptorBox.java");
+        rb4Var.e(rb4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        rb4Var.e(rb4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = rb4Var.e(rb4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = rb4Var.e(rb4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
+    }
+
+    public final boolean equals(Object obj) {
+        ds1.s(rb4.c(n, this, this, obj));
+        if (this != obj) {
+            if (obj != null && bw3.class == obj.getClass()) {
+                ByteBuffer byteBuffer = this.e;
+                ByteBuffer byteBuffer2 = ((bw3) obj).e;
+                if (byteBuffer != null) {
+                    if (byteBuffer.equals(byteBuffer2)) {
+                        return true;
+                    }
+                    return false;
+                } else if (byteBuffer2 == null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        ds1.s(rb4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
+        return 0;
+    }
 }

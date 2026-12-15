@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.TextPaint;
-public final class rd1 implements k1d {
+public final class rd1 implements t1d {
     public final byte a;
     public final TextPaint b;
 

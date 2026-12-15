@@ -8,7 +8,7 @@ public abstract class gr2 extends FrameLayout {
     public a a;
     public final q02 b;
     public final FrameLayout c;
-    public pjc d;
+    public wjc d;
     public boolean e;
     public final ir2 f;
 
@@ -19,15 +19,15 @@ public abstract class gr2 extends FrameLayout {
         this.c = frameLayout;
         frameLayout.setPadding(0, 0, 0, 0);
         frameLayout.setClipToPadding(true);
-        addView(frameLayout, x2f.e(-1, -1, 119));
+        addView(frameLayout, h3f.e(-1, -1, 119));
         q02 q02Var = new q02(getContext());
         this.b = q02Var;
-        q02Var.setupColorKey(vxb.U6);
+        q02Var.setupColorKey(cyb.U6);
         q02Var.setFadeZoneBottom(bm.M(72.0f) + bm.n);
         q02Var.setFadeHeightBottom(bm.M(24.0f));
         q02Var.setFadeZoneTop(bm.M(64.0f) + bm.m);
         q02Var.a.b(-bm.M(20.0f), false);
-        frameLayout.addView(q02Var, x2f.g());
+        frameLayout.addView(q02Var, h3f.g());
     }
 
     public final void a() {
@@ -44,9 +44,9 @@ public abstract class gr2 extends FrameLayout {
         float f = bm.q.y;
         for (int i = 0; i < this.d.getChildCount(); i++) {
             View childAt = this.d.getChildAt(i);
-            bh9 V = this.d.V(childAt);
+            eh9 V = this.d.V(childAt);
             if (V != null) {
-                zhc G = this.d.h3.G(V.b());
+                gic G = this.d.h3.G(V.b());
                 if (G != null && G.d != 99) {
                     f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
                 }

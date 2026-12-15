@@ -1,55 +1,44 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class vkd extends ked {
-    public final byte b;
-    public final TaskCompletionSource c;
+import java.util.Iterator;
+import java.util.Map;
+public final class vkd extends zwf {
+    public final transient ymd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public vkd(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public vkd(ymd ymdVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = ymdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                taf.a(status, Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
+        return false;
     }
 
     @Override
-    public final void R(Status status, ha8 ha8Var) {
-        switch (this.b) {
-            case 0:
-                int i = w80.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (b) {
-                    taskCompletionSource.setResult(ha8Var);
-                    return;
-                } else {
-                    taskCompletionSource.setException(p1e.a(status));
-                    return;
-                }
-            default:
-                return;
-        }
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
     }
 
     @Override
-    public final void S(int i, boolean z) {
-        switch (this.b) {
-            case 1:
-                taf.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
-        }
+    public final Iterator iterator() {
+        return l().listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

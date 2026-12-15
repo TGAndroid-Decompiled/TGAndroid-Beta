@@ -1,102 +1,147 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.graphics.RectF;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class mz8 implements um0 {
-    public final ProfileActivity a;
+public final class mz8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public mz8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public mz8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final int A0() {
-        int A0 = a().A0();
-        RectF rectF = ProfileActivity.s7;
-        return hp2.f(this.a.g2(), A0, 352321535);
-    }
-
-    @Override
-    public final float J0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final float K0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final int K1() {
-        xm0 xm0Var = (xm0) a();
-        int a = xm0Var.a(xm0Var.e);
-        RectF rectF = ProfileActivity.s7;
-        return vxb.p1(1.0f - this.a.g2(), a);
-    }
-
-    @Override
-    public final int M() {
-        int M = a().M();
-        RectF rectF = ProfileActivity.s7;
-        return hp2.f(this.a.g2(), M, 553648127);
-    }
-
-    @Override
-    public final float O() {
-        return ((xm0) a()).h;
-    }
-
-    @Override
-    public final float T() {
-        ((xm0) a()).getClass();
-        return 0.0f;
-    }
-
-    @Override
-    public final float W0() {
-        return a().W0();
-    }
-
-    public final um0 a() {
-        ProfileActivity profileActivity = this.a;
-        xm0 xm0Var = profileActivity.d6;
-        if (xm0Var == null) {
-            xm0 l = g4e.l(profileActivity.A0);
-            profileActivity.d6 = l;
-            return l;
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 1:
+                profileActivity.l6 = null;
+                return;
+            case 5:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        return xm0Var;
     }
 
     @Override
-    public final float c1() {
-        return 0.0f;
+    public final void onAnimationEnd(Animator animator) {
+        l45 l45Var;
+        a aVar;
+        int u0;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                l45Var = ((e) profileActivity).glassEngine;
+                l45Var.g();
+                aVar = ((e) profileActivity).actionBar;
+                if (profileActivity.q2) {
+                    u0 = 1090519039;
+                } else if (profileActivity.F6 != null) {
+                    u0 = 553648127;
+                } else {
+                    u0 = cyb.u0(cyb.Z7, profileActivity.A0);
+                }
+                aVar.K(u0, false);
+                hz8 hz8Var = profileActivity.f0;
+                ImageReceiver imageReceiver = hz8Var.V;
+                fn m = imageReceiver.m();
+                if (m != null) {
+                    m.w(hz8Var);
+                }
+                imageReceiver.f();
+                vt5 vt5Var = hz8Var.a0;
+                if (vt5Var != null) {
+                    vt5Var.a();
+                    hz8Var.a0 = null;
+                }
+                hz8Var.W = 0.0f;
+                hz8Var.invalidate();
+                profileActivity.I0 = false;
+                profileActivity.t4(false);
+                return;
+            case 1:
+                if (profileActivity.l6 != null && !profileActivity.o6) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    profileActivity.m6 = animatorSet;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.p5, 1.0f));
+                    profileActivity.m6.setDuration(100L);
+                    profileActivity.m6.addListener(new b48(this, (byte) 29));
+                    profileActivity.m6.start();
+                }
+                profileActivity.t4(false);
+                profileActivity.l6 = null;
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.Z2(true);
+                return;
+            case 3:
+                AnimatorSet animatorSet2 = profileActivity.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    profileActivity.w = null;
+                    return;
+                }
+                return;
+            case 4:
+                if (profileActivity.M5 == animator) {
+                    profileActivity.M5 = null;
+                    return;
+                }
+                return;
+            case 5:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                profileActivity.k2.removeListener(this);
+                profileActivity.d1.setBackgroundColor(-16777216);
+                profileActivity.Y.setVisibility(8);
+                profileActivity.o0.setVisibility(0);
+                profileActivity.o0.setAlpha(1.0f);
+                return;
+            case 6:
+                profileActivity.k2.removeListener(this);
+                profileActivity.o0.setVisibility(8);
+                profileActivity.o0.setAlpha(1.0f);
+                return;
+            default:
+                profileActivity.x0 = null;
+                profileActivity.fragmentView.invalidate();
+                return;
+        }
     }
 
     @Override
-    public final int g1() {
-        return 0;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                return;
+            case 5:
+                RectF rectF = ProfileActivity.s7;
+                ProfileActivity profileActivity = this.b;
+                profileActivity.E3(false);
+                profileActivity.o0.setAnimatedFileMaybe(profileActivity.f0.getImageReceiver().m());
+                profileActivity.o0.L();
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 
-    @Override
-    public final int h1() {
-        int h1 = a().h1();
-        RectF rectF = ProfileActivity.s7;
-        return vxb.p1(1.0f - this.a.g2(), h1);
-    }
-
-    @Override
-    public final float i0() {
-        return ((xm0) a()).f;
-    }
-
-    @Override
-    public final int j0() {
-        return 0;
-    }
-
-    @Override
-    public final float r0() {
-        return a().r0();
+    private final void a(Animator animator) {
     }
 }

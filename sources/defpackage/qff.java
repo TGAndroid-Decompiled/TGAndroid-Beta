@@ -1,17 +1,19 @@
 package defpackage;
-public final class qff {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof qff)) {
-            return true;
-        }
-        return false;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qff extends c4 {
+    public static final Parcelable.Creator<qff> CREATOR = new sff((byte) 4);
+    public final byte[] a;
+
+    public qff(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.c(parcel, 1, this.a);
+        m9f.s(parcel, r);
     }
 }

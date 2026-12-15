@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class ri0 extends c4 {
-    public static final Parcelable.Creator<ri0> CREATOR = new igd((byte) 17);
+    public static final Parcelable.Creator<ri0> CREATOR = new rgd((byte) 17);
     public final qi0 a;
     public final ni0 b;
     public final String c;
@@ -15,9 +15,9 @@ public final class ri0 extends c4 {
     public final boolean n;
 
     public ri0(qi0 qi0Var, ni0 ni0Var, String str, boolean z, int i, pi0 pi0Var, oi0 oi0Var, boolean z2) {
-        z6f.h(qi0Var);
+        j7f.h(qi0Var);
         this.a = qi0Var;
-        z6f.h(ni0Var);
+        j7f.h(ni0Var);
         this.b = ni0Var;
         this.c = str;
         this.d = z;
@@ -32,7 +32,7 @@ public final class ri0 extends c4 {
             return false;
         }
         ri0 ri0Var = (ri0) obj;
-        if (!x5f.a(this.a, ri0Var.a) || !x5f.a(this.b, ri0Var.b) || !x5f.a(this.f, ri0Var.f) || !x5f.a(this.h, ri0Var.h) || !x5f.a(this.c, ri0Var.c) || this.d != ri0Var.d || this.e != ri0Var.e || this.n != ri0Var.n) {
+        if (!h6f.a(this.a, ri0Var.a) || !h6f.a(this.b, ri0Var.b) || !h6f.a(this.f, ri0Var.f) || !h6f.a(this.h, ri0Var.h) || !h6f.a(this.c, ri0Var.c) || this.d != ri0Var.d || this.e != ri0Var.e || this.n != ri0Var.n) {
             return false;
         }
         return true;
@@ -44,18 +44,18 @@ public final class ri0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.k(parcel, 1, this.a, i);
-        c9f.k(parcel, 2, this.b, i);
-        c9f.l(parcel, 3, this.c);
-        c9f.q(parcel, 4, 4);
+        int r = m9f.r(parcel, 20293);
+        m9f.k(parcel, 1, this.a, i);
+        m9f.k(parcel, 2, this.b, i);
+        m9f.l(parcel, 3, this.c);
+        m9f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        c9f.q(parcel, 5, 4);
+        m9f.q(parcel, 5, 4);
         parcel.writeInt(this.e);
-        c9f.k(parcel, 6, this.f, i);
-        c9f.k(parcel, 7, this.h, i);
-        c9f.q(parcel, 8, 4);
+        m9f.k(parcel, 6, this.f, i);
+        m9f.k(parcel, 7, this.h, i);
+        m9f.q(parcel, 8, 4);
         parcel.writeInt(this.n ? 1 : 0);
-        c9f.s(parcel, r);
+        m9f.s(parcel, r);
     }
 }

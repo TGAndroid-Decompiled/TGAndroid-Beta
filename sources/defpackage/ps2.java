@@ -18,10 +18,10 @@ public final class ps2 {
         this.d = (byte) 0;
         this.e = false;
         this.g = new HashSet();
-        hashSet.add(j99.a(cls));
+        hashSet.add(m99.a(cls));
         for (Class cls2 : clsArr) {
-            b7f.a(cls2, "Null interface");
-            this.b.add(j99.a(cls2));
+            l7f.a(cls2, "Null interface");
+            this.b.add(m99.a(cls2));
         }
     }
 
@@ -29,7 +29,7 @@ public final class ps2 {
         if (!this.b.contains(lh3Var.a)) {
             this.c.add(lh3Var);
         } else {
-            ei6.j("Components are not allowed to depend on interfaces they themselves provide.");
+            gi6.j("Components are not allowed to depend on interfaces they themselves provide.");
         }
     }
 
@@ -48,7 +48,7 @@ public final class ps2 {
             boolean z2 = this.e;
             return new qs2(str, hashSet, hashSet2, b, z2 ? 1 : 0, this.f, this.g);
         }
-        irb.b("Missing required property: factory.");
+        prb.b("Missing required property: factory.");
         return null;
     }
 
@@ -62,21 +62,21 @@ public final class ps2 {
         if (z) {
             this.d = i;
         } else {
-            irb.b("Instantiation type has already been set.");
+            prb.b("Instantiation type has already been set.");
         }
     }
 
-    public ps2(j99 j99Var, j99... j99VarArr) {
+    public ps2(m99 m99Var, m99... m99VarArr) {
         HashSet hashSet = new HashSet();
         this.b = hashSet;
         this.c = new HashSet();
         this.d = (byte) 0;
         this.e = false;
         this.g = new HashSet();
-        hashSet.add(j99Var);
-        for (j99 j99Var2 : j99VarArr) {
-            b7f.a(j99Var2, "Null interface");
+        hashSet.add(m99Var);
+        for (m99 m99Var2 : m99VarArr) {
+            l7f.a(m99Var2, "Null interface");
         }
-        Collections.addAll(this.b, j99VarArr);
+        Collections.addAll(this.b, m99VarArr);
     }
 }

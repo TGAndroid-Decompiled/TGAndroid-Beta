@@ -1,28 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ni4 implements RequestDelegate {
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class ni4 implements xmc {
     public final byte a;
-    public final kj4 b;
+    public final mj4 b;
 
-    public ni4(kj4 kj4Var, byte b) {
+    public ni4(mj4 mj4Var, byte b) {
         this.a = b;
-        this.b = kj4Var;
+        this.b = mj4Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(Object obj) {
         byte b = this.a;
-        kj4 kj4Var = this.b;
+        mj4 mj4Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new x24(kj4Var, tLObject, (byte) 28));
+                Boolean bool = (Boolean) obj;
+                mj4Var.finishFragment();
                 return;
+            case 1:
+            case 3:
+                mj4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
+            case 2:
             default:
-                kj4Var.getClass();
-                bm.f3(new g33(kj4Var, tL_error, tLObject, (byte) 27));
+                mj4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
                 return;
         }
     }

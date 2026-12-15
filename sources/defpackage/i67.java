@@ -1,24 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class i67 implements b67 {
-    public final cs6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
+import android.util.Pair;
+public final class i67 implements Runnable {
+    public final byte a;
+    public final j67 b;
+    public final Pair c;
 
-    public i67(bi0 bi0Var, boolean z) {
-        this.a = new cs6(bi0Var, z);
+    public i67(j67 j67Var, Pair pair, byte b) {
+        this.a = b;
+        this.b = j67Var;
+        this.c = pair;
     }
 
     @Override
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override
-    public final a2c b() {
-        return this.a.o;
+    public final void run() {
+        byte b = this.a;
+        Pair pair = this.c;
+        j67 j67Var = this.b;
+        switch (b) {
+            case 0:
+                j67Var.b.i.I(((Integer) pair.first).intValue(), (z57) pair.second);
+                return;
+            default:
+                j67Var.b.i.y(((Integer) pair.first).intValue(), (z57) pair.second);
+                return;
+        }
     }
 }

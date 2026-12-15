@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Looper;
-public final class ws extends saf {
+public final class ws extends cbf {
     public static volatile ws b;
     public final sf3 a = new sf3();
 

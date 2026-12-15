@@ -1,42 +1,43 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.Locale;
+import java.util.concurrent.Future;
 public abstract class nye {
-    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
-        float f = i;
-        if (motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= linearLayout.getWidth() - i && motionEvent.getY() <= linearLayout.getHeight() - i) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean b(String str, String str2) {
-        String lowerCase;
-        if (!TextUtils.isEmpty(str2)) {
-            if (str != null) {
-                Locale locale = Locale.ROOT;
-                String lowerCase2 = str.toLowerCase(locale);
-                if (str2 == null) {
-                    lowerCase = "";
-                } else {
-                    lowerCase = str2.toLowerCase(locale);
-                }
-                String trim = lowerCase.trim();
-                if (!trim.isEmpty()) {
-                    for (int i = 0; i < lowerCase2.length(); i++) {
-                        if ((i == 0 || Character.isWhitespace(lowerCase2.charAt(i - 1))) && lowerCase2.startsWith(trim, i)) {
-                            return true;
-                        }
+    public static Object a(Future future) {
+        Object obj;
+        boolean z = false;
+        if (future.isDone()) {
+            while (true) {
+                try {
+                    obj = future.get();
+                    break;
+                } catch (InterruptedException unused) {
+                    z = true;
+                } catch (Throwable th) {
+                    if (z) {
+                        Thread.currentThread().interrupt();
                     }
-                } else {
-                    return true;
+                    throw th;
                 }
             }
-            return false;
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+            return obj;
         }
-        return true;
+        prb.b(qaf.a("Future was expected to be done: %s", future));
+        return null;
+    }
+
+    public static lu5 b(RuntimeException runtimeException) {
+        ?? obj = new Object();
+        obj.m(runtimeException);
+        return obj;
+    }
+
+    public static mu5 c(Object obj) {
+        if (obj == null) {
+            return mu5.b;
+        }
+        return new mu5(obj);
     }
 }

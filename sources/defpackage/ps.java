@@ -1,5 +1,5 @@
 package defpackage;
-public final class ps implements fm7 {
+public final class ps implements im7 {
     public final int a;
     public final String b;
 
@@ -9,7 +9,7 @@ public final class ps implements fm7 {
     }
 
     @Override
-    public final fs4 a() {
+    public final hs4 a() {
         return null;
     }
 
@@ -26,6 +26,6 @@ public final class ps implements fm7 {
     }
 
     @Override
-    public final void b(nz6 nz6Var) {
+    public final void b(qz6 qz6Var) {
     }
 }

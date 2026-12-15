@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class jn0 implements qmc {
+public final class jn0 implements xmc {
     public final byte a;
 
     public jn0(ij1 ij1Var) {
@@ -21,8 +21,8 @@ public final class jn0 implements qmc {
 
     @Override
     public final void a(Object obj) {
-        xa7 messageObject;
-        xa7 messageObject2;
+        ab7 messageObject;
+        ab7 messageObject2;
         int i;
         switch (this.a) {
             case 0:
@@ -58,8 +58,8 @@ public final class jn0 implements qmc {
                 return;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof v99) {
-                    ((v99) view4).c.invalidate();
+                if (view4 instanceof y99) {
+                    ((y99) view4).c.invalidate();
                     return;
                 }
                 return;
@@ -73,7 +73,7 @@ public final class jn0 implements qmc {
                 ((View) obj).setTranslationY(0.0f);
                 return;
             case 9:
-                ((jj3) ((View) obj)).invalidate();
+                ((kj3) ((View) obj)).invalidate();
                 return;
             case 10:
                 SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
@@ -91,10 +91,10 @@ public final class jn0 implements qmc {
                 ((View) obj).invalidate();
                 return;
             case 13:
-                ((pb5) obj).a();
+                ((rb5) obj).a();
                 return;
             case 14:
-                ((pb5) obj).b();
+                ((rb5) obj).b();
                 return;
             case 15:
                 ((Boolean) obj).getClass();
@@ -104,13 +104,13 @@ public final class jn0 implements qmc {
                 return;
             case 17:
                 View view7 = (View) obj;
-                if (view7 instanceof h77) {
-                    h77 h77Var = (h77) view7;
-                    h77Var.b.invalidate();
-                    h77Var.c.invalidate();
+                if (view7 instanceof k77) {
+                    k77 k77Var = (k77) view7;
+                    k77Var.b.invalidate();
+                    k77Var.c.invalidate();
                     return;
-                } else if (view7 instanceof v99) {
-                    ((v99) view7).c.invalidate();
+                } else if (view7 instanceof y99) {
+                    ((y99) view7).c.invalidate();
                     return;
                 } else {
                     view7.invalidate();
@@ -126,7 +126,7 @@ public final class jn0 implements qmc {
                     }
                     return;
                 }
-                bm.f3(new in6((byte) 7));
+                bm.f3(new kn6((byte) 7));
                 return;
             case 19:
                 SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
@@ -146,32 +146,32 @@ public final class jn0 implements qmc {
                 return;
             case 22:
                 View view8 = (View) obj;
-                if (view8 instanceof v99) {
-                    ((v99) view8).d.a(false, true);
+                if (view8 instanceof y99) {
+                    ((y99) view8).d.a(false, true);
                     return;
                 }
                 return;
             case 23:
                 HashSet hashSet = (HashSet) obj;
-                String str = fi6.D0().B.f;
-                hashSet.addAll(vm9.d0());
-                SharedPreferences.Editor edit = ij7.e1().edit();
+                String str = hi6.D0().B.f;
+                hashSet.addAll(ym9.d0());
+                SharedPreferences.Editor edit = lj7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
                 } else {
                     edit.putStringSet("translate_button_restricted_languages", hashSet);
                 }
                 edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                vm9.s = false;
+                ym9.s = false;
                 for (int i2 = 0; i2 < 4; i2++) {
                     try {
-                        ij7.s1(i2).l4.g();
+                        lj7.s1(i2).l4.g();
                     } catch (Exception unused) {
                     }
                 }
                 return;
             case 24:
-                ov7 e = ov7.e();
+                rv7 e = rv7.e();
                 if (((Boolean) obj).booleanValue()) {
                     i = 101;
                 } else {
@@ -189,15 +189,15 @@ public final class jn0 implements qmc {
                 return;
             case 27:
                 View view10 = (View) obj;
-                if (view10 instanceof rcb) {
-                    ((rcb) view10).a(true);
+                if (view10 instanceof ucb) {
+                    ((ucb) view10).a(true);
                     return;
                 }
                 return;
             default:
                 View view11 = (View) obj;
-                if (view11 instanceof rcb) {
-                    ((rcb) view11).c(true);
+                if (view11 instanceof ucb) {
+                    ((ucb) view11).c(true);
                     return;
                 }
                 return;

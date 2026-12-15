@@ -1,136 +1,61 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-public final class wyb implements fw2 {
-    public final IdentityHashMap a = new IdentityHashMap();
-    public boolean b;
-    public boolean c;
-    public HashSet d;
-    public boolean e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+public final class wyb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xyb b;
 
-    public final void a() {
-        this.a.clear();
-        this.d = null;
-        this.e = false;
+    public wyb(xyb xybVar, byte b) {
+        this.a = b;
+        this.b = xybVar;
     }
 
     @Override
-    public final void accept(Object obj) {
-        b((View) obj);
-    }
-
-    public final void b(View view) {
-        tg9 recycledViewPool;
-        if (view != null && this.a.put(view, Boolean.TRUE) == null) {
-            int i = 0;
-            if (!this.c) {
-                if (view instanceof oxb) {
-                    try {
-                        ((oxb) view).updateColors();
-                    } catch (Exception e) {
-                        zf4.g(e, true);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xyb xybVar = this.b;
+        switch (b) {
+            case 0:
+                if (xybVar.E == animator) {
+                    xybVar.E = null;
+                    Bitmap bitmap = xybVar.n;
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        xybVar.n = null;
                     }
-                }
-                try {
-                    xyb.a0(view);
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                }
-                Drawable background = view.getBackground();
-                if (background instanceof oxb) {
-                    try {
-                        ((oxb) background).updateColors();
-                    } catch (Exception e3) {
-                        zf4.g(e3, true);
+                    if (xybVar.w >= 0) {
+                        xybVar.w = -1;
+                        xybVar.requestLayout();
                     }
-                    background.invalidateSelf();
+                    xybVar.invalidate();
+                    return;
                 }
-                Drawable foreground = view.getForeground();
-                if (foreground instanceof oxb) {
-                    try {
-                        ((oxb) foreground).updateColors();
-                    } catch (Exception e4) {
-                        zf4.g(e4, true);
-                    }
-                    foreground.invalidateSelf();
-                }
-                view.invalidate();
-            } else {
-                HashSet hashSet = this.d;
-                if (view instanceof oxb) {
-                    ((oxb) view).addColorKeys(hashSet);
-                }
-                syb o = xyb.o(view, false);
-                if (o != null) {
-                    for (int i2 = 0; i2 < 6; i2++) {
-                        ryb rybVar = o.a[i2];
-                        if (rybVar != null) {
-                            xyb.f(rybVar, hashSet);
+                return;
+            default:
+                if (xybVar.h == animator) {
+                    xybVar.h = null;
+                    b1c b1cVar = xybVar.a;
+                    if (b1cVar.G != null) {
+                        b1cVar.G = null;
+                        gf0 gf0Var = b1cVar.b;
+                        if (gf0Var != null) {
+                            gf0Var.dispose();
+                            b1cVar.b = null;
                         }
+                        b1cVar.d = null;
+                        b1cVar.h = false;
+                        b1cVar.invalidate();
                     }
-                    if (o.b != null) {
-                        for (int i3 = 0; i3 < o.b.size(); i3++) {
-                            xyb.f((ryb) o.b.get(i3), hashSet);
-                        }
+                    if (xybVar.w >= 0) {
+                        xybVar.w = -1;
+                        xybVar.requestLayout();
+                        return;
                     }
-                    if (o.c != null) {
-                        for (int i4 = 0; i4 < o.c.size(); i4++) {
-                            xyb.f((ryb) o.c.get(i4), hashSet);
-                        }
-                    }
-                    ryb rybVar2 = o.e;
-                    if (rybVar2 != null) {
-                        xyb.f(rybVar2, hashSet);
-                    }
-                    ryb rybVar3 = o.f;
-                    if (rybVar3 != null) {
-                        xyb.f(rybVar3, hashSet);
-                    }
+                    return;
                 }
-            }
-            if (view instanceof RecyclerView) {
-                RecyclerView recyclerView = (RecyclerView) view;
-                boolean z = this.b;
-                for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
-                    b(recyclerView.getChildAt(i5));
-                }
-                for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
-                    b(recyclerView.Y(i6));
-                }
-                for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
-                    b(recyclerView.Q(i7));
-                }
-                for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
-                    b(recyclerView.R(i8));
-                }
-                if (z && (recycledViewPool = recyclerView.getRecycledViewPool()) != null) {
-                    ArrayList arrayList = new ArrayList();
-                    SparseArray sparseArray = recycledViewPool.a;
-                    for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-                        ArrayList arrayList2 = ((sg9) sparseArray.valueAt(i9)).a;
-                        for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                            arrayList.add(((bh9) arrayList2.get(i10)).a);
-                        }
-                    }
-                    while (i < arrayList.size()) {
-                        b((View) arrayList.get(i));
-                        i++;
-                    }
-                }
-            } else if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                while (i < viewGroup.getChildCount()) {
-                    b(viewGroup.getChildAt(i));
-                    i++;
-                }
-            }
+                return;
         }
     }
 }

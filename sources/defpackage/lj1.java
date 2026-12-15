@@ -20,13 +20,13 @@ public final class lj1 implements View.OnClickListener {
                 sj1Var.g0(view);
                 return;
             case 1:
-                gu5 gu5Var = sj1Var.w;
+                iu5 iu5Var = sj1Var.w;
                 if (sj1Var.y != null) {
                     z = true;
                 } else {
                     z = false;
                 }
-                gu5Var.n(z, new jj1(sj1Var, (byte) 1), new o1(sj1Var, (byte) 11), 0);
+                iu5Var.n(z, new jj1(sj1Var, (byte) 1), new o1(sj1Var, (byte) 11), 0);
                 sj1Var.K.I(0);
                 sj1Var.K.L(43);
                 sj1Var.h.d();

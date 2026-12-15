@@ -1,22 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class o8e {
-    public static final o8e b;
-    public static final o8e c;
-    public final CancellationException a;
+public final class o8e implements fz7 {
+    public static final o8e a = new Object();
 
     static {
-        if (ekf.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new o8e(null);
-        b = new o8e(null);
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
     }
 
-    public o8e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            gz7 gz7Var = (gz7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

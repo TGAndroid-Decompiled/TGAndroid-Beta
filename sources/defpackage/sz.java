@@ -23,7 +23,7 @@ public final class sz implements View.OnClickListener {
                 int e = (int) e00Var.c2.e();
                 if (value < e) {
                     bm.C3(e00Var.R1);
-                    o40.w(fi6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new m41(e00Var.c, e00Var.H0), 2131624069, 36);
+                    o40.w(hi6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new m41(e00Var.c, e00Var.H0), 2131624069, 36);
                     return;
                 }
                 e00Var.W0(value);

@@ -1,29 +1,86 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class hbc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final jbc b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class hbc extends wjc {
+    public final lp3 o3;
+    public final gn p3;
+    public Drawable q3;
+    public int r3;
+    public final Paint s3;
 
-    public hbc(jbc jbcVar, byte b) {
-        this.a = b;
-        this.b = jbcVar;
+    public hbc(Activity activity, int i, ebc ebcVar, yac yacVar, yac yacVar2, yxb yxbVar) {
+        super(activity, i, 0, false, ebcVar, yacVar, yacVar2, yxbVar);
+        this.o3 = new lp3((byte) 8);
+        this.p3 = new gn(320L, this, f73.h);
+        this.s3 = new Paint(1);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jbc jbcVar = this.b;
-        switch (b) {
-            case 0:
-                jbcVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jbcVar.h();
-                jbcVar.g();
-                return;
-            default:
-                jbcVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                jbcVar.h.invalidate();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.p3.d(canScrollVertically(-1));
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float height = getHeight();
+        float f = 0.0f;
+        for (int i2 = 0; i2 < getChildCount(); i2++) {
+            View childAt = getChildAt(i2);
+            if (childAt instanceof qbc) {
+                qbc qbcVar = (qbc) childAt;
+                if (qbcVar.F) {
+                    if (height > qbcVar.getY()) {
+                        height = qbcVar.getY();
+                        RecyclerView.T(qbcVar);
+                    }
+                    if (f < qbcVar.getY() + qbcVar.getHeight()) {
+                        f = qbcVar.getY() + qbcVar.getHeight();
+                        RecyclerView.T(qbcVar);
+                    }
+                }
+            }
+        }
+        if (f > height) {
+            int i3 = cyb.m9;
+            yxb yxbVar = this.o2;
+            int u0 = cyb.u0(i3, yxbVar);
+            Paint paint = this.s3;
+            paint.setColor(u0);
+            RectF rectF = bm.P;
+            rectF.set((getWidth() - bm.M(56.0f)) / 2.0f, height, (bm.M(56.0f) + getWidth()) / 2.0f, f);
+            canvas2.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
+            if (this.q3 == null) {
+                this.q3 = getContext().getResources().getDrawable(2131232211).mutate();
+            }
+            int u02 = cyb.u0(cyb.V8, yxbVar);
+            if (this.r3 != u02) {
+                Drawable drawable = this.q3;
+                this.r3 = u02;
+                drawable.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+            }
+            this.q3.setBounds((int) (rectF.left + bm.M(4.0f)), (int) (rectF.top + bm.M(2.66f)), (int) (rectF.left + bm.M(13.66f)), (int) (rectF.top + bm.M(12.32f)));
+            this.q3.draw(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        if (i > 0) {
+            canvas2.save();
+            RectF rectF2 = bm.P;
+            rectF2.set(0.0f, 0.0f, getWidth(), bm.M(12.0f));
+            this.o3.q(canvas2, rectF2, 1, d);
+            canvas2.restore();
+            canvas2.restore();
         }
     }
 }

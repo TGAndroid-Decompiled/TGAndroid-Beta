@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class ca extends c4 {
-    public static final Parcelable.Creator<ca> CREATOR = new igd((byte) 27);
+    public static final Parcelable.Creator<ca> CREATOR = new rgd((byte) 27);
     public final String a;
     public final String b;
     public final long c;
@@ -22,10 +22,10 @@ public final class ca extends c4 {
     public final String r;
     public final long s;
     public final String w;
-    public final enc x;
+    public final lnc x;
     public final JSONObject y;
 
-    public ca(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, enc encVar) {
+    public ca(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, lnc lncVar) {
         this.a = str;
         this.b = str2;
         this.c = j;
@@ -37,7 +37,7 @@ public final class ca extends c4 {
         this.r = str8;
         this.s = j2;
         this.w = str9;
-        this.x = encVar;
+        this.x = lncVar;
         if (!TextUtils.isEmpty(str6)) {
             try {
                 this.y = new JSONObject(str6);
@@ -97,9 +97,9 @@ public final class ca extends c4 {
             if (str7 != null) {
                 jSONObject.put("hlsSegmentFormat", str7);
             }
-            enc encVar = this.x;
-            if (encVar != null) {
-                jSONObject.put("vastAdsRequest", encVar.b());
+            lnc lncVar = this.x;
+            if (lncVar != null) {
+                jSONObject.put("vastAdsRequest", lncVar.b());
             }
         } catch (JSONException unused) {
         }
@@ -126,21 +126,21 @@ public final class ca extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 2, this.a);
-        c9f.l(parcel, 3, this.b);
-        c9f.q(parcel, 4, 8);
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 2, this.a);
+        m9f.l(parcel, 3, this.b);
+        m9f.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        c9f.l(parcel, 5, this.d);
-        c9f.l(parcel, 6, this.e);
-        c9f.l(parcel, 7, this.f);
-        c9f.l(parcel, 8, this.h);
-        c9f.l(parcel, 9, this.n);
-        c9f.l(parcel, 10, this.r);
-        c9f.q(parcel, 11, 8);
+        m9f.l(parcel, 5, this.d);
+        m9f.l(parcel, 6, this.e);
+        m9f.l(parcel, 7, this.f);
+        m9f.l(parcel, 8, this.h);
+        m9f.l(parcel, 9, this.n);
+        m9f.l(parcel, 10, this.r);
+        m9f.q(parcel, 11, 8);
         parcel.writeLong(this.s);
-        c9f.l(parcel, 12, this.w);
-        c9f.k(parcel, 13, this.x, i);
-        c9f.s(parcel, r);
+        m9f.l(parcel, 12, this.w);
+        m9f.k(parcel, 13, this.x, i);
+        m9f.s(parcel, r);
     }
 }

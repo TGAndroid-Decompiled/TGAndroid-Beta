@@ -1,46 +1,32 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class mr3 implements wbc {
-    public final byte[] a = new byte[4096];
+import java.util.concurrent.Executor;
+public final class mr3 implements Executor {
+    public static final mr3 b = new mr3((byte) 0);
+    public static final mr3 c = new mr3((byte) 1);
+    public static final mr3 d = new mr3((byte) 2);
+    public static final mr3 e = new mr3((byte) 3);
+    public final byte a;
 
-    @Override
-    public final void b(p68 p68Var, int i, int i2) {
-        p68Var.O(i);
+    public mr3(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final int c(u93 u93Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = u93Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read == -1) {
-            if (z) {
-                return -1;
-            }
-            throw new EOFException();
+    public final void execute(Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
+                return;
         }
-        return read;
-    }
-
-    @Override
-    public final void e(int i, p68 p68Var) {
-        c4c.b(this, p68Var, i);
-    }
-
-    @Override
-    public final int f(u93 u93Var, int i, boolean z) {
-        return c(u93Var, i, z);
-    }
-
-    @Override
-    public final void d(long j) {
-    }
-
-    @Override
-    public final void g(fs4 fs4Var) {
-    }
-
-    @Override
-    public final void a(long j, int i, int i2, int i3, vbc vbcVar) {
     }
 }

@@ -1,15 +1,26 @@
 package defpackage;
-public final class sm3 implements qmc {
+public final class sm3 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final ym3 b;
 
-    public sm3(Object obj, byte b) {
+    public sm3(ym3 ym3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ym3Var;
     }
 
     @Override
-    public final void a(java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sm3.a(java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        ym3 ym3Var = this.b;
+        switch (b) {
+            case 0:
+                for (nm3 nm3Var : ym3Var.S.f0) {
+                    ((nb6) nm3Var.a.getLayoutManager()).u = false;
+                }
+                return;
+            default:
+                ym3Var.K();
+                return;
+        }
     }
 }

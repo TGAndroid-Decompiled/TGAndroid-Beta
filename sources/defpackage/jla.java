@@ -1,59 +1,80 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class jla extends LinearLayout {
-    public TextView a;
-    public dd6 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+public final class jla extends ImageSpan {
+    public static zcc b;
+    public final byte a = 1;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public jla() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jla.<init>():void");
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        dd6 dd6Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i == 0) {
-            textView2.setText(fi6.a0(null, null, 2131752115, c4c.k(new StringBuilder("+"), ij7.s1(i2).X1(Long.valueOf(wkc.h(i2).n)).phone, sf8.g())));
-            String M0 = fi6.M0(2131752114, null);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-            int indexOf = M0.indexOf("**");
-            int lastIndexOf = M0.lastIndexOf("**");
-            if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-                spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-                spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-                try {
-                    spannableStringBuilder.setSpan(new dic(fi6.M0(2131752113, null), (owb) null), indexOf, lastIndexOf - 2, 33);
-                } catch (Exception e) {
-                    zf4.g(e, true);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = getDrawable();
+                canvas.save();
+                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+                int i6 = fontMetricsInt.descent;
+                canvas.translate(f, ((i4 + i6) - ((i6 - fontMetricsInt.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
+                if (hi6.a0) {
+                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
                 }
-            }
-            dd6Var.setText(spannableStringBuilder);
-            textView.setText(fi6.M0(2131752111, null));
-            textView3.setVisibility(0);
-            textView3.setText(fi6.M0(2131752112, null));
-        } else if (i == 1) {
-            textView2.setText(fi6.M0(2131742260, null));
-            dd6Var.setText(fi6.M0(2131742259, null));
-            textView.setText(fi6.M0(2131742257, null));
-            textView3.setVisibility(0);
-            textView3.setText(fi6.M0(2131742258, null));
-        } else if (i == 2) {
-            textView2.setText(fi6.M0(2131749264, null));
-            dd6Var.setText(fi6.M0(2131749265, null));
-            textView.setText(fi6.M0(2131749266, null));
-            textView3.setVisibility(8);
+                drawable.draw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                return;
         }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                Rect bounds = getDrawable().getBounds();
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.descent;
+                    int i4 = fontMetricsInt2.ascent;
+                    int i5 = ((i3 - i4) / 2) + i4;
+                    int i6 = (bounds.bottom - bounds.top) / 2;
+                    int i7 = i5 - i6;
+                    fontMetricsInt.ascent = i7;
+                    fontMetricsInt.top = i7;
+                    int i8 = i5 + i6;
+                    fontMetricsInt.bottom = i8;
+                    fontMetricsInt.descent = i8;
+                }
+                return bounds.right;
+            default:
+                return getDrawable().getBounds().width();
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 1:
+                float textSize = textPaint.getTextSize() * 0.89f;
+                int i = (int) (0.02f * textSize);
+                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
+                super.updateDrawState(textPaint);
+                return;
+            default:
+                super.updateDrawState(textPaint);
+                return;
+        }
+    }
+
+    public jla(Drawable drawable) {
+        super(drawable);
     }
 }

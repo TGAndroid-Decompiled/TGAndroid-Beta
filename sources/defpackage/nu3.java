@@ -1,8 +1,6 @@
 package defpackage;
+public interface nu3 {
+    public static final yc3 t = new yc3((byte) 26);
 
-import android.view.View;
-public abstract class nu3 {
-    public static void a(View view, float f, float f2) {
-        view.drawableHotspotChanged(f, f2);
-    }
+    void release();
 }

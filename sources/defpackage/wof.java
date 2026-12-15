@@ -1,41 +1,27 @@
 package defpackage;
-public final class wof extends buf {
-    private static final wof zzb;
-    private int zzd;
-    private juf zze;
-    private juf zzf;
-    private lpf zzg;
 
-    static {
-        wof wofVar = new wof();
-        zzb = wofVar;
-        buf.e(wof.class, wofVar);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class wof extends c4 {
+    public static final Parcelable.Creator<wof> CREATOR = new sff((byte) 18);
+    public final int a;
+    public final ArrayList b;
+    public final p1f c;
 
-    public wof() {
-        xvf xvfVar = xvf.d;
-        this.zze = xvfVar;
-        this.zzf = xvfVar;
+    public wof(int i, ArrayList arrayList, p1f p1fVar) {
+        this.a = i;
+        this.b = arrayList;
+        this.c = p1fVar;
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new auf(zzb);
-                }
-                return new wof();
-            }
-            return new yvf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", upf.class, "zzf", ilf.class, "zzg"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m9f.p(parcel, 2, this.b);
+        m9f.k(parcel, 3, this.c, i);
+        m9f.s(parcel, r);
     }
 }

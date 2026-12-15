@@ -36,7 +36,7 @@ public final class qx2 implements RequestDelegate {
                         by2Var.getUserConfig().u(false);
                         bm.f3(new hx2(by2Var, (byte) 7));
                         if (o21.a) {
-                            zf4.b("load contacts don't change");
+                            bg4.b("load contacts don't change");
                             return;
                         }
                         return;
@@ -48,46 +48,46 @@ public final class qx2 implements RequestDelegate {
                 }
                 return;
             case 1:
-                lj6 lj6Var = (lj6) obj;
+                nj6 nj6Var = (nj6) obj;
                 if (tLObject != null) {
-                    bm.f3(new bh2(lj6Var, tLObject, this.b, (byte) 28));
+                    bm.f3(new bh2(nj6Var, tLObject, this.b, (byte) 28));
                     return;
                 }
                 return;
             case 2:
-                zj6 zj6Var = (zj6) obj;
+                bk6 bk6Var = (bk6) obj;
                 if (tL_error == null) {
-                    bm.f3(new bh2(zj6Var, this.b, tLObject, (byte) 1));
+                    bm.f3(new bh2(bk6Var, this.b, tLObject, (byte) 1));
                     return;
                 }
                 return;
             case 3:
-                bm.f3(new ew6((h2a) obj, tLObject, this.b, (byte) 24));
+                bm.f3(new hw6((k2a) obj, tLObject, this.b, (byte) 24));
                 return;
             case 4:
-                p6a p6aVar = (p6a) obj;
+                s6a s6aVar = (s6a) obj;
                 if (j != 0) {
-                    p6aVar.getMessagesStorage().t1(j);
+                    s6aVar.getMessagesStorage().u1(j);
                     return;
                 }
                 return;
             case 5:
-                nga ngaVar = (nga) obj;
+                qga qgaVar = (qga) obj;
                 if (tL_error == null) {
-                    ngaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    qgaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
                 }
                 if (j != 0) {
-                    ngaVar.getMessagesStorage().t1(j);
+                    qgaVar.getMessagesStorage().u1(j);
                     return;
                 }
                 return;
             case 6:
-                bm.f3(new ffb((yfb) obj, this.b, tLObject, (byte) 0));
+                bm.f3(new ifb((bgb) obj, this.b, tLObject, (byte) 0));
                 return;
             default:
-                s8c s8cVar = (s8c) obj;
-                s8cVar.getClass();
-                bm.f3(new ffb(s8cVar, this.b, tLObject, (byte) 7));
+                z8c z8cVar = (z8c) obj;
+                z8cVar.getClass();
+                bm.f3(new ifb(z8cVar, this.b, tLObject, (byte) 7));
                 return;
         }
     }

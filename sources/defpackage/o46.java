@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
-public final class o46 implements m8, mmc {
-    public final h56 a;
+import android.animation.ValueAnimator;
+public final class o46 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final j56 b;
 
-    public o46(h56 h56Var) {
-        this.a = h56Var;
+    public o46(j56 j56Var, byte b) {
+        this.a = b;
+        this.b = j56Var;
     }
 
     @Override
-    public final void h(Object obj, TLRPC.Document document, Boolean bool) {
-        x46 Y = this.a.Y(obj, document, true);
-        if (bool.booleanValue()) {
-            Y.setScale(1.5f);
-        }
-    }
-
-    @Override
-    public final void n(KeyEvent keyEvent) {
-        h56 h56Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (h56Var = this.a).s1) != null && o8Var.isShowing()) {
-            h56Var.s1.d(true);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        j56 j56Var = this.b;
+        switch (b) {
+            case 0:
+                j56Var.K1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                j56Var.K1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
     }
 }

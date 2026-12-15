@@ -1,17 +1,14 @@
 package defpackage;
-public final class xxe implements cz7 {
-    public static final xxe a = new Object();
+public final class xxe {
+    public final r8f a;
+    public final zwe b;
+    public final lwe c;
+    public final x3f d;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public xxe(o9d o9dVar) {
+        this.a = (r8f) o9dVar.a;
+        this.b = (zwe) o9dVar.b;
+        this.c = (lwe) o9dVar.c;
+        this.d = (x3f) o9dVar.d;
     }
 }

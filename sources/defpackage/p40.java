@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class p40 implements rv3 {
+public final class p40 implements tv3 {
     public int a;
 
     @Override

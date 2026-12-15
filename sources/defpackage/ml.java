@@ -27,7 +27,7 @@ public final class ml extends CharacterStyle {
                 textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
                 return;
             default:
-                textPaint.setColor(vxb.p1(textPaint.getAlpha() / 255.0f, this.b));
+                textPaint.setColor(cyb.p1(textPaint.getAlpha() / 255.0f, this.b));
                 return;
         }
     }

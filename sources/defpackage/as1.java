@@ -34,7 +34,7 @@ public final class as1 implements re2 {
             if (gw1Var.c() != 0) {
                 bundle.putLong("topic_id", gw1Var.c());
             }
-            gw1Var.presentFragment(new b49(bundle, gw1Var.Ga));
+            gw1Var.presentFragment(new e49(bundle, gw1Var.Ga));
         }
     }
 
@@ -43,11 +43,11 @@ public final class as1 implements re2 {
         int i;
         gw1 gw1Var = this.a;
         i = ((e) gw1Var).currentAccount;
-        SharedPreferences sharedPreferences = ij7.s1(i).Z3;
-        boolean z = sharedPreferences.getBoolean("sound_enabled_" + mx7.p(gw1Var.l6, gw1Var.c(), false), true);
+        SharedPreferences sharedPreferences = lj7.s1(i).Z3;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + px7.p(gw1Var.l6, gw1Var.c(), false), true);
         boolean z2 = !z ? 1 : 0;
         SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putBoolean("sound_enabled_" + mx7.p(gw1Var.l6, gw1Var.c(), false), z2).apply();
+        edit.putBoolean("sound_enabled_" + px7.p(gw1Var.l6, gw1Var.c(), false), z2).apply();
         if (m41.a(gw1Var)) {
             m41.S(z ? 1 : 0, gw1Var.getResourceProvider(), gw1Var).j();
         }

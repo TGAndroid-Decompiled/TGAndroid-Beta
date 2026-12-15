@@ -1,17 +1,14 @@
 package defpackage;
-public final class s2f implements cz7 {
-    public static final s2f a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, new ivd(1)));
-    }
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class s2f {
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static boolean a(defpackage.b46 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s2f.a(b46, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

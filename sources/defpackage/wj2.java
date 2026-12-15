@@ -12,7 +12,7 @@ public final class wj2 extends InputStream {
         try {
             this.c = ca3Var.open(ia3Var);
         } catch (IOException e) {
-            irb.c(e);
+            prb.c(e);
             throw null;
         }
     }

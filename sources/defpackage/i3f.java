@@ -1,9 +1,15 @@
 package defpackage;
 public abstract class i3f {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
-        }
-        gja.j(ms9.j(i, "Expected positive parallelism level, but got "));
+    public static w86 a(qv4 qv4Var) {
+        zl5 zl5Var = zl5.d;
+        ?? obj = new Object();
+        obj.a = qv4Var;
+        obj.b = zl5Var;
+        return obj;
+    }
+
+    public static uqb b(qv4 qv4Var) {
+        qv4Var.getClass();
+        return new uqb(qv4Var);
     }
 }

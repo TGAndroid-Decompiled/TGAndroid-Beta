@@ -1,89 +1,27 @@
 package defpackage;
+public final class h05 implements Runnable {
+    public final byte a;
+    public final j05 b;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class h05 extends zf9 {
-    public final rxb c;
-    public boolean d;
-    public e e;
-    public TLRPC.TL_payments_checkedGiftCode f;
-    public String h;
-    public my0 n;
-
-    public h05(rxb rxbVar) {
-        this.c = rxbVar;
+    public h05(j05 j05Var, byte b) {
+        this.a = b;
+        this.b = j05Var;
     }
 
     @Override
-    public final boolean D(bh9 bh9Var) {
-        return false;
-    }
-
-    public abstract void E();
-
-    public abstract void F(TLObject tLObject);
-
-    @Override
-    public final int b() {
-        return 5;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0) {
-            if (i == 1) {
-                return 1;
-            }
-            if (i == 2) {
-                return 2;
-            }
-            if (i == 3) {
-                return 3;
-            }
-            if (i == 4) {
-                return 4;
-            }
-            return 5;
+    public final void run() {
+        byte b = this.a;
+        j05 j05Var = this.b;
+        switch (b) {
+            case 0:
+                j05Var.E();
+                return;
+            default:
+                om3 om3Var = new om3(io4.j(3, "onlySelect", "dialogsType", true));
+                om3Var.E2 = new u64(j05Var, "https://t.me/giftcode/" + j05Var.h, (byte) 5);
+                j05Var.e.presentFragment(om3Var);
+                ((k05) j05Var).r.dismiss();
+                return;
         }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.bh9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h05.t(bh9, int):void");
-    }
-
-    @Override
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        View zb6Var;
-        Context context = viewGroup.getContext();
-        rxb rxbVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            zb6Var = new sl5(context, rxbVar);
-                        } else {
-                            zb6Var = new View(context);
-                        }
-                    } else {
-                        zb6Var = new p8(context, rxbVar);
-                        zb6Var.setPadding(0, 0, 0, bm.M(14.0f));
-                    }
-                } else {
-                    zb6Var = new evb(context, rxbVar);
-                }
-            } else {
-                zb6Var = new dsb(context, rxbVar);
-            }
-        } else {
-            zb6Var = new zb6(context, rxbVar);
-        }
-        return a37.h(zb6Var, zb6Var, -1, -2);
     }
 }

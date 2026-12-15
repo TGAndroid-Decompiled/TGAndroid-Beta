@@ -16,7 +16,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
-public final class an0 extends Drawable implements oxb {
+public final class an0 extends Drawable implements vxb {
     public final Paint E;
     public int F;
     public boolean G;
@@ -87,14 +87,14 @@ public final class an0 extends Drawable implements oxb {
         Rect bounds = getBounds();
         if (!bounds.isEmpty() && this.H != 0) {
             rm0 rm0Var = this.b;
-            b55 w = rm0.w(rm0Var.r);
+            d55 w = rm0.w(rm0Var.r);
             int i2 = 0;
             if (!this.G) {
-                boolean z2 = w instanceof g55;
+                boolean z2 = w instanceof i55;
                 Matrix matrix = this.c;
                 Matrix matrix2 = this.e;
                 if (z2) {
-                    int i3 = ((g55) w).b;
+                    int i3 = ((i55) w).b;
                     int i4 = this.F;
                     Paint paint = this.E;
                     if (i4 != i3 || this.f == null) {
@@ -112,9 +112,9 @@ public final class an0 extends Drawable implements oxb {
                     paint.setAlpha(this.H);
                     canvas.drawRect(bounds, paint);
                     return;
-                } else if ((w instanceof f55) && (i = Build.VERSION.SDK_INT) >= 28) {
-                    f55 f55Var = (f55) w;
-                    Bitmap bitmap = f55Var.f;
+                } else if ((w instanceof h55) && (i = Build.VERSION.SDK_INT) >= 28) {
+                    h55 h55Var = (h55) w;
+                    Bitmap bitmap = h55Var.f;
                     if (bitmap != null) {
                         boolean z3 = true;
                         if (this.F == -16777216 && this.f != null) {
@@ -147,7 +147,7 @@ public final class an0 extends Drawable implements oxb {
                         matrix2.set(matrix);
                         matrix2.postTranslate(bounds.left, bounds.top + i2);
                         this.f.setLocalMatrix(matrix2);
-                        Matrix b = f55Var.b();
+                        Matrix b = h55Var.b();
                         Matrix matrix3 = this.r;
                         matrix3.set(b);
                         matrix3.postTranslate(-rm0Var.d, -rm0Var.e);
@@ -197,7 +197,7 @@ public final class an0 extends Drawable implements oxb {
             this.b.updateColors();
             invalidateSelf();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 

@@ -1,218 +1,89 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.RectF;
-import android.text.Spannable;
-import android.text.TextPaint;
-import android.view.Menu;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.NumberTextView;
-public final class ud8 extends ChatActivityEnterView {
-    public ValueAnimator V7;
-    public int W7;
-    public int X7;
-    public int Y7;
-    public final bf8 Z7;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
+public final class ud8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final ef8 c;
 
-    public ud8(bf8 bf8Var, Activity activity, bf8 bf8Var2, yv0 yv0Var) {
-        super(activity, bf8Var2, null, true, yv0Var);
-        this.Z7 = bf8Var;
+    public ud8(ef8 ef8Var, boolean z, byte b) {
+        this.a = b;
+        this.c = ef8Var;
+        this.b = z;
     }
 
     @Override
-    public final void B2(int i, boolean z) {
-        super.B2(i, z);
-        U2();
-    }
-
-    @Override
-    public final boolean D1() {
-        long messageMinPrice;
-        int i;
-        int i2;
-        if (this.p2.getAlpha() < 0.5f) {
-            n1();
-            return false;
-        }
-        bf8 bf8Var = this.Z7;
-        if (bf8Var.p1.f) {
-            long j = bf8Var.l3;
-            messageMinPrice = bf8Var.getMessageMinPrice();
-            long max = Math.max(j, messageMinPrice);
-            TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
-            CharSequence j0 = xa7.j0(textWithEntities, false, false, new TextPaint());
-            int length = j0.length();
-            int[] iArr = ij7.s1(bf8Var.d2).W3;
-            if (iArr != null && iArr.length > 2) {
-                i = iArr[2];
-            } else {
-                i = 400;
-            }
-            if (length > i) {
-                NumberTextView numberTextView = this.c0;
-                if (numberTextView != null) {
-                    bm.D3(3.5f, numberTextView, null);
-                    try {
-                        this.c0.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                }
-                return false;
-            }
-            if (!bf8Var.p0(true)) {
-                if (j0 instanceof Spannable) {
-                    Spannable spannable = (Spannable) j0;
-                    i2 = ((bn[]) spannable.getSpans(0, j0.length(), bn.class)).length + ((ly3[]) spannable.getSpans(0, j0.length(), ly3.class)).length;
-                } else {
-                    i2 = 0;
-                }
-                int i3 = (int) max;
-                if (i2 > lm5.b(bf8Var.d2, i3, 2) || j0.length() > lm5.b(bf8Var.d2, i3, 1)) {
-                    bf8Var.B0();
-                    return false;
-                }
-            }
-            bf8Var.m0.n(textWithEntities, max);
-            this.F0.setText("");
-            bm.w1(this);
-            bf8Var.l3 = 0L;
-            bf8Var.b0(true);
-            Q(true);
-            return true;
-        }
-        return super.D1();
-    }
-
-    @Override
-    public final void E0(Menu menu) {
-        gw1.D6(menu, null, false, !this.Z7.p1.f, true, true);
-    }
-
-    @Override
-    public final boolean E1(boolean z, int i, int i2, long j, boolean z2) {
-        bf8 bf8Var = this.Z7;
-        if (ij7.s1(bf8Var.d2).x2()) {
-            i5.b(bf8Var.d2);
-            return false;
-        }
-        return super.E1(z, i, i2, j, z2);
-    }
-
-    @Override
-    public final void F2(boolean z) {
-        boolean z2;
-        bf8 bf8Var = this.Z7;
-        if (!bf8Var.g1 && !bf8Var.h1) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        G2(z2, z);
-    }
-
-    @Override
-    public final void R1(float f, float f2, float f3, boolean z) {
-        LinearLayout linearLayout = this.Z7.H1;
-        if (linearLayout != null) {
-            linearLayout.setTranslationX((1.0f - f3) * f);
-        }
-        super.R1(f, f2, f3, z);
-    }
-
-    public final void U2() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ud8.U2():void");
-    }
-
-    @Override
-    public final void X0() {
-        U2();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public final void onAnimationEnd(Animator animator) {
         float f;
-        TextView textView;
-        TextView textView2;
-        if (!isEnabled()) {
-            RectF rectF = bm.P;
-            float width = getWidth();
-            bf8 bf8Var = this.Z7;
-            if (bf8Var.J1 != null) {
-                f = this.E * 1.5f;
-            } else {
-                f = 0.0f;
-            }
-            rectF.set(0.0f, 0.0f, width + f, getHeight());
-            boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
-            if (motionEvent.getAction() == 0) {
-                if (contains && (textView2 = bf8Var.J1) != null) {
-                    textView2.setPressed(true);
+        float hideInterfaceAlpha;
+        byte b = this.a;
+        boolean z = this.b;
+        ef8 ef8Var = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    ef8Var.S2.setVisibility(8);
+                    ef8Var.S2.k();
+                    return;
                 }
-            } else if (motionEvent.getAction() == 1) {
-                TextView textView3 = bf8Var.J1;
-                if (textView3 != null) {
-                    if (contains && textView3.isPressed()) {
-                        bf8Var.S0();
-                    }
-                    bf8Var.J1.setPressed(false);
+                return;
+            default:
+                zjb zjbVar = ef8Var.d0;
+                b6 b6Var = ef8Var.W;
+                ImageView imageView = ef8Var.V;
+                ImageView imageView2 = ef8Var.U;
+                bf8 bf8Var = ef8Var.P0;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
                 }
-            } else if (motionEvent.getAction() == 3 && (textView = bf8Var.J1) != null) {
-                textView.setPressed(false);
-            }
-            TextView textView4 = bf8Var.J1;
-            if (textView4 == null || !textView4.isPressed()) {
-                return false;
-            }
-            return true;
+                ef8Var.E3 = f;
+                bf8Var.setTranslationY((-bm.M(8.0f)) * ef8Var.E3);
+                bf8Var.setAlpha(1.0f - ef8Var.E3);
+                imageView2.setTranslationY((-bm.M(8.0f)) * ef8Var.E3);
+                imageView2.setAlpha(1.0f - ef8Var.E3);
+                imageView.setTranslationY((-bm.M(8.0f)) * ef8Var.E3);
+                imageView.setAlpha(1.0f - ef8Var.E3);
+                b6Var.setTranslationY((-bm.M(8.0f)) * ef8Var.E3);
+                b6Var.setAlpha((1.0f - ef8Var.E3) * ef8Var.F2);
+                fe8 fe8Var = ef8Var.x1;
+                if (fe8Var != null) {
+                    fe8Var.setTranslationY(bm.M(8.0f) * ef8Var.E3);
+                    ef8Var.x1.setAlpha(1.0f - ef8Var.E3);
+                }
+                if (zjbVar != null) {
+                    zjbVar.setTranslationY((-bm.M(8.0f)) * ef8Var.E3);
+                    zjbVar.setAlpha(1.0f - ef8Var.E3);
+                }
+                ef8Var.l0.setAlpha(1.0f - ef8Var.E3);
+                af8 af8Var = ef8Var.r1;
+                if (af8Var != null) {
+                    f2 = ((emb) af8Var).d.W;
+                }
+                hideInterfaceAlpha = ef8Var.getHideInterfaceAlpha();
+                fe8 fe8Var2 = ef8Var.e0;
+                if (fe8Var2 != null) {
+                    fe8Var2.setAlpha((1.0f - ef8Var.E3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                ImageView imageView3 = ef8Var.o0;
+                if (imageView3 != null) {
+                    imageView3.setAlpha((1.0f - ef8Var.E3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                fe8 fe8Var3 = ef8Var.q0;
+                if (fe8Var3 != null) {
+                    fe8Var3.setAlpha((1.0f - ef8Var.E3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                xd8 xd8Var = ef8Var.C1;
+                if (xd8Var != null) {
+                    xd8Var.setAlpha(1.0f - ef8Var.E3);
+                    ef8Var.invalidate();
+                }
+                ef8Var.D0.invalidate();
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean f2(Runnable runnable) {
-        this.Z7.X(runnable);
-        return true;
-    }
-
-    @Override
-    public final void g1(int i, int i2) {
-        bf8 bf8Var = this.Z7;
-        if (bf8Var.C1 != null) {
-            this.c4 = true;
-            this.X7 = this.F0.getMeasuredHeight();
-            this.Y7 = this.F0.getScrollY();
-            invalidate();
-            bf8Var.invalidate();
-            this.W7 = bf8Var.C1.getBackgroundTop();
-        }
-    }
-
-    @Override
-    public final int getMessagesCount() {
-        if (this.Z7.p1.f) {
-            return 1;
-        }
-        return super.getMessagesCount();
-    }
-
-    @Override
-    public final long getStarsPrice() {
-        long messageMinPrice;
-        bf8 bf8Var = this.Z7;
-        if (bf8Var.p1.f) {
-            messageMinPrice = bf8Var.getMessageMinPrice();
-            return Math.max(messageMinPrice, bf8Var.l3);
-        }
-        return super.getStarsPrice();
-    }
-
-    @Override
-    public final boolean v() {
-        return this.Z7.p0(true);
     }
 }

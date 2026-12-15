@@ -1,32 +1,20 @@
 package defpackage;
-public final class emf extends buf {
+public final class emf extends luf {
     private static final emf zzb;
     private int zzd;
     private int zze;
     private int zzf;
-    private euf zzg;
-    private euf zzh;
-    private juf zzi;
-    private juf zzj;
-    private int zzk;
+    private int zzg;
+    private tuf zzh = hwf.d;
 
     static {
         emf emfVar = new emf();
         zzb = emfVar;
-        buf.e(emf.class, emfVar);
-    }
-
-    public emf() {
-        cuf cufVar = cuf.d;
-        this.zzg = cufVar;
-        this.zzh = cufVar;
-        xvf xvfVar = xvf.d;
-        this.zzi = xvfVar;
-        this.zzj = xvfVar;
+        luf.e(emf.class, emfVar);
     }
 
     @Override
-    public final Object h(int i, buf bufVar) {
+    public final Object h(int i, luf lufVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -37,11 +25,11 @@ public final class emf extends buf {
                         }
                         return zzb;
                     }
-                    return new auf(zzb);
+                    return new kuf(zzb);
                 }
                 return new emf();
             }
-            return new yvf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", ohf.s, "zzg", "zzh", "zzi", "zzj", "zzk", bm2.r});
+            return new iwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", cmf.class});
         }
         return (byte) 1;
     }

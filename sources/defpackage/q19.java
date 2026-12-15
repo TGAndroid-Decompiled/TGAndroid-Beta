@@ -1,59 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-public final class q19 implements b55, k45 {
-    public final tm0 a;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class q19 implements xt5 {
+    public final Runnable[] a;
 
-    public q19(tm0 tm0Var) {
-        this.a = tm0Var;
+    public q19(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
     @Override
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().J(f, f2, f3, f4, canvas);
-    }
-
-    @Override
-    public final int a() {
-        return ((k45) b()).a();
-    }
-
-    public final b55 b() {
-        a55 f = j45.f();
-        boolean z = f.a;
-        tm0 tm0Var = this.a;
-        if (!z) {
-            return tm0Var.c;
+    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.B()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                db9 y = imageReceiver.y();
+                if (y == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (y.u()) {
+                    y.B0 = new gl8(runnableArr, (byte) 27);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
+            }
         }
-        if (f.b && Build.VERSION.SDK_INT >= 33) {
-            return tm0Var.a;
-        }
-        return tm0Var.b;
     }
 
     @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((k45) b()).d(f, f2, i, canvas, rectF);
+    public final void q(ImageReceiver imageReceiver) {
     }
 
     @Override
-    public final int e() {
-        return ((k45) b()).e();
-    }
-
-    @Override
-    public final int f() {
-        return ((k45) b()).f();
-    }
-
-    @Override
-    public final boolean g() {
-        b55 b = b();
-        if ((b instanceof k45) && ((k45) b).g()) {
-            return true;
-        }
-        return false;
+    public final void x(int i, Drawable drawable) {
     }
 }

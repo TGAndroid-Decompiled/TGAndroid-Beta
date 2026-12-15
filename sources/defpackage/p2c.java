@@ -1,27 +1,12 @@
 package defpackage;
-public class p2c {
-    public final String c;
-    public int d;
-    public final q2c e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
 
-    public p2c(q2c q2cVar, String str) {
-        this.e = q2cVar;
-        this.c = str;
-        q2cVar.a++;
-    }
+import android.graphics.Bitmap;
+public final class p2c {
+    public final Bitmap a;
+    public final gn b;
 
-    public String toString() {
-        String p;
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        if (this.b < 0) {
-            p = "not done";
-        } else {
-            p = a37.p(new StringBuilder(), this.b - this.a, "ms");
-        }
-        sb.append(p);
-        return sb.toString();
+    public p2c(q2c q2cVar, Bitmap bitmap) {
+        this.b = new gn(0.0f, q2cVar.n, 0L, 240L, f73.h);
+        this.a = bitmap;
     }
 }

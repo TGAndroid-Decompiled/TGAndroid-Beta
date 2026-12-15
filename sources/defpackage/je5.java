@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.view.TextureView;
-public final class je5 implements rm8 {
-    public final sf5 a;
+import android.widget.LinearLayout;
+import org.telegram.ui.LaunchActivity;
+public final class je5 extends LinearLayout {
+    public boolean a;
+    public final oy7 b;
+    public final fe5 c;
+    public final ge5 d;
 
-    public je5(sf5 sf5Var) {
-        this.a = sf5Var;
+    public je5(LaunchActivity launchActivity, oy7 oy7Var, fe5 fe5Var, ge5 ge5Var) {
+        super(launchActivity);
+        this.b = oy7Var;
+        this.c = fe5Var;
+        this.d = ge5Var;
+        this.a = false;
     }
 
     @Override
-    public final void h(xa7 xa7Var) {
-        sf5 sf5Var = this.a;
-        sf5Var.F1.O0(true);
-        sf5Var.R3.f.r0(bm.M(13.0f), bm.M(13.0f), 0, 0);
-        sf5Var.b.invalidate();
+    public final void onMeasure(int i, int i2) {
+        this.a = true;
+        oy7 oy7Var = this.b;
+        oy7Var.setItemCount(5);
+        fe5 fe5Var = this.c;
+        fe5Var.setItemCount(5);
+        ge5 ge5Var = this.d;
+        ge5Var.setItemCount(5);
+        oy7Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        fe5Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        ge5Var.getLayoutParams().height = bm.M(54.0f) * 5;
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
     @Override
-    public final TextureView m0() {
-        return null;
-    }
-
-    @Override
-    public final void w0(xa7 xa7Var) {
-        this.a.b.invalidate();
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public class fa8 extends c4 {
-    public static final Parcelable.Creator<fa8> CREATOR = new xwe((byte) 7);
-    public final int a;
-    public final Float b;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class fa8 {
+    private Path a = new Path();
+    public float b = -1.0f;
+    public final ArrayList c = new ArrayList();
 
-    public fa8(int i, Float f) {
-        boolean z = true;
-        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
-            z = false;
+    public final void a(String str, float f) {
+        try {
+            ?? obj = new Object();
+            obj.a = new ArrayList();
+            obj.b = f * 1.0f;
+            String[] split = str.split(" ");
+            int i = 0;
+            while (i < split.length) {
+                char charAt = split[i].charAt(0);
+                if (charAt != 'C') {
+                    if (charAt != 'L') {
+                        if (charAt == 'M') {
+                            ?? obj2 = new Object();
+                            obj2.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                            i += 2;
+                            obj2.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                            obj.a.add(obj2);
+                        }
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                        i += 2;
+                        obj3.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                        obj.a.add(obj3);
+                    }
+                } else {
+                    ?? obj4 = new Object();
+                    obj4.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    obj4.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
+                    obj4.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
+                    obj4.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
+                    obj4.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
+                    i += 6;
+                    obj4.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    obj.a.add(obj4);
+                }
+                i++;
+            }
+            this.c.add(obj);
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
-        z6f.a("Invalid PatternItem: type=" + i + " length=" + f, z);
-        this.a = i;
-        this.b = f;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fa8)) {
-            return false;
-        }
-        fa8 fa8Var = (fa8) obj;
-        if (this.a == fa8Var.a && x5f.a(this.b, fa8Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
-    }
-
-    public String toString() {
-        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        c9f.e(parcel, 3, this.b);
-        c9f.s(parcel, r);
+    public final void b(android.graphics.Canvas r20, android.graphics.Paint r21, float r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fa8.b(android.graphics.Canvas, android.graphics.Paint, float):void");
     }
 }

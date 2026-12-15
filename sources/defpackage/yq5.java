@@ -1,22 +1,40 @@
 package defpackage;
-public final class yq5 {
-    public static final yq5 a;
-    public static final yq5 b;
-    public static final yq5[] c;
 
-    static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new yq5[]{r0, r1};
-    }
+import org.telegram.tgnet.TLRPC;
+public interface yq5 {
+    boolean a();
 
-    public static yq5 valueOf(String str) {
-        return (yq5) Enum.valueOf(yq5.class, str);
-    }
+    void b(boolean z, boolean z2);
 
-    public static yq5[] values() {
-        return (yq5[]) c.clone();
-    }
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    boolean g();
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    ab7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean k();
+
+    boolean l();
 }

@@ -19,10 +19,10 @@ public final class ec1 implements fc1 {
                 ((ScheduledFuture) obj).cancel(false);
                 return;
             case 1:
-                ((qv4) obj).invoke(th);
+                ((sv4) obj).invoke(th);
                 return;
             default:
-                ((bs3) obj).dispose();
+                ((ds3) obj).dispose();
                 return;
         }
     }
@@ -34,9 +34,9 @@ public final class ec1 implements fc1 {
             case 0:
                 return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
             case 1:
-                return "CancelHandler.UserSupplied[" + ((qv4) obj).getClass().getSimpleName() + '@' + gc3.a(this) + ']';
+                return "CancelHandler.UserSupplied[" + ((sv4) obj).getClass().getSimpleName() + '@' + gc3.a(this) + ']';
             default:
-                return "DisposeOnCancel[" + ((bs3) obj) + ']';
+                return "DisposeOnCancel[" + ((ds3) obj) + ']';
         }
     }
 }

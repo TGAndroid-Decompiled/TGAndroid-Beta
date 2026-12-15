@@ -1,106 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class hu9 extends rn9 implements oxb, xvb {
-    public final rxb n;
-    public final vo9 r;
-    public fu9 s;
-    public final ArrayList w;
-    public boolean x;
+public final class hu9 implements pwb {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public hu9(Context context, rxb rxbVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = rxbVar;
-        f(bm.M(16.0f), bm.M(1.0f), bm.M(16.0f), bm.M(8.0f));
-        vo9 vo9Var = new vo9(context, rxbVar);
-        this.r = vo9Var;
-        vo9Var.setPadding(bm.M(2.0f), bm.M(1.0f), bm.M(2.0f), bm.M(1.0f));
-        vo9Var.setAllowNewlines(false);
-        vo9Var.setInputType(147457);
-        vo9Var.setGravity(8388659);
-        vo9Var.setTextSize(1, Math.max(8, doa.S0 - 2));
-        vo9Var.setTypeface(bm.q1("fonts/rmedium.ttf"));
-        vo9Var.setTextColorKey(vxb.xi);
-        vo9Var.setAccentHint(true);
-        vo9Var.setHint(fi6.M0(2131754005, null));
-        vo9Var.setListener(new fv8(this, (byte) 9));
-        vo9Var.setDelegate(new qn9(this, (byte) 7));
-        addView(vo9Var, x2f.e(-1, -2, 51));
-        updateColors();
+    public hu9(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.xi));
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((pwb) obj).a();
+        }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        yvb yvbVar;
-        fu9 fu9Var = this.s;
-        if (fu9Var != null) {
-            yvbVar = ((nq9) fu9Var).a.getTextSelectionHelper();
-        } else {
-            yvbVar = null;
-        }
-        if (yvbVar != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            j(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                iwb iwbVar = (iwb) arrayList.get(i);
-                canvas.save();
-                canvas.translate(iwbVar.getX(), iwbVar.getY());
-                yvbVar.Y(canvas, this, i);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void g() {
-        wl0 wl0Var;
-        fu9 fu9Var = this.s;
-        if (fu9Var != null && (wl0Var = this.a) != null) {
-            long j = wl0Var.t;
-            TL_iv.RichText f = ev9.f(this.r.getText());
-            HashMap hashMap = ((nq9) fu9Var).a.v3;
-            if (f != null && !(f instanceof TL_iv.textEmpty)) {
-                hashMap.put(Long.valueOf(j), f);
-            } else {
-                hashMap.remove(Long.valueOf(j));
-            }
-        }
-    }
-
-    public wl0 getRow() {
-        return this.a;
+    public final Rect c() {
+        byte b = this.a;
+        return null;
     }
 
     @Override
-    public final void j(ArrayList arrayList) {
-        vo9 vo9Var = this.r;
-        Layout layout = vo9Var.getLayout();
-        if (layout == null) {
-            return;
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((pwb) this.b).getPrefix();
         }
-        arrayList.add(new eu9(layout, vo9Var.getPaddingLeft() + vo9Var.getLeft(), vo9Var.getPaddingTop() + vo9Var.getTop(), (byte) 0));
     }
 
     @Override
-    public final void updateColors() {
-        vo9 vo9Var = this.r;
-        vo9Var.updateColors();
-        int i = vxb.xi;
-        rxb rxbVar = this.n;
-        vo9Var.setTextColor(vxb.u0(i, rxbVar));
-        vo9Var.setHintTextColor(vxb.p1(0.5f, vxb.u0(i, rxbVar)));
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((pwb) this.b).getRow();
+        }
+    }
+
+    @Override
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((pwb) obj).getText();
+        }
+    }
+
+    @Override
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((pwb) this.b).getX() + this.c;
+        }
+    }
+
+    @Override
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((pwb) this.b).getY() + this.d;
+        }
     }
 }

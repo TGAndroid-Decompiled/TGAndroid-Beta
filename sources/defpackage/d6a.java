@@ -1,13 +1,13 @@
 package defpackage;
+public final class d6a extends ve3 {
+    public final vl3 F;
 
-import org.telegram.ui.Components.NumberTextView;
-public final class d6a extends NumberTextView {
-    public static final int x = 0;
-    public int w;
+    public d6a(vl3 vl3Var) {
+        this.F = vl3Var;
+    }
 
     @Override
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
+    public final void P(eh9 eh9Var) {
+        this.F.invalidate();
     }
 }

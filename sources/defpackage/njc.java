@@ -1,104 +1,47 @@
 package defpackage;
 
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class njc extends ma4 {
-    public final byte X;
-    public final Object Y;
-
-    public njc() {
-        super(100, false);
-        this.X = (byte) 2;
-        this.Y = new Object();
-    }
+import android.widget.FrameLayout;
+public final class njc extends FrameLayout {
+    public int a;
+    public boolean b;
 
     @Override
-    public final ewa B1(int i) {
-        switch (this.X) {
-            case 2:
-                ewa ewaVar = (ewa) this.Y;
-                ewaVar.b = 100.0f;
-                ewaVar.a = 100.0f;
-                return ewaVar;
-            default:
-                return super.B1(i);
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int i3 = this.a;
+        if (getParent() instanceof View) {
+            view = (View) getParent();
+        } else {
+            view = null;
+        }
+        if (this.b && view != null) {
+            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
+        }
+        if (view != null && view.getMeasuredHeight() > 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, 1073741824));
+        } else if (View.MeasureSpec.getMode(i2) != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, 1073741824));
+        } else {
+            int size = View.MeasureSpec.getSize(i2);
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+            measureChildren(makeMeasureSpec, i2);
+            int i4 = 0;
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
+            }
+            if (size > 0) {
+                i4 = Math.min(i4, size - i3);
+            }
+            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
         }
     }
 
-    @Override
-    public final void S(yj2 yj2Var, yg9 yg9Var, View view, v4 v4Var) {
-        pv2 pv2Var;
-        switch (this.X) {
-            case 2:
-                super.S(yj2Var, yg9Var, view, v4Var);
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-                if (collectionItemInfo != null) {
-                    pv2Var = new pv2(collectionItemInfo);
-                } else {
-                    pv2Var = null;
-                }
-                if (pv2Var != null) {
-                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) pv2Var.a;
-                    if (collectionItemInfo2.isHeading()) {
-                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.S(yj2Var, yg9Var, view, v4Var);
-                return;
-        }
+    public void setMinusHeight(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final int V0(yg9 yg9Var) {
-        byte b = this.X;
-        Object obj = this.Y;
-        switch (b) {
-            case 0:
-                if (((pjc) obj).j3) {
-                    return bm.q.y;
-                }
-                return super.V0(yg9Var);
-            case 1:
-                if (((pjc) obj).j3) {
-                    return bm.q.y;
-                }
-                return super.V0(yg9Var);
-            default:
-                return super.V0(yg9Var);
-        }
-    }
-
-    @Override
-    public final void y0(yg9 yg9Var, int[] iArr) {
-        switch (this.X) {
-            case 2:
-                super.y0(yg9Var, iArr);
-                iArr[1] = Math.max(iArr[1], rsa.a(1) << 1);
-                return;
-            default:
-                super.y0(yg9Var, iArr);
-                return;
-        }
-    }
-
-    @Override
-    public final int z() {
-        switch (this.X) {
-            case 2:
-                return 0;
-            default:
-                return super.z();
-        }
-    }
-
-    public njc(pjc pjcVar, int i, byte b) {
-        super(i, false);
-        this.X = b;
-        this.Y = pjcVar;
+    public void setMinusPadding(boolean z) {
+        this.b = z;
     }
 }

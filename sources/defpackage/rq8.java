@@ -1,84 +1,210 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-public final class rq8 extends cq8 {
-    public final io d;
-    public final fb9 e;
-    public final on0 f;
-    public float h;
+import android.graphics.Paint;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public final class rq8 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final Switch d;
+    public boolean e;
+    public boolean f;
+    public final yxb h;
 
-    public rq8(View view, rxb rxbVar) {
-        super(rxbVar);
-        fb9 fb9Var = new fb9(view);
-        this.e = fb9Var;
-        fb9Var.d(null, true, false);
-        fb9Var.t = 650.0f;
-        fb9Var.e(false, 0.69f);
-        fb9Var.p.setStrokeWidth(bm.M(1.5f));
-        this.f = new on0(260L, view, f73.h);
-        io ioVar = new io(true, false, false);
-        this.d = ioVar;
-        ioVar.x(bm.o());
-        ioVar.w(bm.M(13.0f));
-        ioVar.b = 17;
-        int u0 = vxb.u0(vxb.c6, rxbVar);
-        if (this.b != u0) {
-            vxb.F1(this.a, u0, false);
-            this.b = u0;
+    public rq8(Context context, yxb yxbVar) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        int i4;
+        int i5;
+        float f3;
+        float f4;
+        this.h = yxbVar;
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setFocusable(false);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        if (hi6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        addView(imageView, h3f.d(28, 28.0f, i | 48, 18.0f, 16.0f, 18.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        ezb.X(textView, cyb.A6, yxbVar);
+        ct8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (hi6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        textView.setGravity(i2 | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = hi6.a0;
+        if (z) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i6 = i3 | 48;
+        if (z) {
+            f = 66.0f;
+        } else {
+            f = 64.0f;
+        }
+        if (z) {
+            f2 = 64.0f;
+        } else {
+            f2 = 66.0f;
+        }
+        addView(textView, h3f.d(-1, -2.0f, i6, f, 8.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        ezb.X(textView2, cyb.t6, yxbVar);
+        textView2.setTextSize(1, 13.0f);
+        if (hi6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        textView2.setGravity(i4);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setLineSpacing(bm.M(1.66f), 1.0f);
+        boolean z2 = hi6.a0;
+        if (z2) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        int i7 = i5 | 48;
+        if (z2) {
+            f3 = 66.0f;
+        } else {
+            f3 = 64.0f;
+        }
+        if (z2) {
+            f4 = 64.0f;
+        } else {
+            f4 = 66.0f;
+        }
+        addView(textView2, h3f.d(-2, -2.0f, i7, f3, 31.0f, f4, 10.0f));
+        Switch r3 = new Switch(context, yxbVar);
+        this.d = r3;
+        int i8 = cyb.G6;
+        int i9 = cyb.H6;
+        int i10 = cyb.X5;
+        r3.d(i8, i9, i10, i10);
+        addView(r3, h3f.d(37, 40.0f, (hi6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
+        r3.setFocusable(false);
+    }
+
+    public final void a(String str, String str2, yr5 yr5Var, int i, boolean z) {
+        boolean o;
+        this.a.setText(str);
+        yxb yxbVar = this.h;
+        if (yxbVar != null) {
+            o = yxbVar.a();
+        } else {
+            o = cyb.I.o();
+        }
+        xb7 xb7Var = new xb7((byte) 1);
+        xb7Var.b(yr5Var.a, yr5Var.b);
+        xb7Var.b = o;
+        ImageView imageView = this.c;
+        imageView.setBackground(xb7Var);
+        imageView.setImageResource(i);
+        boolean z2 = this.e;
+        Switch r0 = this.d;
+        r0.b(0, z, z2);
+        this.b.setText(str2);
+        r0.setContentDescription(str);
     }
 
     @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        this.d.C = i;
-    }
-
-    public final float b() {
-        return this.f.e;
-    }
-
-    public final void c(int i) {
-        this.d.u(i);
-        this.e.o = i;
-    }
-
-    public final void d(float f) {
-        if (this.h != f) {
-            this.h = f;
-            Rect bounds = getBounds();
-            int i = (int) this.h;
-            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint;
+        float M;
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            yxb yxbVar = this.h;
+            if (yxbVar != null) {
+                paint = yxbVar.c("paintDivider");
+            } else {
+                paint = cyb.h0;
+            }
+            if (paint == null) {
+                paint = cyb.h0;
+            }
+            Paint paint2 = paint;
+            if (paint2 != null) {
+                if (hi6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = bm.M(19.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (hi6.a0) {
+                    i = bm.M(19.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
+            }
         }
+    }
+
+    public Switch getCheckBox() {
+        return this.d;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float f = this.f.e;
-        if (f < 1.0f) {
-            yt3.b(canvas, this.d, 1.0f - f);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        TextView textView = this.b;
+        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+            sb.append("\n");
+            sb.append(textView.getText());
         }
-        if (f > 0.0f) {
-            float exactCenterX = getBounds().exactCenterX();
-            float exactCenterY = getBounds().exactCenterY();
-            canvas.save();
-            canvas.scale(f, f, exactCenterX, exactCenterY);
-            this.e.a(canvas);
-            canvas.restore();
-        }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.d.h);
     }
 
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        Rect bounds = getBounds();
-        int i = (int) this.h;
-        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
-        int M = bm.M(11.0f);
-        int centerX = rect.centerX();
-        int centerY = rect.centerY();
-        this.e.f(centerX - M, centerY - M, centerX + M, centerY + M);
+    public void setAnimationsEnabled(boolean z) {
+        this.e = z;
+    }
+
+    public void setChecked(boolean z) {
+        this.d.b(0, z, true);
+    }
+
+    public void setDivider(boolean z) {
+        this.f = z;
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

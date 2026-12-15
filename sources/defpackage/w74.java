@@ -1,21 +1,13 @@
 package defpackage;
-public final class w74 extends y74 {
-    public final jc1 c;
-    public final a84 d;
+public final class w74 {
+    public final a69 a;
 
-    public w74(a84 a84Var, long j, jc1 jc1Var) {
-        super(j);
-        this.d = a84Var;
-        this.c = jc1Var;
+    public w74(a69 a69Var) {
+        a69Var.getClass();
+        this.a = a69Var;
     }
 
-    @Override
-    public final void run() {
-        this.c.C(this.d);
-    }
-
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
+    public final void a(zia ziaVar) {
+        ((mfc) ((lfc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new n64("json"), new vu3(this, (byte) 11)).a(ya0.a(ziaVar), new nfc((byte) 0));
     }
 }

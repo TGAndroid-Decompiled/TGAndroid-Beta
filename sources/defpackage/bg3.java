@@ -4,7 +4,7 @@ import android.util.SparseArray;
 import android.util.SparseBooleanArray;
 import java.util.HashMap;
 import java.util.Map;
-public final class bg3 extends acc {
+public final class bg3 extends hcc {
     public final boolean J;
     public final boolean K;
     public final boolean L;
@@ -34,17 +34,17 @@ public final class bg3 extends acc {
     }
 
     @Override
-    public final void a(ybc ybcVar) {
-        this.H.put(ybcVar.a, ybcVar);
+    public final void a(fcc fccVar) {
+        this.H.put(fccVar.a, fccVar);
     }
 
     @Override
-    public final bcc b() {
+    public final icc b() {
         return new cg3(this);
     }
 
     @Override
-    public final acc c() {
+    public final hcc c() {
         super.c();
         return this;
     }

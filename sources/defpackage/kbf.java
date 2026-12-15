@@ -1,17 +1,27 @@
 package defpackage;
-public final class kbf implements cz7 {
-    public static final kbf a = new Object();
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.content.Context;
+import android.widget.TextView;
+public abstract class kbf {
+    public static fd6 a(Context context, float f, int i, boolean z, yxb yxbVar) {
+        int i2 = cyb.Rc;
+        fd6 fd6Var = new fd6(context, null);
+        fd6Var.setTextSize(1, f);
+        ezb.X(fd6Var, i, yxbVar);
+        ezb.G(fd6Var, i2, yxbVar);
+        if (z) {
+            fd6Var.setTypeface(bm.o());
+        }
+        return fd6Var;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            dz7 dz7Var = (dz7) obj2;
-            throw null;
+    public static TextView b(Context context, float f, int i, boolean z, yxb yxbVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        ezb.X(textView, i, yxbVar);
+        if (z) {
+            textView.setTypeface(bm.o());
         }
-        throw new ClassCastException();
+        return textView;
     }
 }

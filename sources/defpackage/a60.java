@@ -23,12 +23,12 @@ public final class a60 extends BiometricPrompt$AuthenticationCallback {
         WeakReference weakReference = ((uk0) this.a).a;
         if (weakReference.get() != null && ((wk0) weakReference.get()).l) {
             wk0 wk0Var = (wk0) weakReference.get();
-            zp7 zp7Var = wk0Var.s;
-            if (zp7Var == null) {
-                zp7Var = new zp7();
-                wk0Var.s = zp7Var;
+            cq7 cq7Var = wk0Var.s;
+            if (cq7Var == null) {
+                cq7Var = new cq7();
+                wk0Var.s = cq7Var;
             }
-            wk0.f(zp7Var, Boolean.TRUE);
+            wk0.f(cq7Var, Boolean.TRUE);
         }
     }
 

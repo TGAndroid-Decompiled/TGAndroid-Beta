@@ -22,14 +22,14 @@ public final class be2 {
     public int n;
     public int o = 45;
     public LinearGradient p;
-    public un7 q;
+    public xn7 q;
     public int r;
-    public lh6 s;
+    public nh6 s;
     private Path t;
     public Paint u;
     public boolean v;
     public e61 w;
-    public tv9 x;
+    public wv9 x;
 
     public be2(yd2 yd2Var) {
         this.a = yd2Var;

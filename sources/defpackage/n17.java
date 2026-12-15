@@ -1,30 +1,24 @@
 package defpackage;
 
 import android.view.View;
-public final class n17 implements View.OnClickListener {
-    public final byte a;
-    public final x17 b;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+public final class n17 extends eh9 {
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final o17 z;
 
-    public n17(x17 x17Var, byte b) {
-        this.a = b;
-        this.b = x17Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        x17 x17Var = this.b;
-        switch (b) {
-            case 0:
-                x17Var.dismiss();
-                return;
-            default:
-                if (x17Var.r.g()) {
-                    x17Var.f.getClass();
-                    l27.j(2);
-                }
-                x17Var.dismiss();
-                return;
-        }
+    public n17(o17 o17Var, View view) {
+        super(view);
+        this.z = o17Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(2131296570);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296572);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(2131296571);
+        t4f.i(o17Var.r.n, progressBar);
     }
 }

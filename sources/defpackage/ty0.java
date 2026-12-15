@@ -16,7 +16,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
-public abstract class ty0 extends FrameLayout implements oxb {
+public abstract class ty0 extends FrameLayout implements vxb {
     public float E;
     public boolean F;
     public final Paint G;
@@ -28,7 +28,7 @@ public abstract class ty0 extends FrameLayout implements oxb {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final l99 n;
+    public final o99 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -48,7 +48,7 @@ public abstract class ty0 extends FrameLayout implements oxb {
         this.y = 0.0f;
         this.E = 0.0f;
         this.G = new Paint(1);
-        this.n = new l99((byte) 3);
+        this.n = new o99((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -78,7 +78,7 @@ public abstract class ty0 extends FrameLayout implements oxb {
             this.h.setDuration((int) ((Math.max(0.0f, translationY) / bm.c1(false, 0.8f)) * 250.0f));
             this.h.setInterpolator(f73.f);
             this.h.addListener(new sy0(this, (byte) 0));
-            ov7.e().k(ov7.l1, 512);
+            rv7.e().k(rv7.l1, 512);
             this.h.start();
             return;
         }
@@ -95,7 +95,7 @@ public abstract class ty0 extends FrameLayout implements oxb {
         if (i2 >= 26) {
             int i3 = vy0Var.E0;
             if (i3 >= 0) {
-                paint.setColor(vxb.u0(i3, vy0Var.H0));
+                paint.setColor(cyb.u0(i3, vy0Var.H0));
             } else {
                 paint.setColor(vy0Var.F0);
             }
@@ -346,7 +346,7 @@ public abstract class ty0 extends FrameLayout implements oxb {
         if (vy0Var.h && vy0Var.f != null && vy0Var.e != 0) {
             int i5 = vy0Var.a0;
             if (i5 >= 0) {
-                i = vxb.u0(i5, vy0Var.H0);
+                i = cyb.u0(i5, vy0Var.H0);
             } else {
                 i = 0;
             }
@@ -485,7 +485,7 @@ public abstract class ty0 extends FrameLayout implements oxb {
             int i = vy0.g1;
             vy0Var.x0();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
         vy0Var.l0();
     }

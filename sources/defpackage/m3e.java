@@ -1,24 +1,40 @@
 package defpackage;
-
-import java.io.File;
 public abstract class m3e {
-    public static boolean a(File file) {
-        if (file.isDirectory()) {
-            File[] listFiles = file.listFiles();
-            if (listFiles == null) {
-                return false;
-            }
-            boolean z = true;
-            for (File file2 : listFiles) {
-                if (a(file2) && z) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            return z;
+    public static final Object a(ng3[] ng3VarArr, zpb zpbVar) {
+        if (ng3VarArr.length == 0) {
+            return x54.a;
         }
-        file.delete();
-        return true;
+        he0 he0Var = new he0(ng3VarArr);
+        jc1 jc1Var = new jc1(1, d1f.a(zpbVar));
+        jc1Var.s();
+        int length = ng3VarArr.length;
+        fe0[] fe0VarArr = new fe0[length];
+        for (int i = 0; i < length; i++) {
+            ng3 ng3Var = ng3VarArr[i];
+            ng3Var.start();
+            fe0 fe0Var = new fe0(he0Var, jc1Var);
+            fe0Var.f = s1f.c(ng3Var, true, fe0Var);
+            fe0VarArr[i] = fe0Var;
+        }
+        ge0 ge0Var = new ge0(fe0VarArr);
+        for (int i2 = 0; i2 < length; i2++) {
+            fe0 fe0Var2 = fe0VarArr[i2];
+            fe0Var2.getClass();
+            cy.a.putObjectVolatile(fe0Var2, fe0.n, ge0Var);
+        }
+        if (!(jc1Var.r() instanceof zu7)) {
+            ge0Var.b();
+        } else {
+            jc1Var.v(ge0Var);
+        }
+        return jc1Var.q();
+    }
+
+    public static final java.lang.Object b(java.util.Collection r4, defpackage.rz2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m3e.b(java.util.Collection, rz2):java.lang.Object");
+    }
+
+    public static final java.lang.Object c(defpackage.r16[] r6, defpackage.rz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m3e.c(r16[], rz2):java.lang.Object");
     }
 }

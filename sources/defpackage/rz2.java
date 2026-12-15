@@ -22,7 +22,7 @@ public abstract class rz2 extends yg0 {
         if (qz2Var2 == null) {
             g03 g03Var = (g03) getContext().get(bm2.b);
             if (g03Var != null) {
-                qz2Var = new vr3(g03Var, this);
+                qz2Var = new xr3(g03Var, this);
             } else {
                 qz2Var = this;
             }
@@ -42,12 +42,12 @@ public abstract class rz2 extends yg0 {
             b03 b03Var = getContext().get(bm2.b);
             b03Var.getClass();
             g03 g03Var = (g03) b03Var;
-            vr3 vr3Var = (vr3) qz2Var;
+            xr3 xr3Var = (xr3) qz2Var;
             do {
                 unsafe = cy.a;
-                j = vr3.n;
-            } while (unsafe.getObjectVolatile(vr3Var, j) == ohc.b);
-            Object objectVolatile = unsafe.getObjectVolatile(vr3Var, j);
+                j = xr3.n;
+            } while (unsafe.getObjectVolatile(xr3Var, j) == vhc.b);
+            Object objectVolatile = unsafe.getObjectVolatile(xr3Var, j);
             if (objectVolatile instanceof jc1) {
                 jc1Var = (jc1) objectVolatile;
             } else {

@@ -1,18 +1,20 @@
 package defpackage;
+public final class n0f {
+    public final Long a;
+    public final e0f b;
+    public final dze c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-import java.util.ArrayList;
-public abstract class n0f {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
-        }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+    public n0f(it2 it2Var) {
+        this.a = (Long) it2Var.a;
+        this.b = (e0f) it2Var.b;
+        this.c = (dze) it2Var.c;
+        this.d = (Integer) it2Var.d;
+        this.e = (Integer) it2Var.e;
+        this.f = (Integer) it2Var.f;
+        this.g = (Integer) it2Var.h;
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.TextView;
-public final class i0 extends tub {
+public final class i0 extends avb {
     public boolean L;
     public float M;
     public float N;

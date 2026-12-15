@@ -1,63 +1,62 @@
 package defpackage;
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
-public final class j1a implements Runnable {
-    public final byte a;
-    public final Runnable b;
+import java.util.Iterator;
+public final class j1a extends k1a implements Iterator {
+    public i1a a;
+    public boolean b = true;
+    public final l1a c;
 
-    public j1a(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public j1a(l1a l1aVar) {
+        this.c = l1aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    return;
-                } catch (Exception e) {
-                    p3f.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                return;
-            case 3:
-                Deque deque = (Deque) ym7.b.get();
-                z6f.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                    return;
-                }
-                return;
-            default:
-                ym7.b.set(new ArrayDeque());
-                runnable.run();
-                return;
+    public final void a(i1a i1aVar) {
+        boolean z;
+        i1a i1aVar2 = this.a;
+        if (i1aVar == i1aVar2) {
+            i1a i1aVar3 = i1aVar2.d;
+            this.a = i1aVar3;
+            if (i1aVar3 == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.b = z;
         }
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
+    @Override
+    public final boolean hasNext() {
+        if (this.b) {
+            if (this.c.a != null) {
+                return true;
+            }
+            return false;
         }
+        i1a i1aVar = this.a;
+        if (i1aVar != null && i1aVar.c != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        i1a i1aVar;
+        if (this.b) {
+            this.b = false;
+            i1a i1aVar2 = this.c.a;
+            this.a = i1aVar2;
+            return i1aVar2;
+        }
+        i1a i1aVar3 = this.a;
+        if (i1aVar3 != null) {
+            i1aVar = i1aVar3.c;
+        } else {
+            i1aVar = null;
+        }
+        this.a = i1aVar;
+        return i1aVar;
     }
 }

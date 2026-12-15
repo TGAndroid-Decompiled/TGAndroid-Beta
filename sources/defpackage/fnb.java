@@ -1,53 +1,156 @@
 package defpackage;
-public abstract class fnb extends enb {
-    public static Integer b(String str) {
-        boolean z;
-        int i;
-        int i2;
+public abstract class fnb extends nnb {
+    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
+        String str2;
+        boolean z2;
+        boolean regionMatches;
+        charSequence.getClass();
         str.getClass();
-        int length = str.length();
-        if (length != 0) {
-            int i3 = 0;
-            char charAt = str.charAt(0);
-            int i4 = -2147483647;
-            if (by5.b(charAt, 48) < 0) {
-                i = 1;
-                if (length != 1) {
-                    if (charAt != '+') {
-                        if (charAt == '-') {
-                            i4 = Integer.MIN_VALUE;
-                            z = true;
-                        } else {
-                            return null;
-                        }
+        if (!z && (charSequence instanceof String)) {
+            return ((String) charSequence).indexOf(str, i);
+        }
+        int length = charSequence.length();
+        if (i < 0) {
+            i = 0;
+        }
+        int length2 = charSequence.length();
+        if (length > length2) {
+            length = length2;
+        }
+        rx5 rx5Var = new rx5(i, length, 1);
+        boolean z3 = charSequence instanceof String;
+        int i2 = rx5Var.c;
+        int i3 = rx5Var.b;
+        if (z3) {
+            if ((i2 > 0 && i <= i3) || (i2 < 0 && i3 <= i)) {
+                int i4 = i;
+                while (true) {
+                    String str3 = (String) charSequence;
+                    int length3 = str.length();
+                    if (!z) {
+                        regionMatches = str.regionMatches(0, str3, i4, length3);
+                        str2 = str;
+                        z2 = z;
                     } else {
-                        z = false;
+                        str2 = str;
+                        z2 = z;
+                        regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
                     }
-                } else {
-                    return null;
+                    if (regionMatches) {
+                        return i4;
+                    }
+                    if (i4 != i3) {
+                        i4 += i2;
+                        str = str2;
+                        z = z2;
+                    } else {
+                        return -1;
+                    }
                 }
             } else {
-                z = false;
-                i = 0;
+                return -1;
             }
-            int i5 = -59652323;
-            while (i < length) {
-                int digit = Character.digit((int) str.charAt(i), 10);
-                if (digit >= 0) {
-                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
-                        return null;
+        } else if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
+            return -1;
+        } else {
+            while (true) {
+                int length4 = str.length();
+                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
+                    for (int i5 = 0; i5 < length4; i5++) {
+                        if (a7e.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
+                        }
                     }
-                    i3 = i2 - digit;
-                    i++;
+                    return i;
+                }
+                if (i != i3) {
+                    i += i2;
                 } else {
-                    return null;
+                    return -1;
                 }
             }
-            if (z) {
-                return Integer.valueOf(i3);
-            }
-            return Integer.valueOf(-i3);
         }
+    }
+
+    public static int f(int i, int i2, CharSequence charSequence, String str) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        return e(i, charSequence, str, false);
+    }
+
+    public static int g(CharSequence charSequence, char c, int i, int i2) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        charSequence.getClass();
+        if (!(charSequence instanceof String)) {
+            char[] cArr = {c};
+            if (charSequence instanceof String) {
+                return ((String) charSequence).indexOf(cArr[0], i);
+            }
+            if (i < 0) {
+                i = 0;
+            }
+            int length = charSequence.length() - 1;
+            if (i <= length) {
+                while (!a7e.a(cArr[0], charSequence.charAt(i), false)) {
+                    if (i != length) {
+                        i++;
+                    } else {
+                        return -1;
+                    }
+                }
+                return i;
+            }
+            return -1;
+        }
+        return ((String) charSequence).indexOf(c, i);
+    }
+
+    public static boolean h(CharSequence charSequence) {
+        charSequence.getClass();
+        for (int i = 0; i < charSequence.length(); i++) {
+            char charAt = charSequence.charAt(i);
+            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static String i(int i, String str) {
+        CharSequence charSequence;
+        str.getClass();
+        if (i >= 0) {
+            if (i <= str.length()) {
+                charSequence = str.subSequence(0, str.length());
+            } else {
+                StringBuilder sb = new StringBuilder(i);
+                sb.append((CharSequence) str);
+                int length = i - str.length();
+                int i2 = 1;
+                if (1 <= length) {
+                    while (true) {
+                        sb.append(' ');
+                        if (i2 == length) {
+                            break;
+                        }
+                        i2++;
+                    }
+                }
+                charSequence = sb;
+            }
+            return charSequence.toString();
+        }
+        gi6.j(io4.n(i, "Desired length ", " is less than zero."));
         return null;
+    }
+
+    public static String j(String str, String str2, String str3) {
+        int f = f(0, 6, str, str2);
+        if (f == -1) {
+            return str3;
+        }
+        return str.substring(str2.length() + f, str.length());
     }
 }

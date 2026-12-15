@@ -1,12 +1,30 @@
 package defpackage;
-public final class gq9 implements mu9, to9 {
-    public final gr9 a;
+public final class gq9 implements Runnable {
+    public final byte a;
+    public final jr9 b;
+    public final ng9 c;
 
-    public gq9(gr9 gr9Var) {
-        this.a = gr9Var;
+    public gq9(jr9 jr9Var, ng9 ng9Var, byte b) {
+        this.a = b;
+        this.b = jr9Var;
+        this.c = ng9Var;
     }
 
-    public final void a(defpackage.vo9 r11, defpackage.ur9 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gq9.a(vo9, ur9, boolean):void");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ng9 ng9Var = this.c;
+        jr9 jr9Var = this.b;
+        switch (b) {
+            case 0:
+                jr9Var.setItemAnimator(ng9Var);
+                return;
+            case 1:
+                jr9Var.setItemAnimator(ng9Var);
+                return;
+            default:
+                jr9Var.setItemAnimator(ng9Var);
+                return;
+        }
     }
 }

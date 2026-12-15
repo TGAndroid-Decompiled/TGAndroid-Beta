@@ -1,40 +1,49 @@
 package defpackage;
-
-import java.nio.charset.Charset;
-import java.nio.charset.UnsupportedCharsetException;
 public abstract class wmb {
-    public static final Charset a = Charset.defaultCharset();
-    public static final Charset b;
-    public static final Charset c;
-    public static final boolean d;
+    public dcc b;
+    public db4 c;
+    public tz7 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final rz7 a = new rz7();
+    public qq4 j = new qq4((byte) 28);
 
-    static {
-        Charset charset;
-        Charset charset2;
-        boolean z;
-        Charset charset3 = null;
-        try {
-            charset = Charset.forName("SJIS");
-        } catch (UnsupportedCharsetException unused) {
-            charset = null;
+    public void a(long j) {
+        this.g = j;
+    }
+
+    public long b(s68 s68Var) {
+        byte[] bArr = s68Var.a;
+        if (bArr[0] == -1) {
+            int i = (bArr[2] & 255) >> 4;
+            if (i == 6 || i == 7) {
+                s68Var.O(4);
+                s68Var.I();
+            }
+            int b = wwe.b(i, s68Var);
+            s68Var.N(0);
+            return b;
         }
-        b = charset;
-        try {
-            charset2 = Charset.forName("GB2312");
-        } catch (UnsupportedCharsetException unused2) {
-            charset2 = null;
-        }
-        c = charset2;
-        try {
-            charset3 = Charset.forName("EUC_JP");
-        } catch (UnsupportedCharsetException unused3) {
-        }
-        Charset charset4 = b;
-        if ((charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a))) {
-            z = true;
+        return -1L;
+    }
+
+    public abstract boolean c(s68 s68Var, long j, qq4 qq4Var);
+
+    public void d(boolean z) {
+        if (z) {
+            this.j = new qq4((byte) 28);
+            this.f = 0L;
+            this.h = (byte) 0;
         } else {
-            z = false;
+            this.h = (byte) 1;
         }
-        d = z;
+        this.e = -1L;
+        this.g = 0L;
     }
 }

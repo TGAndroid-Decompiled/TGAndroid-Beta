@@ -1,32 +1,32 @@
 package defpackage;
+public final class ez9 implements Runnable {
+    public final byte a;
+    public final int[] b;
+    public final Runnable c;
 
-import android.view.Surface;
-public final class ez9 implements k0a {
-    public final fz9 a;
-    public final k0a b;
-
-    public ez9(fz9 fz9Var, k0a k0aVar) {
-        this.a = fz9Var;
-        this.b = k0aVar;
+    public ez9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            bm.f3(new fv9(this, (byte) 7));
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new ez9(iArr, runnable, (byte) 1));
+                return;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        this.b.a(i, i2);
-    }
-
-    @Override
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.b.getSurface();
     }
 }
